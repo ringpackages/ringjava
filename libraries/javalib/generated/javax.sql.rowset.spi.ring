@@ -114,7 +114,7 @@ Class SyncFactoryException from SQLException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.sql.rowset.spi.SyncFactoryException",P1])[2])
+		jvConstruct(["javax.sql.rowset.spi.SyncFactoryException",P1])
 		return self
 
 # javax.sql.rowset.spi.SyncProvider (abstract)
@@ -229,7 +229,7 @@ Class SyncProviderException from SQLException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.sql.rowset.spi.SyncProviderException",P1])[2])
+		jvConstruct(["javax.sql.rowset.spi.SyncProviderException",P1])
 		return self
 
 	Func getSyncResolver

@@ -235,7 +235,7 @@ Class DocFlavor from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.print.DocFlavor",P1,P2])[2])
+		jvConstruct(["javax.print.DocFlavor",P1,P2])
 		return self
 
 	Func getMediaSubtype
@@ -278,7 +278,7 @@ Class DocFlavorSERVICE_FORMATTED from DocFlavor
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.DocFlavor$SERVICE_FORMATTED",P1])[2])
+		jvConstruct(["javax.print.DocFlavor$SERVICE_FORMATTED",P1])
 		return self
 
 	Func GetRENDERABLE_IMAGE
@@ -311,7 +311,7 @@ Class DocFlavorREADER from DocFlavor
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.DocFlavor$READER",P1])[2])
+		jvConstruct(["javax.print.DocFlavor$READER",P1])
 		return self
 
 	Func GetTEXT_PLAIN
@@ -341,7 +341,7 @@ Class DocFlavorSTRING from DocFlavor
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.DocFlavor$STRING",P1])[2])
+		jvConstruct(["javax.print.DocFlavor$STRING",P1])
 		return self
 
 	Func GetTEXT_PLAIN
@@ -371,7 +371,7 @@ Class DocFlavorCHAR_ARRAY from DocFlavor
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.DocFlavor$CHAR_ARRAY",P1])[2])
+		jvConstruct(["javax.print.DocFlavor$CHAR_ARRAY",P1])
 		return self
 
 	Func GetTEXT_PLAIN
@@ -418,7 +418,7 @@ Class DocFlavorURL from DocFlavor
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.DocFlavor$URL",P1])[2])
+		jvConstruct(["javax.print.DocFlavor$URL",P1])
 		return self
 
 	Func GetTEXT_PLAIN_HOST
@@ -516,7 +516,7 @@ Class DocFlavorINPUT_STREAM from DocFlavor
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.DocFlavor$INPUT_STREAM",P1])[2])
+		jvConstruct(["javax.print.DocFlavor$INPUT_STREAM",P1])
 		return self
 
 	Func GetTEXT_PLAIN_HOST
@@ -614,7 +614,7 @@ Class DocFlavorBYTE_ARRAY from DocFlavor
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.DocFlavor$BYTE_ARRAY",P1])[2])
+		jvConstruct(["javax.print.DocFlavor$BYTE_ARRAY",P1])
 		return self
 
 	Func GetTEXT_PLAIN_HOST
@@ -915,7 +915,7 @@ Class PrintException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.PrintException",P1])[2])
+		jvConstruct(["javax.print.PrintException",P1])
 		return self
 
 # javax.print.PrintService (interface)
@@ -1139,7 +1139,7 @@ Class SimpleDoc from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.print.SimpleDoc",P1,P2,P3])[2])
+		jvConstruct(["javax.print.SimpleDoc",P1,P2,P3])
 		return self
 
 	Func getAttributes

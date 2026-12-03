@@ -69,7 +69,7 @@ Class DescriptorSupport from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.modelmbean.DescriptorSupport",P1])[2])
+		jvConstruct(["javax.management.modelmbean.DescriptorSupport",P1])
 		return self
 
 	Func clone
@@ -124,7 +124,7 @@ Class InvalidTargetObjectTypeException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.modelmbean.InvalidTargetObjectTypeException",P1])[2])
+		jvConstruct(["javax.management.modelmbean.InvalidTargetObjectTypeException",P1])
 		return self
 
 # javax.management.modelmbean.ModelMBean (interface)
@@ -229,7 +229,7 @@ Class ModelMBeanAttributeInfo from MBeanAttributeInfo
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.modelmbean.ModelMBeanAttributeInfo",P1])[2])
+		jvConstruct(["javax.management.modelmbean.ModelMBeanAttributeInfo",P1])
 		return self
 
 	Func setDescriptor P1
@@ -255,7 +255,7 @@ Class ModelMBeanConstructorInfo from MBeanConstructorInfo
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.management.modelmbean.ModelMBeanConstructorInfo",P1,P2])[2])
+		jvConstruct(["javax.management.modelmbean.ModelMBeanConstructorInfo",P1,P2])
 		return self
 
 	Func setDescriptor P1
@@ -353,7 +353,7 @@ Class ModelMBeanInfoSupport from MBeanInfo
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.modelmbean.ModelMBeanInfoSupport",P1])[2])
+		jvConstruct(["javax.management.modelmbean.ModelMBeanInfoSupport",P1])
 		return self
 
 	Func getAttribute P1
@@ -456,7 +456,7 @@ Class ModelMBeanNotificationInfo from MBeanNotificationInfo
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.modelmbean.ModelMBeanNotificationInfo",P1])[2])
+		jvConstruct(["javax.management.modelmbean.ModelMBeanNotificationInfo",P1])
 		return self
 
 	Func setDescriptor P1
@@ -482,7 +482,7 @@ Class ModelMBeanOperationInfo from MBeanOperationInfo
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.modelmbean.ModelMBeanOperationInfo",P1])[2])
+		jvConstruct(["javax.management.modelmbean.ModelMBeanOperationInfo",P1])
 		return self
 
 	Func setDescriptor P1
@@ -508,7 +508,7 @@ Class RequiredModelMBean from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.modelmbean.RequiredModelMBean",P1])[2])
+		jvConstruct(["javax.management.modelmbean.RequiredModelMBean",P1])
 		return self
 
 	Func addAttributeChangeNotificationListener P1,P2,P3
@@ -607,6 +607,6 @@ Class XMLParseException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.modelmbean.XMLParseException",P1])[2])
+		jvConstruct(["javax.management.modelmbean.XMLParseException",P1])
 		return self
 

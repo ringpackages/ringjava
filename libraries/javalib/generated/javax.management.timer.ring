@@ -241,7 +241,7 @@ Class TimerNotification from Notification
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6
-		jvReplace(java_do("new",["javax.management.timer.TimerNotification",P1,P2,P3,P4,P5,P6])[2])
+		jvConstruct(["javax.management.timer.TimerNotification",P1,P2,P3,P4,P5,P6])
 		return self
 
 	Func getNotificationID

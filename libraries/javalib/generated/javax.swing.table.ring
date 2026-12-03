@@ -306,7 +306,7 @@ Class DefaultTableModel from AbstractTableModel
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.table.DefaultTableModel",P1,P2])[2])
+		jvConstruct(["javax.swing.table.DefaultTableModel",P1,P2])
 		return self
 
 	Func addColumn P1
@@ -383,7 +383,7 @@ Class JTableHeader from JComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.table.JTableHeader",P1])[2])
+		jvConstruct(["javax.swing.table.JTableHeader",P1])
 		return self
 
 	Func columnAdded P1
@@ -578,7 +578,7 @@ Class TableColumn from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.table.TableColumn",P1])[2])
+		jvConstruct(["javax.swing.table.TableColumn",P1])
 		return self
 
 	Func addPropertyChangeListener P1
@@ -849,7 +849,7 @@ Class TableRowSorter from DefaultRowSorter
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.table.TableRowSorter",P1])[2])
+		jvConstruct(["javax.swing.table.TableRowSorter",P1])
 		return self
 
 	Func getStringConverter

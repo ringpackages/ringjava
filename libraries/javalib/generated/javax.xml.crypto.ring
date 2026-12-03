@@ -192,7 +192,7 @@ Class KeySelectorException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.crypto.KeySelectorException",P1])[2])
+		jvConstruct(["javax.xml.crypto.KeySelectorException",P1])
 		return self
 
 # javax.xml.crypto.KeySelectorResult (interface)
@@ -238,7 +238,7 @@ Class MarshalException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.crypto.MarshalException",P1])[2])
+		jvConstruct(["javax.xml.crypto.MarshalException",P1])
 		return self
 
 # javax.xml.crypto.NoSuchMechanismException (class)
@@ -260,7 +260,7 @@ Class NoSuchMechanismException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.crypto.NoSuchMechanismException",P1])[2])
+		jvConstruct(["javax.xml.crypto.NoSuchMechanismException",P1])
 		return self
 
 # javax.xml.crypto.NodeSetData (interface)
@@ -313,7 +313,7 @@ Class OctetStreamData from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.crypto.OctetStreamData",P1])[2])
+		jvConstruct(["javax.xml.crypto.OctetStreamData",P1])
 		return self
 
 	Func getMimeType
@@ -395,7 +395,7 @@ Class URIReferenceException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.crypto.URIReferenceException",P1])[2])
+		jvConstruct(["javax.xml.crypto.URIReferenceException",P1])
 		return self
 
 	Func getURIReference

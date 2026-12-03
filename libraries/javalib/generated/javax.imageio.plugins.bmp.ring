@@ -24,7 +24,7 @@ Class BMPImageWriteParam from ImageWriteParam
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.imageio.plugins.bmp.BMPImageWriteParam",P1])[2])
+		jvConstruct(["javax.imageio.plugins.bmp.BMPImageWriteParam",P1])
 		return self
 
 	Func isTopDown

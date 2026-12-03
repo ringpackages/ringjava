@@ -1899,7 +1899,7 @@ Class Box from JComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.Box",P1])[2])
+		jvConstruct(["javax.swing.Box",P1])
 		return self
 
 	Func createGlue
@@ -1945,7 +1945,7 @@ Class BoxFiller from JComponent
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.swing.Box$Filler",P1,P2,P3])[2])
+		jvConstruct(["javax.swing.Box$Filler",P1,P2,P3])
 		return self
 
 	Func changeShape P1,P2,P3
@@ -1975,7 +1975,7 @@ Class BoxLayout from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.BoxLayout",P1,P2])[2])
+		jvConstruct(["javax.swing.BoxLayout",P1,P2])
 		return self
 
 	Func addLayoutComponent P1,P2
@@ -2406,7 +2406,7 @@ Class ComponentInputMap from InputMap
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.ComponentInputMap",P1])[2])
+		jvConstruct(["javax.swing.ComponentInputMap",P1])
 		return self
 
 	Func getComponent
@@ -2435,7 +2435,7 @@ Class DebugGraphics from Graphics
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.DebugGraphics",P1])[2])
+		jvConstruct(["javax.swing.DebugGraphics",P1])
 		return self
 
 	Func flashColor
@@ -2507,7 +2507,7 @@ Class DefaultBoundedRangeModel from Object
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.swing.DefaultBoundedRangeModel",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.swing.DefaultBoundedRangeModel",P1,P2,P3,P4])
 		return self
 
 	Func addChangeListener P1
@@ -2718,7 +2718,7 @@ Class DefaultCellEditor from AbstractCellEditor
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.DefaultCellEditor",P1])[2])
+		jvConstruct(["javax.swing.DefaultCellEditor",P1])
 		return self
 
 	Func getClickCountToStart
@@ -2756,7 +2756,7 @@ Class DefaultComboBoxModel from AbstractListModel
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.DefaultComboBoxModel",P1])[2])
+		jvConstruct(["javax.swing.DefaultComboBoxModel",P1])
 		return self
 
 	Func addAll P1
@@ -2987,7 +2987,7 @@ Class JLabel from JComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JLabel",P1])[2])
+		jvConstruct(["javax.swing.JLabel",P1])
 		return self
 
 	Func getDisabledIcon
@@ -3765,7 +3765,7 @@ Class GrayFilter from RGBImageFilter
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.GrayFilter",P1,P2])[2])
+		jvConstruct(["javax.swing.GrayFilter",P1,P2])
 		return self
 
 	Func createDisabledImage P1
@@ -3792,7 +3792,7 @@ Class SwingGroupLayout from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.GroupLayout",P1])[2])
+		jvConstruct(["javax.swing.GroupLayout",P1])
 		return self
 
 	Func addLayoutComponent P1,P2
@@ -4062,7 +4062,7 @@ Class ImageIcon from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.ImageIcon",P1])[2])
+		jvConstruct(["javax.swing.ImageIcon",P1])
 		return self
 
 	Func getAccessibleContext
@@ -4231,7 +4231,7 @@ Class JButton from AbstractButton
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JButton",P1])[2])
+		jvConstruct(["javax.swing.JButton",P1])
 		return self
 
 	Func isDefaultButton
@@ -4263,7 +4263,7 @@ Class JToggleButton from AbstractButton
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JToggleButton",P1])[2])
+		jvConstruct(["javax.swing.JToggleButton",P1])
 		return self
 
 # javax.swing.JCheckBox (class)
@@ -4286,7 +4286,7 @@ Class JCheckBox from JToggleButton
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JCheckBox",P1])[2])
+		jvConstruct(["javax.swing.JCheckBox",P1])
 		return self
 
 	Func isBorderPaintedFlat
@@ -4318,7 +4318,7 @@ Class JMenuItem from AbstractButton
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JMenuItem",P1])[2])
+		jvConstruct(["javax.swing.JMenuItem",P1])
 		return self
 
 	Func addMenuDragMouseListener P1
@@ -4402,7 +4402,7 @@ Class JCheckBoxMenuItem from JMenuItem
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JCheckBoxMenuItem",P1])[2])
+		jvConstruct(["javax.swing.JCheckBoxMenuItem",P1])
 		return self
 
 	Func getState
@@ -4434,7 +4434,7 @@ Class JColorChooser from JComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JColorChooser",P1])[2])
+		jvConstruct(["javax.swing.JColorChooser",P1])
 		return self
 
 	Func addChooserPanel P1
@@ -4517,7 +4517,7 @@ Class JComboBox from JComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JComboBox",P1])[2])
+		jvConstruct(["javax.swing.JComboBox",P1])
 		return self
 
 	Func actionPerformed P1
@@ -5053,7 +5053,7 @@ Class JDialog from Dialog
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JDialog",P1])[2])
+		jvConstruct(["javax.swing.JDialog",P1])
 		return self
 
 	Func getContentPane
@@ -5141,7 +5141,7 @@ Class JEditorPane from JTextComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JEditorPane",P1])[2])
+		jvConstruct(["javax.swing.JEditorPane",P1])
 		return self
 
 	Func addHyperlinkListener P1
@@ -5255,7 +5255,7 @@ Class JFileChooser from JComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JFileChooser",P1])[2])
+		jvConstruct(["javax.swing.JFileChooser",P1])
 		return self
 
 	Func accept P1
@@ -5591,7 +5591,7 @@ Class JTextField from JTextComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JTextField",P1])[2])
+		jvConstruct(["javax.swing.JTextField",P1])
 		return self
 
 	Func addActionListener P1
@@ -5727,7 +5727,7 @@ Class JFormattedTextField from JTextField
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JFormattedTextField",P1])[2])
+		jvConstruct(["javax.swing.JFormattedTextField",P1])
 		return self
 
 	Func commitEdit
@@ -5855,7 +5855,7 @@ Class JFrame from Frame
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JFrame",P1])[2])
+		jvConstruct(["javax.swing.JFrame",P1])
 		return self
 
 	Func getContentPane
@@ -5956,7 +5956,7 @@ Class JInternalFrame from JComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JInternalFrame",P1])[2])
+		jvConstruct(["javax.swing.JInternalFrame",P1])
 		return self
 
 	Func addInternalFrameListener P1
@@ -6218,7 +6218,7 @@ Class JInternalFrameJDesktopIcon from JComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JInternalFrame$JDesktopIcon",P1])[2])
+		jvConstruct(["javax.swing.JInternalFrame$JDesktopIcon",P1])
 		return self
 
 	Func getDesktopPane
@@ -6254,7 +6254,7 @@ Class JLayer from JComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JLayer",P1])[2])
+		jvConstruct(["javax.swing.JLayer",P1])
 		return self
 
 	Func createGlassPane
@@ -6326,7 +6326,7 @@ Class JList from JComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JList",P1])[2])
+		jvConstruct(["javax.swing.JList",P1])
 		return self
 
 	Func addListSelectionListener P1
@@ -6626,7 +6626,7 @@ Class JMenu from JMenuItem
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JMenu",P1])[2])
+		jvConstruct(["javax.swing.JMenu",P1])
 		return self
 
 	Func addMenuListener P1
@@ -6831,7 +6831,7 @@ Class JOptionPane from JComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JOptionPane",P1])[2])
+		jvConstruct(["javax.swing.JOptionPane",P1])
 		return self
 
 	Func createDialog P1
@@ -7064,7 +7064,7 @@ Class JPanel from JComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JPanel",P1])[2])
+		jvConstruct(["javax.swing.JPanel",P1])
 		return self
 
 	Func setUI P1
@@ -7090,7 +7090,7 @@ Class JPasswordField from JTextField
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JPasswordField",P1])[2])
+		jvConstruct(["javax.swing.JPasswordField",P1])
 		return self
 
 	Func echoCharIsSet
@@ -7125,7 +7125,7 @@ Class JPopupMenu from JComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JPopupMenu",P1])[2])
+		jvConstruct(["javax.swing.JPopupMenu",P1])
 		return self
 
 	Func addMenuKeyListener P1
@@ -7284,7 +7284,7 @@ Class JSeparator from JComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JSeparator",P1])[2])
+		jvConstruct(["javax.swing.JSeparator",P1])
 		return self
 
 	Func getOrientation
@@ -7414,7 +7414,7 @@ Class JProgressBar from JComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JProgressBar",P1])[2])
+		jvConstruct(["javax.swing.JProgressBar",P1])
 		return self
 
 	Func addChangeListener P1
@@ -7574,7 +7574,7 @@ Class JRadioButton from JToggleButton
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JRadioButton",P1])[2])
+		jvConstruct(["javax.swing.JRadioButton",P1])
 		return self
 
 # javax.swing.JRadioButtonMenuItem (class)
@@ -7596,7 +7596,7 @@ Class JRadioButtonMenuItem from JMenuItem
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JRadioButtonMenuItem",P1])[2])
+		jvConstruct(["javax.swing.JRadioButtonMenuItem",P1])
 		return self
 
 # javax.swing.JRootPane (class)
@@ -7731,7 +7731,7 @@ Class JScrollBar from JComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JScrollBar",P1])[2])
+		jvConstruct(["javax.swing.JScrollBar",P1])
 		return self
 
 	Func addAdjustmentListener P1
@@ -7864,7 +7864,7 @@ Class JScrollPane from JComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JScrollPane",P1])[2])
+		jvConstruct(["javax.swing.JScrollPane",P1])
 		return self
 
 	Func createHorizontalScrollBar
@@ -8060,7 +8060,7 @@ Class JSlider from JComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JSlider",P1])[2])
+		jvConstruct(["javax.swing.JSlider",P1])
 		return self
 
 	Func addChangeListener P1
@@ -8262,7 +8262,7 @@ Class JSpinner from JComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JSpinner",P1])[2])
+		jvConstruct(["javax.swing.JSpinner",P1])
 		return self
 
 	Func addChangeListener P1
@@ -8330,7 +8330,7 @@ Class JSpinnerDefaultEditor from JPanel
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JSpinner$DefaultEditor",P1])[2])
+		jvConstruct(["javax.swing.JSpinner$DefaultEditor",P1])
 		return self
 
 	Func addLayoutComponent P1,P2
@@ -8392,7 +8392,7 @@ Class JSpinnerDateEditor from JSpinnerDefaultEditor
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JSpinner$DateEditor",P1])[2])
+		jvConstruct(["javax.swing.JSpinner$DateEditor",P1])
 		return self
 
 	Func getFormat
@@ -8420,7 +8420,7 @@ Class JSpinnerListEditor from JSpinnerDefaultEditor
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JSpinner$ListEditor",P1])[2])
+		jvConstruct(["javax.swing.JSpinner$ListEditor",P1])
 		return self
 
 	Func getModel
@@ -8445,7 +8445,7 @@ Class JSpinnerNumberEditor from JSpinnerDefaultEditor
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JSpinner$NumberEditor",P1])[2])
+		jvConstruct(["javax.swing.JSpinner$NumberEditor",P1])
 		return self
 
 	Func getFormat
@@ -8487,7 +8487,7 @@ Class JSplitPane from JComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JSplitPane",P1])[2])
+		jvConstruct(["javax.swing.JSplitPane",P1])
 		return self
 
 	Func getBottomComponent
@@ -8663,7 +8663,7 @@ Class JTabbedPane from JComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JTabbedPane",P1])[2])
+		jvConstruct(["javax.swing.JTabbedPane",P1])
 		return self
 
 	Func addChangeListener P1
@@ -8910,7 +8910,7 @@ Class JTable from JComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JTable",P1])[2])
+		jvConstruct(["javax.swing.JTable",P1])
 		return self
 
 	Func addColumn P1
@@ -9452,7 +9452,7 @@ Class JTextArea from JTextComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JTextArea",P1])[2])
+		jvConstruct(["javax.swing.JTextArea",P1])
 		return self
 
 	Func append P1
@@ -9533,7 +9533,7 @@ Class JTextPane from JEditorPane
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JTextPane",P1])[2])
+		jvConstruct(["javax.swing.JTextPane",P1])
 		return self
 
 	Func addStyle P1,P2
@@ -9644,7 +9644,7 @@ Class JToolBar from JComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JToolBar",P1])[2])
+		jvConstruct(["javax.swing.JToolBar",P1])
 		return self
 
 	Func addSeparator P1
@@ -9772,7 +9772,7 @@ Class JToolBarSeparator from JSeparator
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JToolBar$Separator",P1])[2])
+		jvConstruct(["javax.swing.JToolBar$Separator",P1])
 		return self
 
 	Func getSeparatorSize
@@ -9852,7 +9852,7 @@ Class JTree from JComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JTree",P1])[2])
+		jvConstruct(["javax.swing.JTree",P1])
 		return self
 
 	Func addSelectionInterval P1,P2
@@ -10319,7 +10319,7 @@ Class JTreeDynamicUtilTreeNode from DefaultMutableTreeNode
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.JTree$DynamicUtilTreeNode",P1,P2])[2])
+		jvConstruct(["javax.swing.JTree$DynamicUtilTreeNode",P1,P2])
 		return self
 
 	Func createChildren P1,P2
@@ -10468,7 +10468,7 @@ Class JWindow from Window
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.JWindow",P1])[2])
+		jvConstruct(["javax.swing.JWindow",P1])
 		return self
 
 	Func getContentPane
@@ -10548,7 +10548,7 @@ Class SortingFocusTraversalPolicy from InternalFrameFocusTraversalPolicy
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.SortingFocusTraversalPolicy",P1])[2])
+		jvConstruct(["javax.swing.SortingFocusTraversalPolicy",P1])
 		return self
 
 	Func getImplicitDownCycleTraversal
@@ -11100,7 +11100,7 @@ Class OverlayLayout from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.OverlayLayout",P1])[2])
+		jvConstruct(["javax.swing.OverlayLayout",P1])
 		return self
 
 	Func addLayoutComponent P1,P2
@@ -11241,7 +11241,7 @@ Class ProgressMonitor from Object
 	ok
 
 	Func init P1,P2,P3,P4,P5
-		jvReplace(java_do("new",["javax.swing.ProgressMonitor",P1,P2,P3,P4,P5])[2])
+		jvConstruct(["javax.swing.ProgressMonitor",P1,P2,P3,P4,P5])
 		return self
 
 	Func close
@@ -11312,7 +11312,7 @@ Class ProgressMonitorInputStream from FilterInputStream
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.swing.ProgressMonitorInputStream",P1,P2,P3])[2])
+		jvConstruct(["javax.swing.ProgressMonitorInputStream",P1,P2,P3])
 		return self
 
 	Func getProgressMonitor
@@ -11613,7 +11613,7 @@ Class RowSorterSortKey from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.RowSorter$SortKey",P1,P2])[2])
+		jvConstruct(["javax.swing.RowSorter$SortKey",P1,P2])
 		return self
 
 	Func getColumn
@@ -12008,7 +12008,7 @@ Class SizeRequirements from Object
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.swing.SizeRequirements",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.swing.SizeRequirements",P1,P2,P3,P4])
 		return self
 
 	Func adjustSizes P1,P2
@@ -12071,7 +12071,7 @@ Class SizeSequence from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.SizeSequence",P1])[2])
+		jvConstruct(["javax.swing.SizeSequence",P1])
 		return self
 
 	Func getIndex P1
@@ -12160,7 +12160,7 @@ Class SpinnerDateModel from AbstractSpinnerModel
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.swing.SpinnerDateModel",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.swing.SpinnerDateModel",P1,P2,P3,P4])
 		return self
 
 	Func getCalendarField
@@ -12206,7 +12206,7 @@ Class SpinnerListModel from AbstractSpinnerModel
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.SpinnerListModel",P1])[2])
+		jvConstruct(["javax.swing.SpinnerListModel",P1])
 		return self
 
 	Func getList
@@ -12277,7 +12277,7 @@ Class SpinnerNumberModel from AbstractSpinnerModel
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.swing.SpinnerNumberModel",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.swing.SpinnerNumberModel",P1,P2,P3,P4])
 		return self
 
 	Func getMaximum
@@ -12483,7 +12483,7 @@ Class SpringLayoutConstraints from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.SpringLayout$Constraints",P1])[2])
+		jvConstruct(["javax.swing.SpringLayout$Constraints",P1])
 		return self
 
 	Func getConstraint P1
@@ -12981,7 +12981,7 @@ Class SwingTimer from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.Timer",P1,P2])[2])
+		jvConstruct(["javax.swing.Timer",P1,P2])
 		return self
 
 	Func addActionListener P1
@@ -13146,7 +13146,7 @@ Class TransferHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.TransferHandler",P1])[2])
+		jvConstruct(["javax.swing.TransferHandler",P1])
 		return self
 
 	Func canImport P1
@@ -13226,7 +13226,7 @@ Class TransferHandlerTransferSupport from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.TransferHandler$TransferSupport",P1,P2])[2])
+		jvConstruct(["javax.swing.TransferHandler$TransferSupport",P1,P2])
 		return self
 
 	Func getComponent
@@ -13304,7 +13304,7 @@ Class UIDefaults from Hashtable
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.UIDefaults",P1])[2])
+		jvConstruct(["javax.swing.UIDefaults",P1])
 		return self
 
 	Func addPropertyChangeListener P1
@@ -13440,7 +13440,7 @@ Class UIDefaultsLazyInputMap from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.UIDefaults$LazyInputMap",P1])[2])
+		jvConstruct(["javax.swing.UIDefaults$LazyInputMap",P1])
 		return self
 
 	Func createValue P1
@@ -13465,7 +13465,7 @@ Class UIDefaultsProxyLazyValue from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.UIDefaults$ProxyLazyValue",P1])[2])
+		jvConstruct(["javax.swing.UIDefaults$ProxyLazyValue",P1])
 		return self
 
 	Func createValue P1
@@ -13601,7 +13601,7 @@ Class UIManagerLookAndFeelInfo from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.UIManager$LookAndFeelInfo",P1,P2])[2])
+		jvConstruct(["javax.swing.UIManager$LookAndFeelInfo",P1,P2])
 		return self
 
 	Func getClassName
@@ -13629,7 +13629,7 @@ Class UnsupportedLookAndFeelException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.UnsupportedLookAndFeelException",P1])[2])
+		jvConstruct(["javax.swing.UnsupportedLookAndFeelException",P1])
 		return self
 
 # javax.swing.ViewportLayout (class)

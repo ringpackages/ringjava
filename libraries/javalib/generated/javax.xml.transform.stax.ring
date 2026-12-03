@@ -31,7 +31,7 @@ Class StAXResult from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.transform.stax.StAXResult",P1])[2])
+		jvConstruct(["javax.xml.transform.stax.StAXResult",P1])
 		return self
 
 	Func getSystemId
@@ -76,7 +76,7 @@ Class StAXSource from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.transform.stax.StAXSource",P1])[2])
+		jvConstruct(["javax.xml.transform.stax.StAXSource",P1])
 		return self
 
 	Func getSystemId

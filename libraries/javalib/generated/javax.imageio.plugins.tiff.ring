@@ -69,7 +69,7 @@ Class TIFFTagSet from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.imageio.plugins.tiff.TIFFTagSet",P1])[2])
+		jvConstruct(["javax.imageio.plugins.tiff.TIFFTagSet",P1])
 		return self
 
 	Func getTag P1
@@ -1772,7 +1772,7 @@ Class TIFFDirectory from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.imageio.plugins.tiff.TIFFDirectory",P1,P2])[2])
+		jvConstruct(["javax.imageio.plugins.tiff.TIFFDirectory",P1,P2])
 		return self
 
 	Func addTagSet P1
@@ -1844,7 +1844,7 @@ Class TIFFField from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.imageio.plugins.tiff.TIFFField",P1,P2])[2])
+		jvConstruct(["javax.imageio.plugins.tiff.TIFFField",P1,P2])
 		return self
 
 	Func clone
@@ -2014,7 +2014,7 @@ Class TIFFTag from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.imageio.plugins.tiff.TIFFTag",P1,P2,P3])[2])
+		jvConstruct(["javax.imageio.plugins.tiff.TIFFTag",P1,P2,P3])
 		return self
 
 	Func getCount

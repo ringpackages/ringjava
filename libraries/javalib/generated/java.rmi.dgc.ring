@@ -60,7 +60,7 @@ Class Lease from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.rmi.dgc.Lease",P1,P2])[2])
+		jvConstruct(["java.rmi.dgc.Lease",P1,P2])
 		return self
 
 	Func getValue

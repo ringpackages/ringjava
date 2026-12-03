@@ -211,7 +211,7 @@ Class FileSystemException from IOException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.nio.file.FileSystemException",P1])[2])
+		jvConstruct(["java.nio.file.FileSystemException",P1])
 		return self
 
 	Func getFile
@@ -242,7 +242,7 @@ Class AccessDeniedException from FileSystemException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.nio.file.AccessDeniedException",P1])[2])
+		jvConstruct(["java.nio.file.AccessDeniedException",P1])
 		return self
 
 # java.nio.file.AccessMode (enum)
@@ -303,7 +303,7 @@ Class AtomicMoveNotSupportedException from FileSystemException
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.nio.file.AtomicMoveNotSupportedException",P1,P2,P3])[2])
+		jvConstruct(["java.nio.file.AtomicMoveNotSupportedException",P1,P2,P3])
 		return self
 
 # java.nio.file.ClosedDirectoryStreamException (class)
@@ -409,7 +409,7 @@ Class DirectoryIteratorException from ConcurrentModificationException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.nio.file.DirectoryIteratorException",P1])[2])
+		jvConstruct(["java.nio.file.DirectoryIteratorException",P1])
 		return self
 
 # java.nio.file.DirectoryNotEmptyException (class)
@@ -431,7 +431,7 @@ Class DirectoryNotEmptyException from FileSystemException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.nio.file.DirectoryNotEmptyException",P1])[2])
+		jvConstruct(["java.nio.file.DirectoryNotEmptyException",P1])
 		return self
 
 # java.nio.file.DirectoryStream (interface)
@@ -512,7 +512,7 @@ Class FileAlreadyExistsException from FileSystemException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.nio.file.FileAlreadyExistsException",P1])[2])
+		jvConstruct(["java.nio.file.FileAlreadyExistsException",P1])
 		return self
 
 # java.nio.file.FileStore (abstract)
@@ -643,7 +643,7 @@ Class FileSystemAlreadyExistsException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.nio.file.FileSystemAlreadyExistsException",P1])[2])
+		jvConstruct(["java.nio.file.FileSystemAlreadyExistsException",P1])
 		return self
 
 # java.nio.file.FileSystemLoopException (class)
@@ -665,7 +665,7 @@ Class FileSystemLoopException from FileSystemException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.nio.file.FileSystemLoopException",P1])[2])
+		jvConstruct(["java.nio.file.FileSystemLoopException",P1])
 		return self
 
 # java.nio.file.FileSystemNotFoundException (class)
@@ -687,7 +687,7 @@ Class FileSystemNotFoundException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.nio.file.FileSystemNotFoundException",P1])[2])
+		jvConstruct(["java.nio.file.FileSystemNotFoundException",P1])
 		return self
 
 # java.nio.file.FileSystems (class)
@@ -1024,7 +1024,7 @@ Class InvalidPathException from IllegalArgumentException
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.nio.file.InvalidPathException",P1,P2])[2])
+		jvConstruct(["java.nio.file.InvalidPathException",P1,P2])
 		return self
 
 	Func getIndex
@@ -1086,7 +1086,7 @@ Class LinkPermission from BasicPermission
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.nio.file.LinkPermission",P1])[2])
+		jvConstruct(["java.nio.file.LinkPermission",P1])
 		return self
 
 # java.nio.file.NoSuchFileException (class)
@@ -1108,7 +1108,7 @@ Class NoSuchFileException from FileSystemException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.nio.file.NoSuchFileException",P1])[2])
+		jvConstruct(["java.nio.file.NoSuchFileException",P1])
 		return self
 
 # java.nio.file.NotDirectoryException (class)
@@ -1130,7 +1130,7 @@ Class NotDirectoryException from FileSystemException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.nio.file.NotDirectoryException",P1])[2])
+		jvConstruct(["java.nio.file.NotDirectoryException",P1])
 		return self
 
 # java.nio.file.NotLinkException (class)
@@ -1152,7 +1152,7 @@ Class NotLinkException from FileSystemException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.nio.file.NotLinkException",P1])[2])
+		jvConstruct(["java.nio.file.NotLinkException",P1])
 		return self
 
 # java.nio.file.OpenOption (interface)
@@ -1343,7 +1343,7 @@ Class ProviderMismatchException from IllegalArgumentException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.nio.file.ProviderMismatchException",P1])[2])
+		jvConstruct(["java.nio.file.ProviderMismatchException",P1])
 		return self
 
 # java.nio.file.ProviderNotFoundException (class)
@@ -1365,7 +1365,7 @@ Class ProviderNotFoundException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.nio.file.ProviderNotFoundException",P1])[2])
+		jvConstruct(["java.nio.file.ProviderNotFoundException",P1])
 		return self
 
 # java.nio.file.ReadOnlyFileSystemException (class)

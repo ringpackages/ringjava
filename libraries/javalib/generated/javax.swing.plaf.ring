@@ -240,7 +240,7 @@ Class BorderUIResource from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.BorderUIResource",P1])[2])
+		jvConstruct(["javax.swing.plaf.BorderUIResource",P1])
 		return self
 
 	Func getBlackLineBorderUIResource
@@ -284,7 +284,7 @@ Class BorderUIResourceEtchedBorderUIResource from EtchedBorder
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.BorderUIResource$EtchedBorderUIResource",P1])[2])
+		jvConstruct(["javax.swing.plaf.BorderUIResource$EtchedBorderUIResource",P1])
 		return self
 
 # javax.swing.plaf.BorderUIResource$BevelBorderUIResource (class)
@@ -306,7 +306,7 @@ Class BorderUIResourceBevelBorderUIResource from BevelBorder
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.BorderUIResource$BevelBorderUIResource",P1])[2])
+		jvConstruct(["javax.swing.plaf.BorderUIResource$BevelBorderUIResource",P1])
 		return self
 
 # javax.swing.plaf.BorderUIResource$LineBorderUIResource (class)
@@ -328,7 +328,7 @@ Class BorderUIResourceLineBorderUIResource from LineBorder
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.BorderUIResource$LineBorderUIResource",P1])[2])
+		jvConstruct(["javax.swing.plaf.BorderUIResource$LineBorderUIResource",P1])
 		return self
 
 # javax.swing.plaf.BorderUIResource$TitledBorderUIResource (class)
@@ -350,7 +350,7 @@ Class BorderUIResourceTitledBorderUIResource from TitledBorder
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.BorderUIResource$TitledBorderUIResource",P1])[2])
+		jvConstruct(["javax.swing.plaf.BorderUIResource$TitledBorderUIResource",P1])
 		return self
 
 # javax.swing.plaf.BorderUIResource$MatteBorderUIResource (class)
@@ -372,7 +372,7 @@ Class BorderUIResourceMatteBorderUIResource from MatteBorder
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.BorderUIResource$MatteBorderUIResource",P1])[2])
+		jvConstruct(["javax.swing.plaf.BorderUIResource$MatteBorderUIResource",P1])
 		return self
 
 # javax.swing.plaf.BorderUIResource$EmptyBorderUIResource (class)
@@ -394,7 +394,7 @@ Class BorderUIResourceEmptyBorderUIResource from EmptyBorder
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.BorderUIResource$EmptyBorderUIResource",P1])[2])
+		jvConstruct(["javax.swing.plaf.BorderUIResource$EmptyBorderUIResource",P1])
 		return self
 
 # javax.swing.plaf.BorderUIResource$CompoundBorderUIResource (class)
@@ -416,7 +416,7 @@ Class BorderUIResourceCompoundBorderUIResource from CompoundBorder
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.plaf.BorderUIResource$CompoundBorderUIResource",P1,P2])[2])
+		jvConstruct(["javax.swing.plaf.BorderUIResource$CompoundBorderUIResource",P1,P2])
 		return self
 
 # javax.swing.plaf.ComponentUI (abstract)
@@ -544,7 +544,7 @@ Class ColorUIResource from Color
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.ColorUIResource",P1])[2])
+		jvConstruct(["javax.swing.plaf.ColorUIResource",P1])
 		return self
 
 # javax.swing.plaf.ComboBoxUI (abstract)
@@ -597,7 +597,7 @@ Class ComponentInputMapUIResource from ComponentInputMap
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.ComponentInputMapUIResource",P1])[2])
+		jvConstruct(["javax.swing.plaf.ComponentInputMapUIResource",P1])
 		return self
 
 # javax.swing.plaf.DesktopIconUI (abstract)
@@ -661,7 +661,7 @@ Class DimensionUIResource from Dimension
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.plaf.DimensionUIResource",P1,P2])[2])
+		jvConstruct(["javax.swing.plaf.DimensionUIResource",P1,P2])
 		return self
 
 # javax.swing.plaf.FileChooserUI (abstract)
@@ -727,7 +727,7 @@ Class FontUIResource from Font
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.FontUIResource",P1])[2])
+		jvConstruct(["javax.swing.plaf.FontUIResource",P1])
 		return self
 
 # javax.swing.plaf.IconUIResource (class)
@@ -749,7 +749,7 @@ Class IconUIResource from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.IconUIResource",P1])[2])
+		jvConstruct(["javax.swing.plaf.IconUIResource",P1])
 		return self
 
 	Func getIconHeight
@@ -802,7 +802,7 @@ Class InsetsUIResource from Insets
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.swing.plaf.InsetsUIResource",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.swing.plaf.InsetsUIResource",P1,P2,P3,P4])
 		return self
 
 # javax.swing.plaf.InternalFrameUI (abstract)

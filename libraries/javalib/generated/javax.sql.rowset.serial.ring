@@ -61,7 +61,7 @@ Class SQLInputImpl from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.sql.rowset.serial.SQLInputImpl",P1,P2])[2])
+		jvConstruct(["javax.sql.rowset.serial.SQLInputImpl",P1,P2])
 		return self
 
 	Func readArray
@@ -164,7 +164,7 @@ Class SQLOutputImpl from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.sql.rowset.serial.SQLOutputImpl",P1,P2])[2])
+		jvConstruct(["javax.sql.rowset.serial.SQLOutputImpl",P1,P2])
 		return self
 
 	Func writeArray P1
@@ -294,7 +294,7 @@ Class SerialArray from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.sql.rowset.serial.SerialArray",P1])[2])
+		jvConstruct(["javax.sql.rowset.serial.SerialArray",P1])
 		return self
 
 	Func clone
@@ -335,7 +335,7 @@ Class SerialBlob from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.sql.rowset.serial.SerialBlob",P1])[2])
+		jvConstruct(["javax.sql.rowset.serial.SerialBlob",P1])
 		return self
 
 	Func clone
@@ -386,7 +386,7 @@ Class SerialClob from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.sql.rowset.serial.SerialClob",P1])[2])
+		jvConstruct(["javax.sql.rowset.serial.SerialClob",P1])
 		return self
 
 	Func clone
@@ -443,7 +443,7 @@ Class SerialDatalink from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.sql.rowset.serial.SerialDatalink",P1])[2])
+		jvConstruct(["javax.sql.rowset.serial.SerialDatalink",P1])
 		return self
 
 	Func clone
@@ -471,7 +471,7 @@ Class SerialException from SQLException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.sql.rowset.serial.SerialException",P1])[2])
+		jvConstruct(["javax.sql.rowset.serial.SerialException",P1])
 		return self
 
 # javax.sql.rowset.serial.SerialJavaObject (class)
@@ -493,7 +493,7 @@ Class SerialJavaObject from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.sql.rowset.serial.SerialJavaObject",P1])[2])
+		jvConstruct(["javax.sql.rowset.serial.SerialJavaObject",P1])
 		return self
 
 	Func clone
@@ -524,7 +524,7 @@ Class SerialRef from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.sql.rowset.serial.SerialRef",P1])[2])
+		jvConstruct(["javax.sql.rowset.serial.SerialRef",P1])
 		return self
 
 	Func clone
@@ -559,7 +559,7 @@ Class SerialStruct from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.sql.rowset.serial.SerialStruct",P1,P2])[2])
+		jvConstruct(["javax.sql.rowset.serial.SerialStruct",P1,P2])
 		return self
 
 	Func clone

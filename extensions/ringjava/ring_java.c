@@ -655,7 +655,12 @@ static unsigned char *jv_invoke ( const unsigned char *pRequest, int nSize, int 
 		char cTicket[40] ;
 		jsize nT ;
 		aResp = (jbyteArray) (*g_pEnv)->CallStaticObjectMethod(g_pEnv,g_oBridge,g_oInvokeGui,aReq);
+		cTicket[0] = 0 ;
 		if ( aResp && ! (*g_pEnv)->ExceptionCheck(g_pEnv) ) {
+			/* a ticket ("p<id>"): the call runs on the event thread. Any other answer is the result itself (the call ran here: it can not touch a window) */
+			nT = (*g_pEnv)->GetArrayLength(g_pEnv,aResp);
+			if ( nT > 0 ) { (*g_pEnv)->GetByteArrayRegion(g_pEnv,aResp,0,1,(jbyte *) cTicket); }
+			if ( cTicket[0] != 'p' ) { goto answered ; }
 			nT = (*g_pEnv)->GetArrayLength(g_pEnv,aResp);
 			if ( nT > 39 ) { nT = 39 ; }
 			(*g_pEnv)->GetByteArrayRegion(g_pEnv,aResp,0,nT,(jbyte *) cTicket);
@@ -668,6 +673,7 @@ static unsigned char *jv_invoke ( const unsigned char *pRequest, int nSize, int 
 				if ( aResp || (*g_pEnv)->ExceptionCheck(g_pEnv) ) { jv_serve(0); break ; }
 			}
 		}
+		answered: ;
 	} else {
 		aResp = (jbyteArray) (*g_pEnv)->CallStaticObjectMethod(g_pEnv,g_oBridge,g_oInvoke,aReq);
 	}
@@ -697,10 +703,55 @@ static int g_nPending = 0 ;
 static int g_nPendingCapacity = 0 ;
 #define JV_FLUSH_AT 64
 
+/* The default object of a class (new X without parentheses, and the object that new X(values) replaces) is not made at once: its number is chosen here, the
+   request that makes it travels in front of the next request, and the object that is dropped before that is never made at all. */
+#define JV_DEFER_MAX 256
+static double g_aDeferId[JV_DEFER_MAX] ;
+static char *g_aDeferClass[JV_DEFER_MAX] ;
+static int g_nDefer = 0 ;
+static double g_nNextLocal = 100000000000000.0 ;      /* 1e14: the numbers of Java are small, there is no clash (and it travels as a whole number: below 1e15) */
+static void jv_flushpending ( void ) ;
+
+/* the object of this number was not made yet: forget it (1), or it was made already (0) */
+static int jv_cancel ( double nHandle )
+{
+	int x, y ;
+	for ( x = g_nDefer - 1 ; x >= 0 ; x-- ) {
+		if ( g_aDeferId[x] == nHandle ) {
+			free(g_aDeferClass[x]);
+			for ( y = x ; y < g_nDefer - 1 ; y++ ) { g_aDeferId[y] = g_aDeferId[y + 1] ; g_aDeferClass[y] = g_aDeferClass[y + 1] ; }
+			g_nDefer-- ;
+			return 1 ;
+		}
+	}
+	return 0 ;
+}
+
+/* add the requests of the deferred objects to a request, as the first item: "number|class" lines */
+static int jv_addcreations ( JvBuf *b )
+{
+	JvBuf oData ;
+	int x, nOk ;
+	char cNumber[40] ;
+	if ( g_nDefer == 0 ) { return 1 ; }
+	jvbuf_init(&oData);
+	for ( x = 0 ; x < g_nDefer ; x++ ) {
+		sprintf(cNumber,"%.0f|",g_aDeferId[x]);
+		jvbuf_add(&oData,cNumber,strlen(cNumber));
+		jvbuf_add(&oData,g_aDeferClass[x],strlen(g_aDeferClass[x]));
+		jvbuf_add(&oData,"\n",1);
+		free(g_aDeferClass[x]);
+	}
+	g_nDefer = 0 ;
+	nOk = jvbuf_item(b,'D',oData.p ? oData.p : "",oData.nSize) ;
+	jvbuf_free(&oData);
+	return nOk ;
+}
+
 static void ringjava_freeguard ( void *pState, void *pPointer )
 {
 	JvGuard *pGuard = (JvGuard *) pPointer ;
-	if ( pGuard->nHandle > 0 ) {
+	if ( pGuard->nHandle > 0 && ! jv_cancel(pGuard->nHandle) ) {
 		if ( g_nPending == g_nPendingCapacity ) {
 			int nCapacity = g_nPendingCapacity ? g_nPendingCapacity * 2 : 256 ;
 			double *pNew = (double *) realloc(g_aPending,nCapacity * sizeof(double));
@@ -717,8 +768,9 @@ static void jv_flushpending ( void )
 	JvBuf oReq ;
 	unsigned char *pOut ;
 	int nOutSize = 0, x ;
-	if ( g_nPending == 0 || ! g_nStarted ) { return ; }
+	if ( ( g_nPending == 0 && g_nDefer == 0 ) || ! g_nStarted ) { return ; }
 	jvbuf_init(&oReq);
+	jv_addcreations(&oReq);
 	jvbuf_item(&oReq,'s',"release",7);
 	for ( x = 0 ; x < g_nPending ; x++ ) { jvbuf_number(&oReq,g_aPending[x]); }
 	g_nPending = 0 ;
@@ -967,6 +1019,7 @@ RING_FUNC(ring_java_do)
 	g_pVM = pPointer ;
 	if ( g_nPending >= JV_FLUSH_AT ) { jv_flushpending(); }
 	jvbuf_init(&oReq);
+	if ( ! jv_addcreations(&oReq) ) { jvbuf_free(&oReq); RING_API_ERROR(RING_OOM); return ; }
 	nPacked = jvbuf_item(&oReq,'s',RING_API_GETSTRING(1),(size_t) RING_API_GETSTRINGSIZE(1)) ;
 	if ( nPacked ) { nPacked = jv_packitems(&oReq,RING_API_GETLIST(2)) ; }
 	if ( nPacked == 0 ) { jvbuf_free(&oReq); RING_API_ERROR(RING_OOM); return ; }
@@ -1035,6 +1088,43 @@ RING_FUNC(ring_java_unguard)
 	if ( ! RING_API_ISCPOINTER(1) ) { return ; }
 	pGuard = (JvGuard *) RING_API_GETCPOINTER(1,"java_guard");
 	if ( pGuard ) { pGuard->nHandle = 0 ; }
+}
+
+/* java_defer(cClass): the number of a Java object of the class that will be made with the next request (the object is its default one: new X without values) */
+RING_FUNC(ring_java_defer)
+{
+	char *pClass ;
+	if ( RING_API_PARACOUNT != 1 ) { RING_API_ERROR(RING_API_MISS1PARA); return ; }
+	if ( ! RING_API_ISSTRING(1) ) { RING_API_ERROR(RING_API_BADPARATYPE); return ; }
+	if ( g_nDefer >= JV_DEFER_MAX ) {
+		g_pVM = pPointer ;
+		if ( ! g_nStarted ) { if ( ! jv_start("",NULL,"") ) { RING_API_ERROR(g_cError); return ; } }
+		jv_flushpending();
+	}
+	pClass = (char *) malloc((size_t) RING_API_GETSTRINGSIZE(1) + 1);
+	if ( ! pClass ) { RING_API_ERROR(RING_OOM); return ; }
+	memcpy(pClass,RING_API_GETSTRING(1),(size_t) RING_API_GETSTRINGSIZE(1));
+	pClass[RING_API_GETSTRINGSIZE(1)] = 0 ;
+	g_nNextLocal += 1 ;
+	g_aDeferId[g_nDefer] = g_nNextLocal ;
+	g_aDeferClass[g_nDefer] = pClass ;
+	g_nDefer++ ;
+	RING_API_RETNUMBER(g_nNextLocal);
+}
+
+/* java_later(nHandle): the handle is released with the next group of handles (no request now) */
+RING_FUNC(ring_java_later)
+{
+	if ( RING_API_PARACOUNT != 1 ) { RING_API_ERROR(RING_API_MISS1PARA); return ; }
+	if ( ! RING_API_ISNUMBER(1) ) { RING_API_ERROR(RING_API_BADPARATYPE); return ; }
+	if ( RING_API_GETNUMBER(1) > 0 && ! jv_cancel(RING_API_GETNUMBER(1)) ) {
+		if ( g_nPending == g_nPendingCapacity ) {
+			int nCapacity = g_nPendingCapacity ? g_nPendingCapacity * 2 : 256 ;
+			double *pNew = (double *) realloc(g_aPending,nCapacity * sizeof(double));
+			if ( pNew ) { g_aPending = pNew ; g_nPendingCapacity = nCapacity ; }
+		}
+		if ( g_nPending < g_nPendingCapacity ) { g_aPending[g_nPending++] = RING_API_GETNUMBER(1) ; }
+	}
 }
 
 RING_FUNC(ring_java_pending)
@@ -1160,6 +1250,8 @@ RING_LIBINIT
 	RING_API_REGISTER("java_gui",ring_java_gui);
 	RING_API_REGISTER("java_guard",ring_java_guard);
 	RING_API_REGISTER("java_unguard",ring_java_unguard);
+	RING_API_REGISTER("java_later",ring_java_later);
+	RING_API_REGISTER("java_defer",ring_java_defer);
 	RING_API_REGISTER("java_pending",ring_java_pending);
 	RING_API_REGISTER("java_flush",ring_java_flush);
 	RING_API_REGISTER("java_pump",ring_java_pump);

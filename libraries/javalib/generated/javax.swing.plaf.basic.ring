@@ -632,7 +632,7 @@ Class BasicArrowButton from JButton
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicArrowButton",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicArrowButton",P1])
 		return self
 
 	Func getDirection
@@ -713,7 +713,7 @@ Class BasicBordersButtonBorder from AbstractBorder
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicBorders$ButtonBorder",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicBorders$ButtonBorder",P1,P2,P3,P4])
 		return self
 
 # javax.swing.plaf.basic.BasicBorders$MarginBorder (class)
@@ -756,7 +756,7 @@ Class BasicBordersRadioButtonBorder from BasicBordersButtonBorder
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicBorders$RadioButtonBorder",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicBorders$RadioButtonBorder",P1,P2,P3,P4])
 		return self
 
 # javax.swing.plaf.basic.BasicBorders$ToggleButtonBorder (class)
@@ -778,7 +778,7 @@ Class BasicBordersToggleButtonBorder from BasicBordersButtonBorder
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicBorders$ToggleButtonBorder",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicBorders$ToggleButtonBorder",P1,P2,P3,P4])
 		return self
 
 # javax.swing.plaf.basic.BasicBorders$MenuBarBorder (class)
@@ -800,7 +800,7 @@ Class BasicBordersMenuBarBorder from AbstractBorder
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicBorders$MenuBarBorder",P1,P2])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicBorders$MenuBarBorder",P1,P2])
 		return self
 
 # javax.swing.plaf.basic.BasicBorders$SplitPaneBorder (class)
@@ -822,7 +822,7 @@ Class BasicBordersSplitPaneBorder from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicBorders$SplitPaneBorder",P1,P2])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicBorders$SplitPaneBorder",P1,P2])
 		return self
 
 	Func getBorderInsets P1
@@ -854,7 +854,7 @@ Class BasicBordersFieldBorder from AbstractBorder
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicBorders$FieldBorder",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicBorders$FieldBorder",P1,P2,P3,P4])
 		return self
 
 # javax.swing.plaf.basic.BasicBorders$RolloverButtonBorder (class)
@@ -876,7 +876,7 @@ Class BasicBordersRolloverButtonBorder from BasicBordersButtonBorder
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicBorders$RolloverButtonBorder",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicBorders$RolloverButtonBorder",P1,P2,P3,P4])
 		return self
 
 # javax.swing.plaf.basic.BasicButtonListener (class)
@@ -898,7 +898,7 @@ Class BasicButtonListener from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicButtonListener",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicButtonListener",P1])
 		return self
 
 	Func focusGained P1
@@ -1135,7 +1135,7 @@ Class BasicColorChooserUIPropertyHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicColorChooserUI$PropertyHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicColorChooserUI$PropertyHandler",P1])
 		return self
 
 	Func propertyChange P1
@@ -1323,7 +1323,7 @@ Class BasicComboBoxUIComboBoxLayoutManager from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicComboBoxUI$ComboBoxLayoutManager",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicComboBoxUI$ComboBoxLayoutManager",P1])
 		return self
 
 	Func addLayoutComponent P1,P2
@@ -1363,7 +1363,7 @@ Class BasicComboBoxUIPropertyChangeHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicComboBoxUI$PropertyChangeHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicComboBoxUI$PropertyChangeHandler",P1])
 		return self
 
 	Func propertyChange P1
@@ -1389,7 +1389,7 @@ Class BasicComboBoxUIItemHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicComboBoxUI$ItemHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicComboBoxUI$ItemHandler",P1])
 		return self
 
 	Func itemStateChanged P1
@@ -1415,7 +1415,7 @@ Class BasicComboBoxUIListDataHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicComboBoxUI$ListDataHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicComboBoxUI$ListDataHandler",P1])
 		return self
 
 	Func contentsChanged P1
@@ -1449,7 +1449,7 @@ Class BasicComboBoxUIFocusHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicComboBoxUI$FocusHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicComboBoxUI$FocusHandler",P1])
 		return self
 
 	Func focusGained P1
@@ -1479,7 +1479,7 @@ Class BasicComboBoxUIKeyHandler from KeyAdapter
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicComboBoxUI$KeyHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicComboBoxUI$KeyHandler",P1])
 		return self
 
 # javax.swing.plaf.basic.BasicComboPopup (class)
@@ -1501,7 +1501,7 @@ Class BasicComboPopup from JPopupMenu
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicComboPopup",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicComboPopup",P1])
 		return self
 
 	Func getKeyListener
@@ -1539,7 +1539,7 @@ Class BasicComboPopupListDataHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicComboPopup$ListDataHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicComboPopup$ListDataHandler",P1])
 		return self
 
 	Func contentsChanged P1
@@ -1573,7 +1573,7 @@ Class BasicComboPopupInvocationKeyHandler from KeyAdapter
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicComboPopup$InvocationKeyHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicComboPopup$InvocationKeyHandler",P1])
 		return self
 
 # javax.swing.plaf.basic.BasicDesktopIconUI (class)
@@ -1623,7 +1623,7 @@ Class BasicDesktopIconUIMouseInputHandler from MouseInputAdapter
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicDesktopIconUI$MouseInputHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicDesktopIconUI$MouseInputHandler",P1])
 		return self
 
 	Func moveAndRepaint P1,P2,P3,P4,P5
@@ -1670,7 +1670,7 @@ Class BasicDirectoryModel from AbstractListModel
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicDirectoryModel",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicDirectoryModel",P1])
 		return self
 
 	Func addPropertyChangeListener P1
@@ -1787,7 +1787,7 @@ Class BasicFileChooserUI from FileChooserUI
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicFileChooserUI",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicFileChooserUI",P1])
 		return self
 
 	Func clearIconCache
@@ -2067,7 +2067,7 @@ Class BasicInternalFrameTitlePane from JComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicInternalFrameTitlePane",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicInternalFrameTitlePane",P1])
 		return self
 
 	Func paintComponent P1
@@ -2093,7 +2093,7 @@ Class BasicInternalFrameTitlePaneMaximizeAction from AbstractAction
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicInternalFrameTitlePane$MaximizeAction",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicInternalFrameTitlePane$MaximizeAction",P1])
 		return self
 
 # javax.swing.plaf.basic.BasicInternalFrameTitlePane$IconifyAction (class)
@@ -2115,7 +2115,7 @@ Class BasicInternalFrameTitlePaneIconifyAction from AbstractAction
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicInternalFrameTitlePane$IconifyAction",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicInternalFrameTitlePane$IconifyAction",P1])
 		return self
 
 # javax.swing.plaf.basic.BasicInternalFrameTitlePane$CloseAction (class)
@@ -2137,7 +2137,7 @@ Class BasicInternalFrameTitlePaneCloseAction from AbstractAction
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicInternalFrameTitlePane$CloseAction",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicInternalFrameTitlePane$CloseAction",P1])
 		return self
 
 # javax.swing.plaf.basic.BasicInternalFrameTitlePane$RestoreAction (class)
@@ -2159,7 +2159,7 @@ Class BasicInternalFrameTitlePaneRestoreAction from AbstractAction
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicInternalFrameTitlePane$RestoreAction",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicInternalFrameTitlePane$RestoreAction",P1])
 		return self
 
 # javax.swing.plaf.basic.BasicInternalFrameTitlePane$MoveAction (class)
@@ -2181,7 +2181,7 @@ Class BasicInternalFrameTitlePaneMoveAction from AbstractAction
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicInternalFrameTitlePane$MoveAction",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicInternalFrameTitlePane$MoveAction",P1])
 		return self
 
 # javax.swing.plaf.basic.BasicInternalFrameTitlePane$SizeAction (class)
@@ -2203,7 +2203,7 @@ Class BasicInternalFrameTitlePaneSizeAction from AbstractAction
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicInternalFrameTitlePane$SizeAction",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicInternalFrameTitlePane$SizeAction",P1])
 		return self
 
 # javax.swing.plaf.basic.BasicInternalFrameTitlePane$SystemMenuBar (class)
@@ -2225,7 +2225,7 @@ Class BasicInternalFrameTitlePaneSystemMenuBar from JMenuBar
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicInternalFrameTitlePane$SystemMenuBar",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicInternalFrameTitlePane$SystemMenuBar",P1])
 		return self
 
 # javax.swing.plaf.basic.BasicInternalFrameTitlePane$TitlePaneLayout (class)
@@ -2247,7 +2247,7 @@ Class BasicInternalFrameTitlePaneTitlePaneLayout from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicInternalFrameTitlePane$TitlePaneLayout",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicInternalFrameTitlePane$TitlePaneLayout",P1])
 		return self
 
 	Func addLayoutComponent P1,P2
@@ -2287,7 +2287,7 @@ Class BasicInternalFrameTitlePanePropertyChangeHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicInternalFrameTitlePane$PropertyChangeHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicInternalFrameTitlePane$PropertyChangeHandler",P1])
 		return self
 
 	Func propertyChange P1
@@ -2313,7 +2313,7 @@ Class BasicInternalFrameUI from InternalFrameUI
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicInternalFrameUI",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicInternalFrameUI",P1])
 		return self
 
 	Func getEastPane
@@ -2366,7 +2366,7 @@ Class BasicInternalFrameUIInternalFrameLayout from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicInternalFrameUI$InternalFrameLayout",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicInternalFrameUI$InternalFrameLayout",P1])
 		return self
 
 	Func addLayoutComponent P1,P2
@@ -2406,7 +2406,7 @@ Class BasicInternalFrameUIInternalFramePropertyChangeListener from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicInternalFrameUI$InternalFramePropertyChangeListener",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicInternalFrameUI$InternalFramePropertyChangeListener",P1])
 		return self
 
 	Func propertyChange P1
@@ -2478,7 +2478,7 @@ Class BasicListUIPropertyChangeHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicListUI$PropertyChangeHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicListUI$PropertyChangeHandler",P1])
 		return self
 
 	Func propertyChange P1
@@ -2504,7 +2504,7 @@ Class BasicListUIListDataHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicListUI$ListDataHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicListUI$ListDataHandler",P1])
 		return self
 
 	Func contentsChanged P1
@@ -2538,7 +2538,7 @@ Class BasicListUIListSelectionHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicListUI$ListSelectionHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicListUI$ListSelectionHandler",P1])
 		return self
 
 	Func valueChanged P1
@@ -2564,7 +2564,7 @@ Class BasicListUIFocusHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicListUI$FocusHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicListUI$FocusHandler",P1])
 		return self
 
 	Func focusGained P1
@@ -2594,7 +2594,7 @@ Class BasicListUIMouseInputHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicListUI$MouseInputHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicListUI$MouseInputHandler",P1])
 		return self
 
 	Func mouseClicked P1
@@ -2711,7 +2711,7 @@ Class BasicMenuUIChangeHandler from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicMenuUI$ChangeHandler",P1,P2,P3])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicMenuUI$ChangeHandler",P1,P2,P3])
 		return self
 
 	Func stateChanged P1
@@ -2793,7 +2793,7 @@ Class BasicOptionPaneUIButtonAreaLayout from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicOptionPaneUI$ButtonAreaLayout",P1,P2])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicOptionPaneUI$ButtonAreaLayout",P1,P2])
 		return self
 
 	Func addLayoutComponent P1,P2
@@ -2854,7 +2854,7 @@ Class BasicOptionPaneUIButtonActionListener from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicOptionPaneUI$ButtonActionListener",P1,P2])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicOptionPaneUI$ButtonActionListener",P1,P2])
 		return self
 
 	Func actionPerformed P1
@@ -2880,7 +2880,7 @@ Class BasicOptionPaneUIPropertyChangeHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicOptionPaneUI$PropertyChangeHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicOptionPaneUI$PropertyChangeHandler",P1])
 		return self
 
 	Func propertyChange P1
@@ -3036,7 +3036,7 @@ Class BasicProgressBarUIChangeHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicProgressBarUI$ChangeHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicProgressBarUI$ChangeHandler",P1])
 		return self
 
 	Func stateChanged P1
@@ -3233,7 +3233,7 @@ Class BasicScrollBarUIPropertyChangeHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicScrollBarUI$PropertyChangeHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicScrollBarUI$PropertyChangeHandler",P1])
 		return self
 
 	Func propertyChange P1
@@ -3364,7 +3364,7 @@ Class BasicScrollPaneUIPropertyChangeHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicScrollPaneUI$PropertyChangeHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicScrollPaneUI$PropertyChangeHandler",P1])
 		return self
 
 	Func propertyChange P1
@@ -3390,7 +3390,7 @@ Class BasicScrollPaneUIVSBChangeListener from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicScrollPaneUI$VSBChangeListener",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicScrollPaneUI$VSBChangeListener",P1])
 		return self
 
 	Func stateChanged P1
@@ -3416,7 +3416,7 @@ Class BasicScrollPaneUIHSBChangeListener from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicScrollPaneUI$HSBChangeListener",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicScrollPaneUI$HSBChangeListener",P1])
 		return self
 
 	Func stateChanged P1
@@ -3442,7 +3442,7 @@ Class BasicScrollPaneUIViewportChangeHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicScrollPaneUI$ViewportChangeHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicScrollPaneUI$ViewportChangeHandler",P1])
 		return self
 
 	Func stateChanged P1
@@ -3472,7 +3472,7 @@ Class BasicSliderUI from SliderUI
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicSliderUI",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicSliderUI",P1])
 		return self
 
 	Func getMinimumHorizontalSize
@@ -3556,7 +3556,7 @@ Class BasicSliderUITrackListener from MouseInputAdapter
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicSliderUI$TrackListener",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicSliderUI$TrackListener",P1])
 		return self
 
 	Func shouldScroll P1
@@ -3581,7 +3581,7 @@ Class BasicSliderUIScrollListener from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicSliderUI$ScrollListener",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicSliderUI$ScrollListener",P1])
 		return self
 
 	Func actionPerformed P1
@@ -3615,7 +3615,7 @@ Class BasicSliderUIActionScroller from AbstractAction
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicSliderUI$ActionScroller",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicSliderUI$ActionScroller",P1,P2,P3,P4])
 		return self
 
 # javax.swing.plaf.basic.BasicSliderUI$FocusHandler (class)
@@ -3637,7 +3637,7 @@ Class BasicSliderUIFocusHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicSliderUI$FocusHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicSliderUI$FocusHandler",P1])
 		return self
 
 	Func focusGained P1
@@ -3667,7 +3667,7 @@ Class BasicSliderUIComponentHandler from ComponentAdapter
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicSliderUI$ComponentHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicSliderUI$ComponentHandler",P1])
 		return self
 
 # javax.swing.plaf.basic.BasicSliderUI$ChangeHandler (class)
@@ -3689,7 +3689,7 @@ Class BasicSliderUIChangeHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicSliderUI$ChangeHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicSliderUI$ChangeHandler",P1])
 		return self
 
 	Func stateChanged P1
@@ -3715,7 +3715,7 @@ Class BasicSliderUIPropertyChangeHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicSliderUI$PropertyChangeHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicSliderUI$PropertyChangeHandler",P1])
 		return self
 
 	Func propertyChange P1
@@ -3762,7 +3762,7 @@ Class BasicSplitPaneDivider from Container
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicSplitPaneDivider",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicSplitPaneDivider",P1])
 		return self
 
 	Func getBasicSplitPaneUI
@@ -3925,7 +3925,7 @@ Class BasicSplitPaneUIKeyboardUpLeftHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicSplitPaneUI$KeyboardUpLeftHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicSplitPaneUI$KeyboardUpLeftHandler",P1])
 		return self
 
 	Func actionPerformed P1
@@ -3951,7 +3951,7 @@ Class BasicSplitPaneUIKeyboardDownRightHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicSplitPaneUI$KeyboardDownRightHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicSplitPaneUI$KeyboardDownRightHandler",P1])
 		return self
 
 	Func actionPerformed P1
@@ -3977,7 +3977,7 @@ Class BasicSplitPaneUIKeyboardHomeHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicSplitPaneUI$KeyboardHomeHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicSplitPaneUI$KeyboardHomeHandler",P1])
 		return self
 
 	Func actionPerformed P1
@@ -4003,7 +4003,7 @@ Class BasicSplitPaneUIKeyboardEndHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicSplitPaneUI$KeyboardEndHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicSplitPaneUI$KeyboardEndHandler",P1])
 		return self
 
 	Func actionPerformed P1
@@ -4029,7 +4029,7 @@ Class BasicSplitPaneUIKeyboardResizeToggleHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicSplitPaneUI$KeyboardResizeToggleHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicSplitPaneUI$KeyboardResizeToggleHandler",P1])
 		return self
 
 	Func actionPerformed P1
@@ -4055,7 +4055,7 @@ Class BasicSplitPaneUIBasicVerticalLayoutManager from BasicSplitPaneUIBasicHoriz
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicSplitPaneUI$BasicVerticalLayoutManager",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicSplitPaneUI$BasicVerticalLayoutManager",P1])
 		return self
 
 # javax.swing.plaf.basic.BasicSplitPaneUI$FocusHandler (class)
@@ -4077,7 +4077,7 @@ Class BasicSplitPaneUIFocusHandler from FocusAdapter
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicSplitPaneUI$FocusHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicSplitPaneUI$FocusHandler",P1])
 		return self
 
 # javax.swing.plaf.basic.BasicSplitPaneUI$PropertyHandler (class)
@@ -4099,7 +4099,7 @@ Class BasicSplitPaneUIPropertyHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicSplitPaneUI$PropertyHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicSplitPaneUI$PropertyHandler",P1])
 		return self
 
 	Func propertyChange P1
@@ -4222,7 +4222,7 @@ Class BasicTabbedPaneUITabbedPaneLayout from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTabbedPaneUI$TabbedPaneLayout",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicTabbedPaneUI$TabbedPaneLayout",P1])
 		return self
 
 	Func addLayoutComponent P1,P2
@@ -4266,7 +4266,7 @@ Class BasicTabbedPaneUIFocusHandler from FocusAdapter
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTabbedPaneUI$FocusHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicTabbedPaneUI$FocusHandler",P1])
 		return self
 
 # javax.swing.plaf.basic.BasicTabbedPaneUI$MouseHandler (class)
@@ -4288,7 +4288,7 @@ Class BasicTabbedPaneUIMouseHandler from MouseAdapter
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTabbedPaneUI$MouseHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicTabbedPaneUI$MouseHandler",P1])
 		return self
 
 # javax.swing.plaf.basic.BasicTabbedPaneUI$TabSelectionHandler (class)
@@ -4310,7 +4310,7 @@ Class BasicTabbedPaneUITabSelectionHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTabbedPaneUI$TabSelectionHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicTabbedPaneUI$TabSelectionHandler",P1])
 		return self
 
 	Func stateChanged P1
@@ -4336,7 +4336,7 @@ Class BasicTabbedPaneUIPropertyChangeHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTabbedPaneUI$PropertyChangeHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicTabbedPaneUI$PropertyChangeHandler",P1])
 		return self
 
 	Func propertyChange P1
@@ -4383,7 +4383,7 @@ Class BasicTableHeaderUIMouseInputHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTableHeaderUI$MouseInputHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicTableHeaderUI$MouseInputHandler",P1])
 		return self
 
 	Func mouseClicked P1
@@ -4454,7 +4454,7 @@ Class BasicTableUIMouseInputHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTableUI$MouseInputHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicTableUI$MouseInputHandler",P1])
 		return self
 
 	Func mouseClicked P1
@@ -4504,7 +4504,7 @@ Class BasicTableUIFocusHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTableUI$FocusHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicTableUI$FocusHandler",P1])
 		return self
 
 	Func focusGained P1
@@ -4534,7 +4534,7 @@ Class BasicTableUIKeyHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTableUI$KeyHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicTableUI$KeyHandler",P1])
 		return self
 
 	Func keyPressed P1
@@ -4809,7 +4809,7 @@ Class BasicToolBarUIDockingListener from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicToolBarUI$DockingListener",P1,P2])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicToolBarUI$DockingListener",P1,P2])
 		return self
 
 	Func mouseClicked P1
@@ -4939,7 +4939,7 @@ Class BasicTreeUINodeDimensionsHandler from AbstractLayoutCacheNodeDimensions
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTreeUI$NodeDimensionsHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicTreeUI$NodeDimensionsHandler",P1])
 		return self
 
 # javax.swing.plaf.basic.BasicTreeUI$ComponentHandler (class)
@@ -4961,7 +4961,7 @@ Class BasicTreeUIComponentHandler from ComponentAdapter
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTreeUI$ComponentHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicTreeUI$ComponentHandler",P1])
 		return self
 
 	Func actionPerformed P1
@@ -4987,7 +4987,7 @@ Class BasicTreeUIMouseInputHandler from Object
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTreeUI$MouseInputHandler",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicTreeUI$MouseInputHandler",P1,P2,P3,P4])
 		return self
 
 	Func mouseClicked P1
@@ -5037,7 +5037,7 @@ Class BasicTreeUITreeCancelEditingAction from AbstractAction
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTreeUI$TreeCancelEditingAction",P1,P2])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicTreeUI$TreeCancelEditingAction",P1,P2])
 		return self
 
 # javax.swing.plaf.basic.BasicTreeUI$TreeToggleAction (class)
@@ -5059,7 +5059,7 @@ Class BasicTreeUITreeToggleAction from AbstractAction
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTreeUI$TreeToggleAction",P1,P2])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicTreeUI$TreeToggleAction",P1,P2])
 		return self
 
 # javax.swing.plaf.basic.BasicTreeUI$TreeHomeAction (class)
@@ -5081,7 +5081,7 @@ Class BasicTreeUITreeHomeAction from AbstractAction
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTreeUI$TreeHomeAction",P1,P2,P3])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicTreeUI$TreeHomeAction",P1,P2,P3])
 		return self
 
 # javax.swing.plaf.basic.BasicTreeUI$TreeIncrementAction (class)
@@ -5103,7 +5103,7 @@ Class BasicTreeUITreeIncrementAction from AbstractAction
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTreeUI$TreeIncrementAction",P1,P2,P3])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicTreeUI$TreeIncrementAction",P1,P2,P3])
 		return self
 
 # javax.swing.plaf.basic.BasicTreeUI$TreePageAction (class)
@@ -5125,7 +5125,7 @@ Class BasicTreeUITreePageAction from AbstractAction
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTreeUI$TreePageAction",P1,P2,P3])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicTreeUI$TreePageAction",P1,P2,P3])
 		return self
 
 # javax.swing.plaf.basic.BasicTreeUI$TreeTraverseAction (class)
@@ -5147,7 +5147,7 @@ Class BasicTreeUITreeTraverseAction from AbstractAction
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTreeUI$TreeTraverseAction",P1,P2,P3])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicTreeUI$TreeTraverseAction",P1,P2,P3])
 		return self
 
 # javax.swing.plaf.basic.BasicTreeUI$SelectionModelPropertyChangeHandler (class)
@@ -5169,7 +5169,7 @@ Class BasicTreeUISelectionModelPropertyChangeHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTreeUI$SelectionModelPropertyChangeHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicTreeUI$SelectionModelPropertyChangeHandler",P1])
 		return self
 
 	Func propertyChange P1
@@ -5195,7 +5195,7 @@ Class BasicTreeUIPropertyChangeHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTreeUI$PropertyChangeHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicTreeUI$PropertyChangeHandler",P1])
 		return self
 
 	Func propertyChange P1
@@ -5221,7 +5221,7 @@ Class BasicTreeUIMouseHandler from MouseAdapter
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTreeUI$MouseHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicTreeUI$MouseHandler",P1])
 		return self
 
 # javax.swing.plaf.basic.BasicTreeUI$FocusHandler (class)
@@ -5243,7 +5243,7 @@ Class BasicTreeUIFocusHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTreeUI$FocusHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicTreeUI$FocusHandler",P1])
 		return self
 
 	Func focusGained P1
@@ -5273,7 +5273,7 @@ Class BasicTreeUIKeyHandler from KeyAdapter
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTreeUI$KeyHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicTreeUI$KeyHandler",P1])
 		return self
 
 # javax.swing.plaf.basic.BasicTreeUI$CellEditorHandler (class)
@@ -5295,7 +5295,7 @@ Class BasicTreeUICellEditorHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTreeUI$CellEditorHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicTreeUI$CellEditorHandler",P1])
 		return self
 
 	Func editingCanceled P1
@@ -5325,7 +5325,7 @@ Class BasicTreeUITreeSelectionHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTreeUI$TreeSelectionHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicTreeUI$TreeSelectionHandler",P1])
 		return self
 
 	Func valueChanged P1
@@ -5351,7 +5351,7 @@ Class BasicTreeUITreeModelHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTreeUI$TreeModelHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicTreeUI$TreeModelHandler",P1])
 		return self
 
 	Func treeNodesChanged P1
@@ -5389,7 +5389,7 @@ Class BasicTreeUITreeExpansionHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTreeUI$TreeExpansionHandler",P1])[2])
+		jvConstruct(["javax.swing.plaf.basic.BasicTreeUI$TreeExpansionHandler",P1])
 		return self
 
 	Func treeCollapsed P1
@@ -5488,6 +5488,6 @@ Class DefaultMenuLayout from BoxLayout
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.plaf.basic.DefaultMenuLayout",P1,P2])[2])
+		jvConstruct(["javax.swing.plaf.basic.DefaultMenuLayout",P1,P2])
 		return self
 

@@ -44,7 +44,7 @@ Class SAXResult from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.transform.sax.SAXResult",P1])[2])
+		jvConstruct(["javax.xml.transform.sax.SAXResult",P1])
 		return self
 
 	Func getHandler
@@ -97,7 +97,7 @@ Class SAXSource from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.transform.sax.SAXSource",P1])[2])
+		jvConstruct(["javax.xml.transform.sax.SAXSource",P1])
 		return self
 
 	Func getInputSource

@@ -325,7 +325,7 @@ Class HttpTimeoutException from IOException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.net.http.HttpTimeoutException",P1])[2])
+		jvConstruct(["java.net.http.HttpTimeoutException",P1])
 		return self
 
 # java.net.http.HttpConnectTimeoutException (class)
@@ -347,7 +347,7 @@ Class HttpConnectTimeoutException from HttpTimeoutException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.net.http.HttpConnectTimeoutException",P1])[2])
+		jvConstruct(["java.net.http.HttpConnectTimeoutException",P1])
 		return self
 
 # java.net.http.HttpHeaders (class)
@@ -1019,7 +1019,7 @@ Class WebSocketHandshakeException from IOException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.net.http.WebSocketHandshakeException",P1])[2])
+		jvConstruct(["java.net.http.WebSocketHandshakeException",P1])
 		return self
 
 	Func getResponse

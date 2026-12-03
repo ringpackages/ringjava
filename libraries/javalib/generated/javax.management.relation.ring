@@ -130,7 +130,7 @@ Class RelationException from JMException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.relation.RelationException",P1])[2])
+		jvConstruct(["javax.management.relation.RelationException",P1])
 		return self
 
 # javax.management.relation.InvalidRelationIdException (class)
@@ -152,7 +152,7 @@ Class InvalidRelationIdException from RelationException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.relation.InvalidRelationIdException",P1])[2])
+		jvConstruct(["javax.management.relation.InvalidRelationIdException",P1])
 		return self
 
 # javax.management.relation.InvalidRelationServiceException (class)
@@ -174,7 +174,7 @@ Class InvalidRelationServiceException from RelationException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.relation.InvalidRelationServiceException",P1])[2])
+		jvConstruct(["javax.management.relation.InvalidRelationServiceException",P1])
 		return self
 
 # javax.management.relation.InvalidRelationTypeException (class)
@@ -196,7 +196,7 @@ Class InvalidRelationTypeException from RelationException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.relation.InvalidRelationTypeException",P1])[2])
+		jvConstruct(["javax.management.relation.InvalidRelationTypeException",P1])
 		return self
 
 # javax.management.relation.InvalidRoleInfoException (class)
@@ -218,7 +218,7 @@ Class InvalidRoleInfoException from RelationException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.relation.InvalidRoleInfoException",P1])[2])
+		jvConstruct(["javax.management.relation.InvalidRoleInfoException",P1])
 		return self
 
 # javax.management.relation.InvalidRoleValueException (class)
@@ -240,7 +240,7 @@ Class InvalidRoleValueException from RelationException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.relation.InvalidRoleValueException",P1])[2])
+		jvConstruct(["javax.management.relation.InvalidRoleValueException",P1])
 		return self
 
 # javax.management.relation.MBeanServerNotificationFilter (class)
@@ -364,7 +364,7 @@ Class RelationNotFoundException from RelationException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.relation.RelationNotFoundException",P1])[2])
+		jvConstruct(["javax.management.relation.RelationNotFoundException",P1])
 		return self
 
 # javax.management.relation.RelationNotification (class)
@@ -392,7 +392,7 @@ Class RelationNotification from Notification
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6,P7,P8,P9
-		jvReplace(java_do("new",["javax.management.relation.RelationNotification",P1,P2,P3,P4,P5,P6,P7,P8,P9])[2])
+		jvConstruct(["javax.management.relation.RelationNotification",P1,P2,P3,P4,P5,P6,P7,P8,P9])
 		return self
 
 	Func getMBeansToUnregister
@@ -453,7 +453,7 @@ Class RelationService from NotificationBroadcasterSupport
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.relation.RelationService",P1])[2])
+		jvConstruct(["javax.management.relation.RelationService",P1])
 		return self
 
 	Func addRelation P1
@@ -747,7 +747,7 @@ Class RelationServiceNotRegisteredException from RelationException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.relation.RelationServiceNotRegisteredException",P1])[2])
+		jvConstruct(["javax.management.relation.RelationServiceNotRegisteredException",P1])
 		return self
 
 # javax.management.relation.RelationSupport (class)
@@ -769,7 +769,7 @@ Class RelationSupport from Object
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.management.relation.RelationSupport",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.management.relation.RelationSupport",P1,P2,P3,P4])
 		return self
 
 	Func getAllRoles
@@ -947,7 +947,7 @@ Class RelationTypeNotFoundException from RelationException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.relation.RelationTypeNotFoundException",P1])[2])
+		jvConstruct(["javax.management.relation.RelationTypeNotFoundException",P1])
 		return self
 
 # javax.management.relation.RelationTypeSupport (class)
@@ -969,7 +969,7 @@ Class RelationTypeSupport from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.management.relation.RelationTypeSupport",P1,P2])[2])
+		jvConstruct(["javax.management.relation.RelationTypeSupport",P1,P2])
 		return self
 
 	Func getRelationTypeName
@@ -1000,7 +1000,7 @@ Class Role from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.management.relation.Role",P1,P2])[2])
+		jvConstruct(["javax.management.relation.Role",P1,P2])
 		return self
 
 	Func clone
@@ -1043,7 +1043,7 @@ Class RoleInfo from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.relation.RoleInfo",P1])[2])
+		jvConstruct(["javax.management.relation.RoleInfo",P1])
 		return self
 
 	Func checkMaxDegree P1
@@ -1095,7 +1095,7 @@ Class RoleInfoNotFoundException from RelationException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.relation.RoleInfoNotFoundException",P1])[2])
+		jvConstruct(["javax.management.relation.RoleInfoNotFoundException",P1])
 		return self
 
 # javax.management.relation.RoleList (class)
@@ -1117,7 +1117,7 @@ Class RoleList from ArrayList
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.relation.RoleList",P1])[2])
+		jvConstruct(["javax.management.relation.RoleList",P1])
 		return self
 
 	Func asList
@@ -1142,7 +1142,7 @@ Class RoleNotFoundException from RelationException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.relation.RoleNotFoundException",P1])[2])
+		jvConstruct(["javax.management.relation.RoleNotFoundException",P1])
 		return self
 
 # javax.management.relation.RoleResult (class)
@@ -1164,7 +1164,7 @@ Class RoleResult from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.management.relation.RoleResult",P1,P2])[2])
+		jvConstruct(["javax.management.relation.RoleResult",P1,P2])
 		return self
 
 	Func getRoles
@@ -1252,7 +1252,7 @@ Class RoleUnresolved from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.management.relation.RoleUnresolved",P1,P2,P3])[2])
+		jvConstruct(["javax.management.relation.RoleUnresolved",P1,P2,P3])
 		return self
 
 	Func clone
@@ -1298,7 +1298,7 @@ Class RoleUnresolvedList from ArrayList
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.relation.RoleUnresolvedList",P1])[2])
+		jvConstruct(["javax.management.relation.RoleUnresolvedList",P1])
 		return self
 
 	Func asList

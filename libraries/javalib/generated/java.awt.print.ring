@@ -289,7 +289,7 @@ Class PrinterException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.print.PrinterException",P1])[2])
+		jvConstruct(["java.awt.print.PrinterException",P1])
 		return self
 
 # java.awt.print.PrinterAbortException (class)
@@ -311,7 +311,7 @@ Class PrinterAbortException from PrinterException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.print.PrinterAbortException",P1])[2])
+		jvConstruct(["java.awt.print.PrinterAbortException",P1])
 		return self
 
 # java.awt.print.PrinterGraphics (interface)
@@ -357,7 +357,7 @@ Class PrinterIOException from PrinterException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.print.PrinterIOException",P1])[2])
+		jvConstruct(["java.awt.print.PrinterIOException",P1])
 		return self
 
 	Func getIOException

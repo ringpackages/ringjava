@@ -44,7 +44,7 @@ Class DatatypeConfigurationException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.datatype.DatatypeConfigurationException",P1])[2])
+		jvConstruct(["javax.xml.datatype.DatatypeConfigurationException",P1])
 		return self
 
 # javax.xml.datatype.DatatypeConstants (class)

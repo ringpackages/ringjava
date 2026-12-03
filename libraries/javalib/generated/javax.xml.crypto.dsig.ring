@@ -648,7 +648,7 @@ Class TransformException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.crypto.dsig.TransformException",P1])[2])
+		jvConstruct(["javax.xml.crypto.dsig.TransformException",P1])
 		return self
 
 # javax.xml.crypto.dsig.TransformService (abstract)
@@ -933,7 +933,7 @@ Class XMLSignatureException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.crypto.dsig.XMLSignatureException",P1])[2])
+		jvConstruct(["javax.xml.crypto.dsig.XMLSignatureException",P1])
 		return self
 
 # javax.xml.crypto.dsig.XMLSignatureFactory (abstract)

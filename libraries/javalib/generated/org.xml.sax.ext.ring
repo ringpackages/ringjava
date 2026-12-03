@@ -100,7 +100,7 @@ Class Attributes2Impl from AttributesImpl
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["org.xml.sax.ext.Attributes2Impl",P1])[2])
+		jvConstruct(["org.xml.sax.ext.Attributes2Impl",P1])
 		return self
 
 	Func isDeclared P1
@@ -359,7 +359,7 @@ Class Locator2Impl from LocatorImpl
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["org.xml.sax.ext.Locator2Impl",P1])[2])
+		jvConstruct(["org.xml.sax.ext.Locator2Impl",P1])
 		return self
 
 	Func getEncoding

@@ -285,7 +285,7 @@ Class CoderMalfunctionError from Error
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.nio.charset.CoderMalfunctionError",P1])[2])
+		jvConstruct(["java.nio.charset.CoderMalfunctionError",P1])
 		return self
 
 # java.nio.charset.CoderResult (class)
@@ -397,7 +397,7 @@ Class IllegalCharsetNameException from IllegalArgumentException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.nio.charset.IllegalCharsetNameException",P1])[2])
+		jvConstruct(["java.nio.charset.IllegalCharsetNameException",P1])
 		return self
 
 	Func getCharsetName
@@ -422,7 +422,7 @@ Class MalformedInputException from CharacterCodingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.nio.charset.MalformedInputException",P1])[2])
+		jvConstruct(["java.nio.charset.MalformedInputException",P1])
 		return self
 
 	Func getInputLength
@@ -504,7 +504,7 @@ Class UnmappableCharacterException from CharacterCodingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.nio.charset.UnmappableCharacterException",P1])[2])
+		jvConstruct(["java.nio.charset.UnmappableCharacterException",P1])
 		return self
 
 	Func getInputLength
@@ -529,7 +529,7 @@ Class UnsupportedCharsetException from IllegalArgumentException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.nio.charset.UnsupportedCharsetException",P1])[2])
+		jvConstruct(["java.nio.charset.UnsupportedCharsetException",P1])
 		return self
 
 	Func getCharsetName

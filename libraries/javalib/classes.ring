@@ -73,7 +73,7 @@ class JavaObject
 		ok
 		if islist(xParameters)
 			if java_isnamed(xParameters)
-				jvReplace(java_do("new",[cJavaClass,xParameters])[2])
+				jvConstruct([cJavaClass,xParameters])
 				return self
 			ok
 		but isstring(xParameters) and len(xParameters) = 0
@@ -81,7 +81,7 @@ class JavaObject
 		else
 			xParameters = [xParameters]
 		ok
-		jvReplace(java_do("new",jvJoin([cJavaClass],xParameters))[2])
+		jvConstruct(jvJoin([cJavaClass],xParameters))
 		return self
 
 	# The same as @New: oObject.construct([ 10 ])
@@ -113,10 +113,27 @@ class JavaObject
 	func jvReplace  nNewHandle
 		if nHandle != 0
 			java_unguard(oJavaGuard)
-			java_do("release",[nHandle])
+			java_later(nHandle)           # released with the next group of handles (no request now)
 		ok
 		nHandle = nNewHandle
 		oJavaGuard = java_guard(nHandle)
+
+	# Make the object with the constructor of the request ([class, values...]): the default object that the class body asked for is dropped first (when it was
+	# not made yet, it never is)
+	func jvConstruct  aRequest
+		if nHandle != 0
+			java_unguard(oJavaGuard)
+			java_later(nHandle)
+			nHandle = 0
+		ok
+		nHandle = java_do("new",aRequest)[2]
+		oJavaGuard = java_guard(nHandle)
+
+	# Take the handle of a Java object that was just returned: this is what makes a copy of a prototype object (see jWrap) the Ring object of it
+	# (the guard is made inside a method of the object: Ring does not free a guard that is assigned from outside)
+	func jvAttach  nNewHandle
+		nHandle = nNewHandle
+		oJavaGuard = java_guard(nNewHandle)
 
 # An object that came from Java and has no generated class: it owns its handle (a plain JavaObject, as in new JavaObject(nHandle),
 # is a reference that does not own it). The guard is made inside init: Ring does not free a guard that is assigned from outside the object.

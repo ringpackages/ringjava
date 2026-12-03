@@ -106,7 +106,7 @@ Class ChoiceCallback from Object
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.security.auth.callback.ChoiceCallback",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.security.auth.callback.ChoiceCallback",P1,P2,P3,P4])
 		return self
 
 	Func allowMultipleSelections
@@ -162,7 +162,7 @@ Class ConfirmationCallback from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.security.auth.callback.ConfirmationCallback",P1,P2,P3])[2])
+		jvConstruct(["javax.security.auth.callback.ConfirmationCallback",P1,P2,P3])
 		return self
 
 	Func getDefaultOption
@@ -267,7 +267,7 @@ Class NameCallback from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.auth.callback.NameCallback",P1])[2])
+		jvConstruct(["javax.security.auth.callback.NameCallback",P1])
 		return self
 
 	Func getDefaultName
@@ -302,7 +302,7 @@ Class PasswordCallback from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.security.auth.callback.PasswordCallback",P1,P2])[2])
+		jvConstruct(["javax.security.auth.callback.PasswordCallback",P1,P2])
 		return self
 
 	Func clearPassword
@@ -341,7 +341,7 @@ Class TextInputCallback from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.auth.callback.TextInputCallback",P1])[2])
+		jvConstruct(["javax.security.auth.callback.TextInputCallback",P1])
 		return self
 
 	Func getDefaultText
@@ -379,7 +379,7 @@ Class TextOutputCallback from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.security.auth.callback.TextOutputCallback",P1,P2])[2])
+		jvConstruct(["javax.security.auth.callback.TextOutputCallback",P1,P2])
 		return self
 
 	Func getMessage
@@ -416,7 +416,7 @@ Class UnsupportedCallbackException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.auth.callback.UnsupportedCallbackException",P1])[2])
+		jvConstruct(["javax.security.auth.callback.UnsupportedCallbackException",P1])
 		return self
 
 	Func getCallback

@@ -327,7 +327,7 @@ Class DateTimeParseException from DateTimeException
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.time.format.DateTimeParseException",P1,P2,P3])[2])
+		jvConstruct(["java.time.format.DateTimeParseException",P1,P2,P3])
 		return self
 
 	Func getErrorIndex

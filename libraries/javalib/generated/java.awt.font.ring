@@ -101,7 +101,7 @@ Class FontRenderContext from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.awt.font.FontRenderContext",P1,P2,P3])[2])
+		jvConstruct(["java.awt.font.FontRenderContext",P1,P2,P3])
 		return self
 
 	Func getAntiAliasingHint
@@ -157,7 +157,7 @@ Class GlyphJustificationInfo from Object
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6,P7,P8,P9
-		jvReplace(java_do("new",["java.awt.font.GlyphJustificationInfo",P1,P2,P3,P4,P5,P6,P7,P8,P9])[2])
+		jvConstruct(["java.awt.font.GlyphJustificationInfo",P1,P2,P3,P4,P5,P6,P7,P8,P9])
 		return self
 
 	Func GetPRIORITY_KASHIDA
@@ -223,7 +223,7 @@ Class GlyphMetrics from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.awt.font.GlyphMetrics",P1,P2,P3])[2])
+		jvConstruct(["java.awt.font.GlyphMetrics",P1,P2,P3])
 		return self
 
 	Func getAdvance
@@ -478,7 +478,7 @@ Class ImageGraphicAttribute from GraphicAttribute
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.font.ImageGraphicAttribute",P1,P2])[2])
+		jvConstruct(["java.awt.font.ImageGraphicAttribute",P1,P2])
 		return self
 
 # java.awt.font.LayoutPath (abstract)
@@ -528,7 +528,7 @@ Class LineBreakMeasurer from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.font.LineBreakMeasurer",P1,P2])[2])
+		jvConstruct(["java.awt.font.LineBreakMeasurer",P1,P2])
 		return self
 
 	Func deleteChar P1,P2
@@ -1192,7 +1192,7 @@ Class ShapeGraphicAttribute from GraphicAttribute
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.awt.font.ShapeGraphicAttribute",P1,P2,P3])[2])
+		jvConstruct(["java.awt.font.ShapeGraphicAttribute",P1,P2,P3])
 		return self
 
 	Func GetSTROKE
@@ -1526,7 +1526,7 @@ Class TextLayout from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.font.TextLayout",P1,P2])[2])
+		jvConstruct(["java.awt.font.TextLayout",P1,P2])
 		return self
 
 	Func draw P1,P2,P3
@@ -1664,7 +1664,7 @@ Class TextMeasurer from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.font.TextMeasurer",P1,P2])[2])
+		jvConstruct(["java.awt.font.TextMeasurer",P1,P2])
 		return self
 
 	Func deleteChar P1,P2
@@ -1704,7 +1704,7 @@ Class TransformAttribute from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.font.TransformAttribute",P1])[2])
+		jvConstruct(["java.awt.font.TransformAttribute",P1])
 		return self
 
 	Func getTransform

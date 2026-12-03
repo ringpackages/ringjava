@@ -181,7 +181,7 @@ Class FilerException from IOException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.annotation.processing.FilerException",P1])[2])
+		jvConstruct(["javax.annotation.processing.FilerException",P1])
 		return self
 
 # javax.annotation.processing.Messager (interface)

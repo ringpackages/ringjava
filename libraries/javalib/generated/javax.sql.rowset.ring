@@ -3592,7 +3592,7 @@ Class RowSetWarning from SQLException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.sql.rowset.RowSetWarning",P1])[2])
+		jvConstruct(["javax.sql.rowset.RowSetWarning",P1])
 		return self
 
 	Func getNextWarning

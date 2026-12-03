@@ -136,7 +136,7 @@ Class SchemaFactoryConfigurationError from Error
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.validation.SchemaFactoryConfigurationError",P1])[2])
+		jvConstruct(["javax.xml.validation.SchemaFactoryConfigurationError",P1])
 		return self
 
 # javax.xml.validation.SchemaFactoryLoader (abstract)

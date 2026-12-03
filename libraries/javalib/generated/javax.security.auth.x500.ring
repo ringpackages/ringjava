@@ -31,7 +31,7 @@ Class X500Principal from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.auth.x500.X500Principal",P1])[2])
+		jvConstruct(["javax.security.auth.x500.X500Principal",P1])
 		return self
 
 	Func getEncoded
@@ -71,7 +71,7 @@ Class X500PrivateCredential from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.security.auth.x500.X500PrivateCredential",P1,P2])[2])
+		jvConstruct(["javax.security.auth.x500.X500PrivateCredential",P1,P2])
 		return self
 
 	Func destroy

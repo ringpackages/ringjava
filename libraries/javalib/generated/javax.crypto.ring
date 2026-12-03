@@ -162,7 +162,7 @@ Class BadPaddingException from GeneralSecurityException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.crypto.BadPaddingException",P1])[2])
+		jvConstruct(["javax.crypto.BadPaddingException",P1])
 		return self
 
 # javax.crypto.AEADBadTagException (class)
@@ -184,7 +184,7 @@ Class AEADBadTagException from BadPaddingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.crypto.AEADBadTagException",P1])[2])
+		jvConstruct(["javax.crypto.AEADBadTagException",P1])
 		return self
 
 # javax.crypto.Cipher (class)
@@ -305,7 +305,7 @@ Class CipherInputStream from FilterInputStream
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.crypto.CipherInputStream",P1,P2])[2])
+		jvConstruct(["javax.crypto.CipherInputStream",P1,P2])
 		return self
 
 # javax.crypto.CipherOutputStream (class)
@@ -327,7 +327,7 @@ Class CipherOutputStream from FilterOutputStream
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.crypto.CipherOutputStream",P1,P2])[2])
+		jvConstruct(["javax.crypto.CipherOutputStream",P1,P2])
 		return self
 
 # javax.crypto.CipherSpi (abstract)
@@ -370,7 +370,7 @@ Class DecapsulateException from GeneralSecurityException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.crypto.DecapsulateException",P1])[2])
+		jvConstruct(["javax.crypto.DecapsulateException",P1])
 		return self
 
 # javax.crypto.EncryptedPrivateKeyInfo (class)
@@ -392,7 +392,7 @@ Class EncryptedPrivateKeyInfo from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.crypto.EncryptedPrivateKeyInfo",P1])[2])
+		jvConstruct(["javax.crypto.EncryptedPrivateKeyInfo",P1])
 		return self
 
 	Func encryptKey P1
@@ -478,7 +478,7 @@ Class ExemptionMechanismException from GeneralSecurityException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.crypto.ExemptionMechanismException",P1])[2])
+		jvConstruct(["javax.crypto.ExemptionMechanismException",P1])
 		return self
 
 # javax.crypto.ExemptionMechanismSpi (abstract)
@@ -521,7 +521,7 @@ Class IllegalBlockSizeException from GeneralSecurityException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.crypto.IllegalBlockSizeException",P1])[2])
+		jvConstruct(["javax.crypto.IllegalBlockSizeException",P1])
 		return self
 
 # javax.crypto.KDF (class)
@@ -723,7 +723,7 @@ Class KEMEncapsulated from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.crypto.KEM$Encapsulated",P1,P2,P3])[2])
+		jvConstruct(["javax.crypto.KEM$Encapsulated",P1,P2,P3])
 		return self
 
 	Func encapsulation
@@ -1035,7 +1035,7 @@ Class NoSuchPaddingException from GeneralSecurityException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.crypto.NoSuchPaddingException",P1])[2])
+		jvConstruct(["javax.crypto.NoSuchPaddingException",P1])
 		return self
 
 # javax.crypto.NullCipher (class)
@@ -1078,7 +1078,7 @@ Class SealedObject from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.crypto.SealedObject",P1,P2])[2])
+		jvConstruct(["javax.crypto.SealedObject",P1,P2])
 		return self
 
 	Func getAlgorithm
@@ -1207,6 +1207,6 @@ Class ShortBufferException from GeneralSecurityException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.crypto.ShortBufferException",P1])[2])
+		jvConstruct(["javax.crypto.ShortBufferException",P1])
 		return self
 

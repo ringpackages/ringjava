@@ -52,7 +52,7 @@ Class LdapDnsProviderResult from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.naming.ldap.spi.LdapDnsProviderResult",P1,P2])[2])
+		jvConstruct(["javax.naming.ldap.spi.LdapDnsProviderResult",P1,P2])
 		return self
 
 	Func getDomainName

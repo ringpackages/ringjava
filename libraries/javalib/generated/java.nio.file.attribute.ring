@@ -1096,7 +1096,7 @@ Class UserPrincipalNotFoundException from IOException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.nio.file.attribute.UserPrincipalNotFoundException",P1])[2])
+		jvConstruct(["java.nio.file.attribute.UserPrincipalNotFoundException",P1])
 		return self
 
 	Func getName

@@ -106,7 +106,7 @@ Class InputMethodHighlight from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.im.InputMethodHighlight",P1,P2])[2])
+		jvConstruct(["java.awt.im.InputMethodHighlight",P1,P2])
 		return self
 
 	Func getState

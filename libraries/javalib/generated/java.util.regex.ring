@@ -273,7 +273,7 @@ Class PatternSyntaxException from IllegalArgumentException
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.util.regex.PatternSyntaxException",P1,P2,P3])[2])
+		jvConstruct(["java.util.regex.PatternSyntaxException",P1,P2,P3])
 		return self
 
 	Func getDescription

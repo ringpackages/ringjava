@@ -796,7 +796,7 @@ Class AbstractMapSimpleImmutableEntry from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.AbstractMap$SimpleImmutableEntry",P1])[2])
+		jvConstruct(["java.util.AbstractMap$SimpleImmutableEntry",P1])
 		return self
 
 	Func getKey
@@ -827,7 +827,7 @@ Class AbstractMapSimpleEntry from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.AbstractMap$SimpleEntry",P1])[2])
+		jvConstruct(["java.util.AbstractMap$SimpleEntry",P1])
 		return self
 
 	Func getKey
@@ -936,7 +936,7 @@ Class ArrayDeque from AbstractCollection
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.ArrayDeque",P1])[2])
+		jvConstruct(["java.util.ArrayDeque",P1])
 		return self
 
 	Func addFirst P1
@@ -1033,7 +1033,7 @@ Class ArrayList from AbstractList
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.ArrayList",P1])[2])
+		jvConstruct(["java.util.ArrayList",P1])
 		return self
 
 	Func clone
@@ -1261,7 +1261,7 @@ Class BitSet from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.BitSet",P1])[2])
+		jvConstruct(["java.util.BitSet",P1])
 		return self
 
 	Func @and P1
@@ -2140,7 +2140,7 @@ Class ConcurrentModificationException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.ConcurrentModificationException",P1])[2])
+		jvConstruct(["java.util.ConcurrentModificationException",P1])
 		return self
 
 # java.util.Currency (class)
@@ -2210,7 +2210,7 @@ Class Date from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.Date",P1])[2])
+		jvConstruct(["java.util.Date",P1])
 		return self
 
 	Func after P1
@@ -2508,7 +2508,7 @@ Class DoubleSummaryStatistics from Object
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.util.DoubleSummaryStatistics",P1,P2,P3,P4])[2])
+		jvConstruct(["java.util.DoubleSummaryStatistics",P1,P2,P3,P4])
 		return self
 
 	Func accept P1
@@ -2577,7 +2577,7 @@ Class DuplicateFormatFlagsException from IllegalFormatException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.DuplicateFormatFlagsException",P1])[2])
+		jvConstruct(["java.util.DuplicateFormatFlagsException",P1])
 		return self
 
 	Func getFlags
@@ -2623,7 +2623,7 @@ Class EnumMap from AbstractMap
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.EnumMap",P1])[2])
+		jvConstruct(["java.util.EnumMap",P1])
 		return self
 
 	Func clone
@@ -2765,7 +2765,7 @@ Class EventObject from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.EventObject",P1])[2])
+		jvConstruct(["java.util.EventObject",P1])
 		return self
 
 	Func getSource
@@ -2790,7 +2790,7 @@ Class FormatFlagsConversionMismatchException from IllegalFormatException
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.util.FormatFlagsConversionMismatchException",P1,P2])[2])
+		jvConstruct(["java.util.FormatFlagsConversionMismatchException",P1,P2])
 		return self
 
 	Func getConversion
@@ -2876,7 +2876,7 @@ Class Formatter from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.Formatter",P1])[2])
+		jvConstruct(["java.util.Formatter",P1])
 		return self
 
 	Func close
@@ -2976,7 +2976,7 @@ Class GregorianCalendar from Calendar
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.GregorianCalendar",P1])[2])
+		jvConstruct(["java.util.GregorianCalendar",P1])
 		return self
 
 	Func from P1
@@ -3020,7 +3020,7 @@ Class HashMap from AbstractMap
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.HashMap",P1])[2])
+		jvConstruct(["java.util.HashMap",P1])
 		return self
 
 	Func clone
@@ -3048,7 +3048,7 @@ Class HashSet from AbstractSet
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.HashSet",P1])[2])
+		jvConstruct(["java.util.HashSet",P1])
 		return self
 
 	Func clone
@@ -3076,7 +3076,7 @@ Class Hashtable from Dictionary
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.Hashtable",P1])[2])
+		jvConstruct(["java.util.Hashtable",P1])
 		return self
 
 	Func clear
@@ -3240,7 +3240,7 @@ Class IdentityHashMap from AbstractMap
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.IdentityHashMap",P1])[2])
+		jvConstruct(["java.util.IdentityHashMap",P1])
 		return self
 
 	Func clone
@@ -3265,7 +3265,7 @@ Class IllegalFormatCodePointException from IllegalFormatException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.IllegalFormatCodePointException",P1])[2])
+		jvConstruct(["java.util.IllegalFormatCodePointException",P1])
 		return self
 
 	Func getCodePoint
@@ -3290,7 +3290,7 @@ Class IllegalFormatConversionException from IllegalFormatException
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.util.IllegalFormatConversionException",P1,P2])[2])
+		jvConstruct(["java.util.IllegalFormatConversionException",P1,P2])
 		return self
 
 	Func getArgumentClass
@@ -3318,7 +3318,7 @@ Class IllegalFormatFlagsException from IllegalFormatException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.IllegalFormatFlagsException",P1])[2])
+		jvConstruct(["java.util.IllegalFormatFlagsException",P1])
 		return self
 
 	Func getFlags
@@ -3343,7 +3343,7 @@ Class IllegalFormatPrecisionException from IllegalFormatException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.IllegalFormatPrecisionException",P1])[2])
+		jvConstruct(["java.util.IllegalFormatPrecisionException",P1])
 		return self
 
 	Func getPrecision
@@ -3368,7 +3368,7 @@ Class IllegalFormatWidthException from IllegalFormatException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.IllegalFormatWidthException",P1])[2])
+		jvConstruct(["java.util.IllegalFormatWidthException",P1])
 		return self
 
 	Func getWidth
@@ -3393,7 +3393,7 @@ Class IllformedLocaleException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.IllformedLocaleException",P1])[2])
+		jvConstruct(["java.util.IllformedLocaleException",P1])
 		return self
 
 	Func getErrorIndex
@@ -3418,7 +3418,7 @@ Class NoSuchElementException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.NoSuchElementException",P1])[2])
+		jvConstruct(["java.util.NoSuchElementException",P1])
 		return self
 
 # java.util.InputMismatchException (class)
@@ -3440,7 +3440,7 @@ Class InputMismatchException from NoSuchElementException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.InputMismatchException",P1])[2])
+		jvConstruct(["java.util.InputMismatchException",P1])
 		return self
 
 # java.util.IntSummaryStatistics (class)
@@ -3462,7 +3462,7 @@ Class IntSummaryStatistics from Object
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.util.IntSummaryStatistics",P1,P2,P3,P4])[2])
+		jvConstruct(["java.util.IntSummaryStatistics",P1,P2,P3,P4])
 		return self
 
 	Func accept P1
@@ -3510,7 +3510,7 @@ Class InvalidPropertiesFormatException from IOException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.InvalidPropertiesFormatException",P1])[2])
+		jvConstruct(["java.util.InvalidPropertiesFormatException",P1])
 		return self
 
 # java.util.Iterator (interface)
@@ -3567,7 +3567,7 @@ Class LinkedHashMap from HashMap
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.LinkedHashMap",P1])[2])
+		jvConstruct(["java.util.LinkedHashMap",P1])
 		return self
 
 	Func firstEntry
@@ -3622,7 +3622,7 @@ Class LinkedHashSet from HashSet
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.LinkedHashSet",P1])[2])
+		jvConstruct(["java.util.LinkedHashSet",P1])
 		return self
 
 	Func addFirst P1
@@ -3670,7 +3670,7 @@ Class LinkedList from AbstractSequentialList
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.LinkedList",P1])[2])
+		jvConstruct(["java.util.LinkedList",P1])
 		return self
 
 	Func clone
@@ -4350,7 +4350,7 @@ Class LocaleLanguageRange from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.Locale$LanguageRange",P1])[2])
+		jvConstruct(["java.util.Locale$LanguageRange",P1])
 		return self
 
 	Func getRange
@@ -4450,7 +4450,7 @@ Class LongSummaryStatistics from Object
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.util.LongSummaryStatistics",P1,P2,P3,P4])[2])
+		jvConstruct(["java.util.LongSummaryStatistics",P1,P2,P3,P4])
 		return self
 
 	Func accept P1
@@ -4649,7 +4649,7 @@ Class MissingFormatArgumentException from IllegalFormatException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.MissingFormatArgumentException",P1])[2])
+		jvConstruct(["java.util.MissingFormatArgumentException",P1])
 		return self
 
 	Func getFormatSpecifier
@@ -4674,7 +4674,7 @@ Class MissingFormatWidthException from IllegalFormatException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.MissingFormatWidthException",P1])[2])
+		jvConstruct(["java.util.MissingFormatWidthException",P1])
 		return self
 
 	Func getFormatSpecifier
@@ -4699,7 +4699,7 @@ Class MissingResourceException from RuntimeException
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.util.MissingResourceException",P1,P2,P3])[2])
+		jvConstruct(["java.util.MissingResourceException",P1,P2,P3])
 		return self
 
 	Func getClassName
@@ -5575,7 +5575,7 @@ Class PriorityQueue from AbstractQueue
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.PriorityQueue",P1])[2])
+		jvConstruct(["java.util.PriorityQueue",P1])
 		return self
 
 	Func comparator
@@ -5600,7 +5600,7 @@ Class Properties from Hashtable
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.Properties",P1])[2])
+		jvConstruct(["java.util.Properties",P1])
 		return self
 
 	Func getProperty P1
@@ -5658,7 +5658,7 @@ Class PropertyPermission from BasicPermission
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.util.PropertyPermission",P1,P2])[2])
+		jvConstruct(["java.util.PropertyPermission",P1,P2])
 		return self
 
 # java.util.PropertyResourceBundle (class)
@@ -5680,7 +5680,7 @@ Class PropertyResourceBundle from ResourceBundle
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.PropertyResourceBundle",P1])[2])
+		jvConstruct(["java.util.PropertyResourceBundle",P1])
 		return self
 
 	Func handleGetObject P1
@@ -5797,7 +5797,7 @@ Class Random from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.Random",P1])[2])
+		jvConstruct(["java.util.Random",P1])
 		return self
 
 	Func doubles P1
@@ -5958,7 +5958,7 @@ Class Scanner from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.Scanner",P1])[2])
+		jvConstruct(["java.util.Scanner",P1])
 		return self
 
 	Func close
@@ -6430,7 +6430,7 @@ Class ServiceConfigurationError from Error
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.ServiceConfigurationError",P1])[2])
+		jvConstruct(["java.util.ServiceConfigurationError",P1])
 		return self
 
 # java.util.ServiceLoader (class)
@@ -6701,7 +6701,7 @@ Class SimpleTimeZone from TimeZone
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.util.SimpleTimeZone",P1,P2])[2])
+		jvConstruct(["java.util.SimpleTimeZone",P1,P2])
 		return self
 
 	Func setDSTSavings P1
@@ -7755,7 +7755,7 @@ Class SplittableRandom from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.SplittableRandom",P1])[2])
+		jvConstruct(["java.util.SplittableRandom",P1])
 		return self
 
 	Func doubles P1
@@ -7826,7 +7826,7 @@ Class Vector from AbstractList
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.Vector",P1])[2])
+		jvConstruct(["java.util.Vector",P1])
 		return self
 
 	Func addElement P1
@@ -7947,7 +7947,7 @@ Class StringJoiner from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.StringJoiner",P1])[2])
+		jvConstruct(["java.util.StringJoiner",P1])
 		return self
 
 	Func add P1
@@ -7981,7 +7981,7 @@ Class StringTokenizer from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.StringTokenizer",P1])[2])
+		jvConstruct(["java.util.StringTokenizer",P1])
 		return self
 
 	Func asIterator
@@ -8021,7 +8021,7 @@ Class Timer from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.Timer",P1])[2])
+		jvConstruct(["java.util.Timer",P1])
 		return self
 
 	Func cancel
@@ -8089,7 +8089,7 @@ Class TooManyListenersException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.TooManyListenersException",P1])[2])
+		jvConstruct(["java.util.TooManyListenersException",P1])
 		return self
 
 # java.util.TreeMap (class)
@@ -8111,7 +8111,7 @@ Class TreeMap from AbstractMap
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.TreeMap",P1])[2])
+		jvConstruct(["java.util.TreeMap",P1])
 		return self
 
 	Func ceilingEntry P1
@@ -8217,7 +8217,7 @@ Class TreeSet from AbstractSet
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.TreeSet",P1])[2])
+		jvConstruct(["java.util.TreeSet",P1])
 		return self
 
 	Func addFirst P1
@@ -8307,7 +8307,7 @@ Class UUID from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.util.UUID",P1,P2])[2])
+		jvConstruct(["java.util.UUID",P1,P2])
 		return self
 
 	Func clockSequence
@@ -8362,7 +8362,7 @@ Class UnknownFormatConversionException from IllegalFormatException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.UnknownFormatConversionException",P1])[2])
+		jvConstruct(["java.util.UnknownFormatConversionException",P1])
 		return self
 
 	Func getConversion
@@ -8387,7 +8387,7 @@ Class UnknownFormatFlagsException from IllegalFormatException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.UnknownFormatFlagsException",P1])[2])
+		jvConstruct(["java.util.UnknownFormatFlagsException",P1])
 		return self
 
 	Func getFlags
@@ -8412,7 +8412,7 @@ Class WeakHashMap from AbstractMap
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.WeakHashMap",P1])[2])
+		jvConstruct(["java.util.WeakHashMap",P1])
 		return self
 
 	Func newWeakHashMap P1

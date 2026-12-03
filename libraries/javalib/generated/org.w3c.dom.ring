@@ -1216,7 +1216,7 @@ Class DOMException from RuntimeException
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["org.w3c.dom.DOMException",P1,P2])[2])
+		jvConstruct(["org.w3c.dom.DOMException",P1,P2])
 		return self
 
 	Func Getcode

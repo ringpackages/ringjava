@@ -447,7 +447,7 @@ Class InputSource from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["org.xml.sax.InputSource",P1])[2])
+		jvConstruct(["org.xml.sax.InputSource",P1])
 		return self
 
 	Func getByteStream
@@ -585,7 +585,7 @@ Class SAXException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["org.xml.sax.SAXException",P1])[2])
+		jvConstruct(["org.xml.sax.SAXException",P1])
 		return self
 
 	Func getException
@@ -610,7 +610,7 @@ Class SAXNotRecognizedException from SAXException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["org.xml.sax.SAXNotRecognizedException",P1])[2])
+		jvConstruct(["org.xml.sax.SAXNotRecognizedException",P1])
 		return self
 
 # org.xml.sax.SAXNotSupportedException (class)
@@ -632,7 +632,7 @@ Class SAXNotSupportedException from SAXException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["org.xml.sax.SAXNotSupportedException",P1])[2])
+		jvConstruct(["org.xml.sax.SAXNotSupportedException",P1])
 		return self
 
 # org.xml.sax.SAXParseException (class)
@@ -654,7 +654,7 @@ Class SAXParseException from SAXException
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["org.xml.sax.SAXParseException",P1,P2])[2])
+		jvConstruct(["org.xml.sax.SAXParseException",P1,P2])
 		return self
 
 	Func getColumnNumber

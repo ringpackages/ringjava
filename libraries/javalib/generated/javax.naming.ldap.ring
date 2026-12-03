@@ -113,7 +113,7 @@ Class BasicControl from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.ldap.BasicControl",P1])[2])
+		jvConstruct(["javax.naming.ldap.BasicControl",P1])
 		return self
 
 	Func getEncodedValue
@@ -297,7 +297,7 @@ Class InitialLdapContext from InitialDirContext
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.naming.ldap.InitialLdapContext",P1,P2])[2])
+		jvConstruct(["javax.naming.ldap.InitialLdapContext",P1,P2])
 		return self
 
 	Func extendedOperation P1
@@ -535,7 +535,7 @@ Class LdapName from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.ldap.LdapName",P1])[2])
+		jvConstruct(["javax.naming.ldap.LdapName",P1])
 		return self
 
 	Func add P1
@@ -627,7 +627,7 @@ Class ManageReferralControl from BasicControl
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.ldap.ManageReferralControl",P1])[2])
+		jvConstruct(["javax.naming.ldap.ManageReferralControl",P1])
 		return self
 
 	Func GetOID
@@ -653,7 +653,7 @@ Class PagedResultsControl from BasicControl
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.naming.ldap.PagedResultsControl",P1,P2])[2])
+		jvConstruct(["javax.naming.ldap.PagedResultsControl",P1,P2])
 		return self
 
 	Func GetOID
@@ -679,7 +679,7 @@ Class PagedResultsResponseControl from BasicControl
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.naming.ldap.PagedResultsResponseControl",P1,P2,P3])[2])
+		jvConstruct(["javax.naming.ldap.PagedResultsResponseControl",P1,P2,P3])
 		return self
 
 	Func getCookie
@@ -710,7 +710,7 @@ Class Rdn from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.ldap.Rdn",P1])[2])
+		jvConstruct(["javax.naming.ldap.Rdn",P1])
 		return self
 
 	Func compareTo P1
@@ -754,7 +754,7 @@ Class SortControl from BasicControl
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.naming.ldap.SortControl",P1,P2])[2])
+		jvConstruct(["javax.naming.ldap.SortControl",P1,P2])
 		return self
 
 	Func GetOID
@@ -779,7 +779,7 @@ Class SortKey from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.ldap.SortKey",P1])[2])
+		jvConstruct(["javax.naming.ldap.SortKey",P1])
 		return self
 
 	Func getAttributeID
@@ -811,7 +811,7 @@ Class SortResponseControl from BasicControl
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.naming.ldap.SortResponseControl",P1,P2,P3])[2])
+		jvConstruct(["javax.naming.ldap.SortResponseControl",P1,P2,P3])
 		return self
 
 	Func getAttributeID
@@ -964,7 +964,7 @@ Class UnsolicitedNotificationEvent from EventObject
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.naming.ldap.UnsolicitedNotificationEvent",P1,P2])[2])
+		jvConstruct(["javax.naming.ldap.UnsolicitedNotificationEvent",P1,P2])
 		return self
 
 	Func dispatch P1

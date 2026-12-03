@@ -256,7 +256,7 @@ Class CRLException from GeneralSecurityException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.cert.CRLException",P1])[2])
+		jvConstruct(["java.security.cert.CRLException",P1])
 		return self
 
 # java.security.cert.CRLReason (enum)
@@ -448,7 +448,7 @@ Class CertPathBuilderException from GeneralSecurityException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.cert.CertPathBuilderException",P1])[2])
+		jvConstruct(["java.security.cert.CertPathBuilderException",P1])
 		return self
 
 # java.security.cert.CertPathBuilderResult (interface)
@@ -619,7 +619,7 @@ Class CertPathValidatorException from GeneralSecurityException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.cert.CertPathValidatorException",P1])[2])
+		jvConstruct(["java.security.cert.CertPathValidatorException",P1])
 		return self
 
 	Func getCertPath
@@ -846,7 +846,7 @@ Class CertStoreException from GeneralSecurityException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.cert.CertStoreException",P1])[2])
+		jvConstruct(["java.security.cert.CertStoreException",P1])
 		return self
 
 # java.security.cert.CertStoreParameters (interface)
@@ -953,7 +953,7 @@ Class CertificateException from GeneralSecurityException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.cert.CertificateException",P1])[2])
+		jvConstruct(["java.security.cert.CertificateException",P1])
 		return self
 
 # java.security.cert.CertificateEncodingException (class)
@@ -975,7 +975,7 @@ Class CertificateEncodingException from CertificateException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.cert.CertificateEncodingException",P1])[2])
+		jvConstruct(["java.security.cert.CertificateEncodingException",P1])
 		return self
 
 # java.security.cert.CertificateExpiredException (class)
@@ -997,7 +997,7 @@ Class CertificateExpiredException from CertificateException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.cert.CertificateExpiredException",P1])[2])
+		jvConstruct(["java.security.cert.CertificateExpiredException",P1])
 		return self
 
 # java.security.cert.CertificateFactory (class)
@@ -1106,7 +1106,7 @@ Class CertificateNotYetValidException from CertificateException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.cert.CertificateNotYetValidException",P1])[2])
+		jvConstruct(["java.security.cert.CertificateNotYetValidException",P1])
 		return self
 
 # java.security.cert.CertificateParsingException (class)
@@ -1128,7 +1128,7 @@ Class CertificateParsingException from CertificateException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.cert.CertificateParsingException",P1])[2])
+		jvConstruct(["java.security.cert.CertificateParsingException",P1])
 		return self
 
 # java.security.cert.CertificateRevokedException (class)
@@ -1150,7 +1150,7 @@ Class CertificateRevokedException from CertificateException
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.security.cert.CertificateRevokedException",P1,P2,P3,P4])[2])
+		jvConstruct(["java.security.cert.CertificateRevokedException",P1,P2,P3,P4])
 		return self
 
 	Func getAuthorityName
@@ -1187,7 +1187,7 @@ Class CollectionCertStoreParameters from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.cert.CollectionCertStoreParameters",P1])[2])
+		jvConstruct(["java.security.cert.CollectionCertStoreParameters",P1])
 		return self
 
 	Func clone
@@ -1249,7 +1249,7 @@ Class LDAPCertStoreParameters from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.cert.LDAPCertStoreParameters",P1])[2])
+		jvConstruct(["java.security.cert.LDAPCertStoreParameters",P1])
 		return self
 
 	Func clone
@@ -1280,7 +1280,7 @@ Class PKIXParameters from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.cert.PKIXParameters",P1])[2])
+		jvConstruct(["java.security.cert.PKIXParameters",P1])
 		return self
 
 	Func addCertPathChecker P1
@@ -1397,7 +1397,7 @@ Class PKIXBuilderParameters from PKIXParameters
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.security.cert.PKIXBuilderParameters",P1,P2])[2])
+		jvConstruct(["java.security.cert.PKIXBuilderParameters",P1,P2])
 		return self
 
 	Func getMaxPathLength
@@ -1426,7 +1426,7 @@ Class PKIXCertPathValidatorResult from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.security.cert.PKIXCertPathValidatorResult",P1,P2,P3])[2])
+		jvConstruct(["java.security.cert.PKIXCertPathValidatorResult",P1,P2,P3])
 		return self
 
 	Func clone
@@ -1460,7 +1460,7 @@ Class PKIXCertPathBuilderResult from PKIXCertPathValidatorResult
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.security.cert.PKIXCertPathBuilderResult",P1,P2,P3,P4])[2])
+		jvConstruct(["java.security.cert.PKIXCertPathBuilderResult",P1,P2,P3,P4])
 		return self
 
 	Func getCertPath
@@ -1726,7 +1726,7 @@ Class PolicyQualifierInfo from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.cert.PolicyQualifierInfo",P1])[2])
+		jvConstruct(["java.security.cert.PolicyQualifierInfo",P1])
 		return self
 
 	Func getEncoded
@@ -1757,7 +1757,7 @@ Class TrustAnchor from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.security.cert.TrustAnchor",P1,P2])[2])
+		jvConstruct(["java.security.cert.TrustAnchor",P1,P2])
 		return self
 
 	Func getCA
@@ -1794,7 +1794,7 @@ Class URICertStoreParameters from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.cert.URICertStoreParameters",P1])[2])
+		jvConstruct(["java.security.cert.URICertStoreParameters",P1])
 		return self
 
 	Func clone

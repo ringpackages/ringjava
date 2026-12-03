@@ -63,7 +63,7 @@ Class FileNameExtensionFilter from FilechooserFileFilter
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.filechooser.FileNameExtensionFilter",P1,P2])[2])
+		jvConstruct(["javax.swing.filechooser.FileNameExtensionFilter",P1,P2])
 		return self
 
 	Func getExtensions

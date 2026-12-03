@@ -258,7 +258,7 @@ Class ZoneRulesException from DateTimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.time.zone.ZoneRulesException",P1])[2])
+		jvConstruct(["java.time.zone.ZoneRulesException",P1])
 		return self
 
 # java.time.zone.ZoneRulesProvider (abstract)

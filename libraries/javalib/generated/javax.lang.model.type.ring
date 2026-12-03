@@ -342,7 +342,7 @@ Class MirroredTypesException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.lang.model.type.MirroredTypesException",P1])[2])
+		jvConstruct(["javax.lang.model.type.MirroredTypesException",P1])
 		return self
 
 	Func getTypeMirrors
@@ -367,7 +367,7 @@ Class MirroredTypeException from MirroredTypesException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.lang.model.type.MirroredTypeException",P1])[2])
+		jvConstruct(["javax.lang.model.type.MirroredTypeException",P1])
 		return self
 
 	Func getTypeMirror
@@ -876,7 +876,7 @@ Class UnknownTypeException from UnknownEntityException
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.lang.model.type.UnknownTypeException",P1,P2])[2])
+		jvConstruct(["javax.lang.model.type.UnknownTypeException",P1,P2])
 		return self
 
 	Func getArgument

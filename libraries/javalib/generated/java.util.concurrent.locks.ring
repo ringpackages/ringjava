@@ -185,7 +185,7 @@ Class AbstractQueuedLongSynchronizerConditionObject from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.locks.AbstractQueuedLongSynchronizer$ConditionObject",P1])[2])
+		jvConstruct(["java.util.concurrent.locks.AbstractQueuedLongSynchronizer$ConditionObject",P1])
 		return self
 
 	Func await P1
@@ -316,7 +316,7 @@ Class AbstractQueuedSynchronizerConditionObject from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject",P1])[2])
+		jvConstruct(["java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject",P1])
 		return self
 
 	Func await P1
@@ -511,7 +511,7 @@ Class ReentrantLock from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.locks.ReentrantLock",P1])[2])
+		jvConstruct(["java.util.concurrent.locks.ReentrantLock",P1])
 		return self
 
 	Func getHoldCount
@@ -578,7 +578,7 @@ Class ReentrantReadWriteLock from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.locks.ReentrantReadWriteLock",P1])[2])
+		jvConstruct(["java.util.concurrent.locks.ReentrantReadWriteLock",P1])
 		return self
 
 	Func getQueueLength

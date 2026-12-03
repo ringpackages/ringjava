@@ -197,7 +197,7 @@ Class CertPathTrustManagerParameters from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.net.ssl.CertPathTrustManagerParameters",P1])[2])
+		jvConstruct(["javax.net.ssl.CertPathTrustManagerParameters",P1])
 		return self
 
 	Func getParameters
@@ -327,7 +327,7 @@ Class HandshakeCompletedEvent from EventObject
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.net.ssl.HandshakeCompletedEvent",P1,P2])[2])
+		jvConstruct(["javax.net.ssl.HandshakeCompletedEvent",P1,P2])
 		return self
 
 	Func getCipherSuite
@@ -571,7 +571,7 @@ Class KeyStoreBuilderParameters from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.net.ssl.KeyStoreBuilderParameters",P1])[2])
+		jvConstruct(["javax.net.ssl.KeyStoreBuilderParameters",P1])
 		return self
 
 	Func getParameters
@@ -644,7 +644,7 @@ Class SNIHostName from SNIServerName
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.net.ssl.SNIHostName",P1])[2])
+		jvConstruct(["javax.net.ssl.SNIHostName",P1])
 		return self
 
 	Func createSNIMatcher P1
@@ -913,7 +913,7 @@ Class SSLEngineResult from Object
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.net.ssl.SSLEngineResult",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.net.ssl.SSLEngineResult",P1,P2,P3,P4])
 		return self
 
 	Func bytesConsumed
@@ -1044,7 +1044,7 @@ Class SSLException from IOException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.net.ssl.SSLException",P1])[2])
+		jvConstruct(["javax.net.ssl.SSLException",P1])
 		return self
 
 # javax.net.ssl.SSLHandshakeException (class)
@@ -1066,7 +1066,7 @@ Class SSLHandshakeException from SSLException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.net.ssl.SSLHandshakeException",P1])[2])
+		jvConstruct(["javax.net.ssl.SSLHandshakeException",P1])
 		return self
 
 # javax.net.ssl.SSLKeyException (class)
@@ -1088,7 +1088,7 @@ Class SSLKeyException from SSLException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.net.ssl.SSLKeyException",P1])[2])
+		jvConstruct(["javax.net.ssl.SSLKeyException",P1])
 		return self
 
 # javax.net.ssl.SSLParameters (class)
@@ -1110,7 +1110,7 @@ Class SSLParameters from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.net.ssl.SSLParameters",P1])[2])
+		jvConstruct(["javax.net.ssl.SSLParameters",P1])
 		return self
 
 	Func getAlgorithmConstraints
@@ -1230,7 +1230,7 @@ Class SSLPeerUnverifiedException from SSLException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.net.ssl.SSLPeerUnverifiedException",P1])[2])
+		jvConstruct(["javax.net.ssl.SSLPeerUnverifiedException",P1])
 		return self
 
 # javax.net.ssl.SSLPermission (class)
@@ -1252,7 +1252,7 @@ Class SSLPermission from BasicPermission
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.net.ssl.SSLPermission",P1])[2])
+		jvConstruct(["javax.net.ssl.SSLPermission",P1])
 		return self
 
 # javax.net.ssl.SSLProtocolException (class)
@@ -1274,7 +1274,7 @@ Class SSLProtocolException from SSLException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.net.ssl.SSLProtocolException",P1])[2])
+		jvConstruct(["javax.net.ssl.SSLProtocolException",P1])
 		return self
 
 # javax.net.ssl.SSLServerSocket (abstract)
@@ -1486,7 +1486,7 @@ Class SSLSessionBindingEvent from EventObject
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.net.ssl.SSLSessionBindingEvent",P1,P2])[2])
+		jvConstruct(["javax.net.ssl.SSLSessionBindingEvent",P1,P2])
 		return self
 
 	Func getName

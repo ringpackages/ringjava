@@ -827,7 +827,7 @@ Class UnsupportedTemporalTypeException from DateTimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.time.temporal.UnsupportedTemporalTypeException",P1])[2])
+		jvConstruct(["java.time.temporal.UnsupportedTemporalTypeException",P1])
 		return self
 
 # java.time.temporal.ValueRange (class)

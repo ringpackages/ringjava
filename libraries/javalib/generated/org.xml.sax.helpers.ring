@@ -60,7 +60,7 @@ Class AttributeListImpl from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["org.xml.sax.helpers.AttributeListImpl",P1])[2])
+		jvConstruct(["org.xml.sax.helpers.AttributeListImpl",P1])
 		return self
 
 	Func addAttribute P1,P2,P3
@@ -110,7 +110,7 @@ Class AttributesImpl from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["org.xml.sax.helpers.AttributesImpl",P1])[2])
+		jvConstruct(["org.xml.sax.helpers.AttributesImpl",P1])
 		return self
 
 	Func addAttribute P1,P2,P3,P4,P5
@@ -285,7 +285,7 @@ Class LocatorImpl from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["org.xml.sax.helpers.LocatorImpl",P1])[2])
+		jvConstruct(["org.xml.sax.helpers.LocatorImpl",P1])
 		return self
 
 	Func getColumnNumber
@@ -401,7 +401,7 @@ Class ParserAdapter from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["org.xml.sax.helpers.ParserAdapter",P1])[2])
+		jvConstruct(["org.xml.sax.helpers.ParserAdapter",P1])
 		return self
 
 	Func characters P1,P2,P3
@@ -525,7 +525,7 @@ Class XMLFilterImpl from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["org.xml.sax.helpers.XMLFilterImpl",P1])[2])
+		jvConstruct(["org.xml.sax.helpers.XMLFilterImpl",P1])
 		return self
 
 	Func characters P1,P2,P3
@@ -671,7 +671,7 @@ Class XMLReaderAdapter from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["org.xml.sax.helpers.XMLReaderAdapter",P1])[2])
+		jvConstruct(["org.xml.sax.helpers.XMLReaderAdapter",P1])
 		return self
 
 	Func characters P1,P2,P3

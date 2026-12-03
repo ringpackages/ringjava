@@ -310,7 +310,7 @@ Class BeanContextChildSupport from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.beans.beancontext.BeanContextChildSupport",P1])[2])
+		jvConstruct(["java.beans.beancontext.BeanContextChildSupport",P1])
 		return self
 
 	Func addPropertyChangeListener P1,P2
@@ -438,7 +438,7 @@ Class BeanContextMembershipEvent from BeanContextEvent
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.beans.beancontext.BeanContextMembershipEvent",P1,P2])[2])
+		jvConstruct(["java.beans.beancontext.BeanContextMembershipEvent",P1,P2])
 		return self
 
 	Func contains P1
@@ -525,7 +525,7 @@ Class BeanContextServiceAvailableEvent from BeanContextEvent
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.beans.beancontext.BeanContextServiceAvailableEvent",P1,P2])[2])
+		jvConstruct(["java.beans.beancontext.BeanContextServiceAvailableEvent",P1,P2])
 		return self
 
 	Func getCurrentServiceSelectors
@@ -651,7 +651,7 @@ Class BeanContextServiceRevokedEvent from BeanContextEvent
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.beans.beancontext.BeanContextServiceRevokedEvent",P1,P2,P3])[2])
+		jvConstruct(["java.beans.beancontext.BeanContextServiceRevokedEvent",P1,P2,P3])
 		return self
 
 	Func getServiceClass
@@ -929,7 +929,7 @@ Class BeanContextSupport from BeanContextChildSupport
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.beans.beancontext.BeanContextSupport",P1])[2])
+		jvConstruct(["java.beans.beancontext.BeanContextSupport",P1])
 		return self
 
 	Func add P1
@@ -1080,7 +1080,7 @@ Class BeanContextServicesSupport from BeanContextSupport
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.beans.beancontext.BeanContextServicesSupport",P1])[2])
+		jvConstruct(["java.beans.beancontext.BeanContextServicesSupport",P1])
 		return self
 
 	Func addBeanContextServicesListener P1

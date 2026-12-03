@@ -36,7 +36,7 @@ Class EventReaderDelegate from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.stream.util.EventReaderDelegate",P1])[2])
+		jvConstruct(["javax.xml.stream.util.EventReaderDelegate",P1])
 		return self
 
 	Func close
@@ -113,7 +113,7 @@ Class StreamReaderDelegate from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.stream.util.StreamReaderDelegate",P1])[2])
+		jvConstruct(["javax.xml.stream.util.StreamReaderDelegate",P1])
 		return self
 
 	Func close

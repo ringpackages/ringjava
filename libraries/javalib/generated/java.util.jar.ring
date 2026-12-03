@@ -53,7 +53,7 @@ Class JarAttributes from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.jar.Attributes",P1])[2])
+		jvConstruct(["java.util.jar.Attributes",P1])
 		return self
 
 	Func clear
@@ -169,7 +169,7 @@ Class AttributesName from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.jar.Attributes$Name",P1])[2])
+		jvConstruct(["java.util.jar.Attributes$Name",P1])
 		return self
 
 	Func GetMANIFEST_VERSION
@@ -245,7 +245,7 @@ Class JarEntry from ZipEntry
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.jar.JarEntry",P1])[2])
+		jvConstruct(["java.util.jar.JarEntry",P1])
 		return self
 
 	Func getAttributes
@@ -279,7 +279,7 @@ Class JarException from ZipException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.jar.JarException",P1])[2])
+		jvConstruct(["java.util.jar.JarException",P1])
 		return self
 
 # java.util.jar.JarFile (class)
@@ -302,7 +302,7 @@ Class JarFile from ZipFile
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.jar.JarFile",P1])[2])
+		jvConstruct(["java.util.jar.JarFile",P1])
 		return self
 
 	Func baseVersion
@@ -348,7 +348,7 @@ Class JarInputStream from ZipInputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.jar.JarInputStream",P1])[2])
+		jvConstruct(["java.util.jar.JarInputStream",P1])
 		return self
 
 	Func getManifest
@@ -376,7 +376,7 @@ Class JarOutputStream from ZipOutputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.jar.JarOutputStream",P1])[2])
+		jvConstruct(["java.util.jar.JarOutputStream",P1])
 		return self
 
 # java.util.jar.Manifest (class)
@@ -398,7 +398,7 @@ Class Manifest from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.jar.Manifest",P1])[2])
+		jvConstruct(["java.util.jar.Manifest",P1])
 		return self
 
 	Func clear

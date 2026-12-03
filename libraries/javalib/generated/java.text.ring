@@ -160,7 +160,7 @@ Class TextAnnotation from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.text.Annotation",P1])[2])
+		jvConstruct(["java.text.Annotation",P1])
 		return self
 
 	Func getValue
@@ -288,7 +288,7 @@ Class AttributedString from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.text.AttributedString",P1])[2])
+		jvConstruct(["java.text.AttributedString",P1])
 		return self
 
 	Func addAttribute P1
@@ -325,7 +325,7 @@ Class Bidi from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.text.Bidi",P1])[2])
+		jvConstruct(["java.text.Bidi",P1])
 		return self
 
 	Func baseIsLeftToRight
@@ -680,7 +680,7 @@ Class ChoiceFormat from NumberFormat
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.text.ChoiceFormat",P1])[2])
+		jvConstruct(["java.text.ChoiceFormat",P1])
 		return self
 
 	Func applyPattern P1
@@ -909,7 +909,7 @@ Class CompactNumberFormat from NumberFormat
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.text.CompactNumberFormat",P1,P2,P3])[2])
+		jvConstruct(["java.text.CompactNumberFormat",P1,P2,P3])
 		return self
 
 	Func getGroupingSize
@@ -1224,7 +1224,7 @@ Class DateFormatSymbols from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.text.DateFormatSymbols",P1])[2])
+		jvConstruct(["java.text.DateFormatSymbols",P1])
 		return self
 
 	Func clone
@@ -1311,7 +1311,7 @@ Class DecimalFormat from NumberFormat
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.text.DecimalFormat",P1])[2])
+		jvConstruct(["java.text.DecimalFormat",P1])
 		return self
 
 	Func applyLocalizedPattern P1
@@ -1410,7 +1410,7 @@ Class DecimalFormatSymbols from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.text.DecimalFormatSymbols",P1])[2])
+		jvConstruct(["java.text.DecimalFormatSymbols",P1])
 		return self
 
 	Func clone
@@ -1556,7 +1556,7 @@ Class FieldPosition from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.text.FieldPosition",P1])[2])
+		jvConstruct(["java.text.FieldPosition",P1])
 		return self
 
 	Func getBeginIndex
@@ -1712,7 +1712,7 @@ Class MessageFormat from Format
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.text.MessageFormat",P1])[2])
+		jvConstruct(["java.text.MessageFormat",P1])
 		return self
 
 	Func applyPattern P1
@@ -1976,7 +1976,7 @@ Class ParseException from Exception
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.text.ParseException",P1,P2])[2])
+		jvConstruct(["java.text.ParseException",P1,P2])
 		return self
 
 	Func getErrorOffset
@@ -2001,7 +2001,7 @@ Class ParsePosition from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.text.ParsePosition",P1])[2])
+		jvConstruct(["java.text.ParsePosition",P1])
 		return self
 
 	Func getErrorIndex
@@ -2037,7 +2037,7 @@ Class RuleBasedCollator from Collator
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.text.RuleBasedCollator",P1])[2])
+		jvConstruct(["java.text.RuleBasedCollator",P1])
 		return self
 
 	Func getCollationElementIterator P1
@@ -2065,7 +2065,7 @@ Class SimpleDateFormat from DateFormat
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.text.SimpleDateFormat",P1])[2])
+		jvConstruct(["java.text.SimpleDateFormat",P1])
 		return self
 
 	Func applyLocalizedPattern P1
@@ -2116,7 +2116,7 @@ Class StringCharacterIterator from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.text.StringCharacterIterator",P1])[2])
+		jvConstruct(["java.text.StringCharacterIterator",P1])
 		return self
 
 	Func clone

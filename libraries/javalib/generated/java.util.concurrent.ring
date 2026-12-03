@@ -399,7 +399,7 @@ Class ArrayBlockingQueue from AbstractQueue
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.ArrayBlockingQueue",P1])[2])
+		jvConstruct(["java.util.concurrent.ArrayBlockingQueue",P1])
 		return self
 
 	Func drainTo P1
@@ -721,7 +721,7 @@ Class BrokenBarrierException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.BrokenBarrierException",P1])[2])
+		jvConstruct(["java.util.concurrent.BrokenBarrierException",P1])
 		return self
 
 # java.util.concurrent.Callable (interface)
@@ -767,7 +767,7 @@ Class CancellationException from IllegalStateException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.CancellationException",P1])[2])
+		jvConstruct(["java.util.concurrent.CancellationException",P1])
 		return self
 
 # java.util.concurrent.CompletableFuture (class)
@@ -1013,7 +1013,7 @@ Class CompletionException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.CompletionException",P1])[2])
+		jvConstruct(["java.util.concurrent.CompletionException",P1])
 		return self
 
 # java.util.concurrent.CompletionService (interface)
@@ -1173,7 +1173,7 @@ Class ConcurrentHashMap from AbstractMap
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.ConcurrentHashMap",P1])[2])
+		jvConstruct(["java.util.concurrent.ConcurrentHashMap",P1])
 		return self
 
 	Func contains P1
@@ -1369,7 +1369,7 @@ Class ConcurrentLinkedDeque from AbstractCollection
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.ConcurrentLinkedDeque",P1])[2])
+		jvConstruct(["java.util.concurrent.ConcurrentLinkedDeque",P1])
 		return self
 
 	Func addFirst P1
@@ -1463,7 +1463,7 @@ Class ConcurrentLinkedQueue from AbstractQueue
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.ConcurrentLinkedQueue",P1])[2])
+		jvConstruct(["java.util.concurrent.ConcurrentLinkedQueue",P1])
 		return self
 
 # java.util.concurrent.ConcurrentMap (interface)
@@ -1754,7 +1754,7 @@ Class ConcurrentSkipListMap from AbstractMap
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.ConcurrentSkipListMap",P1])[2])
+		jvConstruct(["java.util.concurrent.ConcurrentSkipListMap",P1])
 		return self
 
 	Func ceilingEntry P1
@@ -1860,7 +1860,7 @@ Class ConcurrentSkipListSet from AbstractSet
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.ConcurrentSkipListSet",P1])[2])
+		jvConstruct(["java.util.concurrent.ConcurrentSkipListSet",P1])
 		return self
 
 	Func addFirst P1
@@ -1950,7 +1950,7 @@ Class CopyOnWriteArrayList from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.CopyOnWriteArrayList",P1])[2])
+		jvConstruct(["java.util.concurrent.CopyOnWriteArrayList",P1])
 		return self
 
 	Func add P1
@@ -2083,7 +2083,7 @@ Class CopyOnWriteArraySet from AbstractSet
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.CopyOnWriteArraySet",P1])[2])
+		jvConstruct(["java.util.concurrent.CopyOnWriteArraySet",P1])
 		return self
 
 # java.util.concurrent.CountDownLatch (class)
@@ -2105,7 +2105,7 @@ Class CountDownLatch from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.CountDownLatch",P1])[2])
+		jvConstruct(["java.util.concurrent.CountDownLatch",P1])
 		return self
 
 	Func await P1
@@ -2340,7 +2340,7 @@ Class CyclicBarrier from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.CyclicBarrier",P1])[2])
+		jvConstruct(["java.util.concurrent.CyclicBarrier",P1])
 		return self
 
 	Func await P1
@@ -2378,7 +2378,7 @@ Class DelayQueue from AbstractQueue
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.DelayQueue",P1])[2])
+		jvConstruct(["java.util.concurrent.DelayQueue",P1])
 		return self
 
 	Func drainTo P1
@@ -2470,7 +2470,7 @@ Class ExecutionException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.ExecutionException",P1])[2])
+		jvConstruct(["java.util.concurrent.ExecutionException",P1])
 		return self
 
 # java.util.concurrent.Executor (interface)
@@ -2517,7 +2517,7 @@ Class ExecutorCompletionService from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.ExecutorCompletionService",P1])[2])
+		jvConstruct(["java.util.concurrent.ExecutorCompletionService",P1])
 		return self
 
 	Func poll P1
@@ -2825,7 +2825,7 @@ Class ForkJoinPool from AbstractExecutorService
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.ForkJoinPool",P1])[2])
+		jvConstruct(["java.util.concurrent.ForkJoinPool",P1])
 		return self
 
 	Func awaitQuiescence P1,P2
@@ -3102,7 +3102,7 @@ Class FutureTask from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.FutureTask",P1])[2])
+		jvConstruct(["java.util.concurrent.FutureTask",P1])
 		return self
 
 	Func cancel P1
@@ -3149,7 +3149,7 @@ Class LinkedBlockingDeque from AbstractQueue
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.LinkedBlockingDeque",P1])[2])
+		jvConstruct(["java.util.concurrent.LinkedBlockingDeque",P1])
 		return self
 
 	Func addFirst P1
@@ -3261,7 +3261,7 @@ Class LinkedBlockingQueue from AbstractQueue
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.LinkedBlockingQueue",P1])[2])
+		jvConstruct(["java.util.concurrent.LinkedBlockingQueue",P1])
 		return self
 
 	Func drainTo P1
@@ -3302,7 +3302,7 @@ Class LinkedTransferQueue from AbstractQueue
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.LinkedTransferQueue",P1])[2])
+		jvConstruct(["java.util.concurrent.LinkedTransferQueue",P1])
 		return self
 
 	Func drainTo P1
@@ -3356,7 +3356,7 @@ Class Phaser from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.Phaser",P1])[2])
+		jvConstruct(["java.util.concurrent.Phaser",P1])
 		return self
 
 	Func arrive
@@ -3424,7 +3424,7 @@ Class PriorityBlockingQueue from AbstractQueue
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.PriorityBlockingQueue",P1])[2])
+		jvConstruct(["java.util.concurrent.PriorityBlockingQueue",P1])
 		return self
 
 	Func comparator
@@ -3510,7 +3510,7 @@ Class RejectedExecutionException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.RejectedExecutionException",P1])[2])
+		jvConstruct(["java.util.concurrent.RejectedExecutionException",P1])
 		return self
 
 # java.util.concurrent.RejectedExecutionHandler (interface)
@@ -3769,7 +3769,7 @@ Class ThreadPoolExecutor from AbstractExecutorService
 	ok
 
 	Func init P1,P2,P3,P4,P5
-		jvReplace(java_do("new",["java.util.concurrent.ThreadPoolExecutor",P1,P2,P3,P4,P5])[2])
+		jvConstruct(["java.util.concurrent.ThreadPoolExecutor",P1,P2,P3,P4,P5])
 		return self
 
 	Func allowCoreThreadTimeOut P1
@@ -3867,7 +3867,7 @@ Class ScheduledThreadPoolExecutor from ThreadPoolExecutor
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.ScheduledThreadPoolExecutor",P1])[2])
+		jvConstruct(["java.util.concurrent.ScheduledThreadPoolExecutor",P1])
 		return self
 
 	Func getContinueExistingPeriodicTasksAfterShutdownPolicy
@@ -3919,7 +3919,7 @@ Class Semaphore from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.Semaphore",P1])[2])
+		jvConstruct(["java.util.concurrent.Semaphore",P1])
 		return self
 
 	Func acquire P1
@@ -3971,7 +3971,7 @@ Class StructureViolationException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.StructureViolationException",P1])[2])
+		jvConstruct(["java.util.concurrent.StructureViolationException",P1])
 		return self
 
 # java.util.concurrent.StructuredTaskScope (interface)
@@ -4216,7 +4216,7 @@ Class SubmissionPublisher from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.util.concurrent.SubmissionPublisher",P1,P2])[2])
+		jvConstruct(["java.util.concurrent.SubmissionPublisher",P1,P2])
 		return self
 
 	Func close
@@ -4289,7 +4289,7 @@ Class SynchronousQueue from AbstractQueue
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.SynchronousQueue",P1])[2])
+		jvConstruct(["java.util.concurrent.SynchronousQueue",P1])
 		return self
 
 	Func drainTo P1
@@ -4575,7 +4575,7 @@ Class TimeoutException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.TimeoutException",P1])[2])
+		jvConstruct(["java.util.concurrent.TimeoutException",P1])
 		return self
 
 # java.util.concurrent.TransferQueue (interface)

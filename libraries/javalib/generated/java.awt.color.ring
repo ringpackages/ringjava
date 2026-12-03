@@ -48,7 +48,7 @@ Class CMMException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.color.CMMException",P1])[2])
+		jvConstruct(["java.awt.color.CMMException",P1])
 		return self
 
 # java.awt.color.ColorSpace (abstract)
@@ -244,7 +244,7 @@ Class ICC_ColorSpace from ColorSpace
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.color.ICC_ColorSpace",P1])[2])
+		jvConstruct(["java.awt.color.ICC_ColorSpace",P1])
 		return self
 
 	Func getProfile
@@ -873,6 +873,6 @@ Class ProfileDataException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.color.ProfileDataException",P1])[2])
+		jvConstruct(["java.awt.color.ProfileDataException",P1])
 		return self
 

@@ -223,7 +223,7 @@ Class AWTEventListenerProxy from EventListenerProxy
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.event.AWTEventListenerProxy",P1,P2])[2])
+		jvConstruct(["java.awt.event.AWTEventListenerProxy",P1,P2])
 		return self
 
 	Func eventDispatched P1
@@ -259,7 +259,7 @@ Class ActionEvent from AWTEvent
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.awt.event.ActionEvent",P1,P2,P3])[2])
+		jvConstruct(["java.awt.event.ActionEvent",P1,P2,P3])
 		return self
 
 	Func getActionCommand
@@ -344,7 +344,7 @@ Class AdjustmentEvent from AWTEvent
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.awt.event.AdjustmentEvent",P1,P2,P3,P4])[2])
+		jvConstruct(["java.awt.event.AdjustmentEvent",P1,P2,P3,P4])
 		return self
 
 	Func getAdjustable
@@ -470,7 +470,7 @@ Class ComponentEvent from AWTEvent
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.event.ComponentEvent",P1,P2])[2])
+		jvConstruct(["java.awt.event.ComponentEvent",P1,P2])
 		return self
 
 	Func getComponent
@@ -583,7 +583,7 @@ Class ContainerEvent from ComponentEvent
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.awt.event.ContainerEvent",P1,P2,P3])[2])
+		jvConstruct(["java.awt.event.ContainerEvent",P1,P2,P3])
 		return self
 
 	Func getChild
@@ -685,7 +685,7 @@ Class FocusEvent from ComponentEvent
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.event.FocusEvent",P1,P2])[2])
+		jvConstruct(["java.awt.event.FocusEvent",P1,P2])
 		return self
 
 	Func getCause
@@ -894,7 +894,7 @@ Class HierarchyEvent from AWTEvent
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.awt.event.HierarchyEvent",P1,P2,P3,P4])[2])
+		jvConstruct(["java.awt.event.HierarchyEvent",P1,P2,P3,P4])
 		return self
 
 	Func getChanged
@@ -1103,7 +1103,7 @@ Class InputMethodEvent from AWTEvent
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.awt.event.InputMethodEvent",P1,P2,P3,P4])[2])
+		jvConstruct(["java.awt.event.InputMethodEvent",P1,P2,P3,P4])
 		return self
 
 	Func consume
@@ -1191,7 +1191,7 @@ Class InvocationEvent from AWTEvent
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.event.InvocationEvent",P1,P2])[2])
+		jvConstruct(["java.awt.event.InvocationEvent",P1,P2])
 		return self
 
 	Func dispatch
@@ -1243,7 +1243,7 @@ Class ItemEvent from AWTEvent
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.awt.event.ItemEvent",P1,P2,P3,P4])[2])
+		jvConstruct(["java.awt.event.ItemEvent",P1,P2,P3,P4])
 		return self
 
 	Func getItem
@@ -1547,7 +1547,7 @@ Class KeyEvent from InputEvent
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6
-		jvReplace(java_do("new",["java.awt.event.KeyEvent",P1,P2,P3,P4,P5,P6])[2])
+		jvConstruct(["java.awt.event.KeyEvent",P1,P2,P3,P4,P5,P6])
 		return self
 
 	Func getExtendedKeyCode
@@ -2305,7 +2305,7 @@ Class EventMouseEvent from InputEvent
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6,P7,P8
-		jvReplace(java_do("new",["java.awt.event.MouseEvent",P1,P2,P3,P4,P5,P6,P7,P8])[2])
+		jvConstruct(["java.awt.event.MouseEvent",P1,P2,P3,P4,P5,P6,P7,P8])
 		return self
 
 	Func getButton
@@ -2504,7 +2504,7 @@ Class MouseWheelEvent from EventMouseEvent
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11
-		jvReplace(java_do("new",["java.awt.event.MouseWheelEvent",P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11])[2])
+		jvConstruct(["java.awt.event.MouseWheelEvent",P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11])
 		return self
 
 	Func getPreciseWheelRotation
@@ -2576,7 +2576,7 @@ Class PaintEvent from ComponentEvent
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.awt.event.PaintEvent",P1,P2,P3])[2])
+		jvConstruct(["java.awt.event.PaintEvent",P1,P2,P3])
 		return self
 
 	Func getUpdateRect
@@ -2620,7 +2620,7 @@ Class TextEvent from AWTEvent
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.event.TextEvent",P1,P2])[2])
+		jvConstruct(["java.awt.event.TextEvent",P1,P2])
 		return self
 
 	Func GetTEXT_FIRST
@@ -2749,7 +2749,7 @@ Class WindowEvent from ComponentEvent
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.event.WindowEvent",P1,P2])[2])
+		jvConstruct(["java.awt.event.WindowEvent",P1,P2])
 		return self
 
 	Func getNewState

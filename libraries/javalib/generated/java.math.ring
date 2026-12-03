@@ -48,7 +48,7 @@ Class BigDecimal from Number
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.math.BigDecimal",P1])[2])
+		jvConstruct(["java.math.BigDecimal",P1])
 		return self
 
 	Func abs P1
@@ -215,7 +215,7 @@ Class BigInteger from Number
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.math.BigInteger",P1])[2])
+		jvConstruct(["java.math.BigInteger",P1])
 		return self
 
 	Func abs
@@ -385,7 +385,7 @@ Class MathContext from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.math.MathContext",P1])[2])
+		jvConstruct(["java.math.MathContext",P1])
 		return self
 
 	Func getPrecision

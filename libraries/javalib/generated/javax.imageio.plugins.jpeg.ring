@@ -41,7 +41,7 @@ Class JPEGHuffmanTable from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.imageio.plugins.jpeg.JPEGHuffmanTable",P1,P2])[2])
+		jvConstruct(["javax.imageio.plugins.jpeg.JPEGHuffmanTable",P1,P2])
 		return self
 
 	Func getLengths
@@ -122,7 +122,7 @@ Class JPEGImageWriteParam from ImageWriteParam
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.imageio.plugins.jpeg.JPEGImageWriteParam",P1])[2])
+		jvConstruct(["javax.imageio.plugins.jpeg.JPEGImageWriteParam",P1])
 		return self
 
 	Func areTablesSet
@@ -175,7 +175,7 @@ Class JPEGQTable from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.imageio.plugins.jpeg.JPEGQTable",P1])[2])
+		jvConstruct(["javax.imageio.plugins.jpeg.JPEGQTable",P1])
 		return self
 
 	Func getScaledInstance P1,P2

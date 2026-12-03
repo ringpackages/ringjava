@@ -141,7 +141,7 @@ Class PhantomReference from Reference
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.lang.ref.PhantomReference",P1,P2])[2])
+		jvConstruct(["java.lang.ref.PhantomReference",P1,P2])
 		return self
 
 # java.lang.ref.ReferenceQueue (class)
@@ -190,7 +190,7 @@ Class SoftReference from Reference
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.ref.SoftReference",P1])[2])
+		jvConstruct(["java.lang.ref.SoftReference",P1])
 		return self
 
 # java.lang.ref.WeakReference (class)
@@ -212,6 +212,6 @@ Class WeakReference from Reference
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.ref.WeakReference",P1])[2])
+		jvConstruct(["java.lang.ref.WeakReference",P1])
 		return self
 

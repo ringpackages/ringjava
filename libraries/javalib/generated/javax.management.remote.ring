@@ -147,7 +147,7 @@ Class JMXConnectionNotification from Notification
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6
-		jvReplace(java_do("new",["javax.management.remote.JMXConnectionNotification",P1,P2,P3,P4,P5,P6])[2])
+		jvConstruct(["javax.management.remote.JMXConnectionNotification",P1,P2,P3,P4,P5,P6])
 		return self
 
 	Func getConnectionId
@@ -476,7 +476,7 @@ Class JMXPrincipal from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.remote.JMXPrincipal",P1])[2])
+		jvConstruct(["javax.management.remote.JMXPrincipal",P1])
 		return self
 
 	Func getName
@@ -504,7 +504,7 @@ Class JMXProviderException from IOException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.remote.JMXProviderException",P1])[2])
+		jvConstruct(["javax.management.remote.JMXProviderException",P1])
 		return self
 
 # javax.management.remote.JMXServerErrorException (class)
@@ -526,7 +526,7 @@ Class JMXServerErrorException from IOException
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.management.remote.JMXServerErrorException",P1,P2])[2])
+		jvConstruct(["javax.management.remote.JMXServerErrorException",P1,P2])
 		return self
 
 # javax.management.remote.JMXServiceURL (class)
@@ -548,7 +548,7 @@ Class JMXServiceURL from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.remote.JMXServiceURL",P1])[2])
+		jvConstruct(["javax.management.remote.JMXServiceURL",P1])
 		return self
 
 	Func getHost
@@ -686,7 +686,7 @@ Class NotificationResult from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.management.remote.NotificationResult",P1,P2,P3])[2])
+		jvConstruct(["javax.management.remote.NotificationResult",P1,P2,P3])
 		return self
 
 	Func getEarliestSequenceNumber
@@ -717,7 +717,7 @@ Class SubjectDelegationPermission from BasicPermission
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.remote.SubjectDelegationPermission",P1])[2])
+		jvConstruct(["javax.management.remote.SubjectDelegationPermission",P1])
 		return self
 
 # javax.management.remote.TargetedNotification (class)
@@ -739,7 +739,7 @@ Class TargetedNotification from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.management.remote.TargetedNotification",P1,P2])[2])
+		jvConstruct(["javax.management.remote.TargetedNotification",P1,P2])
 		return self
 
 	Func getListenerID

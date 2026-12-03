@@ -159,7 +159,7 @@ Class AudioFileFormat from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.sound.sampled.AudioFileFormat",P1,P2,P3])[2])
+		jvConstruct(["javax.sound.sampled.AudioFileFormat",P1,P2,P3])
 		return self
 
 	Func getByteLength
@@ -204,7 +204,7 @@ Class AudioFileFormatType from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.sound.sampled.AudioFileFormat$Type",P1,P2])[2])
+		jvConstruct(["javax.sound.sampled.AudioFileFormat$Type",P1,P2])
 		return self
 
 	Func getExtension
@@ -244,7 +244,7 @@ Class AudioFormat from Object
 	ok
 
 	Func init P1,P2,P3,P4,P5
-		jvReplace(java_do("new",["javax.sound.sampled.AudioFormat",P1,P2,P3,P4,P5])[2])
+		jvConstruct(["javax.sound.sampled.AudioFormat",P1,P2,P3,P4,P5])
 		return self
 
 	Func getChannels
@@ -301,7 +301,7 @@ Class AudioFormatEncoding from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.sound.sampled.AudioFormat$Encoding",P1])[2])
+		jvConstruct(["javax.sound.sampled.AudioFormat$Encoding",P1])
 		return self
 
 	Func GetPCM_SIGNED
@@ -338,7 +338,7 @@ Class AudioInputStream from InputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.sound.sampled.AudioInputStream",P1])[2])
+		jvConstruct(["javax.sound.sampled.AudioInputStream",P1])
 		return self
 
 	Func getFormat
@@ -366,7 +366,7 @@ Class AudioPermission from BasicPermission
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.sound.sampled.AudioPermission",P1])[2])
+		jvConstruct(["javax.sound.sampled.AudioPermission",P1])
 		return self
 
 # javax.sound.sampled.AudioSystem (class)
@@ -830,7 +830,7 @@ Class LineInfo from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.sound.sampled.Line$Info",P1])[2])
+		jvConstruct(["javax.sound.sampled.Line$Info",P1])
 		return self
 
 	Func getLineClass
@@ -858,7 +858,7 @@ Class DataLineInfo from LineInfo
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.sound.sampled.DataLine$Info",P1,P2])[2])
+		jvConstruct(["javax.sound.sampled.DataLine$Info",P1,P2])
 		return self
 
 	Func getFormats
@@ -1113,7 +1113,7 @@ Class LineEvent from EventObject
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.sound.sampled.LineEvent",P1,P2,P3])[2])
+		jvConstruct(["javax.sound.sampled.LineEvent",P1,P2,P3])
 		return self
 
 	Func getFramePosition
@@ -1206,7 +1206,7 @@ Class LineUnavailableException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.sound.sampled.LineUnavailableException",P1])[2])
+		jvConstruct(["javax.sound.sampled.LineUnavailableException",P1])
 		return self
 
 # javax.sound.sampled.Mixer (interface)
@@ -1406,7 +1406,7 @@ Class PortInfo from LineInfo
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.sound.sampled.Port$Info",P1,P2,P3])[2])
+		jvConstruct(["javax.sound.sampled.Port$Info",P1,P2,P3])
 		return self
 
 	Func getName
@@ -1687,6 +1687,6 @@ Class UnsupportedAudioFileException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.sound.sampled.UnsupportedAudioFileException",P1])[2])
+		jvConstruct(["javax.sound.sampled.UnsupportedAudioFileException",P1])
 		return self
 

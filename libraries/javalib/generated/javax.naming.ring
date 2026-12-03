@@ -184,7 +184,7 @@ Class NamingException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.NamingException",P1])[2])
+		jvConstruct(["javax.naming.NamingException",P1])
 		return self
 
 	Func appendRemainingComponent P1
@@ -269,7 +269,7 @@ Class AuthenticationException from NamingSecurityException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.AuthenticationException",P1])[2])
+		jvConstruct(["javax.naming.AuthenticationException",P1])
 		return self
 
 # javax.naming.AuthenticationNotSupportedException (class)
@@ -291,7 +291,7 @@ Class AuthenticationNotSupportedException from NamingSecurityException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.AuthenticationNotSupportedException",P1])[2])
+		jvConstruct(["javax.naming.AuthenticationNotSupportedException",P1])
 		return self
 
 # javax.naming.RefAddr (abstract)
@@ -340,7 +340,7 @@ Class BinaryRefAddr from RefAddr
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.naming.BinaryRefAddr",P1,P2])[2])
+		jvConstruct(["javax.naming.BinaryRefAddr",P1,P2])
 		return self
 
 # javax.naming.NameClassPair (class)
@@ -362,7 +362,7 @@ Class NameClassPair from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.naming.NameClassPair",P1,P2])[2])
+		jvConstruct(["javax.naming.NameClassPair",P1,P2])
 		return self
 
 	Func getClassName
@@ -412,7 +412,7 @@ Class Binding from NameClassPair
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.naming.Binding",P1,P2])[2])
+		jvConstruct(["javax.naming.Binding",P1,P2])
 		return self
 
 	Func getObject
@@ -441,7 +441,7 @@ Class CannotProceedException from NamingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.CannotProceedException",P1])[2])
+		jvConstruct(["javax.naming.CannotProceedException",P1])
 		return self
 
 	Func getAltName
@@ -491,7 +491,7 @@ Class CommunicationException from NamingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.CommunicationException",P1])[2])
+		jvConstruct(["javax.naming.CommunicationException",P1])
 		return self
 
 # javax.naming.CompositeName (class)
@@ -514,7 +514,7 @@ Class CompositeName from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.CompositeName",P1])[2])
+		jvConstruct(["javax.naming.CompositeName",P1])
 		return self
 
 	Func add P1
@@ -579,7 +579,7 @@ Class CompoundName from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.naming.CompoundName",P1,P2])[2])
+		jvConstruct(["javax.naming.CompoundName",P1,P2])
 		return self
 
 	Func add P1
@@ -643,7 +643,7 @@ Class ConfigurationException from NamingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.ConfigurationException",P1])[2])
+		jvConstruct(["javax.naming.ConfigurationException",P1])
 		return self
 
 # javax.naming.Context (interface)
@@ -799,7 +799,7 @@ Class ContextNotEmptyException from NamingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.ContextNotEmptyException",P1])[2])
+		jvConstruct(["javax.naming.ContextNotEmptyException",P1])
 		return self
 
 # javax.naming.InitialContext (class)
@@ -835,7 +835,7 @@ Class InitialContext from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.InitialContext",P1])[2])
+		jvConstruct(["javax.naming.InitialContext",P1])
 		return self
 
 	Func addToEnvironment P1,P2
@@ -959,7 +959,7 @@ Class InsufficientResourcesException from NamingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.InsufficientResourcesException",P1])[2])
+		jvConstruct(["javax.naming.InsufficientResourcesException",P1])
 		return self
 
 # javax.naming.InterruptedNamingException (class)
@@ -981,7 +981,7 @@ Class InterruptedNamingException from NamingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.InterruptedNamingException",P1])[2])
+		jvConstruct(["javax.naming.InterruptedNamingException",P1])
 		return self
 
 # javax.naming.InvalidNameException (class)
@@ -1003,7 +1003,7 @@ Class InvalidNameException from NamingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.InvalidNameException",P1])[2])
+		jvConstruct(["javax.naming.InvalidNameException",P1])
 		return self
 
 # javax.naming.LimitExceededException (class)
@@ -1025,7 +1025,7 @@ Class LimitExceededException from NamingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.LimitExceededException",P1])[2])
+		jvConstruct(["javax.naming.LimitExceededException",P1])
 		return self
 
 # javax.naming.LinkException (class)
@@ -1047,7 +1047,7 @@ Class LinkException from NamingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.LinkException",P1])[2])
+		jvConstruct(["javax.naming.LinkException",P1])
 		return self
 
 	Func getLinkExplanation
@@ -1097,7 +1097,7 @@ Class LinkLoopException from LinkException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.LinkLoopException",P1])[2])
+		jvConstruct(["javax.naming.LinkLoopException",P1])
 		return self
 
 # javax.naming.Reference (class)
@@ -1119,7 +1119,7 @@ Class NamingReference from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.Reference",P1])[2])
+		jvConstruct(["javax.naming.Reference",P1])
 		return self
 
 	Func add P1
@@ -1173,7 +1173,7 @@ Class LinkRef from NamingReference
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.LinkRef",P1])[2])
+		jvConstruct(["javax.naming.LinkRef",P1])
 		return self
 
 	Func getLinkName
@@ -1198,7 +1198,7 @@ Class MalformedLinkException from LinkException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.MalformedLinkException",P1])[2])
+		jvConstruct(["javax.naming.MalformedLinkException",P1])
 		return self
 
 # javax.naming.Name (interface)
@@ -1284,7 +1284,7 @@ Class NameAlreadyBoundException from NamingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.NameAlreadyBoundException",P1])[2])
+		jvConstruct(["javax.naming.NameAlreadyBoundException",P1])
 		return self
 
 # javax.naming.NameNotFoundException (class)
@@ -1306,7 +1306,7 @@ Class NameNotFoundException from NamingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.NameNotFoundException",P1])[2])
+		jvConstruct(["javax.naming.NameNotFoundException",P1])
 		return self
 
 # javax.naming.NameParser (interface)
@@ -1392,7 +1392,7 @@ Class NoInitialContextException from NamingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.NoInitialContextException",P1])[2])
+		jvConstruct(["javax.naming.NoInitialContextException",P1])
 		return self
 
 # javax.naming.NoPermissionException (class)
@@ -1414,7 +1414,7 @@ Class NoPermissionException from NamingSecurityException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.NoPermissionException",P1])[2])
+		jvConstruct(["javax.naming.NoPermissionException",P1])
 		return self
 
 # javax.naming.NotContextException (class)
@@ -1436,7 +1436,7 @@ Class NotContextException from NamingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.NotContextException",P1])[2])
+		jvConstruct(["javax.naming.NotContextException",P1])
 		return self
 
 # javax.naming.OperationNotSupportedException (class)
@@ -1458,7 +1458,7 @@ Class OperationNotSupportedException from NamingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.OperationNotSupportedException",P1])[2])
+		jvConstruct(["javax.naming.OperationNotSupportedException",P1])
 		return self
 
 # javax.naming.PartialResultException (class)
@@ -1480,7 +1480,7 @@ Class PartialResultException from NamingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.PartialResultException",P1])[2])
+		jvConstruct(["javax.naming.PartialResultException",P1])
 		return self
 
 # javax.naming.Referenceable (interface)
@@ -1560,7 +1560,7 @@ Class ServiceUnavailableException from NamingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.ServiceUnavailableException",P1])[2])
+		jvConstruct(["javax.naming.ServiceUnavailableException",P1])
 		return self
 
 # javax.naming.SizeLimitExceededException (class)
@@ -1582,7 +1582,7 @@ Class SizeLimitExceededException from LimitExceededException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.SizeLimitExceededException",P1])[2])
+		jvConstruct(["javax.naming.SizeLimitExceededException",P1])
 		return self
 
 # javax.naming.StringRefAddr (class)
@@ -1604,7 +1604,7 @@ Class StringRefAddr from RefAddr
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.naming.StringRefAddr",P1,P2])[2])
+		jvConstruct(["javax.naming.StringRefAddr",P1,P2])
 		return self
 
 # javax.naming.TimeLimitExceededException (class)
@@ -1626,6 +1626,6 @@ Class TimeLimitExceededException from LimitExceededException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.TimeLimitExceededException",P1])[2])
+		jvConstruct(["javax.naming.TimeLimitExceededException",P1])
 		return self
 

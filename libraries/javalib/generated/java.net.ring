@@ -355,7 +355,7 @@ Class SocketException from IOException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.net.SocketException",P1])[2])
+		jvConstruct(["java.net.SocketException",P1])
 		return self
 
 # java.net.BindException (class)
@@ -377,7 +377,7 @@ Class BindException from SocketException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.net.BindException",P1])[2])
+		jvConstruct(["java.net.BindException",P1])
 		return self
 
 # java.net.CacheRequest (abstract)
@@ -454,7 +454,7 @@ Class ConnectException from SocketException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.net.ConnectException",P1])[2])
+		jvConstruct(["java.net.ConnectException",P1])
 		return self
 
 # java.net.ContentHandler (abstract)
@@ -559,7 +559,7 @@ Class CookieManager from CookieHandler
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.net.CookieManager",P1,P2])[2])
+		jvConstruct(["java.net.CookieManager",P1,P2])
 		return self
 
 	Func getCookieStore
@@ -664,7 +664,7 @@ Class DatagramPacket from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.net.DatagramPacket",P1,P2])[2])
+		jvConstruct(["java.net.DatagramPacket",P1,P2])
 		return self
 
 	Func getAddress
@@ -724,7 +724,7 @@ Class DatagramSocket from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.net.DatagramSocket",P1])[2])
+		jvConstruct(["java.net.DatagramSocket",P1])
 		return self
 
 	Func bind P1
@@ -999,7 +999,7 @@ Class HttpCookie from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.net.HttpCookie",P1,P2])[2])
+		jvConstruct(["java.net.HttpCookie",P1,P2])
 		return self
 
 	Func clone
@@ -1113,7 +1113,7 @@ Class HttpRetryException from IOException
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.net.HttpRetryException",P1,P2])[2])
+		jvConstruct(["java.net.HttpRetryException",P1,P2])
 		return self
 
 	Func getLocation
@@ -1739,7 +1739,7 @@ Class InetSocketAddress from SocketAddress
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.net.InetSocketAddress",P1])[2])
+		jvConstruct(["java.net.InetSocketAddress",P1])
 		return self
 
 	Func createUnresolved P1,P2
@@ -1854,7 +1854,7 @@ Class MalformedURLException from IOException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.net.MalformedURLException",P1])[2])
+		jvConstruct(["java.net.MalformedURLException",P1])
 		return self
 
 # java.net.MulticastSocket (class)
@@ -1876,7 +1876,7 @@ Class MulticastSocket from DatagramSocket
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.net.MulticastSocket",P1])[2])
+		jvConstruct(["java.net.MulticastSocket",P1])
 		return self
 
 	Func getInterface
@@ -1945,7 +1945,7 @@ Class NetPermission from BasicPermission
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.net.NetPermission",P1])[2])
+		jvConstruct(["java.net.NetPermission",P1])
 		return self
 
 # java.net.NetworkInterface (class)
@@ -2051,7 +2051,7 @@ Class NoRouteToHostException from SocketException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.net.NoRouteToHostException",P1])[2])
+		jvConstruct(["java.net.NoRouteToHostException",P1])
 		return self
 
 # java.net.PasswordAuthentication (class)
@@ -2073,7 +2073,7 @@ Class PasswordAuthentication from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.net.PasswordAuthentication",P1,P2])[2])
+		jvConstruct(["java.net.PasswordAuthentication",P1,P2])
 		return self
 
 	Func getPassword
@@ -2101,7 +2101,7 @@ Class PortUnreachableException from SocketException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.net.PortUnreachableException",P1])[2])
+		jvConstruct(["java.net.PortUnreachableException",P1])
 		return self
 
 # java.net.ProtocolException (class)
@@ -2123,7 +2123,7 @@ Class ProtocolException from IOException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.net.ProtocolException",P1])[2])
+		jvConstruct(["java.net.ProtocolException",P1])
 		return self
 
 # java.net.ProtocolFamily (interface)
@@ -2170,7 +2170,7 @@ Class NetProxy from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.net.Proxy",P1,P2])[2])
+		jvConstruct(["java.net.Proxy",P1,P2])
 		return self
 
 	Func address
@@ -2351,7 +2351,7 @@ Class ServerSocket from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.net.ServerSocket",P1])[2])
+		jvConstruct(["java.net.ServerSocket",P1])
 		return self
 
 	Func accept
@@ -2440,7 +2440,7 @@ Class Socket from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.net.Socket",P1])[2])
+		jvConstruct(["java.net.Socket",P1])
 		return self
 
 	Func bind P1
@@ -2835,7 +2835,7 @@ Class SocketPermission from Permission
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.net.SocketPermission",P1,P2])[2])
+		jvConstruct(["java.net.SocketPermission",P1,P2])
 		return self
 
 # java.net.SocketTimeoutException (class)
@@ -2857,7 +2857,7 @@ Class SocketTimeoutException from InterruptedIOException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.net.SocketTimeoutException",P1])[2])
+		jvConstruct(["java.net.SocketTimeoutException",P1])
 		return self
 
 # java.net.StandardProtocolFamily (enum)
@@ -2987,7 +2987,7 @@ Class URI from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.net.URI",P1])[2])
+		jvConstruct(["java.net.URI",P1])
 		return self
 
 	Func compareTo P1
@@ -3084,7 +3084,7 @@ Class URISyntaxException from Exception
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.net.URISyntaxException",P1,P2])[2])
+		jvConstruct(["java.net.URISyntaxException",P1,P2])
 		return self
 
 	Func getIndex
@@ -3191,7 +3191,7 @@ Class URLClassLoader from SecureClassLoader
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.net.URLClassLoader",P1])[2])
+		jvConstruct(["java.net.URLClassLoader",P1])
 		return self
 
 	Func close
@@ -3277,7 +3277,7 @@ Class URLPermission from Permission
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.net.URLPermission",P1])[2])
+		jvConstruct(["java.net.URLPermission",P1])
 		return self
 
 # java.net.URLStreamHandler (abstract)
@@ -3371,7 +3371,7 @@ Class UnknownHostException from IOException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.net.UnknownHostException",P1])[2])
+		jvConstruct(["java.net.UnknownHostException",P1])
 		return self
 
 # java.net.UnknownServiceException (class)
@@ -3393,6 +3393,6 @@ Class UnknownServiceException from IOException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.net.UnknownServiceException",P1])[2])
+		jvConstruct(["java.net.UnknownServiceException",P1])
 		return self
 

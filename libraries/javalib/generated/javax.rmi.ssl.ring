@@ -52,7 +52,7 @@ Class SslRMIServerSocketFactory from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.rmi.ssl.SslRMIServerSocketFactory",P1,P2,P3])[2])
+		jvConstruct(["javax.rmi.ssl.SslRMIServerSocketFactory",P1,P2,P3])
 		return self
 
 	Func createServerSocket P1

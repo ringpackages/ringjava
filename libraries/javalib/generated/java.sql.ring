@@ -279,7 +279,7 @@ Class SQLException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.sql.SQLException",P1])[2])
+		jvConstruct(["java.sql.SQLException",P1])
 		return self
 
 	Func @forEach P1
@@ -324,7 +324,7 @@ Class BatchUpdateException from SQLException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.sql.BatchUpdateException",P1])[2])
+		jvConstruct(["java.sql.BatchUpdateException",P1])
 		return self
 
 	Func getLargeUpdateCounts
@@ -1135,7 +1135,7 @@ Class SQLWarning from SQLException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.sql.SQLWarning",P1])[2])
+		jvConstruct(["java.sql.SQLWarning",P1])
 		return self
 
 	Func getNextWarning
@@ -1164,7 +1164,7 @@ Class DataTruncation from SQLWarning
 	ok
 
 	Func init P1,P2,P3,P4,P5
-		jvReplace(java_do("new",["java.sql.DataTruncation",P1,P2,P3,P4,P5])[2])
+		jvConstruct(["java.sql.DataTruncation",P1,P2,P3,P4,P5])
 		return self
 
 	Func getDataSize
@@ -1997,7 +1997,7 @@ Class SqlDate from Date
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.sql.Date",P1])[2])
+		jvConstruct(["java.sql.Date",P1])
 		return self
 
 	Func toLocalDate
@@ -2163,7 +2163,7 @@ Class DriverPropertyInfo from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.sql.DriverPropertyInfo",P1,P2])[2])
+		jvConstruct(["java.sql.DriverPropertyInfo",P1,P2])
 		return self
 
 	Func Getname
@@ -3512,7 +3512,7 @@ Class SQLClientInfoException from SQLException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.sql.SQLClientInfoException",P1])[2])
+		jvConstruct(["java.sql.SQLClientInfoException",P1])
 		return self
 
 	Func getFailedProperties
@@ -3569,7 +3569,7 @@ Class SQLNonTransientException from SQLException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.sql.SQLNonTransientException",P1])[2])
+		jvConstruct(["java.sql.SQLNonTransientException",P1])
 		return self
 
 # java.sql.SQLDataException (class)
@@ -3591,7 +3591,7 @@ Class SQLDataException from SQLNonTransientException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.sql.SQLDataException",P1])[2])
+		jvConstruct(["java.sql.SQLDataException",P1])
 		return self
 
 # java.sql.SQLFeatureNotSupportedException (class)
@@ -3613,7 +3613,7 @@ Class SQLFeatureNotSupportedException from SQLNonTransientException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.sql.SQLFeatureNotSupportedException",P1])[2])
+		jvConstruct(["java.sql.SQLFeatureNotSupportedException",P1])
 		return self
 
 # java.sql.SQLInput (interface)
@@ -3737,7 +3737,7 @@ Class SQLIntegrityConstraintViolationException from SQLNonTransientException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.sql.SQLIntegrityConstraintViolationException",P1])[2])
+		jvConstruct(["java.sql.SQLIntegrityConstraintViolationException",P1])
 		return self
 
 # java.sql.SQLInvalidAuthorizationSpecException (class)
@@ -3759,7 +3759,7 @@ Class SQLInvalidAuthorizationSpecException from SQLNonTransientException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.sql.SQLInvalidAuthorizationSpecException",P1])[2])
+		jvConstruct(["java.sql.SQLInvalidAuthorizationSpecException",P1])
 		return self
 
 # java.sql.SQLNonTransientConnectionException (class)
@@ -3781,7 +3781,7 @@ Class SQLNonTransientConnectionException from SQLNonTransientException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.sql.SQLNonTransientConnectionException",P1])[2])
+		jvConstruct(["java.sql.SQLNonTransientConnectionException",P1])
 		return self
 
 # java.sql.SQLOutput (interface)
@@ -3932,7 +3932,7 @@ Class SQLPermission from BasicPermission
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.sql.SQLPermission",P1])[2])
+		jvConstruct(["java.sql.SQLPermission",P1])
 		return self
 
 # java.sql.SQLRecoverableException (class)
@@ -3954,7 +3954,7 @@ Class SQLRecoverableException from SQLException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.sql.SQLRecoverableException",P1])[2])
+		jvConstruct(["java.sql.SQLRecoverableException",P1])
 		return self
 
 # java.sql.SQLSyntaxErrorException (class)
@@ -3976,7 +3976,7 @@ Class SQLSyntaxErrorException from SQLNonTransientException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.sql.SQLSyntaxErrorException",P1])[2])
+		jvConstruct(["java.sql.SQLSyntaxErrorException",P1])
 		return self
 
 # java.sql.SQLTransientException (class)
@@ -3998,7 +3998,7 @@ Class SQLTransientException from SQLException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.sql.SQLTransientException",P1])[2])
+		jvConstruct(["java.sql.SQLTransientException",P1])
 		return self
 
 # java.sql.SQLTimeoutException (class)
@@ -4020,7 +4020,7 @@ Class SQLTimeoutException from SQLTransientException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.sql.SQLTimeoutException",P1])[2])
+		jvConstruct(["java.sql.SQLTimeoutException",P1])
 		return self
 
 # java.sql.SQLTransactionRollbackException (class)
@@ -4042,7 +4042,7 @@ Class SQLTransactionRollbackException from SQLTransientException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.sql.SQLTransactionRollbackException",P1])[2])
+		jvConstruct(["java.sql.SQLTransactionRollbackException",P1])
 		return self
 
 # java.sql.SQLTransientConnectionException (class)
@@ -4064,7 +4064,7 @@ Class SQLTransientConnectionException from SQLTransientException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.sql.SQLTransientConnectionException",P1])[2])
+		jvConstruct(["java.sql.SQLTransientConnectionException",P1])
 		return self
 
 # java.sql.SQLType (interface)
@@ -4470,7 +4470,7 @@ Class Time from Date
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.sql.Time",P1])[2])
+		jvConstruct(["java.sql.Time",P1])
 		return self
 
 	Func toLocalTime
@@ -4498,7 +4498,7 @@ Class SqlTimestamp from Date
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.sql.Timestamp",P1])[2])
+		jvConstruct(["java.sql.Timestamp",P1])
 		return self
 
 	Func getNanos

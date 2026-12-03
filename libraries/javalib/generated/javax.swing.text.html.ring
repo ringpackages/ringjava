@@ -195,7 +195,7 @@ Class BlockView from BoxView
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.text.html.BlockView",P1,P2])[2])
+		jvConstruct(["javax.swing.text.html.BlockView",P1,P2])
 		return self
 
 # javax.swing.text.html.CSS (class)
@@ -515,7 +515,7 @@ Class HTMLFrameHyperlinkEvent from HyperlinkEvent
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.swing.text.html.HTMLFrameHyperlinkEvent",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.swing.text.html.HTMLFrameHyperlinkEvent",P1,P2,P3,P4])
 		return self
 
 	Func getTarget
@@ -604,7 +604,7 @@ Class FormView from ComponentView
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.html.FormView",P1])[2])
+		jvConstruct(["javax.swing.text.html.FormView",P1])
 		return self
 
 	Func actionPerformed P1
@@ -1351,7 +1351,7 @@ Class HTMLUnknownTag from HTMLTag
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.html.HTML$UnknownTag",P1])[2])
+		jvConstruct(["javax.swing.text.html.HTML$UnknownTag",P1])
 		return self
 
 # javax.swing.text.html.HTMLDocument (class)
@@ -1374,7 +1374,7 @@ Class HTMLDocument from DefaultStyledDocument
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.html.HTMLDocument",P1])[2])
+		jvConstruct(["javax.swing.text.html.HTMLDocument",P1])
 		return self
 
 	Func getBase
@@ -1524,7 +1524,7 @@ Class HTMLDocumentHTMLReader from HTMLEditorKitParserCallback
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.text.html.HTMLDocument$HTMLReader",P1,P2])[2])
+		jvConstruct(["javax.swing.text.html.HTMLDocument$HTMLReader",P1,P2])
 		return self
 
 # javax.swing.text.html.HTMLDocument$HTMLReader$TagAction (class)
@@ -1546,7 +1546,7 @@ Class HTMLDocumentHTMLReaderTagAction from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.html.HTMLDocument$HTMLReader$TagAction",P1])[2])
+		jvConstruct(["javax.swing.text.html.HTMLDocument$HTMLReader$TagAction",P1])
 		return self
 
 	Func @end P1
@@ -1576,7 +1576,7 @@ Class HTMLDocumentHTMLReaderBlockAction from HTMLDocumentHTMLReaderTagAction
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.html.HTMLDocument$HTMLReader$BlockAction",P1])[2])
+		jvConstruct(["javax.swing.text.html.HTMLDocument$HTMLReader$BlockAction",P1])
 		return self
 
 # javax.swing.text.html.HTMLDocument$HTMLReader$ParagraphAction (class)
@@ -1598,7 +1598,7 @@ Class HTMLDocumentHTMLReaderParagraphAction from HTMLDocumentHTMLReaderBlockActi
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.html.HTMLDocument$HTMLReader$ParagraphAction",P1])[2])
+		jvConstruct(["javax.swing.text.html.HTMLDocument$HTMLReader$ParagraphAction",P1])
 		return self
 
 # javax.swing.text.html.HTMLDocument$HTMLReader$CharacterAction (class)
@@ -1620,7 +1620,7 @@ Class HTMLDocumentHTMLReaderCharacterAction from HTMLDocumentHTMLReaderTagAction
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.html.HTMLDocument$HTMLReader$CharacterAction",P1])[2])
+		jvConstruct(["javax.swing.text.html.HTMLDocument$HTMLReader$CharacterAction",P1])
 		return self
 
 # javax.swing.text.html.HTMLDocument$HTMLReader$SpecialAction (class)
@@ -1642,7 +1642,7 @@ Class HTMLDocumentHTMLReaderSpecialAction from HTMLDocumentHTMLReaderTagAction
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.html.HTMLDocument$HTMLReader$SpecialAction",P1])[2])
+		jvConstruct(["javax.swing.text.html.HTMLDocument$HTMLReader$SpecialAction",P1])
 		return self
 
 # javax.swing.text.html.HTMLDocument$HTMLReader$FormAction (class)
@@ -1664,7 +1664,7 @@ Class HTMLDocumentHTMLReaderFormAction from HTMLDocumentHTMLReaderSpecialAction
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.html.HTMLDocument$HTMLReader$FormAction",P1])[2])
+		jvConstruct(["javax.swing.text.html.HTMLDocument$HTMLReader$FormAction",P1])
 		return self
 
 # javax.swing.text.html.HTMLDocument$HTMLReader$HiddenAction (class)
@@ -1686,7 +1686,7 @@ Class HTMLDocumentHTMLReaderHiddenAction from HTMLDocumentHTMLReaderTagAction
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.html.HTMLDocument$HTMLReader$HiddenAction",P1])[2])
+		jvConstruct(["javax.swing.text.html.HTMLDocument$HTMLReader$HiddenAction",P1])
 		return self
 
 # javax.swing.text.html.HTMLDocument$HTMLReader$IsindexAction (class)
@@ -1708,7 +1708,7 @@ Class HTMLDocumentHTMLReaderIsindexAction from HTMLDocumentHTMLReaderTagAction
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.html.HTMLDocument$HTMLReader$IsindexAction",P1])[2])
+		jvConstruct(["javax.swing.text.html.HTMLDocument$HTMLReader$IsindexAction",P1])
 		return self
 
 # javax.swing.text.html.HTMLDocument$HTMLReader$PreAction (class)
@@ -1730,7 +1730,7 @@ Class HTMLDocumentHTMLReaderPreAction from HTMLDocumentHTMLReaderBlockAction
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.html.HTMLDocument$HTMLReader$PreAction",P1])[2])
+		jvConstruct(["javax.swing.text.html.HTMLDocument$HTMLReader$PreAction",P1])
 		return self
 
 # javax.swing.text.html.HTMLDocument$RunElement (class)
@@ -1752,7 +1752,7 @@ Class HTMLDocumentRunElement from AbstractDocumentLeafElement
 	ok
 
 	Func init P1,P2,P3,P4,P5
-		jvReplace(java_do("new",["javax.swing.text.html.HTMLDocument$RunElement",P1,P2,P3,P4,P5])[2])
+		jvConstruct(["javax.swing.text.html.HTMLDocument$RunElement",P1,P2,P3,P4,P5])
 		return self
 
 # javax.swing.text.html.HTMLDocument$BlockElement (class)
@@ -1774,7 +1774,7 @@ Class HTMLDocumentBlockElement from AbstractDocumentBranchElement
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.swing.text.html.HTMLDocument$BlockElement",P1,P2,P3])[2])
+		jvConstruct(["javax.swing.text.html.HTMLDocument$BlockElement",P1,P2,P3])
 		return self
 
 # javax.swing.text.html.HTMLDocument$Iterator (abstract)
@@ -2035,7 +2035,7 @@ Class HTMLEditorKitInsertHTMLTextAction from HTMLEditorKitHTMLTextAction
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.swing.text.html.HTMLEditorKit$InsertHTMLTextAction",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.swing.text.html.HTMLEditorKit$InsertHTMLTextAction",P1,P2,P3,P4])
 		return self
 
 # javax.swing.text.html.HTMLWriter (class)
@@ -2057,7 +2057,7 @@ Class HTMLWriter from AbstractWriter
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.text.html.HTMLWriter",P1,P2])[2])
+		jvConstruct(["javax.swing.text.html.HTMLWriter",P1,P2])
 		return self
 
 	Func write
@@ -2083,7 +2083,7 @@ Class ImageView from View
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.html.ImageView",P1])[2])
+		jvConstruct(["javax.swing.text.html.ImageView",P1])
 		return self
 
 	Func getAltText
@@ -2127,7 +2127,7 @@ Class InlineView from LabelView
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.html.InlineView",P1])[2])
+		jvConstruct(["javax.swing.text.html.InlineView",P1])
 		return self
 
 # javax.swing.text.html.ListView (class)
@@ -2149,7 +2149,7 @@ Class ListView from BlockView
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.html.ListView",P1])[2])
+		jvConstruct(["javax.swing.text.html.ListView",P1])
 		return self
 
 # javax.swing.text.html.MinimalHTMLWriter (class)
@@ -2171,7 +2171,7 @@ Class MinimalHTMLWriter from AbstractWriter
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.text.html.MinimalHTMLWriter",P1,P2])[2])
+		jvConstruct(["javax.swing.text.html.MinimalHTMLWriter",P1,P2])
 		return self
 
 	Func write
@@ -2197,7 +2197,7 @@ Class ObjectView from ComponentView
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.html.ObjectView",P1])[2])
+		jvConstruct(["javax.swing.text.html.ObjectView",P1])
 		return self
 
 # javax.swing.text.html.Option (class)
@@ -2219,7 +2219,7 @@ Class Option from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.html.Option",P1])[2])
+		jvConstruct(["javax.swing.text.html.Option",P1])
 		return self
 
 	Func getAttributes
@@ -2257,7 +2257,7 @@ Class HtmlParagraphView from ParagraphView
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.html.ParagraphView",P1])[2])
+		jvConstruct(["javax.swing.text.html.ParagraphView",P1])
 		return self
 
 # javax.swing.text.html.StyleSheet (class)

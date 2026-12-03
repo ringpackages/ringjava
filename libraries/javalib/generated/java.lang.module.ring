@@ -141,7 +141,7 @@ Class FindException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.module.FindException",P1])[2])
+		jvConstruct(["java.lang.module.FindException",P1])
 		return self
 
 # java.lang.module.InvalidModuleDescriptorException (class)
@@ -163,7 +163,7 @@ Class InvalidModuleDescriptorException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.module.InvalidModuleDescriptorException",P1])[2])
+		jvConstruct(["java.lang.module.InvalidModuleDescriptorException",P1])
 		return self
 
 # java.lang.module.ModuleDescriptor (class)
@@ -751,7 +751,7 @@ Class ResolutionException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.module.ResolutionException",P1])[2])
+		jvConstruct(["java.lang.module.ResolutionException",P1])
 		return self
 
 # java.lang.module.ResolvedModule (class)

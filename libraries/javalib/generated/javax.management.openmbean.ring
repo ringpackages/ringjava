@@ -165,7 +165,7 @@ Class ArrayType from OpenmbeanOpenType
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.management.openmbean.ArrayType",P1,P2])[2])
+		jvConstruct(["javax.management.openmbean.ArrayType",P1,P2])
 		return self
 
 	Func getArrayType P1
@@ -247,7 +247,7 @@ Class CompositeDataInvocationHandler from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.openmbean.CompositeDataInvocationHandler",P1])[2])
+		jvConstruct(["javax.management.openmbean.CompositeDataInvocationHandler",P1])
 		return self
 
 	Func getCompositeData
@@ -275,7 +275,7 @@ Class CompositeDataSupport from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.management.openmbean.CompositeDataSupport",P1,P2])[2])
+		jvConstruct(["javax.management.openmbean.CompositeDataSupport",P1,P2])
 		return self
 
 	Func containsKey P1
@@ -339,7 +339,7 @@ Class CompositeType from OpenmbeanOpenType
 	ok
 
 	Func init P1,P2,P3,P4,P5
-		jvReplace(java_do("new",["javax.management.openmbean.CompositeType",P1,P2,P3,P4,P5])[2])
+		jvConstruct(["javax.management.openmbean.CompositeType",P1,P2,P3,P4,P5])
 		return self
 
 	Func containsKey P1
@@ -373,7 +373,7 @@ Class OpenmbeanInvalidKeyException from IllegalArgumentException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.openmbean.InvalidKeyException",P1])[2])
+		jvConstruct(["javax.management.openmbean.InvalidKeyException",P1])
 		return self
 
 # javax.management.openmbean.InvalidOpenTypeException (class)
@@ -395,7 +395,7 @@ Class InvalidOpenTypeException from IllegalArgumentException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.openmbean.InvalidOpenTypeException",P1])[2])
+		jvConstruct(["javax.management.openmbean.InvalidOpenTypeException",P1])
 		return self
 
 # javax.management.openmbean.KeyAlreadyExistsException (class)
@@ -417,7 +417,7 @@ Class KeyAlreadyExistsException from IllegalArgumentException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.openmbean.KeyAlreadyExistsException",P1])[2])
+		jvConstruct(["javax.management.openmbean.KeyAlreadyExistsException",P1])
 		return self
 
 # javax.management.openmbean.OpenDataException (class)
@@ -439,7 +439,7 @@ Class OpenDataException from JMException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.openmbean.OpenDataException",P1])[2])
+		jvConstruct(["javax.management.openmbean.OpenDataException",P1])
 		return self
 
 # javax.management.openmbean.OpenMBeanAttributeInfo (interface)
@@ -533,7 +533,7 @@ Class OpenMBeanAttributeInfoSupport from MBeanAttributeInfo
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6
-		jvReplace(java_do("new",["javax.management.openmbean.OpenMBeanAttributeInfoSupport",P1,P2,P3,P4,P5,P6])[2])
+		jvConstruct(["javax.management.openmbean.OpenMBeanAttributeInfoSupport",P1,P2,P3,P4,P5,P6])
 		return self
 
 	Func getDefaultValue
@@ -621,7 +621,7 @@ Class OpenMBeanConstructorInfoSupport from MBeanConstructorInfo
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.management.openmbean.OpenMBeanConstructorInfoSupport",P1,P2,P3])[2])
+		jvConstruct(["javax.management.openmbean.OpenMBeanConstructorInfoSupport",P1,P2,P3])
 		return self
 
 # javax.management.openmbean.OpenMBeanInfo (interface)
@@ -688,7 +688,7 @@ Class OpenMBeanInfoSupport from MBeanInfo
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6
-		jvReplace(java_do("new",["javax.management.openmbean.OpenMBeanInfoSupport",P1,P2,P3,P4,P5,P6])[2])
+		jvConstruct(["javax.management.openmbean.OpenMBeanInfoSupport",P1,P2,P3,P4,P5,P6])
 		return self
 
 # javax.management.openmbean.OpenMBeanOperationInfo (interface)
@@ -755,7 +755,7 @@ Class OpenMBeanOperationInfoSupport from MBeanOperationInfo
 	ok
 
 	Func init P1,P2,P3,P4,P5
-		jvReplace(java_do("new",["javax.management.openmbean.OpenMBeanOperationInfoSupport",P1,P2,P3,P4,P5])[2])
+		jvConstruct(["javax.management.openmbean.OpenMBeanOperationInfoSupport",P1,P2,P3,P4,P5])
 		return self
 
 	Func getReturnOpenType
@@ -843,7 +843,7 @@ Class OpenMBeanParameterInfoSupport from MBeanParameterInfo
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.management.openmbean.OpenMBeanParameterInfoSupport",P1,P2,P3])[2])
+		jvConstruct(["javax.management.openmbean.OpenMBeanParameterInfoSupport",P1,P2,P3])
 		return self
 
 	Func getDefaultValue
@@ -1044,7 +1044,7 @@ Class TabularDataSupport from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.openmbean.TabularDataSupport",P1])[2])
+		jvConstruct(["javax.management.openmbean.TabularDataSupport",P1])
 		return self
 
 	Func calculateIndex P1
@@ -1142,7 +1142,7 @@ Class TabularType from OpenmbeanOpenType
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.management.openmbean.TabularType",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.management.openmbean.TabularType",P1,P2,P3,P4])
 		return self
 
 	Func getIndexNames

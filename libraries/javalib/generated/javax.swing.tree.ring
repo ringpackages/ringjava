@@ -247,7 +247,7 @@ Class DefaultMutableTreeNode from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.tree.DefaultMutableTreeNode",P1])[2])
+		jvConstruct(["javax.swing.tree.DefaultMutableTreeNode",P1])
 		return self
 
 	Func add P1
@@ -424,7 +424,7 @@ Class DefaultTreeCellEditor from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.tree.DefaultTreeCellEditor",P1,P2])[2])
+		jvConstruct(["javax.swing.tree.DefaultTreeCellEditor",P1,P2])
 		return self
 
 	Func actionPerformed P1
@@ -498,7 +498,7 @@ Class DefaultTreeCellEditorEditorContainer from Container
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.tree.DefaultTreeCellEditor$EditorContainer",P1])[2])
+		jvConstruct(["javax.swing.tree.DefaultTreeCellEditor$EditorContainer",P1])
 		return self
 
 	Func EditorContainer
@@ -524,7 +524,7 @@ Class DefaultTreeCellEditorDefaultTextField from JTextField
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.tree.DefaultTreeCellEditor$DefaultTextField",P1,P2])[2])
+		jvConstruct(["javax.swing.tree.DefaultTreeCellEditor$DefaultTextField",P1,P2])
 		return self
 
 # javax.swing.tree.DefaultTreeCellRenderer (class)
@@ -635,7 +635,7 @@ Class DefaultTreeModel from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.tree.DefaultTreeModel",P1])[2])
+		jvConstruct(["javax.swing.tree.DefaultTreeModel",P1])
 		return self
 
 	Func addTreeModelListener P1
@@ -880,7 +880,7 @@ Class ExpandVetoException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.tree.ExpandVetoException",P1])[2])
+		jvConstruct(["javax.swing.tree.ExpandVetoException",P1])
 		return self
 
 # javax.swing.tree.FixedHeightLayoutCache (class)
@@ -1171,7 +1171,7 @@ Class TreePath from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.tree.TreePath",P1])[2])
+		jvConstruct(["javax.swing.tree.TreePath",P1])
 		return self
 
 	Func getLastPathComponent

@@ -257,7 +257,7 @@ Class XPathException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.xpath.XPathException",P1])[2])
+		jvConstruct(["javax.xml.xpath.XPathException",P1])
 		return self
 
 # javax.xml.xpath.XPathExpression (interface)
@@ -306,7 +306,7 @@ Class XPathExpressionException from XPathException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.xpath.XPathExpressionException",P1])[2])
+		jvConstruct(["javax.xml.xpath.XPathExpressionException",P1])
 		return self
 
 # javax.xml.xpath.XPathFactory (abstract)
@@ -391,7 +391,7 @@ Class XPathFactoryConfigurationException from XPathException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.xpath.XPathFactoryConfigurationException",P1])[2])
+		jvConstruct(["javax.xml.xpath.XPathFactoryConfigurationException",P1])
 		return self
 
 # javax.xml.xpath.XPathFunction (interface)
@@ -437,7 +437,7 @@ Class XPathFunctionException from XPathExpressionException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.xpath.XPathFunctionException",P1])[2])
+		jvConstruct(["javax.xml.xpath.XPathFunctionException",P1])
 		return self
 
 # javax.xml.xpath.XPathFunctionResolver (interface)

@@ -71,7 +71,7 @@ Class DOMResult from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.transform.dom.DOMResult",P1])[2])
+		jvConstruct(["javax.xml.transform.dom.DOMResult",P1])
 		return self
 
 	Func getNextSibling
@@ -124,7 +124,7 @@ Class DOMSource from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.transform.dom.DOMSource",P1])[2])
+		jvConstruct(["javax.xml.transform.dom.DOMSource",P1])
 		return self
 
 	Func getNode

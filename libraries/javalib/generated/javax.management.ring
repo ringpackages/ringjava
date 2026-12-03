@@ -302,7 +302,7 @@ Class ManagementAttribute from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.management.Attribute",P1,P2])[2])
+		jvConstruct(["javax.management.Attribute",P1,P2])
 		return self
 
 	Func getName
@@ -330,7 +330,7 @@ Class Notification from EventObject
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.management.Notification",P1,P2,P3])[2])
+		jvConstruct(["javax.management.Notification",P1,P2,P3])
 		return self
 
 	Func getMessage
@@ -384,7 +384,7 @@ Class AttributeChangeNotification from Notification
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6,P7,P8
-		jvReplace(java_do("new",["javax.management.AttributeChangeNotification",P1,P2,P3,P4,P5,P6,P7,P8])[2])
+		jvConstruct(["javax.management.AttributeChangeNotification",P1,P2,P3,P4,P5,P6,P7,P8])
 		return self
 
 	Func getAttributeName
@@ -460,7 +460,7 @@ Class ManagementAttributeList from ArrayList
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.AttributeList",P1])[2])
+		jvConstruct(["javax.management.AttributeList",P1])
 		return self
 
 	Func asList
@@ -485,7 +485,7 @@ Class JMException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.JMException",P1])[2])
+		jvConstruct(["javax.management.JMException",P1])
 		return self
 
 # javax.management.OperationsException (class)
@@ -507,7 +507,7 @@ Class OperationsException from JMException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.OperationsException",P1])[2])
+		jvConstruct(["javax.management.OperationsException",P1])
 		return self
 
 # javax.management.AttributeNotFoundException (class)
@@ -529,7 +529,7 @@ Class AttributeNotFoundException from OperationsException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.AttributeNotFoundException",P1])[2])
+		jvConstruct(["javax.management.AttributeNotFoundException",P1])
 		return self
 
 # javax.management.AttributeValueExp (class)
@@ -551,7 +551,7 @@ Class AttributeValueExp from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.AttributeValueExp",P1])[2])
+		jvConstruct(["javax.management.AttributeValueExp",P1])
 		return self
 
 	Func apply P1
@@ -583,7 +583,7 @@ Class BadAttributeValueExpException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.BadAttributeValueExpException",P1])[2])
+		jvConstruct(["javax.management.BadAttributeValueExpException",P1])
 		return self
 
 # javax.management.BadBinaryOpValueExpException (class)
@@ -605,7 +605,7 @@ Class BadBinaryOpValueExpException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.BadBinaryOpValueExpException",P1])[2])
+		jvConstruct(["javax.management.BadBinaryOpValueExpException",P1])
 		return self
 
 	Func getExp
@@ -630,7 +630,7 @@ Class BadStringOperationException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.BadStringOperationException",P1])[2])
+		jvConstruct(["javax.management.BadStringOperationException",P1])
 		return self
 
 # javax.management.DefaultLoaderRepository (class)
@@ -829,7 +829,7 @@ Class ImmutableDescriptor from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.ImmutableDescriptor",P1])[2])
+		jvConstruct(["javax.management.ImmutableDescriptor",P1])
 		return self
 
 	Func clone
@@ -887,7 +887,7 @@ Class InstanceAlreadyExistsException from OperationsException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.InstanceAlreadyExistsException",P1])[2])
+		jvConstruct(["javax.management.InstanceAlreadyExistsException",P1])
 		return self
 
 # javax.management.InstanceNotFoundException (class)
@@ -909,7 +909,7 @@ Class InstanceNotFoundException from OperationsException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.InstanceNotFoundException",P1])[2])
+		jvConstruct(["javax.management.InstanceNotFoundException",P1])
 		return self
 
 # javax.management.IntrospectionException (class)
@@ -931,7 +931,7 @@ Class ManagementIntrospectionException from OperationsException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.IntrospectionException",P1])[2])
+		jvConstruct(["javax.management.IntrospectionException",P1])
 		return self
 
 # javax.management.InvalidApplicationException (class)
@@ -953,7 +953,7 @@ Class InvalidApplicationException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.InvalidApplicationException",P1])[2])
+		jvConstruct(["javax.management.InvalidApplicationException",P1])
 		return self
 
 # javax.management.InvalidAttributeValueException (class)
@@ -975,7 +975,7 @@ Class InvalidAttributeValueException from OperationsException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.InvalidAttributeValueException",P1])[2])
+		jvConstruct(["javax.management.InvalidAttributeValueException",P1])
 		return self
 
 # javax.management.JMRuntimeException (class)
@@ -997,7 +997,7 @@ Class JMRuntimeException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.JMRuntimeException",P1])[2])
+		jvConstruct(["javax.management.JMRuntimeException",P1])
 		return self
 
 # javax.management.JMX (class)
@@ -1085,7 +1085,7 @@ Class ListenerNotFoundException from OperationsException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.ListenerNotFoundException",P1])[2])
+		jvConstruct(["javax.management.ListenerNotFoundException",P1])
 		return self
 
 # javax.management.MBeanFeatureInfo (class)
@@ -1107,7 +1107,7 @@ Class MBeanFeatureInfo from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.management.MBeanFeatureInfo",P1,P2])[2])
+		jvConstruct(["javax.management.MBeanFeatureInfo",P1,P2])
 		return self
 
 	Func getDescription
@@ -1138,7 +1138,7 @@ Class MBeanAttributeInfo from MBeanFeatureInfo
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.management.MBeanAttributeInfo",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.management.MBeanAttributeInfo",P1,P2,P3,P4])
 		return self
 
 	Func clone
@@ -1175,7 +1175,7 @@ Class MBeanConstructorInfo from MBeanFeatureInfo
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.management.MBeanConstructorInfo",P1,P2])[2])
+		jvConstruct(["javax.management.MBeanConstructorInfo",P1,P2])
 		return self
 
 	Func clone
@@ -1203,7 +1203,7 @@ Class MBeanException from JMException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.MBeanException",P1])[2])
+		jvConstruct(["javax.management.MBeanException",P1])
 		return self
 
 	Func getTargetException
@@ -1228,7 +1228,7 @@ Class MBeanInfo from Object
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6
-		jvReplace(java_do("new",["javax.management.MBeanInfo",P1,P2,P3,P4,P5,P6])[2])
+		jvConstruct(["javax.management.MBeanInfo",P1,P2,P3,P4,P5,P6])
 		return self
 
 	Func clone
@@ -1274,7 +1274,7 @@ Class MBeanNotificationInfo from MBeanFeatureInfo
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.management.MBeanNotificationInfo",P1,P2,P3])[2])
+		jvConstruct(["javax.management.MBeanNotificationInfo",P1,P2,P3])
 		return self
 
 	Func clone
@@ -1306,7 +1306,7 @@ Class MBeanOperationInfo from MBeanFeatureInfo
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.management.MBeanOperationInfo",P1,P2])[2])
+		jvConstruct(["javax.management.MBeanOperationInfo",P1,P2])
 		return self
 
 	Func clone
@@ -1352,7 +1352,7 @@ Class MBeanParameterInfo from MBeanFeatureInfo
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.management.MBeanParameterInfo",P1,P2,P3])[2])
+		jvConstruct(["javax.management.MBeanParameterInfo",P1,P2,P3])
 		return self
 
 	Func clone
@@ -1380,7 +1380,7 @@ Class MBeanPermission from Permission
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.management.MBeanPermission",P1,P2])[2])
+		jvConstruct(["javax.management.MBeanPermission",P1,P2])
 		return self
 
 # javax.management.MBeanRegistration (interface)
@@ -1438,7 +1438,7 @@ Class MBeanRegistrationException from MBeanException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.MBeanRegistrationException",P1])[2])
+		jvConstruct(["javax.management.MBeanRegistrationException",P1])
 		return self
 
 # javax.management.MBeanServer (interface)
@@ -1803,7 +1803,7 @@ Class MBeanServerInvocationHandler from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.management.MBeanServerInvocationHandler",P1,P2])[2])
+		jvConstruct(["javax.management.MBeanServerInvocationHandler",P1,P2])
 		return self
 
 	Func getMBeanServerConnection
@@ -1842,7 +1842,7 @@ Class MBeanServerNotification from Notification
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.management.MBeanServerNotification",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.management.MBeanServerNotification",P1,P2,P3,P4])
 		return self
 
 	Func getMBeanName
@@ -1873,7 +1873,7 @@ Class MBeanServerPermission from BasicPermission
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.MBeanServerPermission",P1])[2])
+		jvConstruct(["javax.management.MBeanServerPermission",P1])
 		return self
 
 # javax.management.MBeanTrustPermission (class)
@@ -1895,7 +1895,7 @@ Class MBeanTrustPermission from BasicPermission
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.MBeanTrustPermission",P1])[2])
+		jvConstruct(["javax.management.MBeanTrustPermission",P1])
 		return self
 
 # javax.management.MalformedObjectNameException (class)
@@ -1917,7 +1917,7 @@ Class MalformedObjectNameException from OperationsException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.MalformedObjectNameException",P1])[2])
+		jvConstruct(["javax.management.MalformedObjectNameException",P1])
 		return self
 
 # javax.management.NotCompliantMBeanException (class)
@@ -1939,7 +1939,7 @@ Class NotCompliantMBeanException from OperationsException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.NotCompliantMBeanException",P1])[2])
+		jvConstruct(["javax.management.NotCompliantMBeanException",P1])
 		return self
 
 # javax.management.NotificationBroadcaster (interface)
@@ -1993,7 +1993,7 @@ Class NotificationBroadcasterSupport from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.NotificationBroadcasterSupport",P1])[2])
+		jvConstruct(["javax.management.NotificationBroadcasterSupport",P1])
 		return self
 
 	Func addNotificationListener P1,P2,P3
@@ -2150,7 +2150,7 @@ Class ObjectInstance from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.management.ObjectInstance",P1,P2])[2])
+		jvConstruct(["javax.management.ObjectInstance",P1,P2])
 		return self
 
 	Func getClassName
@@ -2179,7 +2179,7 @@ Class ObjectName from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.ObjectName",P1])[2])
+		jvConstruct(["javax.management.ObjectName",P1])
 		return self
 
 	Func apply P1
@@ -2436,7 +2436,7 @@ Class ReflectionException from JMException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.ReflectionException",P1])[2])
+		jvConstruct(["javax.management.ReflectionException",P1])
 		return self
 
 	Func getTargetException
@@ -2461,7 +2461,7 @@ Class RuntimeErrorException from JMRuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.RuntimeErrorException",P1])[2])
+		jvConstruct(["javax.management.RuntimeErrorException",P1])
 		return self
 
 	Func getTargetError
@@ -2486,7 +2486,7 @@ Class RuntimeMBeanException from JMRuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.RuntimeMBeanException",P1])[2])
+		jvConstruct(["javax.management.RuntimeMBeanException",P1])
 		return self
 
 	Func getTargetException
@@ -2511,7 +2511,7 @@ Class RuntimeOperationsException from JMRuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.RuntimeOperationsException",P1])[2])
+		jvConstruct(["javax.management.RuntimeOperationsException",P1])
 		return self
 
 	Func getTargetException
@@ -2536,7 +2536,7 @@ Class ServiceNotFoundException from OperationsException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.ServiceNotFoundException",P1])[2])
+		jvConstruct(["javax.management.ServiceNotFoundException",P1])
 		return self
 
 # javax.management.StandardMBean (class)
@@ -2558,7 +2558,7 @@ Class StandardMBean from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.management.StandardMBean",P1,P2])[2])
+		jvConstruct(["javax.management.StandardMBean",P1,P2])
 		return self
 
 	Func getAttribute P1
@@ -2627,7 +2627,7 @@ Class StandardEmitterMBean from StandardMBean
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.management.StandardEmitterMBean",P1,P2,P3])[2])
+		jvConstruct(["javax.management.StandardEmitterMBean",P1,P2,P3])
 		return self
 
 	Func addNotificationListener P1,P2,P3
@@ -2664,7 +2664,7 @@ Class StringValueExp from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.StringValueExp",P1])[2])
+		jvConstruct(["javax.management.StringValueExp",P1])
 		return self
 
 	Func apply P1

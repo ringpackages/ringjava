@@ -104,7 +104,7 @@ Class StreamFactoryConfigurationError from Error
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.stream.FactoryConfigurationError",P1])[2])
+		jvConstruct(["javax.xml.stream.FactoryConfigurationError",P1])
 		return self
 
 	Func getException
@@ -656,7 +656,7 @@ Class XMLStreamException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.stream.XMLStreamException",P1])[2])
+		jvConstruct(["javax.xml.stream.XMLStreamException",P1])
 		return self
 
 	Func getLocation

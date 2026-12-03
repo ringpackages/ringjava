@@ -531,7 +531,7 @@ Class ScriptEngineManager from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.script.ScriptEngineManager",P1])[2])
+		jvConstruct(["javax.script.ScriptEngineManager",P1])
 		return self
 
 	Func @get P1
@@ -591,7 +591,7 @@ Class ScriptException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.script.ScriptException",P1])[2])
+		jvConstruct(["javax.script.ScriptException",P1])
 		return self
 
 	Func getColumnNumber
@@ -622,7 +622,7 @@ Class SimpleBindings from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.script.SimpleBindings",P1])[2])
+		jvConstruct(["javax.script.SimpleBindings",P1])
 		return self
 
 	Func clear

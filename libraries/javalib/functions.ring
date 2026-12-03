@@ -75,6 +75,15 @@ func jFinish  j_xAnswer
 	if java_lastobjects() = 0
 		return j_xAnswer
 	ok
+	# the usual answer, one object whose class has a prototype (see jWrap): a copy of the prototype takes the handle (each level of function calls that
+	# returns an object copies it, so this is done here and not in jWrap)
+	if len(j_xAnswer) = 3 and isstring(j_xAnswer[1]) and j_xAnswer[1] = C_JAVA_MARK and j_xAnswer[2] != 0
+		j_oObject = aJavaProtos[j_xAnswer[3]]
+		if not isstring(j_oObject)
+			j_oObject.jvAttach(j_xAnswer[2])
+			return j_oObject
+		ok
+	ok
 	return jvFinishList(j_xAnswer)
 
 func jvFinishList  j_aList
@@ -106,10 +115,18 @@ func jWrap  j_aInfo
 	if j_cFactory = "-"
 		return new JavaOwned(j_nHandle)
 	ok
-	nJavaWrapHandle = j_nHandle
-	call j_cFactory()
-	j_oObject = oJavaNew
-	oJavaNew = ""
+	# A copy of an object of the class that was made once (a prototype without a handle): Ring finds a class by a search through all the classes
+	# of the program for every level of its inheritance, and that search is much more than the rest of the call, a copy is not
+	j_oObject = aJavaProtos[j_cClass]
+	if isstring(j_oObject)
+		lJavaProto = true
+		call j_cFactory()
+		lJavaProto = false
+		aJavaProtos[j_cClass] = oJavaNew
+		oJavaNew = ""
+		j_oObject = aJavaProtos[j_cClass]
+	ok
+	j_oObject.jvAttach(j_nHandle)
 	return j_oObject
 
 # The factory function (JavaNew_<Ring class>) for a Java class: its own class, then the class of its super classes and interfaces (the
@@ -253,6 +270,7 @@ func jRegisterClass  j_cJava, j_cRing
 			aJavaNameMap[lower(j_cRing)] = j_cJava
 		ok
 		aJavaWrapCache = []
+		aJavaProtos = []
 	ok
 
 # ---------------------------------------------------------------- packages
@@ -269,6 +287,7 @@ func jImport  j_cPackage
 	aJavaImported + j_cPackage
 	eval('load "' + j_cFile + '"')
 	aJavaWrapCache = []
+	aJavaProtos = []
 	return true
 
 # Two packages that give the same Ring class name (java.awt.Label and javafx.scene.control.Label) can not be loaded in one program: an error that says so
@@ -301,6 +320,7 @@ func jImportFrom  j_cFolder, j_cPackage
 	aJavaImported + j_cPackage        # using { "the.package" } finds it
 	eval('load "' + j_cFile + '"')
 	aJavaWrapCache = []
+	aJavaProtos = []
 	return true
 
 # The folder of a path, with the trailing /
@@ -434,10 +454,10 @@ func jLastException
 # The object that a generated class makes for "new X" without parentheses: the default object of the class when it has a public constructor
 # without parameters, else nothing (the class is used for its static members)
 func jvDefaultHandle  j_cJava, j_nHasDefault
-	if j_nHasDefault = 0 or lJavaStaticsLoading
+	if j_nHasDefault = 0 or lJavaStaticsLoading or lJavaProto
 		return 0
 	ok
-	return java_do("new",[j_cJava])[2]
+	return java_defer(j_cJava)
 
 # ---------------------------------------------------------------- callbacks
 

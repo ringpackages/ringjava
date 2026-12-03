@@ -35,6 +35,17 @@ For every public method with the name (the exact spelling first, then ignoring c
 type or `Object` costs more, an enum by name, a Ring list for an array...). The cheapest total wins; a varargs method adds a penalty and is used only when no method matches the number of values. A public method that
 a hidden class declares (the `ArrayList` iterator) is found in the public super type that declares it.
 
+## Speed
+
+A call crosses the bridge twice (Ring to Java and back), and some of the work is Ring's own. What the package does to keep it small:
+
+- **The overload is remembered.** The methods of a class with a name, and the method that fits a kind of values, are cached: the next call with values of the same kind is one lookup, one conversion and the invoke. A kind is a text (empty, one character, longer), a range of whole numbers (the range decides if it fits an `int`, a `short`, a `byte`, a `boolean`), a number with a fraction, an object of a class, or `NULL`. A call that the values alone do not decide (a list, a callback, a text where an enum or a class is a parameter) is ranked every time. Constructors are cached the same way.
+- **An object that comes back is a copy.** Ring finds a class by searching through the classes of the program, once for each level of its inheritance, and this search costs much more than the call. The first object of a class is made as usual and kept as a prototype without a handle; the next ones are a copy of it that takes the handle.
+- **The default object is not made at once.** `new ArrayList` needs a Java object when the next method is called, and `new ArrayList(50)` replaces its default object by another one. The number of the default object is chosen in C, its creation travels in front of the next request, and an object that is dropped before that (the replaced default object, or one that was never used) is never made. A handle that is released goes into a group, which is sent with a later request.
+- **In GUI mode a call that cannot touch a window runs at once.** The calls of Ring run on the event thread, and the hop there and back costs more than most calls. A call on an object of `java.lang`, `java.util`, `java.io`, `java.nio`, `java.math`, `java.text`, `java.time`, `java.net`, `java.sql` or `java.security` with values that are not windows or callbacks runs on the thread of the program. Calls on windows still go to the event thread.
+
+The cost of `new X` depends on the number of classes that are loaded and on the depth of the class: `using` only the packages that the program needs keeps it low. `tools/javatools/benchmark.ring` prints the time of each kind of call.
+
 ## One object, several interfaces
 
 A Ring class has one parent, but a Java object can be several interfaces at once. For an ordinary class this is no problem: the generated Ring class has every public method of the class, those from its interfaces too. The case that needs more is an object whose class has no Ring class (a lambda, a proxy, a class that is not public) and that implements two or more unrelated interfaces. The bridge sends the names of its accessible interfaces and super classes (a type that another one includes is left out, and a marker interface such as `Serializable` is ignored), and Ring makes one combined class for that list: it derives from the first class and `mergemethods()` adds the methods of the others, as in RingDotNet. The class is made once for each list, and the methods of all the interfaces work on the object.

@@ -443,7 +443,7 @@ Class BufferedInputStream from FilterInputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.BufferedInputStream",P1])[2])
+		jvConstruct(["java.io.BufferedInputStream",P1])
 		return self
 
 # java.io.OutputStream (abstract)
@@ -501,7 +501,7 @@ Class FilterOutputStream from OutputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.FilterOutputStream",P1])[2])
+		jvConstruct(["java.io.FilterOutputStream",P1])
 		return self
 
 # java.io.BufferedOutputStream (class)
@@ -523,7 +523,7 @@ Class BufferedOutputStream from FilterOutputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.BufferedOutputStream",P1])[2])
+		jvConstruct(["java.io.BufferedOutputStream",P1])
 		return self
 
 # java.io.Reader (abstract)
@@ -605,7 +605,7 @@ Class BufferedReader from Reader
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.BufferedReader",P1])[2])
+		jvConstruct(["java.io.BufferedReader",P1])
 		return self
 
 	Func lines
@@ -672,7 +672,7 @@ Class BufferedWriter from Writer
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.BufferedWriter",P1])[2])
+		jvConstruct(["java.io.BufferedWriter",P1])
 		return self
 
 	Func newLine
@@ -698,7 +698,7 @@ Class ByteArrayInputStream from InputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.ByteArrayInputStream",P1])[2])
+		jvConstruct(["java.io.ByteArrayInputStream",P1])
 		return self
 
 # java.io.ByteArrayOutputStream (class)
@@ -720,7 +720,7 @@ Class ByteArrayOutputStream from OutputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.ByteArrayOutputStream",P1])[2])
+		jvConstruct(["java.io.ByteArrayOutputStream",P1])
 		return self
 
 	Func reset
@@ -763,7 +763,7 @@ Class CharArrayReader from Reader
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.CharArrayReader",P1])[2])
+		jvConstruct(["java.io.CharArrayReader",P1])
 		return self
 
 # java.io.CharArrayWriter (class)
@@ -785,7 +785,7 @@ Class CharArrayWriter from Writer
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.CharArrayWriter",P1])[2])
+		jvConstruct(["java.io.CharArrayWriter",P1])
 		return self
 
 	Func reset
@@ -821,7 +821,7 @@ Class IOException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.IOException",P1])[2])
+		jvConstruct(["java.io.IOException",P1])
 		return self
 
 # java.io.CharConversionException (class)
@@ -843,7 +843,7 @@ Class CharConversionException from IOException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.CharConversionException",P1])[2])
+		jvConstruct(["java.io.CharConversionException",P1])
 		return self
 
 # java.io.Closeable (interface)
@@ -1003,7 +1003,7 @@ Class DataInputStream from FilterInputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.DataInputStream",P1])[2])
+		jvConstruct(["java.io.DataInputStream",P1])
 		return self
 
 	Func readBoolean
@@ -1140,7 +1140,7 @@ Class DataOutputStream from FilterOutputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.DataOutputStream",P1])[2])
+		jvConstruct(["java.io.DataOutputStream",P1])
 		return self
 
 	Func size
@@ -1209,7 +1209,7 @@ Class EOFException from IOException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.EOFException",P1])[2])
+		jvConstruct(["java.io.EOFException",P1])
 		return self
 
 # java.io.Externalizable (interface)
@@ -1264,7 +1264,7 @@ Class File from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.File",P1])[2])
+		jvConstruct(["java.io.File",P1])
 		return self
 
 	Func canExecute
@@ -1483,7 +1483,7 @@ Class FileInputStream from InputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.FileInputStream",P1])[2])
+		jvConstruct(["java.io.FileInputStream",P1])
 		return self
 
 	Func getChannel
@@ -1511,7 +1511,7 @@ Class FileNotFoundException from IOException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.FileNotFoundException",P1])[2])
+		jvConstruct(["java.io.FileNotFoundException",P1])
 		return self
 
 # java.io.FileOutputStream (class)
@@ -1533,7 +1533,7 @@ Class FileOutputStream from OutputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.FileOutputStream",P1])[2])
+		jvConstruct(["java.io.FileOutputStream",P1])
 		return self
 
 	Func getChannel
@@ -1561,7 +1561,7 @@ Class FilePermission from Permission
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.io.FilePermission",P1,P2])[2])
+		jvConstruct(["java.io.FilePermission",P1,P2])
 		return self
 
 # java.io.InputStreamReader (class)
@@ -1583,7 +1583,7 @@ Class InputStreamReader from Reader
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.InputStreamReader",P1])[2])
+		jvConstruct(["java.io.InputStreamReader",P1])
 		return self
 
 	Func getEncoding
@@ -1608,7 +1608,7 @@ Class FileReader from InputStreamReader
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.FileReader",P1])[2])
+		jvConstruct(["java.io.FileReader",P1])
 		return self
 
 # java.io.OutputStreamWriter (class)
@@ -1630,7 +1630,7 @@ Class OutputStreamWriter from Writer
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.OutputStreamWriter",P1])[2])
+		jvConstruct(["java.io.OutputStreamWriter",P1])
 		return self
 
 	Func getEncoding
@@ -1655,7 +1655,7 @@ Class FileWriter from OutputStreamWriter
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.FileWriter",P1])[2])
+		jvConstruct(["java.io.FileWriter",P1])
 		return self
 
 # java.io.FilenameFilter (interface)
@@ -1768,7 +1768,7 @@ Class IOError from Error
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.IOError",P1])[2])
+		jvConstruct(["java.io.IOError",P1])
 		return self
 
 # java.io.InterruptedIOException (class)
@@ -1791,7 +1791,7 @@ Class InterruptedIOException from IOException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.InterruptedIOException",P1])[2])
+		jvConstruct(["java.io.InterruptedIOException",P1])
 		return self
 
 	Func GetbytesTransferred
@@ -1841,7 +1841,7 @@ Class InvalidClassException from ObjectStreamException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.InvalidClassException",P1])[2])
+		jvConstruct(["java.io.InvalidClassException",P1])
 		return self
 
 	Func Get@classname
@@ -1869,7 +1869,7 @@ Class InvalidObjectException from ObjectStreamException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.InvalidObjectException",P1])[2])
+		jvConstruct(["java.io.InvalidObjectException",P1])
 		return self
 
 # java.io.LineNumberInputStream (class)
@@ -1891,7 +1891,7 @@ Class LineNumberInputStream from FilterInputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.LineNumberInputStream",P1])[2])
+		jvConstruct(["java.io.LineNumberInputStream",P1])
 		return self
 
 	Func getLineNumber
@@ -1920,7 +1920,7 @@ Class LineNumberReader from BufferedReader
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.LineNumberReader",P1])[2])
+		jvConstruct(["java.io.LineNumberReader",P1])
 		return self
 
 	Func getLineNumber
@@ -1949,7 +1949,7 @@ Class NotActiveException from ObjectStreamException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.NotActiveException",P1])[2])
+		jvConstruct(["java.io.NotActiveException",P1])
 		return self
 
 # java.io.NotSerializableException (class)
@@ -1971,7 +1971,7 @@ Class NotSerializableException from ObjectStreamException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.NotSerializableException",P1])[2])
+		jvConstruct(["java.io.NotSerializableException",P1])
 		return self
 
 # java.io.ObjectInput (interface)
@@ -2252,7 +2252,7 @@ Class ObjectInputStream from InputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.ObjectInputStream",P1])[2])
+		jvConstruct(["java.io.ObjectInputStream",P1])
 		return self
 
 	Func defaultReadObject
@@ -2597,7 +2597,7 @@ Class ObjectOutputStream from OutputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.ObjectOutputStream",P1])[2])
+		jvConstruct(["java.io.ObjectOutputStream",P1])
 		return self
 
 	Func defaultWriteObject
@@ -2996,7 +2996,7 @@ Class ObjectStreamField from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.io.ObjectStreamField",P1,P2])[2])
+		jvConstruct(["java.io.ObjectStreamField",P1,P2])
 		return self
 
 	Func compareTo P1
@@ -3077,7 +3077,7 @@ Class PipedInputStream from InputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.PipedInputStream",P1])[2])
+		jvConstruct(["java.io.PipedInputStream",P1])
 		return self
 
 	Func connect P1
@@ -3103,7 +3103,7 @@ Class PipedOutputStream from OutputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.PipedOutputStream",P1])[2])
+		jvConstruct(["java.io.PipedOutputStream",P1])
 		return self
 
 	Func connect P1
@@ -3129,7 +3129,7 @@ Class PipedReader from Reader
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.PipedReader",P1])[2])
+		jvConstruct(["java.io.PipedReader",P1])
 		return self
 
 	Func connect P1
@@ -3155,7 +3155,7 @@ Class PipedWriter from Writer
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.PipedWriter",P1])[2])
+		jvConstruct(["java.io.PipedWriter",P1])
 		return self
 
 	Func connect P1
@@ -3181,7 +3181,7 @@ Class PrintStream from FilterOutputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.PrintStream",P1])[2])
+		jvConstruct(["java.io.PrintStream",P1])
 		return self
 
 	Func append P1
@@ -3230,7 +3230,7 @@ Class PrintWriter from Writer
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.PrintWriter",P1])[2])
+		jvConstruct(["java.io.PrintWriter",P1])
 		return self
 
 	Func checkError
@@ -3269,7 +3269,7 @@ Class PushbackInputStream from FilterInputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.PushbackInputStream",P1])[2])
+		jvConstruct(["java.io.PushbackInputStream",P1])
 		return self
 
 	Func unread P1
@@ -3295,7 +3295,7 @@ Class PushbackReader from FilterReader
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.PushbackReader",P1])[2])
+		jvConstruct(["java.io.PushbackReader",P1])
 		return self
 
 	Func unread P1
@@ -3321,7 +3321,7 @@ Class RandomAccessFile from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.io.RandomAccessFile",P1,P2])[2])
+		jvConstruct(["java.io.RandomAccessFile",P1,P2])
 		return self
 
 	Func close
@@ -3461,7 +3461,7 @@ Class SequenceInputStream from InputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.SequenceInputStream",P1])[2])
+		jvConstruct(["java.io.SequenceInputStream",P1])
 		return self
 
 # java.io.Serializable (interface)
@@ -3504,7 +3504,7 @@ Class SerializablePermission from BasicPermission
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.SerializablePermission",P1])[2])
+		jvConstruct(["java.io.SerializablePermission",P1])
 		return self
 
 # java.io.StreamCorruptedException (class)
@@ -3526,7 +3526,7 @@ Class StreamCorruptedException from ObjectStreamException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.StreamCorruptedException",P1])[2])
+		jvConstruct(["java.io.StreamCorruptedException",P1])
 		return self
 
 # java.io.StreamTokenizer (class)
@@ -3555,7 +3555,7 @@ Class StreamTokenizer from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.StreamTokenizer",P1])[2])
+		jvConstruct(["java.io.StreamTokenizer",P1])
 		return self
 
 	Func commentChar P1
@@ -3665,7 +3665,7 @@ Class StringBufferInputStream from InputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.StringBufferInputStream",P1])[2])
+		jvConstruct(["java.io.StringBufferInputStream",P1])
 		return self
 
 # java.io.StringReader (class)
@@ -3687,7 +3687,7 @@ Class StringReader from Reader
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.StringReader",P1])[2])
+		jvConstruct(["java.io.StringReader",P1])
 		return self
 
 # java.io.StringWriter (class)
@@ -3709,7 +3709,7 @@ Class StringWriter from Writer
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.StringWriter",P1])[2])
+		jvConstruct(["java.io.StringWriter",P1])
 		return self
 
 	Func getBuffer
@@ -3734,7 +3734,7 @@ Class SyncFailedException from IOException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.SyncFailedException",P1])[2])
+		jvConstruct(["java.io.SyncFailedException",P1])
 		return self
 
 # java.io.UTFDataFormatException (class)
@@ -3756,7 +3756,7 @@ Class UTFDataFormatException from IOException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.UTFDataFormatException",P1])[2])
+		jvConstruct(["java.io.UTFDataFormatException",P1])
 		return self
 
 # java.io.UncheckedIOException (class)
@@ -3778,7 +3778,7 @@ Class UncheckedIOException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.UncheckedIOException",P1])[2])
+		jvConstruct(["java.io.UncheckedIOException",P1])
 		return self
 
 # java.io.UnsupportedEncodingException (class)
@@ -3800,7 +3800,7 @@ Class UnsupportedEncodingException from IOException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.io.UnsupportedEncodingException",P1])[2])
+		jvConstruct(["java.io.UnsupportedEncodingException",P1])
 		return self
 
 # java.io.WriteAbortedException (class)
@@ -3823,7 +3823,7 @@ Class WriteAbortedException from ObjectStreamException
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.io.WriteAbortedException",P1,P2])[2])
+		jvConstruct(["java.io.WriteAbortedException",P1,P2])
 		return self
 
 	Func Getdetail

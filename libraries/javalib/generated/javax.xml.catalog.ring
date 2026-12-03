@@ -85,7 +85,7 @@ Class CatalogException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.catalog.CatalogException",P1])[2])
+		jvConstruct(["javax.xml.catalog.CatalogException",P1])
 		return self
 
 # javax.xml.catalog.CatalogFeatures (class)

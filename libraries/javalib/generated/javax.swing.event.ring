@@ -223,7 +223,7 @@ Class AncestorEvent from AWTEvent
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.swing.event.AncestorEvent",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.swing.event.AncestorEvent",P1,P2,P3,P4])
 		return self
 
 	Func getAncestor
@@ -377,7 +377,7 @@ Class ChangeEvent from EventObject
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.event.ChangeEvent",P1])[2])
+		jvConstruct(["javax.swing.event.ChangeEvent",P1])
 		return self
 
 # javax.swing.event.ChangeListener (interface)
@@ -597,7 +597,7 @@ Class HyperlinkEvent from EventObject
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.swing.event.HyperlinkEvent",P1,P2,P3])[2])
+		jvConstruct(["javax.swing.event.HyperlinkEvent",P1,P2,P3])
 		return self
 
 	Func getDescription
@@ -750,7 +750,7 @@ Class InternalFrameEvent from AWTEvent
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.event.InternalFrameEvent",P1,P2])[2])
+		jvConstruct(["javax.swing.event.InternalFrameEvent",P1,P2])
 		return self
 
 	Func getInternalFrame
@@ -854,7 +854,7 @@ Class ListDataEvent from EventObject
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.swing.event.ListDataEvent",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.swing.event.ListDataEvent",P1,P2,P3,P4])
 		return self
 
 	Func getIndex0
@@ -927,7 +927,7 @@ Class ListSelectionEvent from EventObject
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.swing.event.ListSelectionEvent",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.swing.event.ListSelectionEvent",P1,P2,P3,P4])
 		return self
 
 	Func getFirstIndex
@@ -983,7 +983,7 @@ Class MenuDragMouseEvent from EventMouseEvent
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6,P7,P8,P9,P10
-		jvReplace(java_do("new",["javax.swing.event.MenuDragMouseEvent",P1,P2,P3,P4,P5,P6,P7,P8,P9,P10])[2])
+		jvConstruct(["javax.swing.event.MenuDragMouseEvent",P1,P2,P3,P4,P5,P6,P7,P8,P9,P10])
 		return self
 
 	Func getMenuSelectionManager
@@ -1048,7 +1048,7 @@ Class MenuEvent from EventObject
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.event.MenuEvent",P1])[2])
+		jvConstruct(["javax.swing.event.MenuEvent",P1])
 		return self
 
 # javax.swing.event.MenuKeyEvent (class)
@@ -1070,7 +1070,7 @@ Class MenuKeyEvent from KeyEvent
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6,P7,P8
-		jvReplace(java_do("new",["javax.swing.event.MenuKeyEvent",P1,P2,P3,P4,P5,P6,P7,P8])[2])
+		jvConstruct(["javax.swing.event.MenuKeyEvent",P1,P2,P3,P4,P5,P6,P7,P8])
 		return self
 
 	Func getMenuSelectionManager
@@ -1234,7 +1234,7 @@ Class PopupMenuEvent from EventObject
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.event.PopupMenuEvent",P1])[2])
+		jvConstruct(["javax.swing.event.PopupMenuEvent",P1])
 		return self
 
 # javax.swing.event.PopupMenuListener (interface)
@@ -1289,7 +1289,7 @@ Class RowSorterEvent from EventObject
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.event.RowSorterEvent",P1])[2])
+		jvConstruct(["javax.swing.event.RowSorterEvent",P1])
 		return self
 
 	Func convertPreviousRowIndexToModel P1
@@ -1380,7 +1380,7 @@ Class SwingPropertyChangeSupport from PropertyChangeSupport
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.event.SwingPropertyChangeSupport",P1])[2])
+		jvConstruct(["javax.swing.event.SwingPropertyChangeSupport",P1])
 		return self
 
 	Func isNotifyOnEDT
@@ -1405,7 +1405,7 @@ Class TableColumnModelEvent from EventObject
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.swing.event.TableColumnModelEvent",P1,P2,P3])[2])
+		jvConstruct(["javax.swing.event.TableColumnModelEvent",P1,P2,P3])
 		return self
 
 	Func getFromIndex
@@ -1479,7 +1479,7 @@ Class TableModelEvent from EventObject
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.event.TableModelEvent",P1])[2])
+		jvConstruct(["javax.swing.event.TableModelEvent",P1])
 		return self
 
 	Func getColumn
@@ -1553,7 +1553,7 @@ Class TreeExpansionEvent from EventObject
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.event.TreeExpansionEvent",P1,P2])[2])
+		jvConstruct(["javax.swing.event.TreeExpansionEvent",P1,P2])
 		return self
 
 	Func getPath
@@ -1607,7 +1607,7 @@ Class TreeModelEvent from EventObject
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.event.TreeModelEvent",P1,P2])[2])
+		jvConstruct(["javax.swing.event.TreeModelEvent",P1,P2])
 		return self
 
 	Func getChildIndices
@@ -1678,7 +1678,7 @@ Class TreeSelectionEvent from EventObject
 	ok
 
 	Func init P1,P2,P3,P4,P5
-		jvReplace(java_do("new",["javax.swing.event.TreeSelectionEvent",P1,P2,P3,P4,P5])[2])
+		jvConstruct(["javax.swing.event.TreeSelectionEvent",P1,P2,P3,P4,P5])
 		return self
 
 	Func cloneWithSource P1
@@ -1772,7 +1772,7 @@ Class UndoableEditEvent from EventObject
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.event.UndoableEditEvent",P1,P2])[2])
+		jvConstruct(["javax.swing.event.UndoableEditEvent",P1,P2])
 		return self
 
 	Func getEdit

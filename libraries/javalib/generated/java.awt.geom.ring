@@ -174,7 +174,7 @@ Class AffineTransform from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.geom.AffineTransform",P1])[2])
+		jvConstruct(["java.awt.geom.AffineTransform",P1])
 		return self
 
 	Func clone
@@ -518,7 +518,7 @@ Class Arc2DDouble from Arc2D
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.geom.Arc2D$Double",P1])[2])
+		jvConstruct(["java.awt.geom.Arc2D$Double",P1])
 		return self
 
 	Func Getstart
@@ -554,7 +554,7 @@ Class Arc2DFloat from Arc2D
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.geom.Arc2D$Float",P1])[2])
+		jvConstruct(["java.awt.geom.Arc2D$Float",P1])
 		return self
 
 	Func Getstart
@@ -588,7 +588,7 @@ Class Area from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.geom.Area",P1])[2])
+		jvConstruct(["java.awt.geom.Area",P1])
 		return self
 
 	Func add P1
@@ -769,7 +769,7 @@ Class CubicCurve2DDouble from CubicCurve2D
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6,P7,P8
-		jvReplace(java_do("new",["java.awt.geom.CubicCurve2D$Double",P1,P2,P3,P4,P5,P6,P7,P8])[2])
+		jvConstruct(["java.awt.geom.CubicCurve2D$Double",P1,P2,P3,P4,P5,P6,P7,P8])
 		return self
 
 # java.awt.geom.CubicCurve2D$Float (class)
@@ -791,7 +791,7 @@ Class CubicCurve2DFloat from CubicCurve2D
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6,P7,P8
-		jvReplace(java_do("new",["java.awt.geom.CubicCurve2D$Float",P1,P2,P3,P4,P5,P6,P7,P8])[2])
+		jvConstruct(["java.awt.geom.CubicCurve2D$Float",P1,P2,P3,P4,P5,P6,P7,P8])
 		return self
 
 # java.awt.geom.Dimension2D (abstract)
@@ -868,7 +868,7 @@ Class Ellipse2DDouble from Ellipse2D
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.awt.geom.Ellipse2D$Double",P1,P2,P3,P4])[2])
+		jvConstruct(["java.awt.geom.Ellipse2D$Double",P1,P2,P3,P4])
 		return self
 
 # java.awt.geom.Ellipse2D$Float (class)
@@ -890,7 +890,7 @@ Class Ellipse2DFloat from Ellipse2D
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.awt.geom.Ellipse2D$Float",P1,P2,P3,P4])[2])
+		jvConstruct(["java.awt.geom.Ellipse2D$Float",P1,P2,P3,P4])
 		return self
 
 # java.awt.geom.FlatteningPathIterator (class)
@@ -919,7 +919,7 @@ Class FlatteningPathIterator from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.geom.FlatteningPathIterator",P1,P2])[2])
+		jvConstruct(["java.awt.geom.FlatteningPathIterator",P1,P2])
 		return self
 
 	Func currentSegment P1
@@ -1083,7 +1083,7 @@ Class Path2DFloat from Path2D
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.geom.Path2D$Float",P1])[2])
+		jvConstruct(["java.awt.geom.Path2D$Float",P1])
 		return self
 
 # java.awt.geom.GeneralPath (class)
@@ -1105,7 +1105,7 @@ Class GeneralPath from Path2DFloat
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.geom.GeneralPath",P1])[2])
+		jvConstruct(["java.awt.geom.GeneralPath",P1])
 		return self
 
 # java.awt.geom.IllegalPathStateException (class)
@@ -1127,7 +1127,7 @@ Class IllegalPathStateException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.geom.IllegalPathStateException",P1])[2])
+		jvConstruct(["java.awt.geom.IllegalPathStateException",P1])
 		return self
 
 # java.awt.geom.Line2D (abstract)
@@ -1246,7 +1246,7 @@ Class Line2DDouble from Line2D
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.geom.Line2D$Double",P1,P2])[2])
+		jvConstruct(["java.awt.geom.Line2D$Double",P1,P2])
 		return self
 
 # java.awt.geom.Line2D$Float (class)
@@ -1268,7 +1268,7 @@ Class Line2DFloat from Line2D
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.geom.Line2D$Float",P1,P2])[2])
+		jvConstruct(["java.awt.geom.Line2D$Float",P1,P2])
 		return self
 
 # java.awt.geom.NoninvertibleTransformException (class)
@@ -1290,7 +1290,7 @@ Class NoninvertibleTransformException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.geom.NoninvertibleTransformException",P1])[2])
+		jvConstruct(["java.awt.geom.NoninvertibleTransformException",P1])
 		return self
 
 # java.awt.geom.Path2D$Double (class)
@@ -1312,7 +1312,7 @@ Class Path2DDouble from Path2D
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.geom.Path2D$Double",P1])[2])
+		jvConstruct(["java.awt.geom.Path2D$Double",P1])
 		return self
 
 # java.awt.geom.PathIterator (interface)
@@ -1442,7 +1442,7 @@ Class Point2DDouble from Point2D
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.geom.Point2D$Double",P1,P2])[2])
+		jvConstruct(["java.awt.geom.Point2D$Double",P1,P2])
 		return self
 
 # java.awt.geom.Point2D$Float (class)
@@ -1464,7 +1464,7 @@ Class Point2DFloat from Point2D
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.geom.Point2D$Float",P1,P2])[2])
+		jvConstruct(["java.awt.geom.Point2D$Float",P1,P2])
 		return self
 
 # java.awt.geom.QuadCurve2D (abstract)
@@ -1579,7 +1579,7 @@ Class QuadCurve2DDouble from QuadCurve2D
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6
-		jvReplace(java_do("new",["java.awt.geom.QuadCurve2D$Double",P1,P2,P3,P4,P5,P6])[2])
+		jvConstruct(["java.awt.geom.QuadCurve2D$Double",P1,P2,P3,P4,P5,P6])
 		return self
 
 # java.awt.geom.QuadCurve2D$Float (class)
@@ -1601,7 +1601,7 @@ Class QuadCurve2DFloat from QuadCurve2D
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6
-		jvReplace(java_do("new",["java.awt.geom.QuadCurve2D$Float",P1,P2,P3,P4,P5,P6])[2])
+		jvConstruct(["java.awt.geom.QuadCurve2D$Float",P1,P2,P3,P4,P5,P6])
 		return self
 
 # java.awt.geom.Rectangle2D (abstract)
@@ -1688,7 +1688,7 @@ Class Rectangle2DDouble from Rectangle2D
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.awt.geom.Rectangle2D$Double",P1,P2,P3,P4])[2])
+		jvConstruct(["java.awt.geom.Rectangle2D$Double",P1,P2,P3,P4])
 		return self
 
 # java.awt.geom.Rectangle2D$Float (class)
@@ -1710,7 +1710,7 @@ Class Rectangle2DFloat from Rectangle2D
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.awt.geom.Rectangle2D$Float",P1,P2,P3,P4])[2])
+		jvConstruct(["java.awt.geom.Rectangle2D$Float",P1,P2,P3,P4])
 		return self
 
 # java.awt.geom.RoundRectangle2D (abstract)
@@ -1763,7 +1763,7 @@ Class RoundRectangle2DDouble from RoundRectangle2D
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6
-		jvReplace(java_do("new",["java.awt.geom.RoundRectangle2D$Double",P1,P2,P3,P4,P5,P6])[2])
+		jvConstruct(["java.awt.geom.RoundRectangle2D$Double",P1,P2,P3,P4,P5,P6])
 		return self
 
 # java.awt.geom.RoundRectangle2D$Float (class)
@@ -1785,6 +1785,6 @@ Class RoundRectangle2DFloat from RoundRectangle2D
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6
-		jvReplace(java_do("new",["java.awt.geom.RoundRectangle2D$Float",P1,P2,P3,P4,P5,P6])[2])
+		jvConstruct(["java.awt.geom.RoundRectangle2D$Float",P1,P2,P3,P4,P5,P6])
 		return self
 

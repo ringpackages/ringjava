@@ -84,7 +84,7 @@ Class AtomicBoolean from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.atomic.AtomicBoolean",P1])[2])
+		jvConstruct(["java.util.concurrent.atomic.AtomicBoolean",P1])
 		return self
 
 	Func compareAndExchange P1,P2
@@ -168,7 +168,7 @@ Class AtomicInteger from Number
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.atomic.AtomicInteger",P1])[2])
+		jvConstruct(["java.util.concurrent.atomic.AtomicInteger",P1])
 		return self
 
 	Func accumulateAndGet P1,P2
@@ -282,7 +282,7 @@ Class AtomicIntegerArray from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.atomic.AtomicIntegerArray",P1])[2])
+		jvConstruct(["java.util.concurrent.atomic.AtomicIntegerArray",P1])
 		return self
 
 	Func accumulateAndGet P1,P2,P3
@@ -473,7 +473,7 @@ Class AtomicLong from Number
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.atomic.AtomicLong",P1])[2])
+		jvConstruct(["java.util.concurrent.atomic.AtomicLong",P1])
 		return self
 
 	Func accumulateAndGet P1,P2
@@ -587,7 +587,7 @@ Class AtomicLongArray from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.atomic.AtomicLongArray",P1])[2])
+		jvConstruct(["java.util.concurrent.atomic.AtomicLongArray",P1])
 		return self
 
 	Func accumulateAndGet P1,P2,P3
@@ -778,7 +778,7 @@ Class AtomicMarkableReference from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.util.concurrent.atomic.AtomicMarkableReference",P1,P2])[2])
+		jvConstruct(["java.util.concurrent.atomic.AtomicMarkableReference",P1,P2])
 		return self
 
 	Func attemptMark P1,P2
@@ -822,7 +822,7 @@ Class AtomicReference from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.atomic.AtomicReference",P1])[2])
+		jvConstruct(["java.util.concurrent.atomic.AtomicReference",P1])
 		return self
 
 	Func accumulateAndGet P1,P2
@@ -918,7 +918,7 @@ Class AtomicReferenceArray from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.concurrent.atomic.AtomicReferenceArray",P1])[2])
+		jvConstruct(["java.util.concurrent.atomic.AtomicReferenceArray",P1])
 		return self
 
 	Func accumulateAndGet P1,P2,P3
@@ -1073,7 +1073,7 @@ Class AtomicStampedReference from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.util.concurrent.atomic.AtomicStampedReference",P1,P2])[2])
+		jvConstruct(["java.util.concurrent.atomic.AtomicStampedReference",P1,P2])
 		return self
 
 	Func attemptStamp P1,P2
@@ -1117,7 +1117,7 @@ Class DoubleAccumulator from Number
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.util.concurrent.atomic.DoubleAccumulator",P1,P2])[2])
+		jvConstruct(["java.util.concurrent.atomic.DoubleAccumulator",P1,P2])
 		return self
 
 	Func accumulate P1
@@ -1188,7 +1188,7 @@ Class LongAccumulator from Number
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.util.concurrent.atomic.LongAccumulator",P1,P2])[2])
+		jvConstruct(["java.util.concurrent.atomic.LongAccumulator",P1,P2])
 		return self
 
 	Func accumulate P1

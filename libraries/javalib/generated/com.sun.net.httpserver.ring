@@ -153,7 +153,7 @@ Class AuthenticatorRetry from AuthenticatorResult
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["com.sun.net.httpserver.Authenticator$Retry",P1])[2])
+		jvConstruct(["com.sun.net.httpserver.Authenticator$Retry",P1])
 		return self
 
 	Func getResponseCode
@@ -178,7 +178,7 @@ Class AuthenticatorSuccess from AuthenticatorResult
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["com.sun.net.httpserver.Authenticator$Success",P1])[2])
+		jvConstruct(["com.sun.net.httpserver.Authenticator$Success",P1])
 		return self
 
 	Func getPrincipal
@@ -203,7 +203,7 @@ Class AuthenticatorFailure from AuthenticatorResult
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["com.sun.net.httpserver.Authenticator$Failure",P1])[2])
+		jvConstruct(["com.sun.net.httpserver.Authenticator$Failure",P1])
 		return self
 
 	Func getResponseCode
@@ -292,7 +292,7 @@ Class FilterChain from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["com.sun.net.httpserver.Filter$Chain",P1,P2])[2])
+		jvConstruct(["com.sun.net.httpserver.Filter$Chain",P1,P2])
 		return self
 
 	Func doFilter P1
@@ -318,7 +318,7 @@ Class Headers from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["com.sun.net.httpserver.Headers",P1])[2])
+		jvConstruct(["com.sun.net.httpserver.Headers",P1])
 		return self
 
 	Func add P1,P2
@@ -598,7 +598,7 @@ Class HttpPrincipal from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["com.sun.net.httpserver.HttpPrincipal",P1,P2])[2])
+		jvConstruct(["com.sun.net.httpserver.HttpPrincipal",P1,P2])
 		return self
 
 	Func getName
@@ -685,7 +685,7 @@ Class HttpsConfigurator from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["com.sun.net.httpserver.HttpsConfigurator",P1])[2])
+		jvConstruct(["com.sun.net.httpserver.HttpsConfigurator",P1])
 		return self
 
 	Func configure P1

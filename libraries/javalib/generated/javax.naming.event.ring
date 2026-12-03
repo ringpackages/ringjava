@@ -431,7 +431,7 @@ Class NamingEvent from EventObject
 	ok
 
 	Func init P1,P2,P3,P4,P5
-		jvReplace(java_do("new",["javax.naming.event.NamingEvent",P1,P2,P3,P4,P5])[2])
+		jvConstruct(["javax.naming.event.NamingEvent",P1,P2,P3,P4,P5])
 		return self
 
 	Func dispatch P1
@@ -484,7 +484,7 @@ Class NamingExceptionEvent from EventObject
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.naming.event.NamingExceptionEvent",P1,P2])[2])
+		jvConstruct(["javax.naming.event.NamingExceptionEvent",P1,P2])
 		return self
 
 	Func dispatch P1

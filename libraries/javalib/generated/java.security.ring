@@ -414,7 +414,7 @@ Class AccessControlContext from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.AccessControlContext",P1])[2])
+		jvConstruct(["java.security.AccessControlContext",P1])
 		return self
 
 	Func checkPermission P1
@@ -443,7 +443,7 @@ Class AccessControlException from SecurityException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.AccessControlException",P1])[2])
+		jvConstruct(["java.security.AccessControlException",P1])
 		return self
 
 	Func getPermission
@@ -682,7 +682,7 @@ Class AllPermission from Permission
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.security.AllPermission",P1,P2])[2])
+		jvConstruct(["java.security.AllPermission",P1,P2])
 		return self
 
 # java.security.AsymmetricKey (interface)
@@ -884,7 +884,7 @@ Class CodeSigner from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.security.CodeSigner",P1,P2])[2])
+		jvConstruct(["java.security.CodeSigner",P1,P2])
 		return self
 
 	Func getSignerCertPath
@@ -912,7 +912,7 @@ Class CodeSource from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.security.CodeSource",P1,P2])[2])
+		jvConstruct(["java.security.CodeSource",P1,P2])
 		return self
 
 	Func getCertificates
@@ -1034,7 +1034,7 @@ Class GeneralSecurityException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.GeneralSecurityException",P1])[2])
+		jvConstruct(["java.security.GeneralSecurityException",P1])
 		return self
 
 # java.security.DigestException (class)
@@ -1056,7 +1056,7 @@ Class DigestException from GeneralSecurityException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.DigestException",P1])[2])
+		jvConstruct(["java.security.DigestException",P1])
 		return self
 
 # java.security.DigestInputStream (class)
@@ -1078,7 +1078,7 @@ Class DigestInputStream from FilterInputStream
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.security.DigestInputStream",P1,P2])[2])
+		jvConstruct(["java.security.DigestInputStream",P1,P2])
 		return self
 
 	Func getMessageDigest
@@ -1111,7 +1111,7 @@ Class DigestOutputStream from FilterOutputStream
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.security.DigestOutputStream",P1,P2])[2])
+		jvConstruct(["java.security.DigestOutputStream",P1,P2])
 		return self
 
 	Func getMessageDigest
@@ -1168,7 +1168,7 @@ Class DomainLoadStoreParameter from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.security.DomainLoadStoreParameter",P1,P2])[2])
+		jvConstruct(["java.security.DomainLoadStoreParameter",P1,P2])
 		return self
 
 	Func getConfiguration
@@ -1386,7 +1386,7 @@ Class GuardedObject from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.security.GuardedObject",P1,P2])[2])
+		jvConstruct(["java.security.GuardedObject",P1,P2])
 		return self
 
 	Func getObject
@@ -1510,7 +1510,7 @@ Class InvalidAlgorithmParameterException from GeneralSecurityException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.InvalidAlgorithmParameterException",P1])[2])
+		jvConstruct(["java.security.InvalidAlgorithmParameterException",P1])
 		return self
 
 # java.security.KeyException (class)
@@ -1532,7 +1532,7 @@ Class KeyException from GeneralSecurityException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.KeyException",P1])[2])
+		jvConstruct(["java.security.KeyException",P1])
 		return self
 
 # java.security.InvalidKeyException (class)
@@ -1554,7 +1554,7 @@ Class InvalidKeyException from KeyException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.InvalidKeyException",P1])[2])
+		jvConstruct(["java.security.InvalidKeyException",P1])
 		return self
 
 # java.security.InvalidParameterException (class)
@@ -1576,7 +1576,7 @@ Class InvalidParameterException from IllegalArgumentException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.InvalidParameterException",P1])[2])
+		jvConstruct(["java.security.InvalidParameterException",P1])
 		return self
 
 # java.security.Key (interface)
@@ -1695,7 +1695,7 @@ Class KeyManagementException from KeyException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.KeyManagementException",P1])[2])
+		jvConstruct(["java.security.KeyManagementException",P1])
 		return self
 
 # java.security.KeyPair (class)
@@ -1717,7 +1717,7 @@ Class KeyPair from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.security.KeyPair",P1,P2])[2])
+		jvConstruct(["java.security.KeyPair",P1,P2])
 		return self
 
 	Func getPrivate
@@ -1810,7 +1810,7 @@ Class KeyRep from Object
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.security.KeyRep",P1,P2,P3,P4])[2])
+		jvConstruct(["java.security.KeyRep",P1,P2,P3,P4])
 		return self
 
 # java.security.KeyRep$Type (enum)
@@ -2093,7 +2093,7 @@ Class KeyStoreTrustedCertificateEntry from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.KeyStore$TrustedCertificateEntry",P1])[2])
+		jvConstruct(["java.security.KeyStore$TrustedCertificateEntry",P1])
 		return self
 
 	Func getAttributes
@@ -2121,7 +2121,7 @@ Class KeyStoreSecretKeyEntry from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.KeyStore$SecretKeyEntry",P1])[2])
+		jvConstruct(["java.security.KeyStore$SecretKeyEntry",P1])
 		return self
 
 	Func getAttributes
@@ -2149,7 +2149,7 @@ Class KeyStorePrivateKeyEntry from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.security.KeyStore$PrivateKeyEntry",P1,P2])[2])
+		jvConstruct(["java.security.KeyStore$PrivateKeyEntry",P1,P2])
 		return self
 
 	Func getAttributes
@@ -2183,7 +2183,7 @@ Class KeyStoreCallbackHandlerProtection from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.KeyStore$CallbackHandlerProtection",P1])[2])
+		jvConstruct(["java.security.KeyStore$CallbackHandlerProtection",P1])
 		return self
 
 	Func getCallbackHandler
@@ -2208,7 +2208,7 @@ Class KeyStorePasswordProtection from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.KeyStore$PasswordProtection",P1])[2])
+		jvConstruct(["java.security.KeyStore$PasswordProtection",P1])
 		return self
 
 	Func destroy
@@ -2246,7 +2246,7 @@ Class KeyStoreException from GeneralSecurityException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.KeyStoreException",P1])[2])
+		jvConstruct(["java.security.KeyStoreException",P1])
 		return self
 
 # java.security.KeyStoreSpi (abstract)
@@ -2426,7 +2426,7 @@ Class NoSuchAlgorithmException from GeneralSecurityException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.NoSuchAlgorithmException",P1])[2])
+		jvConstruct(["java.security.NoSuchAlgorithmException",P1])
 		return self
 
 # java.security.NoSuchProviderException (class)
@@ -2448,7 +2448,7 @@ Class NoSuchProviderException from GeneralSecurityException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.NoSuchProviderException",P1])[2])
+		jvConstruct(["java.security.NoSuchProviderException",P1])
 		return self
 
 # java.security.PEMDecoder (class)
@@ -2536,7 +2536,7 @@ Class PEMRecord from Record
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.security.PEMRecord",P1,P2])[2])
+		jvConstruct(["java.security.PEMRecord",P1,P2])
 		return self
 
 	Func content
@@ -2567,7 +2567,7 @@ Class PKCS12Attribute from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.PKCS12Attribute",P1])[2])
+		jvConstruct(["java.security.PKCS12Attribute",P1])
 		return self
 
 	Func getEncoded
@@ -2857,7 +2857,7 @@ Class PrivilegedActionException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.PrivilegedActionException",P1])[2])
+		jvConstruct(["java.security.PrivilegedActionException",P1])
 		return self
 
 	Func getException
@@ -2906,7 +2906,7 @@ Class ProtectionDomain from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.security.ProtectionDomain",P1,P2])[2])
+		jvConstruct(["java.security.ProtectionDomain",P1,P2])
 		return self
 
 	Func getClassLoader
@@ -2946,7 +2946,7 @@ Class ProviderService from Object
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6
-		jvReplace(java_do("new",["java.security.Provider$Service",P1,P2,P3,P4,P5,P6])[2])
+		jvConstruct(["java.security.Provider$Service",P1,P2,P3,P4,P5,P6])
 		return self
 
 	Func getAlgorithm
@@ -2989,7 +2989,7 @@ Class ProviderException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.ProviderException",P1])[2])
+		jvConstruct(["java.security.ProviderException",P1])
 		return self
 
 # java.security.PublicKey (interface)
@@ -3069,7 +3069,7 @@ Class SecureRandom from Random
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.SecureRandom",P1])[2])
+		jvConstruct(["java.security.SecureRandom",P1])
 		return self
 
 	Func generateSeed P1
@@ -3212,7 +3212,7 @@ Class SecurityPermission from BasicPermission
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.SecurityPermission",P1])[2])
+		jvConstruct(["java.security.SecurityPermission",P1])
 		return self
 
 # java.security.SignatureSpi (abstract)
@@ -3316,7 +3316,7 @@ Class SignatureException from GeneralSecurityException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.SignatureException",P1])[2])
+		jvConstruct(["java.security.SignatureException",P1])
 		return self
 
 # java.security.SignedObject (class)
@@ -3338,7 +3338,7 @@ Class SignedObject from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.security.SignedObject",P1,P2,P3])[2])
+		jvConstruct(["java.security.SignedObject",P1,P2,P3])
 		return self
 
 	Func getAlgorithm
@@ -3400,7 +3400,7 @@ Class Timestamp from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.security.Timestamp",P1,P2])[2])
+		jvConstruct(["java.security.Timestamp",P1,P2])
 		return self
 
 	Func getSignerCertPath
@@ -3428,7 +3428,7 @@ Class URIParameter from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.URIParameter",P1])[2])
+		jvConstruct(["java.security.URIParameter",P1])
 		return self
 
 	Func getURI
@@ -3453,7 +3453,7 @@ Class UnrecoverableEntryException from GeneralSecurityException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.UnrecoverableEntryException",P1])[2])
+		jvConstruct(["java.security.UnrecoverableEntryException",P1])
 		return self
 
 # java.security.UnrecoverableKeyException (class)
@@ -3475,7 +3475,7 @@ Class UnrecoverableKeyException from UnrecoverableEntryException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.UnrecoverableKeyException",P1])[2])
+		jvConstruct(["java.security.UnrecoverableKeyException",P1])
 		return self
 
 # java.security.UnresolvedPermission (class)
@@ -3497,7 +3497,7 @@ Class UnresolvedPermission from Permission
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.security.UnresolvedPermission",P1,P2,P3,P4])[2])
+		jvConstruct(["java.security.UnresolvedPermission",P1,P2,P3,P4])
 		return self
 
 	Func getUnresolvedActions

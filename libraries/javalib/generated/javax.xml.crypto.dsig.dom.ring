@@ -28,7 +28,7 @@ Class DOMSignContext from DOMCryptoContext
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.xml.crypto.dsig.dom.DOMSignContext",P1,P2])[2])
+		jvConstruct(["javax.xml.crypto.dsig.dom.DOMSignContext",P1,P2])
 		return self
 
 	Func getNextSibling
@@ -64,7 +64,7 @@ Class DOMValidateContext from DOMCryptoContext
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.xml.crypto.dsig.dom.DOMValidateContext",P1,P2])[2])
+		jvConstruct(["javax.xml.crypto.dsig.dom.DOMValidateContext",P1,P2])
 		return self
 
 	Func getNode

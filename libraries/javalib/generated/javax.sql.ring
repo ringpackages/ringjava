@@ -137,7 +137,7 @@ Class ConnectionEvent from EventObject
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.sql.ConnectionEvent",P1])[2])
+		jvConstruct(["javax.sql.ConnectionEvent",P1])
 		return self
 
 	Func getSQLException
@@ -973,7 +973,7 @@ Class RowSetEvent from EventObject
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.sql.RowSetEvent",P1])[2])
+		jvConstruct(["javax.sql.RowSetEvent",P1])
 		return self
 
 # javax.sql.RowSetInternal (interface)
@@ -1284,7 +1284,7 @@ Class StatementEvent from EventObject
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.sql.StatementEvent",P1,P2])[2])
+		jvConstruct(["javax.sql.StatementEvent",P1,P2])
 		return self
 
 	Func getSQLException

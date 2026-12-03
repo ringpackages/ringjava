@@ -951,7 +951,7 @@ Class MetalComboBoxButton from JButton
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.swing.plaf.metal.MetalComboBoxButton",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.swing.plaf.metal.MetalComboBoxButton",P1,P2,P3,P4])
 		return self
 
 	Func getComboBox
@@ -1107,7 +1107,7 @@ Class MetalComboBoxUIMetalPropertyChangeListener from BasicComboBoxUIPropertyCha
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.metal.MetalComboBoxUI$MetalPropertyChangeListener",P1])[2])
+		jvConstruct(["javax.swing.plaf.metal.MetalComboBoxUI$MetalPropertyChangeListener",P1])
 		return self
 
 # javax.swing.plaf.metal.MetalComboBoxUI$MetalComboBoxLayoutManager (class)
@@ -1129,7 +1129,7 @@ Class MetalComboBoxUIMetalComboBoxLayoutManager from BasicComboBoxUIComboBoxLayo
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.metal.MetalComboBoxUI$MetalComboBoxLayoutManager",P1])[2])
+		jvConstruct(["javax.swing.plaf.metal.MetalComboBoxUI$MetalComboBoxLayoutManager",P1])
 		return self
 
 	Func superLayout P1
@@ -1155,7 +1155,7 @@ Class MetalComboBoxUIMetalComboPopup from BasicComboPopup
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.plaf.metal.MetalComboBoxUI$MetalComboPopup",P1,P2])[2])
+		jvConstruct(["javax.swing.plaf.metal.MetalComboBoxUI$MetalComboPopup",P1,P2])
 		return self
 
 	Func delegateFocus P1
@@ -1202,7 +1202,7 @@ Class MetalFileChooserUI from BasicFileChooserUI
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.metal.MetalFileChooserUI",P1])[2])
+		jvConstruct(["javax.swing.plaf.metal.MetalFileChooserUI",P1])
 		return self
 
 	Func valueChanged P1
@@ -1228,7 +1228,7 @@ Class MetalFileChooserUIFilterComboBoxRenderer from DefaultListCellRenderer
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.metal.MetalFileChooserUI$FilterComboBoxRenderer",P1])[2])
+		jvConstruct(["javax.swing.plaf.metal.MetalFileChooserUI$FilterComboBoxRenderer",P1])
 		return self
 
 # javax.swing.plaf.metal.MetalIconFactory (class)
@@ -1470,7 +1470,7 @@ Class MetalIconFactoryTreeControlIcon from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.metal.MetalIconFactory$TreeControlIcon",P1])[2])
+		jvConstruct(["javax.swing.plaf.metal.MetalIconFactory$TreeControlIcon",P1])
 		return self
 
 	Func getIconHeight
@@ -1537,7 +1537,7 @@ Class MetalInternalFrameTitlePane from BasicInternalFrameTitlePane
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.metal.MetalInternalFrameTitlePane",P1])[2])
+		jvConstruct(["javax.swing.plaf.metal.MetalInternalFrameTitlePane",P1])
 		return self
 
 	Func paintPalette P1
@@ -1567,7 +1567,7 @@ Class MetalInternalFrameUI from BasicInternalFrameUI
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.metal.MetalInternalFrameUI",P1])[2])
+		jvConstruct(["javax.swing.plaf.metal.MetalInternalFrameUI",P1])
 		return self
 
 	Func setPalette P1
@@ -1906,7 +1906,7 @@ Class MetalScrollButton from BasicArrowButton
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.swing.plaf.metal.MetalScrollButton",P1,P2,P3])[2])
+		jvConstruct(["javax.swing.plaf.metal.MetalScrollButton",P1,P2,P3])
 		return self
 
 	Func getButtonWidth
@@ -2030,7 +2030,7 @@ Class MetalTabbedPaneUITabbedPaneLayout from BasicTabbedPaneUITabbedPaneLayout
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.plaf.metal.MetalTabbedPaneUI$TabbedPaneLayout",P1])[2])
+		jvConstruct(["javax.swing.plaf.metal.MetalTabbedPaneUI$TabbedPaneLayout",P1])
 		return self
 
 # javax.swing.plaf.metal.MetalTextFieldUI (class)

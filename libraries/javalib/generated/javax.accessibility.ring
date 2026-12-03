@@ -238,7 +238,7 @@ Class AccessibleAttributeSequence from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.accessibility.AccessibleAttributeSequence",P1,P2,P3])[2])
+		jvConstruct(["javax.accessibility.AccessibleAttributeSequence",P1,P2,P3])
 		return self
 
 	Func GetstartIndex
@@ -1198,7 +1198,7 @@ Class AccessibleRelation from AccessibleBundle
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.accessibility.AccessibleRelation",P1])[2])
+		jvConstruct(["javax.accessibility.AccessibleRelation",P1])
 		return self
 
 	Func getKey
@@ -1302,7 +1302,7 @@ Class AccessibleRelationSet from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.accessibility.AccessibleRelationSet",P1])[2])
+		jvConstruct(["javax.accessibility.AccessibleRelationSet",P1])
 		return self
 
 	Func add P1
@@ -1830,7 +1830,7 @@ Class AccessibleStateSet from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.accessibility.AccessibleStateSet",P1])[2])
+		jvConstruct(["javax.accessibility.AccessibleStateSet",P1])
 		return self
 
 	Func add P1
@@ -2109,7 +2109,7 @@ Class AccessibleTextSequence from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.accessibility.AccessibleTextSequence",P1,P2,P3])[2])
+		jvConstruct(["javax.accessibility.AccessibleTextSequence",P1,P2,P3])
 		return self
 
 	Func GetstartIndex

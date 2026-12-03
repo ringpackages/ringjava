@@ -162,7 +162,7 @@ Class DefaultColorSelectionModel from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.colorchooser.DefaultColorSelectionModel",P1])[2])
+		jvConstruct(["javax.swing.colorchooser.DefaultColorSelectionModel",P1])
 		return self
 
 	Func addChangeListener P1

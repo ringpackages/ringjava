@@ -69,7 +69,7 @@ Class Clipboard from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.datatransfer.Clipboard",P1])[2])
+		jvConstruct(["java.awt.datatransfer.Clipboard",P1])
 		return self
 
 	Func addFlavorListener P1
@@ -156,7 +156,7 @@ Class DataFlavor from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.datatransfer.DataFlavor",P1])[2])
+		jvConstruct(["java.awt.datatransfer.DataFlavor",P1])
 		return self
 
 	Func clone
@@ -295,7 +295,7 @@ Class FlavorEvent from EventObject
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.datatransfer.FlavorEvent",P1])[2])
+		jvConstruct(["java.awt.datatransfer.FlavorEvent",P1])
 		return self
 
 # java.awt.datatransfer.FlavorListener (interface)
@@ -402,7 +402,7 @@ Class MimeTypeParseException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.datatransfer.MimeTypeParseException",P1])[2])
+		jvConstruct(["java.awt.datatransfer.MimeTypeParseException",P1])
 		return self
 
 # java.awt.datatransfer.StringSelection (class)
@@ -424,7 +424,7 @@ Class StringSelection from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.datatransfer.StringSelection",P1])[2])
+		jvConstruct(["java.awt.datatransfer.StringSelection",P1])
 		return self
 
 	Func getTransferData P1
@@ -556,6 +556,6 @@ Class UnsupportedFlavorException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.datatransfer.UnsupportedFlavorException",P1])[2])
+		jvConstruct(["java.awt.datatransfer.UnsupportedFlavorException",P1])
 		return self
 

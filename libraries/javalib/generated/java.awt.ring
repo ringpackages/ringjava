@@ -551,7 +551,7 @@ Class AWTError from Error
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.AWTError",P1])[2])
+		jvConstruct(["java.awt.AWTError",P1])
 		return self
 
 # java.awt.AWTEvent (abstract)
@@ -866,7 +866,7 @@ Class AWTException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.AWTException",P1])[2])
+		jvConstruct(["java.awt.AWTException",P1])
 		return self
 
 # java.awt.AWTKeyStroke (class)
@@ -930,7 +930,7 @@ Class AWTPermission from BasicPermission
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.AWTPermission",P1])[2])
+		jvConstruct(["java.awt.AWTPermission",P1])
 		return self
 
 # java.awt.ActiveEvent (interface)
@@ -1185,7 +1185,7 @@ Class BasicStroke from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.BasicStroke",P1])[2])
+		jvConstruct(["java.awt.BasicStroke",P1])
 		return self
 
 	Func createStrokedShape P1
@@ -1259,7 +1259,7 @@ Class BorderLayout from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.BorderLayout",P1,P2])[2])
+		jvConstruct(["java.awt.BorderLayout",P1,P2])
 		return self
 
 	Func addLayoutComponent P1,P2
@@ -1371,7 +1371,7 @@ Class BufferCapabilities from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.awt.BufferCapabilities",P1,P2,P3])[2])
+		jvConstruct(["java.awt.BufferCapabilities",P1,P2,P3])
 		return self
 
 	Func clone
@@ -2106,7 +2106,7 @@ Class Button from Component
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.Button",P1])[2])
+		jvConstruct(["java.awt.Button",P1])
 		return self
 
 	Func addActionListener P1
@@ -2153,7 +2153,7 @@ Class Canvas from Component
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.Canvas",P1])[2])
+		jvConstruct(["java.awt.Canvas",P1])
 		return self
 
 	Func createBufferStrategy P1
@@ -2182,7 +2182,7 @@ Class CardLayout from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.CardLayout",P1,P2])[2])
+		jvConstruct(["java.awt.CardLayout",P1,P2])
 		return self
 
 	Func addLayoutComponent P1,P2
@@ -2269,7 +2269,7 @@ Class Checkbox from Component
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.Checkbox",P1])[2])
+		jvConstruct(["java.awt.Checkbox",P1])
 		return self
 
 	Func addItemListener P1
@@ -2413,7 +2413,7 @@ Class MenuItem from MenuComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.MenuItem",P1])[2])
+		jvConstruct(["java.awt.MenuItem",P1])
 		return self
 
 	Func addActionListener P1
@@ -2496,7 +2496,7 @@ Class CheckboxMenuItem from MenuItem
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.CheckboxMenuItem",P1])[2])
+		jvConstruct(["java.awt.CheckboxMenuItem",P1])
 		return self
 
 	Func addItemListener P1
@@ -2620,7 +2620,7 @@ Class Color from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.Color",P1])[2])
+		jvConstruct(["java.awt.Color",P1])
 		return self
 
 	Func brighter
@@ -3083,7 +3083,7 @@ Class Cursor from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.Cursor",P1])[2])
+		jvConstruct(["java.awt.Cursor",P1])
 		return self
 
 	Func getDefaultCursor
@@ -3599,7 +3599,7 @@ Class Window from Container
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.Window",P1])[2])
+		jvConstruct(["java.awt.Window",P1])
 		return self
 
 	Func addWindowFocusListener P1
@@ -3786,7 +3786,7 @@ Class Dialog from Window
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.Dialog",P1])[2])
+		jvConstruct(["java.awt.Dialog",P1])
 		return self
 
 	Func getModalityType
@@ -3928,7 +3928,7 @@ Class Dimension from Dimension2D
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.Dimension",P1])[2])
+		jvConstruct(["java.awt.Dimension",P1])
 		return self
 
 	Func getSize
@@ -3955,7 +3955,7 @@ Class DisplayMode from Object
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.awt.DisplayMode",P1,P2,P3,P4])[2])
+		jvConstruct(["java.awt.DisplayMode",P1,P2,P3,P4])
 		return self
 
 	Func getBitDepth
@@ -4069,7 +4069,7 @@ Class AwtEvent2 from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.awt.Event",P1,P2,P3])[2])
+		jvConstruct(["java.awt.Event",P1,P2,P3])
 		return self
 
 	Func controlDown
@@ -4413,7 +4413,7 @@ Class FileDialog from Dialog
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.FileDialog",P1])[2])
+		jvConstruct(["java.awt.FileDialog",P1])
 		return self
 
 	Func getDirectory
@@ -4484,7 +4484,7 @@ Class FlowLayout from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.FlowLayout",P1])[2])
+		jvConstruct(["java.awt.FlowLayout",P1])
 		return self
 
 	Func addLayoutComponent P1,P2
@@ -4584,7 +4584,7 @@ Class Font from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.Font",P1])[2])
+		jvConstruct(["java.awt.Font",P1])
 		return self
 
 	Func canDisplay P1
@@ -4756,7 +4756,7 @@ Class FontFormatException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.FontFormatException",P1])[2])
+		jvConstruct(["java.awt.FontFormatException",P1])
 		return self
 
 # java.awt.FontMetrics (abstract)
@@ -4875,7 +4875,7 @@ Class Frame from Window
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.Frame",P1])[2])
+		jvConstruct(["java.awt.Frame",P1])
 		return self
 
 	Func getCursorType
@@ -5015,7 +5015,7 @@ Class GradientPaint from Object
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.awt.GradientPaint",P1,P2,P3,P4])[2])
+		jvConstruct(["java.awt.GradientPaint",P1,P2,P3,P4])
 		return self
 
 	Func createContext P1,P2,P3,P4,P5
@@ -5661,7 +5661,7 @@ Class GridBagConstraints from Object
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11
-		jvReplace(java_do("new",["java.awt.GridBagConstraints",P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11])[2])
+		jvConstruct(["java.awt.GridBagConstraints",P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11])
 		return self
 
 	Func clone
@@ -5968,7 +5968,7 @@ Class GridLayout from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.GridLayout",P1,P2])[2])
+		jvConstruct(["java.awt.GridLayout",P1,P2])
 		return self
 
 	Func addLayoutComponent P1,P2
@@ -6036,7 +6036,7 @@ Class HeadlessException from UnsupportedOperationException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.HeadlessException",P1])[2])
+		jvConstruct(["java.awt.HeadlessException",P1])
 		return self
 
 # java.awt.IllegalComponentStateException (class)
@@ -6058,7 +6058,7 @@ Class IllegalComponentStateException from IllegalStateException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.IllegalComponentStateException",P1])[2])
+		jvConstruct(["java.awt.IllegalComponentStateException",P1])
 		return self
 
 # java.awt.Image (abstract)
@@ -6157,7 +6157,7 @@ Class ImageCapabilities from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.ImageCapabilities",P1])[2])
+		jvConstruct(["java.awt.ImageCapabilities",P1])
 		return self
 
 	Func clone
@@ -6192,7 +6192,7 @@ Class Insets from Object
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.awt.Insets",P1,P2,P3,P4])[2])
+		jvConstruct(["java.awt.Insets",P1,P2,P3,P4])
 		return self
 
 	Func clone
@@ -6277,7 +6277,7 @@ Class JobAttributes from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.JobAttributes",P1])[2])
+		jvConstruct(["java.awt.JobAttributes",P1])
 		return self
 
 	Func clone
@@ -6617,7 +6617,7 @@ Class AwtLabel from Component
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.Label",P1])[2])
+		jvConstruct(["java.awt.Label",P1])
 		return self
 
 	Func getAlignment
@@ -6807,7 +6807,7 @@ Class LinearGradientPaint from MultipleGradientPaint
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.awt.LinearGradientPaint",P1,P2,P3,P4])[2])
+		jvConstruct(["java.awt.LinearGradientPaint",P1,P2,P3,P4])
 		return self
 
 	Func getEndPoint
@@ -6835,7 +6835,7 @@ Class AwtList from Component
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.List",P1])[2])
+		jvConstruct(["java.awt.List",P1])
 		return self
 
 	Func add P1
@@ -6988,7 +6988,7 @@ Class MediaTracker from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.MediaTracker",P1])[2])
+		jvConstruct(["java.awt.MediaTracker",P1])
 		return self
 
 	Func addImage P1
@@ -7060,7 +7060,7 @@ Class Menu from MenuItem
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.Menu",P1])[2])
+		jvConstruct(["java.awt.Menu",P1])
 		return self
 
 	Func add P1
@@ -7206,7 +7206,7 @@ Class MenuShortcut from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.MenuShortcut",P1])[2])
+		jvConstruct(["java.awt.MenuShortcut",P1])
 		return self
 
 	Func getKey
@@ -7335,7 +7335,7 @@ Class PageAttributes from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.PageAttributes",P1])[2])
+		jvConstruct(["java.awt.PageAttributes",P1])
 		return self
 
 	Func clone
@@ -8221,7 +8221,7 @@ Class Panel from Container
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.Panel",P1])[2])
+		jvConstruct(["java.awt.Panel",P1])
 		return self
 
 # java.awt.Point (class)
@@ -8243,7 +8243,7 @@ Class Point from Point2D
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.Point",P1])[2])
+		jvConstruct(["java.awt.Point",P1])
 		return self
 
 	Func getLocation
@@ -8306,7 +8306,7 @@ Class Polygon from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.awt.Polygon",P1,P2,P3])[2])
+		jvConstruct(["java.awt.Polygon",P1,P2,P3])
 		return self
 
 	Func addPoint P1,P2
@@ -8383,7 +8383,7 @@ Class PopupMenu from Menu
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.PopupMenu",P1])[2])
+		jvConstruct(["java.awt.PopupMenu",P1])
 		return self
 
 	Func show P1,P2,P3
@@ -8474,7 +8474,7 @@ Class RadialGradientPaint from MultipleGradientPaint
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.awt.RadialGradientPaint",P1,P2,P3,P4])[2])
+		jvConstruct(["java.awt.RadialGradientPaint",P1,P2,P3,P4])
 		return self
 
 	Func getCenterPoint
@@ -8505,7 +8505,7 @@ Class Rectangle from Rectangle2D
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.Rectangle",P1])[2])
+		jvConstruct(["java.awt.Rectangle",P1])
 		return self
 
 	Func getLocation
@@ -8624,7 +8624,7 @@ Class RenderingHints from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.RenderingHints",P1])[2])
+		jvConstruct(["java.awt.RenderingHints",P1])
 		return self
 
 	Func add P1
@@ -8885,7 +8885,7 @@ Class Robot from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.Robot",P1])[2])
+		jvConstruct(["java.awt.Robot",P1])
 		return self
 
 	Func createMultiResolutionScreenCapture P1
@@ -8965,7 +8965,7 @@ Class ScrollPane from Container
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.ScrollPane",P1])[2])
+		jvConstruct(["java.awt.ScrollPane",P1])
 		return self
 
 	Func getHAdjustable
@@ -9133,7 +9133,7 @@ Class Scrollbar from Component
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.Scrollbar",P1])[2])
+		jvConstruct(["java.awt.Scrollbar",P1])
 		return self
 
 	Func addAdjustmentListener P1
@@ -9915,7 +9915,7 @@ Class TextArea from TextComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.TextArea",P1])[2])
+		jvConstruct(["java.awt.TextArea",P1])
 		return self
 
 	Func append P1
@@ -10002,7 +10002,7 @@ Class TextField from TextComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.TextField",P1])[2])
+		jvConstruct(["java.awt.TextField",P1])
 		return self
 
 	Func addActionListener P1
@@ -10071,7 +10071,7 @@ Class TexturePaint from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.TexturePaint",P1,P2])[2])
+		jvConstruct(["java.awt.TexturePaint",P1,P2])
 		return self
 
 	Func createContext P1,P2,P3,P4,P5
@@ -10302,7 +10302,7 @@ Class TrayIcon from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.TrayIcon",P1])[2])
+		jvConstruct(["java.awt.TrayIcon",P1])
 		return self
 
 	Func addActionListener P1

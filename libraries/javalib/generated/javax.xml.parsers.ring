@@ -204,7 +204,7 @@ Class FactoryConfigurationError from Error
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.parsers.FactoryConfigurationError",P1])[2])
+		jvConstruct(["javax.xml.parsers.FactoryConfigurationError",P1])
 		return self
 
 	Func getException
@@ -229,7 +229,7 @@ Class ParserConfigurationException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.parsers.ParserConfigurationException",P1])[2])
+		jvConstruct(["javax.xml.parsers.ParserConfigurationException",P1])
 		return self
 
 # javax.xml.parsers.SAXParser (abstract)

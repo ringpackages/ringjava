@@ -58,7 +58,7 @@ Class QName from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.namespace.QName",P1])[2])
+		jvConstruct(["javax.xml.namespace.QName",P1])
 		return self
 
 	Func getLocalPart

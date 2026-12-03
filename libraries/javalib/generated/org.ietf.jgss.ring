@@ -52,7 +52,7 @@ Class ChannelBinding from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["org.ietf.jgss.ChannelBinding",P1])[2])
+		jvConstruct(["org.ietf.jgss.ChannelBinding",P1])
 		return self
 
 	Func getAcceptorAddress
@@ -320,7 +320,7 @@ Class GSSException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["org.ietf.jgss.GSSException",P1])[2])
+		jvConstruct(["org.ietf.jgss.GSSException",P1])
 		return self
 
 	Func getMajor
@@ -540,7 +540,7 @@ Class MessageProp from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["org.ietf.jgss.MessageProp",P1])[2])
+		jvConstruct(["org.ietf.jgss.MessageProp",P1])
 		return self
 
 	Func getMinorStatus
@@ -598,7 +598,7 @@ Class Oid from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["org.ietf.jgss.Oid",P1])[2])
+		jvConstruct(["org.ietf.jgss.Oid",P1])
 		return self
 
 	Func containedIn P1

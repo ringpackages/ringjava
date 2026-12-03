@@ -111,7 +111,7 @@ Class ExcC14NParameterSpec from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.crypto.dsig.spec.ExcC14NParameterSpec",P1])[2])
+		jvConstruct(["javax.xml.crypto.dsig.spec.ExcC14NParameterSpec",P1])
 		return self
 
 	Func getPrefixList
@@ -139,7 +139,7 @@ Class HMACParameterSpec from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.crypto.dsig.spec.HMACParameterSpec",P1])[2])
+		jvConstruct(["javax.xml.crypto.dsig.spec.HMACParameterSpec",P1])
 		return self
 
 	Func getOutputLength
@@ -164,7 +164,7 @@ Class RSAPSSParameterSpec from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.crypto.dsig.spec.RSAPSSParameterSpec",P1])[2])
+		jvConstruct(["javax.xml.crypto.dsig.spec.RSAPSSParameterSpec",P1])
 		return self
 
 	Func getPSSParameterSpec
@@ -231,7 +231,7 @@ Class XPathFilter2ParameterSpec from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.crypto.dsig.spec.XPathFilter2ParameterSpec",P1])[2])
+		jvConstruct(["javax.xml.crypto.dsig.spec.XPathFilter2ParameterSpec",P1])
 		return self
 
 	Func getXPathList
@@ -256,7 +256,7 @@ Class XPathFilterParameterSpec from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.crypto.dsig.spec.XPathFilterParameterSpec",P1])[2])
+		jvConstruct(["javax.xml.crypto.dsig.spec.XPathFilterParameterSpec",P1])
 		return self
 
 	Func getNamespaceMap
@@ -284,7 +284,7 @@ Class XPathType from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.xml.crypto.dsig.spec.XPathType",P1,P2])[2])
+		jvConstruct(["javax.xml.crypto.dsig.spec.XPathType",P1,P2])
 		return self
 
 	Func getExpression
@@ -348,7 +348,7 @@ Class XSLTTransformParameterSpec from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.crypto.dsig.spec.XSLTTransformParameterSpec",P1])[2])
+		jvConstruct(["javax.xml.crypto.dsig.spec.XSLTTransformParameterSpec",P1])
 		return self
 
 	Func getStylesheet

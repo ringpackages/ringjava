@@ -160,7 +160,7 @@ Class StreamHandler from Handler
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.util.logging.StreamHandler",P1,P2])[2])
+		jvConstruct(["java.util.logging.StreamHandler",P1,P2])
 		return self
 
 # java.util.logging.ConsoleHandler (class)
@@ -252,7 +252,7 @@ Class FileHandler from StreamHandler
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.logging.FileHandler",P1])[2])
+		jvConstruct(["java.util.logging.FileHandler",P1])
 		return self
 
 # java.util.logging.Filter (interface)
@@ -469,7 +469,7 @@ Class LogRecord from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.util.logging.LogRecord",P1,P2])[2])
+		jvConstruct(["java.util.logging.LogRecord",P1,P2])
 		return self
 
 	Func getInstant
@@ -763,7 +763,7 @@ Class LoggingPermission from BasicPermission
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.util.logging.LoggingPermission",P1,P2])[2])
+		jvConstruct(["java.util.logging.LoggingPermission",P1,P2])
 		return self
 
 # java.util.logging.MemoryHandler (class)
@@ -785,7 +785,7 @@ Class MemoryHandler from Handler
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.util.logging.MemoryHandler",P1,P2,P3])[2])
+		jvConstruct(["java.util.logging.MemoryHandler",P1,P2,P3])
 		return self
 
 	Func getPushLevel
@@ -839,7 +839,7 @@ Class SocketHandler from StreamHandler
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.util.logging.SocketHandler",P1,P2])[2])
+		jvConstruct(["java.util.logging.SocketHandler",P1,P2])
 		return self
 
 # java.util.logging.XMLFormatter (class)

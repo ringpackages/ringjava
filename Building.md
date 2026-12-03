@@ -52,7 +52,7 @@ The classes of a jar of your own: `java GenRing.java <output folder> --jar my.ja
 powershell samples/UsingJava/tests/run.ps1
 ```
 
-Expected: `328 checks passed, 0 failed`.
+Expected: `360 checks passed, 0 failed`.
 
 ## Building the documentation
 

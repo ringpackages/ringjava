@@ -386,7 +386,7 @@ public class GenRing {
 			o.append("\tFunc init\n\t\treturn self\n\n");
 		} else {
 			o.append("\tFunc init ").append(ps).append("\n");
-			o.append("\t\tjvReplace(java_do(\"new\",[").append(q(c.getName())).append(",").append(ps).append("])[2])\n\t\treturn self\n\n");
+			o.append("\t\tjvConstruct([").append(q(c.getName())).append(",").append(ps).append("])\n\t\treturn self\n\n");
 		}
 		// methods
 		for (Map.Entry<String, Group> e : mine.entrySet()) {

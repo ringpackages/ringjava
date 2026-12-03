@@ -15,6 +15,8 @@ aJavaNameMap = []
 # found by their own name, then by the chain of their super classes and interfaces)
 aJavaImported = []
 aJavaWrapCache = []
+aJavaProtos = []               # an object of each Ring class without a handle (jWrap copies it)
+lJavaProto = false             # true while a prototype is made: the class body makes no Java object
 aJavaMixes = []                # the combined classes that were made (see jvMixFactory)
 
 # The handle of the Java object that a Ring object is made for (set while an object that came from Java is wrapped)

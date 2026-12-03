@@ -183,7 +183,7 @@ Class StateEdit from AbstractUndoableEdit
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.undo.StateEdit",P1])[2])
+		jvConstruct(["javax.swing.undo.StateEdit",P1])
 		return self
 
 	Func @end
@@ -345,7 +345,7 @@ Class UndoableEditSupport from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.undo.UndoableEditSupport",P1])[2])
+		jvConstruct(["javax.swing.undo.UndoableEditSupport",P1])
 		return self
 
 	Func addUndoableEditListener P1

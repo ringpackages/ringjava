@@ -158,7 +158,7 @@ Class AttributeInUseException from NamingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.directory.AttributeInUseException",P1])[2])
+		jvConstruct(["javax.naming.directory.AttributeInUseException",P1])
 		return self
 
 # javax.naming.directory.AttributeModificationException (class)
@@ -180,7 +180,7 @@ Class AttributeModificationException from NamingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.directory.AttributeModificationException",P1])[2])
+		jvConstruct(["javax.naming.directory.AttributeModificationException",P1])
 		return self
 
 	Func getUnexecutedModifications
@@ -255,7 +255,7 @@ Class BasicAttribute from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.directory.BasicAttribute",P1])[2])
+		jvConstruct(["javax.naming.directory.BasicAttribute",P1])
 		return self
 
 	Func add P1
@@ -320,7 +320,7 @@ Class BasicAttributes from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.directory.BasicAttributes",P1])[2])
+		jvConstruct(["javax.naming.directory.BasicAttributes",P1])
 		return self
 
 	Func clone
@@ -531,7 +531,7 @@ Class InitialDirContext from InitialContext
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.directory.InitialDirContext",P1])[2])
+		jvConstruct(["javax.naming.directory.InitialDirContext",P1])
 		return self
 
 	Func bind P1
@@ -589,7 +589,7 @@ Class InvalidAttributeIdentifierException from NamingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.directory.InvalidAttributeIdentifierException",P1])[2])
+		jvConstruct(["javax.naming.directory.InvalidAttributeIdentifierException",P1])
 		return self
 
 # javax.naming.directory.InvalidAttributeValueException (class)
@@ -611,7 +611,7 @@ Class DirectoryInvalidAttributeValueException from NamingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.directory.InvalidAttributeValueException",P1])[2])
+		jvConstruct(["javax.naming.directory.InvalidAttributeValueException",P1])
 		return self
 
 # javax.naming.directory.InvalidAttributesException (class)
@@ -633,7 +633,7 @@ Class InvalidAttributesException from NamingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.directory.InvalidAttributesException",P1])[2])
+		jvConstruct(["javax.naming.directory.InvalidAttributesException",P1])
 		return self
 
 # javax.naming.directory.InvalidSearchControlsException (class)
@@ -655,7 +655,7 @@ Class InvalidSearchControlsException from NamingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.directory.InvalidSearchControlsException",P1])[2])
+		jvConstruct(["javax.naming.directory.InvalidSearchControlsException",P1])
 		return self
 
 # javax.naming.directory.InvalidSearchFilterException (class)
@@ -677,7 +677,7 @@ Class InvalidSearchFilterException from NamingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.directory.InvalidSearchFilterException",P1])[2])
+		jvConstruct(["javax.naming.directory.InvalidSearchFilterException",P1])
 		return self
 
 # javax.naming.directory.ModificationItem (class)
@@ -699,7 +699,7 @@ Class ModificationItem from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.naming.directory.ModificationItem",P1,P2])[2])
+		jvConstruct(["javax.naming.directory.ModificationItem",P1,P2])
 		return self
 
 	Func getAttribute
@@ -727,7 +727,7 @@ Class NoSuchAttributeException from NamingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.directory.NoSuchAttributeException",P1])[2])
+		jvConstruct(["javax.naming.directory.NoSuchAttributeException",P1])
 		return self
 
 # javax.naming.directory.SchemaViolationException (class)
@@ -749,7 +749,7 @@ Class SchemaViolationException from NamingException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.naming.directory.SchemaViolationException",P1])[2])
+		jvConstruct(["javax.naming.directory.SchemaViolationException",P1])
 		return self
 
 # javax.naming.directory.SearchControls (class)
@@ -774,7 +774,7 @@ Class SearchControls from Object
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6
-		jvReplace(java_do("new",["javax.naming.directory.SearchControls",P1,P2,P3,P4,P5,P6])[2])
+		jvConstruct(["javax.naming.directory.SearchControls",P1,P2,P3,P4,P5,P6])
 		return self
 
 	Func getCountLimit
@@ -847,7 +847,7 @@ Class SearchResult from Binding
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.naming.directory.SearchResult",P1,P2,P3])[2])
+		jvConstruct(["javax.naming.directory.SearchResult",P1,P2,P3])
 		return self
 
 	Func getAttributes

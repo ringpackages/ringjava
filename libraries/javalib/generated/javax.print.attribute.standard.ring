@@ -443,7 +443,7 @@ Class Copies from IntegerSyntax
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.Copies",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.Copies",P1])
 		return self
 
 	Func getCategory
@@ -471,7 +471,7 @@ Class CopiesSupported from SetOfIntegerSyntax
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.CopiesSupported",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.CopiesSupported",P1])
 		return self
 
 	Func getCategory
@@ -499,7 +499,7 @@ Class DateTimeAtCompleted from DateTimeSyntax
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.DateTimeAtCompleted",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.DateTimeAtCompleted",P1])
 		return self
 
 	Func getCategory
@@ -527,7 +527,7 @@ Class DateTimeAtCreation from DateTimeSyntax
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.DateTimeAtCreation",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.DateTimeAtCreation",P1])
 		return self
 
 	Func getCategory
@@ -555,7 +555,7 @@ Class DateTimeAtProcessing from DateTimeSyntax
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.DateTimeAtProcessing",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.DateTimeAtProcessing",P1])
 		return self
 
 	Func getCategory
@@ -583,7 +583,7 @@ Class Destination from URISyntax
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.Destination",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.Destination",P1])
 		return self
 
 	Func getCategory
@@ -611,7 +611,7 @@ Class DialogOwner from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.DialogOwner",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.DialogOwner",P1])
 		return self
 
 	Func getCategory
@@ -677,7 +677,7 @@ Class DocumentName from TextSyntax
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.print.attribute.standard.DocumentName",P1,P2])[2])
+		jvConstruct(["javax.print.attribute.standard.DocumentName",P1,P2])
 		return self
 
 	Func getCategory
@@ -839,7 +839,7 @@ Class JobHoldUntil from DateTimeSyntax
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.JobHoldUntil",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.JobHoldUntil",P1])
 		return self
 
 	Func getCategory
@@ -867,7 +867,7 @@ Class JobImpressions from IntegerSyntax
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.JobImpressions",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.JobImpressions",P1])
 		return self
 
 	Func getCategory
@@ -895,7 +895,7 @@ Class JobImpressionsCompleted from IntegerSyntax
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.JobImpressionsCompleted",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.JobImpressionsCompleted",P1])
 		return self
 
 	Func getCategory
@@ -923,7 +923,7 @@ Class JobImpressionsSupported from SetOfIntegerSyntax
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.print.attribute.standard.JobImpressionsSupported",P1,P2])[2])
+		jvConstruct(["javax.print.attribute.standard.JobImpressionsSupported",P1,P2])
 		return self
 
 	Func getCategory
@@ -951,7 +951,7 @@ Class JobKOctets from IntegerSyntax
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.JobKOctets",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.JobKOctets",P1])
 		return self
 
 	Func getCategory
@@ -979,7 +979,7 @@ Class JobKOctetsProcessed from IntegerSyntax
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.JobKOctetsProcessed",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.JobKOctetsProcessed",P1])
 		return self
 
 	Func getCategory
@@ -1007,7 +1007,7 @@ Class JobKOctetsSupported from SetOfIntegerSyntax
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.print.attribute.standard.JobKOctetsSupported",P1,P2])[2])
+		jvConstruct(["javax.print.attribute.standard.JobKOctetsSupported",P1,P2])
 		return self
 
 	Func getCategory
@@ -1035,7 +1035,7 @@ Class JobMediaSheets from IntegerSyntax
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.JobMediaSheets",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.JobMediaSheets",P1])
 		return self
 
 	Func getCategory
@@ -1063,7 +1063,7 @@ Class JobMediaSheetsCompleted from IntegerSyntax
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.JobMediaSheetsCompleted",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.JobMediaSheetsCompleted",P1])
 		return self
 
 	Func getCategory
@@ -1091,7 +1091,7 @@ Class JobMediaSheetsSupported from SetOfIntegerSyntax
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.print.attribute.standard.JobMediaSheetsSupported",P1,P2])[2])
+		jvConstruct(["javax.print.attribute.standard.JobMediaSheetsSupported",P1,P2])
 		return self
 
 	Func getCategory
@@ -1119,7 +1119,7 @@ Class JobMessageFromOperator from TextSyntax
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.print.attribute.standard.JobMessageFromOperator",P1,P2])[2])
+		jvConstruct(["javax.print.attribute.standard.JobMessageFromOperator",P1,P2])
 		return self
 
 	Func getCategory
@@ -1147,7 +1147,7 @@ Class JobName from TextSyntax
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.print.attribute.standard.JobName",P1,P2])[2])
+		jvConstruct(["javax.print.attribute.standard.JobName",P1,P2])
 		return self
 
 	Func getCategory
@@ -1175,7 +1175,7 @@ Class JobOriginatingUserName from TextSyntax
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.print.attribute.standard.JobOriginatingUserName",P1,P2])[2])
+		jvConstruct(["javax.print.attribute.standard.JobOriginatingUserName",P1,P2])
 		return self
 
 	Func getCategory
@@ -1203,7 +1203,7 @@ Class JobPriority from IntegerSyntax
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.JobPriority",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.JobPriority",P1])
 		return self
 
 	Func getCategory
@@ -1231,7 +1231,7 @@ Class JobPrioritySupported from IntegerSyntax
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.JobPrioritySupported",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.JobPrioritySupported",P1])
 		return self
 
 	Func getCategory
@@ -1496,7 +1496,7 @@ Class JobStateReasons from HashSet
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.JobStateReasons",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.JobStateReasons",P1])
 		return self
 
 	Func getCategory
@@ -1590,7 +1590,7 @@ Class MediaPrintableArea from Object
 	ok
 
 	Func init P1,P2,P3,P4,P5
-		jvReplace(java_do("new",["javax.print.attribute.standard.MediaPrintableArea",P1,P2,P3,P4,P5])[2])
+		jvConstruct(["javax.print.attribute.standard.MediaPrintableArea",P1,P2,P3,P4,P5])
 		return self
 
 	Func getCategory
@@ -1642,7 +1642,7 @@ Class MediaSize from Size2DSyntax
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.print.attribute.standard.MediaSize",P1,P2,P3])[2])
+		jvConstruct(["javax.print.attribute.standard.MediaSize",P1,P2,P3])
 		return self
 
 	Func findMedia P1,P2,P3
@@ -2569,7 +2569,7 @@ Class NumberOfDocuments from IntegerSyntax
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.NumberOfDocuments",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.NumberOfDocuments",P1])
 		return self
 
 	Func getCategory
@@ -2597,7 +2597,7 @@ Class NumberOfInterveningJobs from IntegerSyntax
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.NumberOfInterveningJobs",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.NumberOfInterveningJobs",P1])
 		return self
 
 	Func getCategory
@@ -2625,7 +2625,7 @@ Class NumberUp from IntegerSyntax
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.NumberUp",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.NumberUp",P1])
 		return self
 
 	Func getCategory
@@ -2653,7 +2653,7 @@ Class NumberUpSupported from SetOfIntegerSyntax
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.NumberUpSupported",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.NumberUpSupported",P1])
 		return self
 
 	Func getCategory
@@ -2795,7 +2795,7 @@ Class OutputDeviceAssigned from TextSyntax
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.print.attribute.standard.OutputDeviceAssigned",P1,P2])[2])
+		jvConstruct(["javax.print.attribute.standard.OutputDeviceAssigned",P1,P2])
 		return self
 
 	Func getCategory
@@ -2858,7 +2858,7 @@ Class PageRanges from SetOfIntegerSyntax
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.PageRanges",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.PageRanges",P1])
 		return self
 
 	Func getCategory
@@ -2886,7 +2886,7 @@ Class PagesPerMinute from IntegerSyntax
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.PagesPerMinute",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.PagesPerMinute",P1])
 		return self
 
 	Func getCategory
@@ -2914,7 +2914,7 @@ Class PagesPerMinuteColor from IntegerSyntax
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.PagesPerMinuteColor",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.PagesPerMinuteColor",P1])
 		return self
 
 	Func getCategory
@@ -3040,7 +3040,7 @@ Class PrinterInfo from TextSyntax
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.print.attribute.standard.PrinterInfo",P1,P2])[2])
+		jvConstruct(["javax.print.attribute.standard.PrinterInfo",P1,P2])
 		return self
 
 	Func getCategory
@@ -3103,7 +3103,7 @@ Class PrinterLocation from TextSyntax
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.print.attribute.standard.PrinterLocation",P1,P2])[2])
+		jvConstruct(["javax.print.attribute.standard.PrinterLocation",P1,P2])
 		return self
 
 	Func getCategory
@@ -3131,7 +3131,7 @@ Class PrinterMakeAndModel from TextSyntax
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.print.attribute.standard.PrinterMakeAndModel",P1,P2])[2])
+		jvConstruct(["javax.print.attribute.standard.PrinterMakeAndModel",P1,P2])
 		return self
 
 	Func getCategory
@@ -3159,7 +3159,7 @@ Class PrinterMessageFromOperator from TextSyntax
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.print.attribute.standard.PrinterMessageFromOperator",P1,P2])[2])
+		jvConstruct(["javax.print.attribute.standard.PrinterMessageFromOperator",P1,P2])
 		return self
 
 	Func getCategory
@@ -3187,7 +3187,7 @@ Class PrinterMoreInfo from URISyntax
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.PrinterMoreInfo",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.PrinterMoreInfo",P1])
 		return self
 
 	Func getCategory
@@ -3215,7 +3215,7 @@ Class PrinterMoreInfoManufacturer from URISyntax
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.PrinterMoreInfoManufacturer",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.PrinterMoreInfoManufacturer",P1])
 		return self
 
 	Func getCategory
@@ -3243,7 +3243,7 @@ Class PrinterName from TextSyntax
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.print.attribute.standard.PrinterName",P1,P2])[2])
+		jvConstruct(["javax.print.attribute.standard.PrinterName",P1,P2])
 		return self
 
 	Func getCategory
@@ -3271,7 +3271,7 @@ Class PrinterResolution from ResolutionSyntax
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.print.attribute.standard.PrinterResolution",P1,P2,P3])[2])
+		jvConstruct(["javax.print.attribute.standard.PrinterResolution",P1,P2,P3])
 		return self
 
 	Func getCategory
@@ -3501,7 +3501,7 @@ Class PrinterStateReasons from HashMap
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.PrinterStateReasons",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.PrinterStateReasons",P1])
 		return self
 
 	Func getCategory
@@ -3532,7 +3532,7 @@ Class PrinterURI from URISyntax
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.PrinterURI",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.PrinterURI",P1])
 		return self
 
 	Func getCategory
@@ -3560,7 +3560,7 @@ Class QueuedJobCount from IntegerSyntax
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.standard.QueuedJobCount",P1])[2])
+		jvConstruct(["javax.print.attribute.standard.QueuedJobCount",P1])
 		return self
 
 	Func getCategory
@@ -3647,7 +3647,7 @@ Class RequestingUserName from TextSyntax
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.print.attribute.standard.RequestingUserName",P1,P2])[2])
+		jvConstruct(["javax.print.attribute.standard.RequestingUserName",P1,P2])
 		return self
 
 	Func getCategory

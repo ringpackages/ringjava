@@ -1490,7 +1490,7 @@ Class UnknownAnnotationValueException from UnknownEntityException
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.lang.model.element.UnknownAnnotationValueException",P1,P2])[2])
+		jvConstruct(["javax.lang.model.element.UnknownAnnotationValueException",P1,P2])
 		return self
 
 	Func getArgument
@@ -1518,7 +1518,7 @@ Class UnknownDirectiveException from UnknownEntityException
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.lang.model.element.UnknownDirectiveException",P1,P2])[2])
+		jvConstruct(["javax.lang.model.element.UnknownDirectiveException",P1,P2])
 		return self
 
 	Func getArgument
@@ -1546,7 +1546,7 @@ Class UnknownElementException from UnknownEntityException
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.lang.model.element.UnknownElementException",P1,P2])[2])
+		jvConstruct(["javax.lang.model.element.UnknownElementException",P1,P2])
 		return self
 
 	Func getArgument

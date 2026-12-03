@@ -53,7 +53,7 @@ Class DelegationPermission from BasicPermission
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.auth.kerberos.DelegationPermission",P1])[2])
+		jvConstruct(["javax.security.auth.kerberos.DelegationPermission",P1])
 		return self
 
 # javax.security.auth.kerberos.EncryptionKey (class)
@@ -76,7 +76,7 @@ Class EncryptionKey from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.security.auth.kerberos.EncryptionKey",P1,P2])[2])
+		jvConstruct(["javax.security.auth.kerberos.EncryptionKey",P1,P2])
 		return self
 
 	Func destroy
@@ -120,7 +120,7 @@ Class KerberosCredMessage from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.security.auth.kerberos.KerberosCredMessage",P1,P2,P3])[2])
+		jvConstruct(["javax.security.auth.kerberos.KerberosCredMessage",P1,P2,P3])
 		return self
 
 	Func destroy
@@ -159,7 +159,7 @@ Class KerberosKey from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.security.auth.kerberos.KerberosKey",P1,P2,P3])[2])
+		jvConstruct(["javax.security.auth.kerberos.KerberosKey",P1,P2,P3])
 		return self
 
 	Func destroy
@@ -216,7 +216,7 @@ Class KerberosPrincipal from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.auth.kerberos.KerberosPrincipal",P1])[2])
+		jvConstruct(["javax.security.auth.kerberos.KerberosPrincipal",P1])
 		return self
 
 	Func getName
@@ -271,7 +271,7 @@ Class KerberosTicket from Object
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11
-		jvReplace(java_do("new",["javax.security.auth.kerberos.KerberosTicket",P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11])[2])
+		jvConstruct(["javax.security.auth.kerberos.KerberosTicket",P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11])
 		return self
 
 	Func destroy
@@ -400,6 +400,6 @@ Class ServicePermission from Permission
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.security.auth.kerberos.ServicePermission",P1,P2])[2])
+		jvConstruct(["javax.security.auth.kerberos.ServicePermission",P1,P2])
 		return self
 

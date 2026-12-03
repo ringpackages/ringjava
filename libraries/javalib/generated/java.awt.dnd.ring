@@ -182,7 +182,7 @@ Class DragGestureEvent from EventObject
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.awt.dnd.DragGestureEvent",P1,P2,P3,P4])[2])
+		jvConstruct(["java.awt.dnd.DragGestureEvent",P1,P2,P3,P4])
 		return self
 
 	Func getComponent
@@ -447,7 +447,7 @@ Class DragSourceContext from Object
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6
-		jvReplace(java_do("new",["java.awt.dnd.DragSourceContext",P1,P2,P3,P4,P5,P6])[2])
+		jvConstruct(["java.awt.dnd.DragSourceContext",P1,P2,P3,P4,P5,P6])
 		return self
 
 	Func addDragSourceListener P1
@@ -527,7 +527,7 @@ Class DragSourceEvent from EventObject
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.dnd.DragSourceEvent",P1])[2])
+		jvConstruct(["java.awt.dnd.DragSourceEvent",P1])
 		return self
 
 	Func getDragSourceContext
@@ -561,7 +561,7 @@ Class DragSourceDragEvent from DragSourceEvent
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.awt.dnd.DragSourceDragEvent",P1,P2,P3,P4])[2])
+		jvConstruct(["java.awt.dnd.DragSourceDragEvent",P1,P2,P3,P4])
 		return self
 
 	Func getDropAction
@@ -598,7 +598,7 @@ Class DragSourceDropEvent from DragSourceEvent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.dnd.DragSourceDropEvent",P1])[2])
+		jvConstruct(["java.awt.dnd.DragSourceDropEvent",P1])
 		return self
 
 	Func getDropAction
@@ -692,7 +692,7 @@ Class DropTarget from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.dnd.DropTarget",P1,P2])[2])
+		jvConstruct(["java.awt.dnd.DropTarget",P1,P2])
 		return self
 
 	Func addDropTargetListener P1
@@ -853,7 +853,7 @@ Class DropTargetEvent from EventObject
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.dnd.DropTargetEvent",P1])[2])
+		jvConstruct(["java.awt.dnd.DropTargetEvent",P1])
 		return self
 
 	Func getDropTargetContext
@@ -878,7 +878,7 @@ Class DropTargetDragEvent from DropTargetEvent
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.awt.dnd.DropTargetDragEvent",P1,P2,P3,P4])[2])
+		jvConstruct(["java.awt.dnd.DropTargetDragEvent",P1,P2,P3,P4])
 		return self
 
 	Func acceptDrag P1
@@ -929,7 +929,7 @@ Class DropTargetDropEvent from DropTargetEvent
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.awt.dnd.DropTargetDropEvent",P1,P2,P3,P4])[2])
+		jvConstruct(["java.awt.dnd.DropTargetDropEvent",P1,P2,P3,P4])
 		return self
 
 	Func acceptDrop P1
@@ -1028,7 +1028,7 @@ Class InvalidDnDOperationException from IllegalStateException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.dnd.InvalidDnDOperationException",P1])[2])
+		jvConstruct(["java.awt.dnd.InvalidDnDOperationException",P1])
 		return self
 
 # java.awt.dnd.MouseDragGestureRecognizer (abstract)

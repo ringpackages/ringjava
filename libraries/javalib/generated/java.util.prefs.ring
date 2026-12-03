@@ -244,7 +244,7 @@ Class BackingStoreException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.prefs.BackingStoreException",P1])[2])
+		jvConstruct(["java.util.prefs.BackingStoreException",P1])
 		return self
 
 # java.util.prefs.InvalidPreferencesFormatException (class)
@@ -266,7 +266,7 @@ Class InvalidPreferencesFormatException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.prefs.InvalidPreferencesFormatException",P1])[2])
+		jvConstruct(["java.util.prefs.InvalidPreferencesFormatException",P1])
 		return self
 
 # java.util.prefs.NodeChangeEvent (class)
@@ -288,7 +288,7 @@ Class NodeChangeEvent from EventObject
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.util.prefs.NodeChangeEvent",P1,P2])[2])
+		jvConstruct(["java.util.prefs.NodeChangeEvent",P1,P2])
 		return self
 
 	Func getChild
@@ -345,7 +345,7 @@ Class PreferenceChangeEvent from EventObject
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.util.prefs.PreferenceChangeEvent",P1,P2,P3])[2])
+		jvConstruct(["java.util.prefs.PreferenceChangeEvent",P1,P2,P3])
 		return self
 
 	Func getKey

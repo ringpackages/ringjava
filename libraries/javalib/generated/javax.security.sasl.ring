@@ -62,7 +62,7 @@ Class SaslException from IOException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.sasl.SaslException",P1])[2])
+		jvConstruct(["javax.security.sasl.SaslException",P1])
 		return self
 
 # javax.security.sasl.AuthenticationException (class)
@@ -84,7 +84,7 @@ Class SaslAuthenticationException from SaslException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.sasl.AuthenticationException",P1])[2])
+		jvConstruct(["javax.security.sasl.AuthenticationException",P1])
 		return self
 
 # javax.security.sasl.AuthorizeCallback (class)
@@ -106,7 +106,7 @@ Class AuthorizeCallback from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.security.sasl.AuthorizeCallback",P1,P2])[2])
+		jvConstruct(["javax.security.sasl.AuthorizeCallback",P1,P2])
 		return self
 
 	Func getAuthenticationID
@@ -148,7 +148,7 @@ Class RealmCallback from TextInputCallback
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.sasl.RealmCallback",P1])[2])
+		jvConstruct(["javax.security.sasl.RealmCallback",P1])
 		return self
 
 # javax.security.sasl.RealmChoiceCallback (class)
@@ -170,7 +170,7 @@ Class RealmChoiceCallback from ChoiceCallback
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.security.sasl.RealmChoiceCallback",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.security.sasl.RealmChoiceCallback",P1,P2,P3,P4])
 		return self
 
 # javax.security.sasl.Sasl (class)

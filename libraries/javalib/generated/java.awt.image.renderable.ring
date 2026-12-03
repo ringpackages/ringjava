@@ -87,7 +87,7 @@ Class ParameterBlock from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.image.renderable.ParameterBlock",P1])[2])
+		jvConstruct(["java.awt.image.renderable.ParameterBlock",P1])
 		return self
 
 	Func add P1
@@ -191,7 +191,7 @@ Class RenderContext from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.image.renderable.RenderContext",P1])[2])
+		jvConstruct(["java.awt.image.renderable.RenderContext",P1])
 		return self
 
 	Func clone
@@ -312,7 +312,7 @@ Class RenderableImageOp from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.image.renderable.RenderableImageOp",P1,P2])[2])
+		jvConstruct(["java.awt.image.renderable.RenderableImageOp",P1,P2])
 		return self
 
 	Func createDefaultRendering
@@ -376,7 +376,7 @@ Class RenderableImageProducer from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.image.renderable.RenderableImageProducer",P1,P2])[2])
+		jvConstruct(["java.awt.image.renderable.RenderableImageProducer",P1,P2])
 		return self
 
 	Func addConsumer P1

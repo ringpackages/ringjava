@@ -249,7 +249,7 @@ Class LockInfo from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.lang.management.LockInfo",P1,P2])[2])
+		jvConstruct(["java.lang.management.LockInfo",P1,P2])
 		return self
 
 	Func from P1
@@ -379,7 +379,7 @@ Class ManagementPermission from BasicPermission
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.management.ManagementPermission",P1])[2])
+		jvConstruct(["java.lang.management.ManagementPermission",P1])
 		return self
 
 # java.lang.management.MemoryMXBean (interface)
@@ -480,7 +480,7 @@ Class MemoryNotificationInfo from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.lang.management.MemoryNotificationInfo",P1,P2,P3])[2])
+		jvConstruct(["java.lang.management.MemoryNotificationInfo",P1,P2,P3])
 		return self
 
 	Func from P1
@@ -636,7 +636,7 @@ Class MemoryUsage from Object
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.lang.management.MemoryUsage",P1,P2,P3,P4])[2])
+		jvConstruct(["java.lang.management.MemoryUsage",P1,P2,P3,P4])
 		return self
 
 	Func from P1
@@ -673,7 +673,7 @@ Class MonitorInfo from LockInfo
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.lang.management.MonitorInfo",P1,P2,P3,P4])[2])
+		jvConstruct(["java.lang.management.MonitorInfo",P1,P2,P3,P4])
 		return self
 
 	Func getLockedStackDepth

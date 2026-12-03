@@ -201,7 +201,7 @@ Class CheckedInputStream from FilterInputStream
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.util.zip.CheckedInputStream",P1,P2])[2])
+		jvConstruct(["java.util.zip.CheckedInputStream",P1,P2])
 		return self
 
 	Func getChecksum
@@ -226,7 +226,7 @@ Class CheckedOutputStream from FilterOutputStream
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.util.zip.CheckedOutputStream",P1,P2])[2])
+		jvConstruct(["java.util.zip.CheckedOutputStream",P1,P2])
 		return self
 
 	Func getChecksum
@@ -283,7 +283,7 @@ Class DataFormatException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.zip.DataFormatException",P1])[2])
+		jvConstruct(["java.util.zip.DataFormatException",P1])
 		return self
 
 # java.util.zip.Deflater (class)
@@ -316,7 +316,7 @@ Class Deflater from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.zip.Deflater",P1])[2])
+		jvConstruct(["java.util.zip.Deflater",P1])
 		return self
 
 	Func close
@@ -427,7 +427,7 @@ Class DeflaterInputStream from FilterInputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.zip.DeflaterInputStream",P1])[2])
+		jvConstruct(["java.util.zip.DeflaterInputStream",P1])
 		return self
 
 # java.util.zip.DeflaterOutputStream (class)
@@ -449,7 +449,7 @@ Class DeflaterOutputStream from FilterOutputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.zip.DeflaterOutputStream",P1])[2])
+		jvConstruct(["java.util.zip.DeflaterOutputStream",P1])
 		return self
 
 	Func finish
@@ -475,7 +475,7 @@ Class InflaterInputStream from FilterInputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.zip.InflaterInputStream",P1])[2])
+		jvConstruct(["java.util.zip.InflaterInputStream",P1])
 		return self
 
 # java.util.zip.GZIPInputStream (class)
@@ -498,7 +498,7 @@ Class GZIPInputStream from InflaterInputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.zip.GZIPInputStream",P1])[2])
+		jvConstruct(["java.util.zip.GZIPInputStream",P1])
 		return self
 
 	Func GetGZIP_MAGIC
@@ -523,7 +523,7 @@ Class GZIPOutputStream from DeflaterOutputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.zip.GZIPOutputStream",P1])[2])
+		jvConstruct(["java.util.zip.GZIPOutputStream",P1])
 		return self
 
 # java.util.zip.Inflater (class)
@@ -545,7 +545,7 @@ Class Inflater from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.zip.Inflater",P1])[2])
+		jvConstruct(["java.util.zip.Inflater",P1])
 		return self
 
 	Func close
@@ -617,7 +617,7 @@ Class InflaterOutputStream from FilterOutputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.zip.InflaterOutputStream",P1])[2])
+		jvConstruct(["java.util.zip.InflaterOutputStream",P1])
 		return self
 
 	Func finish
@@ -685,7 +685,7 @@ Class ZipEntry from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.zip.ZipEntry",P1])[2])
+		jvConstruct(["java.util.zip.ZipEntry",P1])
 		return self
 
 	Func clone
@@ -916,7 +916,7 @@ Class ZipError from InternalError
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.zip.ZipError",P1])[2])
+		jvConstruct(["java.util.zip.ZipError",P1])
 		return self
 
 # java.util.zip.ZipException (class)
@@ -938,7 +938,7 @@ Class ZipException from IOException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.zip.ZipException",P1])[2])
+		jvConstruct(["java.util.zip.ZipException",P1])
 		return self
 
 # java.util.zip.ZipFile (class)
@@ -1002,7 +1002,7 @@ Class ZipFile from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.zip.ZipFile",P1])[2])
+		jvConstruct(["java.util.zip.ZipFile",P1])
 		return self
 
 	Func close
@@ -1215,7 +1215,7 @@ Class ZipInputStream from InflaterInputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.zip.ZipInputStream",P1])[2])
+		jvConstruct(["java.util.zip.ZipInputStream",P1])
 		return self
 
 	Func closeEntry
@@ -1406,7 +1406,7 @@ Class ZipOutputStream from DeflaterOutputStream
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.util.zip.ZipOutputStream",P1])[2])
+		jvConstruct(["java.util.zip.ZipOutputStream",P1])
 		return self
 
 	Func closeEntry

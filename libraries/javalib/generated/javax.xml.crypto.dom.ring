@@ -109,7 +109,7 @@ Class DOMStructure from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.crypto.dom.DOMStructure",P1])[2])
+		jvConstruct(["javax.xml.crypto.dom.DOMStructure",P1])
 		return self
 
 	Func getNode

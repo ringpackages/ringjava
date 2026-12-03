@@ -108,7 +108,7 @@ Class ChaCha20ParameterSpec from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.crypto.spec.ChaCha20ParameterSpec",P1,P2])[2])
+		jvConstruct(["javax.crypto.spec.ChaCha20ParameterSpec",P1,P2])
 		return self
 
 	Func getCounter
@@ -137,7 +137,7 @@ Class DESKeySpec from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.crypto.spec.DESKeySpec",P1])[2])
+		jvConstruct(["javax.crypto.spec.DESKeySpec",P1])
 		return self
 
 	Func getKey
@@ -172,7 +172,7 @@ Class DESedeKeySpec from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.crypto.spec.DESedeKeySpec",P1])[2])
+		jvConstruct(["javax.crypto.spec.DESedeKeySpec",P1])
 		return self
 
 	Func getKey
@@ -203,7 +203,7 @@ Class DHGenParameterSpec from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.crypto.spec.DHGenParameterSpec",P1,P2])[2])
+		jvConstruct(["javax.crypto.spec.DHGenParameterSpec",P1,P2])
 		return self
 
 	Func getExponentSize
@@ -231,7 +231,7 @@ Class DHParameterSpec from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.crypto.spec.DHParameterSpec",P1,P2])[2])
+		jvConstruct(["javax.crypto.spec.DHParameterSpec",P1,P2])
 		return self
 
 	Func getG
@@ -262,7 +262,7 @@ Class DHPrivateKeySpec from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.crypto.spec.DHPrivateKeySpec",P1,P2,P3])[2])
+		jvConstruct(["javax.crypto.spec.DHPrivateKeySpec",P1,P2,P3])
 		return self
 
 	Func getG
@@ -293,7 +293,7 @@ Class DHPublicKeySpec from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.crypto.spec.DHPublicKeySpec",P1,P2,P3])[2])
+		jvConstruct(["javax.crypto.spec.DHPublicKeySpec",P1,P2,P3])
 		return self
 
 	Func getG
@@ -324,7 +324,7 @@ Class GCMParameterSpec from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.crypto.spec.GCMParameterSpec",P1,P2])[2])
+		jvConstruct(["javax.crypto.spec.GCMParameterSpec",P1,P2])
 		return self
 
 	Func getIV
@@ -502,7 +502,7 @@ Class IvParameterSpec from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.crypto.spec.IvParameterSpec",P1])[2])
+		jvConstruct(["javax.crypto.spec.IvParameterSpec",P1])
 		return self
 
 	Func getIV
@@ -528,7 +528,7 @@ Class OAEPParameterSpec from Object
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.crypto.spec.OAEPParameterSpec",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.crypto.spec.OAEPParameterSpec",P1,P2,P3,P4])
 		return self
 
 	Func getDigestAlgorithm
@@ -565,7 +565,7 @@ Class PBEKeySpec from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.crypto.spec.PBEKeySpec",P1])[2])
+		jvConstruct(["javax.crypto.spec.PBEKeySpec",P1])
 		return self
 
 	Func clearPassword
@@ -603,7 +603,7 @@ Class PBEParameterSpec from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.crypto.spec.PBEParameterSpec",P1,P2])[2])
+		jvConstruct(["javax.crypto.spec.PBEParameterSpec",P1,P2])
 		return self
 
 	Func getIterationCount
@@ -659,7 +659,7 @@ Class PSourcePSpecified from PSource
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.crypto.spec.PSource$PSpecified",P1])[2])
+		jvConstruct(["javax.crypto.spec.PSource$PSpecified",P1])
 		return self
 
 	Func getValue
@@ -687,7 +687,7 @@ Class RC2ParameterSpec from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.crypto.spec.RC2ParameterSpec",P1])[2])
+		jvConstruct(["javax.crypto.spec.RC2ParameterSpec",P1])
 		return self
 
 	Func getEffectiveKeyBits
@@ -715,7 +715,7 @@ Class RC5ParameterSpec from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.crypto.spec.RC5ParameterSpec",P1,P2,P3])[2])
+		jvConstruct(["javax.crypto.spec.RC5ParameterSpec",P1,P2,P3])
 		return self
 
 	Func getIV
@@ -750,7 +750,7 @@ Class SecretKeySpec from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.crypto.spec.SecretKeySpec",P1,P2])[2])
+		jvConstruct(["javax.crypto.spec.SecretKeySpec",P1,P2])
 		return self
 
 	Func destroy

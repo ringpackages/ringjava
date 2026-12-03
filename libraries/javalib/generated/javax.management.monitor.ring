@@ -628,7 +628,7 @@ Class MonitorSettingException from JMRuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.management.monitor.MonitorSettingException",P1])[2])
+		jvConstruct(["javax.management.monitor.MonitorSettingException",P1])
 		return self
 
 # javax.management.monitor.StringMonitor (class)

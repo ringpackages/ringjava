@@ -382,7 +382,7 @@ Class HashAttributeSet from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.HashAttributeSet",P1])[2])
+		jvConstruct(["javax.print.attribute.HashAttributeSet",P1])
 		return self
 
 	Func add P1
@@ -435,7 +435,7 @@ Class HashDocAttributeSet from HashAttributeSet
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.HashDocAttributeSet",P1])[2])
+		jvConstruct(["javax.print.attribute.HashDocAttributeSet",P1])
 		return self
 
 # javax.print.attribute.HashPrintJobAttributeSet (class)
@@ -457,7 +457,7 @@ Class HashPrintJobAttributeSet from HashAttributeSet
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.HashPrintJobAttributeSet",P1])[2])
+		jvConstruct(["javax.print.attribute.HashPrintJobAttributeSet",P1])
 		return self
 
 # javax.print.attribute.HashPrintRequestAttributeSet (class)
@@ -479,7 +479,7 @@ Class HashPrintRequestAttributeSet from HashAttributeSet
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.HashPrintRequestAttributeSet",P1])[2])
+		jvConstruct(["javax.print.attribute.HashPrintRequestAttributeSet",P1])
 		return self
 
 # javax.print.attribute.HashPrintServiceAttributeSet (class)
@@ -501,7 +501,7 @@ Class HashPrintServiceAttributeSet from HashAttributeSet
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.HashPrintServiceAttributeSet",P1])[2])
+		jvConstruct(["javax.print.attribute.HashPrintServiceAttributeSet",P1])
 		return self
 
 # javax.print.attribute.IntegerSyntax (abstract)
@@ -995,6 +995,6 @@ Class UnmodifiableSetException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.attribute.UnmodifiableSetException",P1])[2])
+		jvConstruct(["javax.print.attribute.UnmodifiableSetException",P1])
 		return self
 

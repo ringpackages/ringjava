@@ -45,7 +45,7 @@ Class IIOInvalidTreeException from IIOException
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.imageio.metadata.IIOInvalidTreeException",P1,P2])[2])
+		jvConstruct(["javax.imageio.metadata.IIOInvalidTreeException",P1,P2])
 		return self
 
 	Func getOffendingNode
@@ -563,7 +563,7 @@ Class IIOMetadataNode from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.imageio.metadata.IIOMetadataNode",P1])[2])
+		jvConstruct(["javax.imageio.metadata.IIOMetadataNode",P1])
 		return self
 
 	Func appendChild P1

@@ -182,7 +182,7 @@ Class DSAGenParameterSpec from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.security.spec.DSAGenParameterSpec",P1,P2])[2])
+		jvConstruct(["java.security.spec.DSAGenParameterSpec",P1,P2])
 		return self
 
 	Func getPrimePLength
@@ -213,7 +213,7 @@ Class DSAParameterSpec from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.security.spec.DSAParameterSpec",P1,P2,P3])[2])
+		jvConstruct(["java.security.spec.DSAParameterSpec",P1,P2,P3])
 		return self
 
 	Func getG
@@ -244,7 +244,7 @@ Class DSAPrivateKeySpec from Object
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.security.spec.DSAPrivateKeySpec",P1,P2,P3,P4])[2])
+		jvConstruct(["java.security.spec.DSAPrivateKeySpec",P1,P2,P3,P4])
 		return self
 
 	Func getG
@@ -278,7 +278,7 @@ Class DSAPublicKeySpec from Object
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.security.spec.DSAPublicKeySpec",P1,P2,P3,P4])[2])
+		jvConstruct(["java.security.spec.DSAPublicKeySpec",P1,P2,P3,P4])
 		return self
 
 	Func getG
@@ -336,7 +336,7 @@ Class ECFieldF2m from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.spec.ECFieldF2m",P1])[2])
+		jvConstruct(["java.security.spec.ECFieldF2m",P1])
 		return self
 
 	Func getFieldSize
@@ -370,7 +370,7 @@ Class ECFieldFp from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.spec.ECFieldFp",P1])[2])
+		jvConstruct(["java.security.spec.ECFieldFp",P1])
 		return self
 
 	Func getFieldSize
@@ -408,7 +408,7 @@ Class NamedParameterSpec from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.spec.NamedParameterSpec",P1])[2])
+		jvConstruct(["java.security.spec.NamedParameterSpec",P1])
 		return self
 
 	Func getName
@@ -463,7 +463,7 @@ Class ECGenParameterSpec from NamedParameterSpec
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.spec.ECGenParameterSpec",P1])[2])
+		jvConstruct(["java.security.spec.ECGenParameterSpec",P1])
 		return self
 
 # java.security.spec.ECParameterSpec (class)
@@ -485,7 +485,7 @@ Class ECParameterSpec from Object
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.security.spec.ECParameterSpec",P1,P2,P3,P4])[2])
+		jvConstruct(["java.security.spec.ECParameterSpec",P1,P2,P3,P4])
 		return self
 
 	Func getCofactor
@@ -520,7 +520,7 @@ Class ECPoint from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.security.spec.ECPoint",P1,P2])[2])
+		jvConstruct(["java.security.spec.ECPoint",P1,P2])
 		return self
 
 	Func getAffineX
@@ -551,7 +551,7 @@ Class ECPrivateKeySpec from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.security.spec.ECPrivateKeySpec",P1,P2])[2])
+		jvConstruct(["java.security.spec.ECPrivateKeySpec",P1,P2])
 		return self
 
 	Func getParams
@@ -579,7 +579,7 @@ Class ECPublicKeySpec from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.security.spec.ECPublicKeySpec",P1,P2])[2])
+		jvConstruct(["java.security.spec.ECPublicKeySpec",P1,P2])
 		return self
 
 	Func getParams
@@ -607,7 +607,7 @@ Class EdDSAParameterSpec from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.spec.EdDSAParameterSpec",P1])[2])
+		jvConstruct(["java.security.spec.EdDSAParameterSpec",P1])
 		return self
 
 	Func getContext
@@ -635,7 +635,7 @@ Class EdECPoint from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.security.spec.EdECPoint",P1,P2])[2])
+		jvConstruct(["java.security.spec.EdECPoint",P1,P2])
 		return self
 
 	Func getY
@@ -663,7 +663,7 @@ Class EdECPrivateKeySpec from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.security.spec.EdECPrivateKeySpec",P1,P2])[2])
+		jvConstruct(["java.security.spec.EdECPrivateKeySpec",P1,P2])
 		return self
 
 	Func getBytes
@@ -691,7 +691,7 @@ Class EdECPublicKeySpec from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.security.spec.EdECPublicKeySpec",P1,P2])[2])
+		jvConstruct(["java.security.spec.EdECPublicKeySpec",P1,P2])
 		return self
 
 	Func getParams
@@ -719,7 +719,7 @@ Class EllipticCurve from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.security.spec.EllipticCurve",P1,P2,P3])[2])
+		jvConstruct(["java.security.spec.EllipticCurve",P1,P2,P3])
 		return self
 
 	Func getA
@@ -783,7 +783,7 @@ Class InvalidKeySpecException from GeneralSecurityException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.spec.InvalidKeySpecException",P1])[2])
+		jvConstruct(["java.security.spec.InvalidKeySpecException",P1])
 		return self
 
 # java.security.spec.InvalidParameterSpecException (class)
@@ -805,7 +805,7 @@ Class InvalidParameterSpecException from GeneralSecurityException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.spec.InvalidParameterSpecException",P1])[2])
+		jvConstruct(["java.security.spec.InvalidParameterSpecException",P1])
 		return self
 
 # java.security.spec.KeySpec (interface)
@@ -859,7 +859,7 @@ Class MGF1ParameterSpec from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.spec.MGF1ParameterSpec",P1])[2])
+		jvConstruct(["java.security.spec.MGF1ParameterSpec",P1])
 		return self
 
 	Func getDigestAlgorithm
@@ -917,7 +917,7 @@ Class PKCS8EncodedKeySpec from EncodedKeySpec
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.spec.PKCS8EncodedKeySpec",P1])[2])
+		jvConstruct(["java.security.spec.PKCS8EncodedKeySpec",P1])
 		return self
 
 # java.security.spec.PSSParameterSpec (class)
@@ -941,7 +941,7 @@ Class PSSParameterSpec from Object
 	ok
 
 	Func init P1,P2,P3,P4,P5
-		jvReplace(java_do("new",["java.security.spec.PSSParameterSpec",P1,P2,P3,P4,P5])[2])
+		jvConstruct(["java.security.spec.PSSParameterSpec",P1,P2,P3,P4,P5])
 		return self
 
 	Func getDigestAlgorithm
@@ -986,7 +986,7 @@ Class RSAKeyGenParameterSpec from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.security.spec.RSAKeyGenParameterSpec",P1,P2])[2])
+		jvConstruct(["java.security.spec.RSAKeyGenParameterSpec",P1,P2])
 		return self
 
 	Func getKeyParams
@@ -1023,7 +1023,7 @@ Class RSAPrivateKeySpec from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.security.spec.RSAPrivateKeySpec",P1,P2])[2])
+		jvConstruct(["java.security.spec.RSAPrivateKeySpec",P1,P2])
 		return self
 
 	Func getModulus
@@ -1054,7 +1054,7 @@ Class RSAMultiPrimePrivateCrtKeySpec from RSAPrivateKeySpec
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6,P7,P8,P9
-		jvReplace(java_do("new",["java.security.spec.RSAMultiPrimePrivateCrtKeySpec",P1,P2,P3,P4,P5,P6,P7,P8,P9])[2])
+		jvConstruct(["java.security.spec.RSAMultiPrimePrivateCrtKeySpec",P1,P2,P3,P4,P5,P6,P7,P8,P9])
 		return self
 
 	Func getCrtCoefficient
@@ -1097,7 +1097,7 @@ Class RSAOtherPrimeInfo from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.security.spec.RSAOtherPrimeInfo",P1,P2,P3])[2])
+		jvConstruct(["java.security.spec.RSAOtherPrimeInfo",P1,P2,P3])
 		return self
 
 	Func getCrtCoefficient
@@ -1128,7 +1128,7 @@ Class RSAPrivateCrtKeySpec from RSAPrivateKeySpec
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6,P7,P8
-		jvReplace(java_do("new",["java.security.spec.RSAPrivateCrtKeySpec",P1,P2,P3,P4,P5,P6,P7,P8])[2])
+		jvConstruct(["java.security.spec.RSAPrivateCrtKeySpec",P1,P2,P3,P4,P5,P6,P7,P8])
 		return self
 
 	Func getCrtCoefficient
@@ -1168,7 +1168,7 @@ Class RSAPublicKeySpec from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.security.spec.RSAPublicKeySpec",P1,P2])[2])
+		jvConstruct(["java.security.spec.RSAPublicKeySpec",P1,P2])
 		return self
 
 	Func getModulus
@@ -1199,7 +1199,7 @@ Class X509EncodedKeySpec from EncodedKeySpec
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.security.spec.X509EncodedKeySpec",P1])[2])
+		jvConstruct(["java.security.spec.X509EncodedKeySpec",P1])
 		return self
 
 # java.security.spec.XECPrivateKeySpec (class)
@@ -1221,7 +1221,7 @@ Class XECPrivateKeySpec from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.security.spec.XECPrivateKeySpec",P1,P2])[2])
+		jvConstruct(["java.security.spec.XECPrivateKeySpec",P1,P2])
 		return self
 
 	Func getParams
@@ -1249,7 +1249,7 @@ Class XECPublicKeySpec from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.security.spec.XECPublicKeySpec",P1,P2])[2])
+		jvConstruct(["java.security.spec.XECPublicKeySpec",P1,P2])
 		return self
 
 	Func getParams

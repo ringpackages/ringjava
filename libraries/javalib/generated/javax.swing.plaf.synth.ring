@@ -902,7 +902,7 @@ Class SynthContext from Object
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.swing.plaf.synth.SynthContext",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.swing.plaf.synth.SynthContext",P1,P2,P3,P4])
 		return self
 
 	Func getComponent

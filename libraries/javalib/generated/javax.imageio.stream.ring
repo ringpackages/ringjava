@@ -200,7 +200,7 @@ Class FileCacheImageInputStream from ImageInputStreamImpl
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.imageio.stream.FileCacheImageInputStream",P1,P2])[2])
+		jvConstruct(["javax.imageio.stream.FileCacheImageInputStream",P1,P2])
 		return self
 
 # javax.imageio.stream.ImageOutputStreamImpl (abstract)
@@ -319,7 +319,7 @@ Class FileCacheImageOutputStream from ImageOutputStreamImpl
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.imageio.stream.FileCacheImageOutputStream",P1,P2])[2])
+		jvConstruct(["javax.imageio.stream.FileCacheImageOutputStream",P1,P2])
 		return self
 
 # javax.imageio.stream.FileImageInputStream (class)
@@ -341,7 +341,7 @@ Class FileImageInputStream from ImageInputStreamImpl
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.imageio.stream.FileImageInputStream",P1])[2])
+		jvConstruct(["javax.imageio.stream.FileImageInputStream",P1])
 		return self
 
 # javax.imageio.stream.FileImageOutputStream (class)
@@ -363,7 +363,7 @@ Class FileImageOutputStream from ImageOutputStreamImpl
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.imageio.stream.FileImageOutputStream",P1])[2])
+		jvConstruct(["javax.imageio.stream.FileImageOutputStream",P1])
 		return self
 
 # javax.imageio.stream.IIOByteBuffer (class)
@@ -385,7 +385,7 @@ Class IIOByteBuffer from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.imageio.stream.IIOByteBuffer",P1,P2,P3])[2])
+		jvConstruct(["javax.imageio.stream.IIOByteBuffer",P1,P2,P3])
 		return self
 
 	Func getData
@@ -776,7 +776,7 @@ Class MemoryCacheImageInputStream from ImageInputStreamImpl
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.imageio.stream.MemoryCacheImageInputStream",P1])[2])
+		jvConstruct(["javax.imageio.stream.MemoryCacheImageInputStream",P1])
 		return self
 
 # javax.imageio.stream.MemoryCacheImageOutputStream (class)
@@ -798,6 +798,6 @@ Class MemoryCacheImageOutputStream from ImageOutputStreamImpl
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.imageio.stream.MemoryCacheImageOutputStream",P1])[2])
+		jvConstruct(["javax.imageio.stream.MemoryCacheImageOutputStream",P1])
 		return self
 

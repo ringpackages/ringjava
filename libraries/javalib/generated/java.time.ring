@@ -156,7 +156,7 @@ Class DateTimeException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.time.DateTimeException",P1])[2])
+		jvConstruct(["java.time.DateTimeException",P1])
 		return self
 
 # java.time.DayOfWeek (enum)

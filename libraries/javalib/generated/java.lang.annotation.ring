@@ -74,7 +74,7 @@ Class AnnotationFormatError from Error
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.annotation.AnnotationFormatError",P1])[2])
+		jvConstruct(["java.lang.annotation.AnnotationFormatError",P1])
 		return self
 
 # java.lang.annotation.AnnotationTypeMismatchException (class)
@@ -96,7 +96,7 @@ Class AnnotationTypeMismatchException from RuntimeException
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.lang.annotation.AnnotationTypeMismatchException",P1,P2])[2])
+		jvConstruct(["java.lang.annotation.AnnotationTypeMismatchException",P1,P2])
 		return self
 
 	Func element
@@ -199,7 +199,7 @@ Class IncompleteAnnotationException from RuntimeException
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.lang.annotation.IncompleteAnnotationException",P1,P2])[2])
+		jvConstruct(["java.lang.annotation.IncompleteAnnotationException",P1,P2])
 		return self
 
 	Func annotationType

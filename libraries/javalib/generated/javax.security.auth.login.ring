@@ -81,7 +81,7 @@ Class LoginException from GeneralSecurityException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.auth.login.LoginException",P1])[2])
+		jvConstruct(["javax.security.auth.login.LoginException",P1])
 		return self
 
 # javax.security.auth.login.AccountException (class)
@@ -103,7 +103,7 @@ Class AccountException from LoginException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.auth.login.AccountException",P1])[2])
+		jvConstruct(["javax.security.auth.login.AccountException",P1])
 		return self
 
 # javax.security.auth.login.AccountExpiredException (class)
@@ -125,7 +125,7 @@ Class AccountExpiredException from AccountException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.auth.login.AccountExpiredException",P1])[2])
+		jvConstruct(["javax.security.auth.login.AccountExpiredException",P1])
 		return self
 
 # javax.security.auth.login.AccountLockedException (class)
@@ -147,7 +147,7 @@ Class AccountLockedException from AccountException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.auth.login.AccountLockedException",P1])[2])
+		jvConstruct(["javax.security.auth.login.AccountLockedException",P1])
 		return self
 
 # javax.security.auth.login.AccountNotFoundException (class)
@@ -169,7 +169,7 @@ Class AccountNotFoundException from AccountException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.auth.login.AccountNotFoundException",P1])[2])
+		jvConstruct(["javax.security.auth.login.AccountNotFoundException",P1])
 		return self
 
 # javax.security.auth.login.AppConfigurationEntry (class)
@@ -191,7 +191,7 @@ Class AppConfigurationEntry from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.security.auth.login.AppConfigurationEntry",P1,P2,P3])[2])
+		jvConstruct(["javax.security.auth.login.AppConfigurationEntry",P1,P2,P3])
 		return self
 
 	Func getControlFlag
@@ -348,7 +348,7 @@ Class CredentialException from LoginException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.auth.login.CredentialException",P1])[2])
+		jvConstruct(["javax.security.auth.login.CredentialException",P1])
 		return self
 
 # javax.security.auth.login.CredentialExpiredException (class)
@@ -370,7 +370,7 @@ Class CredentialExpiredException from CredentialException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.auth.login.CredentialExpiredException",P1])[2])
+		jvConstruct(["javax.security.auth.login.CredentialExpiredException",P1])
 		return self
 
 # javax.security.auth.login.CredentialNotFoundException (class)
@@ -392,7 +392,7 @@ Class CredentialNotFoundException from CredentialException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.auth.login.CredentialNotFoundException",P1])[2])
+		jvConstruct(["javax.security.auth.login.CredentialNotFoundException",P1])
 		return self
 
 # javax.security.auth.login.FailedLoginException (class)
@@ -414,7 +414,7 @@ Class FailedLoginException from LoginException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.auth.login.FailedLoginException",P1])[2])
+		jvConstruct(["javax.security.auth.login.FailedLoginException",P1])
 		return self
 
 # javax.security.auth.login.LoginContext (class)
@@ -436,7 +436,7 @@ Class LoginContext from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.auth.login.LoginContext",P1])[2])
+		jvConstruct(["javax.security.auth.login.LoginContext",P1])
 		return self
 
 	Func getSubject

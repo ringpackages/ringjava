@@ -65,7 +65,7 @@ Class IIOException from IOException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.imageio.IIOException",P1])[2])
+		jvConstruct(["javax.imageio.IIOException",P1])
 		return self
 
 # javax.imageio.IIOImage (class)
@@ -87,7 +87,7 @@ Class IIOImage from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.imageio.IIOImage",P1,P2,P3])[2])
+		jvConstruct(["javax.imageio.IIOImage",P1,P2,P3])
 		return self
 
 	Func getMetadata
@@ -623,7 +623,7 @@ Class ImageTypeSpecifier from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.imageio.ImageTypeSpecifier",P1])[2])
+		jvConstruct(["javax.imageio.ImageTypeSpecifier",P1])
 		return self
 
 	Func createBanded P1,P2,P3,P4,P5,P6
@@ -691,7 +691,7 @@ Class ImageWriteParam from IIOParam
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.imageio.ImageWriteParam",P1])[2])
+		jvConstruct(["javax.imageio.ImageWriteParam",P1])
 		return self
 
 	Func canOffsetTiles

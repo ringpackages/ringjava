@@ -31,7 +31,7 @@ Class StreamResult from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.transform.stream.StreamResult",P1])[2])
+		jvConstruct(["javax.xml.transform.stream.StreamResult",P1])
 		return self
 
 	Func getOutputStream
@@ -84,7 +84,7 @@ Class StreamSource from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.transform.stream.StreamSource",P1])[2])
+		jvConstruct(["javax.xml.transform.stream.StreamSource",P1])
 		return self
 
 	Func getInputStream

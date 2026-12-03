@@ -96,7 +96,7 @@ Class ParserAttributeList from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.html.parser.AttributeList",P1])[2])
+		jvConstruct(["javax.swing.text.html.parser.AttributeList",P1])
 		return self
 
 	Func getModifier
@@ -253,7 +253,7 @@ Class ContentModel from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.html.parser.ContentModel",P1])[2])
+		jvConstruct(["javax.swing.text.html.parser.ContentModel",P1])
 		return self
 
 	Func empty
@@ -754,7 +754,7 @@ Class ParserParser from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.html.parser.Parser",P1])[2])
+		jvConstruct(["javax.swing.text.html.parser.Parser",P1])
 		return self
 
 	Func parse P1
@@ -888,7 +888,7 @@ Class DocumentParser from ParserParser
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.html.parser.DocumentParser",P1])[2])
+		jvConstruct(["javax.swing.text.html.parser.DocumentParser",P1])
 		return self
 
 	Func parse P1
@@ -1180,7 +1180,7 @@ Class ParserEntity from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.swing.text.html.parser.Entity",P1,P2,P3])[2])
+		jvConstruct(["javax.swing.text.html.parser.Entity",P1,P2,P3])
 		return self
 
 	Func getData
@@ -1346,7 +1346,7 @@ Class TagElement from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.html.parser.TagElement",P1])[2])
+		jvConstruct(["javax.swing.text.html.parser.TagElement",P1])
 		return self
 
 	Func breaksFlow

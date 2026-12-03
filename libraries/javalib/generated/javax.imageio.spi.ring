@@ -64,7 +64,7 @@ Class ServiceRegistry from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.imageio.spi.ServiceRegistry",P1])[2])
+		jvConstruct(["javax.imageio.spi.ServiceRegistry",P1])
 		return self
 
 	Func contains P1

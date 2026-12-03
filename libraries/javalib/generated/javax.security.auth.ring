@@ -53,7 +53,7 @@ Class AuthPermission from BasicPermission
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.auth.AuthPermission",P1])[2])
+		jvConstruct(["javax.security.auth.AuthPermission",P1])
 		return self
 
 # javax.security.auth.DestroyFailedException (class)
@@ -75,7 +75,7 @@ Class DestroyFailedException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.auth.DestroyFailedException",P1])[2])
+		jvConstruct(["javax.security.auth.DestroyFailedException",P1])
 		return self
 
 # javax.security.auth.Destroyable (interface)
@@ -125,7 +125,7 @@ Class PrivateCredentialPermission from Permission
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.security.auth.PrivateCredentialPermission",P1,P2])[2])
+		jvConstruct(["javax.security.auth.PrivateCredentialPermission",P1,P2])
 		return self
 
 	Func getCredentialClass
@@ -153,7 +153,7 @@ Class RefreshFailedException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.auth.RefreshFailedException",P1])[2])
+		jvConstruct(["javax.security.auth.RefreshFailedException",P1])
 		return self
 
 # javax.security.auth.Refreshable (interface)
@@ -203,7 +203,7 @@ Class Subject from Object
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.security.auth.Subject",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.security.auth.Subject",P1,P2,P3,P4])
 		return self
 
 	Func callAs P1,P2
@@ -256,7 +256,7 @@ Class SubjectDomainCombiner from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.auth.SubjectDomainCombiner",P1])[2])
+		jvConstruct(["javax.security.auth.SubjectDomainCombiner",P1])
 		return self
 
 	Func combine P1,P2

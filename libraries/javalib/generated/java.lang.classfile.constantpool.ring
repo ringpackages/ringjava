@@ -627,7 +627,7 @@ Class ConstantPoolException from IllegalArgumentException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.classfile.constantpool.ConstantPoolException",P1])[2])
+		jvConstruct(["java.lang.classfile.constantpool.ConstantPoolException",P1])
 		return self
 
 # java.lang.classfile.constantpool.ConstantValueEntry (interface)

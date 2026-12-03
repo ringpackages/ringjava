@@ -130,7 +130,7 @@ Class ExportException from RemoteException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.rmi.server.ExportException",P1])[2])
+		jvConstruct(["java.rmi.server.ExportException",P1])
 		return self
 
 # java.rmi.server.LoaderHandler (interface)
@@ -239,7 +239,7 @@ Class ObjID from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.rmi.server.ObjID",P1])[2])
+		jvConstruct(["java.rmi.server.ObjID",P1])
 		return self
 
 	Func read P1
@@ -562,7 +562,7 @@ Class RemoteObjectInvocationHandler from RemoteObject
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.rmi.server.RemoteObjectInvocationHandler",P1])[2])
+		jvConstruct(["java.rmi.server.RemoteObjectInvocationHandler",P1])
 		return self
 
 	Func invoke P1,P2,P3
@@ -699,7 +699,7 @@ Class ServerCloneException from CloneNotSupportedException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.rmi.server.ServerCloneException",P1])[2])
+		jvConstruct(["java.rmi.server.ServerCloneException",P1])
 		return self
 
 	Func Getdetail
@@ -727,7 +727,7 @@ Class ServerNotActiveException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.rmi.server.ServerNotActiveException",P1])[2])
+		jvConstruct(["java.rmi.server.ServerNotActiveException",P1])
 		return self
 
 # java.rmi.server.ServerRef (interface)
@@ -863,7 +863,7 @@ Class SkeletonNotFoundException from RemoteException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.rmi.server.SkeletonNotFoundException",P1])[2])
+		jvConstruct(["java.rmi.server.SkeletonNotFoundException",P1])
 		return self
 
 # java.rmi.server.SocketSecurityException (class)
@@ -885,7 +885,7 @@ Class SocketSecurityException from ExportException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.rmi.server.SocketSecurityException",P1])[2])
+		jvConstruct(["java.rmi.server.SocketSecurityException",P1])
 		return self
 
 # java.rmi.server.UID (class)
@@ -907,7 +907,7 @@ Class UID from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.rmi.server.UID",P1])[2])
+		jvConstruct(["java.rmi.server.UID",P1])
 		return self
 
 	Func read P1

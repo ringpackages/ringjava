@@ -53,7 +53,7 @@ Class PrintEvent from EventObject
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.print.event.PrintEvent",P1])[2])
+		jvConstruct(["javax.print.event.PrintEvent",P1])
 		return self
 
 # javax.print.event.PrintJobAdapter (abstract)
@@ -120,7 +120,7 @@ Class PrintJobAttributeEvent from PrintEvent
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.print.event.PrintJobAttributeEvent",P1,P2])[2])
+		jvConstruct(["javax.print.event.PrintJobAttributeEvent",P1,P2])
 		return self
 
 	Func getAttributes
@@ -179,7 +179,7 @@ Class PrintJobEvent from PrintEvent
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.print.event.PrintJobEvent",P1,P2])[2])
+		jvConstruct(["javax.print.event.PrintJobEvent",P1,P2])
 		return self
 
 	Func getPrintEventType
@@ -270,7 +270,7 @@ Class PrintServiceAttributeEvent from PrintEvent
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.print.event.PrintServiceAttributeEvent",P1,P2])[2])
+		jvConstruct(["javax.print.event.PrintServiceAttributeEvent",P1,P2])
 		return self
 
 	Func getAttributes

@@ -357,7 +357,7 @@ Class TransformerException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.transform.TransformerException",P1])[2])
+		jvConstruct(["javax.xml.transform.TransformerException",P1])
 		return self
 
 	Func getException
@@ -395,7 +395,7 @@ Class TransformerConfigurationException from TransformerException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.transform.TransformerConfigurationException",P1])[2])
+		jvConstruct(["javax.xml.transform.TransformerConfigurationException",P1])
 		return self
 
 # javax.xml.transform.TransformerFactory (abstract)
@@ -481,7 +481,7 @@ Class TransformerFactoryConfigurationError from Error
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.xml.transform.TransformerFactoryConfigurationError",P1])[2])
+		jvConstruct(["javax.xml.transform.TransformerFactoryConfigurationError",P1])
 		return self
 
 	Func getException

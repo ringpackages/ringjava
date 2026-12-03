@@ -116,7 +116,7 @@ Class DirStateFactoryResult from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.naming.spi.DirStateFactory$Result",P1,P2])[2])
+		jvConstruct(["javax.naming.spi.DirStateFactory$Result",P1,P2])
 		return self
 
 	Func getAttributes
@@ -321,7 +321,7 @@ Class ResolveResult from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.naming.spi.ResolveResult",P1,P2])[2])
+		jvConstruct(["javax.naming.spi.ResolveResult",P1,P2])
 		return self
 
 	Func appendRemainingComponent P1

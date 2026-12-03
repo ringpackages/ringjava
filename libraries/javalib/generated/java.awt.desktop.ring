@@ -378,7 +378,7 @@ Class OpenFilesEvent from FilesEvent
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.desktop.OpenFilesEvent",P1,P2])[2])
+		jvConstruct(["java.awt.desktop.OpenFilesEvent",P1,P2])
 		return self
 
 	Func getSearchTerm
@@ -428,7 +428,7 @@ Class OpenURIEvent from AppEvent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.desktop.OpenURIEvent",P1])[2])
+		jvConstruct(["java.awt.desktop.OpenURIEvent",P1])
 		return self
 
 	Func getURI
@@ -524,7 +524,7 @@ Class PrintFilesEvent from FilesEvent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.desktop.PrintFilesEvent",P1])[2])
+		jvConstruct(["java.awt.desktop.PrintFilesEvent",P1])
 		return self
 
 # java.awt.desktop.PrintFilesHandler (interface)
@@ -802,7 +802,7 @@ Class UserSessionEvent from AppEvent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.desktop.UserSessionEvent",P1])[2])
+		jvConstruct(["java.awt.desktop.UserSessionEvent",P1])
 		return self
 
 	Func getReason

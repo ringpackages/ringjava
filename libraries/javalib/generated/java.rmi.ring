@@ -102,7 +102,7 @@ Class RemoteException from IOException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.rmi.RemoteException",P1])[2])
+		jvConstruct(["java.rmi.RemoteException",P1])
 		return self
 
 	Func Getdetail
@@ -130,7 +130,7 @@ Class AccessException from RemoteException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.rmi.AccessException",P1])[2])
+		jvConstruct(["java.rmi.AccessException",P1])
 		return self
 
 # java.rmi.AlreadyBoundException (class)
@@ -152,7 +152,7 @@ Class RmiAlreadyBoundException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.rmi.AlreadyBoundException",P1])[2])
+		jvConstruct(["java.rmi.AlreadyBoundException",P1])
 		return self
 
 # java.rmi.ConnectException (class)
@@ -174,7 +174,7 @@ Class RmiConnectException from RemoteException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.rmi.ConnectException",P1])[2])
+		jvConstruct(["java.rmi.ConnectException",P1])
 		return self
 
 # java.rmi.ConnectIOException (class)
@@ -196,7 +196,7 @@ Class ConnectIOException from RemoteException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.rmi.ConnectIOException",P1])[2])
+		jvConstruct(["java.rmi.ConnectIOException",P1])
 		return self
 
 # java.rmi.MarshalException (class)
@@ -218,7 +218,7 @@ Class RmiMarshalException from RemoteException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.rmi.MarshalException",P1])[2])
+		jvConstruct(["java.rmi.MarshalException",P1])
 		return self
 
 # java.rmi.MarshalledObject (class)
@@ -240,7 +240,7 @@ Class MarshalledObject from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.rmi.MarshalledObject",P1])[2])
+		jvConstruct(["java.rmi.MarshalledObject",P1])
 		return self
 
 	Func @get
@@ -304,7 +304,7 @@ Class NoSuchObjectException from RemoteException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.rmi.NoSuchObjectException",P1])[2])
+		jvConstruct(["java.rmi.NoSuchObjectException",P1])
 		return self
 
 # java.rmi.NotBoundException (class)
@@ -326,7 +326,7 @@ Class NotBoundException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.rmi.NotBoundException",P1])[2])
+		jvConstruct(["java.rmi.NotBoundException",P1])
 		return self
 
 # java.rmi.RMISecurityException (class)
@@ -411,7 +411,7 @@ Class ServerError from RemoteException
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.rmi.ServerError",P1,P2])[2])
+		jvConstruct(["java.rmi.ServerError",P1,P2])
 		return self
 
 # java.rmi.ServerException (class)
@@ -433,7 +433,7 @@ Class ServerException from RemoteException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.rmi.ServerException",P1])[2])
+		jvConstruct(["java.rmi.ServerException",P1])
 		return self
 
 # java.rmi.ServerRuntimeException (class)
@@ -476,7 +476,7 @@ Class StubNotFoundException from RemoteException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.rmi.StubNotFoundException",P1])[2])
+		jvConstruct(["java.rmi.StubNotFoundException",P1])
 		return self
 
 # java.rmi.UnexpectedException (class)
@@ -498,7 +498,7 @@ Class UnexpectedException from RemoteException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.rmi.UnexpectedException",P1])[2])
+		jvConstruct(["java.rmi.UnexpectedException",P1])
 		return self
 
 # java.rmi.UnknownHostException (class)
@@ -520,7 +520,7 @@ Class RmiUnknownHostException from RemoteException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.rmi.UnknownHostException",P1])[2])
+		jvConstruct(["java.rmi.UnknownHostException",P1])
 		return self
 
 # java.rmi.UnmarshalException (class)
@@ -542,6 +542,6 @@ Class UnmarshalException from RemoteException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.rmi.UnmarshalException",P1])[2])
+		jvConstruct(["java.rmi.UnmarshalException",P1])
 		return self
 

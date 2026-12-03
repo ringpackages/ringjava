@@ -109,7 +109,7 @@ Class BevelBorder from AbstractBorder
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.border.BevelBorder",P1])[2])
+		jvConstruct(["javax.swing.border.BevelBorder",P1])
 		return self
 
 	Func getBevelType
@@ -183,7 +183,7 @@ Class CompoundBorder from AbstractBorder
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.border.CompoundBorder",P1,P2])[2])
+		jvConstruct(["javax.swing.border.CompoundBorder",P1,P2])
 		return self
 
 	Func getInsideBorder
@@ -211,7 +211,7 @@ Class EmptyBorder from AbstractBorder
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.border.EmptyBorder",P1])[2])
+		jvConstruct(["javax.swing.border.EmptyBorder",P1])
 		return self
 
 # javax.swing.border.EtchedBorder (class)
@@ -235,7 +235,7 @@ Class EtchedBorder from AbstractBorder
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.border.EtchedBorder",P1])[2])
+		jvConstruct(["javax.swing.border.EtchedBorder",P1])
 		return self
 
 	Func getEtchType
@@ -272,7 +272,7 @@ Class LineBorder from AbstractBorder
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.border.LineBorder",P1])[2])
+		jvConstruct(["javax.swing.border.LineBorder",P1])
 		return self
 
 	Func createBlackLineBorder
@@ -309,7 +309,7 @@ Class MatteBorder from EmptyBorder
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.border.MatteBorder",P1])[2])
+		jvConstruct(["javax.swing.border.MatteBorder",P1])
 		return self
 
 	Func getMatteColor
@@ -337,7 +337,7 @@ Class SoftBevelBorder from BevelBorder
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.border.SoftBevelBorder",P1])[2])
+		jvConstruct(["javax.swing.border.SoftBevelBorder",P1])
 		return self
 
 # javax.swing.border.StrokeBorder (class)
@@ -359,7 +359,7 @@ Class StrokeBorder from AbstractBorder
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.border.StrokeBorder",P1])[2])
+		jvConstruct(["javax.swing.border.StrokeBorder",P1])
 		return self
 
 	Func getPaint
@@ -400,7 +400,7 @@ Class TitledBorder from AbstractBorder
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.border.TitledBorder",P1])[2])
+		jvConstruct(["javax.swing.border.TitledBorder",P1])
 		return self
 
 	Func getBorder

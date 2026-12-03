@@ -271,7 +271,7 @@ Class BeanDescriptor from FeatureDescriptor
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.beans.BeanDescriptor",P1])[2])
+		jvConstruct(["java.beans.BeanDescriptor",P1])
 		return self
 
 	Func getBeanClass
@@ -462,7 +462,7 @@ Class DefaultPersistenceDelegate from PersistenceDelegate
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.beans.DefaultPersistenceDelegate",P1])[2])
+		jvConstruct(["java.beans.DefaultPersistenceDelegate",P1])
 		return self
 
 # java.beans.DesignMode (interface)
@@ -565,7 +565,7 @@ Class EventHandler from Object
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.beans.EventHandler",P1,P2,P3,P4])[2])
+		jvConstruct(["java.beans.EventHandler",P1,P2,P3,P4])
 		return self
 
 	Func create P1
@@ -605,7 +605,7 @@ Class EventSetDescriptor from FeatureDescriptor
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.beans.EventSetDescriptor",P1,P2,P3,P4])[2])
+		jvConstruct(["java.beans.EventSetDescriptor",P1,P2,P3,P4])
 		return self
 
 	Func getAddListenerMethod
@@ -684,7 +684,7 @@ Class BeansStatement from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.beans.Statement",P1,P2,P3])[2])
+		jvConstruct(["java.beans.Statement",P1,P2,P3])
 		return self
 
 	Func execute
@@ -719,7 +719,7 @@ Class Expression from BeansStatement
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.beans.Expression",P1,P2,P3])[2])
+		jvConstruct(["java.beans.Expression",P1,P2,P3])
 		return self
 
 	Func getValue
@@ -748,7 +748,7 @@ Class PropertyChangeEvent from EventObject
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.beans.PropertyChangeEvent",P1,P2,P3,P4])[2])
+		jvConstruct(["java.beans.PropertyChangeEvent",P1,P2,P3,P4])
 		return self
 
 	Func getNewValue
@@ -786,7 +786,7 @@ Class IndexedPropertyChangeEvent from PropertyChangeEvent
 	ok
 
 	Func init P1,P2,P3,P4,P5
-		jvReplace(java_do("new",["java.beans.IndexedPropertyChangeEvent",P1,P2,P3,P4,P5])[2])
+		jvConstruct(["java.beans.IndexedPropertyChangeEvent",P1,P2,P3,P4,P5])
 		return self
 
 	Func getIndex
@@ -811,7 +811,7 @@ Class PropertyDescriptor from FeatureDescriptor
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.beans.PropertyDescriptor",P1,P2])[2])
+		jvConstruct(["java.beans.PropertyDescriptor",P1,P2])
 		return self
 
 	Func createPropertyEditor P1
@@ -874,7 +874,7 @@ Class IndexedPropertyDescriptor from PropertyDescriptor
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.beans.IndexedPropertyDescriptor",P1,P2])[2])
+		jvConstruct(["java.beans.IndexedPropertyDescriptor",P1,P2])
 		return self
 
 	Func getIndexedPropertyType
@@ -913,7 +913,7 @@ Class IntrospectionException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.beans.IntrospectionException",P1])[2])
+		jvConstruct(["java.beans.IntrospectionException",P1])
 		return self
 
 # java.beans.Introspector (class)
@@ -989,7 +989,7 @@ Class MethodDescriptor from FeatureDescriptor
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.beans.MethodDescriptor",P1])[2])
+		jvConstruct(["java.beans.MethodDescriptor",P1])
 		return self
 
 	Func getMethod
@@ -1063,7 +1063,7 @@ Class PropertyChangeListenerProxy from EventListenerProxy
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.beans.PropertyChangeListenerProxy",P1,P2])[2])
+		jvConstruct(["java.beans.PropertyChangeListenerProxy",P1,P2])
 		return self
 
 	Func getPropertyName
@@ -1092,7 +1092,7 @@ Class PropertyChangeSupport from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.beans.PropertyChangeSupport",P1])[2])
+		jvConstruct(["java.beans.PropertyChangeSupport",P1])
 		return self
 
 	Func addPropertyChangeListener P1
@@ -1233,7 +1233,7 @@ Class PropertyEditorSupport from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.beans.PropertyEditorSupport",P1])[2])
+		jvConstruct(["java.beans.PropertyEditorSupport",P1])
 		return self
 
 	Func addPropertyChangeListener P1
@@ -1307,7 +1307,7 @@ Class PropertyVetoException from Exception
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.beans.PropertyVetoException",P1,P2])[2])
+		jvConstruct(["java.beans.PropertyVetoException",P1,P2])
 		return self
 
 	Func getPropertyChangeEvent
@@ -1421,7 +1421,7 @@ Class VetoableChangeListenerProxy from EventListenerProxy
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.beans.VetoableChangeListenerProxy",P1,P2])[2])
+		jvConstruct(["java.beans.VetoableChangeListenerProxy",P1,P2])
 		return self
 
 	Func getPropertyName
@@ -1450,7 +1450,7 @@ Class VetoableChangeSupport from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.beans.VetoableChangeSupport",P1])[2])
+		jvConstruct(["java.beans.VetoableChangeSupport",P1])
 		return self
 
 	Func addVetoableChangeListener P1
@@ -1525,7 +1525,7 @@ Class XMLDecoder from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.beans.XMLDecoder",P1])[2])
+		jvConstruct(["java.beans.XMLDecoder",P1])
 		return self
 
 	Func close
@@ -1571,7 +1571,7 @@ Class XMLEncoder from Encoder
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.beans.XMLEncoder",P1])[2])
+		jvConstruct(["java.beans.XMLEncoder",P1])
 		return self
 
 	Func close

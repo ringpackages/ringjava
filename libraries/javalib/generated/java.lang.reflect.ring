@@ -1250,7 +1250,7 @@ Class GenericSignatureFormatError from ClassFormatError
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.reflect.GenericSignatureFormatError",P1])[2])
+		jvConstruct(["java.lang.reflect.GenericSignatureFormatError",P1])
 		return self
 
 # java.lang.reflect.InaccessibleObjectException (class)
@@ -1272,7 +1272,7 @@ Class InaccessibleObjectException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.reflect.InaccessibleObjectException",P1])[2])
+		jvConstruct(["java.lang.reflect.InaccessibleObjectException",P1])
 		return self
 
 # java.lang.reflect.InvocationHandler (interface)
@@ -1321,7 +1321,7 @@ Class InvocationTargetException from ReflectiveOperationException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.reflect.InvocationTargetException",P1])[2])
+		jvConstruct(["java.lang.reflect.InvocationTargetException",P1])
 		return self
 
 	Func getTargetException
@@ -1346,7 +1346,7 @@ Class MalformedParameterizedTypeException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.reflect.MalformedParameterizedTypeException",P1])[2])
+		jvConstruct(["java.lang.reflect.MalformedParameterizedTypeException",P1])
 		return self
 
 # java.lang.reflect.MalformedParametersException (class)
@@ -1368,7 +1368,7 @@ Class MalformedParametersException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.reflect.MalformedParametersException",P1])[2])
+		jvConstruct(["java.lang.reflect.MalformedParametersException",P1])
 		return self
 
 # java.lang.reflect.Member (interface)
@@ -1803,7 +1803,7 @@ Class ReflectPermission from BasicPermission
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.reflect.ReflectPermission",P1])[2])
+		jvConstruct(["java.lang.reflect.ReflectPermission",P1])
 		return self
 
 # java.lang.reflect.Type (interface)
@@ -1906,7 +1906,7 @@ Class UndeclaredThrowableException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.reflect.UndeclaredThrowableException",P1])[2])
+		jvConstruct(["java.lang.reflect.UndeclaredThrowableException",P1])
 		return self
 
 	Func getUndeclaredThrowable

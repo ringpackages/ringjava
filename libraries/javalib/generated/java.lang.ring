@@ -559,7 +559,7 @@ Class Throwable from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.Throwable",P1])[2])
+		jvConstruct(["java.lang.Throwable",P1])
 		return self
 
 	Func addSuppressed P1
@@ -614,7 +614,7 @@ Class Error from Throwable
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.Error",P1])[2])
+		jvConstruct(["java.lang.Error",P1])
 		return self
 
 # java.lang.LinkageError (class)
@@ -636,7 +636,7 @@ Class LinkageError from Error
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.LinkageError",P1])[2])
+		jvConstruct(["java.lang.LinkageError",P1])
 		return self
 
 # java.lang.IncompatibleClassChangeError (class)
@@ -658,7 +658,7 @@ Class IncompatibleClassChangeError from LinkageError
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.IncompatibleClassChangeError",P1])[2])
+		jvConstruct(["java.lang.IncompatibleClassChangeError",P1])
 		return self
 
 # java.lang.AbstractMethodError (class)
@@ -680,7 +680,7 @@ Class AbstractMethodError from IncompatibleClassChangeError
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.AbstractMethodError",P1])[2])
+		jvConstruct(["java.lang.AbstractMethodError",P1])
 		return self
 
 # java.lang.Appendable (interface)
@@ -726,7 +726,7 @@ Class Exception from Throwable
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.Exception",P1])[2])
+		jvConstruct(["java.lang.Exception",P1])
 		return self
 
 # java.lang.RuntimeException (class)
@@ -748,7 +748,7 @@ Class RuntimeException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.RuntimeException",P1])[2])
+		jvConstruct(["java.lang.RuntimeException",P1])
 		return self
 
 # java.lang.ArithmeticException (class)
@@ -770,7 +770,7 @@ Class ArithmeticException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.ArithmeticException",P1])[2])
+		jvConstruct(["java.lang.ArithmeticException",P1])
 		return self
 
 # java.lang.IndexOutOfBoundsException (class)
@@ -792,7 +792,7 @@ Class IndexOutOfBoundsException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.IndexOutOfBoundsException",P1])[2])
+		jvConstruct(["java.lang.IndexOutOfBoundsException",P1])
 		return self
 
 # java.lang.ArrayIndexOutOfBoundsException (class)
@@ -814,7 +814,7 @@ Class ArrayIndexOutOfBoundsException from IndexOutOfBoundsException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.ArrayIndexOutOfBoundsException",P1])[2])
+		jvConstruct(["java.lang.ArrayIndexOutOfBoundsException",P1])
 		return self
 
 # java.lang.ArrayStoreException (class)
@@ -836,7 +836,7 @@ Class ArrayStoreException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.ArrayStoreException",P1])[2])
+		jvConstruct(["java.lang.ArrayStoreException",P1])
 		return self
 
 # java.lang.AssertionError (class)
@@ -858,7 +858,7 @@ Class AssertionError from Error
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.AssertionError",P1])[2])
+		jvConstruct(["java.lang.AssertionError",P1])
 		return self
 
 # java.lang.AutoCloseable (interface)
@@ -977,7 +977,7 @@ Class BootstrapMethodError from LinkageError
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.BootstrapMethodError",P1])[2])
+		jvConstruct(["java.lang.BootstrapMethodError",P1])
 		return self
 
 # java.lang.Number (abstract)
@@ -4059,7 +4059,7 @@ Class ClassCastException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.ClassCastException",P1])[2])
+		jvConstruct(["java.lang.ClassCastException",P1])
 		return self
 
 # java.lang.ClassCircularityError (class)
@@ -4081,7 +4081,7 @@ Class ClassCircularityError from LinkageError
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.ClassCircularityError",P1])[2])
+		jvConstruct(["java.lang.ClassCircularityError",P1])
 		return self
 
 # java.lang.ClassFormatError (class)
@@ -4103,7 +4103,7 @@ Class ClassFormatError from LinkageError
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.ClassFormatError",P1])[2])
+		jvConstruct(["java.lang.ClassFormatError",P1])
 		return self
 
 # java.lang.ClassLoader (abstract)
@@ -4210,7 +4210,7 @@ Class ReflectiveOperationException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.ReflectiveOperationException",P1])[2])
+		jvConstruct(["java.lang.ReflectiveOperationException",P1])
 		return self
 
 # java.lang.ClassNotFoundException (class)
@@ -4232,7 +4232,7 @@ Class ClassNotFoundException from ReflectiveOperationException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.ClassNotFoundException",P1])[2])
+		jvConstruct(["java.lang.ClassNotFoundException",P1])
 		return self
 
 	Func getException
@@ -4285,7 +4285,7 @@ Class CloneNotSupportedException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.CloneNotSupportedException",P1])[2])
+		jvConstruct(["java.lang.CloneNotSupportedException",P1])
 		return self
 
 # java.lang.Cloneable (interface)
@@ -4505,7 +4505,7 @@ Class EnumConstantNotPresentException from RuntimeException
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.lang.EnumConstantNotPresentException",P1,P2])[2])
+		jvConstruct(["java.lang.EnumConstantNotPresentException",P1,P2])
 		return self
 
 	Func constantName
@@ -4533,7 +4533,7 @@ Class ExceptionInInitializerError from LinkageError
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.ExceptionInInitializerError",P1])[2])
+		jvConstruct(["java.lang.ExceptionInInitializerError",P1])
 		return self
 
 	Func getException
@@ -4728,7 +4728,7 @@ Class IllegalAccessError from IncompatibleClassChangeError
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.IllegalAccessError",P1])[2])
+		jvConstruct(["java.lang.IllegalAccessError",P1])
 		return self
 
 # java.lang.IllegalAccessException (class)
@@ -4750,7 +4750,7 @@ Class IllegalAccessException from ReflectiveOperationException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.IllegalAccessException",P1])[2])
+		jvConstruct(["java.lang.IllegalAccessException",P1])
 		return self
 
 # java.lang.IllegalArgumentException (class)
@@ -4772,7 +4772,7 @@ Class IllegalArgumentException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.IllegalArgumentException",P1])[2])
+		jvConstruct(["java.lang.IllegalArgumentException",P1])
 		return self
 
 # java.lang.IllegalCallerException (class)
@@ -4794,7 +4794,7 @@ Class IllegalCallerException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.IllegalCallerException",P1])[2])
+		jvConstruct(["java.lang.IllegalCallerException",P1])
 		return self
 
 # java.lang.IllegalMonitorStateException (class)
@@ -4816,7 +4816,7 @@ Class IllegalMonitorStateException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.IllegalMonitorStateException",P1])[2])
+		jvConstruct(["java.lang.IllegalMonitorStateException",P1])
 		return self
 
 # java.lang.IllegalStateException (class)
@@ -4838,7 +4838,7 @@ Class IllegalStateException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.IllegalStateException",P1])[2])
+		jvConstruct(["java.lang.IllegalStateException",P1])
 		return self
 
 # java.lang.IllegalThreadStateException (class)
@@ -4860,7 +4860,7 @@ Class IllegalThreadStateException from IllegalArgumentException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.IllegalThreadStateException",P1])[2])
+		jvConstruct(["java.lang.IllegalThreadStateException",P1])
 		return self
 
 # java.lang.ThreadLocal (class)
@@ -4938,7 +4938,7 @@ Class InstantiationError from IncompatibleClassChangeError
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.InstantiationError",P1])[2])
+		jvConstruct(["java.lang.InstantiationError",P1])
 		return self
 
 # java.lang.InstantiationException (class)
@@ -4960,7 +4960,7 @@ Class InstantiationException from ReflectiveOperationException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.InstantiationException",P1])[2])
+		jvConstruct(["java.lang.InstantiationException",P1])
 		return self
 
 # java.lang.Integer (class)
@@ -5149,7 +5149,7 @@ Class InternalError from VirtualMachineError
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.InternalError",P1])[2])
+		jvConstruct(["java.lang.InternalError",P1])
 		return self
 
 # java.lang.InterruptedException (class)
@@ -5171,7 +5171,7 @@ Class InterruptedException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.InterruptedException",P1])[2])
+		jvConstruct(["java.lang.InterruptedException",P1])
 		return self
 
 # java.lang.Iterable (interface)
@@ -5224,7 +5224,7 @@ Class LayerInstantiationException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.LayerInstantiationException",P1])[2])
+		jvConstruct(["java.lang.LayerInstantiationException",P1])
 		return self
 
 # java.lang.Long (class)
@@ -5389,7 +5389,7 @@ Class MatchException from RuntimeException
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.lang.MatchException",P1,P2])[2])
+		jvConstruct(["java.lang.MatchException",P1,P2])
 		return self
 
 # java.lang.Math (class)
@@ -5813,7 +5813,7 @@ Class NegativeArraySizeException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.NegativeArraySizeException",P1])[2])
+		jvConstruct(["java.lang.NegativeArraySizeException",P1])
 		return self
 
 # java.lang.NoClassDefFoundError (class)
@@ -5835,7 +5835,7 @@ Class NoClassDefFoundError from LinkageError
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.NoClassDefFoundError",P1])[2])
+		jvConstruct(["java.lang.NoClassDefFoundError",P1])
 		return self
 
 # java.lang.NoSuchFieldError (class)
@@ -5857,7 +5857,7 @@ Class NoSuchFieldError from IncompatibleClassChangeError
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.NoSuchFieldError",P1])[2])
+		jvConstruct(["java.lang.NoSuchFieldError",P1])
 		return self
 
 # java.lang.NoSuchFieldException (class)
@@ -5879,7 +5879,7 @@ Class NoSuchFieldException from ReflectiveOperationException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.NoSuchFieldException",P1])[2])
+		jvConstruct(["java.lang.NoSuchFieldException",P1])
 		return self
 
 # java.lang.NoSuchMethodError (class)
@@ -5901,7 +5901,7 @@ Class NoSuchMethodError from IncompatibleClassChangeError
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.NoSuchMethodError",P1])[2])
+		jvConstruct(["java.lang.NoSuchMethodError",P1])
 		return self
 
 # java.lang.NoSuchMethodException (class)
@@ -5923,7 +5923,7 @@ Class NoSuchMethodException from ReflectiveOperationException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.NoSuchMethodException",P1])[2])
+		jvConstruct(["java.lang.NoSuchMethodException",P1])
 		return self
 
 # java.lang.NullPointerException (class)
@@ -5945,7 +5945,7 @@ Class NullPointerException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.NullPointerException",P1])[2])
+		jvConstruct(["java.lang.NullPointerException",P1])
 		return self
 
 # java.lang.NumberFormatException (class)
@@ -5967,7 +5967,7 @@ Class NumberFormatException from IllegalArgumentException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.NumberFormatException",P1])[2])
+		jvConstruct(["java.lang.NumberFormatException",P1])
 		return self
 
 # java.lang.OutOfMemoryError (class)
@@ -5989,7 +5989,7 @@ Class OutOfMemoryError from VirtualMachineError
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.OutOfMemoryError",P1])[2])
+		jvConstruct(["java.lang.OutOfMemoryError",P1])
 		return self
 
 # java.lang.Package (class)
@@ -6162,7 +6162,7 @@ Class ProcessBuilder from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.ProcessBuilder",P1])[2])
+		jvConstruct(["java.lang.ProcessBuilder",P1])
 		return self
 
 	Func command P1
@@ -6626,7 +6626,7 @@ Class RuntimePermission from BasicPermission
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.RuntimePermission",P1])[2])
+		jvConstruct(["java.lang.RuntimePermission",P1])
 		return self
 
 # java.lang.ScopedValue (class)
@@ -6745,7 +6745,7 @@ Class SecurityException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.SecurityException",P1])[2])
+		jvConstruct(["java.lang.SecurityException",P1])
 		return self
 
 # java.lang.SecurityManager (class)
@@ -7018,7 +7018,7 @@ Class StackOverflowError from VirtualMachineError
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.StackOverflowError",P1])[2])
+		jvConstruct(["java.lang.StackOverflowError",P1])
 		return self
 
 # java.lang.StackTraceElement (class)
@@ -7040,7 +7040,7 @@ Class StackTraceElement from Object
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.lang.StackTraceElement",P1,P2,P3,P4])[2])
+		jvConstruct(["java.lang.StackTraceElement",P1,P2,P3,P4])
 		return self
 
 	Func getClassLoaderName
@@ -7431,7 +7431,7 @@ Class String from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.String",P1])[2])
+		jvConstruct(["java.lang.String",P1])
 		return self
 
 	Func charAt P1
@@ -7613,7 +7613,7 @@ Class StringBuffer from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.StringBuffer",P1])[2])
+		jvConstruct(["java.lang.StringBuffer",P1])
 		return self
 
 	Func append P1
@@ -7724,7 +7724,7 @@ Class StringBuilder from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.StringBuilder",P1])[2])
+		jvConstruct(["java.lang.StringBuilder",P1])
 		return self
 
 	Func append P1
@@ -7835,7 +7835,7 @@ Class StringIndexOutOfBoundsException from IndexOutOfBoundsException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.StringIndexOutOfBoundsException",P1])[2])
+		jvConstruct(["java.lang.StringIndexOutOfBoundsException",P1])
 		return self
 
 # java.lang.System (class)
@@ -8101,7 +8101,7 @@ Class Thread from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.Thread",P1])[2])
+		jvConstruct(["java.lang.Thread",P1])
 		return self
 
 	Func activeCount
@@ -8490,7 +8490,7 @@ Class ThreadGroup from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.ThreadGroup",P1])[2])
+		jvConstruct(["java.lang.ThreadGroup",P1])
 		return self
 
 	Func activeCount
@@ -8567,7 +8567,7 @@ Class TypeNotPresentException from RuntimeException
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.lang.TypeNotPresentException",P1,P2])[2])
+		jvConstruct(["java.lang.TypeNotPresentException",P1,P2])
 		return self
 
 	Func typeName
@@ -8592,7 +8592,7 @@ Class UnknownError from VirtualMachineError
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.UnknownError",P1])[2])
+		jvConstruct(["java.lang.UnknownError",P1])
 		return self
 
 # java.lang.UnsatisfiedLinkError (class)
@@ -8614,7 +8614,7 @@ Class UnsatisfiedLinkError from LinkageError
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.UnsatisfiedLinkError",P1])[2])
+		jvConstruct(["java.lang.UnsatisfiedLinkError",P1])
 		return self
 
 # java.lang.UnsupportedClassVersionError (class)
@@ -8636,7 +8636,7 @@ Class UnsupportedClassVersionError from ClassFormatError
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.UnsupportedClassVersionError",P1])[2])
+		jvConstruct(["java.lang.UnsupportedClassVersionError",P1])
 		return self
 
 # java.lang.UnsupportedOperationException (class)
@@ -8658,7 +8658,7 @@ Class UnsupportedOperationException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.UnsupportedOperationException",P1])[2])
+		jvConstruct(["java.lang.UnsupportedOperationException",P1])
 		return self
 
 # java.lang.VerifyError (class)
@@ -8680,7 +8680,7 @@ Class VerifyError from LinkageError
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.VerifyError",P1])[2])
+		jvConstruct(["java.lang.VerifyError",P1])
 		return self
 
 # java.lang.Void (class)
@@ -8727,6 +8727,6 @@ Class WrongThreadException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.WrongThreadException",P1])[2])
+		jvConstruct(["java.lang.WrongThreadException",P1])
 		return self
 

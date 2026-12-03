@@ -850,7 +850,7 @@ Class AbstractDocumentBranchElement from AbstractDocumentAbstractElement
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.swing.text.AbstractDocument$BranchElement",P1,P2,P3])[2])
+		jvConstruct(["javax.swing.text.AbstractDocument$BranchElement",P1,P2,P3])
 		return self
 
 	Func positionToElement P1
@@ -879,7 +879,7 @@ Class AbstractDocumentDefaultDocumentEvent from CompoundEdit
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.swing.text.AbstractDocument$DefaultDocumentEvent",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.swing.text.AbstractDocument$DefaultDocumentEvent",P1,P2,P3,P4])
 		return self
 
 	Func getChange P1
@@ -916,7 +916,7 @@ Class AbstractDocumentElementEdit from AbstractUndoableEdit
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["javax.swing.text.AbstractDocument$ElementEdit",P1,P2,P3,P4])[2])
+		jvConstruct(["javax.swing.text.AbstractDocument$ElementEdit",P1,P2,P3,P4])
 		return self
 
 	Func getChildrenAdded
@@ -950,7 +950,7 @@ Class AbstractDocumentLeafElement from AbstractDocumentAbstractElement
 	ok
 
 	Func init P1,P2,P3,P4,P5
-		jvReplace(java_do("new",["javax.swing.text.AbstractDocument$LeafElement",P1,P2,P3,P4,P5])[2])
+		jvConstruct(["javax.swing.text.AbstractDocument$LeafElement",P1,P2,P3,P4,P5])
 		return self
 
 # javax.swing.text.AbstractWriter (abstract)
@@ -1253,7 +1253,7 @@ Class AsyncBoxView from View
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.text.AsyncBoxView",P1,P2])[2])
+		jvConstruct(["javax.swing.text.AsyncBoxView",P1,P2])
 		return self
 
 	Func getBottomInset
@@ -1309,7 +1309,7 @@ Class AsyncBoxViewChildLocator from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.AsyncBoxView$ChildLocator",P1])[2])
+		jvConstruct(["javax.swing.text.AsyncBoxView$ChildLocator",P1])
 		return self
 
 	Func childChanged P1
@@ -1345,7 +1345,7 @@ Class AsyncBoxViewChildState from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.text.AsyncBoxView$ChildState",P1,P2])[2])
+		jvConstruct(["javax.swing.text.AsyncBoxView$ChildState",P1,P2])
 		return self
 
 	Func getChildView
@@ -1537,7 +1537,7 @@ Class BadLocationException from Exception
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.text.BadLocationException",P1,P2])[2])
+		jvConstruct(["javax.swing.text.BadLocationException",P1,P2])
 		return self
 
 	Func offsetRequested
@@ -1583,7 +1583,7 @@ Class BoxView from CompositeView
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.text.BoxView",P1,P2])[2])
+		jvConstruct(["javax.swing.text.BoxView",P1,P2])
 		return self
 
 	Func getAxis
@@ -1705,7 +1705,7 @@ Class ChangedCharSetException from IOException
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.text.ChangedCharSetException",P1,P2])[2])
+		jvConstruct(["javax.swing.text.ChangedCharSetException",P1,P2])
 		return self
 
 	Func getCharSetSpec
@@ -1733,7 +1733,7 @@ Class ComponentView from View
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.ComponentView",P1])[2])
+		jvConstruct(["javax.swing.text.ComponentView",P1])
 		return self
 
 	Func getComponent
@@ -1810,7 +1810,7 @@ Class InternationalFormatter from DefaultFormatter
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.InternationalFormatter",P1])[2])
+		jvConstruct(["javax.swing.text.InternationalFormatter",P1])
 		return self
 
 	Func getFields P1
@@ -1856,7 +1856,7 @@ Class DateFormatter from InternationalFormatter
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.DateFormatter",P1])[2])
+		jvConstruct(["javax.swing.text.DateFormatter",P1])
 		return self
 
 # javax.swing.text.DefaultCaret (class)
@@ -2503,7 +2503,7 @@ Class DefaultFormatterFactory from JFormattedTextFieldAbstractFormatterFactory
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.DefaultFormatterFactory",P1])[2])
+		jvConstruct(["javax.swing.text.DefaultFormatterFactory",P1])
 		return self
 
 	Func getDefaultFormatter
@@ -2668,7 +2668,7 @@ Class DefaultHighlighterDefaultHighlightPainter from LayeredHighlighterLayerPain
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.DefaultHighlighter$DefaultHighlightPainter",P1])[2])
+		jvConstruct(["javax.swing.text.DefaultHighlighter$DefaultHighlightPainter",P1])
 		return self
 
 	Func getColor
@@ -2694,7 +2694,7 @@ Class DefaultStyledDocument from AbstractDocument
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.DefaultStyledDocument",P1])[2])
+		jvConstruct(["javax.swing.text.DefaultStyledDocument",P1])
 		return self
 
 	Func addStyle P1,P2
@@ -2763,7 +2763,7 @@ Class DefaultStyledDocumentElementBuffer from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.text.DefaultStyledDocument$ElementBuffer",P1,P2])[2])
+		jvConstruct(["javax.swing.text.DefaultStyledDocument$ElementBuffer",P1,P2])
 		return self
 
 	Func change P1,P2,P3
@@ -2810,7 +2810,7 @@ Class DefaultStyledDocumentElementSpec from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.text.DefaultStyledDocument$ElementSpec",P1,P2])[2])
+		jvConstruct(["javax.swing.text.DefaultStyledDocument$ElementSpec",P1,P2])
 		return self
 
 	Func getArray
@@ -2879,7 +2879,7 @@ Class DefaultStyledDocumentAttributeUndoableEdit from AbstractUndoableEdit
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.swing.text.DefaultStyledDocument$AttributeUndoableEdit",P1,P2,P3])[2])
+		jvConstruct(["javax.swing.text.DefaultStyledDocument$AttributeUndoableEdit",P1,P2,P3])
 		return self
 
 # javax.swing.text.DefaultTextUI (abstract)
@@ -3127,7 +3127,7 @@ Class ElementIterator from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.ElementIterator",P1])[2])
+		jvConstruct(["javax.swing.text.ElementIterator",P1])
 		return self
 
 	Func clone
@@ -3167,7 +3167,7 @@ Class PlainView from View
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.PlainView",P1])[2])
+		jvConstruct(["javax.swing.text.PlainView",P1])
 		return self
 
 	Func nextTabStop P1,P2
@@ -3192,7 +3192,7 @@ Class FieldView from PlainView
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.FieldView",P1])[2])
+		jvConstruct(["javax.swing.text.FieldView",P1])
 		return self
 
 # javax.swing.text.FlowView (abstract)
@@ -3281,7 +3281,7 @@ Class GapContent from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.GapContent",P1])[2])
+		jvConstruct(["javax.swing.text.GapContent",P1])
 		return self
 
 	Func createPosition P1
@@ -3322,7 +3322,7 @@ Class GlyphView from View
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.GlyphView",P1])[2])
+		jvConstruct(["javax.swing.text.GlyphView",P1])
 		return self
 
 	Func getBackground
@@ -3542,7 +3542,7 @@ Class IconView from View
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.IconView",P1])[2])
+		jvConstruct(["javax.swing.text.IconView",P1])
 		return self
 
 # javax.swing.text.JTextComponent (abstract)
@@ -3835,7 +3835,7 @@ Class JTextComponentAccessibleJTextComponent from JComponentAccessibleJComponent
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.JTextComponent$AccessibleJTextComponent",P1])[2])
+		jvConstruct(["javax.swing.text.JTextComponent$AccessibleJTextComponent",P1])
 		return self
 
 	Func caretUpdate P1
@@ -4021,7 +4021,7 @@ Class JTextComponentKeyBinding from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.text.JTextComponent$KeyBinding",P1,P2])[2])
+		jvConstruct(["javax.swing.text.JTextComponent$KeyBinding",P1,P2])
 		return self
 
 	Func Getkey
@@ -4120,7 +4120,7 @@ Class LabelView from GlyphView
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.LabelView",P1])[2])
+		jvConstruct(["javax.swing.text.LabelView",P1])
 		return self
 
 # javax.swing.text.LayoutQueue (class)
@@ -4174,7 +4174,7 @@ Class MaskFormatter from DefaultFormatter
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.MaskFormatter",P1])[2])
+		jvConstruct(["javax.swing.text.MaskFormatter",P1])
 		return self
 
 	Func getInvalidCharacters
@@ -4378,7 +4378,7 @@ Class NumberFormatter from InternationalFormatter
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.NumberFormatter",P1])[2])
+		jvConstruct(["javax.swing.text.NumberFormatter",P1])
 		return self
 
 # javax.swing.text.ParagraphView (class)
@@ -4400,7 +4400,7 @@ Class ParagraphView from FlowView
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.ParagraphView",P1])[2])
+		jvConstruct(["javax.swing.text.ParagraphView",P1])
 		return self
 
 	Func breakView P1
@@ -4431,7 +4431,7 @@ Class PasswordView from FieldView
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.PasswordView",P1])[2])
+		jvConstruct(["javax.swing.text.PasswordView",P1])
 		return self
 
 # javax.swing.text.PlainDocument (class)
@@ -4455,7 +4455,7 @@ Class PlainDocument from AbstractDocument
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.PlainDocument",P1])[2])
+		jvConstruct(["javax.swing.text.PlainDocument",P1])
 		return self
 
 	Func GettabSizeAttribute
@@ -4540,7 +4540,7 @@ Class Segment from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.swing.text.Segment",P1,P2,P3])[2])
+		jvConstruct(["javax.swing.text.Segment",P1,P2,P3])
 		return self
 
 	Func charAt P1
@@ -4645,7 +4645,7 @@ Class SimpleAttributeSet from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.SimpleAttributeSet",P1])[2])
+		jvConstruct(["javax.swing.text.SimpleAttributeSet",P1])
 		return self
 
 	Func addAttribute P1,P2
@@ -4729,7 +4729,7 @@ Class StringContent from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.StringContent",P1])[2])
+		jvConstruct(["javax.swing.text.StringContent",P1])
 		return self
 
 	Func createPosition P1
@@ -5304,7 +5304,7 @@ Class StyleContextNamedStyle from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.StyleContext$NamedStyle",P1])[2])
+		jvConstruct(["javax.swing.text.StyleContext$NamedStyle",P1])
 		return self
 
 	Func addAttribute P1,P2
@@ -5402,7 +5402,7 @@ Class StyleContextSmallAttributeSet from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.text.StyleContext$SmallAttributeSet",P1,P2])[2])
+		jvConstruct(["javax.swing.text.StyleContext$SmallAttributeSet",P1,P2])
 		return self
 
 	Func clone
@@ -5633,7 +5633,7 @@ Class StyledEditorKitFontFamilyAction from StyledEditorKitStyledTextAction
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.text.StyledEditorKit$FontFamilyAction",P1,P2])[2])
+		jvConstruct(["javax.swing.text.StyledEditorKit$FontFamilyAction",P1,P2])
 		return self
 
 # javax.swing.text.StyledEditorKit$FontSizeAction (class)
@@ -5655,7 +5655,7 @@ Class StyledEditorKitFontSizeAction from StyledEditorKitStyledTextAction
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.text.StyledEditorKit$FontSizeAction",P1,P2])[2])
+		jvConstruct(["javax.swing.text.StyledEditorKit$FontSizeAction",P1,P2])
 		return self
 
 # javax.swing.text.StyledEditorKit$AlignmentAction (class)
@@ -5677,7 +5677,7 @@ Class StyledEditorKitAlignmentAction from StyledEditorKitStyledTextAction
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.text.StyledEditorKit$AlignmentAction",P1,P2])[2])
+		jvConstruct(["javax.swing.text.StyledEditorKit$AlignmentAction",P1,P2])
 		return self
 
 # javax.swing.text.StyledEditorKit$BoldAction (class)
@@ -5762,7 +5762,7 @@ Class StyledEditorKitForegroundAction from StyledEditorKitStyledTextAction
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.text.StyledEditorKit$ForegroundAction",P1,P2])[2])
+		jvConstruct(["javax.swing.text.StyledEditorKit$ForegroundAction",P1,P2])
 		return self
 
 # javax.swing.text.TabExpander (interface)
@@ -5808,7 +5808,7 @@ Class TabSet from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.TabSet",P1])[2])
+		jvConstruct(["javax.swing.text.TabSet",P1])
 		return self
 
 	Func getTab P1
@@ -5856,7 +5856,7 @@ Class TabStop from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.TabStop",P1])[2])
+		jvConstruct(["javax.swing.text.TabStop",P1])
 		return self
 
 	Func getAlignment
@@ -5968,7 +5968,7 @@ Class TableViewTableRow from BoxView
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.text.TableView$TableRow",P1,P2])[2])
+		jvConstruct(["javax.swing.text.TableView$TableRow",P1,P2])
 		return self
 
 # javax.swing.text.TableView$TableCell (class)
@@ -5990,7 +5990,7 @@ Class TableViewTableCell from BoxView
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.text.TableView$TableCell",P1,P2])[2])
+		jvConstruct(["javax.swing.text.TableView$TableCell",P1,P2])
 		return self
 
 	Func getColumnCount
@@ -6112,7 +6112,7 @@ Class WrappedPlainView from BoxView
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.swing.text.WrappedPlainView",P1])[2])
+		jvConstruct(["javax.swing.text.WrappedPlainView",P1])
 		return self
 
 	Func nextTabStop P1,P2
@@ -6137,7 +6137,7 @@ Class ZoneView from BoxView
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.swing.text.ZoneView",P1,P2])[2])
+		jvConstruct(["javax.swing.text.ZoneView",P1,P2])
 		return self
 
 	Func getMaximumZoneSize

@@ -203,7 +203,7 @@ Class ConstantCallSite from CallSite
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.invoke.ConstantCallSite",P1])[2])
+		jvConstruct(["java.lang.invoke.ConstantCallSite",P1])
 		return self
 
 # java.lang.invoke.LambdaConversionException (class)
@@ -225,7 +225,7 @@ Class LambdaConversionException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.invoke.LambdaConversionException",P1])[2])
+		jvConstruct(["java.lang.invoke.LambdaConversionException",P1])
 		return self
 
 # java.lang.invoke.LambdaMetafactory (class)
@@ -895,7 +895,7 @@ Class MutableCallSite from CallSite
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.invoke.MutableCallSite",P1])[2])
+		jvConstruct(["java.lang.invoke.MutableCallSite",P1])
 		return self
 
 	Func syncAll P1
@@ -921,7 +921,7 @@ Class SerializedLambda from Object
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6,P7,P8,P9,P10
-		jvReplace(java_do("new",["java.lang.invoke.SerializedLambda",P1,P2,P3,P4,P5,P6,P7,P8,P9,P10])[2])
+		jvConstruct(["java.lang.invoke.SerializedLambda",P1,P2,P3,P4,P5,P6,P7,P8,P9,P10])
 		return self
 
 	Func getCapturedArg P1
@@ -976,7 +976,7 @@ Class StringConcatException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.invoke.StringConcatException",P1])[2])
+		jvConstruct(["java.lang.invoke.StringConcatException",P1])
 		return self
 
 # java.lang.invoke.StringConcatFactory (class)
@@ -1522,7 +1522,7 @@ Class VolatileCallSite from CallSite
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.invoke.VolatileCallSite",P1])[2])
+		jvConstruct(["java.lang.invoke.VolatileCallSite",P1])
 		return self
 
 # java.lang.invoke.WrongMethodTypeException (class)
@@ -1544,6 +1544,6 @@ Class WrongMethodTypeException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.lang.invoke.WrongMethodTypeException",P1])[2])
+		jvConstruct(["java.lang.invoke.WrongMethodTypeException",P1])
 		return self
 

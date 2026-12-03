@@ -271,7 +271,7 @@ Class AffineTransformOp from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.image.AffineTransformOp",P1,P2])[2])
+		jvConstruct(["java.awt.image.AffineTransformOp",P1,P2])
 		return self
 
 	Func createCompatibleDestImage P1,P2
@@ -417,7 +417,7 @@ Class ReplicateScaleFilter from ImageFilter
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.image.ReplicateScaleFilter",P1,P2])[2])
+		jvConstruct(["java.awt.image.ReplicateScaleFilter",P1,P2])
 		return self
 
 # java.awt.image.AreaAveragingScaleFilter (class)
@@ -439,7 +439,7 @@ Class AreaAveragingScaleFilter from ReplicateScaleFilter
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.image.AreaAveragingScaleFilter",P1,P2])[2])
+		jvConstruct(["java.awt.image.AreaAveragingScaleFilter",P1,P2])
 		return self
 
 # java.awt.image.BandCombineOp (class)
@@ -461,7 +461,7 @@ Class BandCombineOp from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.image.BandCombineOp",P1,P2])[2])
+		jvConstruct(["java.awt.image.BandCombineOp",P1,P2])
 		return self
 
 	Func createCompatibleDestRaster P1
@@ -593,7 +593,7 @@ Class ComponentSampleModel from SampleModel
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6
-		jvReplace(java_do("new",["java.awt.image.ComponentSampleModel",P1,P2,P3,P4,P5,P6])[2])
+		jvConstruct(["java.awt.image.ComponentSampleModel",P1,P2,P3,P4,P5,P6])
 		return self
 
 	Func getBandOffsets
@@ -630,7 +630,7 @@ Class BandedSampleModel from ComponentSampleModel
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.awt.image.BandedSampleModel",P1,P2,P3,P4])[2])
+		jvConstruct(["java.awt.image.BandedSampleModel",P1,P2,P3,P4])
 		return self
 
 # java.awt.image.BaseMultiResolutionImage (class)
@@ -652,7 +652,7 @@ Class BaseMultiResolutionImage from AbstractMultiResolutionImage
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.image.BaseMultiResolutionImage",P1])[2])
+		jvConstruct(["java.awt.image.BaseMultiResolutionImage",P1])
 		return self
 
 # java.awt.image.BufferStrategy (abstract)
@@ -732,7 +732,7 @@ Class BufferedImage from Image
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.awt.image.BufferedImage",P1,P2,P3])[2])
+		jvConstruct(["java.awt.image.BufferedImage",P1,P2,P3])
 		return self
 
 	Func addTileObserver P1
@@ -925,7 +925,7 @@ Class BufferedImageFilter from ImageFilter
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.image.BufferedImageFilter",P1])[2])
+		jvConstruct(["java.awt.image.BufferedImageFilter",P1])
 		return self
 
 	Func getBufferedImageOp
@@ -1016,7 +1016,7 @@ Class ByteLookupTable from LookupTable
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.image.ByteLookupTable",P1,P2])[2])
+		jvConstruct(["java.awt.image.ByteLookupTable",P1,P2])
 		return self
 
 	Func getTable
@@ -1041,7 +1041,7 @@ Class ColorConvertOp from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.image.ColorConvertOp",P1])[2])
+		jvConstruct(["java.awt.image.ColorConvertOp",P1])
 		return self
 
 	Func createCompatibleDestImage P1,P2
@@ -1195,7 +1195,7 @@ Class ComponentColorModel from ColorModel
 	ok
 
 	Func init P1,P2,P3,P4,P5
-		jvReplace(java_do("new",["java.awt.image.ComponentColorModel",P1,P2,P3,P4,P5])[2])
+		jvConstruct(["java.awt.image.ComponentColorModel",P1,P2,P3,P4,P5])
 		return self
 
 # java.awt.image.ConvolveOp (class)
@@ -1219,7 +1219,7 @@ Class ConvolveOp from Object
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.image.ConvolveOp",P1])[2])
+		jvConstruct(["java.awt.image.ConvolveOp",P1])
 		return self
 
 	Func createCompatibleDestImage P1,P2
@@ -1271,7 +1271,7 @@ Class CropImageFilter from ImageFilter
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.awt.image.CropImageFilter",P1,P2,P3,P4])[2])
+		jvConstruct(["java.awt.image.CropImageFilter",P1,P2,P3,P4])
 		return self
 
 # java.awt.image.DataBuffer (abstract)
@@ -1381,7 +1381,7 @@ Class DataBufferByte from DataBuffer
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.image.DataBufferByte",P1])[2])
+		jvConstruct(["java.awt.image.DataBufferByte",P1])
 		return self
 
 	Func getBankData
@@ -1409,7 +1409,7 @@ Class DataBufferDouble from DataBuffer
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.image.DataBufferDouble",P1])[2])
+		jvConstruct(["java.awt.image.DataBufferDouble",P1])
 		return self
 
 	Func getBankData
@@ -1437,7 +1437,7 @@ Class DataBufferFloat from DataBuffer
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.image.DataBufferFloat",P1])[2])
+		jvConstruct(["java.awt.image.DataBufferFloat",P1])
 		return self
 
 	Func getBankData
@@ -1465,7 +1465,7 @@ Class DataBufferInt from DataBuffer
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.image.DataBufferInt",P1])[2])
+		jvConstruct(["java.awt.image.DataBufferInt",P1])
 		return self
 
 	Func getBankData
@@ -1493,7 +1493,7 @@ Class DataBufferShort from DataBuffer
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.image.DataBufferShort",P1])[2])
+		jvConstruct(["java.awt.image.DataBufferShort",P1])
 		return self
 
 	Func getBankData
@@ -1521,7 +1521,7 @@ Class DataBufferUShort from DataBuffer
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.image.DataBufferUShort",P1])[2])
+		jvConstruct(["java.awt.image.DataBufferUShort",P1])
 		return self
 
 	Func getBankData
@@ -1576,7 +1576,7 @@ Class DirectColorModel from PackedColorModel
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.awt.image.DirectColorModel",P1,P2,P3,P4])[2])
+		jvConstruct(["java.awt.image.DirectColorModel",P1,P2,P3,P4])
 		return self
 
 	Func getAlphaMask
@@ -1610,7 +1610,7 @@ Class FilteredImageSource from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.image.FilteredImageSource",P1,P2])[2])
+		jvConstruct(["java.awt.image.FilteredImageSource",P1,P2])
 		return self
 
 	Func addConsumer P1
@@ -1828,7 +1828,7 @@ Class ImagingOpException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.image.ImagingOpException",P1])[2])
+		jvConstruct(["java.awt.image.ImagingOpException",P1])
 		return self
 
 # java.awt.image.IndexColorModel (class)
@@ -1850,7 +1850,7 @@ Class IndexColorModel from ColorModel
 	ok
 
 	Func init P1,P2,P3,P4,P5
-		jvReplace(java_do("new",["java.awt.image.IndexColorModel",P1,P2,P3,P4,P5])[2])
+		jvConstruct(["java.awt.image.IndexColorModel",P1,P2,P3,P4,P5])
 		return self
 
 	Func convertToIntDiscrete P1,P2
@@ -1907,7 +1907,7 @@ Class Kernel from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.awt.image.Kernel",P1,P2,P3])[2])
+		jvConstruct(["java.awt.image.Kernel",P1,P2,P3])
 		return self
 
 	Func clone
@@ -1947,7 +1947,7 @@ Class LookupOp from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.image.LookupOp",P1,P2])[2])
+		jvConstruct(["java.awt.image.LookupOp",P1,P2])
 		return self
 
 	Func createCompatibleDestImage P1,P2
@@ -1990,7 +1990,7 @@ Class MemoryImageSource from Object
 	ok
 
 	Func init P1,P2,P3,P4,P5
-		jvReplace(java_do("new",["java.awt.image.MemoryImageSource",P1,P2,P3,P4,P5])[2])
+		jvConstruct(["java.awt.image.MemoryImageSource",P1,P2,P3,P4,P5])
 		return self
 
 	Func addConsumer P1
@@ -2043,7 +2043,7 @@ Class MultiPixelPackedSampleModel from SampleModel
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.awt.image.MultiPixelPackedSampleModel",P1,P2,P3,P4])[2])
+		jvConstruct(["java.awt.image.MultiPixelPackedSampleModel",P1,P2,P3,P4])
 		return self
 
 	Func getBitOffset P1
@@ -2116,7 +2116,7 @@ Class PixelGrabber from Object
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6
-		jvReplace(java_do("new",["java.awt.image.PixelGrabber",P1,P2,P3,P4,P5,P6])[2])
+		jvConstruct(["java.awt.image.PixelGrabber",P1,P2,P3,P4,P5,P6])
 		return self
 
 	Func abortGrabbing
@@ -2218,7 +2218,7 @@ Class PixelInterleavedSampleModel from ComponentSampleModel
 	ok
 
 	Func init P1,P2,P3,P4,P5,P6
-		jvReplace(java_do("new",["java.awt.image.PixelInterleavedSampleModel",P1,P2,P3,P4,P5,P6])[2])
+		jvConstruct(["java.awt.image.PixelInterleavedSampleModel",P1,P2,P3,P4,P5,P6])
 		return self
 
 # java.awt.image.RGBImageFilter (abstract)
@@ -2380,7 +2380,7 @@ Class RasterFormatException from RuntimeException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["java.awt.image.RasterFormatException",P1])[2])
+		jvConstruct(["java.awt.image.RasterFormatException",P1])
 		return self
 
 # java.awt.image.RasterOp (interface)
@@ -2519,7 +2519,7 @@ Class RescaleOp from Object
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["java.awt.image.RescaleOp",P1,P2,P3])[2])
+		jvConstruct(["java.awt.image.RescaleOp",P1,P2,P3])
 		return self
 
 	Func createCompatibleDestImage P1,P2
@@ -2568,7 +2568,7 @@ Class ShortLookupTable from LookupTable
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["java.awt.image.ShortLookupTable",P1,P2])[2])
+		jvConstruct(["java.awt.image.ShortLookupTable",P1,P2])
 		return self
 
 	Func getTable
@@ -2593,7 +2593,7 @@ Class SinglePixelPackedSampleModel from SampleModel
 	ok
 
 	Func init P1,P2,P3,P4
-		jvReplace(java_do("new",["java.awt.image.SinglePixelPackedSampleModel",P1,P2,P3,P4])[2])
+		jvConstruct(["java.awt.image.SinglePixelPackedSampleModel",P1,P2,P3,P4])
 		return self
 
 	Func getBitMasks

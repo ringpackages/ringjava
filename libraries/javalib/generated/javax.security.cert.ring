@@ -79,7 +79,7 @@ Class CertCertificateException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.cert.CertificateException",P1])[2])
+		jvConstruct(["javax.security.cert.CertificateException",P1])
 		return self
 
 # javax.security.cert.CertificateEncodingException (class)
@@ -101,7 +101,7 @@ Class CertCertificateEncodingException from CertCertificateException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.cert.CertificateEncodingException",P1])[2])
+		jvConstruct(["javax.security.cert.CertificateEncodingException",P1])
 		return self
 
 # javax.security.cert.CertificateExpiredException (class)
@@ -123,7 +123,7 @@ Class CertCertificateExpiredException from CertCertificateException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.cert.CertificateExpiredException",P1])[2])
+		jvConstruct(["javax.security.cert.CertificateExpiredException",P1])
 		return self
 
 # javax.security.cert.CertificateNotYetValidException (class)
@@ -145,7 +145,7 @@ Class CertCertificateNotYetValidException from CertCertificateException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.cert.CertificateNotYetValidException",P1])[2])
+		jvConstruct(["javax.security.cert.CertificateNotYetValidException",P1])
 		return self
 
 # javax.security.cert.CertificateParsingException (class)
@@ -167,7 +167,7 @@ Class CertCertificateParsingException from CertCertificateException
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.security.cert.CertificateParsingException",P1])[2])
+		jvConstruct(["javax.security.cert.CertificateParsingException",P1])
 		return self
 
 # javax.security.cert.X509Certificate (abstract)

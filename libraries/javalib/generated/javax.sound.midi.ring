@@ -214,7 +214,7 @@ Class InvalidMidiDataException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.sound.midi.InvalidMidiDataException",P1])[2])
+		jvConstruct(["javax.sound.midi.InvalidMidiDataException",P1])
 		return self
 
 # javax.sound.midi.MetaEventListener (interface)
@@ -295,7 +295,7 @@ Class MetaMessage from MidiMessage
 	ok
 
 	Func init P1,P2,P3
-		jvReplace(java_do("new",["javax.sound.midi.MetaMessage",P1,P2,P3])[2])
+		jvConstruct(["javax.sound.midi.MetaMessage",P1,P2,P3])
 		return self
 
 	Func getData
@@ -593,7 +593,7 @@ Class MidiEvent from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.sound.midi.MidiEvent",P1,P2])[2])
+		jvConstruct(["javax.sound.midi.MidiEvent",P1,P2])
 		return self
 
 	Func getMessage
@@ -626,7 +626,7 @@ Class MidiFileFormat from Object
 	ok
 
 	Func init P1,P2,P3,P4,P5
-		jvReplace(java_do("new",["javax.sound.midi.MidiFileFormat",P1,P2,P3,P4,P5])[2])
+		jvConstruct(["javax.sound.midi.MidiFileFormat",P1,P2,P3,P4,P5])
 		return self
 
 	Func getByteLength
@@ -729,7 +729,7 @@ Class MidiUnavailableException from Exception
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.sound.midi.MidiUnavailableException",P1])[2])
+		jvConstruct(["javax.sound.midi.MidiUnavailableException",P1])
 		return self
 
 # javax.sound.midi.Patch (class)
@@ -751,7 +751,7 @@ Class Patch from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.sound.midi.Patch",P1,P2])[2])
+		jvConstruct(["javax.sound.midi.Patch",P1,P2])
 		return self
 
 	Func getBank
@@ -813,7 +813,7 @@ Class Sequence from Object
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.sound.midi.Sequence",P1,P2])[2])
+		jvConstruct(["javax.sound.midi.Sequence",P1,P2])
 		return self
 
 	Func createTrack
@@ -1132,7 +1132,7 @@ Class ShortMessage from MidiMessage
 	ok
 
 	Func init P1
-		jvReplace(java_do("new",["javax.sound.midi.ShortMessage",P1])[2])
+		jvConstruct(["javax.sound.midi.ShortMessage",P1])
 		return self
 
 	Func getChannel
@@ -1372,7 +1372,7 @@ Class SysexMessage from MidiMessage
 	ok
 
 	Func init P1,P2
-		jvReplace(java_do("new",["javax.sound.midi.SysexMessage",P1,P2])[2])
+		jvConstruct(["javax.sound.midi.SysexMessage",P1,P2])
 		return self
 
 	Func getData

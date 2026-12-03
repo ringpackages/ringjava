@@ -48,6 +48,8 @@ public final class Bridge {
 
 	// ---------------------------------------------------------------- handles
 	private static final Map<Long, Object> HANDLES = new HashMap<>();
+	/** the default objects that the extension asked for with a number of its own (deferred, made with the next request) and that could not be made */
+	private static final Map<Long, Throwable> FAILED = new HashMap<>();
 	private static long nextHandle = 1;
 	private static volatile Throwable lastError;
 
@@ -61,6 +63,7 @@ public final class Bridge {
 	private static synchronized Object get(long h) {
 		if (h == 0) return null;
 		Object o = HANDLES.get(h);
+		if (o == null && FAILED.containsKey(h)) throw new IllegalStateException("The Java object could not be made: " + FAILED.get(h), FAILED.get(h));
 		if (o == null) throw new IllegalStateException("The Java object (handle " + h + ") was released or never existed");
 		return o;
 	}
@@ -659,18 +662,112 @@ public final class Bridge {
 		return invokeMethod(cls, target, isStatic, name, args, null);
 	}
 
-	/** with names: the arguments are named values (the parameters of the Java method are found by their names) */
-	static Object invokeMethod(Class<?> cls, Object target, boolean isStatic, String name, List<Object> args, List<String> names) throws Exception {
+	// ---------------------------------------------------------------- the caches of method calls
+	// A call looks for the methods of the class with the name, ranks them against the values and invokes the best one. The result of the first two steps only depends on the
+	// class, the name and the kinds of the values (a kind: text, a range of whole numbers, an object of a class ...), so it is remembered: the next call of that kind is one
+	// lookup, one conversion of the values and the invoke.
+
+	/** the resolved method: the method that is invoked (made accessible), its parameter types and varargs flag */
+	private static final class Resolved {
+		final Method method; final Class<?>[] pt; final boolean varargs;
+		Resolved(Method m) { method = m; pt = m.getParameterTypes(); varargs = m.isVarArgs(); }
+	}
+
+	/** a method call site: the class, the name, the static flag and the kinds of the values */
+	private static final class CallKey {
+		final Class<?> cls; final String name; final boolean isStatic; final Object[] kinds; final int hash;
+		CallKey(Class<?> c, String n, boolean s, Object[] k) {
+			cls = c; name = n; isStatic = s; kinds = k;
+			hash = ((c.hashCode() * 31 + n.hashCode()) * 31 + (s ? 1 : 0)) * 31 + java.util.Arrays.hashCode(k);
+		}
+		public int hashCode() { return hash; }
+		public boolean equals(Object o) {
+			if (!(o instanceof CallKey)) return false;
+			CallKey k = (CallKey) o;
+			return hash == k.hash && cls == k.cls && isStatic == k.isStatic && name.equals(k.name) && java.util.Arrays.equals(kinds, k.kinds);
+		}
+	}
+
+	private static final java.util.concurrent.ConcurrentHashMap<CallKey, Resolved> RESOLVED = new java.util.concurrent.ConcurrentHashMap<>();
+	private static final java.util.concurrent.ConcurrentHashMap<CallKey, List<Method>> CANDIDATES = new java.util.concurrent.ConcurrentHashMap<>();
+	private static final Object NULL_KIND = "null", TEXT_KIND = "text", EMPTY_TEXT_KIND = "empty", CHAR_KIND = "char";
+
+	/**
+	 * The kinds of the values of a call, or null when the choice of the method can depend on more than the kinds (a list, a callback, a typed value, a text
+	 * where an enum or a class is a parameter): that call is ranked every time.
+	 */
+	private static Object[] kindsOf(List<Object> args) {
+		Object[] k = new Object[args.size()];
+		for (int i = 0; i < k.length; i++) {
+			Object a = args.get(i);
+			if (a == null) k[i] = NULL_KIND;
+			else if (a instanceof Str) {
+				Str t = (Str) a;
+				if (t.b.length == 0) k[i] = EMPTY_TEXT_KIND;
+				else if (t.b.length <= 4 && t.str().codePointCount(0, t.str().length()) == 1) k[i] = CHAR_KIND;
+				else k[i] = TEXT_KIND;
+			}
+			else if (a instanceof IntV) {
+				long v = ((IntV) a).v;
+				k[i] = v == 0 ? 0 : v == 1 ? 1 : v >= 2 && v <= 127 ? 2 : v >= 128 && v <= 32767 ? 3 : v >= 32768 && v <= 65535 ? 4 : v >= 65536 && v <= Integer.MAX_VALUE ? 5 : v >= -128 && v < 0 ? 7 : v >= -32768 && v < -128 ? 8 : v >= Integer.MIN_VALUE && v < -32768 ? 9 : 6;
+			}
+			else if (a instanceof DblV) k[i] = Double.isFinite(((DblV) a).v) ? "d" : "dx";
+			else if (a instanceof ObjV) { Object o = ((ObjV) a).o; k[i] = o == null ? NULL_KIND : o.getClass(); }
+			else return null;
+		}
+		return k;
+	}
+
+	/** true when no parameter of the method that gets a text can be an enum or a class (the cost of a text for those depends on what the text says) */
+	private static boolean textsAreSimple(List<Method> cands, List<Object> args) {
+		for (Method m : cands) {
+			Class<?>[] pt = m.getParameterTypes();
+			for (int i = 0; i < args.size(); i++) {
+				if (!(args.get(i) instanceof Str)) continue;
+				Class<?> t = i < pt.length ? pt[i] : (pt.length > 0 ? pt[pt.length - 1] : null);
+				if (t != null && t.isArray() && i >= pt.length - 1) t = t.getComponentType();
+				if (t != null && (t.isEnum() || t == Class.class)) return false;
+			}
+		}
+		return true;
+	}
+
+	private static List<Method> candidates(Class<?> cls, boolean isStatic, String name) {
 		List<Method> cands = new ArrayList<>();
 		// the methods with this name: the real ones first (a bridge method is the public face of a method that a hidden class declares)
+		Method[] all = cls.getMethods();
 		for (int pass = 0; pass < 2 && cands.isEmpty(); pass++) {
 			for (int bridge = 0; bridge < 2; bridge++) {
-				for (Method m : cls.getMethods()) {
+				for (Method m : all) {
 					if (m.isBridge() != (bridge == 1)) continue;
 					if (isStatic && !Modifier.isStatic(m.getModifiers())) continue;
 					if (pass == 0 ? m.getName().equals(name) : m.getName().equalsIgnoreCase(name)) cands.add(m);
 				}
 			}
+		}
+		return cands;
+	}
+
+	/** with names: the arguments are named values (the parameters of the Java method are found by their names) */
+	static Object invokeMethod(Class<?> cls, Object target, boolean isStatic, String name, List<Object> args, List<String> names) throws Exception {
+		CallKey key = null;
+		if (names == null) {
+			Object[] kinds = kindsOf(args);
+			if (kinds != null) {
+				key = new CallKey(cls, name, isStatic, kinds);
+				Resolved r = RESOLVED.get(key);
+				if (r != null) {
+					Call c = match(r.method, r.pt, r.varargs, args);
+					if (c != null) return r.method.invoke(isStatic ? null : target, c.args);
+				}
+			}
+		}
+		List<Method> cands;
+		CallKey ck = new CallKey(cls, name, isStatic, new Object[0]);
+		cands = CANDIDATES.get(ck);
+		if (cands == null) {
+			cands = candidates(cls, isStatic, name);
+			if (!cands.isEmpty()) CANDIDATES.put(ck, cands);
 		}
 		if (cands.isEmpty()) throw new NoSuchMethodException("Java method not found: " + cls.getName() + "." + name);
 		Call best = null;
@@ -692,6 +789,7 @@ public final class Bridge {
 		try {
 			use.setAccessible(true);
 		} catch (RuntimeException e) { /* an encapsulated JDK class: the public call is tried as it is */ }
+		if (key != null && textsAreSimple(cands, args)) RESOLVED.put(key, new Resolved(use));
 		return use.invoke(isStatic ? null : target, best.args);
 	}
 
@@ -699,9 +797,23 @@ public final class Bridge {
 		return construct(cls, args, null);
 	}
 
+	private static final java.util.concurrent.ConcurrentHashMap<CallKey, Constructor<?>> CONSTRUCTORS = new java.util.concurrent.ConcurrentHashMap<>();
+
 	static Object construct(Class<?> cls, List<Object> args, List<String> names) throws Exception {
 		if (cls.isInterface() || Modifier.isAbstract(cls.getModifiers()))
 			throw new InstantiationException(cls.getName() + " is " + (cls.isInterface() ? "an interface" : "abstract") + " and has no constructor to call: pass a callback or use a concrete class");
+		CallKey key = null;
+		if (names == null) {
+			Object[] kinds = kindsOf(args);
+			if (kinds != null) {
+				key = new CallKey(cls, "<init>", false, kinds);
+				Constructor<?> known = CONSTRUCTORS.get(key);
+				if (known != null) {
+					Call k = match(known, known.getParameterTypes(), known.isVarArgs(), args);
+					if (k != null) return known.newInstance(k.args);
+				}
+			}
+		}
 		Call best = null;
 		for (Constructor<?> c : cls.getConstructors()) {
 			List<Object> use = args;
@@ -717,7 +829,19 @@ public final class Bridge {
 			for (Constructor<?> c : cls.getConstructors()) sb.append("    ").append(c.toGenericString()).append('\n');
 			throw new NoSuchMethodException("No constructor of " + cls.getName() + " accepts these arguments: " + describeArgs(args) + "\n  candidates:\n" + sb);
 		}
-		return ((Constructor<?>) best.member).newInstance(best.args);
+		Constructor<?> chosen = (Constructor<?>) best.member;
+		if (key != null) {
+			boolean simple = true;
+			for (Constructor<?> c : cls.getConstructors()) for (int i = 0; i < args.size(); i++) {
+				if (!(args.get(i) instanceof Str)) continue;
+				Class<?>[] pt = c.getParameterTypes();
+				Class<?> t = i < pt.length ? pt[i] : (pt.length > 0 ? pt[pt.length - 1] : null);
+				if (t != null && t.isArray() && i >= pt.length - 1) t = t.getComponentType();
+				if (t != null && (t.isEnum() || t == Class.class)) simple = false;
+			}
+			if (simple) CONSTRUCTORS.put(key, chosen);
+		}
+		return chosen.newInstance(best.args);
 	}
 
 	private static String describeArgs(List<Object> args) {
@@ -917,17 +1041,27 @@ public final class Bridge {
 	}
 
 	// ---------------------------------------------------------------- GUI mode: the calls of Ring run on the event thread (EDT) of Swing/AWT
-	private static final class Ticket { byte[] result; }
+	private static final class Ticket { volatile byte[] result; }
 	private static final java.util.concurrent.ConcurrentHashMap<Long, Ticket> TICKETS = new java.util.concurrent.ConcurrentHashMap<>();
 	private static final java.util.concurrent.atomic.AtomicLong TICKET_ID = new java.util.concurrent.atomic.AtomicLong();
 
-	/** a call of the Ring program, run on the EDT: the answer is the ticket "p<id>", the C code asks for the result with await() while it runs the callbacks */
+	/**
+	 * A call of the Ring program. A call that works on a Swing or JavaFX object runs on the event thread: the answer is the ticket "p<id>", and the C code asks
+	 * for the result with await() while it runs the callbacks. A call that cannot touch a window (a list, a string, Math ... with values that are not windows or
+	 * callbacks) runs at once on the thread of the program, and its answer is the result itself: the hop to the event thread and back costs more than the call.
+	 */
 	public static byte[] invokeGui(byte[] req) {
+		List<Item> items = parseItems(req, 0, req.length);
+		boolean direct = true;
+		if (!items.isEmpty() && items.get(0).tag == 'D') {
+			for (String line : items.get(0).text().split("\n")) if (!line.isEmpty() && !directClassName(line.substring(line.indexOf('|') + 1))) direct = false;
+		}
+		if (direct && directOk(items.isEmpty() || items.get(0).tag != 'D' ? items : items.subList(1, items.size()))) return invokeItems(items);
 		final Ticket t = new Ticket();
 		long id = TICKET_ID.incrementAndGet();
 		TICKETS.put(id, t);
 		Runnable r = () -> {
-			byte[] out = invoke(req);
+			byte[] out = invokeItems(items);
 			synchronized (t) { t.result = out; t.notifyAll(); }
 		};
 		if (onUiThread()) r.run();
@@ -935,10 +1069,65 @@ public final class Bridge {
 		return ("p" + id).getBytes(java.nio.charset.StandardCharsets.US_ASCII);
 	}
 
+	private static final String[] DIRECT_PACKAGES = { "java.lang.", "java.util.", "java.io.", "java.nio.", "java.math.", "java.text.", "java.time.", "java.net.", "java.sql.", "java.security.", "javax.crypto." };
+	private static final String[] WINDOW_PACKAGES = { "javax.swing", "java.awt", "javafx", "com.sun.javafx", "sun.awt", "sun.swing", "javax.accessibility", "javax.print" };
+
+	private static boolean windowClass(Class<?> c) {
+		String n = c.getName();
+		for (String w : WINDOW_PACKAGES) if (n.startsWith(w)) return true;
+		return false;
+	}
+
+	private static boolean directClassName(String n) {
+		for (String d : DIRECT_PACKAGES) if (n.startsWith(d)) return true;
+		return false;
+	}
+
+	/** true when the requests can not touch a window: the class is of a package that has none, and the values are texts, numbers, lists of those or objects that are not windows */
+	private static boolean directOk(List<Item> items) {
+		try {
+			String op = items.get(0).text();
+			int first;
+			switch (op) {
+				case "call": case "callone": case "tostring": case "tolist": case "get": case "set": case "classname": case "instanceof": {
+					Item t = items.get(1);
+					if (t.tag != 'n') return false;
+					Object o = get(Long.parseLong(t.text()));
+					if (o == null || !directClassName(o.getClass().getName())) return false;
+					first = 2;
+					break;
+				}
+				case "scall": case "scallone": case "sget": case "sset": case "new": {
+					if (!directClassName(items.get(1).text())) return false;
+					first = 2;
+					break;
+				}
+				default: return false;
+			}
+			return valuesDirect(items, first);
+		} catch (RuntimeException e) { return false; }
+	}
+
+	private static boolean valuesDirect(List<Item> items, int from) {
+		for (int i = from; i < items.size(); i++) {
+			Item it = items.get(i);
+			switch (it.tag) {
+				case 's': case 'n': case 'd': case 'z': break;
+				case 'o': { Object o = get(Long.parseLong(it.text())); if (o != null && windowClass(o.getClass())) return false; break; }
+				case 'l': if (!valuesDirect(parseItems(it.buf, it.off, it.off + it.len), 0)) return false; break;
+				default: return false;      // a callback (the code runs where Java calls it) or a typed value
+			}
+		}
+		return true;
+	}
+
 	/** the answer of a call that was sent with invokeGui, or null when it is not ready after a few milliseconds */
 	public static byte[] await(long id) {
 		Ticket t = TICKETS.get(id);
 		if (t == null) return new byte[0];
+		// the event thread answers within a few microseconds when it is idle: look for the answer before sleeping (waking a sleeping thread takes longer than the call)
+		long until = System.nanoTime() + 60_000;
+		while (t.result == null && System.nanoTime() < until) Thread.onSpinWait();
 		synchronized (t) {
 			if (t.result == null) { try { t.wait(3); } catch (InterruptedException e) { Thread.currentThread().interrupt(); } }
 			if (t.result == null) return null;
@@ -949,8 +1138,31 @@ public final class Bridge {
 
 	// ---------------------------------------------------------------- the entry point
 	public static byte[] invoke(byte[] req) {
+		return invokeItems(parseItems(req, 0, req.length));
+	}
+
+	/** the objects that the extension chose the numbers of (new X without values): "number|class" lines */
+	private static void createDeferred(Item d) {
+		for (String line : d.text().split("\n")) {
+			int bar = line.indexOf('|');
+			if (bar < 0) continue;
+			long id = Long.parseLong(line.substring(0, bar));
+			try {
+				Object o = construct(findClass(line.substring(bar + 1)), new ArrayList<Object>());
+				synchronized (Bridge.class) { HANDLES.put(id, o); }
+			} catch (Throwable t) {
+				Throwable root = t instanceof InvocationTargetException && t.getCause() != null ? t.getCause() : t;
+				synchronized (Bridge.class) { FAILED.put(id, root); }
+			}
+		}
+	}
+
+	static byte[] invokeItems(List<Item> items) {
 		try {
-			List<Item> items = parseItems(req, 0, req.length);
+			if (!items.isEmpty() && items.get(0).tag == 'D') {
+				createDeferred(items.get(0));
+				items = items.subList(1, items.size());
+			}
 			String op = items.get(0).text();
 			List<Object> a = new ArrayList<>();
 			for (int i = 1; i < items.size(); i++) a.add(decode(items.get(i)));
