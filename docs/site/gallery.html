@@ -1313,8 +1313,8 @@ oGrid = <span class="k">new</span> <span class="t">JPanel</span>((<span class="k
 oGrid.<span class="f">setBorder</span>(jStatic(<span class="s">"javax.swing.BorderFactory"</span>,<span class="s">"createEmptyBorder"</span>,[<span class="n">8</span>,<span class="n">8</span>,<span class="n">8</span>,<span class="n">8</span>]))
 <span class="k">for</span> nCell = <span class="n">1</span> <span class="k">to</span> C_SIZE * C_SIZE
 	oSquare = <span class="k">new</span> <span class="t">JButton</span>(<span class="s">""</span>)
+	oSquare.<span class="f">setContentAreaFilled</span>(<span class="k">false</span>)		<span class="c"># first: it turns opaque off, so setOpaque comes after it</span>
 	oSquare.<span class="f">setOpaque</span>(<span class="k">true</span>)
-	oSquare.<span class="f">setContentAreaFilled</span>(<span class="k">false</span>)
 	oSquare.<span class="f">setFocusable</span>(<span class="k">false</span>)
 	oSquare.<span class="f">setFont</span>((<span class="k">new</span> <span class="t">Font</span>).@<span class="k">New</span>([<span class="s">"SansSerif"</span>,<span class="n">1</span>,<span class="n">22</span>]))
 	oSquare.<span class="f">setActionCommand</span>(<span class="s">""</span> + nCell)
@@ -2793,8 +2793,9 @@ oGrid = <span class="k">new</span> <span class="t">JPanel</span>((<span class="k
 oGrid.<span class="f">setBorder</span>(jStatic(<span class="s">"javax.swing.BorderFactory"</span>,<span class="s">"createEmptyBorder"</span>,[<span class="n">8</span>,<span class="n">8</span>,<span class="n">8</span>,<span class="n">8</span>]))
 <span class="k">for</span> nCell = <span class="n">1</span> <span class="k">to</span> C_SIZE * C_SIZE
 	oCell = <span class="k">new</span> <span class="t">JButton</span>(<span class="s">""</span>)
+	oCell.<span class="f">setContentAreaFilled</span>(<span class="k">false</span>)		<span class="c"># first: it turns opaque off, so setOpaque comes after it</span>
 	oCell.<span class="f">setOpaque</span>(<span class="k">true</span>)
-	oCell.<span class="f">setContentAreaFilled</span>(<span class="k">false</span>)
+	oCell.<span class="f">setFocusable</span>(<span class="k">false</span>)
 	oCell.<span class="f">setActionCommand</span>(<span class="s">""</span> + nCell)
 	oCell.<span class="f">addActionListener</span>(<span class="s">"onCell"</span>)
 	aCells + oCell

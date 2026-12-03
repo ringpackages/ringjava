@@ -17,8 +17,9 @@ oGrid = new JPanel((new GridLayout).@New([C_SIZE,C_SIZE,4,4]))
 oGrid.setBorder(jStatic("javax.swing.BorderFactory","createEmptyBorder",[8,8,8,8]))
 for nCell = 1 to C_SIZE * C_SIZE
 	oCell = new JButton("")
+	oCell.setContentAreaFilled(false)		# first: it turns opaque off, so setOpaque comes after it
 	oCell.setOpaque(true)
-	oCell.setContentAreaFilled(false)
+	oCell.setFocusable(false)
 	oCell.setActionCommand("" + nCell)
 	oCell.addActionListener("onCell")
 	aCells + oCell
