@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maven packages · RingJava</title>
+<meta name="description" content="Most of the Java world is on Maven Central.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="concepts.html">Core concepts</a>
+<a href="rules-and-limits.html">Rules and limits</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html" class="cur">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Inside</h4>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+<a href="roadmap.html">Roadmap</a>
+</nav>
+<main>
+<article>
+<h1>Maven packages</h1><p class="lead">Most of the Java world is on Maven Central.</p>
+<p>Most of the Java world is on Maven Central. <code>jMaven</code> finds a package and everything it needs, downloads the jars to a cache and adds them to the class path.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"java.ring"</span>
+jMaven(<span class="s">"org.apache.commons:commons-lang3:3.14.0"</span>)
+? jStatic(<span class="s">"org.apache.commons.lang3.StringUtils"</span>,<span class="s">"capitalize"</span>,[<span class="s">"ring"</span>])      <span class="c"># Ring</span></code></pre></div>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Meaning</th></tr></thead><tbody><tr><td><code>jMaven(cCoords)</code></td><td>resolve, download, add to the class path; gives the list of jars (the artifact first)</td></tr><tr><td><code>jMavenClasses(cCoords,aPackages)</code></td><td><code>jMaven</code> and the Ring classes of the packages (all the packages of the jar when the list is empty)</td></tr><tr><td><code>jMavenRepository(cUrl)</code></td><td>another repository (an <code>https://</code> address or a folder); it is tried first</td></tr><tr><td><code>jMavenOnlyMyRepositories()</code></td><td>do not use Maven Central</td></tr><tr><td><code>jMavenCache(cFolder)</code></td><td>where the jars are kept (default <code>~/.ringjava/maven</code>)</td></tr><tr><td><code>jMavenOffline(true)</code></td><td>use the cache only</td></tr><tr><td><code>jMavenVerbose(false)</code></td><td>no message for a download</td></tr><tr><td><code>jGenerateClasses(aJars,aPackages,cFolder)</code></td><td>the Ring classes of the packages of some jars, into a folder (kept when it has <code>classindex.txt</code>)</td></tr></tbody></table></div>
+<p>The coordinates are <code>group:artifact:version</code>; <code>group:artifact</code> gives the latest release (from <code>maven-metadata.xml</code>), <code>group:artifact:version:classifier</code> takes a classifier jar.</p>
+<h2 id="what-the-resolver-does">What the resolver does<a class="anchor" href="#what-the-resolver-does">#</a></h2>
+<ul><li>reads the POM files: the parent, properties (<code>${...}</code>), <code>dependencyManagement</code>, imported BOMs, profiles that depend on the operating system (the native jars of JavaFX), exclusions;</li><li>uses the scopes <code>compile</code> and <code>runtime</code>; it skips optional dependencies and the test and provided scopes;</li><li>picks the <strong>nearest</strong> declaration of an artifact (as Maven does); a version range such as <code>[1.0,2.0)</code> gives its first version;</li><li>checks the SHA-1 of every jar when the repository has it, and stops with an error when it is different;</li><li>keeps the files in the cache in the layout of a Maven repository, so the second run needs no network.</li></ul>
+<p>Artifacts of the repository that have no jar (a <code>pom</code> package, a BOM) are skipped. <code>jMavenOffline(true)</code> gives an error that names the missing file when the cache does not have it.</p>
+<h2 id="ring-classes-of-a-package">Ring classes of a package<a class="anchor" href="#ring-classes-of-a-package">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>jMavenClasses(<span class="s">"org.apache.commons:commons-lang3:3.14.0"</span>,[<span class="s">"org.apache.commons.lang3"</span>])
+using { <span class="s">"org.apache.commons.lang3"</span> }
+oUtils = <span class="k">new</span> <span class="t">StringUtils</span>
+? oUtils.<span class="f">center</span>([<span class="s">"Ring"</span>,<span class="n">11</span>,<span class="s">"*"</span>])</code></pre></div>
+<p>The generator runs once in a new JVM and writes the files to <code>&lt;cache&gt;/generated/&lt;group&gt;/&lt;artifact&gt;/&lt;version&gt;/</code>. Without the Ring classes the dynamic API (<code>jNew</code>, <code>jStatic</code>, <code>jCall</code>) works with every class of the jar.</p>
+<h2 id="your-own-jars">Your own jars<a class="anchor" href="#your-own-jars">#</a></h2>
+<p><code>jClasspath("my.jar")</code> adds a jar or a folder of jars. <code>jGenerateClasses(["my.jar"],["com.mycompany.tools"],"myclasses/")</code> makes the Ring classes.</p>
+<h2 id="tests">Tests<a class="anchor" href="#tests">#</a></h2>
+<p><code>t12_maven.ring</code> resolves from a repository in a folder (<code>tests/data/mavenrepo</code>: a parent POM, a BOM, a range, an exclusion, an optional and a test dependency, an OS profile, a wrong SHA-1), so it needs no network.</p>
+<div class="pager"><a href="gui.html"><small>Previous</small>Windows and events</a><a class="next" href="jdbc.html"><small>Next</small>Databases</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

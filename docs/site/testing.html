@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing · RingJava</title>
+<meta name="description" content="samples/UsingJava/tests has the automated tests.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="concepts.html">Core concepts</a>
+<a href="rules-and-limits.html">Rules and limits</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Inside</h4>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html" class="cur">Tests</a>
+<a href="roadmap.html">Roadmap</a>
+</nav>
+<main>
+<article>
+<h1>Testing</h1><p class="lead">samples/UsingJava/tests has the automated tests.</p>
+<p><code>samples/UsingJava/tests</code> has the automated tests. A test file is a Ring program that loads <code>testlib.ring</code> and calls <code>jtCheck("name", actual, expected)</code>, <code>jtRaises(code, words)</code> and <code>jtSummary()</code>.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>powershell samples/UsingJava/tests/run.ps1 [-Ring path\to\ring.exe] [-JavaHome C:\PL\Java\jdk-25.0.5.1]
+sh samples/UsingJava/tests/run.sh [path/to/ring]</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th>File</th><th>What it tests</th></tr></thead><tbody><tr><td><code>t01_basics</code></td><td>static methods and fields, <code>StringBuilder</code>, <code>String</code>, Unicode, <code>Random</code></td></tr><tr><td><code>t02_collections</code></td><td><code>ArrayList</code>, <code>HashMap</code>, <code>TreeMap</code>, <code>TreeSet</code>, <code>ArrayDeque</code>, iterators, Ring lists as Java collections</td></tr><tr><td><code>t03_conversions</code></td><td>typed values, arrays, bytes, varargs, enums by name, null, <code>instanceof</code></td></tr><tr><td><code>t04_callbacks</code></td><td><code>Comparator</code>, streams, a thread, the other methods of an interface, errors in a callback, an executor</td></tr><tr><td><code>t05_errors</code></td><td>Java exceptions as Ring errors, the messages, <code>jLastException()</code></td></tr><tr><td><code>t06_time_io</code></td><td><code>java.time</code>, files, readers and writers, regex, <code>BigDecimal</code>, <code>BigInteger</code>, system properties</td></tr><tr><td><code>t07_dynamic</code></td><td><code>jNew</code>, <code>jStatic</code>, <code>jClass</code>, fields, boxing, automatic import</td></tr><tr><td><code>t08_memory</code></td><td>the release of Java objects when Ring drops them</td></tr><tr><td><code>t09_classpath</code></td><td><code>jClasspath</code> with a jar of your own, its interface as a callback, the classes made by the generator for the jar</td></tr><tr><td><code>t10_named</code></td><td>named values, <code>NULL</code>, a list of values, <code>@New</code>, <code>@toString</code></td></tr><tr><td><code>t11_gui</code></td><td>Swing without a display (headless): listeners, events inside calls, models, timers, <code>jInvokeLater</code></td></tr><tr><td><code>t12_maven</code></td><td>the Maven resolver on an offline repository: POM parents, BOMs, profiles, exclusions, ranges, cache</td></tr><tr><td><code>t13_jdbc</code></td><td>JDBC helpers with a fake driver (<code>data/fakedb.jar</code>)</td></tr></tbody></table></div>
+<p>The windows of the samples are checked by <code>samples/UsingJava/gui/run_all.ps1</code> (needs a display; each window closes by itself).</p>
+<p>The generator is checked by <code>tools/javatools/checkgenerated.ring</code>, which loads every generated package.</p>
+<div class="pager"><a href="generator.html"><small>Previous</small>The generator</a><a class="next" href="roadmap.html"><small>Next</small>Roadmap</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

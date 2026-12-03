@@ -1,0 +1,418 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>RingJava documentation</title>
+<base href="../"><link rel="stylesheet" href="assets/style.css"><style>
+@page { size: A4; margin: 16mm 14mm 18mm 14mm; }
+:root { --side: 0px; }
+html { scroll-padding-top: 0; font-size: 15px; }
+body { background: #fff; color: #1e2030; font-size: 15px; line-height: 1.55; }
+main { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+article { max-width: none !important; }
+.part { break-before: page; }
+.part h1 { break-after: avoid; }
+@page cover { size: A4; margin: 0; }
+.cover { page: cover; width: 210mm; height: 296.5mm; overflow: hidden; margin: 0; padding: 0; background: #0f0a30; }
+.cover svg { display: block; width: 210mm; height: 296.5mm; }
+.doc-contents { break-before: page; }
+.doc-contents h2 { margin-top: 18px; font-size: 18px; border: 0; }
+.doc-contents ol { margin: 4px 0 0 0; padding: 0; list-style: none; columns: 2; column-gap: 24px; }
+.doc-contents li { break-inside: avoid; }
+.anchor, .copy, .copy-btn, button { display: none !important; }
+pre { white-space: pre-wrap !important; word-break: break-word; font-size: 11.5px !important; max-height: none !important; overflow: visible !important; }
+pre code { white-space: pre-wrap !important; }
+.tablewrap { overflow: visible !important; border: 1px solid #d9dcea; }
+table { width: 100% !important; max-width: 100% !important; table-layout: auto; font-size: 12.5px; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+th, td { word-break: normal; overflow-wrap: break-word; min-width: 0; }
+td:first-child, th:first-child { hyphens: none; }
+td code, th code, td pre { white-space: pre-wrap !important; word-break: normal; overflow-wrap: break-word; }
+.gallery { display: block !important; margin: 10px 0 !important; }
+.item { display: block !important; break-inside: auto; margin: 0 0 16px; box-shadow: none !important; overflow: visible !important; }
+.item .pic { display: block !important; text-align: center; min-height: 0 !important; padding: 12px !important; }
+.item .pic img { max-height: 170px !important; width: auto; box-shadow: 0 1px 4px rgba(0,0,0,.25) !important; }
+.item .info { padding: 10px 14px 12px; }
+.item details { display: block; margin-top: 8px; }
+.item details summary { display: none; }
+.item .pic, .item .info h3, .item .info p, .item .run { break-inside: avoid; break-after: avoid; }
+img { max-width: 100%; break-inside: avoid; }
+figure, .shot { break-inside: avoid; }
+h1, h2, h3 { break-after: avoid; }
+.callout { break-inside: avoid; }
+/* the closing Next / Where to go next section is small, so that it stays on the page of the text before it */
+article h2[id$='-next'], article h2[id$='-where-to-go-next'] { font-size: 1.15rem; margin: 22px 0 6px; padding-top: 0; }
+article h2[id$='-next']::before, article h2[id$='-where-to-go-next']::before { margin-bottom: 10px; }
+.code.keep { break-inside: avoid; }
+.code .bar { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+.stattable th { font-size: 8.5px !important; letter-spacing: 0 !important; word-break: normal !important; overflow-wrap: normal !important; text-align: center; }
+.stattable td { font-size: 17px; text-align: center; }
+/* nothing may be wider than the page: one wide element makes the browser shrink every page of the PDF */
+pre, pre code, #p-api td code, #p-api td { overflow-wrap: anywhere !important; word-break: break-word; }
+h1, h2, h3, h4 { overflow-wrap: anywhere; word-break: break-word; }
+.apipart h1 { font-size: 22px; }
+.doc-contents li, .doc-contents a { overflow-wrap: anywhere; }
+#p-api td:last-child code { white-space: pre-wrap; }
+.apipart table { font-size: 10px; }
+.apipart table.api td:first-child, .apipart table.api th:first-child { width: 38mm; min-width: 38mm; }
+.apipart td code, .apipart th code, .apipart p code, .apipart summary code { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+.apipart td code { color: #2a2160; }
+.apipart tr, .apipart td, .apipart th { background: none !important; }
+.apipart .tablewrap { border: 0 !important; border-top: 1px solid #d9dcea !important; border-radius: 0 !important; box-shadow: none !important; }
+.apipart .chips { font-size: 9.5px; line-height: 1.35; }
+.apipart details.cls { margin: 0 0 6px; }
+.apipart details.cls > summary { font-size: 13px; font-weight: 700; margin: 12px 0 2px; border-top: 1px solid #d9dcea; padding-top: 6px; break-after: avoid; list-style: none; }
+.apipart h4 { margin: 8px 0 3px; font-size: 11px; break-after: avoid; }
+.apipart p { margin: 2px 0; font-size: 10.5px; }
+.cardtable td.cardname { width: 32%; font-weight: 600; }
+.cards { display: block !important; }
+.cards .card { display: block !important; margin: 2px 0; padding: 2px 0; box-shadow: none !important; border: 0 !important; background: none !important; }
+.hero .btns { display: none; }
+.pager, footer.site { display: none !important; }
+.plaincover { height: 296.5mm; box-sizing: border-box; padding: 90mm 24mm 0; color: #fff; background: linear-gradient(160deg,#0f0a30,#271a72 55%,#4a31b8); }
+.plaincover h1 { font-size: 46px; margin: 0 0 8px; color: #fff; border: 0; }
+.plaincover p { font-size: 20px; margin: 0 0 24px; color: #cfd3ff; }
+.plaincover small { font-size: 13px; color: #aab; }
+</style></head><body>
+<section class="cover"><div class="plaincover"><h1>RingJava</h1><p>for Ring</p><small>Use Java classes and methods from Ring programs</small></div></section>
+<section class="doc-contents"><h1>Contents</h1><h2>Start</h2><ol><li><a href="#p-index">Overview</a></li><li><a href="#p-getting-started">Getting started</a></li><li><a href="#p-concepts">Core concepts</a></li><li><a href="#p-rules-and-limits">Rules and limits</a></li></ol><h2>Using Java</h2><ol><li><a href="#p-core-api">Core API</a></li><li><a href="#p-callbacks-threads">Callbacks and threads</a></li><li><a href="#p-gui">Windows and events</a></li></ol><h2>The Java ecosystem</h2><ol><li><a href="#p-maven">Maven packages</a></li><li><a href="#p-jdbc">Databases</a></li><li><a href="#p-javafx">JavaFX</a></li></ol><h2>Inside</h2><ol><li><a href="#p-how-it-works">How it works</a></li><li><a href="#p-generator">The generator</a></li><li><a href="#p-testing">Tests</a></li><li><a href="#p-roadmap">Roadmap</a></li></ol></section>
+<main><section class="part" id="p-index"><article>
+
+<p>RingJava lets Ring programs use Java classes and methods: the Java class library, your own jars and the packages of the Java ecosystem. The JVM runs inside the Ring process, so a call costs microseconds and there is no server to start.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"java.ring"</span>
+using { <span class="s">"java.util"</span> }
+
+oList = <span class="k">new</span> <span class="t">ArrayList</span>
+oList.<span class="f">add</span>(<span class="s">"Ring"</span>)
+oList.<span class="f">add</span>(<span class="s">"Java"</span>)
+? oList.<span class="f">toString</span>()          <span class="c"># [Ring, Java]</span></code></pre></div>
+<h2 id="p-index-the-manual">The manual<a class="anchor" href="#p-index-the-manual">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Page</th><th>Content</th></tr></thead><tbody><tr><td><a href="#p-getting-started">Getting started</a></td><td>install, the JDK, the first programs</td></tr><tr><td><a href="#p-concepts">Core concepts</a></td><td>classes, objects, values, <code>using</code>, static members, fields</td></tr><tr><td><a href="#p-rules-and-limits">Rules and limits</a></td><td>what Ring cannot do and how RingJava works around it (read this once)</td></tr><tr><td><a href="#p-core-api">Core API</a></td><td>the <code>j...</code> functions and the <code>JavaObject</code> methods</td></tr><tr><td><a href="#p-callbacks-threads">Callbacks and threads</a></td><td>Ring code that Java runs, <code>jPump</code>, <code>jJoin</code>, executors</td></tr><tr><td><a href="#p-gui">Windows and events</a></td><td>Swing and AWT: <code>jGui</code>, <code>jMainLoop</code>, listeners, timers, dialogs</td></tr><tr><td><a href="#p-maven">Maven packages</a></td><td><code>jMaven</code>: any package of Maven Central, with its dependencies</td></tr><tr><td><a href="#p-jdbc">Databases</a></td><td>JDBC: <code>jSqlConnect</code>, <code>jSqlQuery</code>, <code>jSqlExec</code></td></tr><tr><td><a href="#p-javafx">JavaFX</a></td><td><code>jJavaFX</code>: JavaFX windows from Ring</td></tr><tr><td><a href="#p-how-it-works">How it works</a></td><td>the three layers and the wire format</td></tr><tr><td><a href="#p-generator">The generator</a></td><td><code>GenRing.java</code>: the Ring classes of the JDK and of your jars</td></tr><tr><td><a href="#p-testing">Testing</a></td><td>the automated tests</td></tr><tr><td><a href="#p-roadmap">Roadmap</a></td><td>the steps of the project</td></tr></tbody></table></div>
+<div class="pager"><span></span><a class="next" href="#p-getting-started"><small>Next</small>Getting started</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-getting-started"><article>
+<h1>Getting started</h1>
+<h2 id="p-getting-started-1-what-you-need">1. What you need<a class="anchor" href="#p-getting-started-1-what-you-need">#</a></h2>
+<ul><li>Ring 1.28 or later, 64 bit (the package is tested with Ring 1.29).</li><li>A 64 bit JDK 17 or later. RingJava is tested with JDK 21 and JDK 25.</li></ul>
+<p>RingJava looks for the JDK in this order, and the first folder that has the JVM library (<code>bin/server/jvm.dll</code> on Windows, <code>lib/server/libjvm.so</code> on Linux) wins:</p>
+<ol><li><code>jUseJDK("C:/PL/Java/jdk-25.0.5.1")</code> in the program, before the first Java call;</li><li>the environment variable <code>RINGJAVA_HOME</code>;</li><li>the environment variable <code>JAVA_HOME</code>;</li><li>the file <code>ringjava.cfg</code> next to <code>ring_java.dll</code>: its first line is the folder of a JDK;</li><li>the <code>java</code> program on the <code>PATH</code>.</li></ol>
+<p>If none is found the first Java call stops with a message that says so.</p>
+<h2 id="p-getting-started-2-a-first-program">2. A first program<a class="anchor" href="#p-getting-started-2-a-first-program">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"java.ring"</span>
+
+using {
+	<span class="s">"java.lang"</span>
+}
+
+? <span class="k">new</span> <span class="t">Math</span>().<span class="f">max</span>(<span class="n">3</span>,<span class="n">9</span>)               <span class="c"># 9</span>
+
+oSB = <span class="k">new</span> <span class="t">StringBuilder</span>(<span class="s">"Hello"</span>)
+oSB.<span class="f">append</span>(<span class="s">", Ring!"</span>)
+? oSB.<span class="f">toString</span>()                    <span class="c"># Hello, Ring!</span></code></pre></div>
+<p><code>load "java.ring"</code> loads the extension and the library. <code>using { ... }</code> names the Java packages whose classes the program uses (like <code>import</code> in Java): the Ring classes of the package are loaded. The JVM itself starts at the first call.</p>
+<h2 id="p-getting-started-3-without-using-the-dynamic-api">3. Without <code>using</code>: the dynamic API<a class="anchor" href="#p-getting-started-3-without-using-the-dynamic-api">#</a></h2>
+<p>Every Java class can be used without a generated Ring class:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"java.ring"</span>
+
+oList = jNew(<span class="s">"java.util.ArrayList"</span>,[])
+oList.<span class="f">callMethod</span>(<span class="s">"add"</span>,[<span class="s">"Ring"</span>])
+? jStatic(<span class="s">"java.lang.Math"</span>,<span class="s">"max"</span>,[<span class="n">3</span>,<span class="n">9</span>])
+? jGetStatic(<span class="s">"java.lang.Integer"</span>,<span class="s">"MAX_VALUE"</span>)</code></pre></div>
+<h2 id="p-getting-started-4-where-to-go-next">4. Where to go next<a class="anchor" href="#p-getting-started-4-where-to-go-next">#</a></h2>
+<p><code>samples/UsingJava/introduction</code> has short programs for each area (strings, collections, time, files, callbacks, threads, the dynamic API). Read <a href="#p-concepts">Core concepts</a> and <a href="#p-rules-and-limits">Rules and limits</a> before the first larger program.</p>
+<div class="pager"><a href="#p-index"><small>Previous</small>Overview</a><a class="next" href="#p-concepts"><small>Next</small>Core concepts</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-concepts"><article>
+<h1>Core concepts</h1>
+<h2 id="p-concepts-classes-and-objects">Classes and objects<a class="anchor" href="#p-concepts-classes-and-objects">#</a></h2>
+<p>A Java object stays in Java. Ring holds a <strong>handle</strong> (a number) in a Ring object, and the bridge keeps the Java object in a table. When the last Ring variable that holds the object is gone, the handle is released (see <a href="#p-how-it-works">How it works</a>). <code>oObject.javaRelease()</code> releases it at once.</p>
+<p><code>using { "java.util" }</code> loads the Ring classes of the package. Each Ring class has the name of the Java class (<code>ArrayList</code>) and extends the Ring class of its Java super class. A nested class has the names joined: <code>java.util.Map.Entry</code> is <code>MapEntry</code>. If two packages have a class of the same name, the first one of the manifest keeps the name and the other gets the package in front of it: <code>java.util.List</code> is <code>List</code> and <code>java.awt.List</code> is <code>AwtList</code> (see <code>libraries/javalib/generated/classindex.txt</code> for every name).</p>
+<p>An object that comes back from Java gets the Ring class of its Java class, or of its nearest super class or interface that has one. The package of that class is imported automatically when it was not named in <code>using</code>.</p>
+<h2 id="p-concepts-making-objects">Making objects<a class="anchor" href="#p-concepts-making-objects">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oList  = <span class="k">new</span> <span class="t">ArrayList</span>                <span class="c"># the default object (the constructor without values)</span>
+oSB    = <span class="k">new</span> <span class="t">StringBuilder</span>(<span class="s">"text"</span>)    <span class="c"># the constructor with the smallest number of values (one or more)</span>
+oRect  = <span class="k">new</span> <span class="t">Rectangle</span>(<span class="n">1</span>,<span class="n">2</span>,<span class="n">30</span>,<span class="n">40</span>)
+oFile  = <span class="k">new</span> <span class="t">File</span>(<span class="s">"a.txt"</span>)</code></pre></div>
+<p>Ring runs <code>init()</code> only when the parentheses have values, and it needs the exact number of values. So a Ring class has <strong>one</strong> <code>init</code> that takes the values of the smallest constructor of one or more parameters, and <code>new X</code> without parentheses makes the default object (when the Java class has a constructor without values). <code>new X()</code> with empty parentheses works only for the classes that have no constructor with values (for example <code>Math</code>, <code>Collections</code>). For the other constructors:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oList = <span class="k">new</span> <span class="t">ArrayList</span>
+oList.@<span class="k">New</span>([ <span class="n">100</span> ])                                      <span class="c"># any constructor, the arguments are a list</span>
+oThread = jNew(<span class="s">"java.lang.Thread"</span>,[oRunnable,<span class="s">"worker"</span>])   <span class="c"># the dynamic function</span></code></pre></div>
+<p><code>new Integer</code> (without parentheses), <code>new Math()</code> and <code>new Arrays</code> make <strong>static holders</strong>: an object with no Java object behind it, used to call static methods and read constants.</p>
+<h2 id="p-concepts-methods">Methods<a class="anchor" href="#p-concepts-methods">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>? oSB.<span class="f">length</span>()
+oSB.<span class="f">append</span>(<span class="s">"x"</span>).<span class="f">append</span>(<span class="n">5</span>)             <span class="c"># an answer that is an object can be used at once</span></code></pre></div>
+<p>The values you pass are converted by the type of the parameter (see below). Ring has no overloading and needs the exact number of values, so, as in RingDotNet:</p>
+<ul><li>a Java method name that has <strong>one number of parameters</strong> is one Ring method with these parameters: <code>oM.max(3,9)</code>, <code>oList.get(0)</code> is <code>oList.@get(0)</code>;</li><li>a Java method name that has <strong>several overloads with different numbers of parameters</strong> is <strong>one Ring method with one parameter</strong>, and the value you pass chooses the overload:</li></ul>
+<div class="tablewrap"><table><thead><tr><th>You pass</th><th>What happens</th><th>Example</th></tr></thead><tbody><tr><td><code>NULL</code> (an empty text)</td><td>the version <strong>without parameters</strong></td><td><code>oText.toUpperCase(NULL)</code>, <code>oFuture.@get(NULL)</code>, <code>oMatcher.find(NULL)</code></td></tr><tr><td>a list of <code>:name = value</code> pairs</td><td>the version with these <strong>parameter names</strong> (see below)</td><td><code>oList.add([ :index = 0 , :element = "x" ])</code></td></tr><tr><td>a value</td><td>the version with <strong>one parameter</strong></td><td><code>oText.substring(5)</code>, <code>oRandom.nextInt(1000)</code></td></tr><tr><td>a plain list, when no version takes the list as its one parameter</td><td>the values <strong>in order</strong></td><td><code>oText.substring([5,8])</code>, <code>(new String).format(["%s-%s",["x","y"]])</code></td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>Ring</th><th>Java</th></tr></thead><tbody><tr><td><code>@get(0)</code></td><td>a word that Ring does not accept after a dot (<code>get</code>, <code>put</code>, <code>next</code>, <code>end</code>, <code>new</code>, <code>load</code>, <code>class</code>, <code>import</code>, <code>call</code>...) gets an <code>@</code> at the start</td></tr><tr><td><code>oText.toString()</code></td><td>every object has <code>toString()</code>; the forms with parameters are <code>@toString(x)</code>: <code>(new Integer).@toString(255)</code></td></tr></tbody></table></div>
+<p><code>callMethod("name",[args])</code> of every object calls any version with the values in order: <code>oList.callMethod("add",[0,"x"])</code>. The bridge still picks the real overload from the types of the values. A list that is an item (<code>add(E)</code> takes any object) is passed as the item, so use the names to choose a version of such a method.</p>
+<h2 id="p-concepts-named-values-the-parameters-as-a-list-of-keyvalue-pairs">Named values: the parameters as a list of key/value pairs<a class="anchor" href="#p-concepts-named-values-the-parameters-as-a-list-of-keyvalue-pairs">#</a></h2>
+<p>A list of key/value pairs is the one value of a method that has several overloads, as in RingDotNet. The names are the names of the Java parameters (<code>add(int index, E element)</code>), the order does not matter, and the bridge finds the overload that has these names:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oList.<span class="f">add</span>([ :index = <span class="n">0</span> , :element = <span class="s">"x"</span> ])
+oBig = <span class="k">new</span> <span class="t">ArrayList</span>([ :initialCapacity = <span class="n">50</span> ])       <span class="c"># constructors: init() takes the list as its one value</span>
+oCopy = (<span class="k">new</span> <span class="t">ArrayList</span>).@<span class="k">New</span>([ :<span class="t">c</span> = oList ])          <span class="c"># any other constructor: @New(...)</span>
+jStatic(<span class="s">"java.lang.Math"</span>,<span class="s">"max"</span>,[ [ :a = <span class="n">3</span> , :b = <span class="n">9</span> ] ])   <span class="c"># the dynamic API: the list is the one item of aArgs</span></code></pre></div>
+<p>The constructors: <code>init(...)</code> takes the values of the main constructor (the smallest of one or more parameters), <code>new X</code> without parentheses makes the default object, and <code>@New(NULL)</code>, <code>@New([ :name = value ])</code> or <code>@New([ value1, value2 ])</code> makes the object with any constructor.</p>
+<p>A name that has only one number of parameters (<code>Math.max(a,b)</code>) stays positional. The names of the parameters come from the Java sources (<code>bin/paramnames.txt</code>, made by <code>tools/javatools/DumpParams.java</code> from the <code>src.zip</code> of the JDK) and for your own classes from the classes compiled with <code>javac -parameters</code>. <code>jParamNames("java.util.ArrayList","add")</code> shows the names of every version of a method. A name that matches no version is an error that lists the candidates.</p>
+<h2 id="p-concepts-values">Values<a class="anchor" href="#p-concepts-values">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Ring</th><th>Java parameter</th></tr></thead><tbody><tr><td>a text</td><td><code>String</code>, <code>CharSequence</code>, <code>char</code> (one letter), <code>byte[]</code> (the bytes), an enum (by its name), <code>Object</code></td></tr><tr><td>a whole number</td><td><code>int</code>, <code>long</code>, <code>short</code>, <code>byte</code>, <code>double</code>, <code>float</code>, <code>Integer</code>..., <code>Number</code>, <code>Object</code>, <code>boolean</code> (0 or 1), <code>BigInteger</code>, <code>BigDecimal</code></td></tr><tr><td>a number with a fraction</td><td><code>double</code>, <code>float</code>, <code>Double</code>, <code>Number</code>, <code>Object</code>, <code>BigDecimal</code></td></tr><tr><td>a Java object</td><td>any parameter that accepts it</td></tr><tr><td>a list</td><td>an array of any type (<code>["a","b"]</code> for <code>String[]</code>), <code>List</code>, <code>Collection</code>, <code>Iterable</code>, <code>Set</code>, a varargs parameter</td></tr><tr><td><code>jNull()</code></td><td>any parameter that is not a primitive</td></tr><tr><td><code>jCallback("name")</code></td><td>an interface (a <code>Runnable</code>, a <code>Comparator</code>...), see <a href="#p-callbacks-threads">Callbacks and threads</a></td></tr><tr><td><code>jInt(5)</code>, <code>jLong</code>, <code>jFloat</code>, <code>jChar("a")</code>, <code>jBool</code>...</td><td>exactly that type, when the overload must be chosen by you (<code>list.remove(jInt(0))</code> removes by index)</td></tr></tbody></table></div>
+<p>The bridge compares the values with <strong>every overload that has this number of parameters</strong> and takes the cheapest match (an <code>int</code> parameter for a whole number, a <code>String</code> for a text, then wider types). An error that lists the candidates tells when nothing matches.</p>
+<p>What comes back: <code>String</code> is a Ring text (UTF-8; Java works in UTF-16 and the conversion is automatic), the numbers are Ring numbers, <code>boolean</code> is 1 or 0, a <code>char</code> is a text of one letter, <code>byte[]</code> is a Ring text with the bytes, <code>null</code> is a null object (<code>jIsNull(x)</code>, <code>x.isNull()</code>), anything else is an object. Use <code>oObject.toList()</code> for an array, a collection, an iterable, an iterator or a map (a list of <code>[key, value]</code>).</p>
+<h2 id="p-concepts-static-members">Static members<a class="anchor" href="#p-concepts-static-members">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oMath = <span class="k">new</span> <span class="t">Math</span>
+? oMath.<span class="f">max</span>(<span class="n">3</span>,<span class="n">9</span>)
+? oMath.PI
+? (<span class="k">new</span> <span class="t">Integer</span>).MAX_VALUE
+(<span class="k">new</span> <span class="t">System</span>).out.<span class="f">println</span>(<span class="s">"hello"</span>)</code></pre></div>
+<p>or without Ring classes: <code>jStatic(class, method, [args])</code>, <code>jGetStatic(class, field)</code>, <code>jClass("java.lang.Math")</code>.</p>
+<h2 id="p-concepts-fields">Fields<a class="anchor" href="#p-concepts-fields">#</a></h2>
+<p>A public field is a Ring attribute: <code>oPoint.x</code>, <code>oPoint.x = 10</code>, <code>(new Math).PI</code>. Fields that Java does not allow to change (<code>final</code>) are read only. A field is not generated when its name is also the name of a method of the class (<code>getField</code> / <code>setField</code> read and write any field by its name).</p>
+<h2 id="p-concepts-errors">Errors<a class="anchor" href="#p-concepts-errors">#</a></h2>
+<p>A Java exception is a Ring error: <code>try ... catch ... done</code> and <code>cCatchError</code> have <code>Java Exception: java.lang.NumberFormatException: For input string: "abc"</code> and the first lines of the Java stack. <code>jLastException()</code> is the exception object.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">try</span>
+	? (<span class="k">new</span> <span class="t">Integer</span>).<span class="f">parseInt</span>(<span class="s">"abc"</span>)
+<span class="k">catch</span>
+	? cCatchError
+<span class="k">done</span></code></pre></div>
+<div class="pager"><a href="#p-getting-started"><small>Previous</small>Getting started</a><a class="next" href="#p-rules-and-limits"><small>Next</small>Rules and limits</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-rules-and-limits"><article>
+<h1>Rules and limits</h1><p class="lead">Ring is a small dynamic language and Java is a large static one.</p>
+<p>Ring is a small dynamic language and Java is a large static one. These are the rules that come from the difference. Each has a way around it.</p>
+<h2 id="p-rules-and-limits-ring-needs-the-exact-number-of-values">Ring needs the exact number of values<a class="anchor" href="#p-rules-and-limits-ring-needs-the-exact-number-of-values">#</a></h2>
+<p>Ring has no default values and no overloading: <code>f(1)</code> for <code>func f a,b</code> is an error ("less number of parameters"), and so is <code>f(1,2,3)</code>. So a Ring method has one number of parameters. See <a href="#p-concepts-methods">Core concepts</a>: a Java name with several numbers of parameters is one Ring method with one parameter (<code>NULL</code>, a list of <code>:name = value</code> pairs, a value or a list of values), and <code>callMethod("name",[args])</code> takes any.</p>
+<p><code>new StringBuilder()</code> (empty parentheses) is an error for a class whose <code>init</code> takes values: write <code>new StringBuilder</code> or <code>new StringBuilder("x")</code>.</p>
+<h2 id="p-rules-and-limits-ring-keywords">Ring keywords<a class="anchor" href="#p-rules-and-limits-ring-keywords">#</a></h2>
+<p><code>get</code>, <code>put</code>, <code>next</code>, <code>end</code>, <code>new</code>, <code>load</code>, <code>class</code>, <code>import</code>, <code>call</code>, <code>exit</code>, <code>return</code>, <code>if</code>, <code>for</code>, <code>do</code>, <code>init</code>... cannot follow a dot (<code>to</code>, <code>from</code>, <code>step</code>, <code>in</code>, <code>set</code> can). A Java method or field with one of these names starts with <code>@</code>: <code>oMap.@get("k")</code>, <code>oMap.@put("k",1)</code>, <code>oIterator.@next()</code>. The generator's list is <code>aJavaKeywords</code> in <code>libraries/javalib/globals.ring</code>.</p>
+<h2 id="p-rules-and-limits-ring-is-case-insensitive">Ring is case insensitive<a class="anchor" href="#p-rules-and-limits-ring-is-case-insensitive">#</a></h2>
+<p><code>oList.add</code> and <code>oList.ADD</code> are the same method. Java methods that differ only in case (rare) are one Ring method; the bridge picks the exact name first.</p>
+<h2 id="p-rules-and-limits-static-classes">Static classes<a class="anchor" href="#p-rules-and-limits-static-classes">#</a></h2>
+<p>Ring has no <code>Math.max</code>. Use <code>(new Math).max(3,9)</code>, <code>oMath = new Math</code> or <code>jStatic("java.lang.Math","max",[3,9])</code>. <code>(new String).valueOf(5)</code> needs no parentheses after <code>String</code> because <code>String</code> has constructors with values; <code>new String("abc")</code> makes a Java <code>String</code> object.</p>
+<h2 id="p-rules-and-limits-statements-before-classes-and-functions">Statements before classes and functions<a class="anchor" href="#p-rules-and-limits-statements-before-classes-and-functions">#</a></h2>
+<p>In a Ring file, the code of the program comes first and the <code>func</code> and <code>class</code> definitions after it. A function that Java calls (a callback) is defined at the end of the file.</p>
+<h2 id="p-rules-and-limits-numbers">Numbers<a class="anchor" href="#p-rules-and-limits-numbers">#</a></h2>
+<p>Ring numbers are doubles. A whole number goes to Java as <code>int</code> (or <code>long</code> when it does not fit), a number with a fraction as <code>double</code>. <code>long</code> values above 2^53 lose precision in Ring: use <code>jLong</code> and <code>BigInteger</code> / <code>BigDecimal</code> (<code>jBigInteger("123456789012345678901234567890")</code>) to keep them exact. A <code>long</code> that Java returns is a Ring number (a double).</p>
+<h2 id="p-rules-and-limits-objects">Objects<a class="anchor" href="#p-rules-and-limits-objects">#</a></h2>
+<ul><li>A Ring object that holds a Java object frees it when it is dropped, but the Java garbage collector decides when the memory is reclaimed.</li><li>Objects of <code>String</code>, the boxed numbers (<code>Integer</code>, <code>Long</code>...) and <code>Boolean</code> come back as Ring values, not as objects. <code>new String("x")</code> and <code>jBox("java.lang.Long",5)</code> make the objects.</li><li>An interface cannot be created with <code>new</code>: pass a callback where an interface is expected.</li></ul>
+<h2 id="p-rules-and-limits-threads">Threads<a class="anchor" href="#p-rules-and-limits-threads">#</a></h2>
+<p>Ring runs on one thread. Java threads (a <code>Thread</code>, an executor, a timer, the Swing event thread) can call Ring callbacks only while the Ring program runs <code>jPump()</code>, <code>jSleep()</code>, <code>jJoin()</code> or <code>jWaitUntil()</code>; a callback of another thread that is not served in time (30 seconds, <code>jCallbackTimeout(ms)</code>) gets an error. Blocking Java calls (<code>thread.join()</code>, <code>future.get()</code>, <code>latch.await()</code>) block the Ring program: use the helper that pumps, or poll with <code>isDone()</code>. See <a href="#p-callbacks-threads">Callbacks and threads</a>.</p>
+<h2 id="p-rules-and-limits-one-jvm-for-the-process">One JVM for the process<a class="anchor" href="#p-rules-and-limits-one-jvm-for-the-process">#</a></h2>
+<p>The JVM starts at the first call (or <code>jStart()</code>), cannot be restarted, and the JDK folder and the JVM options (<code>jUseJDK</code>, <code>jOptions</code>) must be set before. A program that starts non-daemon Java threads (a Swing window, an executor that is not shut down) keeps the process alive only if the Ring program waits; when Ring exits, the process exits.</p>
+<h2 id="p-rules-and-limits-jdk-modules">JDK modules<a class="anchor" href="#p-rules-and-limits-jdk-modules">#</a></h2>
+<p>Java 9+ keeps the internals of the JDK private. The public classes of the exported packages work. Deep reflection into JDK internals fails with <code>InaccessibleObjectException</code>; open a package with <code>jOptions(["--add-opens","java.base/java.lang=ALL-UNNAMED"])</code> when you really need it.</p>
+<div class="pager"><a href="#p-concepts"><small>Previous</small>Core concepts</a><a class="next" href="#p-core-api"><small>Next</small>Core API</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-core-api"><article>
+<h1>Core API</h1><p class="lead">Everything below is in libraries/javalib/functions.ring and classes.ring.</p>
+<p>Everything below is in <code>libraries/javalib/functions.ring</code> and <code>classes.ring</code>.</p>
+<h2 id="p-core-api-the-jvm">The JVM<a class="anchor" href="#p-core-api-the-jvm">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Meaning</th></tr></thead><tbody><tr><td><code>jUseJDK(cFolder)</code></td><td>the JDK folder to use (before the first Java call)</td></tr><tr><td><code>jOptions(aOptions)</code></td><td>JVM options, for example <code>["-Xmx1g","-Djava.awt.headless=true"]</code> (before the first Java call)</td></tr><tr><td><code>jStart()</code></td><td>start the JVM now (it starts at the first call)</td></tr><tr><td><code>jStarted()</code></td><td>true when it runs</td></tr><tr><td><code>jInfo()</code></td><td><code>[java home, JVM library, ringjava.jar]</code></td></tr><tr><td><code>jVersion()</code>, <code>jProperty(cName)</code></td><td>the Java version and a system property</td></tr><tr><td><code>jClasspath(cPath)</code></td><td>add a jar, a folder of jars or a folder of classes</td></tr><tr><td><code>jHandles()</code>, <code>jGC()</code></td><td>the number of Java objects that the bridge holds; run the Java garbage collector</td></tr></tbody></table></div>
+<h2 id="p-core-api-packages-and-classes">Packages and classes<a class="anchor" href="#p-core-api-packages-and-classes">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Meaning</th></tr></thead><tbody><tr><td><code>jImport(cPackage)</code></td><td>load the generated classes of a package (what <code>using { }</code> does)</td></tr><tr><td><code>jImportFrom(cFolder,cPackage)</code></td><td>load classes generated for your own jar</td></tr><tr><td><code>jExists(cClass)</code></td><td>true when the class is on the class path</td></tr><tr><td><code>jClass(cClass)</code></td><td>a <code>JavaClass</code>: <code>callStatic(m,[args])</code>, <code>getStatic(f)</code>, <code>setStatic(f,v)</code>, <code>newInstance([args])</code>, <code>describe()</code></td></tr><tr><td><code>jDescribe(cClass)</code>, <code>jSupers(cClass)</code></td><td>the public members and the super types as a list of texts</td></tr></tbody></table></div>
+<h2 id="p-core-api-calling-java-without-generated-classes">Calling Java without generated classes<a class="anchor" href="#p-core-api-calling-java-without-generated-classes">#</a></h2>
+<p>In every call the one item of <code>aArgs</code> can be a list of key/value pairs: <code>jStatic("java.lang.Math","max",[ [ :a = 3 , :b = 9 ] ])</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Meaning</th></tr></thead><tbody><tr><td><code>jNew(cClass,aArgs)</code></td><td>make an object</td></tr><tr><td><code>jStatic(cClass,cMethod,aArgs)</code></td><td>call a static method</td></tr><tr><td><code>jCall(oObject,cMethod,aArgs)</code></td><td>call a method (same as <code>oObject.callMethod(cMethod,aArgs)</code>)</td></tr><tr><td><code>jParamNames(cClass,cMethod)</code></td><td>the names of the parameters of every version of a method, as lines <code>a,b</code></td></tr><tr><td><code>jGetStatic(cClass,cField)</code>, <code>jSetStatic(cClass,cField,xValue)</code></td><td>static fields</td></tr></tbody></table></div>
+<h2 id="p-core-api-values">Values<a class="anchor" href="#p-core-api-values">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Meaning</th></tr></thead><tbody><tr><td><code>jNull()</code>, <code>jIsNull(x)</code></td><td>the null reference, and the test</td></tr><tr><td><code>jInt</code>, <code>jLong</code>, <code>jShort</code>, <code>jByte</code>, <code>jFloat</code>, <code>jDouble</code>, <code>jChar</code>, <code>jBool</code>, <code>jBigInteger</code>, <code>jBigDecimal</code></td><td>a value of exactly that type</td></tr><tr><td><code>jArray(cType,nSizeOrList)</code></td><td>an array: <code>jArray("int",5)</code>, <code>jArray("java.lang.String",["a","b"])</code></td></tr><tr><td><code>jToList(oObject)</code></td><td>the items of an array, collection, iterable, iterator or map as a Ring list</td></tr><tr><td><code>jBox(cClass,xValue)</code></td><td>a value as an object (<code>jBox("java.lang.Long",5)</code>)</td></tr><tr><td><code>jInstanceOf(oObject,cClass)</code></td><td>the <code>instanceof</code> of Java</td></tr><tr><td><code>jLastException()</code></td><td>the Java exception of the last error</td></tr></tbody></table></div>
+<h2 id="p-core-api-callbacks-and-threads">Callbacks and threads<a class="anchor" href="#p-core-api-callbacks-and-threads">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Meaning</th></tr></thead><tbody><tr><td><code>jCallback(cFunctionOrCode)</code></td><td>Ring code that Java runs, to pass where an interface is expected</td></tr><tr><td><code>jCallbackAll(cFunction)</code></td><td>the same, also for the default methods of the interface</td></tr><tr><td><code>jPump(nMillis)</code></td><td>run the callbacks that other Java threads wait for (wait up to <code>nMillis</code> for one)</td></tr><tr><td><code>jSleep(nMillis)</code>, <code>jJoin(oThread)</code>, <code>jWaitUntil(cFunction,nMillis)</code></td><td>waits that serve callbacks</td></tr><tr><td><code>jCallbackTimeout(nMillis)</code></td><td>how long a Java thread waits for the Ring program</td></tr></tbody></table></div>
+<h2 id="p-core-api-methods-of-every-java-object-javaobject">Methods of every Java object (<code>JavaObject</code>)<a class="anchor" href="#p-core-api-methods-of-every-java-object-javaobject">#</a></h2>
+<p><code>isNull()</code>, <code>toString()</code>, <code>javaClassName()</code>, <code>instanceOf(cClass)</code>, <code>equalsTo(oOther)</code>, <code>hashCodeOf()</code>, <code>toList()</code>, <code>callMethod(cMethod,aArgs)</code>, <code>getField(cField)</code>, <code>setField(cField,xValue)</code>, <code>@New(xParameters)</code> (the same as <code>construct</code>), <code>item(n)</code> / <code>setItem(n,x)</code> / <code>arrayLength()</code> (for a Java array; <code>item</code> counts from 1), <code>javaRelease()</code>.</p>
+<p>Generated classes add the methods and the fields of the Java class. <code>toList</code> is not generated: it is always the conversion to a Ring list (the <code>toList()</code> of a Java <code>Stream</code> is <code>oStream.callMethod("toList",[])</code>).</p>
+<div class="pager"><a href="#p-rules-and-limits"><small>Previous</small>Rules and limits</a><a class="next" href="#p-callbacks-threads"><small>Next</small>Callbacks and threads</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-callbacks-threads"><article>
+<h1>Callbacks and threads</h1>
+<h2 id="p-callbacks-threads-ring-code-that-java-runs">Ring code that Java runs<a class="anchor" href="#p-callbacks-threads-ring-code-that-java-runs">#</a></h2>
+<p>Where a Java method wants an interface (<code>Runnable</code>, <code>Comparator</code>, <code>Function</code>, <code>Predicate</code>, <code>ActionListener</code>, your own interface), pass <code>jCallback(...)</code>:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oList.<span class="f">sort</span>(jCallback(<span class="s">"byLength"</span>))
+
+<span class="k">func</span> <span class="f">byLength</span> aArgs
+	<span class="k">return</span> len(aArgs[<span class="n">1</span>]) - len(aArgs[<span class="n">2</span>])</code></pre></div>
+<p><code>jCallback("name")</code> names a Ring function. Java calls it with <strong>one</strong> list: the arguments of the Java method. The value it returns is the Java result (converted to the return type; for a <code>void</code> method it is ignored). The global <code>cJavaMethod</code> has the name of the Java method that was called (an interface with several methods calls the same function, one call for each method).</p>
+<p><code>jCallback</code> with Ring code (not a function name) runs the code with <code>aJavaArgs</code>, <code>cJavaMethod</code> and <code>xJavaResult</code>:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oList.<span class="f">sort</span>(jCallback(<span class="s">"xJavaResult = aJavaArgs[2] - aJavaArgs[1]"</span>))</code></pre></div>
+<p>Objects that Java passes (an <code>ActionEvent</code>...) arrive as Ring objects of their classes. A Ring error in a callback becomes a Java <code>RuntimeException</code> (the message has the text of the Ring error), so it reaches the Ring program as a Java exception. Default methods of the interface (<code>Comparator.reversed</code>) run in Java; use <code>jCallbackAll</code> to route them to the Ring function too.</p>
+<h2 id="p-callbacks-threads-threads">Threads<a class="anchor" href="#p-callbacks-threads-threads">#</a></h2>
+<p>The Ring program runs on one thread and Ring is not thread safe. When Java calls a Ring callback:</p>
+<ul><li><strong>from inside a call of the Ring program</strong> (<code>list.sort(...)</code>, <code>stream.map(...)</code>): it runs at once;</li><li><strong>from another Java thread</strong>: the request waits until the Ring program runs <code>jPump(n)</code> (or <code>jSleep</code>, <code>jJoin</code>, <code>jWaitUntil</code>). The Java thread waits for the result. After <code>jCallbackTimeout</code> (30 seconds) it gets an error.</li></ul>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oThread = <span class="k">new</span> <span class="t">Thread</span>(jCallback(<span class="s">"work"</span>))
+oThread.<span class="f">start</span>()
+jJoin(oThread)                       <span class="c"># not oThread.join(NULL): that blocks the Ring program and the callback could never run</span>
+
+oFuture = oPool.<span class="f">submit</span>(jCallback(<span class="s">"compute"</span>))
+jWaitUntil(<span class="s">"futureDone"</span>,<span class="n">5000</span>)        <span class="c"># a Ring function that returns true when it is done</span>
+? oFuture.@<span class="k">get</span>()</code></pre></div>
+<p>Blocking calls of Java (<code>Thread.join</code>, <code>Future.get</code>, <code>CountDownLatch.await</code>, <code>Thread.sleep</code>) block the Ring program. When no thread needs a callback they are fine; when one does, use the helpers above or poll (<code>isDone()</code>, <code>isAlive()</code>, <code>getCount()</code>).</p>
+<p>Windows and event handlers of Swing run on the event thread of Java (another thread): the Ring program keeps the application alive with a loop that pumps, <code>while oFrame.isVisible() jPump(20) end</code> (the event loop helpers are part of the next step of the project).</p>
+<div class="pager"><a href="#p-core-api"><small>Previous</small>Core API</a><a class="next" href="#p-gui"><small>Next</small>Windows and events</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-gui"><article>
+<h1>Windows, events and dialogs (Swing and AWT)</h1><p class="lead">Swing is in java.desktop, so all its classes are generated: using { "javax.swing" "java.awt" "java.awt.event" } and new JFrame("Title").</p>
+<p>Swing is in <code>java.desktop</code>, so all its classes are generated: <code>using { "javax.swing" "java.awt" "java.awt.event" }</code> and <code>new JFrame("Title")</code>. The samples are in <code>samples/UsingJava/gui/</code>.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"java.ring"</span>
+using { <span class="s">"javax.swing"</span> }
+
+jGui()                                         <span class="c"># the calls of Ring run on the event thread of Swing</span>
+
+oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Hello"</span>)
+oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)             <span class="c"># DISPOSE_ON_CLOSE</span>
+oFrame.<span class="f">setSize</span>([<span class="n">320</span>,<span class="n">160</span>])
+oButton = <span class="k">new</span> <span class="t">JButton</span>(<span class="s">"Click me"</span>)
+oButton.<span class="f">addActionListener</span>(jCallback(<span class="s">"onClick"</span>))
+oFrame.<span class="f">add</span>([oButton,<span class="s">"Center"</span>])
+oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
+
+jMainLoop()                                    <span class="c"># runs the events until the last window is closed</span>
+
+<span class="k">func</span> <span class="f">onClick</span> aArgs
+	jMessage(<span class="s">"Clicked"</span>,<span class="s">"Hello"</span>)</code></pre></div>
+<h2 id="p-gui-the-event-thread">The event thread<a class="anchor" href="#p-gui-the-event-thread">#</a></h2>
+<p>Swing has one thread for everything that touches a window: the event thread (EDT). A Ring program has its own thread. <code>jGui()</code> joins them:</p>
+<ul><li>every call of Ring to Java runs <strong>on the event thread</strong>; the Ring thread waits for the answer and runs the callbacks meanwhile;</li><li>an <strong>event</strong> (a listener that is a Ring function: <code>jCallback("onClick")</code>) is queued for the Ring thread, which runs it in <code>jMainLoop()</code>, <code>jSleep()</code>, <code>jWaitUntil()</code>, <code>jPump()</code> or while it waits for a call;</li><li>a listener without an answer (<code>actionPerformed</code>, <code>mouseClicked</code> ...) does not hold the event thread: the Ring function can call anything, <strong>also modal dialogs</strong> (<code>jMessage</code>, <code>JFileChooser.showOpenDialog</code>, <code>dispose()</code>), and a Swing timer keeps running while the dialog is open;</li><li>a listener with an answer (a comparator, a cell renderer) holds the event thread until the Ring function ends; the calls inside it run at once on the Ring thread.</li></ul>
+<p><code>jGuiMode(false)</code> puts the usual mode back. Without <code>jGui()</code> windows still work, but the events are served only when the program calls <code>jPump()</code> / <code>jSleep()</code> and a modal dialog blocks the program (use <code>jGui()</code>).</p>
+<h2 id="p-gui-functions">Functions<a class="anchor" href="#p-gui-functions">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Meaning</th></tr></thead><tbody><tr><td><code>jGui()</code></td><td>GUI mode, with the system look and feel (call it before the first window)</td></tr><tr><td><code>jMainLoop()</code></td><td>run the events until no window is showing, or until <code>jStopLoop()</code></td></tr><tr><td><code>jStopLoop()</code></td><td>end <code>jMainLoop()</code> (call it from an event function)</td></tr><tr><td><code>jInvokeLater(cFunction)</code></td><td>run a Ring function later on the event thread (<code>SwingUtilities.invokeLater</code>)</td></tr><tr><td><code>jTimer(nMillis,cFunction)</code></td><td>a Swing <code>Timer</code> that calls a Ring function: <code>oTimer.start()</code>, <code>oTimer.stop()</code>, <code>oTimer.setRepeats(0)</code></td></tr><tr><td><code>jMessage(cText,cTitle)</code></td><td>a message box</td></tr><tr><td><code>jConfirm(cText,cTitle)</code></td><td>Yes / No: true for Yes</td></tr><tr><td><code>jInput(cText,cTitle)</code></td><td>a box for a text: the text, or <code>""</code> when cancelled</td></tr><tr><td><code>jColor(r,g,b)</code></td><td>a <code>java.awt.Color</code></td></tr><tr><td><code>jScreenSize()</code></td><td><code>[width, height]</code> of the screen</td></tr><tr><td><code>jAutoClose()</code></td><td>closes the windows after <code>RINGJAVA_AUTOCLOSE</code> milliseconds when that environment variable is set (for the automatic run of the samples)</td></tr></tbody></table></div>
+<h2 id="p-gui-events">Events<a class="anchor" href="#p-gui-events">#</a></h2>
+<p>The event function gets one list: <code>aArgs[1]</code> is the event object (<code>ActionEvent</code>, <code>MouseEvent</code>, <code>ListSelectionEvent</code> ...), and the global <code>cJavaMethod</code> is the name of the listener method (a listener with several methods, such as <code>MouseListener</code> or <code>DocumentListener</code>, calls the same function for all of them: look at <code>cJavaMethod</code>).</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">func</span> <span class="f">onKey</span> aArgs
+	cKey = aArgs[<span class="n">1</span>].<span class="f">getActionCommand</span>()</code></pre></div>
+<h2 id="p-gui-rules-that-matter-for-windows">Rules that matter for windows<a class="anchor" href="#p-gui-rules-that-matter-for-windows">#</a></h2>
+<ul><li><code>new JFrame</code> takes the title: <code>new JFrame("Title")</code>. A constructor with more values is <code>@New</code>: <code>(new GridLayout).@New([4,4,4,4])</code>, <code>(new Font).@New(["Monospaced",1,14])</code>.</li><li>Methods that have a version with one value and a version with two (<code>setSize(Dimension)</code> / <code>setSize(w,h)</code>, <code>add(Component)</code> / <code>add(Component,constraint)</code>) take one parameter: <code>oFrame.setSize([320,160])</code>, <code>oFrame.add([oPanel,"North"])</code>. A method with no value and with values takes <code>NULL</code> for no value: <code>oField.getText(NULL)</code>.</li><li><code>NULL</code> (an empty text) is the null reference for a parameter that is an object: <code>oFrame.setLocationRelativeTo(NULL)</code>.</li><li>Numbers that Java gives back as <code>int</code> are Ring numbers; do not add a number to a text (<code>"x" + nCount</code> is fine, <code>nCount + "x"</code> is an error in Ring): use <code>string(n) + " items"</code>.</li><li>Custom painting needs a Java class that overrides <code>paintComponent</code>, which Ring cannot write. Draw into a <code>BufferedImage</code> with <code>Graphics2D</code> and show it in a <code>JLabel</code> (see <code>06_drawing.ring</code>).</li></ul>
+<h2 id="p-gui-samples">Samples<a class="anchor" href="#p-gui-samples">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Sample</th><th>Shows</th></tr></thead><tbody><tr><td><code>01_hello_window.ring</code></td><td>frame, label, button, a listener</td></tr><tr><td><code>02_form.ring</code></td><td>grid layout, text fields, combo box, check box, message boxes</td></tr><tr><td><code>03_todo_list.ring</code></td><td><code>JList</code> with a model, Enter in a field, <code>JScrollPane</code></td></tr><tr><td><code>04_table.ring</code></td><td><code>JTable</code> with a <code>DefaultTableModel</code> from Ring data, sorting, selection events</td></tr><tr><td><code>05_clock.ring</code></td><td>a timer that updates a label</td></tr><tr><td><code>06_drawing.ring</code></td><td>Java2D into an image</td></tr><tr><td><code>07_dialogs.ring</code></td><td>message, question and input dialogs</td></tr><tr><td><code>08_calculator.ring</code></td><td>one listener for 17 buttons</td></tr><tr><td><code>09_editor.ring</code></td><td>menu bar, text area, file chooser</td></tr><tr><td><code>10_tree.ring</code></td><td><code>JTree</code> with <code>DefaultMutableTreeNode</code></td></tr></tbody></table></div>
+<p><code>.\run_all.ps1</code> runs them all: each window opens and closes after 2.5 seconds.</p>
+<div class="pager"><a href="#p-callbacks-threads"><small>Previous</small>Callbacks and threads</a><a class="next" href="#p-maven"><small>Next</small>Maven packages</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-maven"><article>
+<h1>Maven packages</h1><p class="lead">Most of the Java world is on Maven Central.</p>
+<p>Most of the Java world is on Maven Central. <code>jMaven</code> finds a package and everything it needs, downloads the jars to a cache and adds them to the class path.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"java.ring"</span>
+jMaven(<span class="s">"org.apache.commons:commons-lang3:3.14.0"</span>)
+? jStatic(<span class="s">"org.apache.commons.lang3.StringUtils"</span>,<span class="s">"capitalize"</span>,[<span class="s">"ring"</span>])      <span class="c"># Ring</span></code></pre></div>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Meaning</th></tr></thead><tbody><tr><td><code>jMaven(cCoords)</code></td><td>resolve, download, add to the class path; gives the list of jars (the artifact first)</td></tr><tr><td><code>jMavenClasses(cCoords,aPackages)</code></td><td><code>jMaven</code> and the Ring classes of the packages (all the packages of the jar when the list is empty)</td></tr><tr><td><code>jMavenRepository(cUrl)</code></td><td>another repository (an <code>https://</code> address or a folder); it is tried first</td></tr><tr><td><code>jMavenOnlyMyRepositories()</code></td><td>do not use Maven Central</td></tr><tr><td><code>jMavenCache(cFolder)</code></td><td>where the jars are kept (default <code>~/.ringjava/maven</code>)</td></tr><tr><td><code>jMavenOffline(true)</code></td><td>use the cache only</td></tr><tr><td><code>jMavenVerbose(false)</code></td><td>no message for a download</td></tr><tr><td><code>jGenerateClasses(aJars,aPackages,cFolder)</code></td><td>the Ring classes of the packages of some jars, into a folder (kept when it has <code>classindex.txt</code>)</td></tr></tbody></table></div>
+<p>The coordinates are <code>group:artifact:version</code>; <code>group:artifact</code> gives the latest release (from <code>maven-metadata.xml</code>), <code>group:artifact:version:classifier</code> takes a classifier jar.</p>
+<h2 id="p-maven-what-the-resolver-does">What the resolver does<a class="anchor" href="#p-maven-what-the-resolver-does">#</a></h2>
+<ul><li>reads the POM files: the parent, properties (<code>${...}</code>), <code>dependencyManagement</code>, imported BOMs, profiles that depend on the operating system (the native jars of JavaFX), exclusions;</li><li>uses the scopes <code>compile</code> and <code>runtime</code>; it skips optional dependencies and the test and provided scopes;</li><li>picks the <strong>nearest</strong> declaration of an artifact (as Maven does); a version range such as <code>[1.0,2.0)</code> gives its first version;</li><li>checks the SHA-1 of every jar when the repository has it, and stops with an error when it is different;</li><li>keeps the files in the cache in the layout of a Maven repository, so the second run needs no network.</li></ul>
+<p>Artifacts of the repository that have no jar (a <code>pom</code> package, a BOM) are skipped. <code>jMavenOffline(true)</code> gives an error that names the missing file when the cache does not have it.</p>
+<h2 id="p-maven-ring-classes-of-a-package">Ring classes of a package<a class="anchor" href="#p-maven-ring-classes-of-a-package">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>jMavenClasses(<span class="s">"org.apache.commons:commons-lang3:3.14.0"</span>,[<span class="s">"org.apache.commons.lang3"</span>])
+using { <span class="s">"org.apache.commons.lang3"</span> }
+oUtils = <span class="k">new</span> <span class="t">StringUtils</span>
+? oUtils.<span class="f">center</span>([<span class="s">"Ring"</span>,<span class="n">11</span>,<span class="s">"*"</span>])</code></pre></div>
+<p>The generator runs once in a new JVM and writes the files to <code>&lt;cache&gt;/generated/&lt;group&gt;/&lt;artifact&gt;/&lt;version&gt;/</code>. Without the Ring classes the dynamic API (<code>jNew</code>, <code>jStatic</code>, <code>jCall</code>) works with every class of the jar.</p>
+<h2 id="p-maven-your-own-jars">Your own jars<a class="anchor" href="#p-maven-your-own-jars">#</a></h2>
+<p><code>jClasspath("my.jar")</code> adds a jar or a folder of jars. <code>jGenerateClasses(["my.jar"],["com.mycompany.tools"],"myclasses/")</code> makes the Ring classes.</p>
+<h2 id="p-maven-tests">Tests<a class="anchor" href="#p-maven-tests">#</a></h2>
+<p><code>t12_maven.ring</code> resolves from a repository in a folder (<code>tests/data/mavenrepo</code>: a parent POM, a BOM, a range, an exclusion, an optional and a test dependency, an OS profile, a wrong SHA-1), so it needs no network.</p>
+<div class="pager"><a href="#p-gui"><small>Previous</small>Windows and events</a><a class="next" href="#p-jdbc"><small>Next</small>Databases</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-jdbc"><article>
+<h1>Databases (JDBC)</h1><p class="lead">The whole of java.sql is generated (Connection, PreparedStatement, ResultSet, DatabaseMetaData), and a few functions make the common work short.</p>
+<p>The whole of <code>java.sql</code> is generated (<code>Connection</code>, <code>PreparedStatement</code>, <code>ResultSet</code>, <code>DatabaseMetaData</code>), and a few functions make the common work short. A driver is a jar: <code>jMaven("com.h2database:h2:2.2.224")</code>, <code>"org.xerial:sqlite-jdbc:3.45.1.0"</code>, <code>"org.postgresql:postgresql:42.7.3"</code>, <code>"com.mysql:mysql-connector-j:8.3.0"</code>.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"java.ring"</span>
+jMaven(<span class="s">"com.h2database:h2:2.2.224"</span>)
+oDb = jSqlConnect(<span class="s">"jdbc:h2:mem:demo"</span>)
+jSqlExec(oDb,<span class="s">"create table t(id int, name varchar(40))"</span>,[])
+jSqlExec(oDb,<span class="s">"insert into t values (?,?)"</span>,[<span class="n">1</span>,<span class="s">"Ring"</span>])
+<span class="k">for</span> aRow <span class="k">in</span> jSqlQuery(oDb,<span class="s">"select * from t where id &gt; ?"</span>,[<span class="n">0</span>])
+	? aRow[:name]
+<span class="k">next</span>
+oDb.<span class="f">close</span>()</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Meaning</th></tr></thead><tbody><tr><td><code>jSqlConnect(cUrl)</code>, <code>jSqlConnectAs(cUrl,cUser,cPassword)</code></td><td>a <code>java.sql.Connection</code></td></tr><tr><td><code>jSqlExec(oDb,cSql,aParams)</code></td><td>INSERT, UPDATE, DELETE, CREATE: the number of rows that changed</td></tr><tr><td><code>jSqlQuery(oDb,cSql,aParams)</code></td><td>a SELECT: a list of rows; a row is a list of <code>[name, value]</code> pairs, so <code>aRow[:name]</code> works (names in lower case)</td></tr><tr><td><code>jSqlValue(oDb,cSql,aParams)</code></td><td>the first column of the first row</td></tr><tr><td><code>jSqlScript(oDb,cScript)</code></td><td>several statements separated by <code>;</code></td></tr></tbody></table></div>
+<p><code>aParams</code> are the values of the <code>?</code> marks (integers, doubles, texts, Java objects). A database null is an empty text; numbers are Ring numbers; dates and other types are texts.</p>
+<p><strong>Why not <code>DriverManager.getConnection</code>?</strong> <code>DriverManager</code> only sees the drivers of the class loader of the caller, and the jars that a Ring program adds are loaded later. <code>jSqlConnect</code> finds the driver itself (<code>ServiceLoader</code>) on the class path of the program. The objects of the driver (the connection, the statements) are wrapped in the Ring class of the widest public interface they implement (<code>Connection</code>, <code>ResultSet</code>), so <code>oDb.prepareStatement(...)</code> works. Methods of <code>java.sql</code> follow the usual rules: <code>executeQuery(NULL)</code> for the version without a statement text, <code>@next()</code> for <code>ResultSet.next</code>.</p>
+<p><code>t13_jdbc.ring</code> tests the functions with a driver that has no database (<code>tests/data/fakedb.jar</code>).</p>
+<div class="pager"><a href="#p-maven"><small>Previous</small>Maven packages</a><a class="next" href="#p-javafx"><small>Next</small>JavaFX</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-javafx"><article>
+<h1>JavaFX</h1><p class="lead">JavaFX is not in the JDK.</p>
+<p>JavaFX is not in the JDK. <code>jJavaFX(cVersion)</code> downloads the jars of this computer's platform (<code>javafx-base</code>, <code>javafx-graphics</code>, <code>javafx-controls</code>; <code>jJavaFXModules</code> adds <code>fxml</code>, <code>media</code>, <code>web</code>, <code>swing</code>), starts the toolkit and puts the program in GUI mode, as <code>jGui()</code> does for Swing (see <a href="#p-gui">Windows and events</a>): the calls of Ring run on the JavaFX application thread and the event functions run on the Ring thread in <code>jMainLoop()</code>.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"java.ring"</span>
+jJavaFX(<span class="s">"21.0.2"</span>)
+jJavaFXClasses(<span class="s">"21.0.2"</span>)                 <span class="c"># the Ring classes of javafx.* (made once)</span>
+using { <span class="s">"javafx.stage"</span> <span class="s">"javafx.scene"</span> <span class="s">"javafx.scene.control"</span> <span class="s">"javafx.scene.layout"</span> }
+
+oButton = <span class="k">new</span> <span class="t">Button</span>(<span class="s">"Click me"</span>)
+oButton.<span class="f">setOnAction</span>(jCallback(<span class="s">"onClick"</span>))
+oStage = <span class="k">new</span> <span class="t">Stage</span>
+oStage.<span class="f">setScene</span>((<span class="k">new</span> <span class="t">Scene</span>).@<span class="k">New</span>([ <span class="k">new</span> <span class="t">StackPane</span>(oButton) , <span class="n">320</span> , <span class="n">160</span> ]))
+oStage.<span class="f">show</span>()
+jMainLoop()
+
+<span class="k">func</span> <span class="f">onClick</span> aArgs
+	oButton.<span class="f">setText</span>(<span class="s">"Clicked"</span>)</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Meaning</th></tr></thead><tbody><tr><td><code>jJavaFX(cVersion)</code></td><td>download, class path, toolkit, GUI mode</td></tr><tr><td><code>jJavaFXClasses(cVersion)</code></td><td>the Ring classes of the <code>javafx.*</code> packages</td></tr><tr><td><code>jJavaFXModules(aModules)</code></td><td>the modules to download (before <code>jJavaFX</code>)</td></tr><tr><td><code>jFXRunLater(cFunction)</code></td><td><code>Platform.runLater</code> with a Ring function</td></tr><tr><td><code>jFXMessage(cText)</code></td><td>an <code>Alert</code> message</td></tr></tbody></table></div>
+<p><code>jMainLoop()</code>, <code>jStopLoop()</code> and <code>jAutoClose()</code> work for JavaFX windows too. JavaFX runs from the class path (the "unsupported configuration" warning of the JavaFX launcher does not apply because the toolkit is started with <code>Platform.startup</code>). <code>Platform.setImplicitExit(false)</code> is set so that closing the last window does not stop the toolkit.</p>
+<p>Custom controls and <code>Application</code> subclasses need Java code (Ring cannot subclass a Java class); everything that is built from the existing classes and listeners works.</p>
+<h2 id="p-javafx-notes">Notes<a class="anchor" href="#p-javafx-notes">#</a></h2>
+<ul><li>Plain class names are used (<code>Label</code>, <code>Button</code>); a name that clashes with a JDK class gets a prefix, for example <code>ShapePath</code> (javafx.scene.shape.Path) and <code>BeansObservable</code>.</li><li>Do not mix <code>java.awt</code> / <code>javax.swing</code> classes with <code>javafx.scene.control</code> in one program: <code>jImport</code> raises an error for the clash.</li><li>JavaFX prints a warning "Unsupported JavaFX configuration" because the jars are on the class path, not the module path; it is harmless.</li><li>Events run on the Ring thread and calls made from them go to the JavaFX thread, so <code>oLabel.setText(...)</code> in a handler is safe.</li><li>Set <code>RINGJAVA_AUTOCLOSE=1500</code> to close the windows by themselves (used by the samples and tests).</li></ul>
+<div class="pager"><a href="#p-jdbc"><small>Previous</small>Databases</a><a class="next" href="#p-how-it-works"><small>Next</small>How it works</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-how-it-works"><article>
+<h1>How it works</h1>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>Ring program  -&gt;  javalib (Ring)  -&gt;  ring_java.dll (C)  --JNI--&gt;  ringjava.Bridge (Java)  -&gt;  your Java classes</code></pre></div>
+<p><strong>The C extension</strong> (<code>extensions/ringjava/ring_java.c</code>) loads the JVM library of the JDK at run time (<code>LoadLibrary</code> / <code>dlopen</code> of <code>jvm.dll</code> / <code>libjvm.so</code>, so one build works with any JDK 17+), starts it with <code>JNI_CreateJavaVM</code> (options: the bridge jar on the class path, <code>-Xrs</code>, UTF-8 text), binds <code>ringjava.Bridge.invoke(byte[])</code> and registers the native method <code>Bridge.ringCallback(byte[])</code> that Java uses to run Ring code. A call is one request (a byte array) and one answer. The functions: <code>java_do(op,list)</code> (the fast path: it packs the list, calls, and converts the answer to a Ring value), <code>java_invoke(request)</code> (a request that was packed in Ring), <code>java_guard</code> / <code>java_unguard</code> / <code>java_flush</code> (see below), <code>java_pump</code> and <code>java_callbackrequest</code> / <code>java_callbackresult</code> (callbacks).</p>
+<p><strong>The bridge</strong> (<code>Bridge.java</code>) keeps the handle table, finds the class (<code>Class.forName</code> through a class loader that <code>jClasspath</code> extends), chooses the method or constructor (all public overloads with the number of values, the cheapest conversion wins, varargs last), converts values both ways, makes <code>java.lang.reflect.Proxy</code> objects for callbacks, and turns exceptions into answers.</p>
+<p><strong>javalib</strong> (Ring) has the <code>JavaObject</code> class, the functions of the <a href="#p-core-api">Core API</a> and the generated classes.</p>
+<h2 id="p-how-it-works-wire-format">Wire format<a class="anchor" href="#p-how-it-works-wire-format">#</a></h2>
+<p>A request is a sequence of items <code>tag + decimal length + ":" + data</code>: <code>s</code> text, <code>n</code> whole number, <code>d</code> double (8 bytes), <code>z</code> null, <code>o</code> object (handle), <code>l</code> list (items inside), <code>c</code> callback, <code>x</code> typed value (<code>long:5</code>). The first item is the operation (<code>new</code>, <code>call</code>, <code>scall</code>, <code>get</code>, <code>set</code>, <code>sget</code>, <code>sset</code>, <code>tolist</code>, <code>newarray</code>, <code>box</code>, <code>release</code>, <code>classpath</code>...). The answer is one item; <code>e</code> is an error (<code>class|message|stack</code>).</p>
+<h2 id="p-how-it-works-handles-and-memory">Handles and memory<a class="anchor" href="#p-how-it-works-handles-and-memory">#</a></h2>
+<p>Every object that comes back gets a <strong>handle</strong>. The Ring object keeps a managed C pointer (the <em>guard</em>) with the number: when Ring frees the object, the handle goes in a queue, and the queue (64 handles) is sent to the bridge as one <code>release</code> request at the next call. The free function itself never calls Java (Ring can free objects at any moment).</p>
+<h2 id="p-how-it-works-choosing-the-overload">Choosing the overload<a class="anchor" href="#p-how-it-works-choosing-the-overload">#</a></h2>
+<p>For every public method with the name (the exact spelling first, then ignoring case) and the number of values, each value gets a cost for the type of the parameter (an exact match is 0, a wider type or <code>Object</code> costs more, an enum by name, a Ring list for an array...). The cheapest total wins; a varargs method adds a penalty and is used only when no method matches the number of values. A public method that a hidden class declares (the <code>ArrayList</code> iterator) is found in the public super type that declares it.</p>
+<h2 id="p-how-it-works-gui-mode">GUI mode<a class="anchor" href="#p-how-it-works-gui-mode">#</a></h2>
+<p>With <code>jGui()</code> (<code>java_gui(1)</code>) a call of Ring is sent with <code>Bridge.invokeGui</code>: it runs on the event thread and the answer is a ticket. The C code then loops: it runs the callbacks that the event thread queued (<code>jv_serve</code>) and asks <code>Bridge.await(ticket)</code> until the answer is there. A callback of a listener without an answer (the proxy knows the return type is <code>void</code>) is queued without waiting (a request that starts with <code>!</code>), so the event thread is free for modal dialogs; a callback with an answer waits, and the Ring calls inside it run at once on the Ring thread.</p>
+<div class="pager"><a href="#p-javafx"><small>Previous</small>JavaFX</a><a class="next" href="#p-generator"><small>Next</small>The generator</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-generator"><article>
+<h1>The generator</h1><p class="lead">tools/javatools/GenRing.java makes the Ring classes.</p>
+<p><code>tools/javatools/GenRing.java</code> makes the Ring classes. It is a Java program that uses reflection, so the Ring classes always match the JDK that runs it.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>cd tools/javatools
+java GenRing.java ../../libraries/javalib/generated @javamanifest.txt
+java GenRing.java ../../libraries/javalib/generated com.acme.tools --jar acme.jar          # the classes of a jar
+ring checkgenerated.ring                                                                    # every generated file loads</code></pre></div>
+<p>The manifest has one package for each line, or <code>module &lt;name&gt;</code> for all the exported packages of a JDK module (<code>java.base</code>, <code>java.desktop</code>, <code>java.sql</code> ...). The files: <code>&lt;package&gt;.ring</code> for each package, and <code>classindex.txt</code> (the Java name, the Ring name, the package and the kind of every class).</p>
+<h2 id="p-generator-what-a-generated-class-has">What a generated class has<a class="anchor" href="#p-generator-what-a-generated-class-has">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">Class</span> ArrayList <span class="k">from</span> AbstractList
+
+	cJavaClass = <span class="s">"java.util.ArrayList"</span>
+	...
+	<span class="k">if</span> classname(<span class="k">self</span>) = <span class="s">"arraylist"</span>            <span class="c"># "new ArrayList" (no parentheses) or an object that came from Java</span>
+		...
+	<span class="k">Func</span> <span class="f">init</span> P1                                <span class="c"># the constructor with the smallest number of values (one or more)</span>
+	<span class="k">Func</span> <span class="f">add</span> P1                                 <span class="c"># Java add(E) and add(int,E): a name with several arities has one parameter</span>
+	<span class="k">Func</span> <span class="f">ensureCapacity</span> P1                      <span class="c"># a name with one arity keeps its parameters</span>
+	<span class="k">Func</span> @<span class="f">toString</span> P1                           <span class="c"># toString() is the method of JavaObject; the forms with parameters are @toString</span>
+	<span class="k">Func</span> <span class="f">GetSomeField</span> / SetSomeField            <span class="c"># public fields (attributes)</span></code></pre></div>
+<ul><li>the class extends the Ring class of its nearest public super class of a generated package (else <code>JavaObject</code>);</li><li>a method is written in the class that first has it (the class of the super class has it already when it has the same Ring name and number of parameters); the methods of the interfaces of a class are in the class;</li><li>a method that returns a primitive (a number, a yes/no) returns the Java answer as it is; <code>void</code> methods return the object (so calls can be chained);</li><li>names that Ring reserves get a <code>_</code> at the end;</li><li>two classes with the same name in different packages: the package that comes first in the manifest keeps the name.</li></ul>
+<h2 id="p-generator-numbers">Numbers<a class="anchor" href="#p-generator-numbers">#</a></h2>
+<p>The manifest of this step makes 181 packages and about 4,100 classes (233,000 lines) from 18 modules in about two seconds. More modules (<code>jdk.*</code>) and the classes of Maven packages come with the next steps.</p>
+<div class="pager"><a href="#p-how-it-works"><small>Previous</small>How it works</a><a class="next" href="#p-testing"><small>Next</small>Tests</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-testing"><article>
+<h1>Testing</h1><p class="lead">samples/UsingJava/tests has the automated tests.</p>
+<p><code>samples/UsingJava/tests</code> has the automated tests. A test file is a Ring program that loads <code>testlib.ring</code> and calls <code>jtCheck("name", actual, expected)</code>, <code>jtRaises(code, words)</code> and <code>jtSummary()</code>.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>powershell samples/UsingJava/tests/run.ps1 [-Ring path\to\ring.exe] [-JavaHome C:\PL\Java\jdk-25.0.5.1]
+sh samples/UsingJava/tests/run.sh [path/to/ring]</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th>File</th><th>What it tests</th></tr></thead><tbody><tr><td><code>t01_basics</code></td><td>static methods and fields, <code>StringBuilder</code>, <code>String</code>, Unicode, <code>Random</code></td></tr><tr><td><code>t02_collections</code></td><td><code>ArrayList</code>, <code>HashMap</code>, <code>TreeMap</code>, <code>TreeSet</code>, <code>ArrayDeque</code>, iterators, Ring lists as Java collections</td></tr><tr><td><code>t03_conversions</code></td><td>typed values, arrays, bytes, varargs, enums by name, null, <code>instanceof</code></td></tr><tr><td><code>t04_callbacks</code></td><td><code>Comparator</code>, streams, a thread, the other methods of an interface, errors in a callback, an executor</td></tr><tr><td><code>t05_errors</code></td><td>Java exceptions as Ring errors, the messages, <code>jLastException()</code></td></tr><tr><td><code>t06_time_io</code></td><td><code>java.time</code>, files, readers and writers, regex, <code>BigDecimal</code>, <code>BigInteger</code>, system properties</td></tr><tr><td><code>t07_dynamic</code></td><td><code>jNew</code>, <code>jStatic</code>, <code>jClass</code>, fields, boxing, automatic import</td></tr><tr><td><code>t08_memory</code></td><td>the release of Java objects when Ring drops them</td></tr><tr><td><code>t09_classpath</code></td><td><code>jClasspath</code> with a jar of your own, its interface as a callback, the classes made by the generator for the jar</td></tr><tr><td><code>t10_named</code></td><td>named values, <code>NULL</code>, a list of values, <code>@New</code>, <code>@toString</code></td></tr><tr><td><code>t11_gui</code></td><td>Swing without a display (headless): listeners, events inside calls, models, timers, <code>jInvokeLater</code></td></tr><tr><td><code>t12_maven</code></td><td>the Maven resolver on an offline repository: POM parents, BOMs, profiles, exclusions, ranges, cache</td></tr><tr><td><code>t13_jdbc</code></td><td>JDBC helpers with a fake driver (<code>data/fakedb.jar</code>)</td></tr></tbody></table></div>
+<p>The windows of the samples are checked by <code>samples/UsingJava/gui/run_all.ps1</code> (needs a display; each window closes by itself).</p>
+<p>The generator is checked by <code>tools/javatools/checkgenerated.ring</code>, which loads every generated package.</p>
+<div class="pager"><a href="#p-generator"><small>Previous</small>The generator</a><a class="next" href="#p-roadmap"><small>Next</small>Roadmap</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-roadmap"><article>
+<h1>Roadmap</h1><p class="lead">RingJava is built in steps.</p>
+<p>RingJava is built in steps. Each step ends with tests and a manual that match.</p>
+<h2 id="p-roadmap-step-1-done-the-core">Step 1 (done): the core<a class="anchor" href="#p-roadmap-step-1-done-the-core">#</a></h2>
+<ul><li>The C extension that hosts the JVM, and the Java bridge (reflection, overload matching, conversion of values, callbacks with <code>Proxy</code>, handles, exceptions).</li><li>The Ring library <code>javalib</code>: classes, the dynamic API, <code>using</code>, typed values, arrays, callbacks, <code>jPump</code> / <code>jJoin</code> / <code>jWaitUntil</code> for other threads.</li><li>The generator and the generated Ring classes of 181 packages (18 JDK modules: <code>java.base</code>, <code>java.sql</code>, <code>java.xml</code>, <code>java.desktop</code> ...).</li><li>251 automated checks (after step 3), eight introduction samples, the Markdown manual.</li></ul>
+<h2 id="p-roadmap-step-2-done-gui-and-events">Step 2 (done): GUI and events<a class="anchor" href="#p-roadmap-step-2-done-gui-and-events">#</a></h2>
+<ul><li>GUI mode: the calls of Ring run on the event thread of Swing, the events (listeners that are Ring functions) run on the Ring thread, also while a modal dialog is open (<code>jGui</code>, <code>jMainLoop</code>, <code>jInvokeLater</code>, <code>jTimer</code>, dialogs).</li><li>Ten samples (<code>samples/UsingJava/gui</code>): hello, form, to-do list, table, clock, drawing, dialogs, calculator, editor, tree; <code>t11_gui.ring</code> tests the event mechanism without a display.</li><li><code>NULL</code> is the null reference for object parameters.</li><li>JavaFX comes with step 3 (<code>jJavaFX</code>, see <code>javafx.md</code>).</li></ul>
+<h2 id="p-roadmap-step-3-done-the-java-ecosystem">Step 3 (done): the Java ecosystem<a class="anchor" href="#p-roadmap-step-3-done-the-java-ecosystem">#</a></h2>
+<ul><li>Maven: <code>jMaven("group:artifact:version")</code> resolves and downloads from Maven Central (and local repositories) with the dependencies, adds the jars to the class path, and generates the Ring classes on demand.</li><li><code>wrapjar.ring</code> / the generator for your own jars and packages, with documentation comments.</li><li>JDBC helpers (<code>jSqlConnect</code>, <code>jSqlQuery</code> ...), JavaFX (<code>jJavaFX</code>), and six samples in <code>samples/UsingJava/ecosystem</code> with real packages: H2, Jackson, commons-lang3, jsoup, JavaFX, SQLite.</li></ul>
+<h2 id="p-roadmap-step-4-distribution">Step 4: distribution<a class="anchor" href="#p-roadmap-step-4-distribution">#</a></h2>
+<ul><li><code>setup.ring</code> / <code>makepackage.ring</code> (the zip of the package, <code>ringpm</code>), Linux and macOS builds, ring2exe support (bundling the JDK runtime made by <code>jlink</code>).</li><li><code>ringdoc</code> HTML and PDF manual, the class reference pages made from the generated index.</li></ul>
+<h2 id="p-roadmap-step-5-tutorials-and-applications">Step 5: tutorials and applications<a class="anchor" href="#p-roadmap-step-5-tutorials-and-applications">#</a></h2>
+<ul><li>The chapters of the tutorial (<code>chNN_name.ring</code>), complete applications (a web service with <code>com.sun.net.httpserver</code>, a database tool, a Swing editor, games), more tests against real packages.</li></ul>
+<div class="pager"><a href="#p-testing"><small>Previous</small>Tests</a><span></span></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section></main>
+<script>/* a short code block stays on one page; a long one may be split */
+document.querySelectorAll('.code').forEach(function (c) { if (c.offsetHeight < 480) { c.classList.add('keep'); } });</script></body></html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core API · RingJava</title>
+<meta name="description" content="Everything below is in libraries/javalib/functions.ring and classes.ring.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="concepts.html">Core concepts</a>
+<a href="rules-and-limits.html">Rules and limits</a>
+<h4>Using Java</h4>
+<a href="core-api.html" class="cur">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Inside</h4>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+<a href="roadmap.html">Roadmap</a>
+</nav>
+<main>
+<article>
+<h1>Core API</h1><p class="lead">Everything below is in libraries/javalib/functions.ring and classes.ring.</p>
+<p>Everything below is in <code>libraries/javalib/functions.ring</code> and <code>classes.ring</code>.</p>
+<h2 id="the-jvm">The JVM<a class="anchor" href="#the-jvm">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Meaning</th></tr></thead><tbody><tr><td><code>jUseJDK(cFolder)</code></td><td>the JDK folder to use (before the first Java call)</td></tr><tr><td><code>jOptions(aOptions)</code></td><td>JVM options, for example <code>["-Xmx1g","-Djava.awt.headless=true"]</code> (before the first Java call)</td></tr><tr><td><code>jStart()</code></td><td>start the JVM now (it starts at the first call)</td></tr><tr><td><code>jStarted()</code></td><td>true when it runs</td></tr><tr><td><code>jInfo()</code></td><td><code>[java home, JVM library, ringjava.jar]</code></td></tr><tr><td><code>jVersion()</code>, <code>jProperty(cName)</code></td><td>the Java version and a system property</td></tr><tr><td><code>jClasspath(cPath)</code></td><td>add a jar, a folder of jars or a folder of classes</td></tr><tr><td><code>jHandles()</code>, <code>jGC()</code></td><td>the number of Java objects that the bridge holds; run the Java garbage collector</td></tr></tbody></table></div>
+<h2 id="packages-and-classes">Packages and classes<a class="anchor" href="#packages-and-classes">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Meaning</th></tr></thead><tbody><tr><td><code>jImport(cPackage)</code></td><td>load the generated classes of a package (what <code>using { }</code> does)</td></tr><tr><td><code>jImportFrom(cFolder,cPackage)</code></td><td>load classes generated for your own jar</td></tr><tr><td><code>jExists(cClass)</code></td><td>true when the class is on the class path</td></tr><tr><td><code>jClass(cClass)</code></td><td>a <code>JavaClass</code>: <code>callStatic(m,[args])</code>, <code>getStatic(f)</code>, <code>setStatic(f,v)</code>, <code>newInstance([args])</code>, <code>describe()</code></td></tr><tr><td><code>jDescribe(cClass)</code>, <code>jSupers(cClass)</code></td><td>the public members and the super types as a list of texts</td></tr></tbody></table></div>
+<h2 id="calling-java-without-generated-classes">Calling Java without generated classes<a class="anchor" href="#calling-java-without-generated-classes">#</a></h2>
+<p>In every call the one item of <code>aArgs</code> can be a list of key/value pairs: <code>jStatic("java.lang.Math","max",[ [ :a = 3 , :b = 9 ] ])</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Meaning</th></tr></thead><tbody><tr><td><code>jNew(cClass,aArgs)</code></td><td>make an object</td></tr><tr><td><code>jStatic(cClass,cMethod,aArgs)</code></td><td>call a static method</td></tr><tr><td><code>jCall(oObject,cMethod,aArgs)</code></td><td>call a method (same as <code>oObject.callMethod(cMethod,aArgs)</code>)</td></tr><tr><td><code>jParamNames(cClass,cMethod)</code></td><td>the names of the parameters of every version of a method, as lines <code>a,b</code></td></tr><tr><td><code>jGetStatic(cClass,cField)</code>, <code>jSetStatic(cClass,cField,xValue)</code></td><td>static fields</td></tr></tbody></table></div>
+<h2 id="values">Values<a class="anchor" href="#values">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Meaning</th></tr></thead><tbody><tr><td><code>jNull()</code>, <code>jIsNull(x)</code></td><td>the null reference, and the test</td></tr><tr><td><code>jInt</code>, <code>jLong</code>, <code>jShort</code>, <code>jByte</code>, <code>jFloat</code>, <code>jDouble</code>, <code>jChar</code>, <code>jBool</code>, <code>jBigInteger</code>, <code>jBigDecimal</code></td><td>a value of exactly that type</td></tr><tr><td><code>jArray(cType,nSizeOrList)</code></td><td>an array: <code>jArray("int",5)</code>, <code>jArray("java.lang.String",["a","b"])</code></td></tr><tr><td><code>jToList(oObject)</code></td><td>the items of an array, collection, iterable, iterator or map as a Ring list</td></tr><tr><td><code>jBox(cClass,xValue)</code></td><td>a value as an object (<code>jBox("java.lang.Long",5)</code>)</td></tr><tr><td><code>jInstanceOf(oObject,cClass)</code></td><td>the <code>instanceof</code> of Java</td></tr><tr><td><code>jLastException()</code></td><td>the Java exception of the last error</td></tr></tbody></table></div>
+<h2 id="callbacks-and-threads">Callbacks and threads<a class="anchor" href="#callbacks-and-threads">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Meaning</th></tr></thead><tbody><tr><td><code>jCallback(cFunctionOrCode)</code></td><td>Ring code that Java runs, to pass where an interface is expected</td></tr><tr><td><code>jCallbackAll(cFunction)</code></td><td>the same, also for the default methods of the interface</td></tr><tr><td><code>jPump(nMillis)</code></td><td>run the callbacks that other Java threads wait for (wait up to <code>nMillis</code> for one)</td></tr><tr><td><code>jSleep(nMillis)</code>, <code>jJoin(oThread)</code>, <code>jWaitUntil(cFunction,nMillis)</code></td><td>waits that serve callbacks</td></tr><tr><td><code>jCallbackTimeout(nMillis)</code></td><td>how long a Java thread waits for the Ring program</td></tr></tbody></table></div>
+<h2 id="methods-of-every-java-object-javaobject">Methods of every Java object (<code>JavaObject</code>)<a class="anchor" href="#methods-of-every-java-object-javaobject">#</a></h2>
+<p><code>isNull()</code>, <code>toString()</code>, <code>javaClassName()</code>, <code>instanceOf(cClass)</code>, <code>equalsTo(oOther)</code>, <code>hashCodeOf()</code>, <code>toList()</code>, <code>callMethod(cMethod,aArgs)</code>, <code>getField(cField)</code>, <code>setField(cField,xValue)</code>, <code>@New(xParameters)</code> (the same as <code>construct</code>), <code>item(n)</code> / <code>setItem(n,x)</code> / <code>arrayLength()</code> (for a Java array; <code>item</code> counts from 1), <code>javaRelease()</code>.</p>
+<p>Generated classes add the methods and the fields of the Java class. <code>toList</code> is not generated: it is always the conversion to a Ring list (the <code>toList()</code> of a Java <code>Stream</code> is <code>oStream.callMethod("toList",[])</code>).</p>
+<div class="pager"><a href="rules-and-limits.html"><small>Previous</small>Rules and limits</a><a class="next" href="callbacks-threads.html"><small>Next</small>Callbacks and threads</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

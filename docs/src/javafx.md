@@ -1,7 +1,10 @@
-# JavaFX
+---
+title: JavaFX
+lead: JavaFX is not in the JDK.
+---
 
 JavaFX is not in the JDK. `jJavaFX(cVersion)` downloads the jars of this computer's platform (`javafx-base`, `javafx-graphics`, `javafx-controls`; `jJavaFXModules` adds `fxml`, `media`, `web`, `swing`),
-starts the toolkit and puts the program in GUI mode, as `jGui()` does for Swing (see [Windows and events](gui.md)): the calls of Ring run on the JavaFX application thread and the event functions run on
+starts the toolkit and puts the program in GUI mode, as `jGui()` does for Swing (see [Windows and events](gui.html)): the calls of Ring run on the JavaFX application thread and the event functions run on
 the Ring thread in `jMainLoop()`.
 
 ```ring

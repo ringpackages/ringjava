@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows, events and dialogs (Swing and AWT) · RingJava</title>
+<meta name="description" content="Swing is in java.desktop, so all its classes are generated: using { "javax.swing" "java.awt" "java.awt.event" } and new JFrame("Title").">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="concepts.html">Core concepts</a>
+<a href="rules-and-limits.html">Rules and limits</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html" class="cur">Windows and events</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Inside</h4>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+<a href="roadmap.html">Roadmap</a>
+</nav>
+<main>
+<article>
+<h1>Windows, events and dialogs (Swing and AWT)</h1><p class="lead">Swing is in java.desktop, so all its classes are generated: using { "javax.swing" "java.awt" "java.awt.event" } and new JFrame("Title").</p>
+<p>Swing is in <code>java.desktop</code>, so all its classes are generated: <code>using { "javax.swing" "java.awt" "java.awt.event" }</code> and <code>new JFrame("Title")</code>. The samples are in <code>samples/UsingJava/gui/</code>.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"java.ring"</span>
+using { <span class="s">"javax.swing"</span> }
+
+jGui()                                         <span class="c"># the calls of Ring run on the event thread of Swing</span>
+
+oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Hello"</span>)
+oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)             <span class="c"># DISPOSE_ON_CLOSE</span>
+oFrame.<span class="f">setSize</span>([<span class="n">320</span>,<span class="n">160</span>])
+oButton = <span class="k">new</span> <span class="t">JButton</span>(<span class="s">"Click me"</span>)
+oButton.<span class="f">addActionListener</span>(jCallback(<span class="s">"onClick"</span>))
+oFrame.<span class="f">add</span>([oButton,<span class="s">"Center"</span>])
+oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
+
+jMainLoop()                                    <span class="c"># runs the events until the last window is closed</span>
+
+<span class="k">func</span> <span class="f">onClick</span> aArgs
+	jMessage(<span class="s">"Clicked"</span>,<span class="s">"Hello"</span>)</code></pre></div>
+<h2 id="the-event-thread">The event thread<a class="anchor" href="#the-event-thread">#</a></h2>
+<p>Swing has one thread for everything that touches a window: the event thread (EDT). A Ring program has its own thread. <code>jGui()</code> joins them:</p>
+<ul><li>every call of Ring to Java runs <strong>on the event thread</strong>; the Ring thread waits for the answer and runs the callbacks meanwhile;</li><li>an <strong>event</strong> (a listener that is a Ring function: <code>jCallback("onClick")</code>) is queued for the Ring thread, which runs it in <code>jMainLoop()</code>, <code>jSleep()</code>, <code>jWaitUntil()</code>, <code>jPump()</code> or while it waits for a call;</li><li>a listener without an answer (<code>actionPerformed</code>, <code>mouseClicked</code> ...) does not hold the event thread: the Ring function can call anything, <strong>also modal dialogs</strong> (<code>jMessage</code>, <code>JFileChooser.showOpenDialog</code>, <code>dispose()</code>), and a Swing timer keeps running while the dialog is open;</li><li>a listener with an answer (a comparator, a cell renderer) holds the event thread until the Ring function ends; the calls inside it run at once on the Ring thread.</li></ul>
+<p><code>jGuiMode(false)</code> puts the usual mode back. Without <code>jGui()</code> windows still work, but the events are served only when the program calls <code>jPump()</code> / <code>jSleep()</code> and a modal dialog blocks the program (use <code>jGui()</code>).</p>
+<h2 id="functions">Functions<a class="anchor" href="#functions">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Meaning</th></tr></thead><tbody><tr><td><code>jGui()</code></td><td>GUI mode, with the system look and feel (call it before the first window)</td></tr><tr><td><code>jMainLoop()</code></td><td>run the events until no window is showing, or until <code>jStopLoop()</code></td></tr><tr><td><code>jStopLoop()</code></td><td>end <code>jMainLoop()</code> (call it from an event function)</td></tr><tr><td><code>jInvokeLater(cFunction)</code></td><td>run a Ring function later on the event thread (<code>SwingUtilities.invokeLater</code>)</td></tr><tr><td><code>jTimer(nMillis,cFunction)</code></td><td>a Swing <code>Timer</code> that calls a Ring function: <code>oTimer.start()</code>, <code>oTimer.stop()</code>, <code>oTimer.setRepeats(0)</code></td></tr><tr><td><code>jMessage(cText,cTitle)</code></td><td>a message box</td></tr><tr><td><code>jConfirm(cText,cTitle)</code></td><td>Yes / No: true for Yes</td></tr><tr><td><code>jInput(cText,cTitle)</code></td><td>a box for a text: the text, or <code>""</code> when cancelled</td></tr><tr><td><code>jColor(r,g,b)</code></td><td>a <code>java.awt.Color</code></td></tr><tr><td><code>jScreenSize()</code></td><td><code>[width, height]</code> of the screen</td></tr><tr><td><code>jAutoClose()</code></td><td>closes the windows after <code>RINGJAVA_AUTOCLOSE</code> milliseconds when that environment variable is set (for the automatic run of the samples)</td></tr></tbody></table></div>
+<h2 id="events">Events<a class="anchor" href="#events">#</a></h2>
+<p>The event function gets one list: <code>aArgs[1]</code> is the event object (<code>ActionEvent</code>, <code>MouseEvent</code>, <code>ListSelectionEvent</code> ...), and the global <code>cJavaMethod</code> is the name of the listener method (a listener with several methods, such as <code>MouseListener</code> or <code>DocumentListener</code>, calls the same function for all of them: look at <code>cJavaMethod</code>).</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">func</span> <span class="f">onKey</span> aArgs
+	cKey = aArgs[<span class="n">1</span>].<span class="f">getActionCommand</span>()</code></pre></div>
+<h2 id="rules-that-matter-for-windows">Rules that matter for windows<a class="anchor" href="#rules-that-matter-for-windows">#</a></h2>
+<ul><li><code>new JFrame</code> takes the title: <code>new JFrame("Title")</code>. A constructor with more values is <code>@New</code>: <code>(new GridLayout).@New([4,4,4,4])</code>, <code>(new Font).@New(["Monospaced",1,14])</code>.</li><li>Methods that have a version with one value and a version with two (<code>setSize(Dimension)</code> / <code>setSize(w,h)</code>, <code>add(Component)</code> / <code>add(Component,constraint)</code>) take one parameter: <code>oFrame.setSize([320,160])</code>, <code>oFrame.add([oPanel,"North"])</code>. A method with no value and with values takes <code>NULL</code> for no value: <code>oField.getText(NULL)</code>.</li><li><code>NULL</code> (an empty text) is the null reference for a parameter that is an object: <code>oFrame.setLocationRelativeTo(NULL)</code>.</li><li>Numbers that Java gives back as <code>int</code> are Ring numbers; do not add a number to a text (<code>"x" + nCount</code> is fine, <code>nCount + "x"</code> is an error in Ring): use <code>string(n) + " items"</code>.</li><li>Custom painting needs a Java class that overrides <code>paintComponent</code>, which Ring cannot write. Draw into a <code>BufferedImage</code> with <code>Graphics2D</code> and show it in a <code>JLabel</code> (see <code>06_drawing.ring</code>).</li></ul>
+<h2 id="samples">Samples<a class="anchor" href="#samples">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Sample</th><th>Shows</th></tr></thead><tbody><tr><td><code>01_hello_window.ring</code></td><td>frame, label, button, a listener</td></tr><tr><td><code>02_form.ring</code></td><td>grid layout, text fields, combo box, check box, message boxes</td></tr><tr><td><code>03_todo_list.ring</code></td><td><code>JList</code> with a model, Enter in a field, <code>JScrollPane</code></td></tr><tr><td><code>04_table.ring</code></td><td><code>JTable</code> with a <code>DefaultTableModel</code> from Ring data, sorting, selection events</td></tr><tr><td><code>05_clock.ring</code></td><td>a timer that updates a label</td></tr><tr><td><code>06_drawing.ring</code></td><td>Java2D into an image</td></tr><tr><td><code>07_dialogs.ring</code></td><td>message, question and input dialogs</td></tr><tr><td><code>08_calculator.ring</code></td><td>one listener for 17 buttons</td></tr><tr><td><code>09_editor.ring</code></td><td>menu bar, text area, file chooser</td></tr><tr><td><code>10_tree.ring</code></td><td><code>JTree</code> with <code>DefaultMutableTreeNode</code></td></tr></tbody></table></div>
+<p><code>.\run_all.ps1</code> runs them all: each window opens and closes after 2.5 seconds.</p>
+<div class="pager"><a href="callbacks-threads.html"><small>Previous</small>Callbacks and threads</a><a class="next" href="maven.html"><small>Next</small>Maven packages</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

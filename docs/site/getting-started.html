@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · RingJava</title>
+<meta name="description" content="Use Java classes and methods from Ring programs">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html" class="cur">Getting started</a>
+<a href="concepts.html">Core concepts</a>
+<a href="rules-and-limits.html">Rules and limits</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Inside</h4>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+<a href="roadmap.html">Roadmap</a>
+</nav>
+<main>
+<article>
+<h1>Getting started</h1>
+<h2 id="1-what-you-need">1. What you need<a class="anchor" href="#1-what-you-need">#</a></h2>
+<ul><li>Ring 1.28 or later, 64 bit (the package is tested with Ring 1.29).</li><li>A 64 bit JDK 17 or later. RingJava is tested with JDK 21 and JDK 25.</li></ul>
+<p>RingJava looks for the JDK in this order, and the first folder that has the JVM library (<code>bin/server/jvm.dll</code> on Windows, <code>lib/server/libjvm.so</code> on Linux) wins:</p>
+<ol><li><code>jUseJDK("C:/PL/Java/jdk-25.0.5.1")</code> in the program, before the first Java call;</li><li>the environment variable <code>RINGJAVA_HOME</code>;</li><li>the environment variable <code>JAVA_HOME</code>;</li><li>the file <code>ringjava.cfg</code> next to <code>ring_java.dll</code>: its first line is the folder of a JDK;</li><li>the <code>java</code> program on the <code>PATH</code>.</li></ol>
+<p>If none is found the first Java call stops with a message that says so.</p>
+<h2 id="2-a-first-program">2. A first program<a class="anchor" href="#2-a-first-program">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"java.ring"</span>
+
+using {
+	<span class="s">"java.lang"</span>
+}
+
+? <span class="k">new</span> <span class="t">Math</span>().<span class="f">max</span>(<span class="n">3</span>,<span class="n">9</span>)               <span class="c"># 9</span>
+
+oSB = <span class="k">new</span> <span class="t">StringBuilder</span>(<span class="s">"Hello"</span>)
+oSB.<span class="f">append</span>(<span class="s">", Ring!"</span>)
+? oSB.<span class="f">toString</span>()                    <span class="c"># Hello, Ring!</span></code></pre></div>
+<p><code>load "java.ring"</code> loads the extension and the library. <code>using { ... }</code> names the Java packages whose classes the program uses (like <code>import</code> in Java): the Ring classes of the package are loaded. The JVM itself starts at the first call.</p>
+<h2 id="3-without-using-the-dynamic-api">3. Without <code>using</code>: the dynamic API<a class="anchor" href="#3-without-using-the-dynamic-api">#</a></h2>
+<p>Every Java class can be used without a generated Ring class:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"java.ring"</span>
+
+oList = jNew(<span class="s">"java.util.ArrayList"</span>,[])
+oList.<span class="f">callMethod</span>(<span class="s">"add"</span>,[<span class="s">"Ring"</span>])
+? jStatic(<span class="s">"java.lang.Math"</span>,<span class="s">"max"</span>,[<span class="n">3</span>,<span class="n">9</span>])
+? jGetStatic(<span class="s">"java.lang.Integer"</span>,<span class="s">"MAX_VALUE"</span>)</code></pre></div>
+<h2 id="4-where-to-go-next">4. Where to go next<a class="anchor" href="#4-where-to-go-next">#</a></h2>
+<p><code>samples/UsingJava/introduction</code> has short programs for each area (strings, collections, time, files, callbacks, threads, the dynamic API). Read <a href="concepts.html">Core concepts</a> and <a href="rules-and-limits.html">Rules and limits</a> before the first larger program.</p>
+<div class="pager"><a href="index.html"><small>Previous</small>Overview</a><a class="next" href="concepts.html"><small>Next</small>Core concepts</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

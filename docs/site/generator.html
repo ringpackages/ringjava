@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The generator · RingJava</title>
+<meta name="description" content="tools/javatools/GenRing.java makes the Ring classes.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="concepts.html">Core concepts</a>
+<a href="rules-and-limits.html">Rules and limits</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Inside</h4>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html" class="cur">The generator</a>
+<a href="testing.html">Tests</a>
+<a href="roadmap.html">Roadmap</a>
+</nav>
+<main>
+<article>
+<h1>The generator</h1><p class="lead">tools/javatools/GenRing.java makes the Ring classes.</p>
+<p><code>tools/javatools/GenRing.java</code> makes the Ring classes. It is a Java program that uses reflection, so the Ring classes always match the JDK that runs it.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>cd tools/javatools
+java GenRing.java ../../libraries/javalib/generated @javamanifest.txt
+java GenRing.java ../../libraries/javalib/generated com.acme.tools --jar acme.jar          # the classes of a jar
+ring checkgenerated.ring                                                                    # every generated file loads</code></pre></div>
+<p>The manifest has one package for each line, or <code>module &lt;name&gt;</code> for all the exported packages of a JDK module (<code>java.base</code>, <code>java.desktop</code>, <code>java.sql</code> ...). The files: <code>&lt;package&gt;.ring</code> for each package, and <code>classindex.txt</code> (the Java name, the Ring name, the package and the kind of every class).</p>
+<h2 id="what-a-generated-class-has">What a generated class has<a class="anchor" href="#what-a-generated-class-has">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">Class</span> ArrayList <span class="k">from</span> AbstractList
+
+	cJavaClass = <span class="s">"java.util.ArrayList"</span>
+	...
+	<span class="k">if</span> classname(<span class="k">self</span>) = <span class="s">"arraylist"</span>            <span class="c"># "new ArrayList" (no parentheses) or an object that came from Java</span>
+		...
+	<span class="k">Func</span> <span class="f">init</span> P1                                <span class="c"># the constructor with the smallest number of values (one or more)</span>
+	<span class="k">Func</span> <span class="f">add</span> P1                                 <span class="c"># Java add(E) and add(int,E): a name with several arities has one parameter</span>
+	<span class="k">Func</span> <span class="f">ensureCapacity</span> P1                      <span class="c"># a name with one arity keeps its parameters</span>
+	<span class="k">Func</span> @<span class="f">toString</span> P1                           <span class="c"># toString() is the method of JavaObject; the forms with parameters are @toString</span>
+	<span class="k">Func</span> <span class="f">GetSomeField</span> / SetSomeField            <span class="c"># public fields (attributes)</span></code></pre></div>
+<ul><li>the class extends the Ring class of its nearest public super class of a generated package (else <code>JavaObject</code>);</li><li>a method is written in the class that first has it (the class of the super class has it already when it has the same Ring name and number of parameters); the methods of the interfaces of a class are in the class;</li><li>a method that returns a primitive (a number, a yes/no) returns the Java answer as it is; <code>void</code> methods return the object (so calls can be chained);</li><li>names that Ring reserves get a <code>_</code> at the end;</li><li>two classes with the same name in different packages: the package that comes first in the manifest keeps the name.</li></ul>
+<h2 id="numbers">Numbers<a class="anchor" href="#numbers">#</a></h2>
+<p>The manifest of this step makes 181 packages and about 4,100 classes (233,000 lines) from 18 modules in about two seconds. More modules (<code>jdk.*</code>) and the classes of Maven packages come with the next steps.</p>
+<div class="pager"><a href="how-it-works.html"><small>Previous</small>How it works</a><a class="next" href="testing.html"><small>Next</small>Tests</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

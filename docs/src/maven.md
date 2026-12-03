@@ -1,4 +1,7 @@
-# Maven packages
+---
+title: Maven packages
+lead: Most of the Java world is on Maven Central.
+---
 
 Most of the Java world is on Maven Central. `jMaven` finds a package and everything it needs, downloads the jars to a cache and adds them to the class path.
 

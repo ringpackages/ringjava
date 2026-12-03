@@ -1,4 +1,6 @@
-# Getting started
+---
+title: Getting started
+---
 
 ## 1. What you need
 
@@ -51,4 +53,4 @@ oList.callMethod("add",["Ring"])
 ## 4. Where to go next
 
 `samples/UsingJava/introduction` has short programs for each area (strings, collections, time, files, callbacks, threads, the dynamic API).
-Read [Core concepts](concepts.md) and [Rules and limits](rules-and-limits.md) before the first larger program.
+Read [Core concepts](concepts.html) and [Rules and limits](rules-and-limits.html) before the first larger program.

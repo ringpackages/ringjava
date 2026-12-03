@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core concepts · RingJava</title>
+<meta name="description" content="Use Java classes and methods from Ring programs">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="concepts.html" class="cur">Core concepts</a>
+<a href="rules-and-limits.html">Rules and limits</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Inside</h4>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+<a href="roadmap.html">Roadmap</a>
+</nav>
+<main>
+<article>
+<h1>Core concepts</h1>
+<h2 id="classes-and-objects">Classes and objects<a class="anchor" href="#classes-and-objects">#</a></h2>
+<p>A Java object stays in Java. Ring holds a <strong>handle</strong> (a number) in a Ring object, and the bridge keeps the Java object in a table. When the last Ring variable that holds the object is gone, the handle is released (see <a href="how-it-works.html">How it works</a>). <code>oObject.javaRelease()</code> releases it at once.</p>
+<p><code>using { "java.util" }</code> loads the Ring classes of the package. Each Ring class has the name of the Java class (<code>ArrayList</code>) and extends the Ring class of its Java super class. A nested class has the names joined: <code>java.util.Map.Entry</code> is <code>MapEntry</code>. If two packages have a class of the same name, the first one of the manifest keeps the name and the other gets the package in front of it: <code>java.util.List</code> is <code>List</code> and <code>java.awt.List</code> is <code>AwtList</code> (see <code>libraries/javalib/generated/classindex.txt</code> for every name).</p>
+<p>An object that comes back from Java gets the Ring class of its Java class, or of its nearest super class or interface that has one. The package of that class is imported automatically when it was not named in <code>using</code>.</p>
+<h2 id="making-objects">Making objects<a class="anchor" href="#making-objects">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oList  = <span class="k">new</span> <span class="t">ArrayList</span>                <span class="c"># the default object (the constructor without values)</span>
+oSB    = <span class="k">new</span> <span class="t">StringBuilder</span>(<span class="s">"text"</span>)    <span class="c"># the constructor with the smallest number of values (one or more)</span>
+oRect  = <span class="k">new</span> <span class="t">Rectangle</span>(<span class="n">1</span>,<span class="n">2</span>,<span class="n">30</span>,<span class="n">40</span>)
+oFile  = <span class="k">new</span> <span class="t">File</span>(<span class="s">"a.txt"</span>)</code></pre></div>
+<p>Ring runs <code>init()</code> only when the parentheses have values, and it needs the exact number of values. So a Ring class has <strong>one</strong> <code>init</code> that takes the values of the smallest constructor of one or more parameters, and <code>new X</code> without parentheses makes the default object (when the Java class has a constructor without values). <code>new X()</code> with empty parentheses works only for the classes that have no constructor with values (for example <code>Math</code>, <code>Collections</code>). For the other constructors:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oList = <span class="k">new</span> <span class="t">ArrayList</span>
+oList.@<span class="k">New</span>([ <span class="n">100</span> ])                                      <span class="c"># any constructor, the arguments are a list</span>
+oThread = jNew(<span class="s">"java.lang.Thread"</span>,[oRunnable,<span class="s">"worker"</span>])   <span class="c"># the dynamic function</span></code></pre></div>
+<p><code>new Integer</code> (without parentheses), <code>new Math()</code> and <code>new Arrays</code> make <strong>static holders</strong>: an object with no Java object behind it, used to call static methods and read constants.</p>
+<h2 id="methods">Methods<a class="anchor" href="#methods">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>? oSB.<span class="f">length</span>()
+oSB.<span class="f">append</span>(<span class="s">"x"</span>).<span class="f">append</span>(<span class="n">5</span>)             <span class="c"># an answer that is an object can be used at once</span></code></pre></div>
+<p>The values you pass are converted by the type of the parameter (see below). Ring has no overloading and needs the exact number of values, so, as in RingDotNet:</p>
+<ul><li>a Java method name that has <strong>one number of parameters</strong> is one Ring method with these parameters: <code>oM.max(3,9)</code>, <code>oList.get(0)</code> is <code>oList.@get(0)</code>;</li><li>a Java method name that has <strong>several overloads with different numbers of parameters</strong> is <strong>one Ring method with one parameter</strong>, and the value you pass chooses the overload:</li></ul>
+<div class="tablewrap"><table><thead><tr><th>You pass</th><th>What happens</th><th>Example</th></tr></thead><tbody><tr><td><code>NULL</code> (an empty text)</td><td>the version <strong>without parameters</strong></td><td><code>oText.toUpperCase(NULL)</code>, <code>oFuture.@get(NULL)</code>, <code>oMatcher.find(NULL)</code></td></tr><tr><td>a list of <code>:name = value</code> pairs</td><td>the version with these <strong>parameter names</strong> (see below)</td><td><code>oList.add([ :index = 0 , :element = "x" ])</code></td></tr><tr><td>a value</td><td>the version with <strong>one parameter</strong></td><td><code>oText.substring(5)</code>, <code>oRandom.nextInt(1000)</code></td></tr><tr><td>a plain list, when no version takes the list as its one parameter</td><td>the values <strong>in order</strong></td><td><code>oText.substring([5,8])</code>, <code>(new String).format(["%s-%s",["x","y"]])</code></td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>Ring</th><th>Java</th></tr></thead><tbody><tr><td><code>@get(0)</code></td><td>a word that Ring does not accept after a dot (<code>get</code>, <code>put</code>, <code>next</code>, <code>end</code>, <code>new</code>, <code>load</code>, <code>class</code>, <code>import</code>, <code>call</code>...) gets an <code>@</code> at the start</td></tr><tr><td><code>oText.toString()</code></td><td>every object has <code>toString()</code>; the forms with parameters are <code>@toString(x)</code>: <code>(new Integer).@toString(255)</code></td></tr></tbody></table></div>
+<p><code>callMethod("name",[args])</code> of every object calls any version with the values in order: <code>oList.callMethod("add",[0,"x"])</code>. The bridge still picks the real overload from the types of the values. A list that is an item (<code>add(E)</code> takes any object) is passed as the item, so use the names to choose a version of such a method.</p>
+<h2 id="named-values-the-parameters-as-a-list-of-keyvalue-pairs">Named values: the parameters as a list of key/value pairs<a class="anchor" href="#named-values-the-parameters-as-a-list-of-keyvalue-pairs">#</a></h2>
+<p>A list of key/value pairs is the one value of a method that has several overloads, as in RingDotNet. The names are the names of the Java parameters (<code>add(int index, E element)</code>), the order does not matter, and the bridge finds the overload that has these names:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oList.<span class="f">add</span>([ :index = <span class="n">0</span> , :element = <span class="s">"x"</span> ])
+oBig = <span class="k">new</span> <span class="t">ArrayList</span>([ :initialCapacity = <span class="n">50</span> ])       <span class="c"># constructors: init() takes the list as its one value</span>
+oCopy = (<span class="k">new</span> <span class="t">ArrayList</span>).@<span class="k">New</span>([ :<span class="t">c</span> = oList ])          <span class="c"># any other constructor: @New(...)</span>
+jStatic(<span class="s">"java.lang.Math"</span>,<span class="s">"max"</span>,[ [ :a = <span class="n">3</span> , :b = <span class="n">9</span> ] ])   <span class="c"># the dynamic API: the list is the one item of aArgs</span></code></pre></div>
+<p>The constructors: <code>init(...)</code> takes the values of the main constructor (the smallest of one or more parameters), <code>new X</code> without parentheses makes the default object, and <code>@New(NULL)</code>, <code>@New([ :name = value ])</code> or <code>@New([ value1, value2 ])</code> makes the object with any constructor.</p>
+<p>A name that has only one number of parameters (<code>Math.max(a,b)</code>) stays positional. The names of the parameters come from the Java sources (<code>bin/paramnames.txt</code>, made by <code>tools/javatools/DumpParams.java</code> from the <code>src.zip</code> of the JDK) and for your own classes from the classes compiled with <code>javac -parameters</code>. <code>jParamNames("java.util.ArrayList","add")</code> shows the names of every version of a method. A name that matches no version is an error that lists the candidates.</p>
+<h2 id="values">Values<a class="anchor" href="#values">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Ring</th><th>Java parameter</th></tr></thead><tbody><tr><td>a text</td><td><code>String</code>, <code>CharSequence</code>, <code>char</code> (one letter), <code>byte[]</code> (the bytes), an enum (by its name), <code>Object</code></td></tr><tr><td>a whole number</td><td><code>int</code>, <code>long</code>, <code>short</code>, <code>byte</code>, <code>double</code>, <code>float</code>, <code>Integer</code>..., <code>Number</code>, <code>Object</code>, <code>boolean</code> (0 or 1), <code>BigInteger</code>, <code>BigDecimal</code></td></tr><tr><td>a number with a fraction</td><td><code>double</code>, <code>float</code>, <code>Double</code>, <code>Number</code>, <code>Object</code>, <code>BigDecimal</code></td></tr><tr><td>a Java object</td><td>any parameter that accepts it</td></tr><tr><td>a list</td><td>an array of any type (<code>["a","b"]</code> for <code>String[]</code>), <code>List</code>, <code>Collection</code>, <code>Iterable</code>, <code>Set</code>, a varargs parameter</td></tr><tr><td><code>jNull()</code></td><td>any parameter that is not a primitive</td></tr><tr><td><code>jCallback("name")</code></td><td>an interface (a <code>Runnable</code>, a <code>Comparator</code>...), see <a href="callbacks-threads.html">Callbacks and threads</a></td></tr><tr><td><code>jInt(5)</code>, <code>jLong</code>, <code>jFloat</code>, <code>jChar("a")</code>, <code>jBool</code>...</td><td>exactly that type, when the overload must be chosen by you (<code>list.remove(jInt(0))</code> removes by index)</td></tr></tbody></table></div>
+<p>The bridge compares the values with <strong>every overload that has this number of parameters</strong> and takes the cheapest match (an <code>int</code> parameter for a whole number, a <code>String</code> for a text, then wider types). An error that lists the candidates tells when nothing matches.</p>
+<p>What comes back: <code>String</code> is a Ring text (UTF-8; Java works in UTF-16 and the conversion is automatic), the numbers are Ring numbers, <code>boolean</code> is 1 or 0, a <code>char</code> is a text of one letter, <code>byte[]</code> is a Ring text with the bytes, <code>null</code> is a null object (<code>jIsNull(x)</code>, <code>x.isNull()</code>), anything else is an object. Use <code>oObject.toList()</code> for an array, a collection, an iterable, an iterator or a map (a list of <code>[key, value]</code>).</p>
+<h2 id="static-members">Static members<a class="anchor" href="#static-members">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>oMath = <span class="k">new</span> <span class="t">Math</span>
+? oMath.<span class="f">max</span>(<span class="n">3</span>,<span class="n">9</span>)
+? oMath.PI
+? (<span class="k">new</span> <span class="t">Integer</span>).MAX_VALUE
+(<span class="k">new</span> <span class="t">System</span>).out.<span class="f">println</span>(<span class="s">"hello"</span>)</code></pre></div>
+<p>or without Ring classes: <code>jStatic(class, method, [args])</code>, <code>jGetStatic(class, field)</code>, <code>jClass("java.lang.Math")</code>.</p>
+<h2 id="fields">Fields<a class="anchor" href="#fields">#</a></h2>
+<p>A public field is a Ring attribute: <code>oPoint.x</code>, <code>oPoint.x = 10</code>, <code>(new Math).PI</code>. Fields that Java does not allow to change (<code>final</code>) are read only. A field is not generated when its name is also the name of a method of the class (<code>getField</code> / <code>setField</code> read and write any field by its name).</p>
+<h2 id="errors">Errors<a class="anchor" href="#errors">#</a></h2>
+<p>A Java exception is a Ring error: <code>try ... catch ... done</code> and <code>cCatchError</code> have <code>Java Exception: java.lang.NumberFormatException: For input string: "abc"</code> and the first lines of the Java stack. <code>jLastException()</code> is the exception object.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">try</span>
+	? (<span class="k">new</span> <span class="t">Integer</span>).<span class="f">parseInt</span>(<span class="s">"abc"</span>)
+<span class="k">catch</span>
+	? cCatchError
+<span class="k">done</span></code></pre></div>
+<div class="pager"><a href="getting-started.html"><small>Previous</small>Getting started</a><a class="next" href="rules-and-limits.html"><small>Next</small>Rules and limits</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

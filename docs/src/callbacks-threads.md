@@ -1,4 +1,6 @@
-# Callbacks and threads
+---
+title: Callbacks and threads
+---
 
 ## Ring code that Java runs
 

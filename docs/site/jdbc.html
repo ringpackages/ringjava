@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Databases (JDBC) · RingJava</title>
+<meta name="description" content="The whole of java.sql is generated (Connection, PreparedStatement, ResultSet, DatabaseMetaData), and a few functions make the common work short.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="concepts.html">Core concepts</a>
+<a href="rules-and-limits.html">Rules and limits</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html" class="cur">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Inside</h4>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+<a href="roadmap.html">Roadmap</a>
+</nav>
+<main>
+<article>
+<h1>Databases (JDBC)</h1><p class="lead">The whole of java.sql is generated (Connection, PreparedStatement, ResultSet, DatabaseMetaData), and a few functions make the common work short.</p>
+<p>The whole of <code>java.sql</code> is generated (<code>Connection</code>, <code>PreparedStatement</code>, <code>ResultSet</code>, <code>DatabaseMetaData</code>), and a few functions make the common work short. A driver is a jar: <code>jMaven("com.h2database:h2:2.2.224")</code>, <code>"org.xerial:sqlite-jdbc:3.45.1.0"</code>, <code>"org.postgresql:postgresql:42.7.3"</code>, <code>"com.mysql:mysql-connector-j:8.3.0"</code>.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"java.ring"</span>
+jMaven(<span class="s">"com.h2database:h2:2.2.224"</span>)
+oDb = jSqlConnect(<span class="s">"jdbc:h2:mem:demo"</span>)
+jSqlExec(oDb,<span class="s">"create table t(id int, name varchar(40))"</span>,[])
+jSqlExec(oDb,<span class="s">"insert into t values (?,?)"</span>,[<span class="n">1</span>,<span class="s">"Ring"</span>])
+<span class="k">for</span> aRow <span class="k">in</span> jSqlQuery(oDb,<span class="s">"select * from t where id &gt; ?"</span>,[<span class="n">0</span>])
+	? aRow[:name]
+<span class="k">next</span>
+oDb.<span class="f">close</span>()</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Meaning</th></tr></thead><tbody><tr><td><code>jSqlConnect(cUrl)</code>, <code>jSqlConnectAs(cUrl,cUser,cPassword)</code></td><td>a <code>java.sql.Connection</code></td></tr><tr><td><code>jSqlExec(oDb,cSql,aParams)</code></td><td>INSERT, UPDATE, DELETE, CREATE: the number of rows that changed</td></tr><tr><td><code>jSqlQuery(oDb,cSql,aParams)</code></td><td>a SELECT: a list of rows; a row is a list of <code>[name, value]</code> pairs, so <code>aRow[:name]</code> works (names in lower case)</td></tr><tr><td><code>jSqlValue(oDb,cSql,aParams)</code></td><td>the first column of the first row</td></tr><tr><td><code>jSqlScript(oDb,cScript)</code></td><td>several statements separated by <code>;</code></td></tr></tbody></table></div>
+<p><code>aParams</code> are the values of the <code>?</code> marks (integers, doubles, texts, Java objects). A database null is an empty text; numbers are Ring numbers; dates and other types are texts.</p>
+<p><strong>Why not <code>DriverManager.getConnection</code>?</strong> <code>DriverManager</code> only sees the drivers of the class loader of the caller, and the jars that a Ring program adds are loaded later. <code>jSqlConnect</code> finds the driver itself (<code>ServiceLoader</code>) on the class path of the program. The objects of the driver (the connection, the statements) are wrapped in the Ring class of the widest public interface they implement (<code>Connection</code>, <code>ResultSet</code>), so <code>oDb.prepareStatement(...)</code> works. Methods of <code>java.sql</code> follow the usual rules: <code>executeQuery(NULL)</code> for the version without a statement text, <code>@next()</code> for <code>ResultSet.next</code>.</p>
+<p><code>t13_jdbc.ring</code> tests the functions with a driver that has no database (<code>tests/data/fakedb.jar</code>).</p>
+<div class="pager"><a href="maven.html"><small>Previous</small>Maven packages</a><a class="next" href="javafx.html"><small>Next</small>JavaFX</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

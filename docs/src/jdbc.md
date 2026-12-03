@@ -1,4 +1,7 @@
-# Databases (JDBC)
+---
+title: Databases (JDBC)
+lead: The whole of java.sql is generated (Connection, PreparedStatement, ResultSet, DatabaseMetaData), and a few functions make the common work short.
+---
 
 The whole of `java.sql` is generated (`Connection`, `PreparedStatement`, `ResultSet`, `DatabaseMetaData`), and a few functions make the common work short. A driver is a jar:
 `jMaven("com.h2database:h2:2.2.224")`, `"org.xerial:sqlite-jdbc:3.45.1.0"`, `"org.postgresql:postgresql:42.7.3"`, `"com.mysql:mysql-connector-j:8.3.0"`.

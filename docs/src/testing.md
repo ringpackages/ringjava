@@ -1,4 +1,7 @@
-# Testing
+---
+title: Testing
+lead: samples/UsingJava/tests has the automated tests.
+---
 
 `samples/UsingJava/tests` has the automated tests. A test file is a Ring program that loads `testlib.ring` and calls `jtCheck("name", actual, expected)`, `jtRaises(code, words)` and `jtSummary()`.
 

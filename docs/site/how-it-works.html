@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works · RingJava</title>
+<meta name="description" content="Use Java classes and methods from Ring programs">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="concepts.html">Core concepts</a>
+<a href="rules-and-limits.html">Rules and limits</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Inside</h4>
+<a href="how-it-works.html" class="cur">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+<a href="roadmap.html">Roadmap</a>
+</nav>
+<main>
+<article>
+<h1>How it works</h1>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>Ring program  -&gt;  javalib (Ring)  -&gt;  ring_java.dll (C)  --JNI--&gt;  ringjava.Bridge (Java)  -&gt;  your Java classes</code></pre></div>
+<p><strong>The C extension</strong> (<code>extensions/ringjava/ring_java.c</code>) loads the JVM library of the JDK at run time (<code>LoadLibrary</code> / <code>dlopen</code> of <code>jvm.dll</code> / <code>libjvm.so</code>, so one build works with any JDK 17+), starts it with <code>JNI_CreateJavaVM</code> (options: the bridge jar on the class path, <code>-Xrs</code>, UTF-8 text), binds <code>ringjava.Bridge.invoke(byte[])</code> and registers the native method <code>Bridge.ringCallback(byte[])</code> that Java uses to run Ring code. A call is one request (a byte array) and one answer. The functions: <code>java_do(op,list)</code> (the fast path: it packs the list, calls, and converts the answer to a Ring value), <code>java_invoke(request)</code> (a request that was packed in Ring), <code>java_guard</code> / <code>java_unguard</code> / <code>java_flush</code> (see below), <code>java_pump</code> and <code>java_callbackrequest</code> / <code>java_callbackresult</code> (callbacks).</p>
+<p><strong>The bridge</strong> (<code>Bridge.java</code>) keeps the handle table, finds the class (<code>Class.forName</code> through a class loader that <code>jClasspath</code> extends), chooses the method or constructor (all public overloads with the number of values, the cheapest conversion wins, varargs last), converts values both ways, makes <code>java.lang.reflect.Proxy</code> objects for callbacks, and turns exceptions into answers.</p>
+<p><strong>javalib</strong> (Ring) has the <code>JavaObject</code> class, the functions of the <a href="core-api.html">Core API</a> and the generated classes.</p>
+<h2 id="wire-format">Wire format<a class="anchor" href="#wire-format">#</a></h2>
+<p>A request is a sequence of items <code>tag + decimal length + ":" + data</code>: <code>s</code> text, <code>n</code> whole number, <code>d</code> double (8 bytes), <code>z</code> null, <code>o</code> object (handle), <code>l</code> list (items inside), <code>c</code> callback, <code>x</code> typed value (<code>long:5</code>). The first item is the operation (<code>new</code>, <code>call</code>, <code>scall</code>, <code>get</code>, <code>set</code>, <code>sget</code>, <code>sset</code>, <code>tolist</code>, <code>newarray</code>, <code>box</code>, <code>release</code>, <code>classpath</code>...). The answer is one item; <code>e</code> is an error (<code>class|message|stack</code>).</p>
+<h2 id="handles-and-memory">Handles and memory<a class="anchor" href="#handles-and-memory">#</a></h2>
+<p>Every object that comes back gets a <strong>handle</strong>. The Ring object keeps a managed C pointer (the <em>guard</em>) with the number: when Ring frees the object, the handle goes in a queue, and the queue (64 handles) is sent to the bridge as one <code>release</code> request at the next call. The free function itself never calls Java (Ring can free objects at any moment).</p>
+<h2 id="choosing-the-overload">Choosing the overload<a class="anchor" href="#choosing-the-overload">#</a></h2>
+<p>For every public method with the name (the exact spelling first, then ignoring case) and the number of values, each value gets a cost for the type of the parameter (an exact match is 0, a wider type or <code>Object</code> costs more, an enum by name, a Ring list for an array...). The cheapest total wins; a varargs method adds a penalty and is used only when no method matches the number of values. A public method that a hidden class declares (the <code>ArrayList</code> iterator) is found in the public super type that declares it.</p>
+<h2 id="gui-mode">GUI mode<a class="anchor" href="#gui-mode">#</a></h2>
+<p>With <code>jGui()</code> (<code>java_gui(1)</code>) a call of Ring is sent with <code>Bridge.invokeGui</code>: it runs on the event thread and the answer is a ticket. The C code then loops: it runs the callbacks that the event thread queued (<code>jv_serve</code>) and asks <code>Bridge.await(ticket)</code> until the answer is there. A callback of a listener without an answer (the proxy knows the return type is <code>void</code>) is queued without waiting (a request that starts with <code>!</code>), so the event thread is free for modal dialogs; a callback with an answer waits, and the Ring calls inside it run at once on the Ring thread.</p>
+<div class="pager"><a href="javafx.html"><small>Previous</small>JavaFX</a><a class="next" href="generator.html"><small>Next</small>The generator</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

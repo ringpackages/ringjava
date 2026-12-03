@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rules and limits · RingJava</title>
+<meta name="description" content="Ring is a small dynamic language and Java is a large static one.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="concepts.html">Core concepts</a>
+<a href="rules-and-limits.html" class="cur">Rules and limits</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Inside</h4>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+<a href="roadmap.html">Roadmap</a>
+</nav>
+<main>
+<article>
+<h1>Rules and limits</h1><p class="lead">Ring is a small dynamic language and Java is a large static one.</p>
+<p>Ring is a small dynamic language and Java is a large static one. These are the rules that come from the difference. Each has a way around it.</p>
+<h2 id="ring-needs-the-exact-number-of-values">Ring needs the exact number of values<a class="anchor" href="#ring-needs-the-exact-number-of-values">#</a></h2>
+<p>Ring has no default values and no overloading: <code>f(1)</code> for <code>func f a,b</code> is an error ("less number of parameters"), and so is <code>f(1,2,3)</code>. So a Ring method has one number of parameters. See <a href="concepts.html#methods">Core concepts</a>: a Java name with several numbers of parameters is one Ring method with one parameter (<code>NULL</code>, a list of <code>:name = value</code> pairs, a value or a list of values), and <code>callMethod("name",[args])</code> takes any.</p>
+<p><code>new StringBuilder()</code> (empty parentheses) is an error for a class whose <code>init</code> takes values: write <code>new StringBuilder</code> or <code>new StringBuilder("x")</code>.</p>
+<h2 id="ring-keywords">Ring keywords<a class="anchor" href="#ring-keywords">#</a></h2>
+<p><code>get</code>, <code>put</code>, <code>next</code>, <code>end</code>, <code>new</code>, <code>load</code>, <code>class</code>, <code>import</code>, <code>call</code>, <code>exit</code>, <code>return</code>, <code>if</code>, <code>for</code>, <code>do</code>, <code>init</code>... cannot follow a dot (<code>to</code>, <code>from</code>, <code>step</code>, <code>in</code>, <code>set</code> can). A Java method or field with one of these names starts with <code>@</code>: <code>oMap.@get("k")</code>, <code>oMap.@put("k",1)</code>, <code>oIterator.@next()</code>. The generator's list is <code>aJavaKeywords</code> in <code>libraries/javalib/globals.ring</code>.</p>
+<h2 id="ring-is-case-insensitive">Ring is case insensitive<a class="anchor" href="#ring-is-case-insensitive">#</a></h2>
+<p><code>oList.add</code> and <code>oList.ADD</code> are the same method. Java methods that differ only in case (rare) are one Ring method; the bridge picks the exact name first.</p>
+<h2 id="static-classes">Static classes<a class="anchor" href="#static-classes">#</a></h2>
+<p>Ring has no <code>Math.max</code>. Use <code>(new Math).max(3,9)</code>, <code>oMath = new Math</code> or <code>jStatic("java.lang.Math","max",[3,9])</code>. <code>(new String).valueOf(5)</code> needs no parentheses after <code>String</code> because <code>String</code> has constructors with values; <code>new String("abc")</code> makes a Java <code>String</code> object.</p>
+<h2 id="statements-before-classes-and-functions">Statements before classes and functions<a class="anchor" href="#statements-before-classes-and-functions">#</a></h2>
+<p>In a Ring file, the code of the program comes first and the <code>func</code> and <code>class</code> definitions after it. A function that Java calls (a callback) is defined at the end of the file.</p>
+<h2 id="numbers">Numbers<a class="anchor" href="#numbers">#</a></h2>
+<p>Ring numbers are doubles. A whole number goes to Java as <code>int</code> (or <code>long</code> when it does not fit), a number with a fraction as <code>double</code>. <code>long</code> values above 2^53 lose precision in Ring: use <code>jLong</code> and <code>BigInteger</code> / <code>BigDecimal</code> (<code>jBigInteger("123456789012345678901234567890")</code>) to keep them exact. A <code>long</code> that Java returns is a Ring number (a double).</p>
+<h2 id="objects">Objects<a class="anchor" href="#objects">#</a></h2>
+<ul><li>A Ring object that holds a Java object frees it when it is dropped, but the Java garbage collector decides when the memory is reclaimed.</li><li>Objects of <code>String</code>, the boxed numbers (<code>Integer</code>, <code>Long</code>...) and <code>Boolean</code> come back as Ring values, not as objects. <code>new String("x")</code> and <code>jBox("java.lang.Long",5)</code> make the objects.</li><li>An interface cannot be created with <code>new</code>: pass a callback where an interface is expected.</li></ul>
+<h2 id="threads">Threads<a class="anchor" href="#threads">#</a></h2>
+<p>Ring runs on one thread. Java threads (a <code>Thread</code>, an executor, a timer, the Swing event thread) can call Ring callbacks only while the Ring program runs <code>jPump()</code>, <code>jSleep()</code>, <code>jJoin()</code> or <code>jWaitUntil()</code>; a callback of another thread that is not served in time (30 seconds, <code>jCallbackTimeout(ms)</code>) gets an error. Blocking Java calls (<code>thread.join()</code>, <code>future.get()</code>, <code>latch.await()</code>) block the Ring program: use the helper that pumps, or poll with <code>isDone()</code>. See <a href="callbacks-threads.html">Callbacks and threads</a>.</p>
+<h2 id="one-jvm-for-the-process">One JVM for the process<a class="anchor" href="#one-jvm-for-the-process">#</a></h2>
+<p>The JVM starts at the first call (or <code>jStart()</code>), cannot be restarted, and the JDK folder and the JVM options (<code>jUseJDK</code>, <code>jOptions</code>) must be set before. A program that starts non-daemon Java threads (a Swing window, an executor that is not shut down) keeps the process alive only if the Ring program waits; when Ring exits, the process exits.</p>
+<h2 id="jdk-modules">JDK modules<a class="anchor" href="#jdk-modules">#</a></h2>
+<p>Java 9+ keeps the internals of the JDK private. The public classes of the exported packages work. Deep reflection into JDK internals fails with <code>InaccessibleObjectException</code>; open a package with <code>jOptions(["--add-opens","java.base/java.lang=ALL-UNNAMED"])</code> when you really need it.</p>
+<div class="pager"><a href="concepts.html"><small>Previous</small>Core concepts</a><a class="next" href="core-api.html"><small>Next</small>Core API</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

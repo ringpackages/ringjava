@@ -1,4 +1,7 @@
-# The generator
+---
+title: The generator
+lead: tools/javatools/GenRing.java makes the Ring classes.
+---
 
 `tools/javatools/GenRing.java` makes the Ring classes. It is a Java program that uses reflection, so the Ring classes always match the JDK that runs it.
 

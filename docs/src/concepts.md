@@ -1,9 +1,11 @@
-# Core concepts
+---
+title: Core concepts
+---
 
 ## Classes and objects
 
 A Java object stays in Java. Ring holds a **handle** (a number) in a Ring object, and the bridge keeps the Java object in a table. When the last Ring
-variable that holds the object is gone, the handle is released (see [How it works](how-it-works.md)). `oObject.javaRelease()` releases it at once.
+variable that holds the object is gone, the handle is released (see [How it works](how-it-works.html)). `oObject.javaRelease()` releases it at once.
 
 `using { "java.util" }` loads the Ring classes of the package. Each Ring class has the name of the Java class (`ArrayList`) and extends the
 Ring class of its Java super class. A nested class has the names joined: `java.util.Map.Entry` is `MapEntry`. If two packages have a class of the same
@@ -92,7 +94,7 @@ made by `tools/javatools/DumpParams.java` from the `src.zip` of the JDK) and for
 | a Java object | any parameter that accepts it |
 | a list | an array of any type (`["a","b"]` for `String[]`), `List`, `Collection`, `Iterable`, `Set`, a varargs parameter |
 | `jNull()` | any parameter that is not a primitive |
-| `jCallback("name")` | an interface (a `Runnable`, a `Comparator`...), see [Callbacks and threads](callbacks-threads.md) |
+| `jCallback("name")` | an interface (a `Runnable`, a `Comparator`...), see [Callbacks and threads](callbacks-threads.html) |
 | `jInt(5)`, `jLong`, `jFloat`, `jChar("a")`, `jBool`... | exactly that type, when the overload must be chosen by you (`list.remove(jInt(0))` removes by index) |
 
 The bridge compares the values with **every overload that has this number of parameters** and takes the cheapest match (an `int` parameter for a whole

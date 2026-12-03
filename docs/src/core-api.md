@@ -1,4 +1,7 @@
-# Core API
+---
+title: Core API
+lead: Everything below is in libraries/javalib/functions.ring and classes.ring.
+---
 
 Everything below is in `libraries/javalib/functions.ring` and `classes.ring`.
 

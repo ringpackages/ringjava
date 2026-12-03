@@ -1,4 +1,7 @@
-# Windows, events and dialogs (Swing and AWT)
+---
+title: Windows, events and dialogs (Swing and AWT)
+lead: Swing is in java.desktop, so all its classes are generated: using { "javax.swing" "java.awt" "java.awt.event" } and new JFrame("Title").
+---
 
 Swing is in `java.desktop`, so all its classes are generated: `using { "javax.swing" "java.awt" "java.awt.event" }` and `new JFrame("Title")`.
 The samples are in `samples/UsingJava/gui/`.

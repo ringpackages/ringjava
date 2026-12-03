@@ -1,4 +1,6 @@
-# How it works
+---
+title: How it works
+---
 
 ```
 Ring program  ->  javalib (Ring)  ->  ring_java.dll (C)  --JNI-->  ringjava.Bridge (Java)  ->  your Java classes
@@ -14,7 +16,7 @@ and registers the native method `Bridge.ringCallback(byte[])` that Java uses to 
 constructor (all public overloads with the number of values, the cheapest conversion wins, varargs last), converts values both ways, makes `java.lang.reflect.Proxy`
 objects for callbacks, and turns exceptions into answers.
 
-**javalib** (Ring) has the `JavaObject` class, the functions of the [Core API](core-api.md) and the generated classes.
+**javalib** (Ring) has the `JavaObject` class, the functions of the [Core API](core-api.html) and the generated classes.
 
 ## Wire format
 

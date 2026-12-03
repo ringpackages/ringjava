@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaFX · RingJava</title>
+<meta name="description" content="JavaFX is not in the JDK.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="concepts.html">Core concepts</a>
+<a href="rules-and-limits.html">Rules and limits</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html" class="cur">JavaFX</a>
+<h4>Inside</h4>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+<a href="roadmap.html">Roadmap</a>
+</nav>
+<main>
+<article>
+<h1>JavaFX</h1><p class="lead">JavaFX is not in the JDK.</p>
+<p>JavaFX is not in the JDK. <code>jJavaFX(cVersion)</code> downloads the jars of this computer's platform (<code>javafx-base</code>, <code>javafx-graphics</code>, <code>javafx-controls</code>; <code>jJavaFXModules</code> adds <code>fxml</code>, <code>media</code>, <code>web</code>, <code>swing</code>), starts the toolkit and puts the program in GUI mode, as <code>jGui()</code> does for Swing (see <a href="gui.html">Windows and events</a>): the calls of Ring run on the JavaFX application thread and the event functions run on the Ring thread in <code>jMainLoop()</code>.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"java.ring"</span>
+jJavaFX(<span class="s">"21.0.2"</span>)
+jJavaFXClasses(<span class="s">"21.0.2"</span>)                 <span class="c"># the Ring classes of javafx.* (made once)</span>
+using { <span class="s">"javafx.stage"</span> <span class="s">"javafx.scene"</span> <span class="s">"javafx.scene.control"</span> <span class="s">"javafx.scene.layout"</span> }
+
+oButton = <span class="k">new</span> <span class="t">Button</span>(<span class="s">"Click me"</span>)
+oButton.<span class="f">setOnAction</span>(jCallback(<span class="s">"onClick"</span>))
+oStage = <span class="k">new</span> <span class="t">Stage</span>
+oStage.<span class="f">setScene</span>((<span class="k">new</span> <span class="t">Scene</span>).@<span class="k">New</span>([ <span class="k">new</span> <span class="t">StackPane</span>(oButton) , <span class="n">320</span> , <span class="n">160</span> ]))
+oStage.<span class="f">show</span>()
+jMainLoop()
+
+<span class="k">func</span> <span class="f">onClick</span> aArgs
+	oButton.<span class="f">setText</span>(<span class="s">"Clicked"</span>)</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Meaning</th></tr></thead><tbody><tr><td><code>jJavaFX(cVersion)</code></td><td>download, class path, toolkit, GUI mode</td></tr><tr><td><code>jJavaFXClasses(cVersion)</code></td><td>the Ring classes of the <code>javafx.*</code> packages</td></tr><tr><td><code>jJavaFXModules(aModules)</code></td><td>the modules to download (before <code>jJavaFX</code>)</td></tr><tr><td><code>jFXRunLater(cFunction)</code></td><td><code>Platform.runLater</code> with a Ring function</td></tr><tr><td><code>jFXMessage(cText)</code></td><td>an <code>Alert</code> message</td></tr></tbody></table></div>
+<p><code>jMainLoop()</code>, <code>jStopLoop()</code> and <code>jAutoClose()</code> work for JavaFX windows too. JavaFX runs from the class path (the "unsupported configuration" warning of the JavaFX launcher does not apply because the toolkit is started with <code>Platform.startup</code>). <code>Platform.setImplicitExit(false)</code> is set so that closing the last window does not stop the toolkit.</p>
+<p>Custom controls and <code>Application</code> subclasses need Java code (Ring cannot subclass a Java class); everything that is built from the existing classes and listeners works.</p>
+<h2 id="notes">Notes<a class="anchor" href="#notes">#</a></h2>
+<ul><li>Plain class names are used (<code>Label</code>, <code>Button</code>); a name that clashes with a JDK class gets a prefix, for example <code>ShapePath</code> (javafx.scene.shape.Path) and <code>BeansObservable</code>.</li><li>Do not mix <code>java.awt</code> / <code>javax.swing</code> classes with <code>javafx.scene.control</code> in one program: <code>jImport</code> raises an error for the clash.</li><li>JavaFX prints a warning "Unsupported JavaFX configuration" because the jars are on the class path, not the module path; it is harmless.</li><li>Events run on the Ring thread and calls made from them go to the JavaFX thread, so <code>oLabel.setText(...)</code> in a handler is safe.</li><li>Set <code>RINGJAVA_AUTOCLOSE=1500</code> to close the windows by themselves (used by the samples and tests).</li></ul>
+<div class="pager"><a href="jdbc.html"><small>Previous</small>Databases</a><a class="next" href="how-it-works.html"><small>Next</small>How it works</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

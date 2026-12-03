@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap · RingJava</title>
+<meta name="description" content="RingJava is built in steps.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="concepts.html">Core concepts</a>
+<a href="rules-and-limits.html">Rules and limits</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Inside</h4>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+<a href="roadmap.html" class="cur">Roadmap</a>
+</nav>
+<main>
+<article>
+<h1>Roadmap</h1><p class="lead">RingJava is built in steps.</p>
+<p>RingJava is built in steps. Each step ends with tests and a manual that match.</p>
+<h2 id="step-1-done-the-core">Step 1 (done): the core<a class="anchor" href="#step-1-done-the-core">#</a></h2>
+<ul><li>The C extension that hosts the JVM, and the Java bridge (reflection, overload matching, conversion of values, callbacks with <code>Proxy</code>, handles, exceptions).</li><li>The Ring library <code>javalib</code>: classes, the dynamic API, <code>using</code>, typed values, arrays, callbacks, <code>jPump</code> / <code>jJoin</code> / <code>jWaitUntil</code> for other threads.</li><li>The generator and the generated Ring classes of 181 packages (18 JDK modules: <code>java.base</code>, <code>java.sql</code>, <code>java.xml</code>, <code>java.desktop</code> ...).</li><li>251 automated checks (after step 3), eight introduction samples, the Markdown manual.</li></ul>
+<h2 id="step-2-done-gui-and-events">Step 2 (done): GUI and events<a class="anchor" href="#step-2-done-gui-and-events">#</a></h2>
+<ul><li>GUI mode: the calls of Ring run on the event thread of Swing, the events (listeners that are Ring functions) run on the Ring thread, also while a modal dialog is open (<code>jGui</code>, <code>jMainLoop</code>, <code>jInvokeLater</code>, <code>jTimer</code>, dialogs).</li><li>Ten samples (<code>samples/UsingJava/gui</code>): hello, form, to-do list, table, clock, drawing, dialogs, calculator, editor, tree; <code>t11_gui.ring</code> tests the event mechanism without a display.</li><li><code>NULL</code> is the null reference for object parameters.</li><li>JavaFX comes with step 3 (<code>jJavaFX</code>, see <code>javafx.md</code>).</li></ul>
+<h2 id="step-3-done-the-java-ecosystem">Step 3 (done): the Java ecosystem<a class="anchor" href="#step-3-done-the-java-ecosystem">#</a></h2>
+<ul><li>Maven: <code>jMaven("group:artifact:version")</code> resolves and downloads from Maven Central (and local repositories) with the dependencies, adds the jars to the class path, and generates the Ring classes on demand.</li><li><code>wrapjar.ring</code> / the generator for your own jars and packages, with documentation comments.</li><li>JDBC helpers (<code>jSqlConnect</code>, <code>jSqlQuery</code> ...), JavaFX (<code>jJavaFX</code>), and six samples in <code>samples/UsingJava/ecosystem</code> with real packages: H2, Jackson, commons-lang3, jsoup, JavaFX, SQLite.</li></ul>
+<h2 id="step-4-distribution">Step 4: distribution<a class="anchor" href="#step-4-distribution">#</a></h2>
+<ul><li><code>setup.ring</code> / <code>makepackage.ring</code> (the zip of the package, <code>ringpm</code>), Linux and macOS builds, ring2exe support (bundling the JDK runtime made by <code>jlink</code>).</li><li><code>ringdoc</code> HTML and PDF manual, the class reference pages made from the generated index.</li></ul>
+<h2 id="step-5-tutorials-and-applications">Step 5: tutorials and applications<a class="anchor" href="#step-5-tutorials-and-applications">#</a></h2>
+<ul><li>The chapters of the tutorial (<code>chNN_name.ring</code>), complete applications (a web service with <code>com.sun.net.httpserver</code>, a database tool, a Swing editor, games), more tests against real packages.</li></ul>
+<div class="pager"><a href="testing.html"><small>Previous</small>Tests</a><span></span></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>
