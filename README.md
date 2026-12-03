@@ -5,8 +5,18 @@ The package hosts the Java virtual machine (JVM) inside the Ring process (JNI in
 The Java class library (java.base, java.sql, java.xml, java.desktop with AWT and Swing, java.net.http, java.logging ...), and any jar of
 your own or from the Java ecosystem, can be used from Ring with the same simple syntax.
 
-> Status: the core bridge, the generated Ring classes of the JDK, Swing and AWT windows with events, Maven packages, JDBC, JavaFX,
-> 21 tutorials, 12 applications, 367 tests and the manual (HTML site and PDF, made with ringdoc).
+## Install
+
+```
+ringpm install ringjava from ringpackages
+```
+
+You need Ring 1.28 or later (tested with 1.29) and a JDK 17 or later (tested with JDK 21 and 25). 
+
+RingJava finds the JDK in this order:
+`jUseJDK(cFolder)` in the program, the `RINGJAVA_HOME` environment variable, the folder `jre` next to the library, the `JAVA_HOME` environment variable, the file `bin/ringjava.cfg` (its first line is the folder of
+a JDK), the `java` on the `PATH`.
+
 
 ## Example
 
@@ -54,33 +64,7 @@ func byLength aArgs
 | `docs/src` | the manual in Markdown |
 | `docs` | `docproject.ring` and the built manual in `docs/site` (`index.html`, `pdf/RingJava-documentation.pdf`); rebuild with `cd docs; ringdoc build; ringdoc pdf` |
 
-## Install and run
-
-You need Ring 1.28 or later (tested with 1.29) and a JDK 17 or later (tested with JDK 21 and 25). RingJava finds the JDK in this order:
-`jUseJDK(cFolder)` in the program, the `RINGJAVA_HOME` environment variable, the folder `jre` next to the library, the `JAVA_HOME` environment variable, the file `bin/ringjava.cfg` (its first line is the folder of
-a JDK), the `java` on the `PATH`.
-
-`ringpm install ringjava from ringpackages` installs the package (see [docs/src/distribution.md](docs/src/distribution.md) for Linux and macOS,
-the Java runtime of its own and `ring2exe -java`).
-
-See [Building.md](Building.md) for the steps to build the extension and to regenerate the classes, and
-[docs/src/getting-started.md](docs/src/getting-started.md) for a first program.
-
-## Samples
-
-Every sample starts with `load "java.ring"`, so the package must be installed in the Ring folder (`ringpm install ringjava from ringpackages`, or extract
-`extensions/ringjava.zip` into it as `setup.ring` does). The tests in `samples/UsingJava/tests` load the library of the clone by a relative path, so they run without installing.
-
-## Tests
-
-```
-powershell samples/UsingJava/tests/run.ps1          # Windows
-sh samples/UsingJava/tests/run.sh                   # Linux and macOS
-```
-
-It prints `367 checks passed, 0 failed` (nineteen test files: basics, collections, conversions, callbacks and threads, errors, time and files,
-the dynamic API, memory, jars and the class path, named values, GUI events, Maven, JDBC, the global objects of java.lang, the bundle tool, every tutorial and application, objects that are several interfaces).
 
 ## License
 
-The RingJava package is released under the MIT License.
+MIT License.
