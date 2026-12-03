@@ -99,6 +99,17 @@ oCanvas.color("#00ff00")
 oCanvas.line(0,0,39,0)
 jtCheck("a line",oCanvas.pixel(20,0),65280)
 
+# a picture file: loaded, then drawn scaled
+oSource = new JCanvas(2,2)
+oSource.clear("#ff0000")
+oSource.save("t21_picture.png")
+oPicture = oCanvas.loadImage("t21_picture.png")
+oCanvas.clear("white")
+oCanvas.drawImage(oPicture,10,10,8,8)
+jtCheck("drawImage draws the picture scaled",oCanvas.pixel(17,17),16711680)
+jtCheck("drawImage stays inside the rectangle",oCanvas.pixel(19,19),16777215)
+remove("t21_picture.png")
+
 # pixels in bulk: a text of 3 bytes for each pixel (bytes above 127 too), one call
 oPix = new JCanvas(4,2)
 cRgb = char(255) + char(0) + char(128) + char(1) + char(2) + char(3) + char(200) + char(201) + char(202) + char(0) + char(0) + char(0)

@@ -89,6 +89,7 @@ Wherever a colour is wanted you can give a Java `Color`, `[r,g,b]`, `[r,g,b,a]`,
 | `setPixel(x, y, red, green, blue)` | one pixel (parts 0 to 255): a call into Java for each pixel, about 30 microseconds |
 | `setPixels(x, y, w, h, rgb)` | a rectangle of pixels from one text of 3 bytes for each pixel, row after row, in **one call** (see below) |
 | `getPixels(x, y, w, h)` | a rectangle of pixels as the same kind of text |
+| `loadImage(file)`, `drawImage(picture, x, y, width, height)` | load a picture file (png, jpg, gif, bmp) once, then draw it scaled to a rectangle |
 | `update()` | show what has been drawn |
 | `save(file)` | save the picture; the extension is the format (`png`, `jpg`, `bmp`, `gif`) |
 | `onPress(h)`, `onRelease(h)`, `onMove(h)`, `onDrag(h)` | mouse handlers: a Ring function `func name nX, nY` with the position in the picture |

@@ -481,6 +481,15 @@ class JCanvas
 	func getPixels  nX, nY, nW, nH
 		return jStatic("ringjava.Pixels","get",[cv_oImage,nX,nY,nW,nH])
 
+	# Load a picture file (png, jpg, gif, bmp) to draw with drawImage: oPicture = oCanvas.loadImage("wall.jpg")
+	func loadImage  cFile
+		return jStatic("javax.imageio.ImageIO","read",[jNew("java.io.File",[cFile])])
+
+	# Draw a loaded picture, scaled to the rectangle: oCanvas.drawImage(oPicture,x,y,width,height)
+	func drawImage  oPicture, nX, nY, nW, nH
+		cv_oGraphics.drawImage([oPicture,nX,nY,nW,nH,NULL])
+		return self
+
 	# Show what has been drawn
 	func update
 		cv_oLabel.repaint()

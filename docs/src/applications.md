@@ -33,7 +33,7 @@ Every application has its own folder: for example `cd samples/UsingJava/applicat
 | Sudoku | a grid of text fields, a key listener for each, a backtracking solver |
 | FifteenPuzzle | sliding tiles on a grid of buttons, a shuffle that is always solvable |
 | LightsOut | buttons that change a neighbourhood, painted button colours |
-| Sokoban | levels as text, pushing boxes, squares drawn on `JCanvas` |
+| Sokoban | levels as text, pushing boxes, squares drawn on `JCanvas` from picture files (`loadImage`, `drawImage`) |
 | Hangman | a gallows drawn on `JCanvas`, a keyboard of buttons |
 | Calendar | a month grid and date facts from `java.time` |
 | Calculator | buttons and the keyboard (key events), a number display |

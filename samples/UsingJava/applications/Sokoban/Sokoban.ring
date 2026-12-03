@@ -34,6 +34,7 @@ aMap = []		# list of strings
 nPlayerColumn = 0
 nPlayerRow = 0
 nMoves = 0
+aImages = []		# [tile, picture] for every kind of square: loaded once
 
 oCanvas = new JCanvas(8 * C_CELL,9 * C_CELL)
 oInfo = new JLabel("")
@@ -57,6 +58,7 @@ oFrame.setVisible(true)
 oCanvas.component().setFocusable(true)
 oCanvas.component().addKeyListener("onKey")
 oCanvas.component().requestFocus()
+loadImages()
 loadLevel(1)
 jAutoClose()
 jMainLoop()
@@ -168,38 +170,24 @@ func onKey aArgs
 	draw()
 
 func square nColumn, nRow, cTile
-	nX = (nColumn - 1) * C_CELL
-	nY = (nRow - 1) * C_CELL
-	if cTile = "#"
-		oCanvas.color(jColor(120,80,60))
-		oCanvas.fillRect(nX,nY,C_CELL,C_CELL)
-		oCanvas.color(jColor(90,55,40))
-		oCanvas.rect(nX,nY,C_CELL - 1,C_CELL - 1)
-		return
+	oCanvas.drawImage(imageOf(cTile),(nColumn - 1) * C_CELL,(nRow - 1) * C_CELL,C_CELL,C_CELL)
+
+# the pictures are in the folder images next to the program
+func loadImages
+	cFolder = ""
+	if len(sysargv) > 1
+		cFolder = jFolderOf(sysargv[2])
 	ok
-	oCanvas.color(jColor(60,60,60))
-	oCanvas.fillRect(nX,nY,C_CELL,C_CELL)
-	if isTarget(cTile)
-		oCanvas.color(jColor(230,200,40))
-		oCanvas.fillOval(nX + 12,nY + 12,10,10)
-	ok
-	if isBox(cTile)
-		if cTile = "*"
-			oCanvas.color(jColor(90,180,90))
-		else
-			oCanvas.color(jColor(200,140,60))
-		ok
-		oCanvas.fillRect(nX + 4,nY + 4,C_CELL - 8,C_CELL - 8)
-		oCanvas.color(jColor(110,70,30))
-		oCanvas.rect(nX + 4,nY + 4,C_CELL - 9,C_CELL - 9)
-	ok
-	if cTile = "@" or cTile = "+"
-		oCanvas.color(jColor(80,140,230))
-		oCanvas.fillOval(nX + 6,nY + 6,C_CELL - 12,C_CELL - 12)
-	ok
+	aImages = []
+	for aTile in [[" ","empty"],["#","wall"],["@","player"],["+","player"],[".","door"],["$","box"],["*","boxondoor"]]
+		aImages + [aTile[1],oCanvas.loadImage(cFolder + "images/" + aTile[2] + ".jpg")]
+	next
+
+func imageOf cTile
+	return aImages[find(aImages,cTile,1)][2]
 
 func draw
-	oCanvas.clear(jColor(34,34,34))
+	oCanvas.clear("#222222")
 	for nRow = 1 to len(aMap)
 		for nColumn = 1 to len(aMap[nRow])
 			square(nColumn,nRow,aMap[nRow][nColumn])

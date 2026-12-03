@@ -4402,6 +4402,7 @@ aMap = []		<span class="c"># list of strings</span>
 nPlayerColumn = <span class="n">0</span>
 nPlayerRow = <span class="n">0</span>
 nMoves = <span class="n">0</span>
+aImages = []		<span class="c"># [tile, picture] for every kind of square: loaded once</span>
 
 oCanvas = <span class="k">new</span> <span class="t">JCanvas</span>(<span class="n">8</span> * C_CELL,<span class="n">9</span> * C_CELL)
 oInfo = <span class="k">new</span> <span class="t">JLabel</span>(<span class="s">""</span>)
@@ -4425,6 +4426,7 @@ oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
 oCanvas.<span class="f">component</span>().<span class="f">setFocusable</span>(<span class="k">true</span>)
 oCanvas.<span class="f">component</span>().<span class="f">addKeyListener</span>(<span class="s">"onKey"</span>)
 oCanvas.<span class="f">component</span>().<span class="f">requestFocus</span>()
+loadImages()
 loadLevel(<span class="n">1</span>)
 jAutoClose()
 jMainLoop()
@@ -4536,38 +4538,24 @@ jMainLoop()
 	draw()
 
 <span class="k">func</span> <span class="f">square</span> nColumn, nRow, cTile
-	nX = (nColumn - <span class="n">1</span>) * C_CELL
-	nY = (nRow - <span class="n">1</span>) * C_CELL
-	<span class="k">if</span> cTile = <span class="s">"#"</span>
-		oCanvas.<span class="f">color</span>(jColor(<span class="n">120</span>,<span class="n">80</span>,<span class="n">60</span>))
-		oCanvas.<span class="f">fillRect</span>(nX,nY,C_CELL,C_CELL)
-		oCanvas.<span class="f">color</span>(jColor(<span class="n">90</span>,<span class="n">55</span>,<span class="n">40</span>))
-		oCanvas.<span class="f">rect</span>(nX,nY,C_CELL - <span class="n">1</span>,C_CELL - <span class="n">1</span>)
-		<span class="k">return</span>
+	oCanvas.<span class="f">drawImage</span>(imageOf(cTile),(nColumn - <span class="n">1</span>) * C_CELL,(nRow - <span class="n">1</span>) * C_CELL,C_CELL,C_CELL)
+
+<span class="c"># the pictures are in the folder images next to the program</span>
+<span class="k">func</span> <span class="f">loadImages</span>
+	cFolder = <span class="s">""</span>
+	<span class="k">if</span> len(sysargv) &gt; <span class="n">1</span>
+		cFolder = jFolderOf(sysargv[<span class="n">2</span>])
 	<span class="k">ok</span>
-	oCanvas.<span class="f">color</span>(jColor(<span class="n">60</span>,<span class="n">60</span>,<span class="n">60</span>))
-	oCanvas.<span class="f">fillRect</span>(nX,nY,C_CELL,C_CELL)
-	<span class="k">if</span> isTarget(cTile)
-		oCanvas.<span class="f">color</span>(jColor(<span class="n">230</span>,<span class="n">200</span>,<span class="n">40</span>))
-		oCanvas.<span class="f">fillOval</span>(nX + <span class="n">12</span>,nY + <span class="n">12</span>,<span class="n">10</span>,<span class="n">10</span>)
-	<span class="k">ok</span>
-	<span class="k">if</span> isBox(cTile)
-		<span class="k">if</span> cTile = <span class="s">"*"</span>
-			oCanvas.<span class="f">color</span>(jColor(<span class="n">90</span>,<span class="n">180</span>,<span class="n">90</span>))
-		<span class="k">else</span>
-			oCanvas.<span class="f">color</span>(jColor(<span class="n">200</span>,<span class="n">140</span>,<span class="n">60</span>))
-		<span class="k">ok</span>
-		oCanvas.<span class="f">fillRect</span>(nX + <span class="n">4</span>,nY + <span class="n">4</span>,C_CELL - <span class="n">8</span>,C_CELL - <span class="n">8</span>)
-		oCanvas.<span class="f">color</span>(jColor(<span class="n">110</span>,<span class="n">70</span>,<span class="n">30</span>))
-		oCanvas.<span class="f">rect</span>(nX + <span class="n">4</span>,nY + <span class="n">4</span>,C_CELL - <span class="n">9</span>,C_CELL - <span class="n">9</span>)
-	<span class="k">ok</span>
-	<span class="k">if</span> cTile = <span class="s">"@"</span> <span class="k">or</span> cTile = <span class="s">"+"</span>
-		oCanvas.<span class="f">color</span>(jColor(<span class="n">80</span>,<span class="n">140</span>,<span class="n">230</span>))
-		oCanvas.<span class="f">fillOval</span>(nX + <span class="n">6</span>,nY + <span class="n">6</span>,C_CELL - <span class="n">12</span>,C_CELL - <span class="n">12</span>)
-	<span class="k">ok</span>
+	aImages = []
+	<span class="k">for</span> aTile <span class="k">in</span> [[<span class="s">" "</span>,<span class="s">"empty"</span>],[<span class="s">"#"</span>,<span class="s">"wall"</span>],[<span class="s">"@"</span>,<span class="s">"player"</span>],[<span class="s">"+"</span>,<span class="s">"player"</span>],[<span class="s">"."</span>,<span class="s">"door"</span>],[<span class="s">"$"</span>,<span class="s">"box"</span>],[<span class="s">"*"</span>,<span class="s">"boxondoor"</span>]]
+		aImages + [aTile[<span class="n">1</span>],oCanvas.<span class="f">loadImage</span>(cFolder + <span class="s">"images/"</span> + aTile[<span class="n">2</span>] + <span class="s">".jpg"</span>)]
+	<span class="k">next</span>
+
+<span class="k">func</span> <span class="f">imageOf</span> cTile
+	<span class="k">return</span> aImages[find(aImages,cTile,<span class="n">1</span>)][<span class="n">2</span>]
 
 <span class="k">func</span> <span class="f">draw</span>
-	oCanvas.<span class="f">clear</span>(jColor(<span class="n">34</span>,<span class="n">34</span>,<span class="n">34</span>))
+	oCanvas.<span class="f">clear</span>(<span class="s">"#222222"</span>)
 	<span class="k">for</span> nRow = <span class="n">1</span> <span class="k">to</span> len(aMap)
 		<span class="k">for</span> nColumn = <span class="n">1</span> <span class="k">to</span> len(aMap[nRow])
 			square(nColumn,nRow,aMap[nRow][nColumn])
