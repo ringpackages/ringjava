@@ -18,6 +18,7 @@
 		maven.ring        Maven packages: jMaven, jMavenClasses, jMavenRepository ...
 		jdbc.ring         databases: jSqlConnect, jSqlQuery, jSqlExec
 		javafx.ring       JavaFX: jJavaFX
+		statics.ring      the global objects System, Math, Integer, String ... for static methods and constants
 		classes.ring      JavaObject (the reference to a Java object), JavaClass, JavaTyped, JavaCallback
 		using.ring        using { } (imports packages)
 		generated/        the Ring classes of the Java packages (made by tools/javatools/GenRing.java: do not edit them)
@@ -38,6 +39,9 @@ load "using.ring"
 
 # Keep only the folder (with a trailing "/") of the path above
 cJavaLibFolder = jFolderOf(cJavaLibFolder)
+
+# The global objects of the classes of java.lang: System.currentTimeMillis(), Math.max(3,9), Integer.MAX_VALUE (see statics.ring)
+load "statics.ring"
 
 # using { "java.util" "java.io" } imports packages (see using.ring)
 using = new UsingClass

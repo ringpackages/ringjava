@@ -46,6 +46,6 @@ jtCheck("a list is the values in order",(new String("abcdef")).substring([1,3]),
 jtCheck("@New by names",(new ArrayList).@New([ :initialCapacity = 5 ]).size(),0)
 jtCheck("@New by values",(new StringBuilder).@New(["xyz"]).toString(),"xyz")
 jtCheck("@New(NULL)",(new StringBuilder("q")).@New(NULL).length(),0)
-jtCheck("@toString",(new Integer).@toString(255),"255")
+jtCheck("@toString",Integer.@toString(255),"255")
 
 jtSummary()

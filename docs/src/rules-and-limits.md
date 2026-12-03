@@ -24,8 +24,9 @@ one of these names starts with `@`: `oMap.@get("k")`, `oMap.@put("k",1)`, `oIter
 
 ## Static classes
 
-Ring has no `Math.max`. Use `(new Math).max(3,9)`, `oMath = new Math` or `jStatic("java.lang.Math","max",[3,9])`. `(new String).valueOf(5)` needs no parentheses after `String`
-because `String` has constructors with values; `new String("abc")` makes a Java `String` object.
+Ring has no static calls on a class name, so RingJava makes objects of the classes. The classes of `java.lang` are ready as global objects:
+`Math.max(3,9)`, `System.currentTimeMillis()`, `Integer.parseInt("12")`, `String.valueOf(5)`. For another class make the object yourself
+(`Arrays = new Arrays`, `oMath = new Math`) or use `jStatic("java.util.Arrays","sort",[aItems])`. `new String("abc")` makes a Java `String` object.
 
 ## Statements before classes and functions
 

@@ -32,4 +32,3 @@ oList.add("Java")
 | [How it works](how-it-works.html) | the three layers and the wire format |
 | [The generator](generator.html) | `GenRing.java`: the Ring classes of the JDK and of your jars |
 | [Testing](testing.html) | the automated tests |
-| [Roadmap](roadmap.html) | the steps of the project |

@@ -40,7 +40,6 @@
 <a href="how-it-works.html">How it works</a>
 <a href="generator.html">The generator</a>
 <a href="testing.html">Tests</a>
-<a href="roadmap.html">Roadmap</a>
 </nav>
 <main>
 <article>
@@ -54,7 +53,7 @@
 <h2 id="ring-is-case-insensitive">Ring is case insensitive<a class="anchor" href="#ring-is-case-insensitive">#</a></h2>
 <p><code>oList.add</code> and <code>oList.ADD</code> are the same method. Java methods that differ only in case (rare) are one Ring method; the bridge picks the exact name first.</p>
 <h2 id="static-classes">Static classes<a class="anchor" href="#static-classes">#</a></h2>
-<p>Ring has no <code>Math.max</code>. Use <code>(new Math).max(3,9)</code>, <code>oMath = new Math</code> or <code>jStatic("java.lang.Math","max",[3,9])</code>. <code>(new String).valueOf(5)</code> needs no parentheses after <code>String</code> because <code>String</code> has constructors with values; <code>new String("abc")</code> makes a Java <code>String</code> object.</p>
+<p>Ring has no static calls on a class name, so RingJava makes objects of the classes. The classes of <code>java.lang</code> are ready as global objects: <code>Math.max(3,9)</code>, <code>System.currentTimeMillis()</code>, <code>Integer.parseInt("12")</code>, <code>String.valueOf(5)</code>. For another class make the object yourself (<code>Arrays = new Arrays</code>, <code>oMath = new Math</code>) or use <code>jStatic("java.util.Arrays","sort",[aItems])</code>. <code>new String("abc")</code> makes a Java <code>String</code> object.</p>
 <h2 id="statements-before-classes-and-functions">Statements before classes and functions<a class="anchor" href="#statements-before-classes-and-functions">#</a></h2>
 <p>In a Ring file, the code of the program comes first and the <code>func</code> and <code>class</code> definitions after it. A function that Java calls (a callback) is defined at the end of the file.</p>
 <h2 id="numbers">Numbers<a class="anchor" href="#numbers">#</a></h2>

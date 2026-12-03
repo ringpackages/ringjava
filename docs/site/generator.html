@@ -40,7 +40,6 @@
 <a href="how-it-works.html">How it works</a>
 <a href="generator.html" class="cur">The generator</a>
 <a href="testing.html">Tests</a>
-<a href="roadmap.html">Roadmap</a>
 </nav>
 <main>
 <article>
@@ -65,7 +64,7 @@ ring checkgenerated.ring                                                        
 	<span class="k">Func</span> <span class="f">GetSomeField</span> / SetSomeField            <span class="c"># public fields (attributes)</span></code></pre></div>
 <ul><li>the class extends the Ring class of its nearest public super class of a generated package (else <code>JavaObject</code>);</li><li>a method is written in the class that first has it (the class of the super class has it already when it has the same Ring name and number of parameters); the methods of the interfaces of a class are in the class;</li><li>a method that returns a primitive (a number, a yes/no) returns the Java answer as it is; <code>void</code> methods return the object (so calls can be chained);</li><li>names that Ring reserves get a <code>_</code> at the end;</li><li>two classes with the same name in different packages: the package that comes first in the manifest keeps the name.</li></ul>
 <h2 id="numbers">Numbers<a class="anchor" href="#numbers">#</a></h2>
-<p>The manifest of this step makes 181 packages and about 4,100 classes (233,000 lines) from 18 modules in about two seconds. More modules (<code>jdk.*</code>) and the classes of Maven packages come with the next steps.</p>
+<p>The manifest of this step makes 181 packages and about 4,100 classes (233,000 lines) from 18 modules in about two seconds. More modules (<code>jdk.*</code>) can be added to the manifest, and the classes of Maven packages are made by <code>jMavenClasses</code>.</p>
 <div class="pager"><a href="how-it-works.html"><small>Previous</small>How it works</a><a class="next" href="testing.html"><small>Next</small>Tests</a></div>
 <footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
 </article>

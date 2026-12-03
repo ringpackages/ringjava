@@ -5,8 +5,8 @@ using {
 }
 
 # a Java exception is a Ring error
-jtRaises('(new Integer).parseInt("abc")',"NumberFormatException")
-jtRaises('(new Integer).parseInt("abc")','For input string: "abc"')
+jtRaises('Integer.parseInt("abc")',"NumberFormatException")
+jtRaises('Integer.parseInt("abc")','For input string: "abc"')
 oList = new ArrayList
 jtRaises('oList.@get(5)',"IndexOutOfBoundsException")
 jtRaises('(new Objects).requireNonNull(jNull())',"NullPointerException")
@@ -20,7 +20,7 @@ jtRaises('jStatic("java.lang.Math","max",["a","b"])',"No overload")
 
 # the exception object
 try
-	(new Integer).parseInt("x")
+	Integer.parseInt("x")
 catch
 	oEx = jLastException()
 	jtCheck("last exception class",oEx.javaClassName(),"java.lang.NumberFormatException")
@@ -28,7 +28,7 @@ catch
 done
 
 # try/catch continues the program, the JVM stays healthy
-jtCheck("after errors",(new Math).max(1,2),2)
+jtCheck("after errors",Math.max(1,2),2)
 
 # a null object
 oNull = jNull()

@@ -38,6 +38,12 @@ oThread = jNew("java.lang.Thread",[oRunnable,"worker"])   # the dynamic function
 `new Integer` (without parentheses), `new Math()` and `new Arrays` make **static holders**: an object with no Java object behind it, used to
 call static methods and read constants.
 
+The classes of `java.lang` that are used this way are ready as **global objects**, so you write `System.currentTimeMillis()`, `Math.max(3,9)`,
+`Integer.MAX_VALUE`, `String.join("-",oList)` or `Thread.sleep(100)` without `new`: `System`, `Math`, `StrictMath`, `Integer`, `Long`, `Double`,
+`Float`, `Short`, `Byte`, `Boolean`, `Character`, `String`, `Thread` and `Runtime` (made in `libraries/javalib/statics.ring`). They are Ring variables, so Ring's own
+`system("dir")` and `string(5)` still work, and `new String("abc")` still makes a Java string. For the classes of other packages make the holder yourself:
+`Arrays = new Arrays`, then `Arrays.sort(aItems)`.
+
 ## Methods
 
 ```ring
@@ -55,12 +61,12 @@ The values you pass are converted by the type of the parameter (see below). Ring
 | `NULL` (an empty text) | the version **without parameters** | `oText.toUpperCase(NULL)`, `oFuture.@get(NULL)`, `oMatcher.find(NULL)` |
 | a list of `:name = value` pairs | the version with these **parameter names** (see below) | `oList.add([ :index = 0 , :element = "x" ])` |
 | a value | the version with **one parameter** | `oText.substring(5)`, `oRandom.nextInt(1000)` |
-| a plain list, when no version takes the list as its one parameter | the values **in order** | `oText.substring([5,8])`, `(new String).format(["%s-%s",["x","y"]])` |
+| a plain list, when no version takes the list as its one parameter | the values **in order** | `oText.substring([5,8])`, `String.format(["%s-%s",["x","y"]])` |
 
 | Ring | Java |
 | --- | --- |
 | `@get(0)` | a word that Ring does not accept after a dot (`get`, `put`, `next`, `end`, `new`, `load`, `class`, `import`, `call`...) gets an `@` at the start |
-| `oText.toString()` | every object has `toString()`; the forms with parameters are `@toString(x)`: `(new Integer).@toString(255)` |
+| `oText.toString()` | every object has `toString()`; the forms with parameters are `@toString(x)`: `Integer.@toString(255)` |
 
 `callMethod("name",[args])` of every object calls any version with the values in order: `oList.callMethod("add",[0,"x"])`. The bridge still picks the real overload from the types of the values.
 A list that is an item (`add(E)` takes any object) is passed as the item, so use the names to choose a version of such a method.
@@ -110,15 +116,15 @@ What comes back: `String` is a Ring text (UTF-8; Java works in UTF-16 and the co
 oMath = new Math
 ? oMath.max(3,9)
 ? oMath.PI
-? (new Integer).MAX_VALUE
-(new System).out.println("hello")
+? Integer.MAX_VALUE
+System.out.println("hello")
 ```
 
 or without Ring classes: `jStatic(class, method, [args])`, `jGetStatic(class, field)`, `jClass("java.lang.Math")`.
 
 ## Fields
 
-A public field is a Ring attribute: `oPoint.x`, `oPoint.x = 10`, `(new Math).PI`. Fields that Java does not allow to change (`final`) are read only.
+A public field is a Ring attribute: `oPoint.x`, `oPoint.x = 10`, `Math.PI`. Fields that Java does not allow to change (`final`) are read only.
 A field is not generated when its name is also the name of a method of the class (`getField` / `setField` read and write any field by its name).
 
 ## Errors
@@ -128,7 +134,7 @@ first lines of the Java stack. `jLastException()` is the exception object.
 
 ```ring
 try
-	? (new Integer).parseInt("abc")
+	? Integer.parseInt("abc")
 catch
 	? cCatchError
 done

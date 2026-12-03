@@ -44,7 +44,7 @@ oPW = new PrintWriter(oSW)
 oPW.println("a")
 oPW.print("b")
 oPW.flush()
-cLS = (new System).lineSeparator()
+cLS = System.lineSeparator()
 jtCheck("writer",oSW.toString(),"a" + cLS + "b")
 oReader = new BufferedReader(new StringReader("x" + nl + "y"))
 jtCheck("readLine 1",oReader.readLine(),"x")
@@ -69,10 +69,10 @@ jtCheck("BigDecimal",oBig.toString(),"3.30")
 jtCheck("BigInteger pow",(new BigInteger("2")).pow(100).toString(),"1267650600228229401496703205376")
 
 # system and properties
-jtCheck("property",(new System).getProperty("file.encoding"),"UTF-8")
+jtCheck("property",System.getProperty("file.encoding"),"UTF-8")
 jtCheck("java version",jVersion() != "",1)
-jtCheck("getenv",(new System).getenv("PATH") != "",1)
-jtCheck("currentTimeMillis",(new System).currentTimeMillis() > 1700000000000,1)
+jtCheck("getenv",System.getenv("PATH") != "",1)
+jtCheck("currentTimeMillis",System.currentTimeMillis() > 1700000000000,1)
 
 # the output of Java in the order of the output of Ring
 jtSummary()

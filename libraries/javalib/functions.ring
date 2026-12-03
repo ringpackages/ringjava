@@ -353,7 +353,7 @@ func jLastException
 # The object that a generated class makes for "new X" without parentheses: the default object of the class when it has a public constructor
 # without parameters, else nothing (the class is used for its static members)
 func jvDefaultHandle  j_cJava, j_nHasDefault
-	if j_nHasDefault = 0
+	if j_nHasDefault = 0 or lJavaStaticsLoading
 		return 0
 	ok
 	return java_do("new",[j_cJava])[2]

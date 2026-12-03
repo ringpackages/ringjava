@@ -9,11 +9,11 @@ using {
 oList = new ArrayList(["a","b","c"])
 oList.remove(jInt(1))
 jtCheck("remove(int)",oList.toString(),"[a, c]")
-jtCheck("long math",(new Math).abs(jLong(-5)),5)
-jtCheck("float",(new Float).@toString(jFloat(1.5)),"1.5")
-jtCheck("char",(new String).valueOf(jChar("x")),"x")
-jtCheck("char by code",(new String).valueOf(jChar(65)),"A")
-jtCheck("boolean",(new String).valueOf(jBool(1)),"true")
+jtCheck("long math",Math.abs(jLong(-5)),5)
+jtCheck("float",Float.@toString(jFloat(1.5)),"1.5")
+jtCheck("char",String.valueOf(jChar("x")),"x")
+jtCheck("char by code",String.valueOf(jChar(65)),"A")
+jtCheck("boolean",String.valueOf(jBool(1)),"true")
 jtCheck("bigint",(new BigInteger("123456789012345678901234567890")).multiply(jBigInteger("2")).toString(),"246913578024691357802469135780")
 
 # arrays
@@ -32,8 +32,8 @@ jtCheck("bytes are a text",oBytes,"Hi!")
 jtCheck("text to bytes",(new String(oBytes)).length(),3)
 
 # a Ring list as a Java array and collection
-jtCheck("String.join",(new String).join(",",["a","b","c"]),"a,b,c")
-jtCheck("format varargs",(new String).format(["%s-%s",["x","y"]]),"x-y")
+jtCheck("String.join",String.join(",",["a","b","c"]),"a,b,c")
+jtCheck("format varargs",String.format(["%s-%s",["x","y"]]),"x-y")
 jtCheck("asList",(new Arrays).@toString(jArray("int",[1,2])),"[1, 2]")
 
 # enums by name, and the null reference

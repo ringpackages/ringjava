@@ -78,7 +78,7 @@ jtCheck("color",oColor.getGreen(),128)
 
 # the usual mode again
 jGuiMode(false)
-jtCheck("usual mode",(new Math).max(3,9),9)
+jtCheck("usual mode",Math.max(3,9),9)
 jtSummary()
 
 func onClick aArgs

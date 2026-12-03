@@ -27,7 +27,7 @@ using {
 	"java.lang"
 }
 
-? new Math().max(3,9)               # 9
+? Math.max(3,9)               # 9
 
 oSB = new StringBuilder("Hello")
 oSB.append(", Ring!")

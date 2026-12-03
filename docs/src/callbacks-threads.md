@@ -48,4 +48,4 @@ Blocking calls of Java (`Thread.join`, `Future.get`, `CountDownLatch.await`, `Th
 does, use the helpers above or poll (`isDone()`, `isAlive()`, `getCount()`).
 
 Windows and event handlers of Swing run on the event thread of Java (another thread): the Ring program keeps the application alive with a loop that pumps,
-`while oFrame.isVisible() jPump(20) end` (the event loop helpers are part of the next step of the project).
+`while oFrame.isVisible() jPump(20) end` (see [Windows and events](gui.html) for `jMainLoop`).

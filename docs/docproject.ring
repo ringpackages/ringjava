@@ -27,7 +27,6 @@ aDocProject = [
 		["javafx","JavaFX","The Java ecosystem"],
 		["how-it-works","How it works","Inside"],
 		["generator","The generator","Inside"],
-		["testing","Tests","Inside"],
-		["roadmap","Roadmap","Inside"]
+		["testing","Tests","Inside"]
 	]
 ]
