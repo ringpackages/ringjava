@@ -32,7 +32,19 @@ sh samples/UsingJava/tests/run.sh [path/to/ring]
 | `t17_mixins` | an object that is several interfaces at once: the combined Ring class (a compiled class that implements `Runnable`, `Comparable` and `Supplier`), `List.of` |
 | `t16_tutorials` | every tutorial and every application runs without an error (the windows close by themselves; needs the package installed and a display) |
 
-The windows of the samples are checked by `samples/UsingJava/gui/run_all.ps1` (needs a display; each window closes by itself).
+The windows of the samples are checked by `samples/UsingJava/gui/run_all.ps1` or `run_all.sh` (needs a display; each window closes by itself).
+
+## Linux
+
+The same tests run on Linux (tried on Ubuntu with Ring 1.28 and JDK 21: 19 files, all checks pass, about two minutes). `JAVA_HOME` names the JDK, and `libring.so` (and `libring_java.so`) must be found by the loader when Ring is built as a shared library:
+
+```
+export JAVA_HOME=$HOME/jdk/jdk-21
+export LD_LIBRARY_PATH=$HOME/ring/lib:$JAVA_HOME/lib/server
+sh samples/UsingJava/tests/run.sh
+```
+
+The GUI tests need no display (`t11_gui` is headless), but `t16_tutorials` and the windows of `t19_apps` need one: on WSL2 with WSLg (Windows 11) `DISPLAY` is already set; on a server use `xvfb-run sh run.sh`. The tests wait with the wall clock (`java_now()`), because `clock()` of Ring is processor time on Linux.
 
 The generator is checked by `tools/javatools/checkgenerated.ring`, which loads every generated package.
 

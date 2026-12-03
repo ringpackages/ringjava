@@ -3,6 +3,7 @@
 RING=${1:-ring}
 cd "$(dirname "$0")"
 failed=0
+passed=0
 for f in t[0-9]*.ring; do
 	out=$($RING "$f" 2>&1)
 	line=$(printf '%s\n' "$out" | grep -E '^[0-9]+ passed, [0-9]+ failed' | tail -1)
@@ -11,9 +12,10 @@ for f in t[0-9]*.ring; do
 	else
 		n=$(printf '%s' "$line" | sed -E 's/^[0-9]+ passed, ([0-9]+) failed.*/\1/')
 		echo "$f: $line"
+		passed=$((passed+$(printf '%s' "$line" | cut -d' ' -f1)))
 		[ "$n" != "0" ] && printf '%s\n' "$out" | grep FAIL
 		failed=$((failed+n))
 	fi
 done
-echo "$failed failed"
+echo "$passed checks passed, $failed failed"
 exit $failed

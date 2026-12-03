@@ -19,6 +19,8 @@ RingJava looks for the JDK in this order, and the first folder that has the JVM 
 
 If none is found the first Java call stops with a message that says so.
 
+On Linux the extension is built from source (`sh extensions/ringjava/buildgcc.sh` with `JAVA_HOME` set: see [Installing and distributing](distribution.html)) and Ring needs `libring.so` where the loader finds it, for example `export LD_LIBRARY_PATH=$HOME/ring/lib`. `libjvm.so` is loaded by `ring_java` from the JDK, so it is not on `LD_LIBRARY_PATH`. A JDK can be unpacked in the home folder (no `sudo`): `JAVA_HOME=$HOME/jdk/jdk-21`.
+
 ## 2. A first program
 
 ```ring
