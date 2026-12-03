@@ -7,7 +7,7 @@ Each card shows the picture, the command that runs the program and its source co
 
 ## Applications
 
-Thirty-four complete programs in `samples/UsingJava/applications`. See [Applications](applications.html) for what each one shows.
+Forty-seven complete programs in `samples/UsingJava/applications`. See [Applications](applications.html) for what each one shows.
 
 {{gallery:apps}}
 

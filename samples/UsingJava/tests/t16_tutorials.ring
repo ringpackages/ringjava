@@ -13,7 +13,7 @@ for cFolder in aFolders
 		next
 	else
 		for aDir in dir(cRoot + cFolder)
-			if aDir[2]
+			if aDir[2] and find(["Contacts","WebApi"],aDir[1]) = 0         # the console programs have no window to close: t25 runs them with --selftest
 				aRuns + [cRoot + cFolder + "/" + aDir[1], aDir[1] + ".ring"]
 			ok
 		next

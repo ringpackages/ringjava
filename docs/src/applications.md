@@ -1,6 +1,6 @@
 ---
 title: Applications
-lead: Thirty-four complete programs written in Ring with Swing: games, tools, database and web applications. Each has a screenshot made by the program itself.
+lead: Forty-seven complete programs written in Ring with Swing: games, tools, database and web applications. Each has a screenshot made by the program itself.
 ---
 
 Every application has its own folder: for example `cd samples/UsingJava/applications/TicTacToe`, then `ring TicTacToe.ring`. Set `RINGJAVA_AUTOCLOSE` to a number of milliseconds to close the window by itself.
@@ -40,6 +40,19 @@ Every application has its own folder: for example `cd samples/UsingJava/applicat
 | TowersOfHanoi | mouse presses on `JCanvas`, a recursive solver that a timer plays, `JSpinner` |
 | EightQueens | a board of buttons, backtracking, counting the 92 solutions |
 | TypingQuiz | a document listener, timing and mistakes |
+| TemperatureConverter | key listeners that keep three text fields in step |
+| BMICalculator | a combo box, units, a history list |
+| LoanCalculator | a `JTable` filled from a loan formula |
+| NumberGuess | `JSpinner`, hints and a history |
+| RockPaperScissors | buttons, a score, a history |
+| EpochTime | Unix time and `java.time`, both directions |
+| JulianDay | spinners that follow each other, Julian day arithmetic |
+| AsciiTable | a `JTable` with a filter that works while you type |
+| Countdown | a timer, a progress bar and spinners |
+| DiceRoller | dice drawn on `JCanvas`, statistics |
+| LoginForm | `JPasswordField`, a SHA-256 hash, validation, a limit of attempts |
+| Contacts | a console program with `JavaDatabase` (no window) |
+| WebApi | a console web application: a page and a JSON API on `JavaWebServer` (no window) |
 | AnalogClock | `JCanvas` lines and circles, the time of `java.time.LocalTime` |
 
 {{gallery:apps}}
@@ -59,4 +72,4 @@ ok   New game
 3 passed, 0 failed
 ```
 
-The checks are in the function `selfTest()` at the end of the program: it returns a list of `[name, actual, expected]`. `jAutoClose()` (called before `jMainLoop()`) runs it when the argument `--selftest` or the variable `RINGJAVA_SELFTEST` is present, so the same works in an application of your own, and in a program made by ring2exe. The test `t25_selftest.ring` runs the thirty-four applications this way.
+The checks are in the function `selfTest()` at the end of the program: it returns a list of `[name, actual, expected]`. `jAutoClose()` (called before `jMainLoop()`) runs it when the argument `--selftest` or the variable `RINGJAVA_SELFTEST` is present, so the same works in an application of your own, and in a program made by ring2exe. The test `t25_selftest.ring` runs the forty-seven applications this way.
