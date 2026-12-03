@@ -11,13 +11,6 @@ your own or from the Java ecosystem, can be used from Ring with the same simple 
 ringpm install ringjava from ringpackages
 ```
 
-You need Ring 1.28 or later (tested with 1.29) and a JDK 17 or later (tested with JDK 21 and 25). 
-
-RingJava finds the JDK in this order:
-`jUseJDK(cFolder)` in the program, the `RINGJAVA_HOME` environment variable, the folder `jre` next to the library, the `JAVA_HOME` environment variable, the file `bin/ringjava.cfg` (its first line is the folder of
-a JDK), the `java` on the `PATH`.
-
-
 ## Example
 
 ```ring
