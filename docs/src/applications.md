@@ -1,6 +1,6 @@
 ---
 title: Applications
-lead: Thirty complete programs written in Ring with Swing: games, tools, database and web applications. Each has a screenshot made by the program itself.
+lead: Thirty-four complete programs written in Ring with Swing: games, tools, database and web applications. Each has a screenshot made by the program itself.
 ---
 
 Every application has its own folder: for example `cd samples/UsingJava/applications/TicTacToe`, then `ring TicTacToe.ring`. Set `RINGJAVA_AUTOCLOSE` to a number of milliseconds to close the window by itself.
@@ -36,6 +36,10 @@ Every application has its own folder: for example `cd samples/UsingJava/applicat
 | Sokoban | levels as text, pushing boxes, squares drawn on `JCanvas` |
 | Hangman | a gallows drawn on `JCanvas`, a keyboard of buttons |
 | Calendar | a month grid and date facts from `java.time` |
+| Calculator | buttons and the keyboard (key events), a number display |
+| TowersOfHanoi | mouse presses on `JCanvas`, a recursive solver that a timer plays, `JSpinner` |
+| EightQueens | a board of buttons, backtracking, counting the 92 solutions |
+| TypingQuiz | a document listener, timing and mistakes |
 | AnalogClock | `JCanvas` lines and circles, the time of `java.time.LocalTime` |
 
 {{gallery:apps}}
@@ -55,4 +59,4 @@ ok   New game
 3 passed, 0 failed
 ```
 
-The checks are in the function `selfTest()` at the end of the program: it returns a list of `[name, actual, expected]`. `jAutoClose()` (called before `jMainLoop()`) runs it when the argument `--selftest` or the variable `RINGJAVA_SELFTEST` is present, so the same works in an application of your own, and in a program made by ring2exe. The test `t25_selftest.ring` runs the thirty applications this way.
+The checks are in the function `selfTest()` at the end of the program: it returns a list of `[name, actual, expected]`. `jAutoClose()` (called before `jMainLoop()`) runs it when the argument `--selftest` or the variable `RINGJAVA_SELFTEST` is present, so the same works in an application of your own, and in a program made by ring2exe. The test `t25_selftest.ring` runs the thirty-four applications this way.

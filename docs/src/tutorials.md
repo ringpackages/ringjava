@@ -28,4 +28,4 @@ A window stays open until you close it. To close it automatically after a time, 
 | Windows | [A first window](tut-16-window.html), [Controls](tut-17-controls.html), [Layouts](tut-18-layouts.html), [Menus and dialogs](tut-19-menus-dialogs.html), [Drawing and images](tut-20-painting.html), [Animation](tut-21-animation.html) |
 | Helpers | [Queries](tut-22-queries.html), [Window builders](tut-23-builders.html), [JavaDatabase](tut-24-javadatabase.html), [A web server](tut-25-webserver.html), [A CSV report](tut-26-csv-report.html), [Images](tut-27-images.html), [A JSON API](tut-28-json-api.html) |
 
-After the tutorials, [Applications](applications.html) shows thirty complete programs.
+After the tutorials, [Applications](applications.html) shows thirty-four complete programs.
