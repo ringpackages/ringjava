@@ -20,6 +20,8 @@ nBallDY = 3
 nPlayerScore = 0
 nComputerScore = 0
 nPlayerMove = 0		# -1, 0 or 1 while a key is held
+nUpHeld = 0		# 1 while Up or W is held
+nDownHeld = 0
 
 oCanvas = new JCanvas(C_WIDTH,C_HEIGHT)
 oScore = new JLabel("")
@@ -56,11 +58,12 @@ func keyChanged nCode, lDown
 	else
 		return
 	ok
-	if lDown
-		nPlayerMove = nDirection
+	if nDirection = -1		# two keys can be held: releasing one must not stop the other
+		nUpHeld = lDown
 	else
-		nPlayerMove = 0
+		nDownHeld = lDown
 	ok
+	nPlayerMove = nDownHeld - nUpHeld
 
 func clampPaddle nY
 	if nY < 0
@@ -69,6 +72,15 @@ func clampPaddle nY
 		return C_HEIGHT - C_PADDLE_HEIGHT
 	ok
 	return nY
+
+# the ball speeds up at every hit; a ball faster than the paddle is thick would pass through it
+func limitSpeed
+	if fabs(nBallDX) > 14
+		nBallDX = 14 * nBallDX / fabs(nBallDX)
+	ok
+	if fabs(nBallDY) > 9
+		nBallDY = 9 * nBallDY / fabs(nBallDY)
+	ok
 
 func serve nDirection
 	nBallX = C_WIDTH / 2
@@ -96,10 +108,12 @@ func tick
 	if nBallDX < 0 and nBallX < 30 + C_PADDLE_WIDTH and nBallY >= nPlayerY and nBallY <= nPlayerY + C_PADDLE_HEIGHT
 		nBallDX = -nBallDX * 1.05
 		nBallDY += (nBallY - (nPlayerY + C_PADDLE_HEIGHT / 2)) / 12
+		limitSpeed()
 	ok
 	if nBallDX > 0 and nBallX > C_WIDTH - 30 - C_PADDLE_WIDTH and nBallY >= nComputerY and nBallY <= nComputerY + C_PADDLE_HEIGHT
 		nBallDX = -nBallDX * 1.05
 		nBallDY += (nBallY - (nComputerY + C_PADDLE_HEIGHT / 2)) / 12
+		limitSpeed()
 	ok
 	if nBallX < 0
 		nComputerScore++
@@ -154,4 +168,13 @@ func selfTest
 	tick()
 	aChecks + ["a goal counts",nPlayerScore,1]
 	aChecks + ["the score text",trim(oScore.getText()),"You 1  :  0 Computer"]
+	keyChanged(38,true)
+	keyChanged(40,true)
+	keyChanged(38,false)
+	aChecks + ["releasing Up keeps Down",nPlayerMove,1]
+	keyChanged(40,false)
+	nBallDX = 80
+	nBallDY = -50
+	limitSpeed()
+	aChecks + ["the ball speed is limited",nBallDX * 100 + nBallDY,1391]
 	return aChecks

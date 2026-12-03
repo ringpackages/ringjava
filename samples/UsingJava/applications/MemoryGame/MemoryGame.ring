@@ -46,6 +46,7 @@ jAutoClose()
 jMainLoop()
 
 func shuffleCards
+	oHide.stop()		# a pending turn back must not hide a card of the new game
 	aCards = []
 	for cSymbol in aSymbols
 		aCards + cSymbol

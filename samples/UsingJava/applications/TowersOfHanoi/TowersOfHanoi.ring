@@ -12,6 +12,7 @@ nHeld = 0		# the peg we picked from (0 = nothing in the hand)
 nMoves = 0
 aPlan = []		# the moves of the solver: [from,to]
 nPlanned = 0
+lSolving = false	# true while the solver plays: clicks are ignored
 
 oCanvas = new JCanvas(600,300)
 oFrame = new JFrame("Towers of Hanoi")
@@ -51,6 +52,7 @@ func onStep aArgs
 
 func newGame
 	oSolver.stop()
+	lSolving = false
 	nDisks = floor(0 + oCount.getValue())
 	aPegs = [[],[],[]]
 	for nSize = nDisks to 1 step -1
@@ -115,6 +117,9 @@ func onPress nMouseX, nMouseY
 	clicked(nMouseX)
 
 func clicked nMouseX
+	if lSolving		# a click would leave a disk in the hand while the solver moves the disks
+		return
+	ok
 	nPeg = floor(nMouseX / 200) + 1
 	if nPeg > 3
 		nPeg = 3
@@ -143,12 +148,14 @@ func startSolver
 	aPlan = []
 	solve(nDisks,1,3,2)
 	nPlanned = 0
+	lSolving = true
 	oSolver.start()
 
 func solverStep
 	nPlanned++
 	if nPlanned > len(aPlan)
 		oSolver.stop()
+		lSolving = false
 		return
 	ok
 	moveDisk(aPlan[nPlanned][1],aPlan[nPlanned][2])
@@ -179,4 +186,13 @@ func selfTest
 	aChecks + ["the plan solves it",isSolved(),true]
 	draw()
 	aChecks + ["the message",left(oInfo.getText(),9),"Solved in"]
+	# a click during the solver is ignored
+	newGame()
+	startSolver()
+	clicked(100)
+	aChecks + ["no disk in the hand while solving",nHeld,0]
+	newGame()
+	clicked(100)
+	aChecks + ["clicks work again after New",nHeld,1]
+	newGame()
 	return aChecks

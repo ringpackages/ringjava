@@ -66,9 +66,13 @@ func restart
 	nScore = 0
 	lOver = false
 	placeFood()
+	draw()
 	oStatus.setText("Press an arrow key (R restarts)")
 
 func placeFood
+	if len(aSnake) >= nCells * nCells	# the snake fills the board: no free cell to look for
+		return
+	ok
 	while true
 		aFood = [random(nCells - 1),random(nCells - 1)]
 		lFree = true
@@ -144,4 +148,8 @@ func selfTest
 	nDY = 0
 	onTick(NULL)
 	aChecks + ["the wall ends the game",left(oStatus.getText(),9),"Game over"]
+	aSnake = [[3,3],[2,3],[1,3]]
+	aFood = [9,9]
+	restart()
+	aChecks + ["restart draws the board again",oImage.getRGB([aFood[1] * nSize + 8,aFood[2] * nSize + 8]) != oImage.getRGB([0,0]),true]
 	return aChecks
