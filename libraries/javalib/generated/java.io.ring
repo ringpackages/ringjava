@@ -1825,7 +1825,7 @@ Class ObjectStreamException from IOException
 Class InvalidClassException from ObjectStreamException
 
 	cJavaClass = "java.io.InvalidClassException"
-	classname
+	@classname
 
 	if classname(self) = "invalidclassexception"
 		if nJavaWrapHandle != 0
@@ -1844,10 +1844,10 @@ Class InvalidClassException from ObjectStreamException
 		jvReplace(java_do("new",["java.io.InvalidClassException",P1])[2])
 		return self
 
-	Func Getclassname
+	Func Get@classname
 		return jFinish(java_do("get",[nHandle,"classname"]))
 
-	Func Setclassname P1
+	Func Set@classname P1
 		java_do("set",[nHandle,"classname",P1])
 
 # java.io.InvalidObjectException (class)

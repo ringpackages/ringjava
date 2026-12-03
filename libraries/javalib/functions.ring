@@ -190,6 +190,23 @@ func jImport  j_cPackage
 	aJavaWrapCache = []
 	return true
 
+# Two packages that give the same Ring class name (java.awt.Label and javafx.scene.control.Label) can not be loaded in one program: an error that says so
+func jvCheckNames  j_cIndexFile, j_cPackage
+	if not fexists(j_cIndexFile)
+		return true
+	ok
+	for j_cLine in str2list(read(j_cIndexFile))
+		j_aField = str2list(substr(j_cLine,"|",nl))
+		if len(j_aField) > 2 and j_aField[3] = j_cPackage
+			j_cOther = aJavaNameMap[lower(j_aField[2])]
+			if j_cOther != "" and j_cOther != j_aField[1]
+				raise("Java Error: the Ring class name " + j_aField[2] + " of " + j_aField[1] + " is already used by " + j_cOther + ": the two packages can not be used together " +
+					"(for example javafx.scene.control and java.awt / javax.swing: use one of them in a program)")
+			ok
+		ok
+	next
+	return true
+
 # Load the Ring classes made by tools/javatools for your own package: jImportFrom("myclasses/","com.mycompany.tools")
 func jImportFrom  j_cFolder, j_cPackage
 	j_cFile = j_cFolder + j_cPackage + ".ring"
@@ -198,7 +215,9 @@ func jImportFrom  j_cFolder, j_cPackage
 	but not fexists(j_cFile)
 		raise("Java Error: File not found: " + j_cFile)
 	ok
+	jvCheckNames(j_cFolder + "classindex.txt",j_cPackage)
 	aJavaImported + j_cFile
+	aJavaImported + j_cPackage        # using { "the.package" } finds it
 	eval('load "' + j_cFile + '"')
 	aJavaWrapCache = []
 	return true

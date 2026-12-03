@@ -79,8 +79,8 @@ powershell samples/UsingJava/tests/run.ps1          # Windows
 sh samples/UsingJava/tests/run.sh                   # Linux and macOS
 ```
 
-It prints `215 checks passed, 0 failed` (eleven test files: basics, collections, conversions, callbacks and threads, errors, time and files,
-the dynamic API, memory, jars and the class path).
+It prints `251 checks passed, 0 failed` (thirteen test files: basics, collections, conversions, callbacks and threads, errors, time and files,
+the dynamic API, memory, jars and the class path, named values, GUI events, Maven, JDBC).
 
 ## License
 

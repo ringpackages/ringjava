@@ -1,0 +1,4 @@
+<project><modelVersion>4.0.0</modelVersion><groupId>com.example</groupId><artifactId>lib-a</artifactId><version>1.0</version><dependencies>
+ <dependency><groupId>com.example</groupId><artifactId>lib-b</artifactId><version>[1.0,2.0)</version></dependency>
+ <dependency><groupId>com.example</groupId><artifactId>lib-c</artifactId><version>1.0</version></dependency>
+ <dependency><groupId>com.example</groupId><artifactId>lib-excluded</artifactId><version>1.0</version></dependency></dependencies></project>

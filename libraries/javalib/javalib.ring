@@ -15,6 +15,9 @@
 		globals.ring      the global variables (the registers of the classes, the marks of the wire format)
 		functions.ring    the j... functions: jNew, jStatic, jClass, jImport, jCallback, jInt ... and the packing of values
 		gui.ring          Swing and AWT: jGui, jMainLoop, jInvokeLater, jTimer, jMessage ...
+		maven.ring        Maven packages: jMaven, jMavenClasses, jMavenRepository ...
+		jdbc.ring         databases: jSqlConnect, jSqlQuery, jSqlExec
+		javafx.ring       JavaFX: jJavaFX
 		classes.ring      JavaObject (the reference to a Java object), JavaClass, JavaTyped, JavaCallback
 		using.ring        using { } (imports packages)
 		generated/        the Ring classes of the Java packages (made by tools/javatools/GenRing.java: do not edit them)
@@ -28,6 +31,9 @@ load "globals.ring"
 load "functions.ring"
 load "classes.ring"
 load "gui.ring"
+load "maven.ring"
+load "jdbc.ring"
+load "javafx.ring"
 load "using.ring"
 
 # Keep only the folder (with a trailing "/") of the path above

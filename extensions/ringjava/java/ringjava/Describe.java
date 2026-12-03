@@ -21,16 +21,26 @@ final class Describe {
 		return new Bridge.ListResult(out);
 	}
 
-	/** the super classes (nearest first), then all the interfaces (nearest first) of a class */
+	/**
+	 * The super types of a class, the one that Ring wraps the object in first. A usual class: the super classes (nearest first), then all the interfaces (nearest first).
+	 * A class that a program can not use (a hidden implementation: the row set of a driver, the iterator of a list) or a Proxy is wanted as its widest interface
+	 * (the one with the most methods), then the other interfaces, then the super classes.
+	 */
 	static Object supers(Class<?> c) {
 		List<Object> out = new ArrayList<>();
-		for (Class<?> s = c.getSuperclass(); s != null; s = s.getSuperclass()) out.add(s.getName());
+		boolean hidden = java.lang.reflect.Proxy.isProxyClass(c) || !(java.lang.reflect.Modifier.isPublic(c.getModifiers()) && (!c.getModule().isNamed() || c.getModule().isExported(c.getPackageName())));
 		List<Class<?>> queue = new ArrayList<>();
 		for (Class<?> s = c; s != null; s = s.getSuperclass()) queue.addAll(java.util.Arrays.asList(s.getInterfaces()));
-		for (int i = 0; i < queue.size(); i++) {
-			String n = queue.get(i).getName();
-			if (!out.contains(n)) out.add(n);
-			queue.addAll(java.util.Arrays.asList(queue.get(i).getInterfaces()));
+		for (int i = 0; i < queue.size(); i++) queue.addAll(java.util.Arrays.asList(queue.get(i).getInterfaces()));
+		List<Class<?>> faces = new ArrayList<>();
+		for (Class<?> q : queue) if (!faces.contains(q)) faces.add(q);
+		if (hidden) {
+			faces.sort((x, y) -> y.getMethods().length - x.getMethods().length);
+			for (Class<?> f : faces) out.add(f.getName());
+			for (Class<?> s = c.getSuperclass(); s != null; s = s.getSuperclass()) if (!out.contains(s.getName())) out.add(s.getName());
+		} else {
+			for (Class<?> s = c.getSuperclass(); s != null; s = s.getSuperclass()) out.add(s.getName());
+			for (Class<?> f : faces) if (!out.contains(f.getName())) out.add(f.getName());
 		}
 		return new Bridge.ListResult(out);
 	}

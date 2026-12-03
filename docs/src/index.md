@@ -23,6 +23,9 @@ oList.add("Java")
 | [Core API](core-api.md) | the `j...` functions and the `JavaObject` methods |
 | [Callbacks and threads](callbacks-threads.md) | Ring code that Java runs, `jPump`, `jJoin`, executors |
 | [Windows and events](gui.md) | Swing and AWT: `jGui`, `jMainLoop`, listeners, timers, dialogs |
+| [Maven packages](maven.md) | `jMaven`: any package of Maven Central, with its dependencies |
+| [Databases](jdbc.md) | JDBC: `jSqlConnect`, `jSqlQuery`, `jSqlExec` |
+| [JavaFX](javafx.md) | `jJavaFX`: JavaFX windows from Ring |
 | [How it works](how-it-works.md) | the three layers and the wire format |
 | [The generator](generator.md) | `GenRing.java`: the Ring classes of the JDK and of your jars |
 | [Testing](testing.md) | the automated tests |

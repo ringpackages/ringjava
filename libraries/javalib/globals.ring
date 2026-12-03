@@ -29,7 +29,7 @@ xJavaResult = ""
 aJavaKeywords = ["if","or","and","not","for","foreach","new","func","next","load","see","while","class","return","end","give","bye","exit",
 	"try","switch","loop","package","import","private","do","call","elseif","put","get","def","endfunc","endclass","endpackage","endif",
 	"endfor","endwhile","endswitch","endtry","function","endfunction","break","continue","self","changeringkeyword","changeringoperator",
-	"loadsyntax","enablehashcomments","disablehashcomments","init"]
+	"loadsyntax","enablehashcomments","disablehashcomments","init","classname"]
 
 # The JDK folder and the options of the JVM (see jUseJDK and jOptions)
 cJavaHome = ""
@@ -39,3 +39,5 @@ aJavaOptions = []
 lJavaGuiStarted = false
 lJavaLoopStop = false
 aJavaTimers = []
+nJavaGuiKind = 0          # 0 usual, 1 Swing, 2 JavaFX
+nJavaAutoCloseAt = 0

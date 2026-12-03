@@ -565,6 +565,7 @@ static int jv_start ( const char *cHome, List *pOptions, const char *cJar )
 	JvCat(aText[nOpts],JV_PATHSIZE,"-Dfile.encoding=UTF-8",NULL); aOpts[nOpts].optionString = aText[nOpts]; nOpts++ ;
 	JvCat(aText[nOpts],JV_PATHSIZE,"-Dstdout.encoding=UTF-8",NULL); aOpts[nOpts].optionString = aText[nOpts]; nOpts++ ;
 	JvCat(aText[nOpts],JV_PATHSIZE,"-Dstderr.encoding=UTF-8",NULL); aOpts[nOpts].optionString = aText[nOpts]; nOpts++ ;
+	JvCat(aText[nOpts],JV_PATHSIZE,"--enable-native-access=ALL-UNNAMED",NULL); aOpts[nOpts].optionString = aText[nOpts]; nOpts++ ;   /* jars with native libraries (SQLite, JavaFX) */
 	for ( x = 0 ; x < g_nCfgOpts && nOpts < 32 ; x++ ) {
 		JvCat(aText[nOpts],JV_PATHSIZE,g_aCfgOpts[x],NULL);
 		aOpts[nOpts].optionString = aText[nOpts] ;
@@ -1064,9 +1065,9 @@ static unsigned long jv_serve ( unsigned long nMillis )
 		JV_UNLOCK(&g_oQueueLock);
 		if ( ! pItem ) { break ; }
 		g_nDepth++ ;
-		g_nServing++ ;
+		if ( ! pItem->nAsync ) { g_nServing++ ; }  /* only a callback the UI thread waits for runs Ring calls directly; an event is async, its Ring calls go to the UI thread */
 		jv_runring(pItem->pRequest,pItem->nRequestSize);
-		g_nServing-- ;
+		if ( ! pItem->nAsync ) { g_nServing-- ; }
 		g_nDepth-- ;
 		if ( pItem->nAsync ) {
 			if ( g_nCallbackResultSize > 0 && g_pCallbackResult[0] == 'e' ) {

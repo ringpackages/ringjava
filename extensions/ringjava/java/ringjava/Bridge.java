@@ -501,7 +501,7 @@ public final class Bridge {
 			item(w, 's', code.startsWith("!") ? code.substring(1) : code);
 			item(w, 's', n);
 			if (args != null) for (Object x : args) encode(w, x);
-			if (guiMode && m.getReturnType() == void.class && java.awt.EventQueue.isDispatchThread()) {
+			if (guiKind != 0 && m.getReturnType() == void.class && onUiThread()) {
 				// an event of Swing (a listener without an answer): the event thread goes on at once, the Ring program runs the function when it can,
 				// so a Ring function can call methods that need the event thread (dispose, a modal dialog ...) without a deadlock
 				byte[] req = w.toByteArray();
@@ -735,6 +735,54 @@ public final class Bridge {
 		}
 	}
 
+	private static List<String> strings(Object list) {
+		List<String> r = new ArrayList<>();
+		for (Object o : ((RList) list).items) r.add(s(o));
+		return r;
+	}
+
+	/** run the generator (GenRing, in the jar of the bridge) in a new JVM: Ring classes of the packages of some jars, into a folder */
+	private static String generateRing(String outDir, List<String> jars, List<String> packages, List<String> avoid) throws Exception {
+		String self = new java.io.File(Bridge.class.getProtectionDomain().getCodeSource().getLocation().toURI()).getPath();
+		List<String> cmd = new ArrayList<>();
+		cmd.add(System.getProperty("java.home") + java.io.File.separator + "bin" + java.io.File.separator + "java");
+		cmd.add("-cp");
+		cmd.add(self);
+		cmd.add("GenRing");
+		cmd.add(outDir);
+		for (String j : jars) { cmd.add("--jar"); cmd.add(j); }
+		// the names of the classes that other sets already have (the JDK classes, the artifacts that were generated before)
+		List<String> idx = new ArrayList<>();
+		for (String f : avoid) {
+			if (!f.startsWith("nogui:")) { idx.add(f); continue; }
+			// the index without the windowing packages of the JDK (JavaFX has the same class names: Button, Label, Color ...)
+			java.nio.file.Path src = java.nio.file.Paths.get(f.substring(6)), dst = java.nio.file.Paths.get(Maven.cacheDir(), "generated", "jdk-without-awt-swing.idx");
+			StringBuilder sb = new StringBuilder();
+			for (String line : java.nio.file.Files.readAllLines(src, java.nio.charset.StandardCharsets.UTF_8)) {
+				String[] parts = line.split("\\|");
+				String pk = parts.length > 2 ? parts[2] : "";
+				for (String skip : new String[] { "java.awt", "javax.swing", "javax.accessibility", "javax.print", "org.w3c.dom", "javax.sound", "java.lang.classfile", "javax.lang.model", "javax.tools" }) if (pk.startsWith(skip)) { sb.setLength(sb.length()); line = null; break; }
+				if (line == null) continue;
+				sb.append(line).append((char) 10);
+			}
+			java.nio.file.Files.createDirectories(dst.getParent());
+			java.nio.file.Files.writeString(dst, sb.toString());
+			idx.add(dst.toString());
+		}
+		java.nio.file.Path gen = java.nio.file.Paths.get(Maven.cacheDir(), "generated");
+		if (java.nio.file.Files.isDirectory(gen)) {
+			try (java.util.stream.Stream<java.nio.file.Path> w = java.nio.file.Files.walk(gen)) {
+				w.filter(f -> f.getFileName().toString().equals("classindex.txt")).forEach(f -> idx.add(f.toString()));
+			}
+		}
+		for (String f : idx) { cmd.add("--avoid"); cmd.add(f); }
+		cmd.addAll(packages);
+		Process p = new ProcessBuilder(cmd).redirectErrorStream(true).start();
+		String out = new String(p.getInputStream().readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+		if (p.waitFor() != 0) throw new RuntimeException("The generator failed:" + (char) 10 + out);
+		return out;
+	}
+
 	/** thrown when no overload has the parameter names: the list is then a usual value */
 	static final class NoNamedMatch extends NoSuchMethodException { NoNamedMatch(String m) { super(m); } }
 
@@ -781,7 +829,45 @@ public final class Bridge {
 		return o;
 	}
 
-	static volatile boolean guiMode = false;
+	/** 0 = the usual mode, 1 = the calls run on the event thread of Swing, 2 = on the application thread of JavaFX */
+	static volatile int guiKind = 0;
+	private static java.lang.reflect.Method fxRunLater, fxIsThread;
+	private static java.util.logging.Logger keepLogger;
+
+	static boolean onUiThread() {
+		if (guiKind == 1) return java.awt.EventQueue.isDispatchThread();
+		if (guiKind == 2) {
+			try { return (Boolean) fxIsThread.invoke(null); } catch (Exception e) { return false; }
+		}
+		return false;
+	}
+
+	static void runOnUi(Runnable r) {
+		if (guiKind == 2) {
+			try { fxRunLater.invoke(null, r); } catch (Exception e) { throw new RuntimeException("JavaFX is not started: " + e); }
+		} else java.awt.EventQueue.invokeLater(r);
+	}
+
+	/** start the toolkit of JavaFX (Platform.startup) and wait until it runs; the classes of JavaFX come from the class path of the bridge */
+	static void startFx() throws Exception {
+		Class<?> pf = findClass("javafx.application.Platform");
+		fxRunLater = pf.getMethod("runLater", Runnable.class);
+		fxIsThread = pf.getMethod("isFxApplicationThread");
+		// the launcher of JavaFX warns that the classes are not in modules: they are on the class path here, which works
+		keepLogger = java.util.logging.Logger.getLogger("com.sun.javafx.application.PlatformImpl");
+		keepLogger.setLevel(java.util.logging.Level.OFF);
+		keepLogger.setFilter(r -> false);
+		keepLogger.setUseParentHandlers(false);
+		java.util.concurrent.CountDownLatch latch = new java.util.concurrent.CountDownLatch(1);
+		try {
+			pf.getMethod("startup", Runnable.class).invoke(null, (Runnable) latch::countDown);
+		} catch (java.lang.reflect.InvocationTargetException e) {
+			if (!(e.getCause() instanceof IllegalStateException)) throw e; // already started
+			latch.countDown();
+		}
+		if (!latch.await(60, java.util.concurrent.TimeUnit.SECONDS)) throw new IllegalStateException("The toolkit of JavaFX did not start");
+		pf.getMethod("setImplicitExit", boolean.class).invoke(null, false);
+	}
 
 	// ---------------------------------------------------------------- GUI mode: the calls of Ring run on the event thread (EDT) of Swing/AWT
 	private static final class Ticket { byte[] result; }
@@ -797,8 +883,8 @@ public final class Bridge {
 			byte[] out = invoke(req);
 			synchronized (t) { t.result = out; t.notifyAll(); }
 		};
-		if (java.awt.EventQueue.isDispatchThread()) r.run();
-		else java.awt.EventQueue.invokeLater(r);
+		if (onUiThread()) r.run();
+		else runOnUi(r);
 		return ("p" + id).getBytes(java.nio.charset.StandardCharsets.US_ASCII);
 	}
 
@@ -908,12 +994,41 @@ public final class Bridge {
 				splitNamed(a.get(2), names, vals);
 				return invokeMethod(c, null, true, s(a.get(1)), vals, names);
 			}
+			case "mavenresolve": return new ListResult(new ArrayList<Object>(Maven.resolve(s(a.get(0)))));
+			case "mavenconfig": {
+				String what = s(a.get(0));
+				switch (what) {
+					case "cache": if (a.size() > 1) Maven.setCache(s(a.get(1))); return Maven.cacheDir();
+					case "repository": Maven.addRepository(s(a.get(1))); return new ListResult(new ArrayList<Object>(Maven.repositories()));
+					case "clearrepositories": Maven.clearRepositories(); return 1L;
+					case "offline": Maven.setOffline(((IntV) a.get(1)).v != 0); return 1L;
+					case "verbose": Maven.setVerbose(((IntV) a.get(1)).v != 0); return 1L;
+					case "fxplatform": return Maven.fxPlatform();
+					default: throw new IllegalArgumentException("Unknown Maven setting: " + what);
+				}
+			}
+			case "jarpackages": return new ListResult(new ArrayList<Object>(Maven.packagesOf(s(a.get(0)))));
+			case "generate": return generateRing(s(a.get(0)), strings(a.get(1)), strings(a.get(2)), strings(a.get(3)));
+			case "sqlconnect": return new ObjectResult(Sql.connect(s(a.get(0)), a.size() > 1 ? s(a.get(1)) : null, a.size() > 2 ? s(a.get(2)) : null, loader));
+			case "sqlexec": return Sql.exec((java.sql.Connection) target(a.get(0)), s(a.get(1)), a.size() > 2 ? rest(a, 2) : new ArrayList<>());
+			case "sqlquery": return Sql.query((java.sql.Connection) target(a.get(0)), s(a.get(1)), a.size() > 2 ? rest(a, 2) : new ArrayList<>());
+			case "sqlscript": return Sql.script((java.sql.Connection) target(a.get(0)), s(a.get(1)));
 			case "names": return ParamNames.load(s(a.get(0)));
-			case "gui": { guiMode = ((IntV) a.get(0)).v != 0; return (long) (guiMode ? 1 : 0); }
+			case "gui": {
+				int k = (int) ((IntV) a.get(0)).v;
+				if (k == 2 && fxRunLater == null) startFx();
+				guiKind = k;
+				return (long) k;
+			}
 			case "windows": {
 				// the number of windows that are shown (a program with a window runs until the last one is closed)
 				int n = 0;
-				for (java.awt.Window w : java.awt.Window.getWindows()) if (w.isShowing()) n++;
+				if (guiKind == 2) {
+					for (Object w : (java.util.List<?>) findClass("javafx.stage.Window").getMethod("getWindows").invoke(null))
+						if ((Boolean) w.getClass().getMethod("isShowing").invoke(w)) n++;
+				} else {
+					for (java.awt.Window w : java.awt.Window.getWindows()) if (w.isShowing()) n++;
+				}
 				return (long) n;
 			}
 			case "paramnames": {

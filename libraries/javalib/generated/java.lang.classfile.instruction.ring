@@ -1105,7 +1105,7 @@ Class NewObjectInstruction from JavaObject
 	Func init
 		return self
 
-	Func className
+	Func @className
 		return jFinish(java_do("call",[nHandle,"className"]))
 
 	Func of P1

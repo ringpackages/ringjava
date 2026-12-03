@@ -20,6 +20,8 @@ sh samples/UsingJava/tests/run.sh [path/to/ring]
 | `t09_classpath` | `jClasspath` with a jar of your own, its interface as a callback, the classes made by the generator for the jar |
 | `t10_named` | named values, `NULL`, a list of values, `@New`, `@toString` |
 | `t11_gui` | Swing without a display (headless): listeners, events inside calls, models, timers, `jInvokeLater` |
+| `t12_maven` | the Maven resolver on an offline repository: POM parents, BOMs, profiles, exclusions, ranges, cache |
+| `t13_jdbc` | JDBC helpers with a fake driver (`data/fakedb.jar`) |
 
 The windows of the samples are checked by `samples/UsingJava/gui/run_all.ps1` (needs a display; each window closes by itself).
 

@@ -463,7 +463,7 @@ Class ClassfileAnnotation from JavaObject
 	Func init
 		return self
 
-	Func className
+	Func @className
 		return jFinish(java_do("call",[nHandle,"className"]))
 
 	Func classSymbol
@@ -693,7 +693,7 @@ Class AnnotationValueOfEnum from JavaObject
 	Func init
 		return self
 
-	Func className
+	Func @className
 		return jFinish(java_do("call",[nHandle,"className"]))
 
 	Func classSymbol
@@ -778,7 +778,7 @@ Class AnnotationValueOfClass from JavaObject
 	Func init
 		return self
 
-	Func className
+	Func @className
 		return jFinish(java_do("call",[nHandle,"className"]))
 
 	Func classSymbol
@@ -6668,7 +6668,7 @@ Class SignatureClassTypeSig from JavaObject
 	Func classDesc
 		return jFinish(java_do("call",[nHandle,"classDesc"]))
 
-	Func className
+	Func @className
 		return jFinish(java_do("call",[nHandle,"className"]))
 
 	Func of P1

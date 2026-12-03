@@ -71,7 +71,7 @@ func onSave aArgs
 	oFrame.setTitle("Editor - " + cFile)
 
 func onCount aArgs
-	nWords = len(split(substr(oArea.getText(NULL),nl," ")," ")) 
+	nWords = len(str2list(substr(trim(substr(oArea.getText(NULL)," ",nl)),"  ",nl))) 
 	jMessage("Words: " + nWords,"Count")
 
 func onExit aArgs

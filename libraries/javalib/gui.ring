@@ -27,6 +27,7 @@ func jGuiMode  j_lOn
 	if j_lOn
 		java_gui(1)
 		java_do("gui",[1])
+		nJavaGuiKind = 1
 		if not lJavaGuiStarted
 			lJavaGuiStarted = true
 			try
@@ -38,6 +39,7 @@ func jGuiMode  j_lOn
 	ok
 	java_gui(0)
 	java_do("gui",[0])
+	nJavaGuiKind = 0
 	return true
 
 # Run the events of the windows (the Ring functions of the listeners) until the last window is closed or jStopLoop() is called
@@ -46,6 +48,10 @@ func jMainLoop
 	j_nEmpty = 0
 	while not lJavaLoopStop
 		java_pump(30)
+		if nJavaAutoCloseAt > 0 and clock() > nJavaAutoCloseAt
+			nJavaAutoCloseAt = 0
+			jvAutoCloseNow([])
+		ok
 		if java_do("windows",[]) = 0
 			j_nEmpty++
 			if j_nEmpty > 3
@@ -103,13 +109,18 @@ func jAutoClose
 	if j_cMillis = "" or not isdigit(j_cMillis[1])
 		return false
 	ok
-	j_oTimer = jTimer(0 + j_cMillis,"jvAutoCloseNow")
-	j_oTimer.setRepeats(0)
-	j_oTimer.start()
-	aJavaTimers + j_oTimer
+	nJavaAutoCloseAt = clock() + (0 + j_cMillis) * clockspersecond() / 1000
 	return true
 
 func jvAutoCloseNow  j_aArgs
+	if nJavaGuiKind = 2
+		for j_oWindow in jStatic("javafx.stage.Window","getWindows",[]).toList()
+			if j_oWindow.isShowing()
+				j_oWindow.hide()
+			ok
+		next
+		return
+	ok
 	for j_oWindow in jStatic("java.awt.Window","getWindows",[]).toList()
 		j_oWindow.dispose()
 	next

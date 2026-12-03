@@ -1,0 +1,3 @@
+<project><modelVersion>4.0.0</modelVersion><groupId>com.example</groupId><artifactId>parent</artifactId><version>1.0</version><packaging>pom</packaging><properties><a.version>1.0</a.version></properties>
+ <dependencyManagement><dependencies><dependency><groupId>com.example</groupId><artifactId>lib-a</artifactId><version>${a.version}</version></dependency>
+ <dependency><groupId>com.example</groupId><artifactId>bom</artifactId><version>1.0</version><type>pom</type><scope>import</scope></dependency></dependencies></dependencyManagement></project>

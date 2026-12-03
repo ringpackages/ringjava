@@ -30,7 +30,7 @@ import java.util.jar.JarFile;
 /**
  * GenRing: makes the Ring classes of Java packages (the same job as tools/dotnettools/gendotnet.ring of RingDotNet).
  *
- *   java GenRing.java <output folder> [--jar file.jar]... <package>...        (or  @manifest.txt  for a list of packages, one for each line)
+ *   java GenRing.java <output folder> [--jar file.jar]... [--avoid classindex.txt]... <package>...        (or  @manifest.txt  for a list of packages, one for each line)
  *
  * For each package it writes <output>/<package>.ring that registers the classes, defines the Ring class of each public class, interface and enum
  * of the package, and loads the packages of the super classes first. A Ring class has a method for each Java method name of its class; a name
@@ -74,6 +74,17 @@ public class GenRing {
 		for (int i = 1; i < args.length; i++) {
 			if (args[i].equals("--jar")) { jars.add(Paths.get(args[++i])); continue; }
 			if (args[i].equals("--module")) { addModule(args[++i], pk); continue; }
+			if (args[i].equals("--avoid")) {
+				// the Ring class names of another generated set (its classindex.txt) are taken: the classes of this set get other names when they clash
+				Path idx = Paths.get(args[++i]);
+				if (Files.isRegularFile(idx) && !idx.toAbsolutePath().normalize().equals(outDir.resolve("classindex.txt").toAbsolutePath().normalize())) {
+					for (String line : Files.readAllLines(idx, StandardCharsets.UTF_8)) {
+						String[] f = line.split("\\|");
+						if (f.length > 1) usedNames.add(f[1].toLowerCase());
+					}
+				}
+				continue;
+			}
 			if (args[i].startsWith("@")) {
 				for (String line : Files.readAllLines(Paths.get(args[i].substring(1)), StandardCharsets.UTF_8)) {
 					line = line.trim();
@@ -190,8 +201,11 @@ public class GenRing {
 
 	static String ringMember(String name) {
 		String n = clean(name);
-		return AFTER_DOT.contains(n.toLowerCase()) ? "@" + n : n;
+		return AFTER_DOT.contains(n.toLowerCase()) || BUILTIN_CLASH.contains(n.toLowerCase()) ? "@" + n : n;
 	}
+
+	/** Ring functions that the generated class bodies call: a method with the same name would take their place inside the class (jsoup Element.className) */
+	static final Set<String> BUILTIN_CLASH = new HashSet<>(Arrays.asList("classname"));
 
 	static String q(String s) { return "\"" + s.replace("\\", "\\\\").replace("\"", "\\\"") + "\""; }
 
