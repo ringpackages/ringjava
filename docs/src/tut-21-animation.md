@@ -27,4 +27,4 @@ The timer runs the function every few milliseconds on the Ring thread. The funct
 
 ## Next
 
-[Applications](applications.html)
+[Queries](tut-22-queries.html)

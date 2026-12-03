@@ -22,6 +22,7 @@ func javaShots
 		["java","samples/UsingJava/tutorials","ch19_menus_dialogs.ring","tut-ch19_menus_dialogs.png",2500,cMarker,"",""],
 		["java","samples/UsingJava/tutorials","ch20_painting.ring","tut-ch20_painting.png",2500,cMarker,"",""],
 		["java","samples/UsingJava/tutorials","ch21_animation.ring","tut-ch21_animation.png",2500,cMarker,"",""],
+		["java","samples/UsingJava/tutorials","ch23_builders.ring","tut-ch23_builders.png",2500,cMarker,"",""],
 		["java",cFx,"05_javafx_hello.ring","fx-05_javafx_hello-clicked.png",4000,cMarker,"{nl}oButton.fire(){nl}oButton.fire(){nl}oButton.fire(){nl}",""]
 	]
 	for aShot in aList

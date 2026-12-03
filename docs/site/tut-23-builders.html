@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Window builders · RingJava</title>
+<meta name="description" content="A form with a menu in a few lines: jWindow, jForm, jBorder, jRow and jMenuBar.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="queries.html">Queries</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<a href="builders.html">Window builders</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<a href="tut-22-queries.html">Queries</a>
+<a href="tut-23-builders.html" class="cur">Window builders</a>
+<a href="tut-24-javadatabase.html">JavaDatabase</a>
+<a href="tut-25-webserver.html">A web server</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="web.html">Web server</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>Window builders</h1><p class="lead">A form with a menu in a few lines: jWindow, jForm, jBorder, jRow and jMenuBar.</p>
+<h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
+<ul><li><code>jWindow</code>, <code>jShow</code> and <code>jMainLoop</code>,</li><li>controls with a handler: <code>jField</code>, <code>jCombo</code>, <code>jCheck</code>, <code>jButton</code>,</li><li>layouts: <code>jForm</code>, <code>jColumn</code>, <code>jRow</code>, <code>jBorder</code>, <code>jPad</code>,</li><li>a menu bar with a shortcut.</li></ul>
+<h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch23_builders.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 23: window builders - a form in a few lines</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+oWin = jWindow(<span class="s">"Greeting"</span>,<span class="n">380</span>,<span class="n">200</span>)
+oName = jField(<span class="s">""</span>,<span class="n">16</span>,<span class="s">"onGreet"</span>)
+oLanguage = jCombo([<span class="s">"English"</span>,<span class="s">"Arabic"</span>,<span class="s">"French"</span>],<span class="s">"onGreet"</span>)
+oLoud = jCheck(<span class="s">"Loud"</span>,<span class="k">false</span>,<span class="s">"onGreet"</span>)
+oOutput = jLabel(<span class="s">" "</span>)
+
+oForm = jForm([
+	[<span class="s">"Name"</span>,oName],
+	[<span class="s">"Language"</span>,oLanguage],
+	[<span class="s">""</span>,oLoud]
+],<span class="n">8</span>)
+
+oWin.<span class="f">add</span>([jBorder(
+		jPad(jColumn([oForm,oOutput],<span class="n">12</span>),<span class="n">12</span>),
+		<span class="k">NULL</span>,
+		jPad(jRow([jButton(<span class="s">"Greet"</span>,<span class="s">"onGreet"</span>),jButton(<span class="s">"Close"</span>,<span class="s">"onClose"</span>)],<span class="n">8</span>),<span class="n">8</span>),
+		<span class="k">NULL</span>,
+		<span class="k">NULL</span>
+	),<span class="s">"Center"</span>])
+
+jMenuBar(oWin,[
+	[<span class="s">"File"</span>,[
+		[<span class="s">"Greet"</span>,<span class="s">"onGreet"</span>,<span class="s">"ctrl G"</span>],
+		<span class="s">"-"</span>,
+		[<span class="s">"Close"</span>,<span class="s">"onClose"</span>]
+	]]
+])
+
+jShow(oWin)
+jAutoClose()
+jMainLoop()
+
+<span class="k">func</span> <span class="f">onGreet</span> aArgs
+	aWords = [<span class="s">"Hello"</span>,<span class="s">"Marhaba"</span>,<span class="s">"Bonjour"</span>]
+	cWord = aWords[oLanguage.<span class="f">getSelectedIndex</span>() + <span class="n">1</span>]
+	cText = cWord + <span class="s">" "</span> + oName.<span class="f">getText</span>(<span class="k">NULL</span>)
+	<span class="k">if</span> oLoud.<span class="f">isSelected</span>()
+		cText = upper(cText) + <span class="s">"!"</span>
+	<span class="k">ok</span>
+	oOutput.<span class="f">setText</span>(cText)
+
+<span class="k">func</span> <span class="f">onClose</span> aArgs
+	jStopLoop()</code></pre></div>
+<figure class="shot"><img src="img/shots/tut-ch23_builders.png" alt="The greeting form" loading="lazy"><figcaption>ch23_builders.ring</figcaption></figure>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
+<p>The builders return the objects of Swing, so <code>oName.getText(NULL)</code> and every other method still work. A handler is the name of a Ring function; here one function serves the field, the combo box, the check box, the button and the menu item. The program needs no <code>using { }</code>: the builders load Swing and switch the program to GUI mode. See <a href="builders.html">Window builders</a> for the list.</p>
+<h2 id="exercises">Exercises<a class="anchor" href="#exercises">#</a></h2>
+<ol><li>Add a slider for the size of the greeting.</li><li>Put the controls in a <code>jGrid</code> instead of a <code>jForm</code>.</li><li>Add a menu item that clears the name.</li></ol>
+<h2 id="next">Next<a class="anchor" href="#next">#</a></h2>
+<p><a href="tut-24-javadatabase.html">A database with JavaDatabase</a></p>
+<div class="pager"><a href="tut-22-queries.html"><small>Previous</small>Queries</a><a class="next" href="tut-24-javadatabase.html"><small>Next</small>JavaDatabase</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

@@ -74,6 +74,55 @@ openFile(cFile)
 ? oText.getText(NULL)
 remove(cFile)
 '),"hello")
+jtCheck("TodoList",runApp("TodoList",'
+? len(aIds)
+oTitle.setText("Water the plants")
+oAdd.doClick(NULL)
+? len(aIds)
+oList.setSelectedIndex(0)
+oToggle.doClick(NULL)
+oFilter.setSelectedIndex(1)
+? len(aIds)
+oFilter.setSelectedIndex(0)
+oList.setSelectedIndex(0)
+oDelete.doClick(NULL)
+? len(aIds)
+'),"3,4,2,3")
+
+jtCheck("PaintBoard",runApp("PaintBoard",'
+oTool.setSelectedIndex(2)
+onPress(10,10)
+onRelease(60,40)
+? oCanvas.pixel(10,20)
+? oCanvas.pixel(30,30)
+aColourButtons[2].doClick(NULL)
+? cColour
+oClear.doClick(NULL)
+? oCanvas.pixel(10,20)
+'),"0,16777215,red,16777215")
+
+jtCheck("SalesExplorer",runApp("SalesExplorer",'
+? oModel.getRowCount()
+oRegion.setSelectedIndex(1)
+refresh()
+? oModel.getRowCount()
+oRegion.setSelectedIndex(0)
+oSearch.setText("coffee")
+refresh()
+? oModel.getRowCount()
+oRegion.setSelectedIndex(1)
+refresh()
+? oModel.getRowCount()
+'),"40,10,10,0")
+
+jtCheck("WebDashboard",runApp("WebDashboard",'
+oStart.doClick(NULL)
+? left(cBase,7)
+? jHttpGet(cBase + "/hello/Ann")[2]
+? nHits
+oStop.doClick(NULL)
+? oAddress.getText()
+'),"http://,Hello Ann,1,not running")
 jtSummary()
 
 # runs the application with the code before jAutoClose(): the lines it prints, joined with ","

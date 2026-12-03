@@ -26,5 +26,6 @@ A window stays open until you close it. To close it automatically after a time, 
 | Services | [HTTP](tut-10-http.html), [Hashing and encryption](tut-11-security.html), [A database](tut-12-database.html) |
 | Packages | [JSON with Jackson](tut-13-json.html), [HTML with jsoup](tut-14-html.html), [Your own Java class](tut-15-own-class.html) |
 | Windows | [A first window](tut-16-window.html), [Controls](tut-17-controls.html), [Layouts](tut-18-layouts.html), [Menus and dialogs](tut-19-menus-dialogs.html), [Drawing and images](tut-20-painting.html), [Animation](tut-21-animation.html) |
+| Helpers | [Queries](tut-22-queries.html), [Window builders](tut-23-builders.html), [JavaDatabase](tut-24-javadatabase.html), [A web server](tut-25-webserver.html) |
 
-After the tutorials, [Applications](applications.html) shows twelve complete programs.
+After the tutorials, [Applications](applications.html) shows sixteen complete programs.

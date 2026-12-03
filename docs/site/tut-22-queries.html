@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queries · RingJava</title>
+<meta name="description" content="jQuery filters, sorts, groups and totals a list with one chain of calls.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="queries.html">Queries</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<a href="builders.html">Window builders</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<a href="tut-22-queries.html" class="cur">Queries</a>
+<a href="tut-23-builders.html">Window builders</a>
+<a href="tut-24-javadatabase.html">JavaDatabase</a>
+<a href="tut-25-webserver.html">A web server</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="web.html">Web server</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>Queries</h1><p class="lead">jQuery filters, sorts, groups and totals a list with one chain of calls.</p>
+<h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
+<ul><li><code>jQuery(list)</code> and the operators <code>filter</code>, <code>map</code>, <code>sortBy</code>, <code>thenBy</code>, <code>groupBy</code>,</li><li>the code of an operator: Ring text where <code>x</code> is the item, or the name of a function,</li><li>totals: <code>sum</code>, <code>average</code>, <code>first</code>, <code>reduce</code>, <code>join</code>,</li><li>a Java collection as the source of a query.</li></ul>
+<h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch22_queries.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 22: queries - filter, sort, group and total a list with jQuery</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using {
+	<span class="s">"java.util"</span>
+}
+
+<span class="c"># 1. a list of rows: [name, city, age]</span>
+aPeople = [
+	[<span class="s">"Ali"</span>,<span class="s">"Cairo"</span>,<span class="n">31</span>],
+	[<span class="s">"Sara"</span>,<span class="s">"Dubai"</span>,<span class="n">27</span>],
+	[<span class="s">"Omar"</span>,<span class="s">"Cairo"</span>,<span class="n">45</span>],
+	[<span class="s">"Lina"</span>,<span class="s">"Riyadh"</span>,<span class="n">38</span>],
+	[<span class="s">"Zaid"</span>,<span class="s">"Dubai"</span>,<span class="n">19</span>]
+]
+
+<span class="c"># 2. filter and sort: the code of an operator is Ring text, x is the item</span>
+aOlder = jQuery(aPeople).<span class="f">filter</span>(<span class="s">"x[3] &gt; 25"</span>).<span class="f">sortByDesc</span>(<span class="s">"x[3]"</span>).<span class="f">toList</span>()
+<span class="k">for</span> aPerson <span class="k">in</span> aOlder
+	? aPerson[<span class="n">1</span>] + <span class="s">" "</span> + aPerson[<span class="n">3</span>]
+<span class="k">next</span>
+
+<span class="c"># 3. map, join and the values of a list</span>
+? jQuery(aPeople).<span class="f">sortBy</span>(<span class="s">"x[1]"</span>).<span class="f">map</span>(<span class="s">"x[1]"</span>).<span class="f">join</span>(<span class="s">", "</span>)
+? <span class="s">"average age "</span> + jQuery(aPeople).<span class="f">average</span>(<span class="s">"x[3]"</span>)
+? <span class="s">"oldest "</span> + jQuery(aPeople).<span class="f">sortByDesc</span>(<span class="s">"x[3]"</span>).<span class="f">first</span>()[<span class="n">1</span>]
+? <span class="s">"anyone under 20? "</span> + jQuery(aPeople).<span class="f">anyMatch</span>(<span class="s">"x[3] &lt; 20"</span>)
+
+<span class="c"># 4. group by a key: a list of [key, items]</span>
+<span class="k">for</span> aGroup <span class="k">in</span> jQuery(aPeople).<span class="f">sortBy</span>(<span class="s">"x[2]"</span>).<span class="f">groupBy</span>(<span class="s">"x[2]"</span>).<span class="f">toList</span>()
+	? aGroup[<span class="n">1</span>] + <span class="s">": "</span> + jQuery(aGroup[<span class="n">2</span>]).<span class="f">map</span>(<span class="s">"x[1]"</span>).<span class="f">join</span>(<span class="s">", "</span>)
+<span class="k">next</span>
+
+<span class="c"># 5. sorting by two keys; the sort is stable</span>
+? jQuery(aPeople).<span class="f">sortBy</span>(<span class="s">"x[2]"</span>).<span class="f">thenByDesc</span>(<span class="s">"x[3]"</span>).<span class="f">map</span>(<span class="s">"x[1]"</span>).<span class="f">join</span>(<span class="s">" "</span>)
+
+<span class="c"># 6. a function can be the operator: its name is given as text</span>
+? jQuery(jRange(<span class="n">1</span>,<span class="n">10</span>)).<span class="f">filter</span>(<span class="s">"isEven"</span>).<span class="f">map</span>(<span class="s">"x * x"</span>).<span class="f">join</span>(<span class="s">" "</span>)
+
+<span class="c"># 7. a Java collection is a source too</span>
+oWords = <span class="k">new</span> <span class="t">ArrayList</span>
+oWords.<span class="f">add</span>(<span class="s">"pear"</span>)
+oWords.<span class="f">add</span>(<span class="s">"fig"</span>)
+oWords.<span class="f">add</span>(<span class="s">"apple"</span>)
+? jQuery(oWords).<span class="f">sortBy</span>(<span class="s">"len(x)"</span>).<span class="f">join</span>(<span class="s">" &lt; "</span>)
+
+<span class="c"># 8. reduce: x is the result so far and y the next item</span>
+? jQuery(jRange(<span class="n">1</span>,<span class="n">5</span>)).<span class="f">reduce</span>(<span class="n">1</span>,<span class="s">"x * y"</span>)
+
+<span class="k">func</span> <span class="f">isEven</span> x
+	<span class="k">return</span> x % <span class="n">2</span> = <span class="n">0</span></code></pre></div>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>Omar 45
+Lina 38
+Ali 31
+Sara 27
+Ali, Lina, Omar, Sara, Zaid
+average age 32
+oldest Omar
+anyone under 20? 1
+Cairo: Ali, Omar
+Dubai: Sara, Zaid
+Riyadh: Lina
+Omar Ali Sara Zaid Lina
+4 16 36 64 100
+fig &lt; pear &lt; apple
+120</code></pre></div>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
+<p>Each operator gives a new query and leaves the list as it was, so a chain reads from left to right. The code of an operator is compiled once from its text; <code>x</code> is the item (and <code>y</code> the next item in <code>reduce</code>). A Java collection is copied to a Ring list at the start of the chain, one call into Java, and the rest runs in Ring. The sorts are stable, so <code>sortBy("x[2]").thenByDesc("x[3]")</code> and a sort by two keys give the same rows. See <a href="queries.html">Queries</a> for every operator.</p>
+<h2 id="exercises">Exercises<a class="anchor" href="#exercises">#</a></h2>
+<ol><li>List the cities with the number of people in each.</li><li>Print the three youngest names, oldest first.</li><li>Make a query on the lines of a text file that Java reads for you.</li></ol>
+<h2 id="next">Next<a class="anchor" href="#next">#</a></h2>
+<p><a href="tut-23-builders.html">Window builders</a></p>
+<div class="pager"><a href="tut-21-animation.html"><small>Previous</small>Animation</a><a class="next" href="tut-23-builders.html"><small>Next</small>Window builders</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

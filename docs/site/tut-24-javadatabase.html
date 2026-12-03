@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaDatabase · RingJava</title>
+<meta name="description" content="Tables and rows without SQL: a model as data, keys made by the database, conditions with parameters, relations and a transaction.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="queries.html">Queries</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<a href="builders.html">Window builders</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<a href="tut-22-queries.html">Queries</a>
+<a href="tut-23-builders.html">Window builders</a>
+<a href="tut-24-javadatabase.html" class="cur">JavaDatabase</a>
+<a href="tut-25-webserver.html">A web server</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="web.html">Web server</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>JavaDatabase</h1><p class="lead">Tables and rows without SQL: a model as data, keys made by the database, conditions with parameters, relations and a transaction.</p>
+<h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
+<ul><li>the model of a database as data,</li><li><code>insert</code>, <code>byKey</code>, <code>where</code>, <code>query</code>, <code>update</code>, <code>remove</code>,</li><li><code>{0}</code> marks that become real parameters,</li><li>relations (<code>children</code>, <code>parent</code>) and <code>begin</code>/<code>rollback</code>.</li></ul>
+<h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch24_javadatabase.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 24: JavaDatabase - tables and rows without SQL (H2 in memory; the jar comes from Maven Central the first time)</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+jMaven(<span class="s">"com.h2database:h2:2.2.224"</span>)
+
+<span class="c"># 1. the model: tables and columns are data, the tables are created when they do not exist</span>
+oDb = <span class="k">new</span> <span class="t">JavaDatabase</span>(<span class="s">"jdbc:h2:mem:tutorial"</span>,[
+	[<span class="s">"Authors"</span>,[
+		[<span class="s">"Id"</span>,<span class="s">"int"</span>,<span class="n">1</span>],
+		[<span class="s">"Name"</span>,<span class="s">"string"</span>,<span class="n">0</span>]
+	]],
+	[<span class="s">"Books"</span>,[
+		[<span class="s">"Id"</span>,<span class="s">"int"</span>,<span class="n">1</span>],
+		[<span class="s">"Title"</span>,<span class="s">"string"</span>,<span class="n">0</span>],
+		[<span class="s">"Published"</span>,<span class="s">"int"</span>,<span class="n">0</span>],
+		[<span class="s">"AuthorId"</span>,<span class="s">"int"</span>,<span class="n">0</span>,[[<span class="s">"references"</span>,<span class="s">"Authors"</span>]]]
+	]]
+])
+
+<span class="c"># 2. insert gives the key that the database made</span>
+nTolkien = oDb.<span class="f">insert</span>(<span class="s">"Authors"</span>,[[<span class="s">"Name"</span>,<span class="s">"Tolkien"</span>]])
+nAdams = oDb.<span class="f">insert</span>(<span class="s">"Authors"</span>,[[<span class="s">"Name"</span>,<span class="s">"Adams"</span>]])
+oDb.<span class="f">insert</span>(<span class="s">"Books"</span>,[[<span class="s">"Title"</span>,<span class="s">"The Hobbit"</span>],[<span class="s">"Published"</span>,<span class="n">1937</span>],[<span class="s">"AuthorId"</span>,nTolkien]])
+oDb.<span class="f">insert</span>(<span class="s">"Books"</span>,[[<span class="s">"Title"</span>,<span class="s">"The Lord of the Rings"</span>],[<span class="s">"Published"</span>,<span class="n">1954</span>],[<span class="s">"AuthorId"</span>,nTolkien]])
+oDb.<span class="f">insert</span>(<span class="s">"Books"</span>,[[<span class="s">"Title"</span>,<span class="s">"The Hitchhiker's Guide"</span>],[<span class="s">"Published"</span>,<span class="n">1979</span>],[<span class="s">"AuthorId"</span>,nAdams]])
+
+<span class="c"># 3. read: a row is a list of [name, value] pairs</span>
+aRow = oDb.<span class="f">byKey</span>(<span class="s">"Books"</span>,<span class="n">1</span>)
+? jDbValue(aRow,<span class="s">"Title"</span>) + <span class="s">" ("</span> + jDbValue(aRow,<span class="s">"Published"</span>) + <span class="s">")"</span>
+
+<span class="c"># 4. a condition is SQL with {0} {1} marks that become real parameters</span>
+<span class="k">for</span> aBook <span class="k">in</span> oDb.<span class="f">where</span>(<span class="s">"Books"</span>,<span class="s">"Published &gt; {0} AND Title LIKE {1}"</span>,[<span class="n">1940</span>,<span class="s">"The%"</span>])
+	? jDbValue(aBook,<span class="s">"Title"</span>)
+<span class="k">next</span>
+
+<span class="c"># 5. a query as data, and totals</span>
+aRows = oDb.<span class="f">query</span>(<span class="s">"Books"</span>,[[<span class="s">"orderby"</span>,[[<span class="s">"Published"</span>,<span class="s">"desc"</span>]]],[<span class="s">"take"</span>,<span class="n">2</span>],[<span class="s">"select"</span>,[<span class="s">"Title"</span>,<span class="s">"Published"</span>]]])
+<span class="k">for</span> aBook <span class="k">in</span> aRows
+	? jDbValue(aBook,<span class="s">"Title"</span>)
+<span class="k">next</span>
+? <span class="s">"books: "</span> + oDb.<span class="f">count</span>(<span class="s">"Books"</span>) + <span class="s">", first published "</span> + oDb.<span class="f">min</span>(<span class="s">"Books"</span>,<span class="s">"Published"</span>,[])
+
+<span class="c"># 6. relations</span>
+? <span class="s">"Tolkien wrote "</span> + len(oDb.<span class="f">children</span>(<span class="s">"Authors"</span>,nTolkien,<span class="s">"Books"</span>)) + <span class="s">" books"</span>
+? <span class="s">"The author of book 3: "</span> + jDbValue(oDb.<span class="f">parent</span>(<span class="s">"Books"</span>,<span class="n">3</span>,<span class="s">"Authors"</span>),<span class="s">"Name"</span>)
+
+<span class="c"># 7. update, delete and a transaction</span>
+oDb.<span class="f">update</span>(<span class="s">"Books"</span>,<span class="n">1</span>,[[<span class="s">"Published"</span>,<span class="n">1938</span>]])
+oDb.<span class="f">begin</span>()
+oDb.<span class="f">remove</span>(<span class="s">"Books"</span>,<span class="n">3</span>)
+oDb.<span class="f">rollback</span>()
+? <span class="s">"after the rollback: "</span> + oDb.<span class="f">count</span>(<span class="s">"Books"</span>) + <span class="s">" books"</span>
+oDb.<span class="f">close</span>()</code></pre></div>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>The Hobbit (1937)
+The Lord of the Rings
+The Hitchhiker's Guide
+The Hitchhiker's Guide
+The Lord of the Rings
+books: 3, first published 1937
+Tolkien wrote 2 books
+The author of book 3: Adams
+after the rollback: 3 books</code></pre></div>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
+<p><code>JavaDatabase</code> makes the tables that do not exist from the model, and every method builds a statement with parameters, so a value in a condition is never joined into the SQL text. The names of tables and columns are checked. Avoid the reserved words of SQL for a column (<code>Year</code>, <code>Order</code>, <code>Group</code>, <code>User</code>): the database refuses them. The same program works on SQLite or PostgreSQL by changing the URL and the jar. See <a href="jdbc.html">Databases</a>.</p>
+<h2 id="exercises">Exercises<a class="anchor" href="#exercises">#</a></h2>
+<ol><li>Add a <code>Reviews</code> table that references <code>Books</code>.</li><li>Print the number of books of each author with <code>groupCount</code>.</li><li>Use a SQLite file instead of H2.</li></ol>
+<h2 id="next">Next<a class="anchor" href="#next">#</a></h2>
+<p><a href="tut-25-webserver.html">A web server</a></p>
+<div class="pager"><a href="tut-23-builders.html"><small>Previous</small>Window builders</a><a class="next" href="tut-25-webserver.html"><small>Next</small>A web server</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

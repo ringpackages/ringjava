@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A web server · RingJava</title>
+<meta name="description" content="JavaWebServer answers requests with Ring functions; jHttpGet and jHttpPost call it from the same program.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="queries.html">Queries</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<a href="builders.html">Window builders</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<a href="tut-22-queries.html">Queries</a>
+<a href="tut-23-builders.html">Window builders</a>
+<a href="tut-24-javadatabase.html">JavaDatabase</a>
+<a href="tut-25-webserver.html" class="cur">A web server</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="web.html">Web server</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>A web server</h1><p class="lead">JavaWebServer answers requests with Ring functions; jHttpGet and jHttpPost call it from the same program.</p>
+<h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
+<ul><li>routes with <code>onGet</code>, <code>onPost</code> and a part <code>:name</code>,</li><li>the request: <code>param</code>, <code>query</code>, <code>body</code>,</li><li>the answer: a text, <code>[status, type, text]</code> or <code>jWebJson</code>,</li><li>a client that waits while the handlers run.</li></ul>
+<h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch25_webserver.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 25: a web server and a client in one program</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+<span class="c"># 1. the server: a route is a path and the name of a Ring function (port 0 takes a free port)</span>
+oServer = <span class="k">new</span> <span class="t">JavaWebServer</span>(<span class="n">0</span>)
+oServer.<span class="f">onGet</span>(<span class="s">"/"</span>,<span class="s">"home"</span>)
+oServer.<span class="f">onGet</span>(<span class="s">"/hello/:name"</span>,<span class="s">"hello"</span>)
+oServer.<span class="f">onGet</span>(<span class="s">"/search"</span>,<span class="s">"search"</span>)
+oServer.<span class="f">onPost</span>(<span class="s">"/echo"</span>,<span class="s">"echo"</span>)
+oServer.<span class="f">onGet</span>(<span class="s">"/api/book"</span>,<span class="s">"book"</span>)
+cBase = oServer.<span class="f">url</span>()
+? <span class="s">"the server runs"</span>
+
+<span class="c"># 2. the client waits while the Ring functions answer</span>
+aAnswer = jHttpGet(cBase + <span class="s">"/"</span>)
+? <span class="s">""</span> + aAnswer[<span class="n">1</span>] + <span class="s">" "</span> + aAnswer[<span class="n">2</span>]
+
+<span class="c"># 3. a part of the path (:name) and the query string</span>
+? jHttpGet(cBase + <span class="s">"/hello/Ring"</span>)[<span class="n">2</span>]
+? jHttpGet(cBase + <span class="s">"/search?q=java&amp;page=2"</span>)[<span class="n">2</span>]
+
+<span class="c"># 4. a POST with a body</span>
+? jHttpPost(cBase + <span class="s">"/echo"</span>,<span class="s">"a text"</span>,<span class="s">"text/plain"</span>)[<span class="n">2</span>]
+
+<span class="c"># 5. JSON: a list of [name, value] pairs is an object</span>
+aAnswer = jHttpGet(cBase + <span class="s">"/api/book"</span>)
+? aAnswer[<span class="n">2</span>]
+
+<span class="c"># 6. a path without a route is a 404</span>
+? jHttpGet(cBase + <span class="s">"/nothing"</span>)[<span class="n">1</span>]
+
+? <span class="s">"requests handled: "</span> + oServer.<span class="f">requests</span>()
+oServer.<span class="f">close</span>()
+
+<span class="k">func</span> <span class="f">home</span> oRequest
+	<span class="k">return</span> <span class="s">"&lt;h1&gt;Hello&lt;/h1&gt;"</span>
+
+<span class="k">func</span> <span class="f">hello</span> oRequest
+	<span class="k">return</span> <span class="s">"Hello "</span> + oRequest.<span class="f">param</span>(<span class="s">"name"</span>) + <span class="s">"!"</span>
+
+<span class="k">func</span> <span class="f">search</span> oRequest
+	<span class="k">return</span> <span class="s">"searching "</span> + oRequest.<span class="f">query</span>(<span class="s">"q"</span>) + <span class="s">" on page "</span> + oRequest.<span class="f">query</span>(<span class="s">"page"</span>)
+
+<span class="k">func</span> <span class="f">echo</span> oRequest
+	<span class="k">return</span> [<span class="n">201</span>,<span class="s">"text/plain"</span>,<span class="s">"you sent: "</span> + oRequest.<span class="f">body</span>()]
+
+<span class="k">func</span> <span class="f">book</span> oRequest
+	<span class="k">return</span> jWebJson([[<span class="s">"title"</span>,<span class="s">"The Hobbit"</span>],[<span class="s">"year"</span>,<span class="n">1937</span>],[<span class="s">"tags"</span>,[<span class="s">"fantasy"</span>,<span class="s">"classic"</span>]]])</code></pre></div>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>the server runs
+200 &lt;h1&gt;Hello&lt;/h1&gt;
+Hello Ring!
+searching java on page 2
+you sent: a text
+{"title":"The Hobbit","year":1937,"tags":["fantasy","classic"]}
+404
+requests handled: 6</code></pre></div>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
+<p>The server of the JDK runs on its own threads, but the handlers are Ring functions that run on the Ring thread, when the program waits. <code>jHttpGet</code> waits in the way that lets them run, so a server and its client can live in one program. A program that only serves calls <code>oServer.run()</code>. See <a href="web.html">Web server</a>.</p>
+<h2 id="exercises">Exercises<a class="anchor" href="#exercises">#</a></h2>
+<ol><li>Add a route that returns the time as JSON.</li><li>Keep a counter in a global variable and show it on <code>/</code>.</li><li>Add a <code>notFound</code> handler with a nicer page.</li></ol>
+<h2 id="next">Next<a class="anchor" href="#next">#</a></h2>
+<p><a href="applications.html">Applications</a></p>
+<div class="pager"><a href="tut-24-javadatabase.html"><small>Previous</small>JavaDatabase</a><a class="next" href="applications.html"><small>Next</small>Applications</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>
