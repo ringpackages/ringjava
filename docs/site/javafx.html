@@ -28,7 +28,6 @@
 <a href="getting-started.html">Getting started</a>
 <a href="distribution.html">Installing and distributing</a>
 <a href="concepts.html">Core concepts</a>
-<a href="rules-and-limits.html">Rules and limits</a>
 <h4>Using Java</h4>
 <a href="core-api.html">Core API</a>
 <a href="callbacks-threads.html">Callbacks and threads</a>
@@ -42,6 +41,7 @@
 <a href="jdbc.html">Databases</a>
 <a href="javafx.html" class="cur">JavaFX</a>
 <h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
 <a href="how-it-works.html">How it works</a>
 <a href="generator.html">The generator</a>
 <a href="testing.html">Tests</a>
@@ -70,7 +70,7 @@ jMainLoop()
 <p>Custom controls and <code>Application</code> subclasses need Java code (Ring cannot subclass a Java class); everything that is built from the existing classes and listeners works.</p>
 <h2 id="notes">Notes<a class="anchor" href="#notes">#</a></h2>
 <ul><li>Plain class names are used (<code>Label</code>, <code>Button</code>); a name that clashes with a JDK class gets a prefix, for example <code>ShapePath</code> (javafx.scene.shape.Path) and <code>BeansObservable</code>.</li><li>Do not mix <code>java.awt</code> / <code>javax.swing</code> classes with <code>javafx.scene.control</code> in one program: <code>jImport</code> raises an error for the clash.</li><li>JavaFX prints a warning "Unsupported JavaFX configuration" because the jars are on the class path, not the module path; it is harmless.</li><li>Events run on the Ring thread and calls made from them go to the JavaFX thread, so <code>oLabel.setText(...)</code> in a handler is safe.</li><li>Set <code>RINGJAVA_AUTOCLOSE=1500</code> to close the windows by themselves (used by the samples and tests).</li></ul>
-<div class="pager"><a href="jdbc.html"><small>Previous</small>Databases</a><a class="next" href="how-it-works.html"><small>Next</small>How it works</a></div>
+<div class="pager"><a href="jdbc.html"><small>Previous</small>Databases</a><a class="next" href="rules-and-limits.html"><small>Next</small>Rules and limits</a></div>
 <footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
 </article>
 <aside class="toc" id="toc"></aside>

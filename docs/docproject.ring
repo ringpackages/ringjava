@@ -26,7 +26,6 @@ aDocProject = [
 		["getting-started","Getting started","Start"],
 		["distribution","Installing and distributing","Start"],
 		["concepts","Core concepts","Start"],
-		["rules-and-limits","Rules and limits","Start"],
 		["core-api","Core API","Using Java"],
 		["callbacks-threads","Callbacks and threads","Using Java"],
 		["gui","Windows and events","Using Java"],
@@ -36,6 +35,7 @@ aDocProject = [
 		["maven","Maven packages","The Java ecosystem"],
 		["jdbc","Databases","The Java ecosystem"],
 		["javafx","JavaFX","The Java ecosystem"],
+		["rules-and-limits","Rules and limits","Inside"],
 		["how-it-works","How it works","Inside"],
 		["generator","The generator","Inside"],
 		["testing","Tests","Inside"]
