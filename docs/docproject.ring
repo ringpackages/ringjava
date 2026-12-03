@@ -62,6 +62,7 @@ aDocProject = [
 		["gallery-javafx","JavaFX sample","Samples"],
 		["maven","Maven packages","The Java ecosystem"],
 		["jdbc","Databases","The Java ecosystem"],
+		["web","Web server","The Java ecosystem"],
 		["javafx","JavaFX","The Java ecosystem"],
 		["api","Class reference","Reference"],
 		["rules-and-limits","Rules and limits","Inside"],

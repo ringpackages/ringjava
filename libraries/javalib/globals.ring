@@ -53,3 +53,8 @@ aJavaLambdaNames = []
 
 # The Swing classes were loaded by the builders (swing.ring)
 lJavaSwingReady = false
+
+# The web helpers (web.ring): the classes are loaded, the servers of the program and the answer that jHttpGet waits for
+lJavaWebReady = false
+aJavaWebServers = []
+oJavaHttpFuture = NULL

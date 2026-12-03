@@ -32,13 +32,15 @@ sh samples/UsingJava/tests/run.sh [path/to/ring]
 | `t17_mixins` | an object that is several interfaces at once: the combined Ring class (a compiled class that implements `Runnable`, `Comparable` and `Supplier`), `List.of` |
 | `t20_query` | `jQuery`: every operator, stable and multi-key sorts, Java collections, arrays, maps and streams as sources, objects by `equals` and `compareTo`, the errors |
 | `t21_swing` | the window builders without a display: controls and handlers, layouts, menus, colours, `JCanvas` drawing, saving and the mouse |
+| `t22_data` | `JavaDatabase` on H2 and on SQLite: the model, keys, parameters, queries as data, aggregates, relations, transactions, the errors |
+| `t23_web` | `JavaWebServer` with `jHttpGet` and `jHttpPost` in one program: routes, parameters, forms, JSON, errors, headers |
 | `t16_tutorials` | every tutorial and every application runs without an error (the windows close by themselves; needs the package installed and a display) |
 
 The windows of the samples are checked by `samples/UsingJava/gui/run_all.ps1` or `run_all.sh` (needs a display; each window closes by itself).
 
 ## Linux
 
-The same tests run on Linux (tried on Ubuntu with Ring 1.28 and JDK 21: 21 files, all checks pass, about two minutes). `JAVA_HOME` names the JDK, and `libring.so` (and `libring_java.so`) must be found by the loader when Ring is built as a shared library:
+The same tests run on Linux (tried on Ubuntu with Ring 1.28 and JDK 21: 23 files, all checks pass, about two minutes). `JAVA_HOME` names the JDK, and `libring.so` (and `libring_java.so`) must be found by the loader when Ring is built as a shared library:
 
 ```
 export JAVA_HOME=$HOME/jdk/jdk-21

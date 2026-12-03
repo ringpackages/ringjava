@@ -31,7 +31,8 @@ oList.add("Java")
 | [Callbacks and threads](callbacks-threads.html) | Ring code that Java runs, `jPump`, `jJoin`, executors |
 | [Windows and events](gui.html) | Swing and AWT: `jGui`, `jMainLoop`, listeners, timers, dialogs |
 | [Maven packages](maven.html) | `jMaven`: any package of Maven Central, with its dependencies |
-| [Databases](jdbc.html) | JDBC: `jSqlConnect`, `jSqlQuery`, `jSqlExec` |
+| [Databases](jdbc.html) | JDBC: `jSqlConnect`, `jSqlQuery`, `jSqlExec`, and `JavaDatabase` (tables and rows without SQL) |
+| [Web server](web.html) | `JavaWebServer`, `jHttpGet`, `jWebJson`: a web server and a client in Ring |
 | [JavaFX](javafx.html) | `jJavaFX`: JavaFX windows from Ring |
 | [How it works](how-it-works.html) | the three layers and the wire format |
 | [The generator](generator.html) | `GenRing.java`: the Ring classes of the JDK and of your jars |

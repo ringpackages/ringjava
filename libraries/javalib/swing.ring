@@ -321,49 +321,49 @@ func jvCanvasMouse  j_cFunc, j_cWanted
 #	oCanvas.onPress("onDraw")        # func onDraw nX, nY
 class JCanvas
 
-	nWidth = 0
-	nHeight = 0
-	oImage = NULL
-	oGraphics = NULL
-	oLabel = NULL
+	cv_nWidth = 0
+	cv_nHeight = 0
+	cv_oImage = NULL
+	cv_oGraphics = NULL
+	cv_oLabel = NULL
 
 	func init  nW, nH
 		jvSwing()
-		nWidth = nW
-		nHeight = nH
-		oImage = (new BufferedImage).@New([nW,nH,1])
-		oGraphics = oImage.createGraphics()
-		oGraphics.setRenderingHint(jGetStatic("java.awt.RenderingHints","KEY_ANTIALIASING"),jGetStatic("java.awt.RenderingHints","VALUE_ANTIALIAS_ON"))
-		oLabel = new JLabel(new ImageIcon(oImage))
+		cv_nWidth = nW
+		cv_nHeight = nH
+		cv_oImage = (new BufferedImage).@New([nW,nH,1])
+		cv_oGraphics = cv_oImage.createGraphics()
+		cv_oGraphics.setRenderingHint(jGetStatic("java.awt.RenderingHints","KEY_ANTIALIASING"),jGetStatic("java.awt.RenderingHints","VALUE_ANTIALIAS_ON"))
+		cv_oLabel = new JLabel(new ImageIcon(cv_oImage))
 		clear("white")
 		color("black")
 
 	# The Swing control that shows the picture
 	func component
-		return oLabel
+		return cv_oLabel
 
 	func width
-		return nWidth
+		return cv_nWidth
 
 	func height
-		return nHeight
+		return cv_nHeight
 
 	# The colour of the next shapes
 	func color  xColor
-		oGraphics.setColor(jvColor(xColor))
+		cv_oGraphics.setColor(jvColor(xColor))
 		return self
 
 	# Fill the whole surface with a colour (the drawing colour is not changed)
 	func clear  xColor
-		oSaved = oGraphics.getColor()
-		oGraphics.setColor(jvColor(xColor))
-		oGraphics.fillRect(0,0,nWidth,nHeight)
-		oGraphics.setColor(oSaved)
+		oSaved = cv_oGraphics.getColor()
+		cv_oGraphics.setColor(jvColor(xColor))
+		cv_oGraphics.fillRect(0,0,cv_nWidth,cv_nHeight)
+		cv_oGraphics.setColor(oSaved)
 		return self
 
 	# The width of the lines
 	func lineWidth  nWidthOfLine
-		oGraphics.setStroke((new BasicStroke).@New([nWidthOfLine]))
+		cv_oGraphics.setStroke((new BasicStroke).@New([nWidthOfLine]))
 		return self
 
 	func font  cName, nSize, lBold
@@ -371,41 +371,41 @@ class JCanvas
 		if lBold
 			nStyle = 1
 		ok
-		oGraphics.setFont((new Font).@New([cName,nStyle,nSize]))
+		cv_oGraphics.setFont((new Font).@New([cName,nStyle,nSize]))
 		return self
 
 	func line  nX1, nY1, nX2, nY2
-		oGraphics.drawLine(nX1,nY1,nX2,nY2)
+		cv_oGraphics.drawLine(nX1,nY1,nX2,nY2)
 		return self
 
 	func rect  nX, nY, nW, nH
-		oGraphics.drawRect(nX,nY,nW,nH)
+		cv_oGraphics.drawRect(nX,nY,nW,nH)
 		return self
 
 	func fillRect  nX, nY, nW, nH
-		oGraphics.fillRect(nX,nY,nW,nH)
+		cv_oGraphics.fillRect(nX,nY,nW,nH)
 		return self
 
 	func oval  nX, nY, nW, nH
-		oGraphics.drawOval(nX,nY,nW,nH)
+		cv_oGraphics.drawOval(nX,nY,nW,nH)
 		return self
 
 	func fillOval  nX, nY, nW, nH
-		oGraphics.fillOval(nX,nY,nW,nH)
+		cv_oGraphics.fillOval(nX,nY,nW,nH)
 		return self
 
 	# A text with its base line at nY
 	func text  cText, nX, nY
-		oGraphics.drawString(cText,nX,nY)
+		cv_oGraphics.drawString(cText,nX,nY)
 		return self
 
 	# The colour of a point as a number (0xRRGGBB)
 	func pixel  nX, nY
-		return oImage.getRGB([nX,nY]) & 16777215
+		return cv_oImage.getRGB([nX,nY]) & 16777215
 
 	# Show what has been drawn
 	func update
-		oLabel.repaint(NULL)
+		cv_oLabel.repaint(NULL)
 		return self
 
 	# Save the picture: oCanvas.save("picture.png")  (the format is the extension: png, jpg, bmp, gif)
@@ -421,26 +421,26 @@ class JCanvas
 		if nDot > 0
 			cFormat = lower(substr(cFile,nDot + 1))
 		ok
-		jStatic("javax.imageio.ImageIO","write",[oImage,cFormat,jNew("java.io.File",[cFile])])
+		jStatic("javax.imageio.ImageIO","write",[cv_oImage,cFormat,jNew("java.io.File",[cFile])])
 		return self
 
 	# Handlers of the mouse: a Ring function with the position in the picture, func onPress nX, nY
 	func onPress  cHandler
-		oLabel.addMouseListener(jCallback('jvCanvasMouse("' + cHandler + '","mousePressed")'))
+		cv_oLabel.addMouseListener(jCallback('jvCanvasMouse("' + cHandler + '","mousePressed")'))
 		return self
 
 	func onRelease  cHandler
-		oLabel.addMouseListener(jCallback('jvCanvasMouse("' + cHandler + '","mouseReleased")'))
+		cv_oLabel.addMouseListener(jCallback('jvCanvasMouse("' + cHandler + '","mouseReleased")'))
 		return self
 
 	func onMove  cHandler
-		oLabel.addMouseMotionListener(jCallback('jvCanvasMouse("' + cHandler + '","mouseMoved")'))
+		cv_oLabel.addMouseMotionListener(jCallback('jvCanvasMouse("' + cHandler + '","mouseMoved")'))
 		return self
 
 	func onDrag  cHandler
-		oLabel.addMouseMotionListener(jCallback('jvCanvasMouse("' + cHandler + '","mouseDragged")'))
+		cv_oLabel.addMouseMotionListener(jCallback('jvCanvasMouse("' + cHandler + '","mouseDragged")'))
 		return self
 
 	func finish
-		oGraphics.dispose()
+		cv_oGraphics.dispose()
 		return self

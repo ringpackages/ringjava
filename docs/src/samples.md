@@ -109,6 +109,18 @@ The output below comes from running the programs (`ringdoc build --refresh` runs
 
 {{output:samples/UsingJava/ecosystem/04_generated_classes.ring}}
 
+## A web server
+
+`samples/UsingJava/introduction/10_web.ring`: a server and a client in one program (see [Web server](web.html)).
+
+## A REST API
+
+`samples/UsingJava/ecosystem/07_rest_api.ring`
+
+{{source:samples/UsingJava/ecosystem/07_rest_api.ring}}
+
+{{output:samples/UsingJava/ecosystem/07_rest_api.ring}}
+
 ## A SQLite file
 
 `samples/UsingJava/ecosystem/06_sqlite_file.ring`
