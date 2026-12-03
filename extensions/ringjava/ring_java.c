@@ -1238,6 +1238,10 @@ RING_FUNC(ring_java_callbackresult)
 
 RING_LIBINIT
 {
+#ifdef _WIN32
+	/* keep this library loaded until the process ends: a Java thread can still be returning from a callback when Ring closes its libraries */
+	{ HMODULE hPin = NULL ; GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_PIN,(LPCSTR) &jv_ownfolder,&hPin) ; }
+#endif
 	RING_API_REGISTER("java_start",ring_java_start);
 	RING_API_REGISTER("java_configure",ring_java_configure);
 	RING_API_REGISTER("java_started",ring_java_started);
