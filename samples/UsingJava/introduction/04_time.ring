@@ -1,5 +1,5 @@
 # Dates and times: java.time
-load "java.ring"
+load "../../../bin/load/java.ring"
 
 using {
 	"java.time"

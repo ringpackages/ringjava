@@ -1,5 +1,5 @@
 # Hello from Java: a static method, an object and a field
-load "java.ring"
+load "../../../bin/load/java.ring"
 
 using {
 	"java.lang"

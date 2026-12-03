@@ -25,10 +25,6 @@ oStage.setTitle("JavaFX from Ring")
 oStage.setScene((new Scene).@New([oBox,320,160]))
 oStage.show()
 
-oButton.fire()
-jSleep(200)
-oButton.fire()
-jSleep(200)
 jAutoClose()
 jMainLoop()
 ? "clicks: " + nClicks

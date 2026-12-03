@@ -1,5 +1,5 @@
 # Threads: Java threads call Ring callbacks while the program waits in jJoin(), jSleep() or jPump()
-load "java.ring"
+load "../../../bin/load/java.ring"
 
 using {
 	"java.lang"

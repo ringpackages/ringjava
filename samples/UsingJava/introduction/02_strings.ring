@@ -1,5 +1,5 @@
 # The String and StringBuilder classes of Java
-load "java.ring"
+load "../../../bin/load/java.ring"
 
 using {
 	"java.lang"

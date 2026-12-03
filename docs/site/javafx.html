@@ -32,6 +32,10 @@
 <a href="core-api.html">Core API</a>
 <a href="callbacks-threads.html">Callbacks and threads</a>
 <a href="gui.html">Windows and events</a>
+<h4>Samples</h4>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
 <h4>The Java ecosystem</h4>
 <a href="maven.html">Maven packages</a>
 <a href="jdbc.html">Databases</a>
@@ -59,6 +63,7 @@ jMainLoop()
 
 <span class="k">func</span> <span class="f">onClick</span> aArgs
 	oButton.<span class="f">setText</span>(<span class="s">"Clicked"</span>)</code></pre></div>
+<figure class="shot"><img src="img/shots/fx-05_javafx_hello-clicked.png" alt="A JavaFX window made from Ring" loading="lazy"><figcaption>05_javafx_hello.ring after three clicks</figcaption></figure>
 <div class="tablewrap"><table><thead><tr><th>Function</th><th>Meaning</th></tr></thead><tbody><tr><td><code>jJavaFX(cVersion)</code></td><td>download, class path, toolkit, GUI mode</td></tr><tr><td><code>jJavaFXClasses(cVersion)</code></td><td>the Ring classes of the <code>javafx.*</code> packages</td></tr><tr><td><code>jJavaFXModules(aModules)</code></td><td>the modules to download (before <code>jJavaFX</code>)</td></tr><tr><td><code>jFXRunLater(cFunction)</code></td><td><code>Platform.runLater</code> with a Ring function</td></tr><tr><td><code>jFXMessage(cText)</code></td><td>an <code>Alert</code> message</td></tr></tbody></table></div>
 <p><code>jMainLoop()</code>, <code>jStopLoop()</code> and <code>jAutoClose()</code> work for JavaFX windows too. JavaFX runs from the class path (the "unsupported configuration" warning of the JavaFX launcher does not apply because the toolkit is started with <code>Platform.startup</code>). <code>Platform.setImplicitExit(false)</code> is set so that closing the last window does not stop the toolkit.</p>
 <p>Custom controls and <code>Application</code> subclasses need Java code (Ring cannot subclass a Java class); everything that is built from the existing classes and listeners works.</p>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaFX sample · RingJava</title>
+<meta name="description" content="A JavaFX window made from Ring, with the screenshot taken by the program itself.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="concepts.html">Core concepts</a>
+<a href="rules-and-limits.html">Rules and limits</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Samples</h4>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html" class="cur">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Inside</h4>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>JavaFX sample</h1><p class="lead">A JavaFX window made from Ring, with the screenshot taken by the program itself.</p>
+<p>The first run downloads the JavaFX jars (about 10 MB) into the Maven cache. See <a href="javafx.html">JavaFX</a>.</p>
+<div class="gallery"><div class="item" id="javafx-hello"><div class="pic"><img src="img/shots/fx-05_javafx_hello.png" alt="Javafx hello" loading="lazy"></div><div class="info"><h3>Javafx hello</h3><p>JavaFX: jJavaFX downloads the jars of this platform (about 10 MB, the first time), starts the toolkit and puts the program in GUI mode</p><div class="run"><code>ring samples/UsingJava/ecosystem/05_javafx_hello.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># JavaFX: jJavaFX downloads the jars of this platform (about 10 MB, the first time), starts the toolkit and puts the program in GUI mode</span>
+<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+
+jJavaFX(<span class="s">"21.0.2"</span>)
+jJavaFXClasses(<span class="s">"21.0.2"</span>)
+using {
+	<span class="s">"javafx.stage"</span>
+	<span class="s">"javafx.scene"</span>
+	<span class="s">"javafx.scene.control"</span>
+	<span class="s">"javafx.scene.layout"</span>
+	<span class="s">"javafx.geometry"</span>
+}
+
+nClicks = <span class="n">0</span>
+oLabel  = <span class="k">new</span> <span class="t">Label</span>(<span class="s">"Press the button"</span>)
+oButton = <span class="k">new</span> <span class="t">Button</span>(<span class="s">"Click me"</span>)
+oButton.<span class="f">setOnAction</span>(<span class="s">"onClick"</span>)
+
+oBox = (<span class="k">new</span> <span class="t">VBox</span>).@<span class="k">New</span>([<span class="n">10</span>])
+oBox.<span class="f">setAlignment</span>(jGetStatic(<span class="s">"javafx.geometry.Pos"</span>,<span class="s">"CENTER"</span>))
+oBox.<span class="f">getChildren</span>().<span class="f">addAll</span>([oLabel,oButton])
+
+oStage = <span class="k">new</span> <span class="t">Stage</span>
+oStage.<span class="f">setTitle</span>(<span class="s">"JavaFX from Ring"</span>)
+oStage.<span class="f">setScene</span>((<span class="k">new</span> <span class="t">Scene</span>).@<span class="k">New</span>([<span class="t">oBox</span>,<span class="n">320</span>,<span class="n">160</span>]))
+oStage.<span class="f">show</span>()
+
+jAutoClose()
+jMainLoop()
+? <span class="s">"clicks: "</span> + nClicks
+
+<span class="k">func</span> <span class="f">onClick</span> aArgs
+	nClicks++
+	oLabel.<span class="f">setText</span>(<span class="s">"Clicked "</span> + nClicks + <span class="s">" time(s)"</span>)</code></pre></div></details></div></div></div>
+<div class="pager"><a href="gallery-gui.html"><small>Previous</small>Swing samples</a><a class="next" href="maven.html"><small>Next</small>Maven packages</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

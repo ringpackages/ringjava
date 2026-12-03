@@ -32,6 +32,10 @@
 <a href="core-api.html">Core API</a>
 <a href="callbacks-threads.html">Callbacks and threads</a>
 <a href="gui.html" class="cur">Windows and events</a>
+<h4>Samples</h4>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
 <h4>The Java ecosystem</h4>
 <a href="maven.html">Maven packages</a>
 <a href="jdbc.html">Databases</a>
@@ -60,6 +64,10 @@ jMainLoop()                                    <span class="c"># runs the events
 
 <span class="k">func</span> <span class="f">onClick</span> aArgs
 	jMessage(<span class="s">"Clicked"</span>,<span class="s">"Hello"</span>)</code></pre></div>
+<p>The window of this program, as <code>ringdoc shoot</code> photographs it from the real sample, and a form after the program filled it:</p>
+<figure class="shot"><img src="img/shots/gui-01_hello_window.png" alt="The window of the first sample" loading="lazy"><figcaption>01_hello_window.ring</figcaption></figure>
+<figure class="shot"><img src="img/shots/gui-02_form-filled.png" alt="A form with its fields filled" loading="lazy"><figcaption>02_form.ring after the fields were filled</figcaption></figure>
+<p>All ten windows are on the page <a href="gallery-gui.html">Swing samples</a>.</p>
 <h2 id="the-event-thread">The event thread<a class="anchor" href="#the-event-thread">#</a></h2>
 <p>Swing has one thread for everything that touches a window: the event thread (EDT). A Ring program has its own thread. <code>jGui()</code> joins them. <code>using { "javax.swing" }</code> and <code>using { "java.awt" }</code> call it for you (as <code>using</code> does in RingDotNet), so a program needs no extra line:</p>
 <ul><li>every call of Ring to Java runs <strong>on the event thread</strong>; the Ring thread waits for the answer and runs the callbacks meanwhile;</li><li>an <strong>event</strong> (a listener that is a Ring function: <code>"onClick"</code>) is queued for the Ring thread, which runs it in <code>jMainLoop()</code>, <code>jSleep()</code>, <code>jWaitUntil()</code>, <code>jPump()</code> or while it waits for a call;</li><li>a listener without an answer (<code>actionPerformed</code>, <code>mouseClicked</code> ...) does not hold the event thread: the Ring function can call anything, <strong>also modal dialogs</strong> (<code>jMessage</code>, <code>JFileChooser.showOpenDialog</code>, <code>dispose()</code>), and a Swing timer keeps running while the dialog is open;</li><li>a listener with an answer (a comparator, a cell renderer) holds the event thread until the Ring function ends; the calls inside it run at once on the Ring thread.</li></ul>
@@ -75,7 +83,7 @@ jMainLoop()                                    <span class="c"># runs the events
 <h2 id="samples">Samples<a class="anchor" href="#samples">#</a></h2>
 <div class="tablewrap"><table><thead><tr><th>Sample</th><th>Shows</th></tr></thead><tbody><tr><td><code>01_hello_window.ring</code></td><td>frame, label, button, a listener</td></tr><tr><td><code>02_form.ring</code></td><td>grid layout, text fields, combo box, check box, message boxes</td></tr><tr><td><code>03_todo_list.ring</code></td><td><code>JList</code> with a model, Enter in a field, <code>JScrollPane</code></td></tr><tr><td><code>04_table.ring</code></td><td><code>JTable</code> with a <code>DefaultTableModel</code> from Ring data, sorting, selection events</td></tr><tr><td><code>05_clock.ring</code></td><td>a timer that updates a label</td></tr><tr><td><code>06_drawing.ring</code></td><td>Java2D into an image</td></tr><tr><td><code>07_dialogs.ring</code></td><td>message, question and input dialogs</td></tr><tr><td><code>08_calculator.ring</code></td><td>one listener for 17 buttons</td></tr><tr><td><code>09_editor.ring</code></td><td>menu bar, text area, file chooser</td></tr><tr><td><code>10_tree.ring</code></td><td><code>JTree</code> with <code>DefaultMutableTreeNode</code></td></tr></tbody></table></div>
 <p><code>.\run_all.ps1</code> runs them all: each window opens and closes after 2.5 seconds.</p>
-<div class="pager"><a href="callbacks-threads.html"><small>Previous</small>Callbacks and threads</a><a class="next" href="maven.html"><small>Next</small>Maven packages</a></div>
+<div class="pager"><a href="callbacks-threads.html"><small>Previous</small>Callbacks and threads</a><a class="next" href="samples.html"><small>Next</small>Samples with their output</a></div>
 <footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
 </article>
 <aside class="toc" id="toc"></aside>

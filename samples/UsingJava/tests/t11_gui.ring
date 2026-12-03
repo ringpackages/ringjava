@@ -12,6 +12,14 @@ nClicks = 0
 cText = ""
 aEvents = []
 
+# an object that Java returns as a hidden class (the Graphics2D of an image) has the methods of its public super class
+oImg = (new BufferedImage).@New([4,4,1])
+oG = oImg.createGraphics()
+oG.setColor(jColor(255,0,0))
+oG.fillRect(0,0,4,4)
+jtCheck("hidden class, public super class",oImg.getRGB([1,1]) != 0,true)
+oG.dispose()
+
 # using { "javax.swing" } has already called jGui()
 jtCheck("using calls jGui",nJavaGuiKind,1)
 

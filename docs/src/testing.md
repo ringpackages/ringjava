@@ -30,3 +30,18 @@ sh samples/UsingJava/tests/run.sh [path/to/ring]
 The windows of the samples are checked by `samples/UsingJava/gui/run_all.ps1` (needs a display; each window closes by itself).
 
 The generator is checked by `tools/javatools/checkgenerated.ring`, which loads every generated package.
+
+## The manual and its screenshots
+
+The manual is made with ringdoc (`cd docs`):
+
+```
+ringdoc shoot          the screenshots: every window of the galleries, and the windows in a later state (docs/tools/shots.ring)
+ringdoc build --refresh   the site, the output of the console programs is made by running them
+ringdoc check          links, files, outputs
+ringdoc pdf            the PDF
+```
+
+`ringdoc shoot` starts each GUI sample, waits for its window and photographs it with the Windows API (Windows only; it needs `ringpm install ring-cffi from ysdragon`).
+A shot of a window in a later state is a temporary copy of the sample with a few lines put before `jAutoClose()`: the list is in `docs/tools/shots.ring`.
+The pictures are in `docs/site/img/shots`.

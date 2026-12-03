@@ -32,6 +32,10 @@
 <a href="core-api.html">Core API</a>
 <a href="callbacks-threads.html">Callbacks and threads</a>
 <a href="gui.html">Windows and events</a>
+<h4>Samples</h4>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
 <h4>The Java ecosystem</h4>
 <a href="maven.html">Maven packages</a>
 <a href="jdbc.html">Databases</a>
@@ -50,6 +54,13 @@ sh samples/UsingJava/tests/run.sh [path/to/ring]</code></pre></div>
 <div class="tablewrap"><table><thead><tr><th>File</th><th>What it tests</th></tr></thead><tbody><tr><td><code>t01_basics</code></td><td>static methods and fields, <code>StringBuilder</code>, <code>String</code>, Unicode, <code>Random</code></td></tr><tr><td><code>t02_collections</code></td><td><code>ArrayList</code>, <code>HashMap</code>, <code>TreeMap</code>, <code>TreeSet</code>, <code>ArrayDeque</code>, iterators, Ring lists as Java collections</td></tr><tr><td><code>t03_conversions</code></td><td>typed values, arrays, bytes, varargs, enums by name, null, <code>instanceof</code></td></tr><tr><td><code>t04_callbacks</code></td><td><code>Comparator</code>, streams, a thread, the other methods of an interface, errors in a callback, an executor</td></tr><tr><td><code>t05_errors</code></td><td>Java exceptions as Ring errors, the messages, <code>jLastException()</code></td></tr><tr><td><code>t06_time_io</code></td><td><code>java.time</code>, files, readers and writers, regex, <code>BigDecimal</code>, <code>BigInteger</code>, system properties</td></tr><tr><td><code>t07_dynamic</code></td><td><code>jNew</code>, <code>jStatic</code>, <code>jClass</code>, fields, boxing, automatic import</td></tr><tr><td><code>t08_memory</code></td><td>the release of Java objects when Ring drops them</td></tr><tr><td><code>t09_classpath</code></td><td><code>jClasspath</code> with a jar of your own, its interface as a callback, the classes made by the generator for the jar</td></tr><tr><td><code>t10_named</code></td><td>named values, <code>NULL</code>, a list of values, <code>@New</code>, <code>@toString</code></td></tr><tr><td><code>t11_gui</code></td><td>Swing without a display (headless): listeners, events inside calls, models, timers, <code>jInvokeLater</code></td></tr><tr><td><code>t12_maven</code></td><td>the Maven resolver on an offline repository: POM parents, BOMs, profiles, exclusions, ranges, cache</td></tr><tr><td><code>t13_jdbc</code></td><td>JDBC helpers with a fake driver (<code>data/fakedb.jar</code>)</td></tr><tr><td><code>t14_statics</code></td><td>the global objects <code>System</code>, <code>Math</code>, <code>Integer</code>, <code>String</code> ... and the lazy start of the JVM</td></tr></tbody></table></div>
 <p>The windows of the samples are checked by <code>samples/UsingJava/gui/run_all.ps1</code> (needs a display; each window closes by itself).</p>
 <p>The generator is checked by <code>tools/javatools/checkgenerated.ring</code>, which loads every generated package.</p>
+<h2 id="the-manual-and-its-screenshots">The manual and its screenshots<a class="anchor" href="#the-manual-and-its-screenshots">#</a></h2>
+<p>The manual is made with ringdoc (<code>cd docs</code>):</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ringdoc shoot          the screenshots: every window of the galleries, and the windows in a later state (docs/tools/shots.ring)
+ringdoc build --refresh   the site, the output of the console programs is made by running them
+ringdoc check          links, files, outputs
+ringdoc pdf            the PDF</code></pre></div>
+<p><code>ringdoc shoot</code> starts each GUI sample, waits for its window and photographs it with the Windows API (Windows only; it needs <code>ringpm install ring-cffi from ysdragon</code>). A shot of a window in a later state is a temporary copy of the sample with a few lines put before <code>jAutoClose()</code>: the list is in <code>docs/tools/shots.ring</code>. The pictures are in <code>docs/site/img/shots</code>.</p>
 <div class="pager"><a href="generator.html"><small>Previous</small>The generator</a><span></span></div>
 <footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
 </article>

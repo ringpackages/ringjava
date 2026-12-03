@@ -35,8 +35,13 @@ final class Describe {
 		List<Class<?>> faces = new ArrayList<>();
 		for (Class<?> q : queue) if (!faces.contains(q)) faces.add(q);
 		if (hidden) {
-			faces.sort((x, y) -> y.getMethods().length - x.getMethods().length);
-			for (Class<?> f : faces) out.add(f.getName());
+			// the accessible super classes (Graphics2D for the hidden SunGraphics2D) compete with the interfaces: the one with the most methods comes first
+			List<Class<?>> wide = new ArrayList<>(faces);
+			for (Class<?> s = c.getSuperclass(); s != null && s != Object.class; s = s.getSuperclass()) {
+				if (java.lang.reflect.Modifier.isPublic(s.getModifiers()) && (!s.getModule().isNamed() || s.getModule().isExported(s.getPackageName()))) wide.add(s);
+			}
+			wide.sort((x, y) -> y.getMethods().length - x.getMethods().length);
+			for (Class<?> f : wide) out.add(f.getName());
 			for (Class<?> s = c.getSuperclass(); s != null; s = s.getSuperclass()) if (!out.contains(s.getName())) out.add(s.getName());
 		} else {
 			for (Class<?> s = c.getSuperclass(); s != null; s = s.getSuperclass()) out.add(s.getName());

@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samples with their output · RingJava</title>
+<meta name="description" content="The console programs of the package: the source, and what each one prints when it runs.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="concepts.html">Core concepts</a>
+<a href="rules-and-limits.html">Rules and limits</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Samples</h4>
+<a href="samples.html" class="cur">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Inside</h4>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>Samples with their output</h1><p class="lead">The console programs of the package: the source, and what each one prints when it runs.</p>
+<p>The output below comes from running the programs (<code>ringdoc build --refresh</code> runs them again). The programs of <code>ecosystem</code> download their packages from Maven Central the first time.</p>
+<h2 id="a-first-program-a-static-method-an-object-a-constant">A first program: a static method, an object, a constant<a class="anchor" href="#a-first-program-a-static-method-an-object-a-constant">#</a></h2>
+<p><code>samples/UsingJava/introduction/01_hello.ring</code></p>
+<details class="src"><summary>samples/UsingJava/introduction/01_hello.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/introduction/01_hello.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Hello from Java: a static method, an object and a field</span>
+<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+
+using {
+	<span class="s">"java.lang"</span>
+}
+
+? Math.<span class="f">max</span>(<span class="n">3</span>,<span class="n">9</span>)                       <span class="c"># 9: a static method</span>
+
+oSB = <span class="k">new</span> <span class="t">StringBuilder</span>(<span class="s">"Hello"</span>)
+oSB.<span class="f">append</span>(<span class="s">", Ring!"</span>)
+? oSB.<span class="f">toString</span>()                            <span class="c"># Hello, Ring!</span>
+? oSB.<span class="f">length</span>()                              <span class="c"># 12</span>
+
+? Integer.MAX_VALUE                         <span class="c"># 2147483647: a constant</span>
+? jVersion()                                <span class="c"># the version of the JDK that runs the program</span>
+
+<span class="c"># System.out is a Java object too</span>
+System.out.<span class="f">println</span>(<span class="s">"printed by Java's System.out"</span>)</code></pre></div></details>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>9
+Hello, Ring!
+12
+2147483647
+21.0.8
+printed by Java's System.out</code></pre></div>
+<h2 id="strings-and-text">Strings and text<a class="anchor" href="#strings-and-text">#</a></h2>
+<p><code>samples/UsingJava/introduction/02_strings.ring</code></p>
+<details class="src"><summary>samples/UsingJava/introduction/02_strings.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/introduction/02_strings.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The String and StringBuilder classes of Java</span>
+<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+
+using {
+	<span class="s">"java.lang"</span>
+}
+
+oText = <span class="k">new</span> <span class="t">String</span>(<span class="s">"Ring and Java"</span>)
+? oText.<span class="f">toUpperCase</span>(<span class="k">NULL</span>)                       <span class="c"># RING AND JAVA</span>
+? oText.<span class="f">length</span>()                            <span class="c"># 13</span>
+? oText.<span class="f">indexOf</span>(<span class="s">"and"</span>)                      <span class="c"># 5</span>
+? oText.<span class="f">substring</span>(<span class="n">5</span>)                        <span class="c"># and Java</span>
+? oText.<span class="f">substring</span>([<span class="n">5</span>,<span class="n">8</span>])                    <span class="c"># and: the other version of substring has two values (name_2)</span>
+? oText.<span class="f">replace</span>(<span class="s">"Java"</span>,<span class="s">"Ring"</span>)              <span class="c"># Ring and Ring</span>
+? oText.<span class="f">contains</span>(<span class="s">"Java"</span>)                    <span class="c"># 1</span>
+? oText.<span class="f">split</span>(<span class="s">" "</span>).<span class="f">toList</span>()                 <span class="c"># a Java array as a Ring list</span>
+
+? String.<span class="f">join</span>(<span class="s">"-"</span>,[<span class="s">"a"</span>,<span class="s">"b"</span>,<span class="s">"c"</span>])      <span class="c"># a-b-c: a Ring list for a Java array</span>
+? String.<span class="f">format</span>([<span class="s">"%s has %d letters"</span>,[<span class="s">"Ring"</span>,<span class="n">4</span>]])
+? String.<span class="f">format</span>([<span class="s">"%08.3f"</span>,[<span class="n">3.14159</span>]])   <span class="c"># 0003.142</span>
+
+<span class="c"># Unicode text is UTF-8 in Ring and UTF-16 in Java: the conversion is automatic</span>
+oArabic = <span class="k">new</span> <span class="t">String</span>(<span class="s">"مرحبا"</span>)
+? oArabic.<span class="f">length</span>()                          <span class="c"># 5 letters (not the bytes)</span></code></pre></div></details>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>RING AND JAVA
+13
+5
+and Java
+and
+Ring and Ring
+1
+Ring
+and
+Java
+
+a-b-c
+Ring has 4 letters
+0003.142
+5</code></pre></div>
+<h2 id="collections">Collections<a class="anchor" href="#collections">#</a></h2>
+<p><code>samples/UsingJava/introduction/03_collections.ring</code></p>
+<details class="src"><summary>samples/UsingJava/introduction/03_collections.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/introduction/03_collections.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Lists, maps and sets of java.util</span>
+<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+
+using {
+	<span class="s">"java.lang"</span>
+	<span class="s">"java.util"</span>
+}
+
+oList = <span class="k">new</span> <span class="t">ArrayList</span>
+oList.<span class="f">add</span>(<span class="s">"pear"</span>)
+oList.<span class="f">add</span>(<span class="s">"apple"</span>)
+oList.<span class="f">add</span>(<span class="s">"fig"</span>)
+(<span class="k">new</span> <span class="t">Collections</span>).<span class="f">sort</span>(oList)
+? oList.<span class="f">toString</span>()                          <span class="c"># [apple, fig, pear]</span>
+? oList.@<span class="k">get</span>(<span class="n">0</span>)                             <span class="c"># apple: get is a word of Ring, so the method is @get</span>
+? oList.<span class="f">size</span>()
+? oList.<span class="f">toList</span>()                            <span class="c"># a Ring list</span>
+
+oMap = <span class="k">new</span> <span class="t">HashMap</span>
+oMap.@<span class="k">put</span>(<span class="s">"one"</span>,<span class="n">1</span>)
+oMap.@<span class="k">put</span>(<span class="s">"two"</span>,<span class="n">2</span>)
+? oMap.@<span class="k">get</span>(<span class="s">"two"</span>)                          <span class="c"># 2</span>
+? oMap.<span class="f">containsKey</span>(<span class="s">"one"</span>)                   <span class="c"># 1</span>
+<span class="k">for</span> aPair <span class="k">in</span> oMap.<span class="f">toList</span>()                  <span class="c"># a list of [key, value]</span>
+	? aPair[<span class="n">1</span>] + <span class="s">" = "</span> + aPair[<span class="n">2</span>]
+<span class="k">next</span>
+
+oSet = <span class="k">new</span> <span class="t">TreeSet</span>([<span class="n">5</span>,<span class="n">1</span>,<span class="n">3</span>,<span class="n">1</span>,<span class="n">5</span>])             <span class="c"># a Ring list becomes a Java collection</span>
+? oSet.<span class="f">toString</span>()                           <span class="c"># [1, 3, 5]</span>
+
+<span class="c"># an object can be used in a for loop with toList()</span>
+<span class="k">for</span> x <span class="k">in</span> <span class="k">new</span> <span class="t">ArrayList</span>([<span class="s">"x"</span>,<span class="s">"y"</span>]).<span class="f">toList</span>()
+	? x
+<span class="k">next</span></code></pre></div></details>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>[apple, fig, pear]
+apple
+3
+apple
+fig
+pear
+
+2
+1
+one = 1
+two = 2
+[1, 3, 5]
+x
+y</code></pre></div>
+<h2 id="dates-and-times">Dates and times<a class="anchor" href="#dates-and-times">#</a></h2>
+<p><code>samples/UsingJava/introduction/04_time.ring</code></p>
+<details class="src"><summary>samples/UsingJava/introduction/04_time.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/introduction/04_time.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Dates and times: java.time</span>
+<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+
+using {
+	<span class="s">"java.time"</span>
+	<span class="s">"java.time.format"</span>
+	<span class="s">"java.time.temporal"</span>
+}
+
+oDate = (<span class="k">new</span> <span class="t">LocalDate</span>).<span class="f">of</span>(<span class="n">2024</span>,<span class="n">2</span>,<span class="n">29</span>)
+? oDate.<span class="f">toString</span>()                          <span class="c"># 2024-02-29</span>
+? oDate.<span class="f">plusDays</span>(<span class="n">1</span>).<span class="f">toString</span>()              <span class="c"># 2024-03-01</span>
+? oDate.<span class="f">getDayOfWeek</span>().<span class="f">toString</span>()           <span class="c"># THURSDAY</span>
+? oDate.<span class="f">isLeapYear</span>()                        <span class="c"># 1</span>
+
+oFormat = (<span class="k">new</span> <span class="t">DateTimeFormatter</span>).<span class="f">ofPattern</span>(<span class="s">"EEEE, d MMMM yyyy"</span>)
+? oDate.<span class="f">format</span>(oFormat)                     <span class="c"># Thursday, 29 February 2024</span>
+
+oPeriod = (<span class="k">new</span> <span class="t">Period</span>).<span class="f">between</span>(oDate,(<span class="k">new</span> <span class="t">LocalDate</span>).<span class="f">of</span>(<span class="n">2025</span>,<span class="n">1</span>,<span class="n">1</span>))
+? <span class="s">""</span> + oPeriod.<span class="f">getMonths</span>() + <span class="s">" months and "</span> + oPeriod.<span class="f">getDays</span>() + <span class="s">" days"</span>
+
+oDuration = (<span class="k">new</span> <span class="t">Duration</span>).<span class="f">ofMinutes</span>(<span class="n">135</span>)
+? <span class="s">""</span> + oDuration.<span class="f">toHours</span>() + <span class="s">" hours "</span> + (oDuration.<span class="f">toMinutes</span>() % <span class="n">60</span>) + <span class="s">" minutes"</span>
+
+? (<span class="k">new</span> <span class="t">ChronoUnit</span>).DAYS.<span class="f">between</span>(oDate,(<span class="k">new</span> <span class="t">LocalDate</span>).<span class="f">of</span>(<span class="n">2024</span>,<span class="n">12</span>,<span class="n">25</span>))   <span class="c"># days until Christmas</span></code></pre></div></details>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>2024-02-29
+2024-03-01
+THURSDAY
+1
+Thursday, 29 February 2024
+10 months and 3 days
+2 hours 15 minutes
+300</code></pre></div>
+<h2 id="files">Files<a class="anchor" href="#files">#</a></h2>
+<p><code>samples/UsingJava/introduction/05_files.ring</code></p>
+<details class="src"><summary>samples/UsingJava/introduction/05_files.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/introduction/05_files.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Files and paths with java.nio.file and java.io</span>
+<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+
+using {
+	<span class="s">"java.lang"</span>
+	<span class="s">"java.io"</span>
+	<span class="s">"java.nio.file"</span>
+}
+
+oFiles = <span class="k">new</span> <span class="t">Files</span>
+oPath = oFiles.<span class="f">createTempFile</span>([<span class="s">"ringjava"</span>,<span class="s">".txt"</span>,[]])
+? <span class="s">"temp file: "</span> + oPath.<span class="f">getFileName</span>().<span class="f">toString</span>()
+
+oFiles.<span class="f">writeString</span>([oPath,<span class="s">"first line"</span> + nl + <span class="s">"second line"</span> + nl + <span class="s">"third line"</span>,[]])
+? oFiles.<span class="f">size</span>(oPath)
+? oFiles.<span class="f">readString</span>(oPath)
+
+<span class="k">for</span> cLine <span class="k">in</span> oFiles.<span class="f">readAllLines</span>(oPath).<span class="f">toList</span>()
+	? <span class="s">"&gt; "</span> + cLine
+<span class="k">next</span>
+
+oWriter = <span class="k">new</span> <span class="t">PrintWriter</span>(<span class="k">new</span> <span class="t">FileWriter</span>(oPath.<span class="f">toString</span>()))
+oWriter.<span class="f">println</span>(<span class="s">"written with a PrintWriter"</span>)
+oWriter.<span class="f">close</span>()
+oReader = <span class="k">new</span> <span class="t">BufferedReader</span>(<span class="k">new</span> <span class="t">FileReader</span>(oPath.<span class="f">toString</span>()))
+? oReader.<span class="f">readLine</span>()
+oReader.<span class="f">close</span>()
+
+oFiles.<span class="f">delete</span>(oPath)
+? oFiles.<span class="f">exists</span>(oPath,[])                   <span class="c"># 0</span></code></pre></div></details>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>temp file: ringjava4008170408334575903.txt
+33
+first line
+second line
+third line
+&gt; first line
+&gt; second line
+&gt; third line
+written with a PrintWriter
+0</code></pre></div>
+<h2 id="ring-functions-that-java-calls">Ring functions that Java calls<a class="anchor" href="#ring-functions-that-java-calls">#</a></h2>
+<p><code>samples/UsingJava/introduction/06_callbacks.ring</code></p>
+<details class="src"><summary>samples/UsingJava/introduction/06_callbacks.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/introduction/06_callbacks.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Ring code that Java runs: a Comparator, a Predicate and a Function written as Ring functions</span>
+<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+
+using {
+	<span class="s">"java.util"</span>
+	<span class="s">"java.util.function"</span>
+}
+
+oNames = <span class="k">new</span> <span class="t">ArrayList</span>([<span class="s">"Mahmoud"</span>,<span class="s">"Ali"</span>,<span class="s">"Fatima"</span>,<span class="s">"Sam"</span>])
+oNames.<span class="f">sort</span>(<span class="s">"byLength"</span>)
+? oNames.<span class="f">toString</span>()                         <span class="c"># [Ali, Sam, Fatima, Mahmoud]</span>
+
+<span class="c"># Ring code in a text: aJavaArgs has the arguments of Java, xJavaResult is the answer</span>
+oNames.<span class="f">sort</span>(<span class="s">"xJavaResult = len(aJavaArgs[2]) - len(aJavaArgs[1])"</span>)
+? oNames.<span class="f">toString</span>()                         <span class="c"># the longest first</span>
+
+<span class="c"># a stream with Ring functions</span>
+oStream = oNames.<span class="f">stream</span>()
+? oStream.<span class="f">filter</span>(<span class="s">"startsWithA"</span>).<span class="f">count</span>()    <span class="c"># names that start with A</span>
+
+oSquares = (<span class="k">new</span> <span class="t">Arrays</span>).<span class="f">asList</span>([<span class="n">1</span>,<span class="n">2</span>,<span class="n">3</span>,<span class="n">4</span>]).<span class="f">stream</span>().<span class="f">map</span>(<span class="s">"square"</span>)
+? oSquares.<span class="f">toList</span>()                         <span class="c"># [1, 4, 9, 16]</span>
+
+<span class="k">func</span> <span class="f">byLength</span> aArgs
+	<span class="k">return</span> len(aArgs[<span class="n">1</span>]) - len(aArgs[<span class="n">2</span>])
+
+<span class="k">func</span> <span class="f">startsWithA</span> aArgs
+	<span class="k">return</span> left(aArgs[<span class="n">1</span>],<span class="n">1</span>) = <span class="s">"A"</span>
+
+<span class="k">func</span> <span class="f">square</span> aArgs
+	<span class="k">return</span> aArgs[<span class="n">1</span>] * aArgs[<span class="n">1</span>]</code></pre></div></details>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>[Ali, Sam, Fatima, Mahmoud]
+[Mahmoud, Fatima, Ali, Sam]
+1
+1
+4
+9
+16</code></pre></div>
+<h2 id="threads">Threads<a class="anchor" href="#threads">#</a></h2>
+<p><code>samples/UsingJava/introduction/07_threads.ring</code></p>
+<details class="src"><summary>samples/UsingJava/introduction/07_threads.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/introduction/07_threads.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Threads: Java threads call Ring callbacks while the program waits in jJoin(), jSleep() or jPump()</span>
+<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+
+using {
+	<span class="s">"java.lang"</span>
+	<span class="s">"java.util.concurrent"</span>
+	<span class="s">"java.util.concurrent.atomic"</span>
+}
+
+oCounter = <span class="k">new</span> <span class="t">AtomicInteger</span>(<span class="n">0</span>)
+
+aThreads = []
+<span class="k">for</span> i = <span class="n">1</span> <span class="k">to</span> <span class="n">3</span>
+	oThread = <span class="k">new</span> <span class="t">Thread</span>(jCallback(<span class="s">"work"</span>))
+	oThread.<span class="f">start</span>()
+	aThreads + oThread
+<span class="k">next</span>
+
+<span class="k">for</span> oThread <span class="k">in</span> aThreads
+	jJoin(oThread)
+<span class="k">next</span>
+? <span class="s">"counter = "</span> + oCounter.@<span class="k">get</span>()            <span class="c"># 3</span>
+
+<span class="c"># an executor with a pool of threads</span>
+oPool = (<span class="k">new</span> <span class="t">Executors</span>).<span class="f">newFixedThreadPool</span>(<span class="n">2</span>)
+oFuture = oPool.<span class="f">submit</span>(<span class="s">"compute"</span>)
+jWaitUntil(<span class="s">"futureDone"</span>,<span class="n">5000</span>)
+? <span class="s">"future = "</span> + oFuture.@<span class="k">get</span>(<span class="k">NULL</span>)
+oPool.<span class="f">shutdown</span>()
+
+<span class="k">func</span> <span class="f">work</span> aArgs
+	oCounter.<span class="f">incrementAndGet</span>()
+
+<span class="k">func</span> <span class="f">compute</span> aArgs
+	<span class="k">return</span> <span class="n">6</span> * <span class="n">7</span>
+
+<span class="k">func</span> <span class="f">futureDone</span>
+	<span class="k">return</span> oFuture.<span class="f">isDone</span>()</code></pre></div></details>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>counter = 3
+future = 42</code></pre></div>
+<h2 id="the-dynamic-api">The dynamic API<a class="anchor" href="#the-dynamic-api">#</a></h2>
+<p><code>samples/UsingJava/introduction/08_dynamic.ring</code></p>
+<details class="src"><summary>samples/UsingJava/introduction/08_dynamic.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/introduction/08_dynamic.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The dynamic API: no generated classes and no using { } needed</span>
+<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+
+oList = jNew(<span class="s">"java.util.ArrayList"</span>,[])
+oList.<span class="f">callMethod</span>(<span class="s">"add"</span>,[<span class="s">"Ring"</span>])
+oList.<span class="f">callMethod</span>(<span class="s">"add"</span>,[<span class="s">"Java"</span>])
+? oList.<span class="f">toString</span>()
+
+? jStatic(<span class="s">"java.lang.Math"</span>,<span class="s">"max"</span>,[<span class="n">7</span>,<span class="n">3</span>])
+? jGetStatic(<span class="s">"java.lang.Integer"</span>,<span class="s">"MAX_VALUE"</span>)
+
+oMath = jClass(<span class="s">"java.lang.Math"</span>)            <span class="c"># a class: its static methods and fields</span>
+? oMath.<span class="f">callStatic</span>(<span class="s">"sqrt"</span>,[<span class="n">144</span>])
+? oMath.<span class="f">getStatic</span>(<span class="s">"PI"</span>)
+
+<span class="c"># the members of a class</span>
+<span class="k">for</span> cMember <span class="k">in</span> jDescribe(<span class="s">"java.lang.Math"</span>)
+	<span class="k">if</span> substr(cMember,<span class="s">"static method public static double java.lang.Math.s"</span>) &gt; <span class="n">0</span>
+		? cMember
+	<span class="k">ok</span>
+<span class="k">next</span>
+
+<span class="c"># a Java array, a typed value and the null reference</span>
+oArray = jArray(<span class="s">"java.lang.String"</span>,[<span class="s">"b"</span>,<span class="s">"c"</span>,<span class="s">"a"</span>])
+(jClass(<span class="s">"java.util.Arrays"</span>)).<span class="f">callStatic</span>(<span class="s">"sort"</span>,[oArray])
+? oArray.<span class="f">toList</span>()
+? jIsNull(jNull())</code></pre></div></details>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>[Ring, Java]
+7
+2147483647
+12
+3.14
+static method public static double java.lang.Math.scalb(double,int)
+static method public static double java.lang.Math.signum(double)
+static method public static double java.lang.Math.sin(double)
+static method public static double java.lang.Math.sinh(double)
+static method public static double java.lang.Math.sqrt(double)
+a
+b
+c
+
+1</code></pre></div>
+<h2 id="a-database-with-h2">A database with H2<a class="anchor" href="#a-database-with-h2">#</a></h2>
+<p><code>samples/UsingJava/ecosystem/01_h2_database.ring</code></p>
+<details class="src"><summary>samples/UsingJava/ecosystem/01_h2_database.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/ecosystem/01_h2_database.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A database from Ring: the H2 database (a jar from Maven Central) through JDBC. The first run downloads the jar (about 2.5 MB) to ~/.ringjava/maven.</span>
+<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+
+jMaven(<span class="s">"com.h2database:h2:2.2.224"</span>)
+oDb = jSqlConnect(<span class="s">"jdbc:h2:mem:demo"</span>)
+
+jSqlScript(oDb,"
+	create table language (id int primary key, name varchar(<span class="n">40</span>), released int);
+	insert into language values (<span class="n">1</span>, <span class="s">'Ring'</span>, <span class="n">2016</span>);
+	insert into language values (<span class="n">2</span>, <span class="s">'Java'</span>, <span class="n">1995</span>);
+	insert into language values (<span class="n">3</span>, <span class="s">'C'</span>, <span class="n">1972</span>)
+")
+
+? <span class="s">"Languages older than 2000:"</span>
+<span class="k">for</span> aRow <span class="k">in</span> jSqlQuery(oDb,<span class="s">"select * from language where released &lt; ? order by released"</span>,[<span class="n">2000</span>])
+	? <span class="s">"  "</span> + aRow[:id] + <span class="s">"  "</span> + aRow[:name] + <span class="s">"  "</span> + aRow[:released]
+<span class="k">next</span>
+
+jSqlExec(oDb,<span class="s">"update language set released = ? where name = ?"</span>,[<span class="n">2015</span>,<span class="s">"Ring"</span>])
+? <span class="s">"Ring since "</span> + jSqlValue(oDb,<span class="s">"select released from language where name = ?"</span>,[<span class="s">"Ring"</span>])
+? <span class="s">"rows: "</span> + jSqlValue(oDb,<span class="s">"select count(*) from language"</span>,[])
+oDb.<span class="f">close</span>()</code></pre></div></details>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>Languages older than 2000:
+  3  C  1972
+  2  Java  1995
+Ring since 2015
+rows: 3</code></pre></div>
+<h2 id="json-with-jackson">JSON with Jackson<a class="anchor" href="#json-with-jackson">#</a></h2>
+<p><code>samples/UsingJava/ecosystem/02_json_jackson.ring</code></p>
+<details class="src"><summary>samples/UsingJava/ecosystem/02_json_jackson.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/ecosystem/02_json_jackson.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># JSON with Jackson. jackson-databind and its dependencies (core, annotations) come from Maven Central: jMavenClasses finds them all and makes the Ring classes.</span>
+<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+
+jMavenClasses(<span class="s">"com.fasterxml.jackson.core:jackson-databind:2.17.0"</span>,[<span class="s">"com.fasterxml.jackson.databind"</span>])
+using {
+	<span class="s">"com.fasterxml.jackson.databind"</span>
+	<span class="s">"java.util"</span>
+}
+
+oMapper = <span class="k">new</span> <span class="t">ObjectMapper</span>
+cJson = <span class="s">'{ "name": "RingJava", "tags": ["ring", "java"], "version": { "major": 1, "minor": 0 } }'</span>
+oTree = oMapper.<span class="f">readTree</span>(cJson)
+? oTree.@<span class="k">get</span>(<span class="s">"name"</span>).<span class="f">asText</span>(<span class="k">NULL</span>)
+? oTree.@<span class="k">get</span>(<span class="s">"version"</span>).@<span class="k">get</span>(<span class="s">"minor"</span>).<span class="f">asInt</span>(<span class="k">NULL</span>)
+<span class="k">for</span> oTag <span class="k">in</span> oTree.@<span class="k">get</span>(<span class="s">"tags"</span>).<span class="f">toList</span>()
+	? <span class="s">"tag: "</span> + oTag.<span class="f">asText</span>(<span class="k">NULL</span>)
+<span class="k">next</span>
+
+<span class="c"># a Java Map -&gt; JSON text</span>
+oMap = <span class="k">new</span> <span class="t">LinkedHashMap</span>
+oMap.@<span class="k">put</span>(<span class="s">"language"</span>,<span class="s">"Ring"</span>)
+oMap.@<span class="k">put</span>(<span class="s">"year"</span>,<span class="n">2016</span>)
+? oMapper.<span class="f">writeValueAsString</span>(oMap)</code></pre></div></details>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>RingJava
+0
+tag: ring
+tag: java
+{"language":"Ring","year":2016}</code></pre></div>
+<h2 id="commons-lang3-and-jsoup">commons-lang3 and jsoup<a class="anchor" href="#commons-lang3-and-jsoup">#</a></h2>
+<p><code>samples/UsingJava/ecosystem/03_commons_and_jsoup.ring</code></p>
+<details class="src"><summary>samples/UsingJava/ecosystem/03_commons_and_jsoup.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/ecosystem/03_commons_and_jsoup.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Two libraries from Maven Central: Apache Commons Lang (used through the dynamic API) and jsoup, HTML parsing (with its Ring classes)</span>
+<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+
+jMaven(<span class="s">"org.apache.commons:commons-lang3:3.14.0"</span>)
+cStringUtils = <span class="s">"org.apache.commons.lang3.StringUtils"</span>
+? jStatic(cStringUtils,<span class="s">"capitalize"</span>,[<span class="s">"ring and java"</span>])
+? jStatic(cStringUtils,<span class="s">"reverse"</span>,[<span class="s">"RingJava"</span>])
+? jStatic(cStringUtils,<span class="s">"leftPad"</span>,[<span class="s">"7"</span>,<span class="n">3</span>,<span class="s">"0"</span>])
+? jStatic(cStringUtils,<span class="s">"isNumeric"</span>,[<span class="s">"12345"</span>])
+
+jMavenClasses(<span class="s">"org.jsoup:jsoup:1.17.2"</span>,[<span class="s">"org.jsoup"</span>,<span class="s">"org.jsoup.nodes"</span>,<span class="s">"org.jsoup.select"</span>])
+using { <span class="s">"org.jsoup"</span> <span class="s">"org.jsoup.nodes"</span> <span class="s">"org.jsoup.select"</span> }
+
+oDoc = (<span class="k">new</span> <span class="t">Jsoup</span>).<span class="f">parse</span>(<span class="s">"&lt;html&gt;&lt;body&gt;&lt;h1&gt;Title&lt;/h1&gt;&lt;a href='/one'&gt;One&lt;/a&gt;&lt;a href='/two'&gt;Two&lt;/a&gt;&lt;/body&gt;&lt;/html&gt;"</span>)
+? oDoc.<span class="f">select</span>(<span class="s">"h1"</span>).<span class="f">text</span>()
+<span class="k">for</span> oLink <span class="k">in</span> oDoc.<span class="f">select</span>(<span class="s">"a"</span>).<span class="f">toList</span>()
+	? oLink.<span class="f">text</span>(<span class="k">NULL</span>) + <span class="s">" -&gt; "</span> + oLink.<span class="f">attr</span>(<span class="s">"href"</span>)
+<span class="k">next</span></code></pre></div></details>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>Ring and java
+avaJgniR
+007
+1
+Title
+One -&gt; /one
+Two -&gt; /two</code></pre></div>
+<h2 id="ring-classes-of-a-jar">Ring classes of a jar<a class="anchor" href="#ring-classes-of-a-jar">#</a></h2>
+<p><code>samples/UsingJava/ecosystem/04_generated_classes.ring</code></p>
+<details class="src"><summary>samples/UsingJava/ecosystem/04_generated_classes.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/ecosystem/04_generated_classes.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The Ring classes of a Maven package: jMavenClasses makes them once (they are kept in the cache) and loads them, so the classes are used with new</span>
+<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+
+jMavenClasses(<span class="s">"org.apache.commons:commons-lang3:3.14.0"</span>,[<span class="s">"org.apache.commons.lang3"</span>])
+using { <span class="s">"org.apache.commons.lang3"</span> }
+
+oUtils = <span class="k">new</span> <span class="t">StringUtils</span>
+? oUtils.<span class="f">center</span>([<span class="s">"Ring"</span>,<span class="n">11</span>,<span class="s">"*"</span>])
+? oUtils.<span class="f">repeat</span>([<span class="s">"ab"</span>,<span class="n">3</span>])
+? oUtils.<span class="f">abbreviate</span>([<span class="s">"RingJava lets Ring use Java"</span>,<span class="n">15</span>])</code></pre></div></details>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>***Ring****
+ababab
+RingJava let...</code></pre></div>
+<h2 id="a-sqlite-file">A SQLite file<a class="anchor" href="#a-sqlite-file">#</a></h2>
+<p><code>samples/UsingJava/ecosystem/06_sqlite_file.ring</code></p>
+<details class="src"><summary>samples/UsingJava/ecosystem/06_sqlite_file.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/ecosystem/06_sqlite_file.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># SQLite in a file, with the sqlite-jdbc driver from Maven Central (it carries the native SQLite library inside its jar)</span>
+<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+
+jMaven(<span class="s">"org.xerial:sqlite-jdbc:3.45.1.0"</span>)
+cFile = currentdir() + <span class="s">"/demo.db"</span>
+oDb = jSqlConnect(<span class="s">"jdbc:sqlite:"</span> + cFile)
+
+jSqlExec(oDb,<span class="s">"create table if not exists note (id integer primary key, title text, stars real)"</span>,[])
+jSqlExec(oDb,<span class="s">"delete from note"</span>,[])
+jSqlExec(oDb,<span class="s">"insert into note (title, stars) values (?, ?)"</span>,[<span class="s">"First note"</span>,<span class="n">4.5</span>])
+jSqlExec(oDb,<span class="s">"insert into note (title, stars) values (?, ?)"</span>,[<span class="s">"Second note"</span>,<span class="n">3</span>])
+<span class="k">for</span> aRow <span class="k">in</span> jSqlQuery(oDb,<span class="s">"select * from note order by id"</span>,[])
+	? <span class="s">""</span> + aRow[:id] + <span class="s">" "</span> + aRow[:title] + <span class="s">" "</span> + aRow[:stars]
+<span class="k">next</span>
+? <span class="s">"average: "</span> + jSqlValue(oDb,<span class="s">"select avg(stars) from note"</span>,[])
+oDb.<span class="f">close</span>()
+remove(cFile)</code></pre></div></details>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+1 First note 4.50
+2 Second note 3
+average: 3.75</code></pre></div>
+<div class="pager"><a href="gui.html"><small>Previous</small>Windows and events</a><a class="next" href="gallery-gui.html"><small>Next</small>Swing samples</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

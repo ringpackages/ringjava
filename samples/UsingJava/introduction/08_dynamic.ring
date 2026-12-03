@@ -1,5 +1,5 @@
 # The dynamic API: no generated classes and no using { } needed
-load "java.ring"
+load "../../../bin/load/java.ring"
 
 oList = jNew("java.util.ArrayList",[])
 oList.callMethod("add",["Ring"])

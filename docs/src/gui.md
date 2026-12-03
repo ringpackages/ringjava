@@ -24,6 +24,13 @@ func onClick aArgs
 	jMessage("Clicked","Hello")
 ```
 
+The window of this program, as `ringdoc shoot` photographs it from the real sample, and a form after the program filled it:
+
+![The window of the first sample](img/shots/gui-01_hello_window.png "01_hello_window.ring")
+![A form with its fields filled](img/shots/gui-02_form-filled.png "02_form.ring after the fields were filled")
+
+All ten windows are on the page [Swing samples](gallery-gui.html).
+
 ## The event thread
 
 Swing has one thread for everything that touches a window: the event thread (EDT). A Ring program has its own thread. `jGui()` joins them. `using { "javax.swing" }` and `using { "java.awt" }` call it for you (as `using` does in RingDotNet), so a program needs no extra line:

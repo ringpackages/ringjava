@@ -24,6 +24,8 @@ func onClick aArgs
 	oButton.setText("Clicked")
 ```
 
+![A JavaFX window made from Ring](img/shots/fx-05_javafx_hello-clicked.png "05_javafx_hello.ring after three clicks")
+
 | Function | Meaning |
 | --- | --- |
 | `jJavaFX(cVersion)` | download, class path, toolkit, GUI mode |
