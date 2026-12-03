@@ -486,12 +486,14 @@ class JCanvas
 		cv_oLabel.repaint(NULL)
 		return self
 
-	# Save the picture: oCanvas.save("picture.png")  (the format is the extension: png, jpg, bmp, gif)
+	# Save the picture: oCanvas.save("picture.png")  (the format is the extension: png, jpg, bmp, gif). An error when the picture could not be written
 	func save  cFile
 		nDot = 0
 		for nAt = len(cFile) to 1 step -1
-			if cFile[nAt] = "."
+			if cFile[nAt] = "." and nDot = 0
 				nDot = nAt
+			ok
+			if cFile[nAt] = "/" or cFile[nAt] = "\"
 				exit
 			ok
 		next
@@ -499,7 +501,9 @@ class JCanvas
 		if nDot > 0
 			cFormat = lower(substr(cFile,nDot + 1))
 		ok
-		jStatic("javax.imageio.ImageIO","write",[cv_oImage,cFormat,jNew("java.io.File",[cFile])])
+		if not jStatic("javax.imageio.ImageIO","write",[cv_oImage,cFormat,jNew("java.io.File",[cFile])])
+			raise("Java Error: the picture can not be saved as " + cFormat + " (use png, jpg, bmp or gif): " + cFile)
+		ok
 		return self
 
 	# Handlers of the mouse: a Ring function with the position in the picture, func onPress nX, nY

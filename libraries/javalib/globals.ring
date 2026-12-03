@@ -57,4 +57,4 @@ lJavaSwingReady = false
 # The web helpers (web.ring): the classes are loaded, the servers of the program and the answer that jHttpGet waits for
 lJavaWebReady = false
 aJavaWebServers = []
-oJavaHttpFuture = NULL
+oJavaHttpClient = ""             # the one HttpClient that jHttpGet and the others share (made at the first request)

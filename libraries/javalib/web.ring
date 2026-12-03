@@ -26,14 +26,15 @@
 
 # ---------------------------------------------------------------- JSON
 
-# The JSON text of a Ring value: a number, a text, a list of [name, value] pairs (an object) or any other list (an array)
+# The JSON text of a Ring value: a number, a text, a list of [name, value] pairs (an object) or any other list (an array). A list of rows that each are
+# [text, value] looks like an object: make it an array with jJsonArray(rows).
 func jJsonText  j_xValue
 	if isnumber(j_xValue)
 		return string(j_xValue)
 	but isstring(j_xValue)
 		return jvJsonString(j_xValue)
 	but islist(j_xValue)
-		if len(j_xValue) > 0 and islist(j_xValue[1]) and len(j_xValue[1]) = 2 and isstring(j_xValue[1][1])
+		if jvJsonIsObject(j_xValue)
 			j_cOut = "{"
 			j_nAt = 0
 			for j_aPair in j_xValue
@@ -45,20 +46,41 @@ func jJsonText  j_xValue
 			next
 			return j_cOut + "}"
 		ok
-		j_cOut = "["
-		j_nAt = 0
-		for j_xItem in j_xValue
-			j_nAt++
-			if j_nAt > 1
-				j_cOut += ","
-			ok
-			j_cOut += jJsonText(j_xItem)
-		next
-		return j_cOut + "]"
+		return jvJsonItems(j_xValue)
+	but isobject(j_xValue) and isattribute(j_xValue,"jsItems")
+		return jvJsonItems(j_xValue.jsItems)
 	but isobject(j_xValue)
 		return jvJsonString(j_xValue.toString())
 	ok
 	return "null"
+
+# A list that is always written as a JSON array, also when its items are [text, value] pairs: jJsonArray(aRows)
+func jJsonArray  j_aItems
+	return new JavaJsonArray(j_aItems)
+
+# true for a list of [name, value] pairs: every item has two values and the first is a text
+func jvJsonIsObject  j_aList
+	if len(j_aList) = 0
+		return false
+	ok
+	for j_xItem in j_aList
+		if not (islist(j_xItem) and len(j_xItem) = 2 and isstring(j_xItem[1]))
+			return false
+		ok
+	next
+	return true
+
+func jvJsonItems  j_aItems
+	j_cOut = "["
+	j_nAt = 0
+	for j_xItem in j_aItems
+		j_nAt++
+		if j_nAt > 1
+			j_cOut += ","
+		ok
+		j_cOut += jJsonText(j_xItem)
+	next
+	return j_cOut + "]"
 
 func jvJsonString  j_cText
 	j_cText = substr(j_cText,"\","\\")
@@ -66,6 +88,12 @@ func jvJsonString  j_cText
 	j_cText = substr(j_cText,nl,"\n")
 	j_cText = substr(j_cText,char(13),"\r")
 	j_cText = substr(j_cText,char(9),"\t")
+	# the other control characters (0 to 31) are written as \u00XX
+	for j_nCode = 0 to 31
+		if j_nCode != 9 and j_nCode != 10 and j_nCode != 13 and substr(j_cText,char(j_nCode)) > 0
+			j_cText = substr(j_cText,char(j_nCode),"\u00" + right("0" + hex(j_nCode),2))
+		ok
+	next
 	return '"' + j_cText + '"'
 
 # The response of a handler as JSON
@@ -88,7 +116,9 @@ func jHttpSend  j_cMethod, j_cUrl, j_cBody, j_cContentType
 
 func jvHttp  j_cUrl, j_cMethod, j_cBody, j_cContentType
 	jvWebInit()
-	j_oClient = jStatic("java.net.http.HttpClient","newHttpClient",[])
+	if isstring(oJavaHttpClient)
+		oJavaHttpClient = jStatic("java.net.http.HttpClient","newHttpClient",[])
+	ok
 	j_oBuilder = jStatic("java.net.http.HttpRequest","newBuilder",[jStatic("java.net.URI","create",[j_cUrl])])
 	if j_cContentType != ""
 		j_oBuilder.header("Content-Type",j_cContentType)
@@ -99,15 +129,17 @@ func jvHttp  j_cUrl, j_cMethod, j_cBody, j_cContentType
 		j_oPublisher = jStatic("java.net.http.HttpRequest$BodyPublishers","ofString",[j_cBody])
 	ok
 	j_oBuilder.method(j_cMethod,j_oPublisher)
-	oJavaHttpFuture = j_oClient.sendAsync([j_oBuilder.build(),jStatic("java.net.http.HttpResponse$BodyHandlers","ofString",[])])
-	if not jWaitUntil("jvHttpDone",30000)
-		raise("Java Error: no answer from " + j_cUrl + " in 30 seconds")
-	ok
-	j_oResponse = oJavaHttpFuture.join()
+	# the future is local: a handler that runs while this call waits can make requests of its own
+	j_oFuture = oJavaHttpClient.sendAsync([j_oBuilder.build(),jStatic("java.net.http.HttpResponse$BodyHandlers","ofString",[])])
+	j_nEnd = java_now() + 30000
+	while not j_oFuture.isDone()
+		if java_now() > j_nEnd
+			raise("Java Error: no answer from " + j_cUrl + " in 30 seconds")
+		ok
+		java_pump(10)
+	end
+	j_oResponse = j_oFuture.join()
 	return [j_oResponse.statusCode(),j_oResponse.body()]
-
-func jvHttpDone
-	return oJavaHttpFuture.isDone()
 
 # The classes of the JDK that the web helpers use (once)
 func jvWebInit
@@ -344,6 +376,8 @@ class JavaWebServer
 		j_oCallback = jCallback("jvWebDispatch(" + (len(aJavaWebServers) + 1) + ")")
 		aJavaWebServers + [[],"",0,j_oServer,j_oCallback]
 		ws_nNumber = len(aJavaWebServers)
+		# a pool of threads: a handler that waits for the Ring program (or makes a request of its own) must not stop the server from reading the next request
+		j_oServer.setExecutor(jStatic("java.util.concurrent.Executors","newCachedThreadPool",[]))
 		j_oServer.createContext(["/",j_oCallback])
 		j_oServer.start()
 		ws_cAddress = "http://" + j_cHost + ":" + j_oServer.getAddress().getPort()
@@ -401,3 +435,11 @@ class JavaWebServer
 	func close
 		ws_lRunning = false
 		aJavaWebServers[ws_nNumber][4].stop(0)
+
+# A list that jJsonText writes as an array (see jJsonArray)
+class JavaJsonArray
+
+	jsItems = []
+
+	func init  pItems
+		jsItems = pItems

@@ -28,4 +28,20 @@ for aApp in aApps
 		jtCheck(cName + ": status",nStatus,0)
 	ok
 next
+
+# a selfTest() that raises an error is a failure, and the program ends (it does not go on to the main loop)
+cBad = currentdir() + "/_badselftest.ring"
+write(cBad,'load "' + cLibrary + '"' + nl + 'jAutoClose()' + nl + '? "reached the main loop"' + nl + 'func selfTest' + nl + '	return 1 / 0' + nl)
+cOut = currentdir() + "/_selftest.txt"
+if isWindows()
+	nBad = system('ring _badselftest.ring --selftest > "' + substr(cOut,"/","\") + '" 2>&1')
+else
+	nBad = system('ring _badselftest.ring --selftest > "' + cOut + '" 2>&1')
+ok
+cText = read(cOut)
+remove(cOut)
+remove(cBad)
+jtCheck("a selfTest that raises: the error is reported",substr(cText,"FAIL selfTest() raised an error") > 0,1)
+jtCheck("a selfTest that raises: the program ends",substr(cText,"reached the main loop"),0)
+jtCheck("a selfTest that raises: the status is not 0",nBad != 0,1)
 jtSummary()

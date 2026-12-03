@@ -525,6 +525,10 @@ func jDispatchCallback
 	if java_lastobjects() = 1
 		j_aItems = jvFinishList(j_aItems)
 	ok
+	# a Java call inside the callback can run other callbacks (events inside calls): the values of this one are put back when it ends
+	j_cSavedMethod = cJavaMethod
+	j_aSavedArgs = aJavaArgs
+	j_xSavedResult = xJavaResult
 	j_cCode = j_aItems[1]
 	cJavaMethod = j_aItems[2]
 	aJavaArgs = []
@@ -543,6 +547,9 @@ func jDispatchCallback
 	catch
 		j_cOut = "e" + len(cCatchError) + ":" + cCatchError
 	done
+	cJavaMethod = j_cSavedMethod
+	aJavaArgs = j_aSavedArgs
+	xJavaResult = j_xSavedResult
 	java_callbackresult(j_cOut)
 
 # ---------------------------------------------------------------- other threads of Java

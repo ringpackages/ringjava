@@ -47,6 +47,18 @@ jtCheck("json nested",jJsonText([["a",[1,2,[["k","v"]]]]]),'{"a":[1,2,{"k":"v"}]
 jtCheck("json escapes",jJsonText("a" + char(34) + "b" + char(92) + nl),'"a' + char(92) + '"b' + char(92) + char(92) + char(92) + 'n"')
 jtCheck("json empty list",jJsonText([]),"[]")
 
+
+# a handler that is a client too: the request of the handler must not mix with the request that waits
+oServer.onGet("/proxy","proxyApi")
+jtCheck("a handler that calls jHttpGet",jHttpGet(cBase + "/proxy")[2],"via Hello in 2")
+jtCheck("the same twice",jHttpGet(cBase + "/proxy")[2],"via Hello in 2")
+
+# JSON: a list of rows is an array when jJsonArray says so; the control characters are escaped
+jtCheck("rows that look like an object",jJsonText([["Ann","Cairo"],["Bob","Giza"]]),'{"Ann":"Cairo","Bob":"Giza"}')
+jtCheck("jJsonArray makes an array of rows",jJsonText(jJsonArray([["Ann","Cairo"],["Bob","Giza"]])),'[["Ann","Cairo"],["Bob","Giza"]]')
+jtCheck("jJsonArray inside an object",jJsonText([["rows",jJsonArray([["a","b"]])]]),'{"rows":[["a","b"]]}')
+jtCheck("a list with one pair and one number is an array",jJsonText([["a",1],5]),'[["a",1],5]')
+jtCheck("control characters",jJsonText("a" + char(8) + "b" + char(1) + "c"),'"a' + char(92) + 'u0008b' + char(92) + 'u0001c"')
 oServer.close()
 jtSummary()
 
@@ -89,3 +101,6 @@ func emptyApi oRequest
 
 func missing oRequest
 	return [404,"text/plain","no page " + oRequest.path()]
+
+func proxyApi oRequest
+	return "via " + jHttpGet(cBase + "/hello?name=in&n=2")[2]

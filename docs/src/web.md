@@ -58,7 +58,8 @@ The server runs on Java threads, but the handlers run on the Ring thread, when t
 | `jHttpGet(url)` | `[status, body]` |
 | `jHttpPost(url, body, contentType)` | `[status, body]` |
 | `jHttpSend(method, url, body, contentType)` | `PUT`, `DELETE` ... |
-| `jJsonText(value)` | the JSON text of a Ring value: a list of `[name, value]` pairs is an object, any other list an array |
+| `jJsonText(value)` | the JSON text of a Ring value: a list whose items all are `[name, value]` pairs is an object, any other list an array; control characters are escaped |
+| `jJsonArray(list)` | a list that is always an array: `jJsonArray([["Ann","Cairo"],["Bob","Giza"]])` (rows of `[text, value]` would look like an object otherwise) |
 | `jWebJson(value)` | the answer of a handler: status 200, `application/json` |
 
 ## Samples

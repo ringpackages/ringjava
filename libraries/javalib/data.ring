@@ -78,11 +78,11 @@ func jvSqlBind  j_cSql, j_aParams
 	end
 	return [j_cOut,j_aOut]
 
-# A text for LIKE: the characters % _ and \ of the text are taken literally (the SQL says ESCAPE '\')
+# A text for LIKE: the characters % _ and ! of the text are taken literally (the SQL says ESCAPE '!': a backslash would be an escape of the string itself in MySQL)
 func jvSqlLike  j_cText
-	j_cText = substr(j_cText,"\","\\")
-	j_cText = substr(j_cText,"%","\%")
-	return substr(j_cText,"_","\_")
+	j_cText = substr(j_cText,"!","!!")
+	j_cText = substr(j_cText,"%","!%")
+	return substr(j_cText,"_","!_")
 
 # The SQL of a condition: [column, op, value], ["and",c1,c2 ...], ["or",c1,c2 ...], ["not",c]. The values are added to aValues (the list that is returned in [1]).
 # op: = != < <= > >= contains startswith endswith in isnull notnull
@@ -120,13 +120,13 @@ func jvSqlCondition  j_aCond, j_aValues
 		return [j_cColumn + " is not null",j_aValues]
 	but j_cOp = "contains"
 		j_aValues + ("%" + jvSqlLike(j_aCond[3]) + "%")
-		return [j_cColumn + " like ? escape '\'",j_aValues]
+		return [j_cColumn + " like ? escape '!'",j_aValues]
 	but j_cOp = "startswith"
 		j_aValues + (jvSqlLike(j_aCond[3]) + "%")
-		return [j_cColumn + " like ? escape '\'",j_aValues]
+		return [j_cColumn + " like ? escape '!'",j_aValues]
 	but j_cOp = "endswith"
 		j_aValues + ("%" + jvSqlLike(j_aCond[3]))
-		return [j_cColumn + " like ? escape '\'",j_aValues]
+		return [j_cColumn + " like ? escape '!'",j_aValues]
 	but j_cOp = "in"
 		j_cMarks = ""
 		for j_nAt = 1 to len(j_aCond[3])
@@ -523,6 +523,9 @@ class JavaDatabase
 					cSql += " desc"
 				ok
 			next
+		ok
+		if not isnumber(nSkip) or not isnumber(nTake) or nSkip < 0 or nSkip != floor(nSkip) or nTake != floor(nTake)
+			raise("Java Error: skip and take of a query are whole numbers (skip 0 or more, take 0 or more)")
 		ok
 		if nTake >= 0
 			cSql += " limit " + nTake

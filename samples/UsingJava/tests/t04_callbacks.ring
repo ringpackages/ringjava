@@ -1,4 +1,6 @@
 load "testlib.ring"
+nInnerRuns = 0
+cInnerMethod = ""
 using {
 	"java.lang"
 	"java.util"
@@ -64,6 +66,9 @@ jWaitUntil("futureDone",5000)
 jtCheck("future value",oFuture.@get(NULL),42)
 oPool.shutdown()
 
+
+# a callback that runs inside another one: the outer one still sees its own method name and arguments afterwards
+jtCheck("the globals of a callback survive a nested callback",jStatic("java.util.Objects","requireNonNullElseGet",[jNull(),jCallback("outerCallback")]),"get,0,1,accept")
 jtSummary()
 
 func byLength aArgs
@@ -89,3 +94,13 @@ func compute aArgs
 
 func futureDone
 	return oFuture.isDone()
+
+func outerCallback aArgs
+	oItems = jNew("java.util.ArrayList",[])
+	oItems.callMethod("add",["x"])
+	oItems.callMethod("forEach",[jCallback("innerCallback")])
+	return cJavaMethod + "," + len(aJavaArgs) + "," + nInnerRuns + "," + cInnerMethod
+
+func innerCallback aArgs
+	nInnerRuns++
+	cInnerMethod = cJavaMethod

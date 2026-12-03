@@ -86,7 +86,7 @@ oDb.query("Customers",[
 ])
 ```
 
-A condition is `[column, op, value]` with the operators `=`, `!=`, `<`, `<=`, `>`, `>=`, `contains`, `startswith`, `endswith`, `in`, `isnull` and `notnull`, or `["and", c1, c2 ...]`, `["or", c1, c2 ...]` and `["not", c]`. The values are parameters; `contains` and its relatives take `%` and `_` literally.
+A condition is `[column, op, value]` with the operators `=`, `!=`, `<`, `<=`, `>`, `>=`, `contains`, `startswith`, `endswith`, `in`, `isnull` and `notnull`, or `["and", c1, c2 ...]`, `["or", c1, c2 ...]` and `["not", c]`. The values are parameters; `contains` and its relatives take `%` and `_` literally. `skip` and `take` must be whole numbers (an error otherwise): they are part of the SQL text, not parameters.
 
 Give a `java.sql.Connection` instead of the URL when the database needs a user and a password: `new JavaDatabase(jSqlConnectAs(cUrl,cUser,cPassword),aModel)`.
 

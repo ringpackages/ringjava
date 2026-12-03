@@ -139,6 +139,19 @@ oEvent2 = jNew("java.awt.event.MouseEvent",[oCanvas.component(),502,0,0,3,3,1,fa
 oCanvas.component().dispatchEvent(oEvent2)
 jtCheck("a release does not call the press handler",len(aPress),2)
 
+
+# save: a dot in a folder name is not an extension, and a format that has no writer is an error
+oSave = new JCanvas(10,10)
+cDotted = currentdir() + "/_dots.dir"
+jNew("java.io.File",[cDotted]).mkdirs()
+oSave.save(cDotted + "/noextension")
+jtCheck("a dot in the folder: saved as png",fexists(cDotted + "/noextension"),1)
+oSave.save(cDotted + "/picture.PNG")
+jtCheck("the format is not case sensitive",fexists(cDotted + "/picture.PNG"),1)
+remove(cDotted + "/noextension")
+remove(cDotted + "/picture.PNG")
+jNew("java.io.File",[cDotted]).delete()
+jtRaises('oSave.save("_x.nothing")',"can not be saved")
 jtSummary()
 
 func onClick aArgs

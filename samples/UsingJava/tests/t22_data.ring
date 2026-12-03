@@ -69,6 +69,17 @@ func runModel cUrl, cKind
 	jtCheck(cName + "query: startswith",len(oBase.query("Customers",[["where",["Name","startswith","B"]]])),1)
 	jtCheck(cName + "query: contains",len(oBase.query("Customers",[["where",["Name","contains","ob"]]])),1)
 	jtCheck(cName + "query: contains takes % literally",len(oBase.query("Customers",[["where",["Name","contains","%"]]])),0)
+	jtCheck(cName + "query: contains takes ! literally",len(oBase.query("Customers",[["where",["Name","contains","!"]]])),0)
+	jtCheck(cName + "query: contains takes a backslash literally",len(oBase.query("Customers",[["where",["Name","startswith",char(92)]]])),0)
+	for aBad in [["take","1 or 1=1"],["skip","2; drop table Customers"],["take",1.5],["skip",-1]]
+		cError = ""
+		try
+			oBase.query("Customers",[aBad])
+		catch
+			cError = cCatchError
+		done
+		jtCheck(cName + "query: " + aBad[1] + " must be a whole number",substr(cError,"whole numbers") > 0,1)
+	next
 	jtCheck(cName + "query: or and not",len(oBase.query("Customers",[["where",["not",["or",["Age","<",30],["City","=","Cairo"]]]]])),1)
 	jtCheck(cName + "query: in with no values",len(oBase.query("Customers",[["where",["Id","in",[]]]])),0)
 	jtCheck(cName + "aggregate sum",oBase.sum("Customers","Age",[]),97)

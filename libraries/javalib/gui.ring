@@ -130,9 +130,15 @@ func jvSelfTestAsked
 	return find(sysargv,"--selftest") > 0
 
 func jvSelfTestRun
-	j_aChecks = selfTest()
 	j_nPassed = 0
 	j_nFailed = 0
+	try
+		j_aChecks = selfTest()
+	catch
+		? "FAIL selfTest() raised an error: " + cCatchError
+		j_aChecks = []
+		j_nFailed++
+	done
 	for j_aCheck in j_aChecks
 		j_cActual = jvSelfTestText(j_aCheck[2])
 		j_cExpected = jvSelfTestText(j_aCheck[3])
