@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" role="img" aria-labelledby="t d">
+  <title id="t">RingJava architecture</title>
+  <desc id="d">A Ring program calls javalib (Ring code), which calls ring_java (C) through the Ring extension interface; the C library starts the JVM and talks to ringjava.jar (Java) through JNI; the bridge reaches the Java class library and your jars.</desc>
+  <defs>
+    <linearGradient id="gRing" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2f6fed"/><stop offset="1" stop-color="#5b8def"/>
+    </linearGradient>
+    <linearGradient id="gLib" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1c9a8a"/><stop offset="1" stop-color="#37b8a6"/>
+    </linearGradient>
+    <linearGradient id="gC" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7a52d1"/><stop offset="1" stop-color="#9a79e6"/>
+    </linearGradient>
+    <linearGradient id="gJava" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e0702a"/><stop offset="1" stop-color="#f09a4d"/>
+    </linearGradient>
+    <linearGradient id="gJdk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4b5563"/><stop offset="1" stop-color="#6b7280"/>
+    </linearGradient>
+    <filter id="sh" x="-5%" y="-10%" width="110%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+      .title { font-size: 20px; font-weight: 700; fill: #fff; }
+      .sub   { font-size: 13px; fill: #fff; opacity: .92; }
+      .file  { font-family: Consolas, "SF Mono", Menlo, monospace; font-size: 12.5px; fill: #fff; opacity: .95; }
+      .chip  { fill: rgba(255,255,255,.18); stroke: rgba(255,255,255,.55); stroke-width: 1; }
+      .chipt { font-size: 12.5px; fill: #fff; font-weight: 600; }
+      .lbl   { font-size: 12.5px; fill: #334155; font-weight: 600; }
+      .lblc  { font-family: Consolas, "SF Mono", Menlo, monospace; font-size: 12px; fill: #334155; }
+      .tag   { font-size: 11px; font-weight: 700; fill: #fff; letter-spacing: .08em; opacity: .8; }
+    </style>
+  </defs>
+
+  <rect width="900" height="560" rx="14" fill="#f8fafc"/>
+
+  <!-- 1. Ring program -->
+  <g filter="url(#sh)">
+    <rect x="60" y="24" width="780" height="82" rx="12" fill="url(#gRing)"/>
+  </g>
+  <text x="84" y="50" class="tag">RING</text>
+  <text x="84" y="76" class="title">Your Ring program</text>
+  <text x="84" y="96" class="sub">new ArrayList · new JFrame("Title") · jCallback("onClick")</text>
+  <g>
+    <rect x="610" y="42" width="206" height="28" rx="14" class="chip"/>
+    <text x="713" y="61" text-anchor="middle" class="chipt">load "java.ring"</text>
+    <rect x="610" y="74" width="206" height="24" rx="12" class="chip"/>
+    <text x="713" y="91" text-anchor="middle" class="chipt">using { "java.util" }</text>
+  </g>
+
+  <!-- arrow 1 -->
+  <line x1="450" y1="108" x2="450" y2="146" stroke="#475569" stroke-width="2.4" marker-end="url(#arrow)"/>
+  <text x="466" y="132" class="lbl">calls a method, reads a field</text>
+
+  <!-- 2. javalib -->
+  <g filter="url(#sh)">
+    <rect x="60" y="150" width="780" height="104" rx="12" fill="url(#gLib)"/>
+  </g>
+  <text x="84" y="176" class="tag">RING LIBRARY</text>
+  <text x="84" y="202" class="title">javalib</text>
+  <text x="84" y="222" class="file">libraries/javalib</text>
+  <text x="84" y="242" class="sub">A Ring class for each Java class</text>
+  <g>
+    <rect x="560" y="168" width="256" height="26" rx="13" class="chip"/>
+    <text x="688" y="185.5" text-anchor="middle" class="chipt">JavaObject · jNew · jStatic · jCallback</text>
+    <rect x="560" y="202" width="256" height="26" rx="13" class="chip"/>
+    <text x="688" y="219.5" text-anchor="middle" class="chipt">generated/ : 4,100 Ring classes</text>
+  </g>
+
+  <!-- arrow 2 -->
+  <line x1="450" y1="256" x2="450" y2="294" stroke="#475569" stroke-width="2.4" marker-end="url(#arrow)"/>
+  <text x="466" y="280" class="lbl">java_do(op, list)</text>
+  <text x="600" y="280" class="lblc">Ring extension API</text>
+
+  <!-- 3. C -->
+  <g filter="url(#sh)">
+    <rect x="60" y="298" width="780" height="104" rx="12" fill="url(#gC)"/>
+  </g>
+  <text x="84" y="324" class="tag">C EXTENSION</text>
+  <text x="84" y="350" class="title">ring_java</text>
+  <text x="84" y="370" class="file">ring_java.dll · libring_java.so</text>
+  <text x="84" y="390" class="sub">Starts the JVM, packs the call, reads the answer</text>
+  <g>
+    <rect x="560" y="316" width="256" height="26" rx="13" class="chip"/>
+    <text x="688" y="333.5" text-anchor="middle" class="chipt">loads jvm.dll / libjvm.so</text>
+    <rect x="560" y="350" width="256" height="26" rx="13" class="chip"/>
+    <text x="688" y="367.5" text-anchor="middle" class="chipt">runs the callbacks of Java in Ring</text>
+  </g>
+
+  <!-- arrow 3 (both ways) JNI -->
+  <line x1="450" y1="404" x2="450" y2="442" stroke="#475569" stroke-width="2.4" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="466" y="428" class="lbl">JNI</text>
+  <text x="498" y="428" class="lblc">Bridge.invoke / Bridge.ringCallback</text>
+
+  <!-- 4. Java -->
+  <g filter="url(#sh)">
+    <rect x="60" y="446" width="460" height="92" rx="12" fill="url(#gJava)"/>
+  </g>
+  <text x="84" y="472" class="tag">JAVA BRIDGE</text>
+  <text x="84" y="498" class="title">ringjava.jar</text>
+  <text x="84" y="516" class="file">ringjava/Bridge.java</text>
+  <text x="84" y="532" class="sub">Finds the method and the overload, converts the values</text>
+
+  <!-- arrow 4 -->
+  <line x1="526" y1="496" x2="616" y2="496" stroke="#475569" stroke-width="2.4" marker-end="url(#arrow)"/>
+  <text x="571" y="486" text-anchor="middle" class="lblc">reflection</text>
+
+  <!-- 5. JDK -->
+  <g filter="url(#sh)">
+    <rect x="622" y="446" width="218" height="92" rx="12" fill="url(#gJdk)"/>
+  </g>
+  <text x="642" y="472" class="tag">JAVA</text>
+  <text x="642" y="498" class="title">Class library</text>
+  <text x="642" y="518" class="sub">the JDK, and your jars</text>
+  <text x="642" y="533" class="sub">Maven packages · JavaFX</text>
+</svg>

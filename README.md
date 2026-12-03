@@ -40,17 +40,7 @@ func byLength aArgs
 
 ## Architecture
 
-```
- your Ring program
-      |   load "java.ring" / using { "java.util" }
- javalib (Ring code)      libraries/javalib      JavaObject, jNew, jStatic, jCallback ... + generated/ (the Ring classes of the JDK)
-      |
- ring_java.dll (C)        extensions/ringjava    starts the JVM (jvm.dll), packs the call, reads the answer, runs Ring callbacks
-      |   JNI
- ringjava.jar (Java)      extensions/ringjava/java/ringjava/Bridge.java   finds the method and the overload, converts the values
-      |
- the Java class library, your jars
-```
+<p align="center"><img src="docs/architecture.svg" alt="RingJava architecture: your Ring program, javalib (Ring code), ring_java (C, JNI), ringjava.jar (Java), the Java class library" width="860"></p>
 
 ## What is in the package
 
