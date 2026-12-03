@@ -41,6 +41,16 @@ func byLength aArgs
 	return len(aArgs[1]) - len(aArgs[2])
 ```
 
+## Applications
+
+The package comes with 47 complete applications (Swing, drawing, games, databases, a web server), each with a self test. Here are the windows of 45 of them (two are console programs):
+
+![RingJava applications: Address book, Analog clock, ASCII table, BMI calculator, Calculator, Calendar, Color mixer, Countdown, Dice roller, Eight queens, Epoch time, Expense tracker, Fifteen puzzle, File explorer, 2048](images/shot1.png)
+
+![RingJava applications: Game of Life, Hangman, Image viewer, Julian day, Lights Out, Loan calculator, Log analyzer, Login form, Memory, Minesweeper, Notepad, Number guess, Paint board, Password generator, Pong](images/shot2.png)
+
+![RingJava applications: Rock paper scissors, Sales explorer, Snake, Sokoban, Stopwatch, Sudoku, Temperature converter, Tetris, Tic-tac-toe, To-do list, Towers of Hanoi, Typing quiz, Unit converter, Web dashboard, Word counter](images/shot3.png)
+
 ## Architecture
 
 <p align="center"><img src="docs/site/img/architecture.svg" alt="RingJava architecture: your Ring program, javalib (Ring code), ring_java (C, JNI), ringjava.jar (Java), the Java class library" width="860"></p>
@@ -53,7 +63,7 @@ func byLength aArgs
 | `libraries/javalib` | the Ring library and `generated/`: the Ring classes of 181 Java packages (4,100+ classes, 233,000 lines) |
 | `bin/` | `ring_java.dll`, `ringjava.jar`, `load/java.ring` (what `load "java.ring"` finds) |
 | `tools/javatools` | the generator `GenRing.java` and its manifest, and `checkgenerated.ring` |
-| `samples/UsingJava` | `introduction` (short programs), `gui` (windows), `ecosystem` (Maven packages, JDBC, JavaFX), `tutorials` (21 lessons), `applications` (12 programs) and `tests` (the automated tests) |
+| `samples/UsingJava` | `introduction` (short programs), `gui` (windows), `ecosystem` (Maven packages, JDBC, JavaFX), `tutorials` (28 lessons), `applications` (47 programs) and `tests` (the automated tests) |
 | `docs/src` | the manual in Markdown |
 | `docs` | `docproject.ring` and the built manual in `docs/site` (`index.html`, `pdf/RingJava-documentation.pdf`); rebuild with `cd docs; ringdoc build; ringdoc pdf` |
 
