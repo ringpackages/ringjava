@@ -52,9 +52,3 @@ This page is generated from the comments in `libraries/javalib/*.ring`. Search i
 ## Generated classes
 
 The wrapper classes are generated: there is one file for each Java package in `libraries/javalib/generated/`. The members of a class are the members of the Java class, named by the [rules](concepts.html). See the [class reference](api.html) for every class of the JDK, or call `jDescribe("java.util.ArrayList")` to list the members of a class.
-
-
-
-
-
-

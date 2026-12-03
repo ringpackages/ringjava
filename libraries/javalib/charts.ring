@@ -48,6 +48,85 @@ func jvChartSeries  j_aSeries
 	ok
 	return j_aSeries
 
+func jvChartY  j_oChart, nValue, nFirst, nLast
+	return j_oChart.ch_nBottom - (nValue - nFirst) / (nLast - nFirst) * (j_oChart.ch_nBottom - j_oChart.ch_nTop)
+
+func jvChartXLabel  j_oChart, cText, nX
+	j_oChart.ch_oCanvas.color("#333333")
+	j_oChart.ch_oCanvas.text(cText,floor(nX - j_oChart.ch_oCanvas.textWidth(cText) / 2),j_oChart.ch_nBottom + 18)
+
+func jvChartTitle  j_oChart
+	if j_oChart.ch_cTitle != ""
+		j_oChart.ch_oCanvas.color("#222222")
+		j_oChart.ch_oCanvas.font("SansSerif",15,true)
+		j_oChart.ch_oCanvas.text(j_oChart.ch_cTitle,floor(j_oChart.ch_nWidth / 2 - j_oChart.ch_oCanvas.textWidth(j_oChart.ch_cTitle) / 2),24)
+	ok
+	j_oChart.ch_oCanvas.font("SansSerif",12,false)
+
+func jvChartFrame  j_oChart, aSeries, nFirst, nLast, nStep
+	j_oChart.ch_oCanvas.clear("white")
+	jvChartTitle(j_oChart)
+	j_oChart.ch_nTop = 40
+	if len(aSeries) > 1
+		j_oChart.ch_nTop = 58
+	ok
+	j_oChart.ch_nBottom = j_oChart.ch_nHeight - 34
+	if j_oChart.ch_cXTitle != ""
+		j_oChart.ch_nBottom -= 16
+	ok
+	nLabelWidth = jvChartMax(j_oChart.ch_oCanvas.textWidth(jvChartNumber(nFirst)),j_oChart.ch_oCanvas.textWidth(jvChartNumber(nLast)))
+	j_oChart.ch_nLeft = nLabelWidth + 18
+	if j_oChart.ch_cYTitle != ""
+		j_oChart.ch_nLeft += 16
+	ok
+	j_oChart.ch_nRight = j_oChart.ch_nWidth - 16
+	nTick = nFirst
+	while nTick <= nLast + nStep * 0.001
+		nY = floor(jvChartY(j_oChart,nTick,nFirst,nLast))
+		j_oChart.ch_oCanvas.color("#e4e4e4")
+		j_oChart.ch_oCanvas.line(j_oChart.ch_nLeft,nY,j_oChart.ch_nRight,nY)
+		j_oChart.ch_oCanvas.color("#666666")
+		cText = jvChartNumber(nTick)
+		j_oChart.ch_oCanvas.text(cText,j_oChart.ch_nLeft - 6 - j_oChart.ch_oCanvas.textWidth(cText),nY + 4)
+		nTick += nStep
+	end
+	j_oChart.ch_oCanvas.color("#666666")
+	j_oChart.ch_oCanvas.line(j_oChart.ch_nLeft,j_oChart.ch_nTop,j_oChart.ch_nLeft,j_oChart.ch_nBottom)
+	j_oChart.ch_oCanvas.line(j_oChart.ch_nLeft,j_oChart.ch_nBottom,j_oChart.ch_nRight,j_oChart.ch_nBottom)
+	if nFirst < 0 and nLast > 0
+		j_oChart.ch_oCanvas.line(j_oChart.ch_nLeft,floor(jvChartY(j_oChart,0,nFirst,nLast)),j_oChart.ch_nRight,floor(jvChartY(j_oChart,0,nFirst,nLast)))
+	ok
+	if j_oChart.ch_cXTitle != ""
+		j_oChart.ch_oCanvas.color("#333333")
+		j_oChart.ch_oCanvas.text(j_oChart.ch_cXTitle,floor((j_oChart.ch_nLeft + j_oChart.ch_nRight) / 2 - j_oChart.ch_oCanvas.textWidth(j_oChart.ch_cXTitle) / 2),j_oChart.ch_nHeight - 8)
+	ok
+	if j_oChart.ch_cYTitle != ""
+		j_oChart.ch_oCanvas.color("#333333")
+		j_oChart.ch_oCanvas.text(j_oChart.ch_cYTitle,4,floor(j_oChart.ch_nTop - 10))
+	ok
+	if len(aSeries) > 1
+		nX = j_oChart.ch_nLeft
+		for nNo = 1 to len(aSeries)
+			j_oChart.ch_oCanvas.color(jvChartColor(nNo))
+			j_oChart.ch_oCanvas.fillRect(nX,36,12,12)
+			j_oChart.ch_oCanvas.color("#333333")
+			j_oChart.ch_oCanvas.text(aSeries[nNo][1],nX + 17,47)
+			nX += 17 + j_oChart.ch_oCanvas.textWidth(aSeries[nNo][1]) + 18
+		next
+	ok
+
+func jvChartMin  nA, nB
+	if nA < nB
+		return nA
+	ok
+	return nB
+
+func jvChartMax  nA, nB
+	if nA > nB
+		return nA
+	ok
+	return nB
+
 class JChart
 
 	ch_oCanvas = NULL
@@ -105,30 +184,30 @@ class JChart
 		nMax = 0
 		for aOne in aSeries
 			for nValue in aOne[2]
-				nMin = jvMin(nMin,nValue)
-				nMax = jvMax(nMax,nValue)
+				nMin = jvChartMin(nMin,nValue)
+				nMax = jvChartMax(nMax,nValue)
 			next
 		next
 		aScale = jvChartScale(nMin,nMax)
-		jvFrame(aSeries,aScale[1],aScale[2],aScale[3])
+		jvChartFrame(self,aSeries,aScale[1],aScale[2],aScale[3])
 		nCount = len(aLabels)
 		nGroup = (ch_nRight - ch_nLeft) / nCount
 		nBar = nGroup * 0.7 / len(aSeries)
-		nZero = jvValueY(0,aScale[1],aScale[2])
+		nZero = jvChartY(self,0,aScale[1],aScale[2])
 		for nGroupNo = 1 to nCount
 			nX = ch_nLeft + (nGroupNo - 1) * nGroup + nGroup * 0.15
 			for nSeriesNo = 1 to len(aSeries)
 				nValue = aSeries[nSeriesNo][2][nGroupNo]
-				nY = jvValueY(nValue,aScale[1],aScale[2])
+				nY = jvChartY(self,nValue,aScale[1],aScale[2])
 				ch_oCanvas.color(jvChartColor(nSeriesNo))
-				ch_oCanvas.fillRect(floor(nX + (nSeriesNo - 1) * nBar),floor(jvMin(nY,nZero)),jvMax(1,floor(nBar) - 1),floor(fabs(nZero - nY)))
+				ch_oCanvas.fillRect(floor(nX + (nSeriesNo - 1) * nBar),floor(jvChartMin(nY,nZero)),jvChartMax(1,floor(nBar) - 1),floor(fabs(nZero - nY)))
 				if ch_lValues
 					ch_oCanvas.color("#333333")
 					cText = jvChartNumber(nValue)
-					ch_oCanvas.text(cText,floor(nX + (nSeriesNo - 1) * nBar + nBar / 2 - ch_oCanvas.textWidth(cText) / 2),floor(jvMin(nY,nZero)) - 3)
+					ch_oCanvas.text(cText,floor(nX + (nSeriesNo - 1) * nBar + nBar / 2 - ch_oCanvas.textWidth(cText) / 2),floor(jvChartMin(nY,nZero)) - 3)
 				ok
 			next
-			jvXLabel(aLabels[nGroupNo],ch_nLeft + (nGroupNo - 0.5) * nGroup)
+			jvChartXLabel(self,aLabels[nGroupNo],ch_nLeft + (nGroupNo - 0.5) * nGroup)
 		next
 		ch_oCanvas.update()
 		return self
@@ -146,19 +225,19 @@ class JChart
 					nMax = nValue
 					nFirst = false
 				ok
-				nMin = jvMin(nMin,nValue)
-				nMax = jvMax(nMax,nValue)
+				nMin = jvChartMin(nMin,nValue)
+				nMax = jvChartMax(nMax,nValue)
 			next
 		next
 		aScale = jvChartScale(nMin,nMax)
-		jvFrame(aSeries,aScale[1],aScale[2],aScale[3])
+		jvChartFrame(self,aSeries,aScale[1],aScale[2],aScale[3])
 		nCount = len(aLabels)
 		nGroup = (ch_nRight - ch_nLeft) / nCount
 		ch_oCanvas.lineWidth(2)
 		for nSeriesNo = 1 to len(aSeries)
 			aPoints = []
 			for nGroupNo = 1 to nCount
-				aPoints + [ch_nLeft + (nGroupNo - 0.5) * nGroup,jvValueY(aSeries[nSeriesNo][2][nGroupNo],aScale[1],aScale[2])]
+				aPoints + [ch_nLeft + (nGroupNo - 0.5) * nGroup,jvChartY(self,aSeries[nSeriesNo][2][nGroupNo],aScale[1],aScale[2])]
 			next
 			ch_oCanvas.color(jvChartColor(nSeriesNo))
 			ch_oCanvas.polyline(aPoints)
@@ -168,7 +247,7 @@ class JChart
 		next
 		ch_oCanvas.lineWidth(1)
 		for nGroupNo = 1 to nCount
-			jvXLabel(aLabels[nGroupNo],ch_nLeft + (nGroupNo - 0.5) * nGroup)
+			jvChartXLabel(self,aLabels[nGroupNo],ch_nLeft + (nGroupNo - 0.5) * nGroup)
 		next
 		ch_oCanvas.update()
 		return self
@@ -182,29 +261,29 @@ class JChart
 		nYMax = nYMin
 		for aOne in aSeries
 			for aPoint in aOne[2]
-				nXMin = jvMin(nXMin,aPoint[1])
-				nXMax = jvMax(nXMax,aPoint[1])
-				nYMin = jvMin(nYMin,aPoint[2])
-				nYMax = jvMax(nYMax,aPoint[2])
+				nXMin = jvChartMin(nXMin,aPoint[1])
+				nXMax = jvChartMax(nXMax,aPoint[1])
+				nYMin = jvChartMin(nYMin,aPoint[2])
+				nYMax = jvChartMax(nYMax,aPoint[2])
 			next
 		next
 		aXScale = jvChartScale(nXMin,nXMax)
 		aYScale = jvChartScale(nYMin,nYMax)
-		jvFrame(aSeries,aYScale[1],aYScale[2],aYScale[3])
+		jvChartFrame(self,aSeries,aYScale[1],aYScale[2],aYScale[3])
 		nWide = ch_nRight - ch_nLeft
 		ch_oCanvas.color("#666666")
 		nTick = aXScale[1]
 		while nTick <= aXScale[2] + aXScale[3] * 0.001
 			nX = ch_nLeft + (nTick - aXScale[1]) / (aXScale[2] - aXScale[1]) * nWide
 			ch_oCanvas.line(floor(nX),ch_nBottom,floor(nX),ch_nBottom + 4)
-			jvXLabel(jvChartNumber(nTick),nX)
+			jvChartXLabel(self,jvChartNumber(nTick),nX)
 			nTick += aXScale[3]
 		end
 		for nSeriesNo = 1 to len(aSeries)
 			ch_oCanvas.color(jvChartColor(nSeriesNo))
 			for aPoint in aSeries[nSeriesNo][2]
 				nX = ch_nLeft + (aPoint[1] - aXScale[1]) / (aXScale[2] - aXScale[1]) * nWide
-				ch_oCanvas.fillOval(floor(nX) - 3,floor(jvValueY(aPoint[2],aYScale[1],aYScale[2])) - 3,7,7)
+				ch_oCanvas.fillOval(floor(nX) - 3,floor(jvChartY(self,aPoint[2],aYScale[1],aYScale[2])) - 3,7,7)
 			next
 		next
 		ch_oCanvas.update()
@@ -217,8 +296,8 @@ class JChart
 		for nValue in aValues
 			nTotal += nValue
 		next
-		jvDrawTitle()
-		nSize = jvMin(ch_nWidth * 0.55,ch_nHeight - 70)
+		jvChartTitle(self)
+		nSize = jvChartMin(ch_nWidth * 0.55,ch_nHeight - 70)
 		nX = 20
 		nY = 44
 		nDone = 0
@@ -256,84 +335,3 @@ class JChart
 		next
 		ch_oCanvas.update()
 		return self
-
-	# (internal) ---- the parts that every chart shares
-
-	func jvValueY  nValue, nFirst, nLast
-		return ch_nBottom - (nValue - nFirst) / (nLast - nFirst) * (ch_nBottom - ch_nTop)
-
-	func jvXLabel  cText, nX
-		ch_oCanvas.color("#333333")
-		ch_oCanvas.text(cText,floor(nX - ch_oCanvas.textWidth(cText) / 2),ch_nBottom + 18)
-
-	func jvDrawTitle
-		if ch_cTitle != ""
-			ch_oCanvas.color("#222222")
-			ch_oCanvas.font("SansSerif",15,true)
-			ch_oCanvas.text(ch_cTitle,floor(ch_nWidth / 2 - ch_oCanvas.textWidth(ch_cTitle) / 2),24)
-		ok
-		ch_oCanvas.font("SansSerif",12,false)
-
-	func jvFrame  aSeries, nFirst, nLast, nStep
-		ch_oCanvas.clear("white")
-		jvDrawTitle()
-		ch_nTop = 40
-		if len(aSeries) > 1
-			ch_nTop = 58
-		ok
-		ch_nBottom = ch_nHeight - 34
-		if ch_cXTitle != ""
-			ch_nBottom -= 16
-		ok
-		nLabelWidth = jvMax(ch_oCanvas.textWidth(jvChartNumber(nFirst)),ch_oCanvas.textWidth(jvChartNumber(nLast)))
-		ch_nLeft = nLabelWidth + 18
-		if ch_cYTitle != ""
-			ch_nLeft += 16
-		ok
-		ch_nRight = ch_nWidth - 16
-		nTick = nFirst
-		while nTick <= nLast + nStep * 0.001
-			nY = floor(jvValueY(nTick,nFirst,nLast))
-			ch_oCanvas.color("#e4e4e4")
-			ch_oCanvas.line(ch_nLeft,nY,ch_nRight,nY)
-			ch_oCanvas.color("#666666")
-			cText = jvChartNumber(nTick)
-			ch_oCanvas.text(cText,ch_nLeft - 6 - ch_oCanvas.textWidth(cText),nY + 4)
-			nTick += nStep
-		end
-		ch_oCanvas.color("#666666")
-		ch_oCanvas.line(ch_nLeft,ch_nTop,ch_nLeft,ch_nBottom)
-		ch_oCanvas.line(ch_nLeft,ch_nBottom,ch_nRight,ch_nBottom)
-		if nFirst < 0 and nLast > 0
-			ch_oCanvas.line(ch_nLeft,floor(jvValueY(0,nFirst,nLast)),ch_nRight,floor(jvValueY(0,nFirst,nLast)))
-		ok
-		if ch_cXTitle != ""
-			ch_oCanvas.color("#333333")
-			ch_oCanvas.text(ch_cXTitle,floor((ch_nLeft + ch_nRight) / 2 - ch_oCanvas.textWidth(ch_cXTitle) / 2),ch_nHeight - 8)
-		ok
-		if ch_cYTitle != ""
-			ch_oCanvas.color("#333333")
-			ch_oCanvas.text(ch_cYTitle,4,floor(ch_nTop - 10))
-		ok
-		if len(aSeries) > 1
-			nX = ch_nLeft
-			for nNo = 1 to len(aSeries)
-				ch_oCanvas.color(jvChartColor(nNo))
-				ch_oCanvas.fillRect(nX,36,12,12)
-				ch_oCanvas.color("#333333")
-				ch_oCanvas.text(aSeries[nNo][1],nX + 17,47)
-				nX += 17 + ch_oCanvas.textWidth(aSeries[nNo][1]) + 18
-			next
-		ok
-
-	func jvMin  nA, nB
-		if nA < nB
-			return nA
-		ok
-		return nB
-
-	func jvMax  nA, nB
-		if nA > nB
-			return nA
-		ok
-		return nB
