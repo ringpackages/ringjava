@@ -84,7 +84,9 @@ jMaven(<span class="s">"org.apache.commons:commons-lang3:3.14.0"</span>)
 <p>Artifacts of the repository that have no jar (a <code>pom</code> package, a BOM) are skipped. <code>jMavenOffline(true)</code> gives an error that names the missing file when the cache does not have it.</p>
 <h2 id="ring-classes-of-a-package">Ring classes of a package<a class="anchor" href="#ring-classes-of-a-package">#</a></h2>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>jMavenClasses(<span class="s">"org.apache.commons:commons-lang3:3.14.0"</span>,[<span class="s">"org.apache.commons.lang3"</span>])
-using { <span class="s">"org.apache.commons.lang3"</span> }
+using {
+	<span class="s">"org.apache.commons.lang3"</span>
+}
 oUtils = <span class="k">new</span> <span class="t">StringUtils</span>
 ? oUtils.<span class="f">center</span>([<span class="s">"Ring"</span>,<span class="n">11</span>,<span class="s">"*"</span>])</code></pre></div>
 <p>The generator runs once in a new JVM and writes the files to <code>&lt;cache&gt;/generated/&lt;group&gt;/&lt;artifact&gt;/&lt;version&gt;/</code>. Without the Ring classes the dynamic API (<code>jNew</code>, <code>jStatic</code>, <code>jCall</code>) works with every class of the jar.</p>

@@ -6,7 +6,12 @@
 		load "java.ring"
 		jJavaFX("21.0.2")
 		jJavaFXClasses("21.0.2")
-		using { "javafx.stage" "javafx.scene" "javafx.scene.control" "javafx.scene.layout" }
+		using {
+			"javafx.stage"
+			"javafx.scene"
+			"javafx.scene.control"
+			"javafx.scene.layout"
+		}
 		oButton = new Button("Click")
 		oButton.setOnAction(jCallback("onClick"))
 		oStage = new Stage

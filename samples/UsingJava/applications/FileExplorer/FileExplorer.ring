@@ -1,7 +1,15 @@
 # File explorer: a tree of folders on the left, the files of the selected folder in a table on the right.
 load "java.ring"
 
-using { "javax.swing" "javax.swing.tree" "javax.swing.event" "javax.swing.table" "java.awt" "java.io" "java.util" }
+using {
+	"javax.swing"
+	"javax.swing.tree"
+	"javax.swing.event"
+	"javax.swing.table"
+	"java.awt"
+	"java.io"
+	"java.util"
+}
 
 cStart = (new File).@New([currentdir() + "/../.."]).getCanonicalPath()
 oPaths = new HashMap                      # the path of each node of the tree (the node shows only the name)

@@ -5,7 +5,10 @@
 	events (the listeners that are Ring functions) while it waits, so the program is written as in any Swing program:
 
 		load "java.ring"
-		using { "javax.swing" "java.awt.event" }
+		using {
+			"javax.swing"
+			"java.awt.event"
+		}
 		jGui()
 		oFrame = new JFrame("Hello")
 		oButton = new JButton("Click")

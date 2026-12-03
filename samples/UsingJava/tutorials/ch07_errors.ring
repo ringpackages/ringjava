@@ -1,7 +1,11 @@
 # Tutorial 7: when things go wrong - Java exceptions become Ring errors
 load "java.ring"
 
-using { "java.lang" "java.io" "java.util" }
+using {
+	"java.lang"
+	"java.io"
+	"java.util"
+}
 
 # a Java exception stops the program, unless the call is inside try ... catch
 try

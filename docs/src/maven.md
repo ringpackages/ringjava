@@ -38,7 +38,9 @@ Artifacts of the repository that have no jar (a `pom` package, a BOM) are skippe
 
 ```ring
 jMavenClasses("org.apache.commons:commons-lang3:3.14.0",["org.apache.commons.lang3"])
-using { "org.apache.commons.lang3" }
+using {
+	"org.apache.commons.lang3"
+}
 oUtils = new StringUtils
 ? oUtils.center(["Ring",11,"*"])
 ```

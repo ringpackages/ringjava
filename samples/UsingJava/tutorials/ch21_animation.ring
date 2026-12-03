@@ -1,7 +1,11 @@
 # Tutorial 21: animation - a timer calls a Ring function, the function draws the next picture
 load "java.ring"
 
-using { "javax.swing" "java.awt" "java.awt.image" }
+using {
+	"javax.swing"
+	"java.awt"
+	"java.awt.image"
+}
 
 nW = 360
 nH = 240

@@ -1,7 +1,10 @@
 # A color mixer: three sliders make a color; the page shows the color, its hex code and the name of the nearest basic color.
 load "java.ring"
 
-using { "javax.swing" "java.awt" }
+using {
+	"javax.swing"
+	"java.awt"
+}
 
 oFrame = new JFrame("Color mixer")
 oFrame.setDefaultCloseOperation(2)

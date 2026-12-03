@@ -467,7 +467,11 @@ cStringUtils = <span class="s">"org.apache.commons.lang3.StringUtils"</span>
 ? jStatic(cStringUtils,<span class="s">"isNumeric"</span>,[<span class="s">"12345"</span>])
 
 jMavenClasses(<span class="s">"org.jsoup:jsoup:1.17.2"</span>,[<span class="s">"org.jsoup"</span>,<span class="s">"org.jsoup.nodes"</span>,<span class="s">"org.jsoup.select"</span>])
-using { <span class="s">"org.jsoup"</span> <span class="s">"org.jsoup.nodes"</span> <span class="s">"org.jsoup.select"</span> }
+using {
+	<span class="s">"org.jsoup"</span>
+	<span class="s">"org.jsoup.nodes"</span>
+	<span class="s">"org.jsoup.select"</span>
+}
 
 oDoc = (<span class="k">new</span> <span class="t">Jsoup</span>).<span class="f">parse</span>(<span class="s">"&lt;html&gt;&lt;body&gt;&lt;h1&gt;Title&lt;/h1&gt;&lt;a href='/one'&gt;One&lt;/a&gt;&lt;a href='/two'&gt;Two&lt;/a&gt;&lt;/body&gt;&lt;/html&gt;"</span>)
 ? oDoc.<span class="f">select</span>(<span class="s">"h1"</span>).<span class="f">text</span>()
@@ -487,7 +491,9 @@ Two -&gt; /two</code></pre></div>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
 jMavenClasses(<span class="s">"org.apache.commons:commons-lang3:3.14.0"</span>,[<span class="s">"org.apache.commons.lang3"</span>])
-using { <span class="s">"org.apache.commons.lang3"</span> }
+using {
+	<span class="s">"org.apache.commons.lang3"</span>
+}
 
 oUtils = <span class="k">new</span> <span class="t">StringUtils</span>
 ? oUtils.<span class="f">center</span>([<span class="s">"Ring"</span>,<span class="n">11</span>,<span class="s">"*"</span>])

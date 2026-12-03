@@ -1,7 +1,11 @@
 # Tutorial 16: a first window - JFrame, layout, a label, a text field, buttons and events
 load "java.ring"
 
-using { "javax.swing" "java.awt" "java.awt.event" }
+using {
+	"javax.swing"
+	"java.awt"
+	"java.awt.event"
+}
 
 # using { "javax.swing" } has switched the program to GUI mode: the calls of Ring run on the event thread of Swing,
 # and the events (the Ring functions below) run on the Ring thread, in jMainLoop()

@@ -3,7 +3,11 @@ load "java.ring"
 
 jMavenClasses("org.jsoup:jsoup:1.17.2",["org.jsoup","org.jsoup.nodes","org.jsoup.select"])
 
-using { "org.jsoup" "org.jsoup.nodes" "org.jsoup.select" }
+using {
+	"org.jsoup"
+	"org.jsoup.nodes"
+	"org.jsoup.select"
+}
 
 Jsoup = new Jsoup
 

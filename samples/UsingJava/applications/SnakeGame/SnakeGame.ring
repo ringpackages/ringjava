@@ -1,7 +1,12 @@
 # Snake: arrow keys steer, a timer moves the snake, the board is a picture that the timer draws again.
 load "java.ring"
 
-using { "javax.swing" "java.awt" "java.awt.image" "java.awt.event" }
+using {
+	"javax.swing"
+	"java.awt"
+	"java.awt.image"
+	"java.awt.event"
+}
 
 nCells = 20
 nSize = 16

@@ -9,7 +9,11 @@ cStringUtils = "org.apache.commons.lang3.StringUtils"
 ? jStatic(cStringUtils,"isNumeric",["12345"])
 
 jMavenClasses("org.jsoup:jsoup:1.17.2",["org.jsoup","org.jsoup.nodes","org.jsoup.select"])
-using { "org.jsoup" "org.jsoup.nodes" "org.jsoup.select" }
+using {
+	"org.jsoup"
+	"org.jsoup.nodes"
+	"org.jsoup.select"
+}
 
 oDoc = (new Jsoup).parse("<html><body><h1>Title</h1><a href='/one'>One</a><a href='/two'>Two</a></body></html>")
 ? oDoc.select("h1").text()

@@ -1,6 +1,9 @@
 load "testlib.ring"
 # the caches and the shortcuts that make calls fast must not change what a call does
-using { "java.util" "java.lang" }
+using {
+	"java.util"
+	"java.lang"
+}
 
 # --- the choice of the method is remembered per kind of values: the same call with other kinds picks another method
 for nRound = 1 to 3

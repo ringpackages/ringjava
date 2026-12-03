@@ -2,7 +2,10 @@
 # It prints the time of each kind of call (the numbers depend on the computer; compare them with the same program before and after a change).
 load "java.ring"
 
-using { "java.util" "java.lang" }
+using {
+	"java.util"
+	"java.lang"
+}
 
 nN = 20000
 oList = new ArrayList

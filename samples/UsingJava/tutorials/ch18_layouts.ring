@@ -1,7 +1,11 @@
 # Tutorial 18: layouts - tabs, a split pane, a grid and a table
 load "java.ring"
 
-using { "javax.swing" "java.awt" "javax.swing.table" }
+using {
+	"javax.swing"
+	"java.awt"
+	"javax.swing.table"
+}
 
 oFrame = new JFrame("Layouts")
 oFrame.setDefaultCloseOperation(2)

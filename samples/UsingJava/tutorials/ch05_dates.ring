@@ -1,7 +1,11 @@
 # Tutorial 5: dates and times - java.time
 load "java.ring"
 
-using { "java.time" "java.time.format" "java.time.temporal" }
+using {
+	"java.time"
+	"java.time.format"
+	"java.time.temporal"
+}
 
 LocalDate = new LocalDate
 LocalDateTime = new LocalDateTime

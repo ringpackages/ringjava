@@ -11,7 +11,12 @@ the Ring thread in `jMainLoop()`.
 load "java.ring"
 jJavaFX("21.0.2")
 jJavaFXClasses("21.0.2")                 # the Ring classes of javafx.* (made once)
-using { "javafx.stage" "javafx.scene" "javafx.scene.control" "javafx.scene.layout" }
+using {
+	"javafx.stage"
+	"javafx.scene"
+	"javafx.scene.control"
+	"javafx.scene.layout"
+}
 
 oButton = new Button("Click me")
 oButton.setOnAction("onClick")

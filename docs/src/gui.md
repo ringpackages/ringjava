@@ -1,14 +1,25 @@
 ---
 title: Windows, events and dialogs (Swing and AWT)
-lead: Swing is in java.desktop, so all its classes are generated: using { "javax.swing" "java.awt" "java.awt.event" } and new JFrame("Title").
+lead: Swing is in java.desktop, so all its classes are generated: name its packages in using { } and make windows with new JFrame("Title").
 ---
 
-Swing is in `java.desktop`, so all its classes are generated: `using { "javax.swing" "java.awt" "java.awt.event" }` and `new JFrame("Title")`.
+Swing is in `java.desktop`, so all its classes are generated. Name its packages and make a window with `new JFrame("Title")`:
+
+```ring
+using {
+	"javax.swing"
+	"java.awt"
+	"java.awt.event"
+}
+```
+
 The samples are in `samples/UsingJava/gui/`.
 
 ```ring
 load "java.ring"
-using { "javax.swing" }                        # also calls jGui(): the calls of Ring run on the event thread of Swing
+using { # also calls jGui(): the calls of Ring run on the event thread of Swing
+	"javax.swing"
+}
 
 oFrame = new JFrame("Hello")
 oFrame.setDefaultCloseOperation(2)             # DISPOSE_ON_CLOSE

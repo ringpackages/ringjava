@@ -1,7 +1,13 @@
 # Tutorial 20: drawing and images - Java2D on a BufferedImage, shown in a window and saved as a PNG file
 load "java.ring"
 
-using { "javax.swing" "java.awt" "java.awt.image" "javax.imageio" "java.io" }
+using {
+	"javax.swing"
+	"java.awt"
+	"java.awt.image"
+	"javax.imageio"
+	"java.io"
+}
 
 ImageIO = new ImageIO
 

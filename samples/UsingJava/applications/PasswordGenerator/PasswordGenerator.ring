@@ -1,7 +1,12 @@
 # A password generator: SecureRandom picks the characters, a slider the length, check boxes the kinds of characters.
 load "java.ring"
 
-using { "javax.swing" "java.awt" "java.awt.datatransfer" "java.security" }
+using {
+	"javax.swing"
+	"java.awt"
+	"java.awt.datatransfer"
+	"java.security"
+}
 
 oRandom = new SecureRandom
 

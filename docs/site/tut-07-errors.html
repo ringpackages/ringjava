@@ -79,7 +79,11 @@
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch07_errors.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 7: when things go wrong - Java exceptions become Ring errors</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
-using { <span class="s">"java.lang"</span> <span class="s">"java.io"</span> <span class="s">"java.util"</span> }
+using {
+	<span class="s">"java.lang"</span>
+	<span class="s">"java.io"</span>
+	<span class="s">"java.util"</span>
+}
 
 <span class="c"># a Java exception stops the program, unless the call is inside try ... catch</span>
 <span class="k">try</span>

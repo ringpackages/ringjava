@@ -1,7 +1,13 @@
 # Tutorial 10: HTTP - a small web server of the JDK and a client, both in one Ring program
 load "java.ring"
 
-using { "java.lang" "java.net" "java.net.http" "java.nio.charset" "com.sun.net.httpserver" }
+using {
+	"java.lang"
+	"java.net"
+	"java.net.http"
+	"java.nio.charset"
+	"com.sun.net.httpserver"
+}
 
 HttpClient = new HttpClient
 oFuture = NULL                      # global: futureReady() reads it

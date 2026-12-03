@@ -1,7 +1,11 @@
 # Tutorial 4: collections - List, Map, Set, Collections and streams
 load "java.ring"
 
-using { "java.lang" "java.util" "java.util.stream" }
+using {
+	"java.lang"
+	"java.util"
+	"java.util.stream"
+}
 
 Collections = new Collections
 Collectors = new Collectors

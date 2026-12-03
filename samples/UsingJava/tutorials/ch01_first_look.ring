@@ -1,7 +1,10 @@
 # Tutorial 1: a first look - classes, objects, static members and the Java version
 load "java.ring"
 
-using { "java.lang" "java.util" }
+using {
+	"java.lang"
+	"java.util"
+}
 
 # 1. a class of Java is a class of Ring
 oList = new ArrayList

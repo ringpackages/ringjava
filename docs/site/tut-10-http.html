@@ -79,7 +79,13 @@
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch10_http.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 10: HTTP - a small web server of the JDK and a client, both in one Ring program</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
-using { <span class="s">"java.lang"</span> <span class="s">"java.net"</span> <span class="s">"java.net.http"</span> <span class="s">"java.nio.charset"</span> <span class="s">"com.sun.net.httpserver"</span> }
+using {
+	<span class="s">"java.lang"</span>
+	<span class="s">"java.net"</span>
+	<span class="s">"java.net.http"</span>
+	<span class="s">"java.nio.charset"</span>
+	<span class="s">"com.sun.net.httpserver"</span>
+}
 
 HttpClient = <span class="k">new</span> <span class="t">HttpClient</span>
 oFuture = <span class="k">NULL</span>                      <span class="c"># global: futureReady() reads it</span>

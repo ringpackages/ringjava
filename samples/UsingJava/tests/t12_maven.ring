@@ -50,6 +50,8 @@ jtRaises('jMaven("nothing")',"Maven coordinates")
 # the Ring classes of an artifact
 aPackages = jMavenClasses("com.example:lib-c:1.0",[])
 jtCheck("generated packages",aPackages,["com.example.c"])
-using { "com.example.c" }
+using {
+	"com.example.c"
+}
 jtCheck("generated class",(new C).id(),"lib-c 1.0")
 jtSummary()

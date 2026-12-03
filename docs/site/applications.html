@@ -78,7 +78,12 @@
 <div class="gallery"><div class="item" id="address-book"><div class="pic"><img src="img/shots/app-AddressBook.png" alt="Address Book" loading="lazy"></div><div class="info"><h3>Address Book</h3><p>Address book: a JTable showing the rows of an H2 database; add and delete contacts, search while typing.</p><div class="run"><code>cd samples/UsingJava/applications/AddressBook  then  ring AddressBook.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Address book: a JTable showing the rows of an H2 database; add and delete contacts, search while typing.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
-using { <span class="s">"javax.swing"</span> <span class="s">"javax.swing.table"</span> <span class="s">"javax.swing.event"</span> <span class="s">"java.awt"</span> }
+using {
+	<span class="s">"javax.swing"</span>
+	<span class="s">"javax.swing.table"</span>
+	<span class="s">"javax.swing.event"</span>
+	<span class="s">"java.awt"</span>
+}
 
 jMaven(<span class="s">"com.h2database:h2:2.2.224"</span>)
 oDb = jSqlConnect(<span class="s">"jdbc:h2:mem:addressbook"</span>)
@@ -165,7 +170,10 @@ oDb.<span class="f">close</span>()
 	load_rows(oSearch.<span class="f">getText</span>(<span class="k">NULL</span>))</code></pre></div></details></div></div><div class="item" id="color-mixer"><div class="pic"><img src="img/shots/app-ColorMixer.png" alt="Color Mixer" loading="lazy"></div><div class="info"><h3>Color Mixer</h3><p>A color mixer: three sliders make a color; the page shows the color, its hex code and the name of the nearest basic color.</p><div class="run"><code>cd samples/UsingJava/applications/ColorMixer  then  ring ColorMixer.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A color mixer: three sliders make a color; the page shows the color, its hex code and the name of the nearest basic color.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
-using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> }
+using {
+	<span class="s">"javax.swing"</span>
+	<span class="s">"java.awt"</span>
+}
 
 oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Color mixer"</span>)
 oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)
@@ -230,7 +238,15 @@ jMainLoop()
 	<span class="k">return</span> aBasic[nBest][<span class="n">1</span>]</code></pre></div></details></div></div><div class="item" id="file-explorer"><div class="pic"><img src="img/shots/app-FileExplorer.png" alt="File Explorer" loading="lazy"></div><div class="info"><h3>File Explorer</h3><p>File explorer: a tree of folders on the left, the files of the selected folder in a table on the right.</p><div class="run"><code>cd samples/UsingJava/applications/FileExplorer  then  ring FileExplorer.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># File explorer: a tree of folders on the left, the files of the selected folder in a table on the right.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
-using { <span class="s">"javax.swing"</span> <span class="s">"javax.swing.tree"</span> <span class="s">"javax.swing.event"</span> <span class="s">"javax.swing.table"</span> <span class="s">"java.awt"</span> <span class="s">"java.io"</span> <span class="s">"java.util"</span> }
+using {
+	<span class="s">"javax.swing"</span>
+	<span class="s">"javax.swing.tree"</span>
+	<span class="s">"javax.swing.event"</span>
+	<span class="s">"javax.swing.table"</span>
+	<span class="s">"java.awt"</span>
+	<span class="s">"java.io"</span>
+	<span class="s">"java.util"</span>
+}
 
 cStart = (<span class="k">new</span> <span class="t">File</span>).@<span class="k">New</span>([<span class="t">currentdir</span>() + <span class="s">"/../.."</span>]).<span class="f">getCanonicalPath</span>()
 oPaths = <span class="k">new</span> <span class="t">HashMap</span>                      <span class="c"># the path of each node of the tree (the node shows only the name)</span>
@@ -310,7 +326,12 @@ jMainLoop()
 	oStatus.<span class="f">setText</span>(<span class="s">" "</span> + oDir.<span class="f">getAbsolutePath</span>() + <span class="s">" - "</span> + nCount + <span class="s">" items"</span>)</code></pre></div></details></div></div><div class="item" id="game-of-life"><div class="pic"><img src="img/shots/app-GameOfLife.png" alt="Game Of Life" loading="lazy"></div><div class="info"><h3>Game Of Life</h3><p>Conway's Game of Life: a grid of cells, a timer makes the next generation; click a cell to flip it.</p><div class="run"><code>cd samples/UsingJava/applications/GameOfLife  then  ring GameOfLife.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Conway's Game of Life: a grid of cells, a timer makes the next generation; click a cell to flip it.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
-using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> <span class="s">"java.awt.image"</span> <span class="s">"java.awt.event"</span> }
+using {
+	<span class="s">"javax.swing"</span>
+	<span class="s">"java.awt"</span>
+	<span class="s">"java.awt.image"</span>
+	<span class="s">"java.awt.event"</span>
+}
 
 nCols = <span class="n">40</span>
 nRows = <span class="n">28</span>
@@ -447,7 +468,10 @@ oTimer.<span class="f">stop</span>()
 	oInfo.<span class="f">setText</span>(<span class="s">"Generation "</span> + nGeneration)</code></pre></div></details></div></div><div class="item" id="memory-game"><div class="pic"><img src="img/shots/app-MemoryGame.png" alt="Memory Game" loading="lazy"></div><div class="info"><h3>Memory Game</h3><p>A memory game: find the pairs. A Swing timer turns two different cards back.</p><div class="run"><code>cd samples/UsingJava/applications/MemoryGame  then  ring MemoryGame.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A memory game: find the pairs. A Swing timer turns two different cards back.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
-using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> }
+using {
+	<span class="s">"javax.swing"</span>
+	<span class="s">"java.awt"</span>
+}
 
 aSymbols = [<span class="s">"A"</span>,<span class="s">"B"</span>,<span class="s">"C"</span>,<span class="s">"D"</span>,<span class="s">"E"</span>,<span class="s">"F"</span>,<span class="s">"G"</span>,<span class="s">"H"</span>]
 aCards = []                    <span class="c"># the symbol of each card</span>
@@ -547,7 +571,14 @@ jMainLoop()
 	oStatus.<span class="f">setText</span>(<span class="s">"Found "</span> + nFound + <span class="s">" pairs, "</span> + nMoves + <span class="s">" moves"</span>)</code></pre></div></details></div></div><div class="item" id="notepad"><div class="pic"><img src="img/shots/app-Notepad.png" alt="Notepad" loading="lazy"></div><div class="info"><h3>Notepad</h3><p>Notepad: a menu, a text area, and the open/save dialogs (JFileChooser) with Java file I/O.</p><div class="run"><code>cd samples/UsingJava/applications/Notepad  then  ring Notepad.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Notepad: a menu, a text area, and the open/save dialogs (JFileChooser) with Java file I/O.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
-using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> <span class="s">"java.awt.event"</span> <span class="s">"java.io"</span> <span class="s">"java.nio.file"</span> <span class="s">"java.nio.charset"</span> }
+using {
+	<span class="s">"javax.swing"</span>
+	<span class="s">"java.awt"</span>
+	<span class="s">"java.awt.event"</span>
+	<span class="s">"java.io"</span>
+	<span class="s">"java.nio.file"</span>
+	<span class="s">"java.nio.charset"</span>
+}
 
 Files = <span class="k">new</span> <span class="t">Files</span>
 StandardCharsets = <span class="k">new</span> <span class="t">StandardCharsets</span>
@@ -634,7 +665,12 @@ jMainLoop()
 	oFrame.<span class="f">dispose</span>()</code></pre></div></details></div></div><div class="item" id="password-generator"><div class="pic"><img src="img/shots/app-PasswordGenerator.png" alt="Password Generator" loading="lazy"></div><div class="info"><h3>Password Generator</h3><p>A password generator: SecureRandom picks the characters, a slider the length, check boxes the kinds of characters.</p><div class="run"><code>cd samples/UsingJava/applications/PasswordGenerator  then  ring PasswordGenerator.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A password generator: SecureRandom picks the characters, a slider the length, check boxes the kinds of characters.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
-using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> <span class="s">"java.awt.datatransfer"</span> <span class="s">"java.security"</span> }
+using {
+	<span class="s">"javax.swing"</span>
+	<span class="s">"java.awt"</span>
+	<span class="s">"java.awt.datatransfer"</span>
+	<span class="s">"java.security"</span>
+}
 
 oRandom = <span class="k">new</span> <span class="t">SecureRandom</span>
 
@@ -709,7 +745,12 @@ jMainLoop()
 	oClipboard.<span class="f">setContents</span>(<span class="k">new</span> <span class="t">StringSelection</span>(oPassword.<span class="f">getText</span>(<span class="k">NULL</span>)),<span class="k">NULL</span>)</code></pre></div></details></div></div><div class="item" id="snake-game"><div class="pic"><img src="img/shots/app-SnakeGame.png" alt="Snake Game" loading="lazy"></div><div class="info"><h3>Snake Game</h3><p>Snake: arrow keys steer, a timer moves the snake, the board is a picture that the timer draws again.</p><div class="run"><code>cd samples/UsingJava/applications/SnakeGame  then  ring SnakeGame.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Snake: arrow keys steer, a timer moves the snake, the board is a picture that the timer draws again.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
-using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> <span class="s">"java.awt.image"</span> <span class="s">"java.awt.event"</span> }
+using {
+	<span class="s">"javax.swing"</span>
+	<span class="s">"java.awt"</span>
+	<span class="s">"java.awt.image"</span>
+	<span class="s">"java.awt.event"</span>
+}
 
 nCells = <span class="n">20</span>
 nSize = <span class="n">16</span>
@@ -831,7 +872,10 @@ oTimer.<span class="f">stop</span>()
 	oLabel.<span class="f">repaint</span>(<span class="k">NULL</span>)</code></pre></div></details></div></div><div class="item" id="stopwatch"><div class="pic"><img src="img/shots/app-Stopwatch.png" alt="Stopwatch" loading="lazy"></div><div class="info"><h3>Stopwatch</h3><p>A stopwatch with laps: a Swing timer updates the time, System.nanoTime measures it.</p><div class="run"><code>cd samples/UsingJava/applications/Stopwatch  then  ring Stopwatch.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A stopwatch with laps: a Swing timer updates the time, System.nanoTime measures it.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
-using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> }
+using {
+	<span class="s">"javax.swing"</span>
+	<span class="s">"java.awt"</span>
+}
 
 lRunning = <span class="k">false</span>
 nStart = <span class="n">0</span>
@@ -915,7 +959,10 @@ oTimer.<span class="f">stop</span>()
 	oTime.<span class="f">setText</span>(<span class="s">"00:00.0"</span>)</code></pre></div></details></div></div><div class="item" id="tic-tac-toe"><div class="pic"><img src="img/shots/app-TicTacToe.png" alt="Tic Tac Toe" loading="lazy"></div><div class="info"><h3>Tic Tac Toe</h3><p>Tic-tac-toe: two players, nine buttons. A Ring function is the listener of all the buttons.</p><div class="run"><code>cd samples/UsingJava/applications/TicTacToe  then  ring TicTacToe.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tic-tac-toe: two players, nine buttons. A Ring function is the listener of all the buttons.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
-using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> }
+using {
+	<span class="s">"javax.swing"</span>
+	<span class="s">"java.awt"</span>
+}
 
 aBoard = list(<span class="n">9</span>)            <span class="c"># "" , "X" or "O"</span>
 cTurn = <span class="s">"X"</span>
@@ -996,7 +1043,11 @@ jMainLoop()
 	<span class="k">return</span> <span class="k">false</span></code></pre></div></details></div></div><div class="item" id="unit-converter"><div class="pic"><img src="img/shots/app-UnitConverter.png" alt="Unit Converter" loading="lazy"></div><div class="info"><h3>Unit Converter</h3><p>A unit converter: lengths, weights and temperatures. A combo box chooses the kind, two combos the units.</p><div class="run"><code>cd samples/UsingJava/applications/UnitConverter  then  ring UnitConverter.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A unit converter: lengths, weights and temperatures. A combo box chooses the kind, two combos the units.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
-using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> <span class="s">"java.awt.event"</span> }
+using {
+	<span class="s">"javax.swing"</span>
+	<span class="s">"java.awt"</span>
+	<span class="s">"java.awt.event"</span>
+}
 
 <span class="c"># [name, [unit, factor to the base unit]...]; temperatures are a special case</span>
 aKinds = [
@@ -1121,7 +1172,11 @@ jMainLoop()
 	<span class="k">return</span> nCelsius</code></pre></div></details></div></div><div class="item" id="word-counter"><div class="pic"><img src="img/shots/app-WordCounter.png" alt="Word Counter" loading="lazy"></div><div class="info"><h3>Word Counter</h3><p>Word counter: type or paste text, the statistics and the most frequent words update while you type.</p><div class="run"><code>cd samples/UsingJava/applications/WordCounter  then  ring WordCounter.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Word counter: type or paste text, the statistics and the most frequent words update while you type.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
-using { <span class="s">"javax.swing"</span> <span class="s">"javax.swing.event"</span> <span class="s">"java.awt"</span> }
+using {
+	<span class="s">"javax.swing"</span>
+	<span class="s">"javax.swing.event"</span>
+	<span class="s">"java.awt"</span>
+}
 
 oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Word counter"</span>)
 oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)

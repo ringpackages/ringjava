@@ -1,5 +1,7 @@
 load "testlib.ring"
-using { "java.sql" }
+using {
+	"java.sql"
+}
 # JDBC helpers with a driver that has no database (data/fakedb.jar): the driver is found on the class path, values are sent and rows come back
 jClasspath(currentdir() + "/data/fakedb.jar")
 

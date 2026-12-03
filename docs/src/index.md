@@ -8,7 +8,9 @@ The JVM runs inside the Ring process, so a call costs microseconds and there is 
 
 ```ring
 load "java.ring"
-using { "java.util" }
+using {
+	"java.util"
+}
 
 oList = new ArrayList
 oList.add("Ring")

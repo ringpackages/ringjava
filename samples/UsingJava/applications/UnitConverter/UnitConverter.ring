@@ -1,7 +1,11 @@
 # A unit converter: lengths, weights and temperatures. A combo box chooses the kind, two combos the units.
 load "java.ring"
 
-using { "javax.swing" "java.awt" "java.awt.event" }
+using {
+	"javax.swing"
+	"java.awt"
+	"java.awt.event"
+}
 
 # [name, [unit, factor to the base unit]...]; temperatures are a special case
 aKinds = [

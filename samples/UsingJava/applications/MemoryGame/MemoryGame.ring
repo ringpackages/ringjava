@@ -1,7 +1,10 @@
 # A memory game: find the pairs. A Swing timer turns two different cards back.
 load "java.ring"
 
-using { "javax.swing" "java.awt" }
+using {
+	"javax.swing"
+	"java.awt"
+}
 
 aSymbols = ["A","B","C","D","E","F","G","H"]
 aCards = []                    # the symbol of each card

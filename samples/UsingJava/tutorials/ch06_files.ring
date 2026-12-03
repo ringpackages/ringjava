@@ -1,7 +1,11 @@
 # Tutorial 6: files and folders - java.nio.file
 load "java.ring"
 
-using { "java.io" "java.nio.file" "java.nio.charset" }
+using {
+	"java.io"
+	"java.nio.file"
+	"java.nio.charset"
+}
 
 Files = new Files
 StandardOpenOption = new StandardOpenOption

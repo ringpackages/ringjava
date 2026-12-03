@@ -1,7 +1,10 @@
 # Tutorial 2: text - String, StringBuilder, String.format and regular expressions
 load "java.ring"
 
-using { "java.lang" "java.util.regex" }
+using {
+	"java.lang"
+	"java.util.regex"
+}
 
 Pattern = new Pattern
 

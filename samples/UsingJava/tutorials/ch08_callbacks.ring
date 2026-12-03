@@ -1,7 +1,11 @@
 # Tutorial 8: Ring code that Java runs - callbacks, comparators, streams and timers
 load "java.ring"
 
-using { "java.lang" "java.util" "java.util.stream" }
+using {
+	"java.lang"
+	"java.util"
+	"java.util.stream"
+}
 
 Collectors = new Collectors
 Collections = new Collections

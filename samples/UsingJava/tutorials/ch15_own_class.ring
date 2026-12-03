@@ -1,7 +1,10 @@
 # Tutorial 15: your own Java class - write it, compile it from Ring, and use it
 load "java.ring"
 
-using { "java.lang" "java.nio.file" }
+using {
+	"java.lang"
+	"java.nio.file"
+}
 
 Files = new Files
 

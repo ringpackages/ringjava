@@ -1,7 +1,11 @@
 # Tutorial 3: numbers - int, long, double, BigDecimal, BigInteger and Math
 load "java.ring"
 
-using { "java.lang" "java.math" "java.text" }
+using {
+	"java.lang"
+	"java.math"
+	"java.text"
+}
 
 RoundingMode = new RoundingMode
 BigInteger = new BigInteger

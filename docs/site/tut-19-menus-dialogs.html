@@ -79,7 +79,11 @@
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch19_menus_dialogs.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 19: menus and dialogs - a menu bar, a message box, a question and an input box</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
-using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> <span class="s">"java.awt.event"</span> }
+using {
+	<span class="s">"javax.swing"</span>
+	<span class="s">"java.awt"</span>
+	<span class="s">"java.awt.event"</span>
+}
 
 oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Notes"</span>)
 oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)

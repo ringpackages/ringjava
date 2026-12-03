@@ -1,5 +1,8 @@
 load "testlib.ring"
-using { "java.lang" "java.util" }
+using {
+	"java.lang"
+	"java.util"
+}
 
 # Ring objects own their Java objects: when the Ring object is dropped, the Java object is released
 jGC()

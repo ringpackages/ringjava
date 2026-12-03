@@ -79,7 +79,11 @@
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch16_window.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 16: a first window - JFrame, layout, a label, a text field, buttons and events</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
-using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> <span class="s">"java.awt.event"</span> }
+using {
+	<span class="s">"javax.swing"</span>
+	<span class="s">"java.awt"</span>
+	<span class="s">"java.awt.event"</span>
+}
 
 <span class="c"># using { "javax.swing" } has switched the program to GUI mode: the calls of Ring run on the event thread of Swing,</span>
 <span class="c"># and the events (the Ring functions below) run on the Ring thread, in jMainLoop()</span>

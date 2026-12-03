@@ -53,5 +53,8 @@ ok
 # The global objects of the classes of java.lang: System.currentTimeMillis(), Math.max(3,9), Integer.MAX_VALUE (see statics.ring)
 load "statics.ring"
 
-# using { "java.util" "java.io" } imports packages (see using.ring)
+# using {
+#	"java.util"
+#	"java.io"
+# } imports packages (see using.ring)
 using = new UsingClass

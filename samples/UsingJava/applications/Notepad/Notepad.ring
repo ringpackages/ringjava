@@ -1,7 +1,14 @@
 # Notepad: a menu, a text area, and the open/save dialogs (JFileChooser) with Java file I/O.
 load "java.ring"
 
-using { "javax.swing" "java.awt" "java.awt.event" "java.io" "java.nio.file" "java.nio.charset" }
+using {
+	"javax.swing"
+	"java.awt"
+	"java.awt.event"
+	"java.io"
+	"java.nio.file"
+	"java.nio.charset"
+}
 
 Files = new Files
 StandardCharsets = new StandardCharsets

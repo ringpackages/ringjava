@@ -1,7 +1,11 @@
 # Tutorial 19: menus and dialogs - a menu bar, a message box, a question and an input box
 load "java.ring"
 
-using { "javax.swing" "java.awt" "java.awt.event" }
+using {
+	"javax.swing"
+	"java.awt"
+	"java.awt.event"
+}
 
 oFrame = new JFrame("Notes")
 oFrame.setDefaultCloseOperation(2)

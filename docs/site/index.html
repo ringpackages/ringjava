@@ -75,7 +75,9 @@
 
 <p>RingJava lets Ring programs use Java classes and methods: the Java class library, your own jars and the packages of the Java ecosystem. The JVM runs inside the Ring process, so a call costs microseconds and there is no server to start.</p>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"java.ring"</span>
-using { <span class="s">"java.util"</span> }
+using {
+	<span class="s">"java.util"</span>
+}
 
 oList = <span class="k">new</span> <span class="t">ArrayList</span>
 oList.<span class="f">add</span>(<span class="s">"Ring"</span>)

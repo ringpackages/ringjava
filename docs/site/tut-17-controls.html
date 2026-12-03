@@ -79,7 +79,11 @@
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch17_controls.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 17: controls - check boxes, radio buttons, a combo box, a slider, a spinner, a list and a progress bar</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
-using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> <span class="s">"javax.swing.event"</span> }
+using {
+	<span class="s">"javax.swing"</span>
+	<span class="s">"java.awt"</span>
+	<span class="s">"javax.swing.event"</span>
+}
 
 oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Controls"</span>)
 oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)

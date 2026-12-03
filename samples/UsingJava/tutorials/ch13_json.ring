@@ -4,7 +4,11 @@ load "java.ring"
 # jMavenClasses downloads the jar and everything it needs, and makes the Ring classes of the packages that you name
 jMavenClasses("com.fasterxml.jackson.core:jackson-databind:2.17.0",["com.fasterxml.jackson.databind","com.fasterxml.jackson.databind.node"])
 
-using { "com.fasterxml.jackson.databind" "com.fasterxml.jackson.databind.node" "java.util" }
+using {
+	"com.fasterxml.jackson.databind"
+	"com.fasterxml.jackson.databind.node"
+	"java.util"
+}
 
 oMapper = new ObjectMapper
 

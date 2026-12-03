@@ -1,7 +1,11 @@
 # Tutorial 17: controls - check boxes, radio buttons, a combo box, a slider, a spinner, a list and a progress bar
 load "java.ring"
 
-using { "javax.swing" "java.awt" "javax.swing.event" }
+using {
+	"javax.swing"
+	"java.awt"
+	"javax.swing.event"
+}
 
 oFrame = new JFrame("Controls")
 oFrame.setDefaultCloseOperation(2)

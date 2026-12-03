@@ -1,6 +1,10 @@
 load "testlib.ring"
 # an object that is several interfaces at once: a class that has no Ring class (it is not public) and implements Runnable and Comparable
-using { "java.lang" "java.nio.file" "java.util" }
+using {
+	"java.lang"
+	"java.nio.file"
+	"java.util"
+}
 Files = new Files
 
 cSource = '

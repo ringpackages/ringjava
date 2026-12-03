@@ -1,7 +1,12 @@
 # Address book: a JTable showing the rows of an H2 database; add and delete contacts, search while typing.
 load "java.ring"
 
-using { "javax.swing" "javax.swing.table" "javax.swing.event" "java.awt" }
+using {
+	"javax.swing"
+	"javax.swing.table"
+	"javax.swing.event"
+	"java.awt"
+}
 
 jMaven("com.h2database:h2:2.2.224")
 oDb = jSqlConnect("jdbc:h2:mem:addressbook")

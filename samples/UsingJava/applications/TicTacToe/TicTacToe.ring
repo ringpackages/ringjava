@@ -1,7 +1,10 @@
 # Tic-tac-toe: two players, nine buttons. A Ring function is the listener of all the buttons.
 load "java.ring"
 
-using { "javax.swing" "java.awt" }
+using {
+	"javax.swing"
+	"java.awt"
+}
 
 aBoard = list(9)            # "" , "X" or "O"
 cTurn = "X"

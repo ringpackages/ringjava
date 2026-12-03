@@ -1,7 +1,14 @@
 # Tutorial 11: hashing, Base64 and encryption - java.security, java.util.Base64 and javax.crypto
 load "java.ring"
 
-using { "java.lang" "java.util" "java.security" "javax.crypto" "javax.crypto.spec" "java.nio.charset" }
+using {
+	"java.lang"
+	"java.util"
+	"java.security"
+	"javax.crypto"
+	"javax.crypto.spec"
+	"java.nio.charset"
+}
 
 MessageDigest = new MessageDigest
 Base64 = new Base64

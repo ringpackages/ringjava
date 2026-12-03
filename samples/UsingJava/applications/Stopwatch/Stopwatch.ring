@@ -1,7 +1,10 @@
 # A stopwatch with laps: a Swing timer updates the time, System.nanoTime measures it.
 load "java.ring"
 
-using { "javax.swing" "java.awt" }
+using {
+	"javax.swing"
+	"java.awt"
+}
 
 lRunning = false
 nStart = 0

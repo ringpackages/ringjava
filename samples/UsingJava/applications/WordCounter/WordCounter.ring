@@ -1,7 +1,11 @@
 # Word counter: type or paste text, the statistics and the most frequent words update while you type.
 load "java.ring"
 
-using { "javax.swing" "javax.swing.event" "java.awt" }
+using {
+	"javax.swing"
+	"javax.swing.event"
+	"java.awt"
+}
 
 oFrame = new JFrame("Word counter")
 oFrame.setDefaultCloseOperation(2)

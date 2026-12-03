@@ -1,7 +1,11 @@
 # Tutorial 9: threads - Java threads, executors and the Ring program that serves their callbacks
 load "java.ring"
 
-using { "java.lang" "java.util.concurrent" "java.util.concurrent.atomic" }
+using {
+	"java.lang"
+	"java.util.concurrent"
+	"java.util.concurrent.atomic"
+}
 
 Executors = new Executors
 TimeUnit = new TimeUnit

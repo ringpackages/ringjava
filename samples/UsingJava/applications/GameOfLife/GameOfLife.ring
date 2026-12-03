@@ -1,7 +1,12 @@
 # Conway's Game of Life: a grid of cells, a timer makes the next generation; click a cell to flip it.
 load "java.ring"
 
-using { "javax.swing" "java.awt" "java.awt.image" "java.awt.event" }
+using {
+	"javax.swing"
+	"java.awt"
+	"java.awt.image"
+	"java.awt.event"
+}
 
 nCols = 40
 nRows = 28

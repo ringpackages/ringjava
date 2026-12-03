@@ -79,7 +79,11 @@
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch09_threads.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 9: threads - Java threads, executors and the Ring program that serves their callbacks</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
-using { <span class="s">"java.lang"</span> <span class="s">"java.util.concurrent"</span> <span class="s">"java.util.concurrent.atomic"</span> }
+using {
+	<span class="s">"java.lang"</span>
+	<span class="s">"java.util.concurrent"</span>
+	<span class="s">"java.util.concurrent.atomic"</span>
+}
 
 Executors = <span class="k">new</span> <span class="t">Executors</span>
 TimeUnit = <span class="k">new</span> <span class="t">TimeUnit</span>

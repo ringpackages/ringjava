@@ -77,7 +77,12 @@
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"java.ring"</span>
 jJavaFX(<span class="s">"21.0.2"</span>)
 jJavaFXClasses(<span class="s">"21.0.2"</span>)                 <span class="c"># the Ring classes of javafx.* (made once)</span>
-using { <span class="s">"javafx.stage"</span> <span class="s">"javafx.scene"</span> <span class="s">"javafx.scene.control"</span> <span class="s">"javafx.scene.layout"</span> }
+using {
+	<span class="s">"javafx.stage"</span>
+	<span class="s">"javafx.scene"</span>
+	<span class="s">"javafx.scene.control"</span>
+	<span class="s">"javafx.scene.layout"</span>
+}
 
 oButton = <span class="k">new</span> <span class="t">Button</span>(<span class="s">"Click me"</span>)
 oButton.<span class="f">setOnAction</span>(<span class="s">"onClick"</span>)

@@ -37,7 +37,10 @@ jtCheck("format varargs",String.format(["%s-%s",["x","y"]]),"x-y")
 jtCheck("asList",(new Arrays).@toString(jArray("int",[1,2])),"[1, 2]")
 
 # enums by name, and the null reference
-using { "java.util.concurrent" "java.time" }
+using {
+	"java.util.concurrent"
+	"java.time"
+}
 jtCheck("enum from text",(new TimeUnit).SECONDS.toMillis(2),2000)
 jtCheck("enum arg by name",(new LocalDate).of(2024,"MARCH",5).toString(),"2024-03-05")
 oNull = jNull()

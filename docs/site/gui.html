@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Windows, events and dialogs (Swing and AWT) · RingJava</title>
-<meta name="description" content="Swing is in java.desktop, so all its classes are generated: using { "javax.swing" "java.awt" "java.awt.event" } and new JFrame("Title").">
+<meta name="description" content="Swing is in java.desktop, so all its classes are generated: name its packages in using { } and make windows with new JFrame("Title").">
 <link rel="stylesheet" href="assets/style.css">
 <script>window.SITE_ROOT="";</script>
 <script src="assets/search-index.js"></script>
@@ -72,10 +72,18 @@
 </nav>
 <main>
 <article>
-<h1>Windows, events and dialogs (Swing and AWT)</h1><p class="lead">Swing is in java.desktop, so all its classes are generated: using { "javax.swing" "java.awt" "java.awt.event" } and new JFrame("Title").</p>
-<p>Swing is in <code>java.desktop</code>, so all its classes are generated: <code>using { "javax.swing" "java.awt" "java.awt.event" }</code> and <code>new JFrame("Title")</code>. The samples are in <code>samples/UsingJava/gui/</code>.</p>
+<h1>Windows, events and dialogs (Swing and AWT)</h1><p class="lead">Swing is in java.desktop, so all its classes are generated: name its packages in using { } and make windows with new JFrame("Title").</p>
+<p>Swing is in <code>java.desktop</code>, so all its classes are generated. Name its packages and make a window with <code>new JFrame("Title")</code>:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>using {
+	<span class="s">"javax.swing"</span>
+	<span class="s">"java.awt"</span>
+	<span class="s">"java.awt.event"</span>
+}</code></pre></div>
+<p>The samples are in <code>samples/UsingJava/gui/</code>.</p>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"java.ring"</span>
-using { <span class="s">"javax.swing"</span> }                        <span class="c"># also calls jGui(): the calls of Ring run on the event thread of Swing</span>
+using { <span class="c"># also calls jGui(): the calls of Ring run on the event thread of Swing</span>
+	<span class="s">"javax.swing"</span>
+}
 
 oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Hello"</span>)
 oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)             <span class="c"># DISPOSE_ON_CLOSE</span>
