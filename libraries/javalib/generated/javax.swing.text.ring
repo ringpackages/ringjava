@@ -3688,6 +3688,9 @@ Class JTextComponent from JComponent
 		java_do("call",[nHandle,"paste"])
 		return self
 
+	Func print P1
+		return java_do("callone",[nHandle,"print",P1])
+
 	Func read P1,P2
 		java_do("call",[nHandle,"read",P1,P2])
 		return self

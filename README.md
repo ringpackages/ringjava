@@ -5,8 +5,8 @@ The package hosts the Java virtual machine (JVM) inside the Ring process (JNI in
 The Java class library (java.base, java.sql, java.xml, java.desktop with AWT and Swing, java.net.http, java.logging ...), and any jar of
 your own or from the Java ecosystem, can be used from Ring with the same simple syntax.
 
-> Status: **step 1 of the plan** (see [docs/src/roadmap.md](docs/src/roadmap.md)): the core bridge, the generated Ring classes of the JDK,
-> the tests and the first part of the manual. Maven packages, Swing event loops, the installer, the HTML/PDF manual and the large
+> Status: **steps 1 and 2 of the plan** (see [docs/src/roadmap.md](docs/src/roadmap.md)): the core bridge, the generated Ring classes of the JDK,
+> Swing and AWT windows with events, the tests and the first part of the manual. Maven packages, the installer, the HTML/PDF manual and the large
 > tutorial set come in the next steps.
 
 ## Example
@@ -60,7 +60,7 @@ func byLength aArgs
 | `libraries/javalib` | the Ring library and `generated/`: the Ring classes of 181 Java packages (4,100+ classes, 233,000 lines) |
 | `bin/` | `ring_java.dll`, `ringjava.jar`, `load/java.ring` (what `load "java.ring"` finds) |
 | `tools/javatools` | the generator `GenRing.java` and its manifest, and `checkgenerated.ring` |
-| `samples/UsingJava` | `introduction` (short programs) and `tests` (the automated tests) |
+| `samples/UsingJava` | `introduction` (short programs), `gui` (windows) and `tests` (the automated tests) |
 | `docs/src` | the manual in Markdown |
 
 ## Install and run
@@ -79,7 +79,7 @@ powershell samples/UsingJava/tests/run.ps1          # Windows
 sh samples/UsingJava/tests/run.sh                   # Linux and macOS
 ```
 
-It prints `198 checks passed, 0 failed` (ten test files: basics, collections, conversions, callbacks and threads, errors, time and files,
+It prints `215 checks passed, 0 failed` (eleven test files: basics, collections, conversions, callbacks and threads, errors, time and files,
 the dynamic API, memory, jars and the class path).
 
 ## License

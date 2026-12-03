@@ -3979,6 +3979,9 @@ Class GroupLayoutParallelGroup from GroupLayoutGroup
 	Func init
 		return self
 
+	Func addGroup P1
+		return jFinish(java_do("callone",[nHandle,"addGroup",P1]))
+
 # javax.swing.GroupLayout$SequentialGroup (class)
 Class GroupLayoutSequentialGroup from GroupLayoutGroup
 
@@ -4002,6 +4005,9 @@ Class GroupLayoutSequentialGroup from GroupLayoutGroup
 
 	Func addContainerGap P1
 		return jFinish(java_do("callone",[nHandle,"addContainerGap",P1]))
+
+	Func addGroup P1
+		return jFinish(java_do("callone",[nHandle,"addGroup",P1]))
 
 	Func addPreferredGap P1
 		return jFinish(java_do("callone",[nHandle,"addPreferredGap",P1]))
@@ -4325,6 +4331,9 @@ Class JMenuItem from AbstractButton
 
 	Func getAccelerator
 		return jFinish(java_do("call",[nHandle,"getAccelerator"]))
+
+	Func getComponent P1
+		return jFinish(java_do("callone",[nHandle,"getComponent",P1]))
 
 	Func getMenuDragMouseListeners
 		return jFinish(java_do("call",[nHandle,"getMenuDragMouseListeners"]))
@@ -6708,6 +6717,9 @@ Class JMenuBar from JComponent
 	Func init
 		return self
 
+	Func getComponent P1
+		return jFinish(java_do("callone",[nHandle,"getComponent",P1]))
+
 	Func getComponentAtIndex P1
 		return jFinish(java_do("call",[nHandle,"getComponentAtIndex",P1]))
 
@@ -7127,6 +7139,9 @@ Class JPopupMenu from JComponent
 	Func addSeparator
 		java_do("call",[nHandle,"addSeparator"])
 		return self
+
+	Func getComponent P1
+		return jFinish(java_do("callone",[nHandle,"getComponent",P1]))
 
 	Func getComponentAtIndex P1
 		return jFinish(java_do("call",[nHandle,"getComponentAtIndex",P1]))
@@ -9149,6 +9164,9 @@ Class JTable from JComponent
 	Func prepareRenderer P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"prepareRenderer",P1,P2,P3]))
 
+	Func print P1
+		return java_do("callone",[nHandle,"print",P1])
+
 	Func removeColumn P1
 		java_do("call",[nHandle,"removeColumn",P1])
 		return self
@@ -9784,6 +9802,9 @@ Class JToolTip from JComponent
 
 	Func init
 		return self
+
+	Func getComponent P1
+		return jFinish(java_do("callone",[nHandle,"getComponent",P1]))
 
 	Func getTipText
 		return jFinish(java_do("call",[nHandle,"getTipText"]))
@@ -13293,6 +13314,9 @@ Class UIDefaults from Hashtable
 	Func addResourceBundle P1
 		java_do("call",[nHandle,"addResourceBundle",P1])
 		return self
+
+	Func @get P1
+		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func getBoolean P1
 		return java_do("callone",[nHandle,"getBoolean",P1])

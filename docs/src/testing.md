@@ -18,5 +18,9 @@ sh samples/UsingJava/tests/run.sh [path/to/ring]
 | `t07_dynamic` | `jNew`, `jStatic`, `jClass`, fields, boxing, automatic import |
 | `t08_memory` | the release of Java objects when Ring drops them |
 | `t09_classpath` | `jClasspath` with a jar of your own, its interface as a callback, the classes made by the generator for the jar |
+| `t10_named` | named values, `NULL`, a list of values, `@New`, `@toString` |
+| `t11_gui` | Swing without a display (headless): listeners, events inside calls, models, timers, `jInvokeLater` |
+
+The windows of the samples are checked by `samples/UsingJava/gui/run_all.ps1` (needs a display; each window closes by itself).
 
 The generator is checked by `tools/javatools/checkgenerated.ring`, which loads every generated package.

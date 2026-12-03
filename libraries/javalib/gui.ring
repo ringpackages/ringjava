@@ -1,0 +1,115 @@
+/*
+	JavaLib - Swing and AWT (windows, events, dialogs)
+
+	Swing runs on its own thread, the event thread (EDT). jGui() makes every call of the Ring program run on that thread, and the Ring program runs the
+	events (the listeners that are Ring functions) while it waits, so the program is written as in any Swing program:
+
+		load "java.ring"
+		using { "javax.swing" "java.awt.event" }
+		jGui()
+		oFrame = new JFrame("Hello")
+		oButton = new JButton("Click")
+		oButton.addActionListener(jCallback("onClick"))
+		...
+		oFrame.setVisible(true)
+		jMainLoop()                  # runs the events until the last window is closed (or jStopLoop())
+
+		func onClick aArgs
+			jMessage("Clicked","Hello")
+*/
+
+# Make the calls of Ring to Java run on the event thread of Swing/AWT. jGui(false) puts the usual mode back.
+# The system look and feel is used (jGui() is called before the first window).
+func jGui
+	return jGuiMode(true)
+
+func jGuiMode  j_lOn
+	if j_lOn
+		java_gui(1)
+		java_do("gui",[1])
+		if not lJavaGuiStarted
+			lJavaGuiStarted = true
+			try
+				java_do("scall",["javax.swing.UIManager","setLookAndFeel",jFinish(java_do("scall",["javax.swing.UIManager","getSystemLookAndFeelClassName"]))])
+			catch
+			done
+		ok
+		return true
+	ok
+	java_gui(0)
+	java_do("gui",[0])
+	return true
+
+# Run the events of the windows (the Ring functions of the listeners) until the last window is closed or jStopLoop() is called
+func jMainLoop
+	lJavaLoopStop = false
+	j_nEmpty = 0
+	while not lJavaLoopStop
+		java_pump(30)
+		if java_do("windows",[]) = 0
+			j_nEmpty++
+			if j_nEmpty > 3
+				exit
+			ok
+		else
+			j_nEmpty = 0
+		ok
+	end
+	return true
+
+# End jMainLoop() (call it from an event function)
+func jStopLoop
+	lJavaLoopStop = true
+	return true
+
+# Run a Ring function (or Ring code) on the event thread later: jInvokeLater("myFunction")
+func jInvokeLater  j_cCode
+	return jStatic("javax.swing.SwingUtilities","invokeLater",[jCallback(j_cCode)])
+
+# A timer of Swing that calls a Ring function every n milliseconds: oTimer = jTimer(500,"tick") then oTimer.start() / oTimer.stop()
+func jTimer  j_nMillis, j_cCode
+	return jNew("javax.swing.Timer",[j_nMillis,jCallback(j_cCode)])
+
+# A message box
+func jMessage  j_cText, j_cTitle
+	jStatic("javax.swing.JOptionPane","showMessageDialog",[jNull(),j_cText,j_cTitle,1])
+	return true
+
+# A question with Yes and No: true for Yes
+func jConfirm  j_cText, j_cTitle
+	return jStatic("javax.swing.JOptionPane","showConfirmDialog",[jNull(),j_cText,j_cTitle,0]) = 0
+
+# A box where the user types a text: the text, or "" when the box was cancelled
+func jInput  j_cText, j_cTitle
+	j_xAnswer = jStatic("javax.swing.JOptionPane","showInputDialog",[jNull(),j_cText,j_cTitle,3])
+	if isstring(j_xAnswer)
+		return j_xAnswer
+	ok
+	return ""
+
+# A colour: jColor(255,128,0)
+func jColor  j_nRed, j_nGreen, j_nBlue
+	return jNew("java.awt.Color",[j_nRed,j_nGreen,j_nBlue])
+
+# The size of the screen as [width, height]
+func jScreenSize
+	j_oSize = jStatic("java.awt.Toolkit","getDefaultToolkit",[]).getScreenSize()
+	return [floor(j_oSize.getWidth()),floor(j_oSize.getHeight())]
+
+# Close the windows after n milliseconds when the environment variable RINGJAVA_AUTOCLOSE is set (for the automatic runs of the samples): the sample
+# calls jAutoClose() once before jMainLoop(). Without the variable nothing happens.
+func jAutoClose
+	j_cMillis = sysget("RINGJAVA_AUTOCLOSE")
+	if j_cMillis = "" or not isdigit(j_cMillis[1])
+		return false
+	ok
+	j_oTimer = jTimer(0 + j_cMillis,"jvAutoCloseNow")
+	j_oTimer.setRepeats(0)
+	j_oTimer.start()
+	aJavaTimers + j_oTimer
+	return true
+
+func jvAutoCloseNow  j_aArgs
+	for j_oWindow in jStatic("java.awt.Window","getWindows",[]).toList()
+		j_oWindow.dispose()
+	next

@@ -90,6 +90,10 @@ static JavaVM *g_pJVM = NULL ;
 static JNIEnv *g_pEnv = NULL ;
 static jclass g_oBridge = NULL ;
 static jmethodID g_oInvoke = NULL ;
+static jmethodID g_oInvokeGui = NULL ;
+static jmethodID g_oAwait = NULL ;
+static int g_nGui = 0 ;      /* 1: the calls of Ring run on the event thread of Swing/AWT (java_gui) */
+static int g_nServing = 0 ;  /* > 0 while the Ring thread runs a callback of another thread */
 static unsigned long g_nRingThread = 0 ;
 static int g_nStarted = 0 ;
 static char g_cError[4096] = "" ;
@@ -394,6 +398,7 @@ typedef struct JvQueued {
 	char *pResult ;
 	int nResultSize ;
 	int nDone ;
+	int nAsync ;   /* 1: the thread of Java does not wait for the result (an event of Swing) */
 	struct JvQueued *pNext ;
 } JvQueued ;
 static JvQueued *g_pQueueHead = NULL, *g_pQueueTail = NULL ;
@@ -459,6 +464,22 @@ static jbyteArray JNICALL jv_callback ( JNIEnv *pEnv, jclass oClass, jbyteArray 
 		int nResultSize ;
 		pItem->pRequest = pCopy ;
 		pItem->nRequestSize = (int) nSize ;
+		if ( nSize > 0 && pCopy[0] == '!' ) {
+			/* an event without an answer: queue it and go on */
+			static char cNone[] = "z0:" ;
+			memmove(pCopy,pCopy + 1,nSize - 1);
+			pItem->nRequestSize = (int) nSize - 1 ;
+			pItem->nAsync = 1 ;
+			JV_LOCK(&g_oQueueLock);
+			if ( g_pQueueTail ) { g_pQueueTail->pNext = pItem ; } else { g_pQueueHead = pItem ; }
+			g_pQueueTail = pItem ;
+			g_nQueueReady = 1 ;
+			JV_COND_BROADCAST(&g_oQueueCond);
+			JV_UNLOCK(&g_oQueueLock);
+			aOut = (*pEnv)->NewByteArray(pEnv,3);
+			if ( aOut ) { (*pEnv)->SetByteArrayRegion(pEnv,aOut,0,3,(const jbyte *) cNone); }
+			return aOut ;
+		}
 		JV_LOCK(&g_oQueueLock);
 		if ( g_pQueueTail ) { g_pQueueTail->pNext = pItem ; } else { g_pQueueHead = pItem ; }
 		g_pQueueTail = pItem ;
@@ -583,6 +604,13 @@ static int jv_start ( const char *cHome, List *pOptions, const char *cJar )
 		return 0 ;
 	}
 	g_oInvoke = oMethod ;
+	g_oInvokeGui = (*g_pEnv)->GetStaticMethodID(g_pEnv,g_oBridge,"invokeGui","([B)[B");
+	g_oAwait = (*g_pEnv)->GetStaticMethodID(g_pEnv,g_oBridge,"await","(J)[B");
+	if ( (! g_oInvokeGui) || (! g_oAwait) ) {
+		(*g_pEnv)->ExceptionClear(g_pEnv);
+		JvCat(g_cError,sizeof(g_cError),"Java Error: Bridge.invokeGui was not found",NULL);
+		return 0 ;
+	}
 	oNative.name = "ringCallback" ;
 	oNative.signature = "([B)[B" ;
 	oNative.fnPtr = (void *) jv_callback ;
@@ -598,6 +626,8 @@ static int jv_start ( const char *cHome, List *pOptions, const char *cJar )
 	return 1 ;
 }
 
+static unsigned long jv_serve ( unsigned long nMillis ) ;
+
 /* one request to the bridge: the response is a malloc'd buffer (the caller frees it), or NULL when the bridge could not answer */
 static unsigned char *jv_invoke ( const unsigned char *pRequest, int nSize, int *pOutSize )
 {
@@ -610,7 +640,28 @@ static unsigned char *jv_invoke ( const unsigned char *pRequest, int nSize, int 
 	if ( ! aReq ) { (*g_pEnv)->ExceptionClear(g_pEnv); return NULL ; }
 	(*g_pEnv)->SetByteArrayRegion(g_pEnv,aReq,0,nSize,(const jbyte *) pRequest);
 	g_nDepth++ ;
-	aResp = (jbyteArray) (*g_pEnv)->CallStaticObjectMethod(g_pEnv,g_oBridge,g_oInvoke,aReq);
+	if ( g_nGui && g_nServing == 0 ) {
+		/* the call runs on the event thread; this thread runs the callbacks of that thread until the answer is ready */
+		long long nTicket ;
+		char cTicket[40] ;
+		jsize nT ;
+		aResp = (jbyteArray) (*g_pEnv)->CallStaticObjectMethod(g_pEnv,g_oBridge,g_oInvokeGui,aReq);
+		if ( aResp && ! (*g_pEnv)->ExceptionCheck(g_pEnv) ) {
+			nT = (*g_pEnv)->GetArrayLength(g_pEnv,aResp);
+			if ( nT > 39 ) { nT = 39 ; }
+			(*g_pEnv)->GetByteArrayRegion(g_pEnv,aResp,0,nT,(jbyte *) cTicket);
+			cTicket[nT] = 0 ;
+			(*g_pEnv)->DeleteLocalRef(g_pEnv,aResp);
+			nTicket = atoll(cTicket + 1);
+			for ( ;; ) {
+				jv_serve(0);
+				aResp = (jbyteArray) (*g_pEnv)->CallStaticObjectMethod(g_pEnv,g_oBridge,g_oAwait,(jlong) nTicket);
+				if ( aResp || (*g_pEnv)->ExceptionCheck(g_pEnv) ) { jv_serve(0); break ; }
+			}
+		}
+	} else {
+		aResp = (jbyteArray) (*g_pEnv)->CallStaticObjectMethod(g_pEnv,g_oBridge,g_oInvoke,aReq);
+	}
 	g_nDepth-- ;
 	(*g_pEnv)->DeleteLocalRef(g_pEnv,aReq);
 	if ( (*g_pEnv)->ExceptionCheck(g_pEnv) ) {
@@ -990,15 +1041,10 @@ RING_FUNC(ring_java_flush)
 
 /* java_pump(nMillis): run the callbacks that other threads of Java asked for; waits up to nMillis for one (0: only what is waiting). Gives the
    number of callbacks that ran. A program that waits for threads or for a window calls it in a loop (see jPump and jWait). */
-RING_FUNC(ring_java_pump)
+/* Run the callbacks that other threads of Java asked for. nMillis > 0: wait that long for the first one when there is none. Gives the number that ran. */
+static unsigned long jv_serve ( unsigned long nMillis )
 {
-	unsigned long nMillis, nRan = 0 ;
-	if ( RING_API_PARACOUNT != 1 ) { RING_API_ERROR(RING_API_MISS1PARA); return ; }
-	if ( ! RING_API_ISNUMBER(1) ) { RING_API_ERROR(RING_API_BADPARATYPE); return ; }
-	if ( ! g_nStarted ) { RING_API_RETNUMBER(0); return ; }
-	nMillis = (unsigned long) RING_API_GETNUMBER(1) ;
-	g_pVM = pPointer ;
-	jv_flushpending();
+	unsigned long nRan = 0 ;
 	for ( ;; ) {
 		JvQueued *pItem ;
 		JV_LOCK(&g_oQueueLock);
@@ -1018,8 +1064,19 @@ RING_FUNC(ring_java_pump)
 		JV_UNLOCK(&g_oQueueLock);
 		if ( ! pItem ) { break ; }
 		g_nDepth++ ;
+		g_nServing++ ;
 		jv_runring(pItem->pRequest,pItem->nRequestSize);
+		g_nServing-- ;
 		g_nDepth-- ;
+		if ( pItem->nAsync ) {
+			if ( g_nCallbackResultSize > 0 && g_pCallbackResult[0] == 'e' ) {
+				fprintf(stderr,"Ring callback error: %.*s\n",g_nCallbackResultSize,g_pCallbackResult);
+			}
+			free(pItem->pRequest);
+			free(pItem);
+			nRan++ ;
+			continue ;
+		}
 		pItem->pResult = (char *) malloc(g_nCallbackResultSize > 0 ? g_nCallbackResultSize : 1);
 		if ( pItem->pResult && g_nCallbackResultSize > 0 ) { memcpy(pItem->pResult,g_pCallbackResult,g_nCallbackResultSize); }
 		pItem->nResultSize = pItem->pResult ? g_nCallbackResultSize : 0 ;
@@ -1029,7 +1086,29 @@ RING_FUNC(ring_java_pump)
 		JV_UNLOCK(&g_oQueueLock);
 		nRan++ ;
 	}
-	RING_API_RETNUMBER((double) nRan);
+	return nRan ;
+}
+
+RING_FUNC(ring_java_pump)
+{
+	unsigned long nMillis ;
+	if ( RING_API_PARACOUNT != 1 ) { RING_API_ERROR(RING_API_MISS1PARA); return ; }
+	if ( ! RING_API_ISNUMBER(1) ) { RING_API_ERROR(RING_API_BADPARATYPE); return ; }
+	if ( ! g_nStarted ) { RING_API_RETNUMBER(0); return ; }
+	nMillis = (unsigned long) RING_API_GETNUMBER(1) ;
+	g_pVM = pPointer ;
+	jv_flushpending();
+	RING_API_RETNUMBER((double) jv_serve(nMillis));
+}
+
+/* java_gui(nFlag): 1 = every call of Ring to Java runs on the event thread of Swing/AWT, and the Ring thread runs the callbacks while it waits */
+RING_FUNC(ring_java_gui)
+{
+	if ( RING_API_PARACOUNT != 1 ) { RING_API_ERROR(RING_API_MISS1PARA); return ; }
+	if ( ! RING_API_ISNUMBER(1) ) { RING_API_ERROR(RING_API_BADPARATYPE); return ; }
+	g_pVM = pPointer ;
+	g_nGui = ((int) RING_API_GETNUMBER(1)) != 0 ;
+	RING_API_RETNUMBER(g_nGui);
 }
 
 /* java_calltimeout(nMillis): how long a thread of Java waits for the Ring program to run its callback */
@@ -1069,6 +1148,7 @@ RING_LIBINIT
 	RING_API_REGISTER("java_unpack",ring_java_unpack);
 	RING_API_REGISTER("java_lastobjects",ring_java_lastobjects);
 	RING_API_REGISTER("java_isnamed",ring_java_isnamed);
+	RING_API_REGISTER("java_gui",ring_java_gui);
 	RING_API_REGISTER("java_guard",ring_java_guard);
 	RING_API_REGISTER("java_unguard",ring_java_unguard);
 	RING_API_REGISTER("java_pending",ring_java_pending);

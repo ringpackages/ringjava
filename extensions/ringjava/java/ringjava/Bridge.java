@@ -244,6 +244,8 @@ public final class Bridge {
 			String fr = el[i].getClassName();
 			// the frames of the reflection and of the bridge say nothing about the program
 			if (fr.startsWith("jdk.internal.reflect.") || fr.startsWith("java.lang.reflect.") || fr.startsWith("ringjava.Bridge")) continue;
+			// the event thread of Swing: what runs a call of the Ring program (invokeGui) and what is below it is not the program either
+			if (fr.equals("java.awt.event.InvocationEvent") || fr.startsWith("java.awt.EventQueue") || fr.startsWith("java.awt.EventDispatchThread")) break;
 			st.append("    at ").append(el[i]).append('\n');
 			shown++;
 		}
@@ -347,6 +349,7 @@ public final class Bridge {
 			if (t.isEnum()) return enumConst(t, s.str()) != null ? 4 : -1;
 			if (t == Class.class) return 7;
 			if (t.isAssignableFrom(String.class)) return 5;
+			if (s.b.length == 0 && !t.isPrimitive()) return 9; // NULL (an empty text) is the null reference for an object
 			return -1;
 		}
 		if (a instanceof IntV) {
@@ -433,6 +436,7 @@ public final class Bridge {
 			if (t == char.class || t == Character.class) return s.str().charAt(0);
 			if (t.isEnum()) return enumConst(t, s.str());
 			if (t == Class.class) { try { return findClass(s.str()); } catch (ClassNotFoundException e) { throw new IllegalArgumentException(e.getMessage()); } }
+			if (s.b.length == 0 && !t.isPrimitive() && !t.isAssignableFrom(String.class)) return null;
 			return s.str();
 		}
 		if (a instanceof IntV) {
@@ -497,6 +501,16 @@ public final class Bridge {
 			item(w, 's', code.startsWith("!") ? code.substring(1) : code);
 			item(w, 's', n);
 			if (args != null) for (Object x : args) encode(w, x);
+			if (guiMode && m.getReturnType() == void.class && java.awt.EventQueue.isDispatchThread()) {
+				// an event of Swing (a listener without an answer): the event thread goes on at once, the Ring program runs the function when it can,
+				// so a Ring function can call methods that need the event thread (dispose, a modal dialog ...) without a deadlock
+				byte[] req = w.toByteArray();
+				byte[] mark = new byte[req.length + 1];
+				mark[0] = '!';
+				System.arraycopy(req, 0, mark, 1, req.length);
+				ringCallback(mark);
+				return null;
+			}
 			byte[] resp = ringCallback(w.toByteArray());
 			if (resp == null) throw new IllegalStateException("The Ring callback gave no answer");
 			List<Item> r = parseItems(resp, 0, resp.length);
@@ -767,6 +781,39 @@ public final class Bridge {
 		return o;
 	}
 
+	static volatile boolean guiMode = false;
+
+	// ---------------------------------------------------------------- GUI mode: the calls of Ring run on the event thread (EDT) of Swing/AWT
+	private static final class Ticket { byte[] result; }
+	private static final java.util.concurrent.ConcurrentHashMap<Long, Ticket> TICKETS = new java.util.concurrent.ConcurrentHashMap<>();
+	private static final java.util.concurrent.atomic.AtomicLong TICKET_ID = new java.util.concurrent.atomic.AtomicLong();
+
+	/** a call of the Ring program, run on the EDT: the answer is the ticket "p<id>", the C code asks for the result with await() while it runs the callbacks */
+	public static byte[] invokeGui(byte[] req) {
+		final Ticket t = new Ticket();
+		long id = TICKET_ID.incrementAndGet();
+		TICKETS.put(id, t);
+		Runnable r = () -> {
+			byte[] out = invoke(req);
+			synchronized (t) { t.result = out; t.notifyAll(); }
+		};
+		if (java.awt.EventQueue.isDispatchThread()) r.run();
+		else java.awt.EventQueue.invokeLater(r);
+		return ("p" + id).getBytes(java.nio.charset.StandardCharsets.US_ASCII);
+	}
+
+	/** the answer of a call that was sent with invokeGui, or null when it is not ready after a few milliseconds */
+	public static byte[] await(long id) {
+		Ticket t = TICKETS.get(id);
+		if (t == null) return new byte[0];
+		synchronized (t) {
+			if (t.result == null) { try { t.wait(3); } catch (InterruptedException e) { Thread.currentThread().interrupt(); } }
+			if (t.result == null) return null;
+		}
+		TICKETS.remove(id);
+		return t.result;
+	}
+
 	// ---------------------------------------------------------------- the entry point
 	public static byte[] invoke(byte[] req) {
 		try {
@@ -862,6 +909,13 @@ public final class Bridge {
 				return invokeMethod(c, null, true, s(a.get(1)), vals, names);
 			}
 			case "names": return ParamNames.load(s(a.get(0)));
+			case "gui": { guiMode = ((IntV) a.get(0)).v != 0; return (long) (guiMode ? 1 : 0); }
+			case "windows": {
+				// the number of windows that are shown (a program with a window runs until the last one is closed)
+				int n = 0;
+				for (java.awt.Window w : java.awt.Window.getWindows()) if (w.isShowing()) n++;
+				return (long) n;
+			}
 			case "paramnames": {
 				Object t = a.get(0);
 				Class<?> c = findClass(s(t));

@@ -3093,6 +3093,10 @@ Class SecureRandom from Random
 	Func getSeed P1
 		return jFinish(java_do("scall",["java.security.SecureRandom","getSeed",P1]))
 
+	Func nextBytes P1
+		java_do("callone",[nHandle,"nextBytes",P1])
+		return self
+
 	Func reseed P1
 		java_do("callone",[nHandle,"reseed",P1])
 		return self

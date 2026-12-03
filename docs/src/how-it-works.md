@@ -32,3 +32,9 @@ Every object that comes back gets a **handle**. The Ring object keeps a managed 
 For every public method with the name (the exact spelling first, then ignoring case) and the number of values, each value gets a cost for the type of the parameter (an exact match is 0, a wider
 type or `Object` costs more, an enum by name, a Ring list for an array...). The cheapest total wins; a varargs method adds a penalty and is used only when no method matches the number of values. A public method that
 a hidden class declares (the `ArrayList` iterator) is found in the public super type that declares it.
+
+## GUI mode
+
+With `jGui()` (`java_gui(1)`) a call of Ring is sent with `Bridge.invokeGui`: it runs on the event thread and the answer is a ticket. The C code then loops: it runs the callbacks that
+the event thread queued (`jv_serve`) and asks `Bridge.await(ticket)` until the answer is there. A callback of a listener without an answer (the proxy knows the return type is `void`)
+is queued without waiting (a request that starts with `!`), so the event thread is free for modal dialogs; a callback with an answer waits, and the Ring calls inside it run at once on the Ring thread.

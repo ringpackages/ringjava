@@ -240,7 +240,7 @@ public class GenRing {
 				for (Group g : e.getValue().values()) {
 					h.hasStatic |= g.hasStatic; h.hasInstance |= g.hasInstance; h.allVoid &= g.allVoid; h.allDirect &= g.allDirect;
 				}
-				out.put(ring.toLowerCase() + "/1", withName(h, ring));
+				out.put(ring.toLowerCase() + "/*", withName(h, ring));
 			}
 		}
 		return out;

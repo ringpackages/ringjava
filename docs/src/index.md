@@ -22,6 +22,7 @@ oList.add("Java")
 | [Rules and limits](rules-and-limits.md) | what Ring cannot do and how RingJava works around it (read this once) |
 | [Core API](core-api.md) | the `j...` functions and the `JavaObject` methods |
 | [Callbacks and threads](callbacks-threads.md) | Ring code that Java runs, `jPump`, `jJoin`, executors |
+| [Windows and events](gui.md) | Swing and AWT: `jGui`, `jMainLoop`, listeners, timers, dialogs |
 | [How it works](how-it-works.md) | the three layers and the wire format |
 | [The generator](generator.md) | `GenRing.java`: the Ring classes of the JDK and of your jars |
 | [Testing](testing.md) | the automated tests |

@@ -634,6 +634,12 @@ Class AbstractList from AbstractCollection
 	Func init
 		return self
 
+	Func add P1
+		return java_do("callone",[nHandle,"add",P1])
+
+	Func addAll P1
+		return java_do("callone",[nHandle,"addAll",P1])
+
 	Func addFirst P1
 		java_do("call",[nHandle,"addFirst",P1])
 		return self
@@ -866,6 +872,9 @@ Class AbstractQueue from AbstractCollection
 	Func poll
 		return jFinish(java_do("call",[nHandle,"poll"]))
 
+	Func remove P1
+		return jFinish(java_do("callone",[nHandle,"remove",P1]))
+
 # java.util.AbstractSequentialList (abstract)
 Class AbstractSequentialList from AbstractList
 
@@ -987,6 +996,9 @@ Class ArrayDeque from AbstractCollection
 		java_do("call",[nHandle,"push",P1])
 		return self
 
+	Func remove P1
+		return jFinish(java_do("callone",[nHandle,"remove",P1]))
+
 	Func removeFirst
 		return jFinish(java_do("call",[nHandle,"removeFirst"]))
 
@@ -1082,6 +1094,12 @@ Class Arrays from Object
 
 	Func deepToString P1
 		return jFinish(java_do("scall",["java.util.Arrays","deepToString",P1]))
+
+	Func equals P1
+		if nHandle = 0
+			return java_do("scallone",["java.util.Arrays","equals",P1])
+		ok
+		return java_do("callone",[nHandle,"equals",P1])
 
 	Func fill P1
 		java_do("scallone",["java.util.Arrays","fill",P1])
@@ -3109,6 +3127,9 @@ Class Hashtable from Dictionary
 	Func putIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1,P2]))
 
+	Func remove P1
+		return jFinish(java_do("callone",[nHandle,"remove",P1]))
+
 	Func replace P1
 		return jFinish(java_do("callone",[nHandle,"replace",P1]))
 
@@ -3694,6 +3715,9 @@ Class LinkedList from AbstractSequentialList
 	Func push P1
 		java_do("call",[nHandle,"push",P1])
 		return self
+
+	Func remove P1
+		return jFinish(java_do("callone",[nHandle,"remove",P1]))
 
 	Func removeFirstOccurrence P1
 		return java_do("call",[nHandle,"removeFirstOccurrence",P1])
@@ -5039,6 +5063,12 @@ Class Objects from Object
 
 	Func deepEquals P1,P2
 		return java_do("scall",["java.util.Objects","deepEquals",P1,P2])
+
+	Func equals P1
+		if nHandle = 0
+			return java_do("scallone",["java.util.Objects","equals",P1])
+		ok
+		return java_do("callone",[nHandle,"equals",P1])
 
 	Func hash P1
 		return java_do("scall",["java.util.Objects","hash",P1])
@@ -7823,12 +7853,18 @@ Class Vector from AbstractList
 	Func firstElement
 		return jFinish(java_do("call",[nHandle,"firstElement"]))
 
+	Func indexOf P1
+		return java_do("callone",[nHandle,"indexOf",P1])
+
 	Func insertElementAt P1,P2
 		java_do("call",[nHandle,"insertElementAt",P1,P2])
 		return self
 
 	Func lastElement
 		return jFinish(java_do("call",[nHandle,"lastElement"]))
+
+	Func lastIndexOf P1
+		return java_do("callone",[nHandle,"lastIndexOf",P1])
 
 	Func removeAllElements
 		java_do("call",[nHandle,"removeAllElements"])

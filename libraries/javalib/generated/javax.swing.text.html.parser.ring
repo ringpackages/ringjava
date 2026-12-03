@@ -891,6 +891,10 @@ Class DocumentParser from ParserParser
 		jvReplace(java_do("new",["javax.swing.text.html.parser.DocumentParser",P1])[2])
 		return self
 
+	Func parse P1
+		java_do("callone",[nHandle,"parse",P1])
+		return self
+
 # javax.swing.text.html.parser.Element (class)
 Class ParserElement from Object
 

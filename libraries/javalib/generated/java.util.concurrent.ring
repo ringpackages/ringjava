@@ -405,6 +405,9 @@ Class ArrayBlockingQueue from AbstractQueue
 	Func drainTo P1
 		return java_do("callone",[nHandle,"drainTo",P1])
 
+	Func offer P1
+		return java_do("callone",[nHandle,"offer",P1])
+
 	Func poll P1
 		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
@@ -1179,6 +1182,10 @@ Class ConcurrentHashMap from AbstractMap
 	Func elements
 		return jFinish(java_do("call",[nHandle,"elements"]))
 
+	Func @forEach P1
+		java_do("callone",[nHandle,"forEach",P1])
+		return self
+
 	Func forEachEntry P1
 		java_do("callone",[nHandle,"forEachEntry",P1])
 		return self
@@ -1418,6 +1425,9 @@ Class ConcurrentLinkedDeque from AbstractCollection
 	Func push P1
 		java_do("call",[nHandle,"push",P1])
 		return self
+
+	Func remove P1
+		return jFinish(java_do("callone",[nHandle,"remove",P1]))
 
 	Func removeFirst
 		return jFinish(java_do("call",[nHandle,"removeFirst"]))
@@ -2374,6 +2384,9 @@ Class DelayQueue from AbstractQueue
 	Func drainTo P1
 		return java_do("callone",[nHandle,"drainTo",P1])
 
+	Func offer P1
+		return java_do("callone",[nHandle,"offer",P1])
+
 	Func poll P1
 		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
@@ -3159,6 +3172,9 @@ Class LinkedBlockingDeque from AbstractQueue
 	Func getLast
 		return jFinish(java_do("call",[nHandle,"getLast"]))
 
+	Func offer P1
+		return java_do("callone",[nHandle,"offer",P1])
+
 	Func offerFirst P1
 		return java_do("callone",[nHandle,"offerFirst",P1])
 
@@ -3251,6 +3267,9 @@ Class LinkedBlockingQueue from AbstractQueue
 	Func drainTo P1
 		return java_do("callone",[nHandle,"drainTo",P1])
 
+	Func offer P1
+		return java_do("callone",[nHandle,"offer",P1])
+
 	Func poll P1
 		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
@@ -3294,6 +3313,9 @@ Class LinkedTransferQueue from AbstractQueue
 
 	Func hasWaitingConsumer
 		return java_do("call",[nHandle,"hasWaitingConsumer"])
+
+	Func offer P1
+		return java_do("callone",[nHandle,"offer",P1])
 
 	Func poll P1
 		return jFinish(java_do("callone",[nHandle,"poll",P1]))
@@ -3410,6 +3432,9 @@ Class PriorityBlockingQueue from AbstractQueue
 
 	Func drainTo P1
 		return java_do("callone",[nHandle,"drainTo",P1])
+
+	Func offer P1
+		return java_do("callone",[nHandle,"offer",P1])
 
 	Func poll P1
 		return jFinish(java_do("callone",[nHandle,"poll",P1]))
@@ -4269,6 +4294,9 @@ Class SynchronousQueue from AbstractQueue
 
 	Func drainTo P1
 		return java_do("callone",[nHandle,"drainTo",P1])
+
+	Func offer P1
+		return java_do("callone",[nHandle,"offer",P1])
 
 	Func poll P1
 		return jFinish(java_do("callone",[nHandle,"poll",P1]))

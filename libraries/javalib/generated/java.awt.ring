@@ -2884,6 +2884,9 @@ Class Container from Component
 	Func init
 		return self
 
+	Func add P1
+		return jFinish(java_do("callone",[nHandle,"add",P1]))
+
 	Func addContainerListener P1
 		java_do("call",[nHandle,"addContainerListener",P1])
 		return self
@@ -2926,6 +2929,9 @@ Class Container from Component
 
 	Func isAncestorOf P1
 		return java_do("call",[nHandle,"isAncestorOf",P1])
+
+	Func isFocusCycleRoot P1
+		return java_do("callone",[nHandle,"isFocusCycleRoot",P1])
 
 	Func isFocusTraversalPolicyProvider
 		return java_do("call",[nHandle,"isFocusTraversalPolicyProvider"])
@@ -6830,6 +6836,10 @@ Class AwtList from Component
 
 	Func init P1
 		jvReplace(java_do("new",["java.awt.List",P1])[2])
+		return self
+
+	Func add P1
+		java_do("callone",[nHandle,"add",P1])
 		return self
 
 	Func addActionListener P1

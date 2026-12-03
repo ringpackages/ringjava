@@ -4894,6 +4894,9 @@ Class BasicTreeUI from TreeUI
 	Func getPreferredMinSize
 		return jFinish(java_do("call",[nHandle,"getPreferredMinSize"]))
 
+	Func getPreferredSize P1
+		return jFinish(java_do("callone",[nHandle,"getPreferredSize",P1]))
+
 	Func getRightChildIndent
 		return java_do("call",[nHandle,"getRightChildIndent"])
 

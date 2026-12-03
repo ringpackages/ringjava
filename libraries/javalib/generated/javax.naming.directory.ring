@@ -538,6 +538,9 @@ Class InitialDirContext from InitialContext
 		java_do("callone",[nHandle,"bind",P1])
 		return self
 
+	Func createSubcontext P1
+		return jFinish(java_do("callone",[nHandle,"createSubcontext",P1]))
+
 	Func getAttributes P1
 		return jFinish(java_do("callone",[nHandle,"getAttributes",P1]))
 

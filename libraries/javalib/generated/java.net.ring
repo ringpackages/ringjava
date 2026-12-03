@@ -1902,6 +1902,10 @@ Class MulticastSocket from DatagramSocket
 		java_do("callone",[nHandle,"leaveGroup",P1])
 		return self
 
+	Func send P1
+		java_do("callone",[nHandle,"send",P1])
+		return self
+
 	Func setInterface P1
 		java_do("call",[nHandle,"setInterface",P1])
 		return self

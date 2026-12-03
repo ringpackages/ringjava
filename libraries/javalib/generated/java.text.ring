@@ -828,6 +828,9 @@ Class Collator from Object
 	Func compare P1,P2
 		return java_do("call",[nHandle,"compare",P1,P2])
 
+	Func equals P1
+		return java_do("callone",[nHandle,"equals",P1])
+
 	Func getAvailableLocales
 		return jFinish(java_do("scall",["java.text.Collator","getAvailableLocales"]))
 

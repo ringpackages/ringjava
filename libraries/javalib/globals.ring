@@ -34,3 +34,8 @@ aJavaKeywords = ["if","or","and","not","for","foreach","new","func","next","load
 # The JDK folder and the options of the JVM (see jUseJDK and jOptions)
 cJavaHome = ""
 aJavaOptions = []
+
+# Swing/AWT (gui.ring)
+lJavaGuiStarted = false
+lJavaLoopStop = false
+aJavaTimers = []

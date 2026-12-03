@@ -758,6 +758,9 @@ Class BufferedImage from Image
 	Func getData P1
 		return jFinish(java_do("callone",[nHandle,"getData",P1]))
 
+	Func getHeight P1
+		return java_do("callone",[nHandle,"getHeight",P1])
+
 	Func getMinTileX
 		return java_do("call",[nHandle,"getMinTileX"])
 
@@ -817,6 +820,9 @@ Class BufferedImage from Image
 
 	Func getType
 		return java_do("call",[nHandle,"getType"])
+
+	Func getWidth P1
+		return java_do("callone",[nHandle,"getWidth",P1])
 
 	Func getWritableTile P1,P2
 		return jFinish(java_do("call",[nHandle,"getWritableTile",P1,P2]))
@@ -2660,11 +2666,20 @@ Class VolatileImage from Image
 	Func createGraphics
 		return jFinish(java_do("call",[nHandle,"createGraphics"]))
 
+	Func getCapabilities P1
+		return jFinish(java_do("callone",[nHandle,"getCapabilities",P1]))
+
+	Func getHeight P1
+		return java_do("callone",[nHandle,"getHeight",P1])
+
 	Func getSnapshot
 		return jFinish(java_do("call",[nHandle,"getSnapshot"]))
 
 	Func getTransparency
 		return java_do("call",[nHandle,"getTransparency"])
+
+	Func getWidth P1
+		return java_do("callone",[nHandle,"getWidth",P1])
 
 	Func validate P1
 		return java_do("call",[nHandle,"validate",P1])
