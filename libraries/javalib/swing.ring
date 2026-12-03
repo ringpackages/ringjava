@@ -96,10 +96,12 @@ func jShow  j_oWindow
 
 # ---------------------------------------------------------------- controls
 
+# A label
 func jLabel  j_cText
 	jvSwing()
 	return new JLabel(j_cText)
 
+# A button; the handler is the name of a Ring function, or ""
 func jButton  j_cText, j_cHandler
 	jvSwing()
 	j_oButton = new JButton(j_cText)
@@ -122,6 +124,7 @@ func jTextArea  j_cText, j_nRows, j_nColumns
 	jvSwing()
 	return (new JTextArea).@New([j_cText,j_nRows,j_nColumns])
 
+# A check box (lOn: selected at the start); the handler runs when it changes
 func jCheck  j_cText, j_lOn, j_cHandler
 	jvSwing()
 	j_oCheck = new JCheckBox(j_cText)
@@ -327,6 +330,7 @@ class JCanvas
 	cv_oGraphics = NULL
 	cv_oLabel = NULL
 
+	# A drawing surface of nW x nH pixels, white, with a black pen
 	func init  nW, nH
 		jvSwing()
 		cv_nWidth = nW
@@ -342,9 +346,11 @@ class JCanvas
 	func component
 		return cv_oLabel
 
+	# The width of the picture in pixels
 	func width
 		return cv_nWidth
 
+	# The height of the picture in pixels
 	func height
 		return cv_nHeight
 
@@ -366,6 +372,7 @@ class JCanvas
 		cv_oGraphics.setStroke((new BasicStroke).@New([nWidthOfLine]))
 		return self
 
+	# The font of the next texts: oCanvas.font("SansSerif",18,true)
 	func font  cName, nSize, lBold
 		nStyle = 0
 		if lBold
@@ -374,22 +381,27 @@ class JCanvas
 		cv_oGraphics.setFont((new Font).@New([cName,nStyle,nSize]))
 		return self
 
+	# A line from (nX1,nY1) to (nX2,nY2)
 	func line  nX1, nY1, nX2, nY2
 		cv_oGraphics.drawLine(nX1,nY1,nX2,nY2)
 		return self
 
+	# The outline of a rectangle
 	func rect  nX, nY, nW, nH
 		cv_oGraphics.drawRect(nX,nY,nW,nH)
 		return self
 
+	# A filled rectangle
 	func fillRect  nX, nY, nW, nH
 		cv_oGraphics.fillRect(nX,nY,nW,nH)
 		return self
 
+	# The outline of an oval in the rectangle
 	func oval  nX, nY, nW, nH
 		cv_oGraphics.drawOval(nX,nY,nW,nH)
 		return self
 
+	# A filled oval in the rectangle
 	func fillOval  nX, nY, nW, nH
 		cv_oGraphics.fillOval(nX,nY,nW,nH)
 		return self
@@ -429,18 +441,22 @@ class JCanvas
 		cv_oLabel.addMouseListener(jCallback('jvCanvasMouse("' + cHandler + '","mousePressed")'))
 		return self
 
+	# The Ring function cHandler(nX, nY) runs when a mouse button is released
 	func onRelease  cHandler
 		cv_oLabel.addMouseListener(jCallback('jvCanvasMouse("' + cHandler + '","mouseReleased")'))
 		return self
 
+	# The Ring function cHandler(nX, nY) runs when the mouse moves
 	func onMove  cHandler
 		cv_oLabel.addMouseMotionListener(jCallback('jvCanvasMouse("' + cHandler + '","mouseMoved")'))
 		return self
 
+	# The Ring function cHandler(nX, nY) runs when the mouse moves with a button down
 	func onDrag  cHandler
 		cv_oLabel.addMouseMotionListener(jCallback('jvCanvasMouse("' + cHandler + '","mouseDragged")'))
 		return self
 
+	# Release the drawing resources (call it when the canvas is not used any more)
 	func finish
 		cv_oGraphics.dispose()
 		return self

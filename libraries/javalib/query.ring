@@ -580,6 +580,7 @@ class JavaQuery
 	func countWhere  q_xCode
 		return filter(q_xCode).count()
 
+	# True when the query has no items
 	func isEmpty
 		return len(items()) = 0
 

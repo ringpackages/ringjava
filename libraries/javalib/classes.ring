@@ -92,6 +92,7 @@ class JavaObject
 	func item  nIndex
 		return jFinish(java_do("arrayget",[nHandle,nIndex - 1]))
 
+	# Set the item nIndex (from 1) of a Java list or array
 	func setItem  nIndex, xValue
 		java_do("arrayset",[nHandle,nIndex - 1,xValue])
 		return self

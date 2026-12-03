@@ -364,6 +364,7 @@ func jParamNames  j_cClass, j_cMethod
 func jGetStatic  j_cClass, j_cField
 	return jFinish(java_do("sget",[j_cClass,j_cField]))
 
+# Set a static field of a class: jSetStatic("pkg.Class","field",value)
 func jSetStatic  j_cClass, j_cField, j_xValue
 	java_do("sset",[j_cClass,j_cField,j_xValue])
 	return true
@@ -418,22 +419,31 @@ func jBox  j_cClass, j_xValue
 #   oList.remove(jInt(1))   Math.abs(jLong(5))   jChar("a")   jFloat(1.5)
 func jInt  j_nValue
 	return new JavaTyped("int",j_nValue)
+# A typed value for an argument: a Java long (jLong(5)); the same for jShort, jByte, jFloat, jDouble, jChar, jBool
 func jLong  j_nValue
 	return new JavaTyped("long",j_nValue)
+# A Java short
 func jShort  j_nValue
 	return new JavaTyped("short",j_nValue)
+# A Java byte
 func jByte  j_nValue
 	return new JavaTyped("byte",j_nValue)
+# A Java float
 func jFloat  j_nValue
 	return new JavaTyped("float",j_nValue)
+# A Java double
 func jDouble  j_nValue
 	return new JavaTyped("double",j_nValue)
+# A Java char (from a text of one character or a number)
 func jChar  j_xValue
 	return new JavaTyped("char",j_xValue)
+# A Java boolean
 func jBool  j_xValue
 	return new JavaTyped("boolean",j_xValue)
+# A java.math.BigInteger from a text or a number
 func jBigInteger  j_xValue
 	return new JavaTyped("java.math.BigInteger",j_xValue)
+# A java.math.BigDecimal from a text or a number
 func jBigDecimal  j_xValue
 	return new JavaTyped("java.math.BigDecimal",j_xValue)
 
@@ -444,6 +454,7 @@ func jBigDecimal  j_xValue
 func jCallback  j_cCode
 	return new JavaCallback(j_cCode)
 
+# Like jCallback, and the default methods of the interface also run the Ring function
 func jCallbackAll  j_cCode
 	return new JavaCallback("!" + j_cCode)
 

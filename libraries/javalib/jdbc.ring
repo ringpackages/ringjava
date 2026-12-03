@@ -18,6 +18,7 @@
 func jSqlConnect  j_cUrl
 	return jFinish(java_do("sqlconnect",[j_cUrl]))
 
+# Connect to a database with a user name and a password
 func jSqlConnectAs  j_cUrl, j_cUser, j_cPassword
 	return jFinish(java_do("sqlconnect",[j_cUrl,j_cUser,j_cPassword]))
 

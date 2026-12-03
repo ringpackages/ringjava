@@ -26,10 +26,13 @@
 <h4>Start</h4>
 <a href="index.html">Overview</a>
 <a href="getting-started.html">Getting started</a>
+<a href="ring-intro.html">Quick introduction to Ring</a>
 <a href="distribution.html">Installing and distributing</a>
 <a href="concepts.html">Core concepts</a>
+<a href="troubleshooting.html">Troubleshooting</a>
 <h4>Using Java</h4>
 <a href="core-api.html" class="cur">Core API</a>
+<a href="reference.html">Function index</a>
 <a href="queries.html">Queries</a>
 <a href="callbacks-threads.html">Callbacks and threads</a>
 <a href="gui.html">Windows and events</a>
@@ -101,7 +104,7 @@
 <h2 id="methods-of-every-java-object-javaobject">Methods of every Java object (<code>JavaObject</code>)<a class="anchor" href="#methods-of-every-java-object-javaobject">#</a></h2>
 <p><code>isNull()</code>, <code>toString()</code>, <code>javaClassName()</code>, <code>instanceOf(cClass)</code>, <code>equalsTo(oOther)</code>, <code>hashCodeOf()</code>, <code>toList()</code>, <code>callMethod(cMethod,aArgs)</code>, <code>getField(cField)</code>, <code>setField(cField,xValue)</code>, <code>@New(xParameters)</code> (the same as <code>construct</code>), <code>item(n)</code> / <code>setItem(n,x)</code> / <code>arrayLength()</code> (for a Java array; <code>item</code> counts from 1), <code>javaRelease()</code>.</p>
 <p>Generated classes add the methods and the fields of the Java class. <code>toList</code> is not generated: it is always the conversion to a Ring list (the <code>toList()</code> of a Java <code>Stream</code> is <code>oStream.callMethod("toList",[])</code>).</p>
-<div class="pager"><a href="concepts.html"><small>Previous</small>Core concepts</a><a class="next" href="queries.html"><small>Next</small>Queries</a></div>
+<div class="pager"><a href="troubleshooting.html"><small>Previous</small>Troubleshooting</a><a class="next" href="reference.html"><small>Next</small>Function index</a></div>
 <footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
 </article>
 <aside class="toc" id="toc"></aside>

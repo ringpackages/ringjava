@@ -26,6 +26,7 @@
 func jGui
 	return jGuiMode(true)
 
+# jGuiMode(true) is jGui(); jGuiMode(false) puts the usual mode back
 func jGuiMode  j_lOn
 	if j_lOn
 		java_gui(1)

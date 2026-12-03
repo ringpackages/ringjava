@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting · RingJava</title>
+<meta name="description" content="The messages that people meet most often, what causes them and what to do. Each problem has the message as Ring or Java prints it.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="ring-intro.html">Quick introduction to Ring</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<a href="troubleshooting.html" class="cur">Troubleshooting</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="reference.html">Function index</a>
+<a href="queries.html">Queries</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<a href="builders.html">Window builders</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<a href="tut-22-queries.html">Queries</a>
+<a href="tut-23-builders.html">Window builders</a>
+<a href="tut-24-javadatabase.html">JavaDatabase</a>
+<a href="tut-25-webserver.html">A web server</a>
+<a href="tut-26-csv-report.html">A CSV report</a>
+<a href="tut-27-images.html">Images</a>
+<a href="tut-28-json-api.html">A JSON API</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery.html">Gallery</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="web.html">Web server</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>Troubleshooting</h1><p class="lead">The messages that people meet most often, what causes them and what to do. Each problem has the message as Ring or Java prints it.</p>
+<p>Read the <strong>last lines</strong> of an error first: for a Java error they say which Java exception was raised and where (<code>In java_do() In method join() in file ...</code> is the Ring side of the call). For a Ring error the line number and the name of the function are given.</p>
+<h2 id="starting">Starting<a class="anchor" href="#starting">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Message or symptom</th><th>Cause</th><th>What to do</th></tr></thead><tbody><tr><td><code>Error (E9) : Can't open file java.ring</code></td><td>the package is not installed in the Ring that runs the program</td><td>extract <code>ringjava.zip</code> into the Ring folder (see <a href="distribution.html">Installing and distributing</a>); <code>ring --version</code> shows which Ring runs</td></tr><tr><td>the JVM is not found, or a message about <code>jvm.dll</code> / <code>libjvm.so</code></td><td>no JDK was found</td><td>give one JDK 17 or later with <code>jUseJDK("...")</code> before the first Java call, or set <code>RINGJAVA_HOME</code> or <code>JAVA_HOME</code> (the order is in <a href="getting-started.html">Getting started</a>); the JDK must be 64 bit like Ring</td></tr><tr><td><code>UnsatisfiedLinkError</code> or a message about the Java bridge</td><td><code>ringjava.jar</code> is not next to the extension</td><td>the jar is in <code>ring/bin</code> (Windows) or <code>ring/lib</code> (Linux) next to the library; <code>jInfo()</code> prints the places that were used</td></tr><tr><td>Linux: <code>libring.so: cannot open shared object file</code></td><td>the loader does not know where Ring is</td><td><code>export LD_LIBRARY_PATH=$HOME/ring/lib</code> (the library <code>libring_java.so</code> must also be built: <code>sh extensions/ringjava/buildgcc.sh</code>)</td></tr><tr><td>the option names of a call with named values are not found (Linux)</td><td><code>paramnames.txt</code> is not next to the jar</td><td>it is copied with the jar by <code>setup.ring</code> and by the build scripts</td></tr></tbody></table></div>
+<h2 id="classes-and-packages">Classes and packages<a class="anchor" href="#classes-and-packages">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Message or symptom</th><th>Cause</th><th>What to do</th></tr></thead><tbody><tr><td><code>Error (R11) : Error in class name, class not found: arraylist</code></td><td>the package is not imported</td><td><code>using { "java.util" }</code> before <code>new ArrayList</code> (or the dynamic API: <code>jNew("java.util.ArrayList",[])</code>)</td></tr><tr><td><code>Java Error: No generated classes for the package ...</code></td><td>there are no Ring classes for that package</td><td>a package of the JDK is in <code>libraries/javalib/generated</code>; for a jar use <code>jMavenClasses(...)</code> or the <a href="generator.html">generator</a></td></tr><tr><td>two packages that have a class with the same name (<code>java.awt.Label</code> and a JavaFX <code>Label</code>)</td><td>one Ring class name can not have two meanings</td><td>import only one of them, or use <code>jNew("full.class.Name")</code>; the message of the import names the classes</td></tr><tr><td>a class is called <code>EventMouseEvent</code> instead of <code>MouseEvent</code></td><td>two packages have the name; the Ring name gets the name of the package part</td><td>look in <code>libraries/javalib/generated/&lt;package&gt;.ring</code>, or use <code>jNew("java.awt.event.MouseEvent",[...])</code></td></tr><tr><td><code>Calling Function without definition: ...</code> for a method that exists in Java</td><td>the name is a Ring keyword (<code>get</code>, <code>put</code>, <code>next</code>, <code>end</code>, <code>step</code>, <code>to</code>, <code>in</code>, <code>new</code>, <code>load</code>, <code>call</code> ...)</td><td>write the method with <code>@</code>: <code>oList.@get(0)</code>, <code>oResultSet.@next()</code> (<a href="rules-and-limits.html">Rules and limits</a>)</td></tr></tbody></table></div>
+<h2 id="calls-and-values">Calls and values<a class="anchor" href="#calls-and-values">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Message or symptom</th><th>Cause</th><th>What to do</th></tr></thead><tbody><tr><td><code>Error (R19) : Calling function with less number of parameters</code> on a call like <code>oField.getText()</code></td><td>Ring needs every parameter; the method has an overload with parameters</td><td>give <code>NULL</code> for the missing one (<code>oField.getText(NULL)</code>), or the values as a list when the method has several overloads</td></tr><tr><td><code>Error (R20) : Calling function with extra number of parameters</code></td><td>the values were given as separate arguments, and the generated method takes one list (a method with overloads)</td><td>put the arguments in a list: <code>oServer.createContext(["/",oHandler])</code></td></tr><tr><td><code>Error (R21) : Using operator with values of incorrect type</code> or <code>Error (R41) : Invalid numeric string</code> on <code>+</code></td><td>Ring adds when the left side is a number and joins when it is a text</td><td><code>string(n)</code> first, or start the sum with a text: <code>"" + n + " items"</code></td></tr><tr><td>a Java <code>String</code> is a Ring text, but <code>x.length()</code> fails on it</td><td>strings and numbers that come back from Java are Ring values, not objects</td><td>use <code>len(x)</code>; wrap with <code>jNew("java.lang.String",[x])</code> when the Java method is needed</td></tr><tr><td>a list element or attribute stays <code>""</code> after a call</td><td>a Java <code>null</code> is an empty text</td><td><code>jIsNull(x)</code> tells a null object from an empty text; <code>jNull()</code> makes one</td></tr><tr><td><code>Java Exception: java.lang.NoSuchMethodException</code> or a wrong overload runs</td><td>the numbers were converted to another type than the overload wants</td><td><code>jInt</code>, <code>jLong</code>, <code>jFloat</code>, <code>jDouble</code>, <code>jChar</code>, <code>jBool</code> choose the type</td></tr></tbody></table></div>
+<h2 id="callbacks-threads-and-windows">Callbacks, threads and windows<a class="anchor" href="#callbacks-threads-and-windows">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Message or symptom</th><th>Cause</th><th>What to do</th></tr></thead><tbody><tr><td>a listener, a timer or a handler never runs</td><td>Java calls Ring only when the Ring program runs the callbacks</td><td>a window program ends with <code>jMainLoop()</code>; any other program waits with <code>jPump(ms)</code>, <code>jSleep(ms)</code>, <code>jWaitUntil("function",ms)</code> or <code>jJoin(oThread)</code></td></tr><tr><td>the handler of a server or a window stops working after the function that made it returned</td><td>the <code>jCallback</code> object was dropped by Ring and Java lost the function</td><td>keep it in a variable that lives as long as the Java object (a global or an attribute)</td></tr><tr><td><code>Ring callback error: ...</code></td><td>the Ring function of a callback raised an error</td><td>the text after it is the Ring error with its line; fix that function</td></tr><tr><td><code>Java Error: no answer ... in 30 seconds</code> or a timeout in a callback</td><td>the Ring thread was busy or blocked while Java waited for it</td><td>do not block the Ring program (<code>send()</code> of an HTTP client blocks; use <code>sendAsync</code> and <code>jWaitUntil</code>, or <code>jHttpGet</code>); <code>jCallbackTimeout(ms)</code> changes the wait</td></tr><tr><td>the window closes at once, or the program ends</td><td>nothing keeps the program alive</td><td><code>jMainLoop()</code> after <code>setVisible(true)</code></td></tr><tr><td>a Swing program prints <code>HeadlessException</code></td><td>there is no display (a server, SSH, a container)</td><td>give a display (<code>xvfb-run</code>), or test without windows: see <a href="testing.html">Testing</a></td></tr><tr><td>the first window is slow to appear</td><td>the JVM starts at the first Java call</td><td><code>jStart()</code> early, in a program that has other work to do first</td></tr></tbody></table></div>
+<h2 id="maven-databases-and-the-web">Maven, databases and the web<a class="anchor" href="#maven-databases-and-the-web">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Message or symptom</th><th>Cause</th><th>What to do</th></tr></thead><tbody><tr><td><code>jMaven</code> fails to download</td><td>no network, or a proxy</td><td>the jars of the packages are cached in <code>~/.ringjava/maven</code>: copy the folder to a machine that is offline; <code>jMaven</code> uses the cache first</td></tr><tr><td><code>No JDBC driver accepts the URL ...</code></td><td>the jar of the driver is not on the class path</td><td><code>jMaven("com.h2database:h2:2.2.224")</code> or <code>jClasspath("driver.jar")</code> before <code>jSqlConnect</code></td></tr><tr><td><code>Syntax error ... expected "identifier"</code> on a <code>create table</code> of <code>JavaDatabase</code></td><td>a column has a reserved word of SQL as its name (<code>Year</code>, <code>Day</code>, <code>Order</code>, <code>Group</code>, <code>User</code>)</td><td>rename the column (<code>Published</code>, <code>Spent</code>, <code>Position</code>)</td></tr><tr><td><code>Error (R31) : Trying to destroy the object using the self reference</code> when you make an object</td><td>a global variable has the name of an attribute of the class (<code>oDb = new MyClass</code> with an attribute <code>oDb</code>)</td><td>give the attributes of your classes a prefix (<code>db_oConn</code>), as the classes of RingJava do</td></tr><tr><td>a function that follows a <code>class</code> in a file is not found</td><td>in Ring, a function after a class is a method of that class</td><td>write the plain functions before the first class of the file</td></tr><tr><td>the same text, different case: <code>"Abc" = "abc"</code> is false</td><td><code>=</code> compares texts exactly</td><td><code>lower(a) = lower(b)</code>; use <code>strcmp(a,b)</code> to order texts</td></tr></tbody></table></div>
+<h2 id="still-stuck">Still stuck?<a class="anchor" href="#still-stuck">#</a></h2>
+<ol><li>Run the tests: <code>powershell samples/UsingJava/tests/run.ps1</code> or <code>sh samples/UsingJava/tests/run.sh</code> (<a href="testing.html">Testing</a>). A test that fails shows what the installation cannot do.</li><li>Make the program smaller until the error stays; most problems are one line.</li><li><code>jDescribe("java.util.ArrayList")</code> lists the members of a class, and <code>jLastException()</code> gives the last Java exception as an object (its <code>printStackTrace()</code>).</li><li>Open an issue with the program, the message and the output of <code>jInfo()</code> and <code>jVersion()</code>: &lt;https://github.com/ringpackages/ringjava/issues&gt;</li></ol>
+<div class="pager"><a href="concepts.html"><small>Previous</small>Core concepts</a><a class="next" href="core-api.html"><small>Next</small>Core API</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

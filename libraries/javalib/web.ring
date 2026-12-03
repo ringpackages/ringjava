@@ -224,6 +224,7 @@ class JavaRequest
 	rq_aForm = []
 	rq_lFormRead = false
 
+	# A request that the server received: its HttpExchange
 	func init  rq_oNew
 		rq_oExchange = rq_oNew
 		rq_aQuery = jvWebPairs(queryString())
@@ -360,15 +361,19 @@ class JavaWebServer
 		aJavaWebServers[ws_nNumber][1] + [upper(cMethod),cPath,cHandler]
 		return self
 
+	# The Ring function cHandler answers the GET requests of the path cPath
 	func onGet  cPath, cHandler
 		return route("GET",cPath,cHandler)
 
+	# The Ring function cHandler answers the POST requests of the path cPath
 	func onPost  cPath, cHandler
 		return route("POST",cPath,cHandler)
 
+	# The Ring function cHandler answers the PUT requests of the path cPath
 	func onPut  cPath, cHandler
 		return route("PUT",cPath,cHandler)
 
+	# The Ring function cHandler answers the DELETE requests of the path cPath
 	func onDelete  cPath, cHandler
 		return route("DELETE",cPath,cHandler)
 

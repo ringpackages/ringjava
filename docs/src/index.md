@@ -24,6 +24,9 @@ oList.add("Java")
 | --- | --- |
 | [Getting started](getting-started.html) | install, the JDK, the first programs |
 | [Core concepts](concepts.html) | classes, objects, values, `using`, static members, fields |
+| [Quick introduction to Ring](ring-intro.html) | the language in five short programs, for people who do not write Ring yet |
+| [Troubleshooting](troubleshooting.html) | the messages that people meet most often, their causes and fixes |
+| [Function index](reference.html) | every function and method of the library, from its comment |
 | [Rules and limits](rules-and-limits.html) | what Ring cannot do and how RingJava works around it (read this once) |
 | [Core API](core-api.html) | the `j...` functions and the `JavaObject` methods |
 | [Queries](queries.html) | `jQuery`: filter, sort, group and total a list or a Java collection |

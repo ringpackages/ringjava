@@ -5,12 +5,28 @@
 #     ringdoc pdf                     the PDF
 #     ringdoc check                   links, files, outputs
 
+# The functions that start with jv are internal: {{functions:}} leaves them out
+aJavaHide = []
+aJavaFiles = dir("../libraries/javalib")
+for cJavaFile in aJavaFiles
+	if not cJavaFile[2] and right(cJavaFile[1],5) = ".ring"
+		aJavaLines = str2list(substr(read("../libraries/javalib/" + cJavaFile[1]),char(13),""))
+		for cJavaLine in aJavaLines
+			if left(cJavaLine,7) = "func jv"
+				cJavaWords = str2list(substr(trim(cJavaLine)," ",nl))
+				aJavaHide + cJavaWords[2]
+			ok
+		next
+	ok
+next
+
 aDocProject = [
 	:name = "RingJava",
 	:tagline = "for Ring",
 	:logo = "J",
 	:description = "Use Java classes and methods from Ring programs",
 	:footer = "RingJava - use Java classes and methods from Ring programs.",
+	:hide = aJavaHide,
 	:source = "src",
 	:output = "site",
 	:root = "..",
@@ -27,9 +43,12 @@ aDocProject = [
 	:pages = [
 		["index","Overview","Start"],
 		["getting-started","Getting started","Start"],
+		["ring-intro","Quick introduction to Ring","Start"],
 		["distribution","Installing and distributing","Start"],
 		["concepts","Core concepts","Start"],
+		["troubleshooting","Troubleshooting","Start"],
 		["core-api","Core API","Using Java"],
+		["reference","Function index","Using Java"],
 		["queries","Queries","Using Java"],
 		["callbacks-threads","Callbacks and threads","Using Java"],
 		["gui","Windows and events","Using Java"],

@@ -179,6 +179,7 @@ class JavaDatabase
 	func connection
 		return db_oConn
 
+	# The kind of database: h2, sqlite, postgres, mysql, hsqldb or generic
 	func dialect
 		return db_cDialect
 
@@ -203,6 +204,7 @@ class JavaDatabase
 		next
 		return aOut
 
+	# The value of an option of a column ("" when it has none)
 	func option  aColumn, cName
 		if len(aColumn) > 3
 			for aOption in aColumn[4]
@@ -213,6 +215,7 @@ class JavaDatabase
 		ok
 		return NULL
 
+	# The SQL type of a column of the model
 	func sqlType  aColumn
 		cType = lower(aColumn[2])
 		if cType = "int"
@@ -238,11 +241,13 @@ class JavaDatabase
 		ok
 		raise("Java Error: unknown column type: " + aColumn[2])
 
+	# Create the tables of the model that do not exist
 	func createTables
 		for aTable in db_aSchema
 			createTable(aTable)
 		next
 
+	# Create one table of the model if it does not exist
 	func createTable  aTable
 		cName = jvSqlName(aTable[1])
 		aKeys = keys(cName)
@@ -553,18 +558,23 @@ class JavaDatabase
 		ok
 		return jSqlValue(db_oConn,cSql,aResult[2])
 
+	# The number of rows that match the condition ([] = all rows)
 	func countWhere  cTable, aCondition
 		return aggregate(cTable,"count","",aCondition)
 
+	# The sum of a column for the rows that match the condition ([] = all rows)
 	func sum  cTable, cColumn, aCondition
 		return aggregate(cTable,"sum",cColumn,aCondition)
 
+	# The smallest value of a column for the rows that match the condition
 	func min  cTable, cColumn, aCondition
 		return aggregate(cTable,"min",cColumn,aCondition)
 
+	# The largest value of a column for the rows that match the condition
 	func max  cTable, cColumn, aCondition
 		return aggregate(cTable,"max",cColumn,aCondition)
 
+	# The average of a column for the rows that match the condition
 	func average  cTable, cColumn, aCondition
 		return aggregate(cTable,"avg",cColumn,aCondition)
 
@@ -590,6 +600,7 @@ class JavaDatabase
 
 	# ---- relations (a column with the option ["references","Parent"])
 
+	# The column of the child table that references the parent table
 	func referenceColumn  cChildTable, cParentTable
 		for aColumn in columns(cChildTable)
 			xReference = option(aColumn,"references")
@@ -619,10 +630,12 @@ class JavaDatabase
 	func begin
 		db_oConn.setAutoCommit(false)
 
+	# Make the changes of the transaction permanent
 	func commit
 		db_oConn.commit()
 		db_oConn.setAutoCommit(true)
 
+	# Drop the changes of the transaction
 	func rollback
 		db_oConn.rollback(NULL)
 		db_oConn.setAutoCommit(true)
@@ -637,5 +650,6 @@ class JavaDatabase
 		oRs.close()
 		return aOut
 
+	# Close the connection
 	func close
 		db_oConn.close()
