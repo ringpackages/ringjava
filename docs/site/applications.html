@@ -2719,8 +2719,25 @@ jMainLoop()
 	oJulian.<span class="f">setText</span>(<span class="s">""</span> + nJulian)
 	oInfo.<span class="f">setText</span>(<span class="s">"&lt;html&gt;&amp;nbsp;"</span> + oDate.<span class="f">getDayOfWeek</span>().<span class="f">toString</span>() + <span class="s">"&lt;br&gt;&amp;nbsp;Modified Julian day: "</span> + (nJulian - <span class="n">2400001</span>) + <span class="s">"&lt;br&gt;&amp;nbsp;Day of the year: "</span> + oDate.<span class="f">getDayOfYear</span>() + <span class="s">"&lt;/html&gt;"</span>)
 
+<span class="c"># a Julian day the spinners can show: digits only, from day 0 (year -4713) to the last day of year 9999</span>
+<span class="k">func</span> <span class="f">isJulianDay</span> cText
+	<span class="k">if</span> cText = <span class="s">""</span> <span class="k">or</span> len(cText) &gt; <span class="n">8</span>
+		<span class="k">return</span> <span class="k">false</span>
+	<span class="k">ok</span>
+	<span class="k">for</span> nPos = <span class="n">1</span> <span class="k">to</span> len(cText)
+		<span class="k">if</span> <span class="k">not</span> isdigit(cText[nPos])
+			<span class="k">return</span> <span class="k">false</span>
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	<span class="k">return</span> number(cText) &lt;= julianDay(<span class="n">9999</span>,<span class="n">12</span>,<span class="n">31</span>)
+
 <span class="k">func</span> <span class="f">fromJulian</span>
-	nJulian = floor(number(oJulian.<span class="f">getText</span>()))
+	cText = trim(oJulian.<span class="f">getText</span>())
+	<span class="k">if</span> <span class="k">not</span> isJulianDay(cText)
+		oInfo.<span class="f">setText</span>(<span class="s">" Enter a whole number from 0 to "</span> + julianDay(<span class="n">9999</span>,<span class="n">12</span>,<span class="n">31</span>))
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	nJulian = number(cText)
 	aDate = calendarDate(nJulian)
 	oYear.<span class="f">setValue</span>(aDate[<span class="n">1</span>])
 	oMonth.<span class="f">setValue</span>(aDate[<span class="n">2</span>])
@@ -2747,6 +2764,15 @@ jMainLoop()
 	oDay.<span class="f">setValue</span>(<span class="n">30</span>)
 	fromDate()
 	aChecks + [<span class="s">"a date that does not exist"</span>,trim(oInfo.<span class="f">getText</span>()),<span class="s">"This date does not exist"</span>]
+	<span class="k">for</span> cText <span class="k">in</span> [<span class="s">"abc"</span>,<span class="s">""</span>,<span class="s">"-5"</span>,<span class="s">"2451545.7"</span>,<span class="s">"99999999999"</span>,<span class="s">"1e30"</span>,<span class="s">"12 34"</span>]
+		oJulian.<span class="f">setText</span>(cText)
+		oToDate.<span class="f">doClick</span>()
+		aChecks + [<span class="s">"not a Julian day: "</span> + cText,left(trim(oInfo.<span class="f">getText</span>()),<span class="n">14</span>),<span class="s">"Enter a whole "</span>]
+	<span class="k">next</span>
+	aChecks + [<span class="s">"the date is not changed"</span>,floor(<span class="n">0</span> + oYear.<span class="f">getValue</span>()),<span class="n">2000</span>]
+	oJulian.<span class="f">setText</span>(<span class="s">"0"</span>)
+	oToDate.<span class="f">doClick</span>()
+	aChecks + [<span class="s">"day 0 is year -4713"</span>,floor(<span class="n">0</span> + oYear.<span class="f">getValue</span>()),-<span class="n">4713</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="lights-out"><div class="pic"><img src="img/shots/app-LightsOut.png" alt="Lights Out" loading="lazy"></div><div class="info"><h3>Lights Out</h3><p>Lights Out: press a cell to toggle it and its neighbours until all the lights are off.</p><div class="run"><code>cd samples/UsingJava/applications/LightsOut  then  ring LightsOut.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Lights Out: press a cell to toggle it and its neighbours until all the lights are off.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 

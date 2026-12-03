@@ -82,8 +82,25 @@ func fromDate
 	oJulian.setText("" + nJulian)
 	oInfo.setText("<html>&nbsp;" + oDate.getDayOfWeek().toString() + "<br>&nbsp;Modified Julian day: " + (nJulian - 2400001) + "<br>&nbsp;Day of the year: " + oDate.getDayOfYear() + "</html>")
 
+# a Julian day the spinners can show: digits only, from day 0 (year -4713) to the last day of year 9999
+func isJulianDay cText
+	if cText = "" or len(cText) > 8
+		return false
+	ok
+	for nPos = 1 to len(cText)
+		if not isdigit(cText[nPos])
+			return false
+		ok
+	next
+	return number(cText) <= julianDay(9999,12,31)
+
 func fromJulian
-	nJulian = floor(number(oJulian.getText()))
+	cText = trim(oJulian.getText())
+	if not isJulianDay(cText)
+		oInfo.setText(" Enter a whole number from 0 to " + julianDay(9999,12,31))
+		return
+	ok
+	nJulian = number(cText)
 	aDate = calendarDate(nJulian)
 	oYear.setValue(aDate[1])
 	oMonth.setValue(aDate[2])
@@ -110,4 +127,13 @@ func selfTest
 	oDay.setValue(30)
 	fromDate()
 	aChecks + ["a date that does not exist",trim(oInfo.getText()),"This date does not exist"]
+	for cText in ["abc","","-5","2451545.7","99999999999","1e30","12 34"]
+		oJulian.setText(cText)
+		oToDate.doClick()
+		aChecks + ["not a Julian day: " + cText,left(trim(oInfo.getText()),14),"Enter a whole "]
+	next
+	aChecks + ["the date is not changed",floor(0 + oYear.getValue()),2000]
+	oJulian.setText("0")
+	oToDate.doClick()
+	aChecks + ["day 0 is year -4713",floor(0 + oYear.getValue()),-4713]
 	return aChecks
