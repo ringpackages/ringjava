@@ -205,7 +205,7 @@ func jvWebMatch  j_cPattern, j_cPath
 	return j_aFound
 
 # The request of the JDK on the Ring thread: find the route of the server, run the handler, send the answer.
-# The state of the servers is in the list aJavaWebServers ([routes, the handler for what no route has, the number of requests, the server of the JDK, the callback])
+# The state of the servers is in the list aJavaWebServers ([routes, the handler for what no route has, the number of requests, the server of the JDK, the callback, show the errors])
 # and not in the objects, because Ring copies an object when it is put in a list.
 func jvWebHandle  j_nServer, j_oExchange
 	aJavaWebServers[j_nServer][3] = aJavaWebServers[j_nServer][3] + 1
@@ -231,7 +231,12 @@ func jvWebHandle  j_nServer, j_oExchange
 		try
 			j_xResponse = call j_cFound(j_oRequest)
 		catch
-			j_xResponse = [500,"text/plain","Error: " + cCatchError]
+			# the error goes to the console of the server; the client gets the text of it only when showErrors(true) was called (file names and lines are not for the client)
+			? "[RingJava] error in the handler " + j_cFound + " for " + j_cMethod + " " + j_cPath + ": " + cCatchError
+			j_xResponse = [500,"text/plain","Internal Server Error"]
+			if aJavaWebServers[j_nServer][6]
+				j_xResponse = [500,"text/plain","Error: " + cCatchError]
+			ok
 		done
 	ok
 	try
@@ -374,7 +379,7 @@ class JavaWebServer
 		j_oAddress = jNew("java.net.InetSocketAddress",[j_cHost,j_nPort])
 		j_oServer = jStatic("com.sun.net.httpserver.HttpServer","create",[j_oAddress,0])
 		j_oCallback = jCallback("jvWebDispatch(" + (len(aJavaWebServers) + 1) + ")")
-		aJavaWebServers + [[],"",0,j_oServer,j_oCallback]
+		aJavaWebServers + [[],"",0,j_oServer,j_oCallback,false]
 		ws_nNumber = len(aJavaWebServers)
 		# a pool of threads: a handler that waits for the Ring program (or makes a request of its own) must not stop the server from reading the next request
 		j_oServer.setExecutor(jStatic("java.util.concurrent.Executors","newCachedThreadPool",[]))
@@ -410,6 +415,11 @@ class JavaWebServer
 	# The Ring function cHandler answers the DELETE requests of the path cPath
 	func onDelete  cPath, cHandler
 		return route("DELETE",cPath,cHandler)
+
+	# Send the text of the error of a handler to the client in the answer 500 (true; the default is false: the answer says only "Internal Server Error" and the text is printed by the server)
+	func showErrors  lShow
+		aJavaWebServers[ws_nNumber][6] = lShow
+		return self
 
 	# the Ring function cHandler answers the requests that no route has
 	func notFound  cHandler

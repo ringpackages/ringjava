@@ -62,6 +62,18 @@ final class Sql {
 		}
 	}
 
+	/** run an INSERT and give the key that the database made (the first generated column), or an empty text when there is none */
+	static Object insert(Connection c, String sql, List<Object> params) throws Exception {
+		try (PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+			bind(ps, params);
+			ps.executeUpdate();
+			try (ResultSet rs = ps.getGeneratedKeys()) {
+				if (rs != null && rs.next()) return value(rs.getObject(1));
+			}
+		}
+		return "";
+	}
+
 	/** the rows: a list of rows, a row is a list of [name, value] */
 	static Object query(Connection c, String sql, List<Object> params) throws Exception {
 		List<Object> rows = new ArrayList<>();

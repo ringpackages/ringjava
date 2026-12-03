@@ -1270,6 +1270,7 @@ public final class Bridge {
 			case "generate": return generateRing(s(a.get(0)), strings(a.get(1)), strings(a.get(2)), strings(a.get(3)));
 			case "sqlconnect": return new ObjectResult(Sql.connect(s(a.get(0)), a.size() > 1 ? s(a.get(1)) : null, a.size() > 2 ? s(a.get(2)) : null, loader));
 			case "sqlexec": return Sql.exec((java.sql.Connection) target(a.get(0)), s(a.get(1)), a.size() > 2 ? rest(a, 2) : new ArrayList<>());
+			case "sqlinsert": return Sql.insert((java.sql.Connection) target(a.get(0)), s(a.get(1)), a.size() > 2 ? rest(a, 2) : new ArrayList<>());
 			case "sqlquery": return Sql.query((java.sql.Connection) target(a.get(0)), s(a.get(1)), a.size() > 2 ? rest(a, 2) : new ArrayList<>());
 			case "sqlscript": return Sql.script((java.sql.Connection) target(a.get(0)), s(a.get(1)));
 			case "names": return ParamNames.load(s(a.get(0)));

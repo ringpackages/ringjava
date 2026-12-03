@@ -69,6 +69,15 @@ func runModel cUrl, cKind
 	jtCheck(cName + "query: startswith",len(oBase.query("Customers",[["where",["Name","startswith","B"]]])),1)
 	jtCheck(cName + "query: contains",len(oBase.query("Customers",[["where",["Name","contains","ob"]]])),1)
 	jtCheck(cName + "query: contains takes % literally",len(oBase.query("Customers",[["where",["Name","contains","%"]]])),0)
+	# the key that the database made comes from the statement itself (JDBC generated keys, not max(key)): every insert gives its own key, also after a delete
+	nFirst = oBase.insert("Customers",[["Name","K1"],["Age",1],["City","X"],["Score",1.5]])
+	nSecond = oBase.insert("Customers",[["Name","K2"],["Age",2],["City","X"],["Score",1.5]])
+	jtCheck(cName + "the key of an insert is the one of its row",[jDbValue(oBase.byKey("Customers",nFirst),"Name"),jDbValue(oBase.byKey("Customers",nSecond),"Name")],["K1","K2"])
+	oBase.remove("Customers",nSecond)
+	nThird = oBase.insert("Customers",[["Name","K3"],["Age",3],["City","X"],["Score",1.5]])
+	jtCheck(cName + "the key of an insert after a delete is the one of its row",jDbValue(oBase.byKey("Customers",nThird),"Name"),"K3")
+	oBase.remove("Customers",nThird)
+	oBase.remove("Customers",nFirst)
 	jtCheck(cName + "query: contains takes ! literally",len(oBase.query("Customers",[["where",["Name","contains","!"]]])),0)
 	jtCheck(cName + "query: contains takes a backslash literally",len(oBase.query("Customers",[["where",["Name","startswith",char(92)]]])),0)
 	for aBad in [["take","1 or 1=1"],["skip","2; drop table Customers"],["take",1.5],["skip",-1]]

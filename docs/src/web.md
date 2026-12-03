@@ -24,7 +24,7 @@ func echoApi oRequest
 	return [201,"text/plain","you sent: " + oRequest.body()]
 ```
 
-A **handler** is a Ring function that gets a `JavaRequest`. It returns a text (status 200, `text/html`), `[status, contentType, text]` or `jWebJson(value)`. An error in a handler is an answer with status 500; a path without a route is a 404, or the answer of the `notFound("handler")` function.
+A **handler** is a Ring function that gets a `JavaRequest`. It returns a text (status 200, `text/html`), `[status, contentType, text]` or `jWebJson(value)`. An error in a handler is an answer with status 500 (the body is `Internal Server Error`; the error itself is printed on the console of the server, and `showErrors(true)` puts its text in the body, for development); a path without a route is a 404, or the answer of the `notFound("handler")` function.
 
 ## The server
 
@@ -34,6 +34,7 @@ A **handler** is a Ring function that gets a `JavaRequest`. It returns a text (s
 | `url()`, `requests()` | the real address (`http://127.0.0.1:50321`); the number of requests that were handled |
 | `onGet(path, handler)`, `onPost`, `onPut`, `onDelete`, `route(method, path, handler)` | the routes; a part `:name` of the path takes any text (`/user/:id`) |
 | `notFound(handler)` | the handler of the paths that no route has |
+| `showErrors(show)` | `true`: the answer of a failed handler carries the error text (default `false`) |
 | `run()`, `stop()` | serve until `stop()` (call it from a handler) |
 | `serveOne(ms)` | handle the requests that wait, for up to `ms` milliseconds (for your own loop, for example next to a window) |
 | `close()` | shut the server down |

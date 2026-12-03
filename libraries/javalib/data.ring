@@ -370,21 +370,27 @@ class JavaDatabase
 			ok
 		next
 		if cNames = ""
-			jSqlExec(db_oConn,"insert into " + cTable + " default values",[])
+			cInsert = "insert into " + cTable + " default values"
 		else
-			jSqlExec(db_oConn,"insert into " + cTable + " (" + cNames + ") values (" + cMarks + ")",aParams)
+			cInsert = "insert into " + cTable + " (" + cNames + ") values (" + cMarks + ")"
 		ok
 		db_nStatements++
 		if len(aKeys) = 1 and xKey = ""
+			# the key that the database made: SQLite, MySQL and PostgreSQL say it for the connection; for the others the statement gives it back (the generated keys of JDBC),
+			# not the largest key of the table, which is wrong when another connection inserts at the same time
 			if db_cDialect = "sqlite"
+				jSqlExec(db_oConn,cInsert,aParams)
 				return jSqlValue(db_oConn,"select last_insert_rowid()",[])
 			but db_cDialect = "mysql"
+				jSqlExec(db_oConn,cInsert,aParams)
 				return jSqlValue(db_oConn,"select last_insert_id()",[])
 			but db_cDialect = "postgres"
+				jSqlExec(db_oConn,cInsert,aParams)
 				return jSqlValue(db_oConn,"select lastval()",[])
 			ok
-			return jSqlValue(db_oConn,"select max(" + jvSqlName(aKeys[1]) + ") from " + cTable,[])
+			return java_do("sqlinsert",jvJoin([db_oConn.nHandle,cInsert],aParams))
 		ok
+		jSqlExec(db_oConn,cInsert,aParams)
 		if len(aKeys) > 1
 			xKey = []
 			for cKey in aKeys
