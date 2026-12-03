@@ -2,9 +2,7 @@
 title: How it works
 ---
 
-```
-Ring program  ->  javalib (Ring)  ->  ring_java.dll (C)  --JNI-->  ringjava.Bridge (Java)  ->  your Java classes
-```
+![RingJava architecture: your Ring program, javalib (Ring), ring_java (C), JNI, ringjava.jar (Java), the Java class library](img/architecture.svg "The layers of RingJava")
 
 **The C extension** (`extensions/ringjava/ring_java.c`) loads the JVM library of the JDK at run time (`LoadLibrary` / `dlopen` of `jvm.dll` / `libjvm.so`, so one
 build works with any JDK 17+), starts it with `JNI_CreateJavaVM` (options: the bridge jar on the class path, `-Xrs`, UTF-8 text), binds `ringjava.Bridge.invoke(byte[])`

@@ -40,7 +40,7 @@ func byLength aArgs
 
 ## Architecture
 
-<p align="center"><img src="docs/architecture.svg" alt="RingJava architecture: your Ring program, javalib (Ring code), ring_java (C, JNI), ringjava.jar (Java), the Java class library" width="860"></p>
+<p align="center"><img src="docs/site/img/architecture.svg" alt="RingJava architecture: your Ring program, javalib (Ring code), ring_java (C, JNI), ringjava.jar (Java), the Java class library" width="860"></p>
 
 ## What is in the package
 
