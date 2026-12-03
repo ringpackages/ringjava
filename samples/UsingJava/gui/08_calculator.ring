@@ -1,5 +1,5 @@
 # A calculator: a grid of buttons that share one listener; the event tells which button was pressed
-load "../../../bin/load/java.ring"
+load "java.ring"
 using {
 	"javax.swing"
 	"java.awt"

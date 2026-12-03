@@ -1,5 +1,5 @@
 # A table (JTable) with a model made from Ring data, and a button that sorts by a column
-load "../../../bin/load/java.ring"
+load "java.ring"
 using {
 	"javax.swing"
 	"javax.swing.table"

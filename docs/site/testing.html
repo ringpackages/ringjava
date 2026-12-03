@@ -56,6 +56,8 @@ sh samples/UsingJava/tests/run.sh [path/to/ring]</code></pre></div>
 <div class="tablewrap"><table><thead><tr><th><code>t14_statics</code></th><th>the global objects <code>System</code>, <code>Math</code>, <code>Integer</code>, <code>String</code> ... and the lazy start of the JVM</th></tr></thead><tbody></tbody></table></div>
 <p>The windows of the samples are checked by <code>samples/UsingJava/gui/run_all.ps1</code> (needs a display; each window closes by itself).</p>
 <p>The generator is checked by <code>tools/javatools/checkgenerated.ring</code>, which loads every generated package.</p>
+<h2 id="samples-and-tests">Samples and tests<a class="anchor" href="#samples-and-tests">#</a></h2>
+<p>The samples (<code>introduction</code>, <code>gui</code>, <code>ecosystem</code>) start with <code>load "java.ring"</code>: the package must be installed in the Ring folder. The tests load <code>libraries/javalib</code> of the clone by a relative path (<code>testlib.ring</code>), so they also run before the package is installed. <code>ringdoc shoot</code> and <code>ringdoc build --refresh</code> run the samples, so they need the installed package too.</p>
 <h2 id="the-manual-and-its-screenshots">The manual and its screenshots<a class="anchor" href="#the-manual-and-its-screenshots">#</a></h2>
 <p>The manual is made with ringdoc (<code>cd docs</code>):</p>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ringdoc shoot          the screenshots: every window of the galleries, and the windows in a later state (docs/tools/shots.ring)

@@ -1,5 +1,5 @@
 # SQLite in a file, with the sqlite-jdbc driver from Maven Central (it carries the native SQLite library inside its jar)
-load "../../../bin/load/java.ring"
+load "java.ring"
 
 jMaven("org.xerial:sqlite-jdbc:3.45.1.0")
 cFile = currentdir() + "/demo.db"

@@ -1,5 +1,5 @@
 # A form: text fields, a combo box, a check box, and message boxes
-load "../../../bin/load/java.ring"
+load "java.ring"
 using {
 	"javax.swing"
 	"java.awt"

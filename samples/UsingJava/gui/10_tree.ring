@@ -1,5 +1,5 @@
 # A tree (JTree): the folders of a path, loaded when a node is expanded
-load "../../../bin/load/java.ring"
+load "java.ring"
 using {
 	"javax.swing"
 	"javax.swing.tree"

@@ -1,5 +1,5 @@
 # A text editor: a menu bar, a text area, and the file chooser. File > Open / Save use Java's file dialogs.
-load "../../../bin/load/java.ring"
+load "java.ring"
 using {
 	"javax.swing"
 	"java.awt"

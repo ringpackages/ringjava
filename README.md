@@ -76,6 +76,11 @@ the Java runtime of its own and `ring2exe -java`).
 See [Building.md](Building.md) for the steps to build the extension and to regenerate the classes, and
 [docs/src/getting-started.md](docs/src/getting-started.md) for a first program.
 
+## Samples
+
+Every sample starts with `load "java.ring"`, so the package must be installed in the Ring folder (`ringpm install ringjava from ringpackages`, or extract
+`extensions/ringjava.zip` into it as `setup.ring` does). The tests in `samples/UsingJava/tests` load the library of the clone by a relative path, so they run without installing.
+
 ## Tests
 
 ```

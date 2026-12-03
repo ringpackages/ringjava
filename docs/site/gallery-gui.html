@@ -51,7 +51,7 @@
 <h1>Swing samples</h1><p class="lead">Ten windows, each with a screenshot made by the program itself, its source and the command that runs it.</p>
 <p>Run one with <code>ring 01_hello_window.ring</code> from <code>samples/UsingJava/gui</code>. The windows close by themselves when the variable <code>RINGJAVA_AUTOCLOSE</code> is set to a number of milliseconds. Click <strong>Source code</strong> on a card to read the program.</p>
 <div class="gallery"><div class="item" id="hello-window"><div class="pic"><img src="img/shots/gui-01_hello_window.png" alt="Hello window" loading="lazy"></div><div class="info"><h3>Hello window</h3><p>A window with a label and a button (Swing). The button's listener is a Ring function.</p><div class="run"><code>ring samples/UsingJava/gui/01_hello_window.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A window with a label and a button (Swing). The button's listener is a Ring function.</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 using {
 	<span class="s">"javax.swing"</span>
 	<span class="s">"java.awt"</span>
@@ -80,7 +80,7 @@ jMainLoop()
 <span class="k">func</span> <span class="f">onClick</span> aArgs
 	nClicks++
 	oLabel.<span class="f">setText</span>(<span class="s">"Clicked "</span> + nClicks + <span class="s">" time(s)"</span>)</code></pre></div></details></div></div><div class="item" id="form"><div class="pic"><img src="img/shots/gui-02_form.png" alt="Form" loading="lazy"></div><div class="info"><h3>Form</h3><p>A form: text fields, a combo box, a check box, and message boxes</p><div class="run"><code>ring samples/UsingJava/gui/02_form.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A form: text fields, a combo box, a check box, and message boxes</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 using {
 	<span class="s">"javax.swing"</span>
 	<span class="s">"java.awt"</span>
@@ -135,7 +135,7 @@ jMainLoop()
 	<span class="k">ok</span>
 	? <span class="s">"Saved: "</span> + cName + <span class="s">", "</span> + oEmail.<span class="f">getText</span>(<span class="k">NULL</span>) + <span class="s">", "</span> + oCountry.<span class="f">getSelectedItem</span>() + <span class="s">", news: "</span> + cNews
 	jMessage(<span class="s">"Saved "</span> + cName,<span class="s">"Registration"</span>)</code></pre></div></details></div></div><div class="item" id="todo-list"><div class="pic"><img src="img/shots/gui-03_todo_list.png" alt="Todo list" loading="lazy"></div><div class="info"><h3>Todo list</h3><p>A to-do list: a JList with a model, add/remove buttons, and Enter in the text field</p><div class="run"><code>ring samples/UsingJava/gui/03_todo_list.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A to-do list: a JList with a model, add/remove buttons, and Enter in the text field</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 using {
 	<span class="s">"javax.swing"</span>
 	<span class="s">"java.awt"</span>
@@ -198,7 +198,7 @@ jMainLoop()
 
 <span class="k">func</span> <span class="f">refresh</span>
 	oCount.<span class="f">setText</span>(string(oModel.<span class="f">getSize</span>()) + <span class="s">" items"</span>)</code></pre></div></details></div></div><div class="item" id="table"><div class="pic"><img src="img/shots/gui-04_table.png" alt="Table" loading="lazy"></div><div class="info"><h3>Table</h3><p>A table (JTable) with a model made from Ring data, and a button that sorts by a column</p><div class="run"><code>ring samples/UsingJava/gui/04_table.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A table (JTable) with a model made from Ring data, and a button that sorts by a column</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 using {
 	<span class="s">"javax.swing"</span>
 	<span class="s">"javax.swing.table"</span>
@@ -238,7 +238,7 @@ jMainLoop()
 	<span class="k">if</span> nRow &gt;= <span class="n">0</span>
 		oStatus.<span class="f">setText</span>(<span class="s">"Selected: "</span> + oTable.<span class="f">getValueAt</span>(nRow,<span class="n">0</span>) + <span class="s">" ("</span> + oTable.<span class="f">getValueAt</span>(nRow,<span class="n">2</span>) + <span class="s">")"</span>)
 	<span class="k">ok</span></code></pre></div></details></div></div><div class="item" id="clock"><div class="pic"><img src="img/shots/gui-05_clock.png" alt="Clock" loading="lazy"></div><div class="info"><h3>Clock</h3><p>A clock: a Swing timer calls a Ring function every second</p><div class="run"><code>ring samples/UsingJava/gui/05_clock.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A clock: a Swing timer calls a Ring function every second</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 using {
 	<span class="s">"javax.swing"</span>
 	<span class="s">"java.awt"</span>
@@ -267,7 +267,7 @@ oTimer.<span class="f">stop</span>()
 
 <span class="k">func</span> <span class="f">tick</span> aArgs
 	oLabel.<span class="f">setText</span>(jStatic(<span class="s">"java.time.LocalTime"</span>,<span class="s">"now"</span>,[]).<span class="f">format</span>(oFormat))</code></pre></div></details></div></div><div class="item" id="drawing"><div class="pic"><img src="img/shots/gui-06_drawing.png" alt="Drawing" loading="lazy"></div><div class="info"><h3>Drawing</h3><p>Drawing with Java2D into an image and showing it in a label</p><div class="run"><code>ring samples/UsingJava/gui/06_drawing.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Drawing with Java2D into an image and showing it in a label</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 using {
 	<span class="s">"javax.swing"</span>
 	<span class="s">"java.awt"</span>
@@ -299,7 +299,7 @@ oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
 
 jAutoClose()
 jMainLoop()</code></pre></div></details></div></div><div class="item" id="dialogs"><div class="pic"><img src="img/shots/gui-07_dialogs.png" alt="Dialogs" loading="lazy"></div><div class="info"><h3>Dialogs</h3><p>Dialogs: a message box, a question and an input box. They are modal: the Ring program waits in them, and its timers and events still run.</p><div class="run"><code>ring samples/UsingJava/gui/07_dialogs.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Dialogs: a message box, a question and an input box. They are modal: the Ring program waits in them, and its timers and events still run.</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 using { <span class="s">"javax.swing"</span> }
 
 <span class="c"># a timer closes the dialogs by itself when RINGJAVA_AUTOCLOSE is set (the automatic run of the samples)</span>
@@ -328,7 +328,7 @@ cName = jInput(<span class="s">"What is your name?"</span>,<span class="s">"Inpu
 			oWindow.<span class="f">dispose</span>()
 		<span class="k">ok</span>
 	<span class="k">next</span></code></pre></div></details></div></div><div class="item" id="calculator"><div class="pic"><img src="img/shots/gui-08_calculator.png" alt="Calculator" loading="lazy"></div><div class="info"><h3>Calculator</h3><p>A calculator: a grid of buttons that share one listener; the event tells which button was pressed</p><div class="run"><code>ring samples/UsingJava/gui/08_calculator.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A calculator: a grid of buttons that share one listener; the event tells which button was pressed</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 using {
 	<span class="s">"javax.swing"</span>
 	<span class="s">"java.awt"</span>
@@ -412,7 +412,7 @@ jMainLoop()
 
 <span class="k">func</span> <span class="f">show</span> cText
 	oDisplay.<span class="f">setText</span>(cText)</code></pre></div></details></div></div><div class="item" id="editor"><div class="pic"><img src="img/shots/gui-09_editor.png" alt="Editor" loading="lazy"></div><div class="info"><h3>Editor</h3><p>A text editor: a menu bar, a text area, and the file chooser. File &gt; Open / Save use Java's file dialogs.</p><div class="run"><code>ring samples/UsingJava/gui/09_editor.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A text editor: a menu bar, a text area, and the file chooser. File &gt; Open / Save use Java's file dialogs.</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 using {
 	<span class="s">"javax.swing"</span>
 	<span class="s">"java.awt"</span>
@@ -487,7 +487,7 @@ jMainLoop()
 
 <span class="k">func</span> <span class="f">onExit</span> aArgs
 	oFrame.<span class="f">dispose</span>()</code></pre></div></details></div></div><div class="item" id="tree"><div class="pic"><img src="img/shots/gui-10_tree.png" alt="Tree" loading="lazy"></div><div class="info"><h3>Tree</h3><p>A tree (JTree): the folders of a path, loaded when a node is expanded</p><div class="run"><code>ring samples/UsingJava/gui/10_tree.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A tree (JTree): the folders of a path, loaded when a node is expanded</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 using {
 	<span class="s">"javax.swing"</span>
 	<span class="s">"javax.swing.tree"</span>

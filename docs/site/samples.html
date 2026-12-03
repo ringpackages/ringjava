@@ -53,7 +53,7 @@
 <h2 id="a-first-program-a-static-method-an-object-a-constant">A first program: a static method, an object, a constant<a class="anchor" href="#a-first-program-a-static-method-an-object-a-constant">#</a></h2>
 <p><code>samples/UsingJava/introduction/01_hello.ring</code></p>
 <details class="src"><summary>samples/UsingJava/introduction/01_hello.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/introduction/01_hello.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Hello from Java: a static method, an object and a field</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
 	<span class="s">"java.lang"</span>
@@ -80,7 +80,7 @@ printed by Java's System.out</code></pre></div>
 <h2 id="strings-and-text">Strings and text<a class="anchor" href="#strings-and-text">#</a></h2>
 <p><code>samples/UsingJava/introduction/02_strings.ring</code></p>
 <details class="src"><summary>samples/UsingJava/introduction/02_strings.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/introduction/02_strings.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The String and StringBuilder classes of Java</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
 	<span class="s">"java.lang"</span>
@@ -121,7 +121,7 @@ Ring has 4 letters
 <h2 id="collections">Collections<a class="anchor" href="#collections">#</a></h2>
 <p><code>samples/UsingJava/introduction/03_collections.ring</code></p>
 <details class="src"><summary>samples/UsingJava/introduction/03_collections.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/introduction/03_collections.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Lists, maps and sets of java.util</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
 	<span class="s">"java.lang"</span>
@@ -171,7 +171,7 @@ y</code></pre></div>
 <h2 id="dates-and-times">Dates and times<a class="anchor" href="#dates-and-times">#</a></h2>
 <p><code>samples/UsingJava/introduction/04_time.ring</code></p>
 <details class="src"><summary>samples/UsingJava/introduction/04_time.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/introduction/04_time.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Dates and times: java.time</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
 	<span class="s">"java.time"</span>
@@ -206,7 +206,7 @@ Thursday, 29 February 2024
 <h2 id="files">Files<a class="anchor" href="#files">#</a></h2>
 <p><code>samples/UsingJava/introduction/05_files.ring</code></p>
 <details class="src"><summary>samples/UsingJava/introduction/05_files.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/introduction/05_files.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Files and paths with java.nio.file and java.io</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
 	<span class="s">"java.lang"</span>
@@ -248,7 +248,7 @@ written with a PrintWriter
 <h2 id="ring-functions-that-java-calls">Ring functions that Java calls<a class="anchor" href="#ring-functions-that-java-calls">#</a></h2>
 <p><code>samples/UsingJava/introduction/06_callbacks.ring</code></p>
 <details class="src"><summary>samples/UsingJava/introduction/06_callbacks.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/introduction/06_callbacks.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Ring code that Java runs: a Comparator, a Predicate and a Function written as Ring functions</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
 	<span class="s">"java.util"</span>
@@ -288,7 +288,7 @@ oSquares = (<span class="k">new</span> <span class="t">Arrays</span>).<span clas
 <h2 id="threads">Threads<a class="anchor" href="#threads">#</a></h2>
 <p><code>samples/UsingJava/introduction/07_threads.ring</code></p>
 <details class="src"><summary>samples/UsingJava/introduction/07_threads.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/introduction/07_threads.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Threads: Java threads call Ring callbacks while the program waits in jJoin(), jSleep() or jPump()</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
 	<span class="s">"java.lang"</span>
@@ -330,7 +330,7 @@ future = 42</code></pre></div>
 <h2 id="the-dynamic-api">The dynamic API<a class="anchor" href="#the-dynamic-api">#</a></h2>
 <p><code>samples/UsingJava/introduction/08_dynamic.ring</code></p>
 <details class="src"><summary>samples/UsingJava/introduction/08_dynamic.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/introduction/08_dynamic.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The dynamic API: no generated classes and no using { } needed</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 
 oList = jNew(<span class="s">"java.util.ArrayList"</span>,[])
 oList.<span class="f">callMethod</span>(<span class="s">"add"</span>,[<span class="s">"Ring"</span>])
@@ -374,7 +374,7 @@ c
 <h2 id="a-database-with-h2">A database with H2<a class="anchor" href="#a-database-with-h2">#</a></h2>
 <p><code>samples/UsingJava/ecosystem/01_h2_database.ring</code></p>
 <details class="src"><summary>samples/UsingJava/ecosystem/01_h2_database.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/ecosystem/01_h2_database.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A database from Ring: the H2 database (a jar from Maven Central) through JDBC. The first run downloads the jar (about 2.5 MB) to ~/.ringjava/maven.</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 
 jMaven(<span class="s">"com.h2database:h2:2.2.224"</span>)
 oDb = jSqlConnect(<span class="s">"jdbc:h2:mem:demo"</span>)
@@ -403,7 +403,7 @@ rows: 3</code></pre></div>
 <h2 id="json-with-jackson">JSON with Jackson<a class="anchor" href="#json-with-jackson">#</a></h2>
 <p><code>samples/UsingJava/ecosystem/02_json_jackson.ring</code></p>
 <details class="src"><summary>samples/UsingJava/ecosystem/02_json_jackson.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/ecosystem/02_json_jackson.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># JSON with Jackson. jackson-databind and its dependencies (core, annotations) come from Maven Central: jMavenClasses finds them all and makes the Ring classes.</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 
 jMavenClasses(<span class="s">"com.fasterxml.jackson.core:jackson-databind:2.17.0"</span>,[<span class="s">"com.fasterxml.jackson.databind"</span>])
 using {
@@ -433,7 +433,7 @@ tag: java
 <h2 id="commons-lang3-and-jsoup">commons-lang3 and jsoup<a class="anchor" href="#commons-lang3-and-jsoup">#</a></h2>
 <p><code>samples/UsingJava/ecosystem/03_commons_and_jsoup.ring</code></p>
 <details class="src"><summary>samples/UsingJava/ecosystem/03_commons_and_jsoup.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/ecosystem/03_commons_and_jsoup.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Two libraries from Maven Central: Apache Commons Lang (used through the dynamic API) and jsoup, HTML parsing (with its Ring classes)</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 
 jMaven(<span class="s">"org.apache.commons:commons-lang3:3.14.0"</span>)
 cStringUtils = <span class="s">"org.apache.commons.lang3.StringUtils"</span>
@@ -460,7 +460,7 @@ Two -&gt; /two</code></pre></div>
 <h2 id="ring-classes-of-a-jar">Ring classes of a jar<a class="anchor" href="#ring-classes-of-a-jar">#</a></h2>
 <p><code>samples/UsingJava/ecosystem/04_generated_classes.ring</code></p>
 <details class="src"><summary>samples/UsingJava/ecosystem/04_generated_classes.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/ecosystem/04_generated_classes.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The Ring classes of a Maven package: jMavenClasses makes them once (they are kept in the cache) and loads them, so the classes are used with new</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 
 jMavenClasses(<span class="s">"org.apache.commons:commons-lang3:3.14.0"</span>,[<span class="s">"org.apache.commons.lang3"</span>])
 using { <span class="s">"org.apache.commons.lang3"</span> }
@@ -475,7 +475,7 @@ RingJava let...</code></pre></div>
 <h2 id="a-sqlite-file">A SQLite file<a class="anchor" href="#a-sqlite-file">#</a></h2>
 <p><code>samples/UsingJava/ecosystem/06_sqlite_file.ring</code></p>
 <details class="src"><summary>samples/UsingJava/ecosystem/06_sqlite_file.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/ecosystem/06_sqlite_file.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># SQLite in a file, with the sqlite-jdbc driver from Maven Central (it carries the native SQLite library inside its jar)</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 
 jMaven(<span class="s">"org.xerial:sqlite-jdbc:3.45.1.0"</span>)
 cFile = currentdir() + <span class="s">"/demo.db"</span>

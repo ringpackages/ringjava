@@ -1,5 +1,5 @@
 # A database from Ring: the H2 database (a jar from Maven Central) through JDBC. The first run downloads the jar (about 2.5 MB) to ~/.ringjava/maven.
-load "../../../bin/load/java.ring"
+load "java.ring"
 
 jMaven("com.h2database:h2:2.2.224")
 oDb = jSqlConnect("jdbc:h2:mem:demo")

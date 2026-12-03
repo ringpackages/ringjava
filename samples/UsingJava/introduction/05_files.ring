@@ -1,5 +1,5 @@
 # Files and paths with java.nio.file and java.io
-load "../../../bin/load/java.ring"
+load "java.ring"
 
 using {
 	"java.lang"

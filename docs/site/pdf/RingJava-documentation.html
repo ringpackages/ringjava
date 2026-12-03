@@ -319,7 +319,7 @@ jMainLoop()                                    <span class="c"># runs the events
 <h2 id="p-samples-a-first-program-a-static-method-an-object-a-constant">A first program: a static method, an object, a constant<a class="anchor" href="#p-samples-a-first-program-a-static-method-an-object-a-constant">#</a></h2>
 <p><code>samples/UsingJava/introduction/01_hello.ring</code></p>
 <details open class="src"><summary>samples/UsingJava/introduction/01_hello.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/introduction/01_hello.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Hello from Java: a static method, an object and a field</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
 	<span class="s">"java.lang"</span>
@@ -346,7 +346,7 @@ printed by Java's System.out</code></pre></div>
 <h2 id="p-samples-strings-and-text">Strings and text<a class="anchor" href="#p-samples-strings-and-text">#</a></h2>
 <p><code>samples/UsingJava/introduction/02_strings.ring</code></p>
 <details open class="src"><summary>samples/UsingJava/introduction/02_strings.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/introduction/02_strings.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The String and StringBuilder classes of Java</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
 	<span class="s">"java.lang"</span>
@@ -387,7 +387,7 @@ Ring has 4 letters
 <h2 id="p-samples-collections">Collections<a class="anchor" href="#p-samples-collections">#</a></h2>
 <p><code>samples/UsingJava/introduction/03_collections.ring</code></p>
 <details open class="src"><summary>samples/UsingJava/introduction/03_collections.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/introduction/03_collections.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Lists, maps and sets of java.util</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
 	<span class="s">"java.lang"</span>
@@ -437,7 +437,7 @@ y</code></pre></div>
 <h2 id="p-samples-dates-and-times">Dates and times<a class="anchor" href="#p-samples-dates-and-times">#</a></h2>
 <p><code>samples/UsingJava/introduction/04_time.ring</code></p>
 <details open class="src"><summary>samples/UsingJava/introduction/04_time.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/introduction/04_time.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Dates and times: java.time</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
 	<span class="s">"java.time"</span>
@@ -472,7 +472,7 @@ Thursday, 29 February 2024
 <h2 id="p-samples-files">Files<a class="anchor" href="#p-samples-files">#</a></h2>
 <p><code>samples/UsingJava/introduction/05_files.ring</code></p>
 <details open class="src"><summary>samples/UsingJava/introduction/05_files.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/introduction/05_files.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Files and paths with java.nio.file and java.io</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
 	<span class="s">"java.lang"</span>
@@ -514,7 +514,7 @@ written with a PrintWriter
 <h2 id="p-samples-ring-functions-that-java-calls">Ring functions that Java calls<a class="anchor" href="#p-samples-ring-functions-that-java-calls">#</a></h2>
 <p><code>samples/UsingJava/introduction/06_callbacks.ring</code></p>
 <details open class="src"><summary>samples/UsingJava/introduction/06_callbacks.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/introduction/06_callbacks.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Ring code that Java runs: a Comparator, a Predicate and a Function written as Ring functions</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
 	<span class="s">"java.util"</span>
@@ -554,7 +554,7 @@ oSquares = (<span class="k">new</span> <span class="t">Arrays</span>).<span clas
 <h2 id="p-samples-threads">Threads<a class="anchor" href="#p-samples-threads">#</a></h2>
 <p><code>samples/UsingJava/introduction/07_threads.ring</code></p>
 <details open class="src"><summary>samples/UsingJava/introduction/07_threads.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/introduction/07_threads.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Threads: Java threads call Ring callbacks while the program waits in jJoin(), jSleep() or jPump()</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
 	<span class="s">"java.lang"</span>
@@ -596,7 +596,7 @@ future = 42</code></pre></div>
 <h2 id="p-samples-the-dynamic-api">The dynamic API<a class="anchor" href="#p-samples-the-dynamic-api">#</a></h2>
 <p><code>samples/UsingJava/introduction/08_dynamic.ring</code></p>
 <details open class="src"><summary>samples/UsingJava/introduction/08_dynamic.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/introduction/08_dynamic.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The dynamic API: no generated classes and no using { } needed</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 
 oList = jNew(<span class="s">"java.util.ArrayList"</span>,[])
 oList.<span class="f">callMethod</span>(<span class="s">"add"</span>,[<span class="s">"Ring"</span>])
@@ -640,7 +640,7 @@ c
 <h2 id="p-samples-a-database-with-h2">A database with H2<a class="anchor" href="#p-samples-a-database-with-h2">#</a></h2>
 <p><code>samples/UsingJava/ecosystem/01_h2_database.ring</code></p>
 <details open class="src"><summary>samples/UsingJava/ecosystem/01_h2_database.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/ecosystem/01_h2_database.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A database from Ring: the H2 database (a jar from Maven Central) through JDBC. The first run downloads the jar (about 2.5 MB) to ~/.ringjava/maven.</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 
 jMaven(<span class="s">"com.h2database:h2:2.2.224"</span>)
 oDb = jSqlConnect(<span class="s">"jdbc:h2:mem:demo"</span>)
@@ -669,7 +669,7 @@ rows: 3</code></pre></div>
 <h2 id="p-samples-json-with-jackson">JSON with Jackson<a class="anchor" href="#p-samples-json-with-jackson">#</a></h2>
 <p><code>samples/UsingJava/ecosystem/02_json_jackson.ring</code></p>
 <details open class="src"><summary>samples/UsingJava/ecosystem/02_json_jackson.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/ecosystem/02_json_jackson.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># JSON with Jackson. jackson-databind and its dependencies (core, annotations) come from Maven Central: jMavenClasses finds them all and makes the Ring classes.</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 
 jMavenClasses(<span class="s">"com.fasterxml.jackson.core:jackson-databind:2.17.0"</span>,[<span class="s">"com.fasterxml.jackson.databind"</span>])
 using {
@@ -699,7 +699,7 @@ tag: java
 <h2 id="p-samples-commons-lang3-and-jsoup">commons-lang3 and jsoup<a class="anchor" href="#p-samples-commons-lang3-and-jsoup">#</a></h2>
 <p><code>samples/UsingJava/ecosystem/03_commons_and_jsoup.ring</code></p>
 <details open class="src"><summary>samples/UsingJava/ecosystem/03_commons_and_jsoup.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/ecosystem/03_commons_and_jsoup.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Two libraries from Maven Central: Apache Commons Lang (used through the dynamic API) and jsoup, HTML parsing (with its Ring classes)</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 
 jMaven(<span class="s">"org.apache.commons:commons-lang3:3.14.0"</span>)
 cStringUtils = <span class="s">"org.apache.commons.lang3.StringUtils"</span>
@@ -726,7 +726,7 @@ Two -&gt; /two</code></pre></div>
 <h2 id="p-samples-ring-classes-of-a-jar">Ring classes of a jar<a class="anchor" href="#p-samples-ring-classes-of-a-jar">#</a></h2>
 <p><code>samples/UsingJava/ecosystem/04_generated_classes.ring</code></p>
 <details open class="src"><summary>samples/UsingJava/ecosystem/04_generated_classes.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/ecosystem/04_generated_classes.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The Ring classes of a Maven package: jMavenClasses makes them once (they are kept in the cache) and loads them, so the classes are used with new</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 
 jMavenClasses(<span class="s">"org.apache.commons:commons-lang3:3.14.0"</span>,[<span class="s">"org.apache.commons.lang3"</span>])
 using { <span class="s">"org.apache.commons.lang3"</span> }
@@ -741,7 +741,7 @@ RingJava let...</code></pre></div>
 <h2 id="p-samples-a-sqlite-file">A SQLite file<a class="anchor" href="#p-samples-a-sqlite-file">#</a></h2>
 <p><code>samples/UsingJava/ecosystem/06_sqlite_file.ring</code></p>
 <details open class="src"><summary>samples/UsingJava/ecosystem/06_sqlite_file.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/ecosystem/06_sqlite_file.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># SQLite in a file, with the sqlite-jdbc driver from Maven Central (it carries the native SQLite library inside its jar)</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 
 jMaven(<span class="s">"org.xerial:sqlite-jdbc:3.45.1.0"</span>)
 cFile = currentdir() + <span class="s">"/demo.db"</span>
@@ -769,7 +769,7 @@ average: 3.75</code></pre></div>
 <h1>Swing samples</h1><p class="lead">Ten windows, each with a screenshot made by the program itself, its source and the command that runs it.</p>
 <p>Run one with <code>ring 01_hello_window.ring</code> from <code>samples/UsingJava/gui</code>. The windows close by themselves when the variable <code>RINGJAVA_AUTOCLOSE</code> is set to a number of milliseconds. Click <strong>Source code</strong> on a card to read the program.</p>
 <div class="gallery"><div class="item" id="p-gallery-gui-hello-window"><div class="pic"><img src="img/shots/gui-01_hello_window.png" alt="Hello window"></div><div class="info"><h3>Hello window</h3><p>A window with a label and a button (Swing). The button's listener is a Ring function.</p><div class="run"><code>ring samples/UsingJava/gui/01_hello_window.ring</code></div><details open><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A window with a label and a button (Swing). The button's listener is a Ring function.</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 using {
 	<span class="s">"javax.swing"</span>
 	<span class="s">"java.awt"</span>
@@ -798,7 +798,7 @@ jMainLoop()
 <span class="k">func</span> <span class="f">onClick</span> aArgs
 	nClicks++
 	oLabel.<span class="f">setText</span>(<span class="s">"Clicked "</span> + nClicks + <span class="s">" time(s)"</span>)</code></pre></div></details></div></div><div class="item" id="p-gallery-gui-form"><div class="pic"><img src="img/shots/gui-02_form.png" alt="Form"></div><div class="info"><h3>Form</h3><p>A form: text fields, a combo box, a check box, and message boxes</p><div class="run"><code>ring samples/UsingJava/gui/02_form.ring</code></div><details open><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A form: text fields, a combo box, a check box, and message boxes</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 using {
 	<span class="s">"javax.swing"</span>
 	<span class="s">"java.awt"</span>
@@ -853,7 +853,7 @@ jMainLoop()
 	<span class="k">ok</span>
 	? <span class="s">"Saved: "</span> + cName + <span class="s">", "</span> + oEmail.<span class="f">getText</span>(<span class="k">NULL</span>) + <span class="s">", "</span> + oCountry.<span class="f">getSelectedItem</span>() + <span class="s">", news: "</span> + cNews
 	jMessage(<span class="s">"Saved "</span> + cName,<span class="s">"Registration"</span>)</code></pre></div></details></div></div><div class="item" id="p-gallery-gui-todo-list"><div class="pic"><img src="img/shots/gui-03_todo_list.png" alt="Todo list"></div><div class="info"><h3>Todo list</h3><p>A to-do list: a JList with a model, add/remove buttons, and Enter in the text field</p><div class="run"><code>ring samples/UsingJava/gui/03_todo_list.ring</code></div><details open><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A to-do list: a JList with a model, add/remove buttons, and Enter in the text field</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 using {
 	<span class="s">"javax.swing"</span>
 	<span class="s">"java.awt"</span>
@@ -916,7 +916,7 @@ jMainLoop()
 
 <span class="k">func</span> <span class="f">refresh</span>
 	oCount.<span class="f">setText</span>(string(oModel.<span class="f">getSize</span>()) + <span class="s">" items"</span>)</code></pre></div></details></div></div><div class="item" id="p-gallery-gui-table"><div class="pic"><img src="img/shots/gui-04_table.png" alt="Table"></div><div class="info"><h3>Table</h3><p>A table (JTable) with a model made from Ring data, and a button that sorts by a column</p><div class="run"><code>ring samples/UsingJava/gui/04_table.ring</code></div><details open><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A table (JTable) with a model made from Ring data, and a button that sorts by a column</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 using {
 	<span class="s">"javax.swing"</span>
 	<span class="s">"javax.swing.table"</span>
@@ -956,7 +956,7 @@ jMainLoop()
 	<span class="k">if</span> nRow &gt;= <span class="n">0</span>
 		oStatus.<span class="f">setText</span>(<span class="s">"Selected: "</span> + oTable.<span class="f">getValueAt</span>(nRow,<span class="n">0</span>) + <span class="s">" ("</span> + oTable.<span class="f">getValueAt</span>(nRow,<span class="n">2</span>) + <span class="s">")"</span>)
 	<span class="k">ok</span></code></pre></div></details></div></div><div class="item" id="p-gallery-gui-clock"><div class="pic"><img src="img/shots/gui-05_clock.png" alt="Clock"></div><div class="info"><h3>Clock</h3><p>A clock: a Swing timer calls a Ring function every second</p><div class="run"><code>ring samples/UsingJava/gui/05_clock.ring</code></div><details open><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A clock: a Swing timer calls a Ring function every second</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 using {
 	<span class="s">"javax.swing"</span>
 	<span class="s">"java.awt"</span>
@@ -985,7 +985,7 @@ oTimer.<span class="f">stop</span>()
 
 <span class="k">func</span> <span class="f">tick</span> aArgs
 	oLabel.<span class="f">setText</span>(jStatic(<span class="s">"java.time.LocalTime"</span>,<span class="s">"now"</span>,[]).<span class="f">format</span>(oFormat))</code></pre></div></details></div></div><div class="item" id="p-gallery-gui-drawing"><div class="pic"><img src="img/shots/gui-06_drawing.png" alt="Drawing"></div><div class="info"><h3>Drawing</h3><p>Drawing with Java2D into an image and showing it in a label</p><div class="run"><code>ring samples/UsingJava/gui/06_drawing.ring</code></div><details open><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Drawing with Java2D into an image and showing it in a label</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 using {
 	<span class="s">"javax.swing"</span>
 	<span class="s">"java.awt"</span>
@@ -1017,7 +1017,7 @@ oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
 
 jAutoClose()
 jMainLoop()</code></pre></div></details></div></div><div class="item" id="p-gallery-gui-dialogs"><div class="pic"><img src="img/shots/gui-07_dialogs.png" alt="Dialogs"></div><div class="info"><h3>Dialogs</h3><p>Dialogs: a message box, a question and an input box. They are modal: the Ring program waits in them, and its timers and events still run.</p><div class="run"><code>ring samples/UsingJava/gui/07_dialogs.ring</code></div><details open><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Dialogs: a message box, a question and an input box. They are modal: the Ring program waits in them, and its timers and events still run.</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 using { <span class="s">"javax.swing"</span> }
 
 <span class="c"># a timer closes the dialogs by itself when RINGJAVA_AUTOCLOSE is set (the automatic run of the samples)</span>
@@ -1046,7 +1046,7 @@ cName = jInput(<span class="s">"What is your name?"</span>,<span class="s">"Inpu
 			oWindow.<span class="f">dispose</span>()
 		<span class="k">ok</span>
 	<span class="k">next</span></code></pre></div></details></div></div><div class="item" id="p-gallery-gui-calculator"><div class="pic"><img src="img/shots/gui-08_calculator.png" alt="Calculator"></div><div class="info"><h3>Calculator</h3><p>A calculator: a grid of buttons that share one listener; the event tells which button was pressed</p><div class="run"><code>ring samples/UsingJava/gui/08_calculator.ring</code></div><details open><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A calculator: a grid of buttons that share one listener; the event tells which button was pressed</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 using {
 	<span class="s">"javax.swing"</span>
 	<span class="s">"java.awt"</span>
@@ -1130,7 +1130,7 @@ jMainLoop()
 
 <span class="k">func</span> <span class="f">show</span> cText
 	oDisplay.<span class="f">setText</span>(cText)</code></pre></div></details></div></div><div class="item" id="p-gallery-gui-editor"><div class="pic"><img src="img/shots/gui-09_editor.png" alt="Editor"></div><div class="info"><h3>Editor</h3><p>A text editor: a menu bar, a text area, and the file chooser. File &gt; Open / Save use Java's file dialogs.</p><div class="run"><code>ring samples/UsingJava/gui/09_editor.ring</code></div><details open><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A text editor: a menu bar, a text area, and the file chooser. File &gt; Open / Save use Java's file dialogs.</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 using {
 	<span class="s">"javax.swing"</span>
 	<span class="s">"java.awt"</span>
@@ -1205,7 +1205,7 @@ jMainLoop()
 
 <span class="k">func</span> <span class="f">onExit</span> aArgs
 	oFrame.<span class="f">dispose</span>()</code></pre></div></details></div></div><div class="item" id="p-gallery-gui-tree"><div class="pic"><img src="img/shots/gui-10_tree.png" alt="Tree"></div><div class="info"><h3>Tree</h3><p>A tree (JTree): the folders of a path, loaded when a node is expanded</p><div class="run"><code>ring samples/UsingJava/gui/10_tree.ring</code></div><details open><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A tree (JTree): the folders of a path, loaded when a node is expanded</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 using {
 	<span class="s">"javax.swing"</span>
 	<span class="s">"javax.swing.tree"</span>
@@ -1251,7 +1251,7 @@ jMainLoop()
 <h1>JavaFX sample</h1><p class="lead">A JavaFX window made from Ring, with the screenshot taken by the program itself.</p>
 <p>The first run downloads the JavaFX jars (about 10 MB) into the Maven cache. See <a href="#p-javafx">JavaFX</a>.</p>
 <div class="gallery"><div class="item" id="p-gallery-javafx-javafx-hello"><div class="pic"><img src="img/shots/fx-05_javafx_hello.png" alt="Javafx hello"></div><div class="info"><h3>Javafx hello</h3><p>JavaFX: jJavaFX downloads the jars of this platform (about 10 MB, the first time), starts the toolkit and puts the program in GUI mode</p><div class="run"><code>ring samples/UsingJava/ecosystem/05_javafx_hello.ring</code></div><details open><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># JavaFX: jJavaFX downloads the jars of this platform (about 10 MB, the first time), starts the toolkit and puts the program in GUI mode</span>
-<span class="k">load</span> <span class="s">"../../../bin/load/java.ring"</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
 
 jJavaFX(<span class="s">"21.0.2"</span>)
 jJavaFXClasses(<span class="s">"21.0.2"</span>)
@@ -1402,6 +1402,8 @@ sh samples/UsingJava/tests/run.sh [path/to/ring]</code></pre></div>
 <div class="tablewrap"><table><thead><tr><th><code>t14_statics</code></th><th>the global objects <code>System</code>, <code>Math</code>, <code>Integer</code>, <code>String</code> ... and the lazy start of the JVM</th></tr></thead><tbody></tbody></table></div>
 <p>The windows of the samples are checked by <code>samples/UsingJava/gui/run_all.ps1</code> (needs a display; each window closes by itself).</p>
 <p>The generator is checked by <code>tools/javatools/checkgenerated.ring</code>, which loads every generated package.</p>
+<h2 id="p-testing-samples-and-tests">Samples and tests<a class="anchor" href="#p-testing-samples-and-tests">#</a></h2>
+<p>The samples (<code>introduction</code>, <code>gui</code>, <code>ecosystem</code>) start with <code>load "java.ring"</code>: the package must be installed in the Ring folder. The tests load <code>libraries/javalib</code> of the clone by a relative path (<code>testlib.ring</code>), so they also run before the package is installed. <code>ringdoc shoot</code> and <code>ringdoc build --refresh</code> run the samples, so they need the installed package too.</p>
 <h2 id="p-testing-the-manual-and-its-screenshots">The manual and its screenshots<a class="anchor" href="#p-testing-the-manual-and-its-screenshots">#</a></h2>
 <p>The manual is made with ringdoc (<code>cd docs</code>):</p>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ringdoc shoot          the screenshots: every window of the galleries, and the windows in a later state (docs/tools/shots.ring)

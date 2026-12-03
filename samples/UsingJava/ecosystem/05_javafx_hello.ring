@@ -1,5 +1,5 @@
 # JavaFX: jJavaFX downloads the jars of this platform (about 10 MB, the first time), starts the toolkit and puts the program in GUI mode
-load "../../../bin/load/java.ring"
+load "java.ring"
 
 jJavaFX("21.0.2")
 jJavaFXClasses("21.0.2")

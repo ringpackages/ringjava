@@ -1,5 +1,5 @@
 # A clock: a Swing timer calls a Ring function every second
-load "../../../bin/load/java.ring"
+load "java.ring"
 using {
 	"javax.swing"
 	"java.awt"

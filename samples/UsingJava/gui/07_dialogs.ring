@@ -1,5 +1,5 @@
 # Dialogs: a message box, a question and an input box. They are modal: the Ring program waits in them, and its timers and events still run.
-load "../../../bin/load/java.ring"
+load "java.ring"
 using { "javax.swing" }
 
 # a timer closes the dialogs by itself when RINGJAVA_AUTOCLOSE is set (the automatic run of the samples)

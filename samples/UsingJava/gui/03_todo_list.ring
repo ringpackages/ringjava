@@ -1,5 +1,5 @@
 # A to-do list: a JList with a model, add/remove buttons, and Enter in the text field
-load "../../../bin/load/java.ring"
+load "java.ring"
 using {
 	"javax.swing"
 	"java.awt"

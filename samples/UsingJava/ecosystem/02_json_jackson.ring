@@ -1,5 +1,5 @@
 # JSON with Jackson. jackson-databind and its dependencies (core, annotations) come from Maven Central: jMavenClasses finds them all and makes the Ring classes.
-load "../../../bin/load/java.ring"
+load "java.ring"
 
 jMavenClasses("com.fasterxml.jackson.core:jackson-databind:2.17.0",["com.fasterxml.jackson.databind"])
 using {

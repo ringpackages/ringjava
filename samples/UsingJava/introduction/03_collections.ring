@@ -1,5 +1,5 @@
 # Lists, maps and sets of java.util
-load "../../../bin/load/java.ring"
+load "java.ring"
 
 using {
 	"java.lang"

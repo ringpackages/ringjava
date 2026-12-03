@@ -1,5 +1,5 @@
 # Drawing with Java2D into an image and showing it in a label
-load "../../../bin/load/java.ring"
+load "java.ring"
 using {
 	"javax.swing"
 	"java.awt"

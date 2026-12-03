@@ -33,6 +33,11 @@ The windows of the samples are checked by `samples/UsingJava/gui/run_all.ps1` (n
 
 The generator is checked by `tools/javatools/checkgenerated.ring`, which loads every generated package.
 
+## Samples and tests
+
+The samples (`introduction`, `gui`, `ecosystem`) start with `load "java.ring"`: the package must be installed in the Ring folder. The tests load `libraries/javalib` of the clone
+by a relative path (`testlib.ring`), so they also run before the package is installed. `ringdoc shoot` and `ringdoc build --refresh` run the samples, so they need the installed package too.
+
 ## The manual and its screenshots
 
 The manual is made with ringdoc (`cd docs`):

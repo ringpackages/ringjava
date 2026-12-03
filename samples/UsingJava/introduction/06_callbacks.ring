@@ -1,5 +1,5 @@
 # Ring code that Java runs: a Comparator, a Predicate and a Function written as Ring functions
-load "../../../bin/load/java.ring"
+load "java.ring"
 
 using {
 	"java.util"

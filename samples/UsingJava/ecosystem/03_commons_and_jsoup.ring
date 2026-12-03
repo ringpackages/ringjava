@@ -1,5 +1,5 @@
 # Two libraries from Maven Central: Apache Commons Lang (used through the dynamic API) and jsoup, HTML parsing (with its Ring classes)
-load "../../../bin/load/java.ring"
+load "java.ring"
 
 jMaven("org.apache.commons:commons-lang3:3.14.0")
 cStringUtils = "org.apache.commons.lang3.StringUtils"

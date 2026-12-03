@@ -1,5 +1,5 @@
 # A window with a label and a button (Swing). The button's listener is a Ring function.
-load "../../../bin/load/java.ring"
+load "java.ring"
 using {
 	"javax.swing"
 	"java.awt"
