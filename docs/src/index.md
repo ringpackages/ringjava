@@ -36,4 +36,5 @@ oList.add("Java")
 | [JavaFX](javafx.html) | `jJavaFX`: JavaFX windows from Ring |
 | [How it works](how-it-works.html) | the three layers and the wire format |
 | [The generator](generator.html) | `GenRing.java`: the Ring classes of the JDK and of your jars |
+| [Gallery](gallery.html) | every window of the package with its screenshot, source and command |
 | [Testing](testing.html) | the automated tests |

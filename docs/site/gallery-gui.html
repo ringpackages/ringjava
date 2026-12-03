@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Swing samples · RingJava</title>
-<meta name="description" content="Ten windows, each with a screenshot made by the program itself, its source and the command that runs it.">
+<meta name="description" content="Twelve windows, each with a screenshot made by the program itself, its source and the command that runs it.">
 <link rel="stylesheet" href="assets/style.css">
 <script>window.SITE_ROOT="";</script>
 <script src="assets/search-index.js"></script>
@@ -67,6 +67,7 @@
 <h4>Samples</h4>
 <a href="applications.html">Applications</a>
 <a href="samples.html">Samples with their output</a>
+<a href="gallery.html">Gallery</a>
 <a href="gallery-gui.html" class="cur">Swing samples</a>
 <a href="gallery-javafx.html">JavaFX sample</a>
 <h4>The Java ecosystem</h4>
@@ -84,7 +85,7 @@
 </nav>
 <main>
 <article>
-<h1>Swing samples</h1><p class="lead">Ten windows, each with a screenshot made by the program itself, its source and the command that runs it.</p>
+<h1>Swing samples</h1><p class="lead">Twelve windows, each with a screenshot made by the program itself, its source and the command that runs it.</p>
 <p>Run one with <code>ring 01_hello_window.ring</code> from <code>samples/UsingJava/gui</code>. The windows close by themselves when the variable <code>RINGJAVA_AUTOCLOSE</code> is set to a number of milliseconds. Click <strong>Source code</strong> on a card to read the program.</p>
 <div class="gallery"><div class="item" id="hello-window"><div class="pic"><img src="img/shots/gui-01_hello_window.png" alt="Hello window" loading="lazy"></div><div class="info"><h3>Hello window</h3><p>A window with a label and a button (Swing). The button's listener is a Ring function.</p><div class="run"><code>ring samples/UsingJava/gui/01_hello_window.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A window with a label and a button (Swing). The button's listener is a Ring function.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
@@ -679,8 +680,8 @@ jMainLoop()
 	oCanvas.<span class="f">update</span>()
 
 <span class="k">func</span> <span class="f">onRelease</span> nX, nY
-	nLastX = -<span class="n">1</span></code></pre></div></details></div></div><div class="item" id="java"><div class="pic"><div class="pill">no screenshot</div></div><div class="info"><h3>Java</h3><p>&nbsp;</p><div class="run"><code>ring samples/UsingJava/gui/java.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"../../../libraries/javalib/javalib.ring"</span></code></pre></div></details></div></div></div>
-<div class="pager"><a href="samples.html"><small>Previous</small>Samples with their output</a><a class="next" href="gallery-javafx.html"><small>Next</small>JavaFX sample</a></div>
+	nLastX = -<span class="n">1</span></code></pre></div></details></div></div></div>
+<div class="pager"><a href="gallery.html"><small>Previous</small>Gallery</a><a class="next" href="gallery-javafx.html"><small>Next</small>JavaFX sample</a></div>
 <footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
 </article>
 <aside class="toc" id="toc"></aside>

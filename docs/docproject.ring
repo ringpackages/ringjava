@@ -65,6 +65,7 @@ aDocProject = [
 		["tut-28-json-api","A JSON API","Tutorials"],
 		["applications","Applications","Samples"],
 		["samples","Samples with their output","Samples"],
+		["gallery","Gallery","Samples"],
 		["gallery-gui","Swing samples","Samples"],
 		["gallery-javafx","JavaFX sample","Samples"],
 		["maven","Maven packages","The Java ecosystem"],
