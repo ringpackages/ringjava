@@ -115,6 +115,9 @@ func jWrap  j_aInfo
 # The factory function (JavaNew_<Ring class>) for a Java class: its own class, then the class of its super classes and interfaces (the
 # first super class that is not Object that has a Ring class, then the interfaces, then Object), or "-" when no class is known
 func jvFindFactory  j_cClass
+	if substr(j_cClass,"+") > 0
+		return jvMixFactory(str2list(substr(j_cClass,"+",nl)))
+	ok
 	j_cRing = jvRingClassOf(j_cClass)
 	if j_cRing != ""
 		return "JavaNew_" + j_cRing
@@ -139,6 +142,84 @@ func jvFindFactory  j_cClass
 		return "-"
 	ok
 	return "JavaNew_" + j_cFound
+
+# The factory of an object that is several types at once (a lambda or a proxy that implements two interfaces). Ring has one parent for a class, so a
+# class is made once for the list of classes: it derives from the first, and the methods of the others are merged into it (a method that two of them
+# have is the one of the first). The methods work on any object that has them, so the object can be used as each of its interfaces.
+func jvMixFactory  j_aNames
+	j_aClasses = []
+	for j_cName in j_aNames
+		j_cRing = jvRingClassOf(j_cName)
+		if j_cRing != "" and find(j_aClasses,j_cRing) = 0
+			j_aClasses + j_cRing
+		ok
+	next
+	if len(j_aClasses) = 0
+		return "-"
+	ok
+	if len(j_aClasses) = 1
+		return "JavaNew_" + j_aClasses[1]
+	ok
+	j_cMix = "JavaMix"
+	for j_cRing in j_aClasses
+		j_cMix += "_" + j_cRing
+	next
+	if find(aJavaMixes,lower(j_cMix)) = 0
+		aJavaMixes + lower(j_cMix)
+		jvMakeMix(j_cMix,j_aClasses)
+	ok
+	return "JavaNew_" + j_cMix
+
+func jvMakeMix  j_cMix, j_aClasses
+	# the fields of the other classes are attributes of the object
+	j_aHave = jvClassAttributes(j_aClasses[1])
+	j_cExtra = ""
+	for j_x = 2 to len(j_aClasses)
+		for j_cAttribute in jvClassAttributes(j_aClasses[j_x])
+			if find(j_aHave,j_cAttribute) = 0
+				j_aHave + j_cAttribute
+				if j_cExtra != ""
+					j_cExtra += ","
+				ok
+				j_cExtra += '"' + j_cAttribute + '"'
+			ok
+		next
+	next
+	j_cCode = "Func JavaNew_" + j_cMix + nl +
+	          "	oJavaNew = new " + j_cMix + nl + nl +
+	          "Class " + j_cMix + " from " + j_aClasses[1] + nl + nl +
+	          "	if classname(self) = " + '"' + lower(j_cMix) + '"' + nl +
+	          "		if nJavaWrapHandle != 0" + nl +
+	          "			nHandle = nJavaWrapHandle" + nl +
+	          "			nJavaWrapHandle = 0" + nl +
+	          "			oJavaGuard = java_guard(nHandle)" + nl +
+	          "		ok" + nl +
+	          "	ok" + nl + nl +
+	          "	Func init" + nl
+	if j_cExtra != ""
+		j_cCode += "		addattribute(self,[" + j_cExtra + "])" + nl
+	ok
+	j_cCode += "		return self" + nl
+	eval(j_cCode)
+	for j_cRing in j_aClasses
+		jvMergeClass(j_cMix,j_cRing)
+	next
+
+# The attributes of a generated class (in lower case)
+func jvClassAttributes  j_cClass
+	eval("j_oSample = new " + j_cClass)
+	return attributes(j_oSample)
+
+# Merge the methods of a class, then of the class it derives from ..., into another class (JavaObject is in every class already)
+func jvMergeClass  j_cDestination, j_cClass
+	j_cCurrent = j_cClass
+	j_nDepth = 0
+	while j_cCurrent != "" and lower(j_cCurrent) != "javaobject" and j_nDepth < 20
+		mergemethods(j_cDestination,j_cCurrent)
+		eval("j_oSample = new " + j_cCurrent)
+		j_cCurrent = parentclassname(j_oSample)
+		j_nDepth++
+	end
 
 # The Ring class of a Java class, or "". When the package of the class was not imported, its generated classes are loaded now (a method can
 # return an object of a package that the program did not name in using { })

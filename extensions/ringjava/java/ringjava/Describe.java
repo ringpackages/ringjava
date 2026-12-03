@@ -26,6 +26,11 @@ final class Describe {
 	 * A class that a program can not use (a hidden implementation: the row set of a driver, the iterator of a list) or a Proxy is wanted as its widest interface
 	 * (the one with the most methods), then the other interfaces, then the super classes.
 	 */
+	/** a public class of a package that is exported (what Ring can call methods of) */
+	static boolean accessible(Class<?> s) {
+		return java.lang.reflect.Modifier.isPublic(s.getModifiers()) && (!s.getModule().isNamed() || s.getModule().isExported(s.getPackageName()));
+	}
+
 	static Object supers(Class<?> c) {
 		List<Object> out = new ArrayList<>();
 		boolean hidden = java.lang.reflect.Proxy.isProxyClass(c) || !(java.lang.reflect.Modifier.isPublic(c.getModifiers()) && (!c.getModule().isNamed() || c.getModule().isExported(c.getPackageName())));

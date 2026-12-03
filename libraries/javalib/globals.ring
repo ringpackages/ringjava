@@ -15,6 +15,7 @@ aJavaNameMap = []
 # found by their own name, then by the chain of their super classes and interfaces)
 aJavaImported = []
 aJavaWrapCache = []
+aJavaMixes = []                # the combined classes that were made (see jvMixFactory)
 
 # The handle of the Java object that a Ring object is made for (set while an object that came from Java is wrapped)
 nJavaWrapHandle = 0

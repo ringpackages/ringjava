@@ -35,6 +35,10 @@ For every public method with the name (the exact spelling first, then ignoring c
 type or `Object` costs more, an enum by name, a Ring list for an array...). The cheapest total wins; a varargs method adds a penalty and is used only when no method matches the number of values. A public method that
 a hidden class declares (the `ArrayList` iterator) is found in the public super type that declares it.
 
+## One object, several interfaces
+
+A Ring class has one parent, but a Java object can be several interfaces at once. For an ordinary class this is no problem: the generated Ring class has every public method of the class, those from its interfaces too. The case that needs more is an object whose class has no Ring class (a lambda, a proxy, a class that is not public) and that implements two or more unrelated interfaces. The bridge sends the names of its accessible interfaces and super classes (a type that another one includes is left out, and a marker interface such as `Serializable` is ignored), and Ring makes one combined class for that list: it derives from the first class and `mergemethods()` adds the methods of the others, as in RingDotNet. The class is made once for each list, and the methods of all the interfaces work on the object.
+
 ## GUI mode
 
 With `jGui()` (`java_gui(1)`) a call of Ring is sent with `Bridge.invokeGui`: it runs on the event thread and the answer is a ticket. The C code then loops: it runs the callbacks that

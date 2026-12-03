@@ -336,12 +336,31 @@ public final class Bridge {
 		return null;
 	}
 
-	/** the name of the class that Ring looks up for an object: a hidden class (the lambda of a method) can not be found by name, so its widest interface or super class is used */
+	/**
+	 * The name of the class that Ring looks up for an object. A hidden class (the lambda of a method) or a proxy can not be found by name, so its accessible
+	 * interfaces and super classes are sent instead, joined with "+": the types that another one of the list already includes are left out (List includes Collection),
+	 * and Ring makes one combined class for the rest, as an object can be several interfaces at once and a Ring class has one parent.
+	 */
 	static String wrapName(Class<?> c) {
-		if (!c.isHidden() && c.getName().indexOf('/') < 0) return c.getName();
+		if (!c.isHidden() && !java.lang.reflect.Proxy.isProxyClass(c) && c.getName().indexOf('/') < 0 && Describe.accessible(c)) return c.getName();
 		Object s = Describe.supers(c);
-		if (s instanceof ListResult && !((ListResult) s).items.isEmpty()) return String.valueOf(((ListResult) s).items.get(0));
-		return "java.lang.Object";
+		List<Class<?>> keep = new ArrayList<>();
+		if (s instanceof ListResult) {
+			for (Object n : ((ListResult) s).items) {
+				Class<?> k;
+				try { k = Class.forName(String.valueOf(n), false, c.getClassLoader()); } catch (Throwable e) { continue; }
+				if (k == Object.class || !Describe.accessible(k) || (k.isInterface() && k.getMethods().length == 0)) continue;   // a marker interface (Serializable) adds nothing
+				boolean covered = false;
+				for (Class<?> x : keep) if (k.isAssignableFrom(x)) { covered = true; break; }
+				if (covered) continue;
+				keep.removeIf(x -> x.isAssignableFrom(k));
+				keep.add(k);
+			}
+		}
+		if (keep.isEmpty()) return "java.lang.Object";
+		StringBuilder b = new StringBuilder();
+		for (int i = 0; i < keep.size() && i < 4; i++) b.append(i > 0 ? "+" : "").append(keep.get(i).getName());
+		return b.toString();
 	}
 
 	/** cost of passing the argument to a parameter of type t (lower is better), -1 when it can't be passed */
