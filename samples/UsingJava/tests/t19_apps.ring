@@ -123,6 +123,63 @@ oStart.doClick(NULL)
 oStop.doClick(NULL)
 ? oAddress.getText()
 '),"http://,Hello Ann,1,not running")
+jtCheck("ExpenseTracker",runApp("ExpenseTracker",'
+? oModel.getRowCount()
+oAmount.setText("12.5")
+oAdd.doClick(NULL)
+? oModel.getRowCount()
+? oDb.sum("Expenses","Amount",[])
+oTable.setRowSelectionInterval(0,0)
+oDelete.doClick(NULL)
+? oModel.getRowCount()
+'),"5,6,101.75,5")
+
+jtCheck("LogAnalyzer",runApp("LogAnalyzer",'
+? len(aEntries)
+oLevel.setSelectedIndex(3)
+refresh()
+? oModel.getRowCount()
+oSearch.setText("number 5")
+refresh()
+? oModel.getRowCount()
+? aEntries[1][1]
+'),"60,12,2,12:00:00")
+
+jtCheck("Minesweeper",runApp("Minesweeper",'
+nSafe = find(aMine,0)
+aButtons[nSafe].doClick(NULL)
+? nOpened > 0
+nMineAt = find(aMine,1)
+oFlag.setSelected(true)
+aButtons[nMineAt].doClick(NULL)
+? aFlag[nMineAt]
+oFlag.setSelected(false)
+aButtons[nMineAt].doClick(NULL)
+? oStatus.getText()
+oFlag.setSelected(true)
+aButtons[nMineAt].doClick(NULL)
+oFlag.setSelected(false)
+aButtons[nMineAt].doClick(NULL)
+? oStatus.getText()
+oNew.doClick(NULL)
+? oStatus.getText()
+'),"1,1,Mines: 10,Game over,Mines: 10")
+
+jtCheck("ImageViewer",runApp("ImageViewer",'
+? oImage.getRGB([0,0]) & 16777215
+oInvert.doClick(NULL)
+? oImage.getRGB([0,0]) & 16777215
+oReset.doClick(NULL)
+oFlip.doClick(NULL)
+? oImage.getRGB([239,0]) & 16777215
+oReset.doClick(NULL)
+oHalf.doClick(NULL)
+? oImage.getWidth(NULL)
+oReset.doClick(NULL)
+oGray.doClick(NULL)
+nPixel = oImage.getRGB([0,0]) & 16777215
+? floor(nPixel / 65536) = floor(nPixel / 256) % 256
+'),"16711680,65535,16711680,120,1")
 jtSummary()
 
 # runs the application with the code before jAutoClose(): the lines it prints, joined with ","

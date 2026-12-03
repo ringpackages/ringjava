@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Applications · RingJava</title>
-<meta name="description" content="Sixteen complete programs written in Ring with Swing: games, tools, database and web applications. Each has a screenshot made by the program itself.">
+<meta name="description" content="Twenty complete programs written in Ring with Swing: games, tools, database and web applications. Each has a screenshot made by the program itself.">
 <link rel="stylesheet" href="assets/style.css">
 <script>window.SITE_ROOT="";</script>
 <script src="assets/search-index.js"></script>
@@ -61,6 +61,9 @@
 <a href="tut-23-builders.html">Window builders</a>
 <a href="tut-24-javadatabase.html">JavaDatabase</a>
 <a href="tut-25-webserver.html">A web server</a>
+<a href="tut-26-csv-report.html">A CSV report</a>
+<a href="tut-27-images.html">Images</a>
+<a href="tut-28-json-api.html">A JSON API</a>
 <h4>Samples</h4>
 <a href="applications.html" class="cur">Applications</a>
 <a href="samples.html">Samples with their output</a>
@@ -81,9 +84,9 @@
 </nav>
 <main>
 <article>
-<h1>Applications</h1><p class="lead">Sixteen complete programs written in Ring with Swing: games, tools, database and web applications. Each has a screenshot made by the program itself.</p>
+<h1>Applications</h1><p class="lead">Twenty complete programs written in Ring with Swing: games, tools, database and web applications. Each has a screenshot made by the program itself.</p>
 <p>Every application has its own folder: for example <code>cd samples/UsingJava/applications/TicTacToe</code>, then <code>ring TicTacToe.ring</code>. Set <code>RINGJAVA_AUTOCLOSE</code> to a number of milliseconds to close the window by itself.</p>
-<div class="tablewrap"><table><thead><tr><th>Application</th><th>What it shows</th></tr></thead><tbody><tr><td>TicTacToe</td><td>buttons in a grid, the state of a game</td></tr><tr><td>Stopwatch</td><td>a timer, formatting time</td></tr><tr><td>UnitConverter</td><td>combo boxes and a text field</td></tr><tr><td>PasswordGenerator</td><td>secure random numbers, the clipboard</td></tr><tr><td>ColorMixer</td><td>sliders, a painted swatch</td></tr><tr><td>SnakeGame</td><td>key events, a timer, drawing on an image</td></tr><tr><td>GameOfLife</td><td>a grid, mouse events, a timer</td></tr><tr><td>MemoryGame</td><td>a grid of buttons and a timer that turns cards back</td></tr><tr><td>FileExplorer</td><td>a tree that loads folders when you expand them, a table</td></tr><tr><td>AddressBook</td><td>an H2 database, a table, search while typing</td></tr><tr><td>WordCounter</td><td>a document listener and word statistics</td></tr><tr><td>Notepad</td><td>a menu, file dialogs and Java file I/O</td></tr><tr><td>TodoList</td><td><code>JavaDatabase</code> and the window builders</td></tr><tr><td>PaintBoard</td><td><code>JCanvas</code>: tools, colours, mouse events, saving a picture</td></tr><tr><td>SalesExplorer</td><td><code>jQuery</code>: filter, sort, group and total, shown in a table</td></tr><tr><td>WebDashboard</td><td><code>JavaWebServer</code> started and stopped from a window</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>Application</th><th>What it shows</th></tr></thead><tbody><tr><td>TicTacToe</td><td>buttons in a grid, the state of a game</td></tr><tr><td>Stopwatch</td><td>a timer, formatting time</td></tr><tr><td>UnitConverter</td><td>combo boxes and a text field</td></tr><tr><td>PasswordGenerator</td><td>secure random numbers, the clipboard</td></tr><tr><td>ColorMixer</td><td>sliders, a painted swatch</td></tr><tr><td>SnakeGame</td><td>key events, a timer, drawing on an image</td></tr><tr><td>GameOfLife</td><td>a grid, mouse events, a timer</td></tr><tr><td>MemoryGame</td><td>a grid of buttons and a timer that turns cards back</td></tr><tr><td>FileExplorer</td><td>a tree that loads folders when you expand them, a table</td></tr><tr><td>AddressBook</td><td>an H2 database, a table, search while typing</td></tr><tr><td>WordCounter</td><td>a document listener and word statistics</td></tr><tr><td>Notepad</td><td>a menu, file dialogs and Java file I/O</td></tr><tr><td>TodoList</td><td><code>JavaDatabase</code> and the window builders</td></tr><tr><td>PaintBoard</td><td><code>JCanvas</code>: tools, colours, mouse events, saving a picture</td></tr><tr><td>SalesExplorer</td><td><code>jQuery</code>: filter, sort, group and total, shown in a table</td></tr><tr><td>WebDashboard</td><td><code>JavaWebServer</code> started and stopped from a window</td></tr><tr><td>ExpenseTracker</td><td><code>JavaDatabase</code>, a table and a bar chart on <code>JCanvas</code></td></tr><tr><td>LogAnalyzer</td><td><code>jQuery</code> over the lines of a log file, a table, an open dialog</td></tr><tr><td>Minesweeper</td><td>a grid of buttons, flood fill, flag mode</td></tr><tr><td>ImageViewer</td><td>Java2D operations on a picture: gray, invert, flip, half size</td></tr></tbody></table></div>
 <div class="gallery"><div class="item" id="address-book"><div class="pic"><img src="img/shots/app-AddressBook.png" alt="Address Book" loading="lazy"></div><div class="info"><h3>Address Book</h3><p>Address book: a JTable showing the rows of an H2 database; add and delete contacts, search while typing.</p><div class="run"><code>cd samples/UsingJava/applications/AddressBook  then  ring AddressBook.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Address book: a JTable showing the rows of an H2 database; add and delete contacts, search while typing.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
@@ -244,7 +247,110 @@ jMainLoop()
 			nBest = nI
 		<span class="k">ok</span>
 	<span class="k">next</span>
-	<span class="k">return</span> aBasic[nBest][<span class="n">1</span>]</code></pre></div></details></div></div><div class="item" id="file-explorer"><div class="pic"><img src="img/shots/app-FileExplorer.png" alt="File Explorer" loading="lazy"></div><div class="info"><h3>File Explorer</h3><p>File explorer: a tree of folders on the left, the files of the selected folder in a table on the right.</p><div class="run"><code>cd samples/UsingJava/applications/FileExplorer  then  ring FileExplorer.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># File explorer: a tree of folders on the left, the files of the selected folder in a table on the right.</span>
+	<span class="k">return</span> aBasic[nBest][<span class="n">1</span>]</code></pre></div></details></div></div><div class="item" id="expense-tracker"><div class="pic"><img src="img/shots/app-ExpenseTracker.png" alt="Expense Tracker" loading="lazy"></div><div class="info"><h3>Expense Tracker</h3><p>An expense tracker: JavaDatabase keeps the rows, a JTable lists them and a JCanvas draws the total of each category.</p><div class="run"><code>cd samples/UsingJava/applications/ExpenseTracker  then  ring ExpenseTracker.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># An expense tracker: JavaDatabase keeps the rows, a JTable lists them and a JCanvas draws the total of each category.</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using {
+	<span class="s">"javax.swing.table"</span>
+}
+
+jMaven(<span class="s">"com.h2database:h2:2.2.224"</span>)
+oDb = <span class="k">new</span> <span class="t">JavaDatabase</span>(<span class="s">"jdbc:h2:mem:expenses"</span>,[
+	[<span class="s">"Expenses"</span>,[
+		[<span class="s">"Id"</span>,<span class="s">"int"</span>,<span class="n">1</span>],
+		[<span class="s">"Spent"</span>,<span class="s">"string"</span>,<span class="n">0</span>],
+		[<span class="s">"Category"</span>,<span class="s">"string"</span>,<span class="n">0</span>,[[<span class="s">"index"</span>,<span class="n">1</span>]]],
+		[<span class="s">"Amount"</span>,<span class="s">"double"</span>,<span class="n">0</span>],
+		[<span class="s">"Note"</span>,<span class="s">"string"</span>,<span class="n">0</span>]
+	]]
+])
+aCategories = [<span class="s">"Food"</span>,<span class="s">"Transport"</span>,<span class="s">"Books"</span>,<span class="s">"Fun"</span>]
+aSeed = [
+	[<span class="s">"2024-05-01"</span>,<span class="s">"Food"</span>,<span class="n">12.5</span>,<span class="s">"Lunch"</span>],
+	[<span class="s">"2024-05-02"</span>,<span class="s">"Transport"</span>,<span class="n">3</span>,<span class="s">"Bus"</span>],
+	[<span class="s">"2024-05-03"</span>,<span class="s">"Books"</span>,<span class="n">45</span>,<span class="s">"Ring book"</span>],
+	[<span class="s">"2024-05-04"</span>,<span class="s">"Food"</span>,<span class="n">8.75</span>,<span class="s">"Coffee and cake"</span>],
+	[<span class="s">"2024-05-05"</span>,<span class="s">"Fun"</span>,<span class="n">20</span>,<span class="s">"Cinema"</span>]
+]
+<span class="k">for</span> aItem <span class="k">in</span> aSeed
+	oDb.<span class="f">insert</span>(<span class="s">"Expenses"</span>,[[<span class="s">"Spent"</span>,aItem[<span class="n">1</span>]],[<span class="s">"Category"</span>,aItem[<span class="n">2</span>]],[<span class="s">"Amount"</span>,aItem[<span class="n">3</span>]],[<span class="s">"Note"</span>,aItem[<span class="n">4</span>]]])
+<span class="k">next</span>
+
+oWin = jWindow(<span class="s">"Expenses"</span>,<span class="n">640</span>,<span class="n">520</span>)
+oDay = jField(<span class="s">"2024-05-06"</span>,<span class="n">10</span>,<span class="s">""</span>)
+oCategory = jCombo(aCategories,<span class="s">""</span>)
+oAmount = jField(<span class="s">""</span>,<span class="n">8</span>,<span class="s">"onAdd"</span>)
+oNote = jField(<span class="s">""</span>,<span class="n">14</span>,<span class="s">"onAdd"</span>)
+oAdd = jButton(<span class="s">"Add"</span>,<span class="s">"onAdd"</span>)
+oDelete = jButton(<span class="s">"Delete selected"</span>,<span class="s">"onDelete"</span>)
+oModel = (<span class="k">new</span> <span class="t">DefaultTableModel</span>).@<span class="k">New</span>([<span class="t">jArray</span>(<span class="s">"java.lang.String"</span>,[<span class="s">"Id"</span>,<span class="s">"Date"</span>,<span class="s">"Category"</span>,<span class="s">"Amount"</span>,<span class="s">"Note"</span>]),<span class="n">0</span>])
+oTable = <span class="k">new</span> <span class="t">JTable</span>(oModel)
+oCanvas = <span class="k">new</span> <span class="t">JCanvas</span>(<span class="n">600</span>,<span class="n">170</span>)
+oTotal = jLabel(<span class="s">" "</span>)
+
+oWin.<span class="f">add</span>([jBorder(
+		jScroll(oTable),
+		jPad(jRow([oDay,oCategory,oAmount,oNote,oAdd,oDelete],<span class="n">6</span>),<span class="n">6</span>),
+		jColumn([oCanvas.<span class="f">component</span>(),oTotal],<span class="n">4</span>),
+		<span class="k">NULL</span>,
+		<span class="k">NULL</span>
+	),<span class="s">"Center"</span>])
+refresh()
+jShow(oWin)
+jAutoClose()
+jMainLoop()
+oDb.<span class="f">close</span>()
+
+<span class="k">func</span> <span class="f">refresh</span>
+	oModel.<span class="f">setRowCount</span>(<span class="n">0</span>)
+	<span class="k">for</span> aRow <span class="k">in</span> oDb.<span class="f">query</span>(<span class="s">"Expenses"</span>,[[<span class="s">"orderby"</span>,[[<span class="s">"Id"</span>,<span class="s">"asc"</span>]]]])
+		oModel.<span class="f">addRow</span>(jArray(<span class="s">"java.lang.Object"</span>,[jDbValue(aRow,<span class="s">"id"</span>),jDbValue(aRow,<span class="s">"spent"</span>),jDbValue(aRow,<span class="s">"category"</span>),jDbValue(aRow,<span class="s">"amount"</span>),jDbValue(aRow,<span class="s">"note"</span>)]))
+	<span class="k">next</span>
+	nTotalAmount = oDb.<span class="f">sum</span>(<span class="s">"Expenses"</span>,<span class="s">"Amount"</span>,[])
+	oTotal.<span class="f">setText</span>(<span class="s">" "</span> + oDb.<span class="f">count</span>(<span class="s">"Expenses"</span>) + <span class="s">" expenses, total "</span> + nTotalAmount)
+	drawChart()
+
+<span class="k">func</span> <span class="f">drawChart</span>
+	oCanvas.<span class="f">clear</span>(<span class="s">"white"</span>)
+	aTotals = []
+	nMax = <span class="n">1</span>
+	<span class="k">for</span> cName <span class="k">in</span> aCategories
+		nSum = oDb.<span class="f">sum</span>(<span class="s">"Expenses"</span>,<span class="s">"Amount"</span>,[<span class="s">"Category"</span>,<span class="s">"="</span>,cName])
+		<span class="k">if</span> <span class="k">not</span> isnumber(nSum)
+			nSum = <span class="n">0</span>
+		<span class="k">ok</span>
+		aTotals + nSum
+		<span class="k">if</span> nSum &gt; nMax
+			nMax = nSum
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	aColours = [<span class="s">"orange"</span>,<span class="s">"blue"</span>,<span class="s">"green"</span>,<span class="s">"magenta"</span>]
+	<span class="k">for</span> nAt = <span class="n">1</span> <span class="k">to</span> len(aCategories)
+		nHeight = floor(aTotals[nAt] / nMax * <span class="n">110</span>)
+		nX = <span class="n">40</span> + (nAt - <span class="n">1</span>) * <span class="n">140</span>
+		oCanvas.<span class="f">color</span>(aColours[nAt])
+		oCanvas.<span class="f">fillRect</span>(nX,<span class="n">130</span> - nHeight,<span class="n">90</span>,nHeight)
+		oCanvas.<span class="f">color</span>(<span class="s">"black"</span>)
+		oCanvas.<span class="f">text</span>(aCategories[nAt] + <span class="s">" "</span> + aTotals[nAt],nX,<span class="n">150</span>)
+	<span class="k">next</span>
+	oCanvas.<span class="f">update</span>()
+
+<span class="k">func</span> <span class="f">onAdd</span> aArgs
+	cAmount = trim(oAmount.<span class="f">getText</span>(<span class="k">NULL</span>))
+	<span class="k">if</span> cAmount = <span class="s">""</span> <span class="k">or</span> <span class="k">not</span> isnumber(<span class="n">0</span> + cAmount)
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	oDb.<span class="f">insert</span>(<span class="s">"Expenses"</span>,[[<span class="s">"Spent"</span>,oDay.<span class="f">getText</span>(<span class="k">NULL</span>)],[<span class="s">"Category"</span>,oCategory.<span class="f">getSelectedItem</span>()],[<span class="s">"Amount"</span>,<span class="n">0</span> + cAmount],[<span class="s">"Note"</span>,oNote.<span class="f">getText</span>(<span class="k">NULL</span>)]])
+	oAmount.<span class="f">setText</span>(<span class="s">""</span>)
+	oNote.<span class="f">setText</span>(<span class="s">""</span>)
+	refresh()
+
+<span class="k">func</span> <span class="f">onDelete</span> aArgs
+	nRow = oTable.<span class="f">getSelectedRow</span>()
+	<span class="k">if</span> nRow &gt;= <span class="n">0</span>
+		oDb.<span class="f">remove</span>(<span class="s">"Expenses"</span>,oModel.<span class="f">getValueAt</span>(nRow,<span class="n">0</span>))
+		refresh()
+	<span class="k">ok</span></code></pre></div></details></div></div><div class="item" id="file-explorer"><div class="pic"><img src="img/shots/app-FileExplorer.png" alt="File Explorer" loading="lazy"></div><div class="info"><h3>File Explorer</h3><p>File explorer: a tree of folders on the left, the files of the selected folder in a table on the right.</p><div class="run"><code>cd samples/UsingJava/applications/FileExplorer  then  ring FileExplorer.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># File explorer: a tree of folders on the left, the files of the selected folder in a table on the right.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
@@ -474,7 +580,197 @@ oTimer.<span class="f">stop</span>()
 	<span class="k">next</span>
 	g.<span class="f">dispose</span>()
 	oLabel.<span class="f">repaint</span>(<span class="k">NULL</span>)
-	oInfo.<span class="f">setText</span>(<span class="s">"Generation "</span> + nGeneration)</code></pre></div></details></div></div><div class="item" id="memory-game"><div class="pic"><img src="img/shots/app-MemoryGame.png" alt="Memory Game" loading="lazy"></div><div class="info"><h3>Memory Game</h3><p>A memory game: find the pairs. A Swing timer turns two different cards back.</p><div class="run"><code>cd samples/UsingJava/applications/MemoryGame  then  ring MemoryGame.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A memory game: find the pairs. A Swing timer turns two different cards back.</span>
+	oInfo.<span class="f">setText</span>(<span class="s">"Generation "</span> + nGeneration)</code></pre></div></details></div></div><div class="item" id="image-viewer"><div class="pic"><img src="img/shots/app-ImageViewer.png" alt="Image Viewer" loading="lazy"></div><div class="info"><h3>Image Viewer</h3><p>An image viewer: a picture is drawn at the start (or opened from a file) and changed by Java2D operations: grayscale, invert, flip, half size.</p><div class="run"><code>cd samples/UsingJava/applications/ImageViewer  then  ring ImageViewer.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># An image viewer: a picture is drawn at the start (or opened from a file) and changed by Java2D operations: grayscale, invert, flip, half size.</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using {
+	<span class="s">"java.awt"</span>
+	<span class="s">"java.awt.color"</span>
+	<span class="s">"java.awt.image"</span>
+}
+
+oOriginal = <span class="k">NULL</span>
+oImage = <span class="k">NULL</span>
+oWin = jWindow(<span class="s">"Image viewer"</span>,<span class="n">560</span>,<span class="n">460</span>)
+oPicture = jLabel(<span class="s">""</span>)
+oGray = jButton(<span class="s">"Grayscale"</span>,<span class="s">"onGray"</span>)
+oInvert = jButton(<span class="s">"Invert"</span>,<span class="s">"onInvert"</span>)
+oFlip = jButton(<span class="s">"Flip"</span>,<span class="s">"onFlip"</span>)
+oHalf = jButton(<span class="s">"Half size"</span>,<span class="s">"onHalf"</span>)
+oReset = jButton(<span class="s">"Reset"</span>,<span class="s">"onReset"</span>)
+oOpen = jButton(<span class="s">"Open..."</span>,<span class="s">"onOpen"</span>)
+oStatus = jLabel(<span class="s">" "</span>)
+
+oWin.<span class="f">add</span>([jBorder(
+		jScroll(oPicture),
+		jPad(jRow([oOpen,oGray,oInvert,oFlip,oHalf,oReset],<span class="n">6</span>),<span class="n">6</span>),
+		jPad(oStatus,<span class="n">4</span>),
+		<span class="k">NULL</span>,
+		<span class="k">NULL</span>
+	),<span class="s">"Center"</span>])
+oOriginal = makePicture()
+oImage = oOriginal
+show()
+jShow(oWin)
+jAutoClose()
+jMainLoop()
+
+<span class="c"># a picture that is made with Java2D: a gradient from red to blue and a yellow circle</span>
+<span class="k">func</span> <span class="f">makePicture</span>
+	oNew = (<span class="k">new</span> <span class="t">BufferedImage</span>).@<span class="k">New</span>([<span class="n">240</span>,<span class="n">160</span>,<span class="n">1</span>])
+	oG = oNew.<span class="f">createGraphics</span>()
+	<span class="k">for</span> nX = <span class="n">0</span> <span class="k">to</span> <span class="n">239</span>
+		oG.<span class="f">setColor</span>(jColor(<span class="n">255</span> - floor(nX * <span class="n">255</span> / <span class="n">239</span>),<span class="n">0</span>,floor(nX * <span class="n">255</span> / <span class="n">239</span>)))
+		oG.<span class="f">fillRect</span>(nX,<span class="n">0</span>,<span class="n">1</span>,<span class="n">160</span>)
+	<span class="k">next</span>
+	oG.<span class="f">setColor</span>(jColor(<span class="n">255</span>,<span class="n">220</span>,<span class="n">0</span>))
+	oG.<span class="f">fillOval</span>(<span class="n">80</span>,<span class="n">40</span>,<span class="n">80</span>,<span class="n">80</span>)
+	oG.<span class="f">dispose</span>()
+	<span class="k">return</span> oNew
+
+<span class="k">func</span> <span class="f">show</span>
+	oPicture.<span class="f">setIcon</span>(<span class="k">new</span> <span class="t">ImageIcon</span>(oImage))
+	oStatus.<span class="f">setText</span>(<span class="s">" "</span> + oImage.<span class="f">getWidth</span>(<span class="k">NULL</span>) + <span class="s">" x "</span> + oImage.<span class="f">getHeight</span>(<span class="k">NULL</span>))
+
+<span class="k">func</span> <span class="f">onGray</span> aArgs
+	oOp = (<span class="k">new</span> <span class="t">ColorConvertOp</span>).@<span class="k">New</span>([<span class="t">jStatic</span>(<span class="s">"java.awt.color.ColorSpace"</span>,<span class="s">"getInstance"</span>,[<span class="n">1003</span>]),<span class="k">NULL</span>])
+	oImage = copyOf(oOp.<span class="f">filter</span>(oImage,<span class="k">NULL</span>))
+	show()
+
+<span class="k">func</span> <span class="f">onInvert</span> aArgs
+	oOp = (<span class="k">new</span> <span class="t">RescaleOp</span>).@<span class="k">New</span>([-<span class="n">1</span>,<span class="n">255</span>,<span class="k">NULL</span>])
+	oImage = copyOf(oOp.<span class="f">filter</span>(oImage,<span class="k">NULL</span>))
+	show()
+
+<span class="k">func</span> <span class="f">onFlip</span> aArgs
+	nWidth = oImage.<span class="f">getWidth</span>(<span class="k">NULL</span>)
+	nHeight = oImage.<span class="f">getHeight</span>(<span class="k">NULL</span>)
+	oNew = (<span class="k">new</span> <span class="t">BufferedImage</span>).@<span class="k">New</span>([<span class="t">nWidth</span>,nHeight,<span class="n">1</span>])
+	oG = oNew.<span class="f">createGraphics</span>()
+	oG.<span class="f">drawImage</span>([oImage,nWidth,<span class="n">0</span>,-nWidth,nHeight,<span class="k">NULL</span>])
+	oG.<span class="f">dispose</span>()
+	oImage = oNew
+	show()
+
+<span class="k">func</span> <span class="f">onHalf</span> aArgs
+	nWidth = floor(oImage.<span class="f">getWidth</span>(<span class="k">NULL</span>) / <span class="n">2</span>)
+	nHeight = floor(oImage.<span class="f">getHeight</span>(<span class="k">NULL</span>) / <span class="n">2</span>)
+	oNew = (<span class="k">new</span> <span class="t">BufferedImage</span>).@<span class="k">New</span>([<span class="t">nWidth</span>,nHeight,<span class="n">1</span>])
+	oG = oNew.<span class="f">createGraphics</span>()
+	oG.<span class="f">setRenderingHint</span>(jGetStatic(<span class="s">"java.awt.RenderingHints"</span>,<span class="s">"KEY_INTERPOLATION"</span>),jGetStatic(<span class="s">"java.awt.RenderingHints"</span>,<span class="s">"VALUE_INTERPOLATION_BILINEAR"</span>))
+	oG.<span class="f">drawImage</span>([oImage,<span class="n">0</span>,<span class="n">0</span>,nWidth,nHeight,<span class="k">NULL</span>])
+	oG.<span class="f">dispose</span>()
+	oImage = oNew
+	show()
+
+<span class="k">func</span> <span class="f">onReset</span> aArgs
+	oImage = oOriginal
+	show()
+
+<span class="k">func</span> <span class="f">onOpen</span> aArgs
+	cName = jOpenFile(<span class="s">"Open a picture"</span>)
+	<span class="k">if</span> cName != <span class="s">""</span>
+		oRead = jStatic(<span class="s">"javax.imageio.ImageIO"</span>,<span class="s">"read"</span>,[jNew(<span class="s">"java.io.File"</span>,[cName])])
+		<span class="k">if</span> <span class="k">not</span> isnull(oRead)
+			oOriginal = copyOf(oRead)
+			oImage = oOriginal
+			show()
+		<span class="k">ok</span>
+	<span class="k">ok</span>
+
+<span class="c"># a copy of any image as an RGB image</span>
+<span class="k">func</span> <span class="f">copyOf</span> oSource
+	nWidth = oSource.<span class="f">getWidth</span>(<span class="k">NULL</span>)
+	nHeight = oSource.<span class="f">getHeight</span>(<span class="k">NULL</span>)
+	oNew = (<span class="k">new</span> <span class="t">BufferedImage</span>).@<span class="k">New</span>([<span class="t">nWidth</span>,nHeight,<span class="n">1</span>])
+	oG = oNew.<span class="f">createGraphics</span>()
+	oG.<span class="f">drawImage</span>([oSource,<span class="n">0</span>,<span class="n">0</span>,<span class="k">NULL</span>])
+	oG.<span class="f">dispose</span>()
+	<span class="k">return</span> oNew</code></pre></div></details></div></div><div class="item" id="log-analyzer"><div class="pic"><img src="img/shots/app-LogAnalyzer.png" alt="Log Analyzer" loading="lazy"></div><div class="info"><h3>Log Analyzer</h3><p>A log analyzer: jQuery counts and filters the lines of a log file (a sample log is made at the start; "Open..." reads another one).</p><div class="run"><code>cd samples/UsingJava/applications/LogAnalyzer  then  ring LogAnalyzer.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A log analyzer: jQuery counts and filters the lines of a log file (a sample log is made at the start; "Open..." reads another one).</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using {
+	<span class="s">"javax.swing.table"</span>
+}
+
+aLevels = [<span class="s">"INFO"</span>,<span class="s">"WARN"</span>,<span class="s">"ERROR"</span>]
+aSources = [<span class="s">"db"</span>,<span class="s">"web"</span>,<span class="s">"auth"</span>]
+cFile = jProperty(<span class="s">"java.io.tmpdir"</span>) + <span class="s">"/ringjava_sample.log"</span>
+makeSampleLog(cFile)
+aEntries = []
+
+oWin = jWindow(<span class="s">"Log analyzer"</span>,<span class="n">720</span>,<span class="n">480</span>)
+oLevel = jCombo([<span class="s">"All levels"</span>,<span class="s">"INFO"</span>,<span class="s">"WARN"</span>,<span class="s">"ERROR"</span>],<span class="s">"onRefresh"</span>)
+oSearch = jField(<span class="s">""</span>,<span class="n">16</span>,<span class="s">"onRefresh"</span>)
+oOpen = jButton(<span class="s">"Open..."</span>,<span class="s">"onOpen"</span>)
+oModel = (<span class="k">new</span> <span class="t">DefaultTableModel</span>).@<span class="k">New</span>([<span class="t">jArray</span>(<span class="s">"java.lang.String"</span>,[<span class="s">"Time"</span>,<span class="s">"Level"</span>,<span class="s">"Source"</span>,<span class="s">"Message"</span>]),<span class="n">0</span>])
+oTable = <span class="k">new</span> <span class="t">JTable</span>(oModel)
+oSummary = jLabel(<span class="s">" "</span>)
+oFile = jLabel(<span class="s">" "</span>)
+
+oWin.<span class="f">add</span>([jBorder(
+		jScroll(oTable),
+		jPad(jRow([jLabel(<span class="s">"Level"</span>),oLevel,jLabel(<span class="s">"Message contains"</span>),oSearch,oOpen],<span class="n">6</span>),<span class="n">6</span>),
+		jPad(jColumn([oSummary,oFile],<span class="n">4</span>),<span class="n">6</span>),
+		<span class="k">NULL</span>,
+		<span class="k">NULL</span>
+	),<span class="s">"Center"</span>])
+loadFile(cFile)
+jShow(oWin)
+jAutoClose()
+jMainLoop()
+
+<span class="k">func</span> <span class="f">makeSampleLog</span> cName
+	aLines = []
+	<span class="k">for</span> nAt = <span class="n">0</span> <span class="k">to</span> <span class="n">59</span>
+		cLevel = aLevels[(nAt * <span class="n">7</span>) % <span class="n">5</span> % <span class="n">3</span> + <span class="n">1</span>]
+		cSource = aSources[nAt % <span class="n">3</span> + <span class="n">1</span>]
+		cTime = <span class="s">"12:"</span> + right(<span class="s">"0"</span> + floor(nAt / <span class="n">2</span>),<span class="n">2</span>) + <span class="s">":"</span> + right(<span class="s">"0"</span> + (nAt % <span class="n">2</span>) * <span class="n">30</span>,<span class="n">2</span>)
+		aLines + (<span class="s">"2024-05-01 "</span> + cTime + <span class="s">" "</span> + cLevel + <span class="s">" ["</span> + cSource + <span class="s">"] message number "</span> + nAt)
+	<span class="k">next</span>
+	write(cName,jQuery(aLines).<span class="f">join</span>(nl))
+
+<span class="c"># every line is "date time LEVEL [source] message": a list [time, level, source, message]</span>
+<span class="k">func</span> <span class="f">loadFile</span> cName
+	aEntries = []
+	<span class="k">for</span> cLine <span class="k">in</span> str2list(substr(read(cName),char(<span class="n">13</span>),<span class="s">""</span>))
+		aParts = str2list(substr(cLine,<span class="s">" "</span>,nl))
+		<span class="k">if</span> len(aParts) &gt;= <span class="n">5</span> <span class="k">and</span> left(aParts[<span class="n">4</span>],<span class="n">1</span>) = <span class="s">"["</span>
+			cMessage = <span class="s">""</span>
+			<span class="k">for</span> nAt = <span class="n">5</span> <span class="k">to</span> len(aParts)
+				cMessage += aParts[nAt] + <span class="s">" "</span>
+			<span class="k">next</span>
+			aEntries + [aParts[<span class="n">2</span>],aParts[<span class="n">3</span>],substr(aParts[<span class="n">4</span>],<span class="n">2</span>,len(aParts[<span class="n">4</span>]) - <span class="n">2</span>),trim(cMessage)]
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	oFile.<span class="f">setText</span>(<span class="s">" "</span> + cName)
+	refresh()
+
+<span class="k">func</span> <span class="f">refresh</span>
+	oQuery = jQuery(aEntries)
+	<span class="k">if</span> oLevel.<span class="f">getSelectedIndex</span>() &gt; <span class="n">0</span>
+		oQuery = oQuery.<span class="f">filter</span>(<span class="s">"x[2] = '"</span> + oLevel.<span class="f">getSelectedItem</span>() + <span class="s">"'"</span>)
+	<span class="k">ok</span>
+	cText = trim(oSearch.<span class="f">getText</span>(<span class="k">NULL</span>))
+	<span class="k">if</span> cText != <span class="s">""</span>
+		oQuery = oQuery.<span class="f">filter</span>(<span class="s">"substr(x[4],'"</span> + cText + <span class="s">"') &gt; 0"</span>)
+	<span class="k">ok</span>
+	aShown = oQuery.<span class="f">toList</span>()
+	oModel.<span class="f">setRowCount</span>(<span class="n">0</span>)
+	<span class="k">for</span> aEntry <span class="k">in</span> aShown
+		oModel.<span class="f">addRow</span>(jArray(<span class="s">"java.lang.Object"</span>,aEntry))
+	<span class="k">next</span>
+	aCounts = jQuery(aEntries).<span class="f">groupBy</span>(<span class="s">"x[2]"</span>).<span class="f">map</span>(<span class="s">"x[1] + ' ' + len(x[2])"</span>).<span class="f">toList</span>()
+	oSummary.<span class="f">setText</span>(<span class="s">" "</span> + len(aShown) + <span class="s">" of "</span> + len(aEntries) + <span class="s">" lines   ("</span> + jQuery(aCounts).<span class="f">join</span>(<span class="s">", "</span>) + <span class="s">")"</span>)
+
+<span class="k">func</span> <span class="f">onRefresh</span> aArgs
+	refresh()
+
+<span class="k">func</span> <span class="f">onOpen</span> aArgs
+	cName = jOpenFile(<span class="s">"Open a log file"</span>)
+	<span class="k">if</span> cName != <span class="s">""</span>
+		loadFile(cName)
+	<span class="k">ok</span></code></pre></div></details></div></div><div class="item" id="memory-game"><div class="pic"><img src="img/shots/app-MemoryGame.png" alt="Memory Game" loading="lazy"></div><div class="info"><h3>Memory Game</h3><p>A memory game: find the pairs. A Swing timer turns two different cards back.</p><div class="run"><code>cd samples/UsingJava/applications/MemoryGame  then  ring MemoryGame.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A memory game: find the pairs. A Swing timer turns two different cards back.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
@@ -577,7 +873,141 @@ jMainLoop()
 	<span class="k">next</span>
 	aOpen = []
 	lBusy = <span class="k">false</span>
-	oStatus.<span class="f">setText</span>(<span class="s">"Found "</span> + nFound + <span class="s">" pairs, "</span> + nMoves + <span class="s">" moves"</span>)</code></pre></div></details></div></div><div class="item" id="notepad"><div class="pic"><img src="img/shots/app-Notepad.png" alt="Notepad" loading="lazy"></div><div class="info"><h3>Notepad</h3><p>Notepad: a menu, a text area, and the open/save dialogs (JFileChooser) with Java file I/O.</p><div class="run"><code>cd samples/UsingJava/applications/Notepad  then  ring Notepad.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Notepad: a menu, a text area, and the open/save dialogs (JFileChooser) with Java file I/O.</span>
+	oStatus.<span class="f">setText</span>(<span class="s">"Found "</span> + nFound + <span class="s">" pairs, "</span> + nMoves + <span class="s">" moves"</span>)</code></pre></div></details></div></div><div class="item" id="minesweeper"><div class="pic"><img src="img/shots/app-Minesweeper.png" alt="Minesweeper" loading="lazy"></div><div class="info"><h3>Minesweeper</h3><p>Minesweeper: a 9 x 9 grid of buttons, 10 mines. Click a cell to open it (an empty cell opens its neighbours); the "Flag" box marks a mine instead of opening.</p><div class="run"><code>cd samples/UsingJava/applications/Minesweeper  then  ring Minesweeper.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Minesweeper: a 9 x 9 grid of buttons, 10 mines. Click a cell to open it (an empty cell opens its neighbours); the "Flag" box marks a mine instead of opening.</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+nSize = <span class="n">9</span>
+nMines = <span class="n">10</span>
+aMine = []
+aShown = []
+aFlag = []
+aButtons = []
+lOver = <span class="k">false</span>
+nOpened = <span class="n">0</span>
+
+oWin = jWindow(<span class="s">"Minesweeper"</span>,<span class="n">420</span>,<span class="n">480</span>)
+oFlag = jCheck(<span class="s">"Flag"</span>,<span class="k">false</span>,<span class="s">""</span>)
+oNew = jButton(<span class="s">"New game"</span>,<span class="s">"onNew"</span>)
+oStatus = jLabel(<span class="s">" "</span>)
+<span class="k">for</span> nAt = <span class="n">1</span> <span class="k">to</span> nSize * nSize
+	oButton = jButton(<span class="s">" "</span>,<span class="s">"onCell"</span>)
+	oButton.<span class="f">setActionCommand</span>(<span class="s">""</span> + nAt)
+	oButton.<span class="f">setMargin</span>(jNew(<span class="s">"java.awt.Insets"</span>,[<span class="n">0</span>,<span class="n">0</span>,<span class="n">0</span>,<span class="n">0</span>]))
+	aButtons + oButton
+<span class="k">next</span>
+oWin.<span class="f">add</span>([jBorder(
+		jGrid(nSize,nSize,aButtons,<span class="n">1</span>),
+		jPad(jRow([oNew,oFlag,oStatus],<span class="n">10</span>),<span class="n">6</span>),
+		<span class="k">NULL</span>,
+		<span class="k">NULL</span>,
+		<span class="k">NULL</span>
+	),<span class="s">"Center"</span>])
+newGame()
+jShow(oWin)
+jAutoClose()
+jMainLoop()
+
+<span class="k">func</span> <span class="f">newGame</span>
+	lOver = <span class="k">false</span>
+	nOpened = <span class="n">0</span>
+	aMine = list(nSize * nSize)
+	aShown = list(nSize * nSize)
+	aFlag = list(nSize * nSize)
+	<span class="k">for</span> nAt = <span class="n">1</span> <span class="k">to</span> nSize * nSize
+		aMine[nAt] = <span class="n">0</span>
+		aShown[nAt] = <span class="n">0</span>
+		aFlag[nAt] = <span class="n">0</span>
+		aButtons[nAt].<span class="f">setText</span>(<span class="s">" "</span>)
+		aButtons[nAt].<span class="f">setEnabled</span>(<span class="k">true</span>)
+	<span class="k">next</span>
+	nPlaced = <span class="n">0</span>
+	<span class="k">while</span> nPlaced &lt; nMines
+		nAt = random(nSize * nSize - <span class="n">1</span>) + <span class="n">1</span>
+		<span class="k">if</span> aMine[nAt] = <span class="n">0</span>
+			aMine[nAt] = <span class="n">1</span>
+			nPlaced++
+		<span class="k">ok</span>
+	<span class="k">end</span>
+	oStatus.<span class="f">setText</span>(<span class="s">"Mines: "</span> + nMines)
+
+<span class="c"># the cells around a cell: a list of numbers</span>
+<span class="k">func</span> <span class="f">around</span> nAt
+	nRow = floor((nAt - <span class="n">1</span>) / nSize)
+	nCol = (nAt - <span class="n">1</span>) % nSize
+	aOut = []
+	<span class="k">for</span> nDy = -<span class="n">1</span> <span class="k">to</span> <span class="n">1</span>
+		<span class="k">for</span> nDx = -<span class="n">1</span> <span class="k">to</span> <span class="n">1</span>
+			<span class="k">if</span> nDx != <span class="n">0</span> <span class="k">or</span> nDy != <span class="n">0</span>
+				nR = nRow + nDy
+				nC = nCol + nDx
+				<span class="k">if</span> nR &gt;= <span class="n">0</span> <span class="k">and</span> nR &lt; nSize <span class="k">and</span> nC &gt;= <span class="n">0</span> <span class="k">and</span> nC &lt; nSize
+					aOut + (nR * nSize + nC + <span class="n">1</span>)
+				<span class="k">ok</span>
+			<span class="k">ok</span>
+		<span class="k">next</span>
+	<span class="k">next</span>
+	<span class="k">return</span> aOut
+
+<span class="k">func</span> <span class="f">mineCount</span> nAt
+	nCount = <span class="n">0</span>
+	<span class="k">for</span> nOther <span class="k">in</span> around(nAt)
+		nCount += aMine[nOther]
+	<span class="k">next</span>
+	<span class="k">return</span> nCount
+
+<span class="k">func</span> <span class="f">openCell</span> nAt
+	<span class="k">if</span> aShown[nAt] = <span class="n">1</span> <span class="k">or</span> aFlag[nAt] = <span class="n">1</span>
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	aShown[nAt] = <span class="n">1</span>
+	nOpened++
+	nCount = mineCount(nAt)
+	aButtons[nAt].<span class="f">setEnabled</span>(<span class="k">false</span>)
+	<span class="k">if</span> nCount &gt; <span class="n">0</span>
+		aButtons[nAt].<span class="f">setText</span>(<span class="s">""</span> + nCount)
+	<span class="k">else</span>
+		<span class="k">for</span> nOther <span class="k">in</span> around(nAt)
+			openCell(nOther)
+		<span class="k">next</span>
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">onCell</span> aArgs
+	<span class="k">if</span> lOver
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	nAt = <span class="n">0</span> + aArgs[<span class="n">1</span>].<span class="f">getActionCommand</span>()
+	<span class="k">if</span> oFlag.<span class="f">isSelected</span>()
+		<span class="k">if</span> aShown[nAt] = <span class="n">0</span>
+			aFlag[nAt] = <span class="n">1</span> - aFlag[nAt]
+			<span class="k">if</span> aFlag[nAt] = <span class="n">1</span>
+				aButtons[nAt].<span class="f">setText</span>(<span class="s">"F"</span>)
+			<span class="k">else</span>
+				aButtons[nAt].<span class="f">setText</span>(<span class="s">" "</span>)
+			<span class="k">ok</span>
+		<span class="k">ok</span>
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	<span class="k">if</span> aFlag[nAt] = <span class="n">1</span>
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	<span class="k">if</span> aMine[nAt] = <span class="n">1</span>
+		lOver = <span class="k">true</span>
+		<span class="k">for</span> nCell = <span class="n">1</span> <span class="k">to</span> nSize * nSize
+			<span class="k">if</span> aMine[nCell] = <span class="n">1</span>
+				aButtons[nCell].<span class="f">setText</span>(<span class="s">"*"</span>)
+			<span class="k">ok</span>
+		<span class="k">next</span>
+		oStatus.<span class="f">setText</span>(<span class="s">"Game over"</span>)
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	openCell(nAt)
+	<span class="k">if</span> nOpened = nSize * nSize - nMines
+		lOver = <span class="k">true</span>
+		oStatus.<span class="f">setText</span>(<span class="s">"You win!"</span>)
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">onNew</span> aArgs
+	newGame()</code></pre></div></details></div></div><div class="item" id="notepad"><div class="pic"><img src="img/shots/app-Notepad.png" alt="Notepad" loading="lazy"></div><div class="info"><h3>Notepad</h3><p>Notepad: a menu, a text area, and the open/save dialogs (JFileChooser) with Java file I/O.</p><div class="run"><code>cd samples/UsingJava/applications/Notepad  then  ring Notepad.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Notepad: a menu, a text area, and the open/save dialogs (JFileChooser) with Java file I/O.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
@@ -1574,7 +2004,7 @@ jMainLoop()
 		<span class="k">ok</span>
 	<span class="k">next</span>
 	<span class="k">return</span> aList</code></pre></div></details></div></div></div>
-<div class="pager"><a href="tut-25-webserver.html"><small>Previous</small>A web server</a><a class="next" href="samples.html"><small>Next</small>Samples with their output</a></div>
+<div class="pager"><a href="tut-28-json-api.html"><small>Previous</small>A JSON API</a><a class="next" href="samples.html"><small>Next</small>Samples with their output</a></div>
 <footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
 </article>
 <aside class="toc" id="toc"></aside>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A CSV report · RingJava</title>
+<meta name="description" content="Java reads and writes the files, jQuery groups and totals the rows.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="queries.html">Queries</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<a href="builders.html">Window builders</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<a href="tut-22-queries.html">Queries</a>
+<a href="tut-23-builders.html">Window builders</a>
+<a href="tut-24-javadatabase.html">JavaDatabase</a>
+<a href="tut-25-webserver.html">A web server</a>
+<a href="tut-26-csv-report.html" class="cur">A CSV report</a>
+<a href="tut-27-images.html">Images</a>
+<a href="tut-28-json-api.html">A JSON API</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="web.html">Web server</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>A CSV report</h1><p class="lead">Java reads and writes the files, jQuery groups and totals the rows.</p>
+<h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
+<ul><li>writing and reading a text file with <code>java.nio.file.Files</code>,</li><li>turning lines into rows (a list of lists),</li><li><code>sum</code>, <code>sortByDesc</code>, <code>first</code> and <code>groupBy</code> of <code>jQuery</code> on the rows,</li><li>writing a report and cleaning up.</li></ul>
+<h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch26_csv_report.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 26: a CSV report - Java reads and writes the files, jQuery groups and totals the rows</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using {
+	<span class="s">"java.io"</span>
+	<span class="s">"java.nio.file"</span>
+}
+
+Files = <span class="k">new</span> <span class="t">Files</span>
+
+<span class="c"># 1. a CSV file in a temporary folder, written with java.nio.file</span>
+oFolder = Files.<span class="f">createTempDirectory</span>([<span class="s">"report"</span>,[]])
+oSales = oFolder.<span class="f">resolve</span>(<span class="s">"sales.csv"</span>)
+cCsv = <span class="s">"region,product,units,price"</span> + nl +
+	<span class="s">"North,Book,3,30"</span> + nl +
+	<span class="s">"South,Course,1,120"</span> + nl +
+	<span class="s">"North,Course,2,120"</span> + nl +
+	<span class="s">"East,Book,5,30"</span> + nl +
+	<span class="s">"South,Book,4,30"</span> + nl +
+	<span class="s">"East,Coffee,10,4"</span>
+Files.<span class="f">writeString</span>([oSales,cCsv,[]])
+
+<span class="c"># 2. read it back, line by line, into a list of rows (the first line has the names of the columns)</span>
+aLines = Files.<span class="f">readAllLines</span>(oSales).<span class="f">toList</span>()
+aRows = []
+<span class="k">for</span> nAt = <span class="n">2</span> <span class="k">to</span> len(aLines)
+	aParts = str2list(substr(aLines[nAt],<span class="s">","</span>,nl))
+	aRows + [aParts[<span class="n">1</span>],aParts[<span class="n">2</span>],<span class="n">0</span> + aParts[<span class="n">3</span>],<span class="n">0</span> + aParts[<span class="n">4</span>]]
+<span class="k">next</span>
+? <span class="s">""</span> + len(aRows) + <span class="s">" rows"</span>
+
+<span class="c"># 3. totals with jQuery: x[3] * x[4] is units times price</span>
+? <span class="s">"revenue "</span> + jQuery(aRows).<span class="f">sum</span>(<span class="s">"x[3] * x[4]"</span>)
+? <span class="s">"best sale "</span> + jQuery(aRows).<span class="f">sortByDesc</span>(<span class="s">"x[3] * x[4]"</span>).<span class="f">first</span>()[<span class="n">2</span>]
+
+<span class="c"># 4. a group for each region with its total, biggest first</span>
+aByRegion = jQuery(aRows).<span class="f">groupBy</span>(<span class="s">"x[1]"</span>).<span class="f">map</span>(<span class="s">"[x[1], jQuery(x[2]).sum('x[3] * x[4]')]"</span>).<span class="f">sortByDesc</span>(<span class="s">"x[2]"</span>).<span class="f">toList</span>()
+<span class="k">for</span> aGroup <span class="k">in</span> aByRegion
+	? aGroup[<span class="n">1</span>] + <span class="s">": "</span> + aGroup[<span class="n">2</span>]
+<span class="k">next</span>
+
+<span class="c"># 5. the report is written with Java too</span>
+aReport = [ <span class="s">"Revenue by region"</span> ]
+<span class="k">for</span> aGroup <span class="k">in</span> aByRegion
+	aReport + (aGroup[<span class="n">1</span>] + <span class="s">";"</span> + aGroup[<span class="n">2</span>])
+<span class="k">next</span>
+oReport = oFolder.<span class="f">resolve</span>(<span class="s">"report.txt"</span>)
+Files.<span class="f">writeString</span>([oReport,jQuery(aReport).<span class="f">join</span>(nl),[]])
+? <span class="s">"report: "</span> + len(Files.<span class="f">readAllLines</span>(oReport).<span class="f">toList</span>()) + <span class="s">" lines"</span>
+
+<span class="c"># 6. clean up</span>
+Files.<span class="f">delete</span>(oSales)
+Files.<span class="f">delete</span>(oReport)
+Files.<span class="f">delete</span>(oFolder)
+? <span class="s">"folder is gone: "</span> + (<span class="k">not</span> Files.<span class="f">exists</span>(oFolder,[]))</code></pre></div>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>6 rows
+revenue 760
+best sale Course
+North: 330
+South: 240
+East: 190
+report: 4 lines
+folder is gone: 1</code></pre></div>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
+<p><code>Files.readAllLines</code> gives a Java list that <code>toList()</code> turns into a Ring list of texts. Each line is split at the commas and the numbers are converted with <code>0 + text</code>. After that everything is Ring: <code>groupBy("x[1]")</code> gives <code>[region, rows]</code> pairs and the <code>map</code> that follows totals each group with a second <code>jQuery</code>. Java writes the report again with <code>Files.writeString</code>.</p>
+<h2 id="exercises">Exercises<a class="anchor" href="#exercises">#</a></h2>
+<ol><li>Add the average price of each product.</li><li>Write the report as a CSV file too.</li><li>Read a file that has a header line you did not expect and show a clear error.</li></ol>
+<h2 id="next">Next<a class="anchor" href="#next">#</a></h2>
+<p><a href="tut-27-images.html">Images</a></p>
+<div class="pager"><a href="tut-25-webserver.html"><small>Previous</small>A web server</a><a class="next" href="tut-27-images.html"><small>Next</small>Images</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

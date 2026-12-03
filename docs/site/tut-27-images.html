@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Images · RingJava</title>
+<meta name="description" content="Draw a picture in memory, change it with a Java2D operation, save it as a PNG file and read it back.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="queries.html">Queries</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<a href="builders.html">Window builders</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<a href="tut-22-queries.html">Queries</a>
+<a href="tut-23-builders.html">Window builders</a>
+<a href="tut-24-javadatabase.html">JavaDatabase</a>
+<a href="tut-25-webserver.html">A web server</a>
+<a href="tut-26-csv-report.html">A CSV report</a>
+<a href="tut-27-images.html" class="cur">Images</a>
+<a href="tut-28-json-api.html">A JSON API</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="web.html">Web server</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>Images</h1><p class="lead">Draw a picture in memory, change it with a Java2D operation, save it as a PNG file and read it back.</p>
+<h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
+<ul><li><code>BufferedImage</code> and <code>createGraphics()</code>,</li><li>the colour of a pixel as a number,</li><li><code>RescaleOp</code>: one call changes the whole picture,</li><li><code>ImageIO.write</code> and <code>ImageIO.read</code>.</li></ul>
+<h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch27_images.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 27: images - draw, change and save a picture with Java2D and ImageIO (no window)</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using {
+	<span class="s">"java.awt"</span>
+	<span class="s">"java.awt.color"</span>
+	<span class="s">"java.awt.image"</span>
+}
+
+<span class="c"># 1. a picture in memory: 100 x 60 pixels with a red background and a blue square</span>
+oImage = (<span class="k">new</span> <span class="t">BufferedImage</span>).@<span class="k">New</span>([<span class="n">100</span>,<span class="n">60</span>,<span class="n">1</span>])
+oG = oImage.<span class="f">createGraphics</span>()
+oG.<span class="f">setColor</span>(jColor(<span class="n">220</span>,<span class="n">30</span>,<span class="n">30</span>))
+oG.<span class="f">fillRect</span>(<span class="n">0</span>,<span class="n">0</span>,<span class="n">100</span>,<span class="n">60</span>)
+oG.<span class="f">setColor</span>(jColor(<span class="n">30</span>,<span class="n">30</span>,<span class="n">220</span>))
+oG.<span class="f">fillRect</span>(<span class="n">60</span>,<span class="n">10</span>,<span class="n">30</span>,<span class="n">30</span>)
+oG.<span class="f">dispose</span>()
+? <span class="s">"size "</span> + oImage.<span class="f">getWidth</span>(<span class="k">NULL</span>) + <span class="s">" x "</span> + oImage.<span class="f">getHeight</span>(<span class="k">NULL</span>)
+
+<span class="c"># 2. the colour of a pixel is a number 0xRRGGBB</span>
+? <span class="s">"pixel (5,5)   = "</span> + (oImage.<span class="f">getRGB</span>([<span class="n">5</span>,<span class="n">5</span>]) &amp; <span class="n">16777215</span>)
+? <span class="s">"pixel (70,20) = "</span> + (oImage.<span class="f">getRGB</span>([<span class="n">70</span>,<span class="n">20</span>]) &amp; <span class="n">16777215</span>)
+
+<span class="c"># 3. a Java2D operation changes the whole picture in one call: invert the colours</span>
+oInvert = (<span class="k">new</span> <span class="t">RescaleOp</span>).@<span class="k">New</span>([-<span class="n">1</span>,<span class="n">255</span>,<span class="k">NULL</span>])
+oNegative = oInvert.<span class="f">filter</span>(oImage,<span class="k">NULL</span>)
+? <span class="s">"inverted (5,5) = "</span> + (oNegative.<span class="f">getRGB</span>([<span class="n">5</span>,<span class="n">5</span>]) &amp; <span class="n">16777215</span>)
+
+<span class="c"># 4. save as a PNG file and read it back</span>
+oFile = jNew(<span class="s">"java.io.File"</span>,[jProperty(<span class="s">"java.io.tmpdir"</span>) + <span class="s">"/ringjava_tutorial.png"</span>])
+jStatic(<span class="s">"javax.imageio.ImageIO"</span>,<span class="s">"write"</span>,[oImage,<span class="s">"png"</span>,oFile])
+? <span class="s">"saved "</span> + oFile.<span class="f">length</span>() + <span class="s">" bytes? "</span> + (oFile.<span class="f">length</span>() &gt; <span class="n">100</span>)
+oBack = jStatic(<span class="s">"javax.imageio.ImageIO"</span>,<span class="s">"read"</span>,[oFile])
+? <span class="s">"read back "</span> + oBack.<span class="f">getWidth</span>(<span class="k">NULL</span>) + <span class="s">" x "</span> + oBack.<span class="f">getHeight</span>(<span class="k">NULL</span>) + <span class="s">", same pixel: "</span> + (oBack.<span class="f">getRGB</span>([<span class="n">70</span>,<span class="n">20</span>]) = oImage.<span class="f">getRGB</span>([<span class="n">70</span>,<span class="n">20</span>]))
+oFile.<span class="f">delete</span>()
+
+<span class="c"># 5. a loop over the pixels is a call into Java for every pixel: count the blue ones for a small picture</span>
+nBlue = <span class="n">0</span>
+<span class="k">for</span> nX = <span class="n">55</span> <span class="k">to</span> <span class="n">95</span>
+	<span class="k">if</span> (oImage.<span class="f">getRGB</span>([nX,<span class="n">25</span>]) &amp; <span class="n">255</span>) &gt; <span class="n">200</span>
+		nBlue++
+	<span class="k">ok</span>
+<span class="k">next</span>
+? <span class="s">"blue pixels on a line: "</span> + nBlue</code></pre></div>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>size 100 x 60
+pixel (5,5)   = 14425630
+pixel (70,20) = 1973980
+inverted (5,5) = 2351585
+saved 269 bytes? 1
+read back 100 x 60, same pixel: 1
+blue pixels on a line: 30</code></pre></div>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
+<p>Every call from Ring to Java has a cost, so a loop over thousands of pixels is slow. Use an operation of Java2D (<code>RescaleOp</code>, <code>ColorConvertOp</code>, <code>drawImage</code> with another size) for the whole picture, and a loop only for the few pixels you need. The application <em>ImageViewer</em> uses the same operations behind its buttons.</p>
+<h2 id="exercises">Exercises<a class="anchor" href="#exercises">#</a></h2>
+<ol><li>Make the picture gray with <code>ColorConvertOp</code>.</li><li>Draw a text with <code>drawString</code> and save the picture as a JPEG.</li><li>Make a thumbnail of half the size with <code>drawImage</code>.</li></ol>
+<h2 id="next">Next<a class="anchor" href="#next">#</a></h2>
+<p><a href="tut-28-json-api.html">A JSON API</a></p>
+<div class="pager"><a href="tut-26-csv-report.html"><small>Previous</small>A CSV report</a><a class="next" href="tut-28-json-api.html"><small>Next</small>A JSON API</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

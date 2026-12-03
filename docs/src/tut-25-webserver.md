@@ -28,4 +28,4 @@ The server of the JDK runs on its own threads, but the handlers are Ring functio
 
 ## Next
 
-[Applications](applications.html)
+[A CSV report](tut-26-csv-report.html)

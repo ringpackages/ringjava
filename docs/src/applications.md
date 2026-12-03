@@ -1,6 +1,6 @@
 ---
 title: Applications
-lead: Sixteen complete programs written in Ring with Swing: games, tools, database and web applications. Each has a screenshot made by the program itself.
+lead: Twenty complete programs written in Ring with Swing: games, tools, database and web applications. Each has a screenshot made by the program itself.
 ---
 
 Every application has its own folder: for example `cd samples/UsingJava/applications/TicTacToe`, then `ring TicTacToe.ring`. Set `RINGJAVA_AUTOCLOSE` to a number of milliseconds to close the window by itself.
@@ -23,5 +23,9 @@ Every application has its own folder: for example `cd samples/UsingJava/applicat
 | PaintBoard | `JCanvas`: tools, colours, mouse events, saving a picture |
 | SalesExplorer | `jQuery`: filter, sort, group and total, shown in a table |
 | WebDashboard | `JavaWebServer` started and stopped from a window |
+| ExpenseTracker | `JavaDatabase`, a table and a bar chart on `JCanvas` |
+| LogAnalyzer | `jQuery` over the lines of a log file, a table, an open dialog |
+| Minesweeper | a grid of buttons, flood fill, flag mode |
+| ImageViewer | Java2D operations on a picture: gray, invert, flip, half size |
 
 {{gallery:apps}}
