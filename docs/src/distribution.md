@@ -25,11 +25,11 @@ sh extensions/ringjava/buildclang.sh      # macOS: lib/libring_java.dylib and li
 
 `setup.ring` copies `ringjava.jar` and `paramnames.txt` to `ring/lib` on these systems (the extension looks for them next to the library). The JVM is loaded at run time from the JDK (`libjvm.so`, `libjvm.dylib`), so nothing links to a Java version.
 
-> [!NOTE] The Windows build is the one that is tested in every step. The Linux and macOS build scripts and the code paths of `ring_java.c` for them (`dlopen`, `pthread`) have not been run on those systems yet.
+> [!NOTE] The Linux build was tried on Ubuntu (WSL, Ring 1.28, JDK 21): the tests, the tutorials, the applications and a program made by ring2exe run there. macOS has not been tried yet.
 
 ## A Java runtime of its own
 
-`ring tools/javatools/makeruntime.ring` builds a small Java runtime with `jlink` in `ring/bin/jre`:
+`ring tools/javatools/makeruntime.ring` builds a small Java runtime with `jlink` in `ring/bin/jre` (`ring/lib/jre` on Linux and macOS, next to the library):
 
 ```
 ring tools/javatools/makeruntime.ring                                     all the standard modules (about 60 MB)
@@ -48,6 +48,17 @@ ring tools/javatools/bundle.ring target/windows java.lang java.util javax.swing
 1. `-java` copies `ring_java.dll`, `ringjava.jar`, `paramnames.txt` and the folder `jre` (when it exists) into `target/windows`. On Linux and macOS it copies the library and the jar, and the program needs Java 17 or later (the package dependency `default-jre` is added for Ubuntu).
 2. `bundle.ring` puts the Ring classes of the packages that the program uses in `target/windows/javalib/generated`. Name every package of `using { }`, and the ones whose objects the program receives from Java and uses by their classes. Without names all the packages are copied (about 14 MB). The library inside the program looks for them there when its own folder does not exist.
 3. Copy the `target/windows` folder: it has everything. This was tested: the folder was copied elsewhere and the program ran with the Ring folder moved away, `JAVA_HOME` empty and no Java on the `PATH`.
+
+On Linux the steps are the same, with these differences (this was tried: the folder was copied to another place and the program ran with `env -i`, without `JAVA_HOME`, without Java on the `PATH` and without the Ring folder):
+
+```
+ring2exe myprogram.ring -dist -java
+cp -r ring/lib/jre target/linux/dist_using_scripts/lib/jre                  # ring2exe copies the runtime only on Windows
+ring tools/javatools/bundle.ring target/linux/dist_using_scripts/bin java.lang java.util
+cd target/linux/dist_using_scripts && LD_LIBRARY_PATH=$PWD/lib ./bin/myprogram
+```
+
+The library is in `lib` (`libring.so`, `libring_java.so`, `ringjava.jar`, `paramnames.txt` and `jre`), the program in `bin`, and the generated classes in `bin/javalib/generated`, next to the program. The install scripts that ring2exe writes copy the libraries to `/usr/lib`; a runtime in `lib/jre` is then not next to `libring_java.so`: use `LD_LIBRARY_PATH` as above, or let the computer have Java 17 or later (the scripts install `default-jre`).
 
 A program that uses Maven packages (`jMaven`) downloads them to `~/.ringjava/maven` the first time it runs; to carry the jars with the program use `jClasspath` with the jar files and `jImportFrom` with classes that `jGenerateClasses` made.
 
