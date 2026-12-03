@@ -51,7 +51,7 @@ jJavaFXClasses(<span class="s">"21.0.2"</span>)                 <span class="c">
 using { <span class="s">"javafx.stage"</span> <span class="s">"javafx.scene"</span> <span class="s">"javafx.scene.control"</span> <span class="s">"javafx.scene.layout"</span> }
 
 oButton = <span class="k">new</span> <span class="t">Button</span>(<span class="s">"Click me"</span>)
-oButton.<span class="f">setOnAction</span>(jCallback(<span class="s">"onClick"</span>))
+oButton.<span class="f">setOnAction</span>(<span class="s">"onClick"</span>)
 oStage = <span class="k">new</span> <span class="t">Stage</span>
 oStage.<span class="f">setScene</span>((<span class="k">new</span> <span class="t">Scene</span>).@<span class="k">New</span>([ <span class="k">new</span> <span class="t">StackPane</span>(oButton) , <span class="n">320</span> , <span class="n">160</span> ]))
 oStage.<span class="f">show</span>()

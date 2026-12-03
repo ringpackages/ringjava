@@ -14,7 +14,7 @@ jJavaFXClasses("21.0.2")                 # the Ring classes of javafx.* (made on
 using { "javafx.stage" "javafx.scene" "javafx.scene.control" "javafx.scene.layout" }
 
 oButton = new Button("Click me")
-oButton.setOnAction(jCallback("onClick"))
+oButton.setOnAction("onClick")
 oStage = new Stage
 oStage.setScene((new Scene).@New([ new StackPane(oButton) , 320 , 160 ]))
 oStage.show()

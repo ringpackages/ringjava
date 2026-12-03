@@ -14,7 +14,7 @@ oFrame = new JFrame("Hello")
 oFrame.setDefaultCloseOperation(2)             # DISPOSE_ON_CLOSE
 oFrame.setSize([320,160])
 oButton = new JButton("Click me")
-oButton.addActionListener(jCallback("onClick"))
+oButton.addActionListener("onClick")
 oFrame.add([oButton,"Center"])
 oFrame.setVisible(true)
 
@@ -29,7 +29,7 @@ func onClick aArgs
 Swing has one thread for everything that touches a window: the event thread (EDT). A Ring program has its own thread. `jGui()` joins them. `using { "javax.swing" }` and `using { "java.awt" }` call it for you (as `using` does in RingDotNet), so a program needs no extra line:
 
 - every call of Ring to Java runs **on the event thread**; the Ring thread waits for the answer and runs the callbacks meanwhile;
-- an **event** (a listener that is a Ring function: `jCallback("onClick")`) is queued for the Ring thread, which runs it in `jMainLoop()`, `jSleep()`, `jWaitUntil()`, `jPump()` or while it waits for a call;
+- an **event** (a listener that is a Ring function: `"onClick"`) is queued for the Ring thread, which runs it in `jMainLoop()`, `jSleep()`, `jWaitUntil()`, `jPump()` or while it waits for a call;
 - a listener without an answer (`actionPerformed`, `mouseClicked` ...) does not hold the event thread: the Ring function can call anything, **also modal dialogs**
   (`jMessage`, `JFileChooser.showOpenDialog`, `dispose()`), and a Swing timer keeps running while the dialog is open;
 - a listener with an answer (a comparator, a cell renderer) holds the event thread until the Ring function ends; the calls inside it run at once on the Ring thread.

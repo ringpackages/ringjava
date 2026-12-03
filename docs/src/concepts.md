@@ -100,7 +100,7 @@ made by `tools/javatools/DumpParams.java` from the `src.zip` of the JDK) and for
 | a Java object | any parameter that accepts it |
 | a list | an array of any type (`["a","b"]` for `String[]`), `List`, `Collection`, `Iterable`, `Set`, a varargs parameter |
 | `jNull()` | any parameter that is not a primitive |
-| `jCallback("name")` | an interface (a `Runnable`, a `Comparator`...), see [Callbacks and threads](callbacks-threads.html) |
+| `"name"` or `"code"` (`jCallback("name")` is the explicit form) | an interface (a `Runnable`, a `Comparator`...), see [Callbacks and threads](callbacks-threads.html) |
 | `jInt(5)`, `jLong`, `jFloat`, `jChar("a")`, `jBool`... | exactly that type, when the overload must be chosen by you (`list.remove(jInt(0))` removes by index) |
 
 The bridge compares the values with **every overload that has this number of parameters** and takes the cheapest match (an `int` parameter for a whole

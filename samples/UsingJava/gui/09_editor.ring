@@ -40,7 +40,7 @@ jMainLoop()
 
 func addItem oMenu, cText, cFunction
 	oItem = new JMenuItem(cText)
-	oItem.addActionListener(jCallback(cFunction))
+	oItem.addActionListener(cFunction)
 	oMenu.add(oItem)
 
 func onNew aArgs

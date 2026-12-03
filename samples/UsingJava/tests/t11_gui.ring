@@ -17,7 +17,7 @@ jtCheck("using calls jGui",nJavaGuiKind,1)
 
 # a listener that is a Ring function: doClick() runs on the event thread and the listener runs on the Ring thread
 oButton = new JButton("Go")
-oButton.addActionListener(jCallback("onClick"))
+oButton.addActionListener("onClick")
 oButton.doClick(NULL)
 jtCheck("button click",nClicks,1)
 oButton.doClick(NULL)
@@ -27,7 +27,7 @@ jtCheck("action command",cText,"Go")
 # a call from inside an event: the Ring thread runs it while the event thread waits
 oLabel = new JLabel("start")
 oButton2 = new JButton("Change")
-oButton2.addActionListener(jCallback("onChange"))
+oButton2.addActionListener("onChange")
 oButton2.doClick(NULL)
 jtCheck("call inside the event",oLabel.getText(),"changed by the event")
 
@@ -36,7 +36,7 @@ oField = new JTextField("abc")
 jtCheck("text field",oField.getText(NULL),"abc")
 oField.setText("new text")
 jtCheck("set text",oField.getText(NULL),"new text")
-oField.getDocument().addDocumentListener(jCallback("onDocument"))
+oField.getDocument().addDocumentListener("onDocument")
 oField.setText("again")
 jtCheck("document events",len(aEvents) > 0,1)
 

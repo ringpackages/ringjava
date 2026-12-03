@@ -15,7 +15,7 @@ oFrame.setLocationRelativeTo(NULL)
 oLabel  = new JLabel("Press the button")
 oLabel.setHorizontalAlignment(0)            # CENTER
 oButton = new JButton("Click me")
-oButton.addActionListener(jCallback("onClick"))
+oButton.addActionListener("onClick")
 
 oFrame.add([oLabel,"Center"])
 oFrame.add([oButton,"South"])

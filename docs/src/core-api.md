@@ -56,7 +56,7 @@ In every call the one item of `aArgs` can be a list of key/value pairs: `jStatic
 
 | Function | Meaning |
 | --- | --- |
-| `jCallback(cFunctionOrCode)` | Ring code that Java runs, to pass where an interface is expected |
+| `jCallback(cFunctionOrCode)` | Ring code that Java runs. A plain text does the same where an interface is expected; use `jCallback` where a `String` parameter also fits (`new Thread(jCallback("work"))`) or to keep the callback in a variable |
 | `jCallbackAll(cFunction)` | the same, also for the default methods of the interface |
 | `jPump(nMillis)` | run the callbacks that other Java threads wait for (wait up to `nMillis` for one) |
 | `jSleep(nMillis)`, `jJoin(oThread)`, `jWaitUntil(cFunction,nMillis)` | waits that serve callbacks |

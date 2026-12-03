@@ -25,12 +25,12 @@ oGrid.setLayout((new GridLayout).@New([4,4,4,4]))
 for cKey in ["7","8","9","/","4","5","6","*","1","2","3","-","0",".","=","+"]
 	oButton = new JButton(cKey)
 	oButton.setFont((new Font).@New(["SansSerif",1,20]))
-	oButton.addActionListener(jCallback("onKey"))
+	oButton.addActionListener("onKey")
 	oGrid.add(oButton)
 next
 oFrame.add([oGrid,"Center"])
 oClear = new JButton("C")
-oClear.addActionListener(jCallback("onKey"))
+oClear.addActionListener("onKey")
 oFrame.add([oClear,"South"])
 
 oFrame.setSize([280,340])

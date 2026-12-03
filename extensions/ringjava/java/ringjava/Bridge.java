@@ -350,6 +350,7 @@ public final class Bridge {
 			if (t == Class.class) return 7;
 			if (t.isAssignableFrom(String.class)) return 5;
 			if (s.b.length == 0 && !t.isPrimitive()) return 9; // NULL (an empty text) is the null reference for an object
+			if (isEventType(t)) return 8; // a text where an event or a function is expected is Ring code (or the name of a Ring function)
 			return -1;
 		}
 		if (a instanceof IntV) {
@@ -416,6 +417,17 @@ public final class Bridge {
 		return -1;
 	}
 
+	/** an interface that Ring code can implement from a text: a functional interface (Runnable, Comparator ...) or a listener (all its methods return nothing) */
+	private static boolean isEventType(Class<?> t) {
+		if (!t.isInterface() || t.isAssignableFrom(String.class)) return false;
+		if (isFunctional(t)) return true;
+		int n = 0;
+		for (Method m : t.getMethods()) {
+			if (Modifier.isAbstract(m.getModifiers()) && !isObjectMethod(m)) { if (m.getReturnType() != void.class) return false; n++; }
+		}
+		return n > 0;
+	}
+
 	private static boolean isFunctional(Class<?> t) {
 		int n = 0;
 		for (Method m : t.getMethods()) if (Modifier.isAbstract(m.getModifiers()) && !isObjectMethod(m)) n++;
@@ -437,6 +449,7 @@ public final class Bridge {
 			if (t.isEnum()) return enumConst(t, s.str());
 			if (t == Class.class) { try { return findClass(s.str()); } catch (ClassNotFoundException e) { throw new IllegalArgumentException(e.getMessage()); } }
 			if (s.b.length == 0 && !t.isPrimitive() && !t.isAssignableFrom(String.class)) return null;
+			if (isEventType(t)) return makeProxy(t, s.str());
 			return s.str();
 		}
 		if (a instanceof IntV) {

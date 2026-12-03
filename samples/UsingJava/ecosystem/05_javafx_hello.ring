@@ -14,7 +14,7 @@ using {
 nClicks = 0
 oLabel  = new Label("Press the button")
 oButton = new Button("Click me")
-oButton.setOnAction(jCallback("onClick"))
+oButton.setOnAction("onClick")
 
 oBox = (new VBox).@New([10])
 oBox.setAlignment(jGetStatic("javafx.geometry.Pos","CENTER"))

@@ -7,18 +7,18 @@ using {
 }
 
 oNames = new ArrayList(["Mahmoud","Ali","Fatima","Sam"])
-oNames.sort(jCallback("byLength"))
+oNames.sort("byLength")
 ? oNames.toString()                         # [Ali, Sam, Fatima, Mahmoud]
 
 # Ring code in a text: aJavaArgs has the arguments of Java, xJavaResult is the answer
-oNames.sort(jCallback("xJavaResult = len(aJavaArgs[2]) - len(aJavaArgs[1])"))
+oNames.sort("xJavaResult = len(aJavaArgs[2]) - len(aJavaArgs[1])")
 ? oNames.toString()                         # the longest first
 
 # a stream with Ring functions
 oStream = oNames.stream()
-? oStream.filter(jCallback("startsWithA")).count()    # names that start with A
+? oStream.filter("startsWithA").count()    # names that start with A
 
-oSquares = (new Arrays).asList([1,2,3,4]).stream().map(jCallback("square"))
+oSquares = (new Arrays).asList([1,2,3,4]).stream().map("square")
 ? oSquares.toList()                         # [1, 4, 9, 16]
 
 func byLength aArgs

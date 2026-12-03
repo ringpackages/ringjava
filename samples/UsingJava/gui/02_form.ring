@@ -30,7 +30,7 @@ oPanel.add(oCountry)
 oPanel.add(new JLabel(""))
 oPanel.add(oNews)
 oSave = new JButton("Save")
-oSave.addActionListener(jCallback("onSave"))
+oSave.addActionListener("onSave")
 oPanel.add(new JLabel(""))
 oPanel.add(oSave)
 

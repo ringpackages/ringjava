@@ -23,7 +23,7 @@ next
 
 # an executor with a pool of threads
 oPool = (new Executors).newFixedThreadPool(2)
-oFuture = oPool.submit(jCallback("compute"))
+oFuture = oPool.submit("compute")
 jWaitUntil("futureDone",5000)
 ? "future = " + oFuture.@get(NULL)
 oPool.shutdown()

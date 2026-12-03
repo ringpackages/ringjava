@@ -17,9 +17,9 @@ oAdd   = new JButton("Add")
 oDel   = new JButton("Remove selected")
 oCount = new JLabel("0 items")
 
-oField.addActionListener(jCallback("onAdd"))             # Enter
-oAdd.addActionListener(jCallback("onAdd"))
-oDel.addActionListener(jCallback("onRemove"))
+oField.addActionListener("onAdd")             # Enter
+oAdd.addActionListener("onAdd")
+oDel.addActionListener("onRemove")
 
 oTop = new JPanel
 oTop.setLayout(new BorderLayout)

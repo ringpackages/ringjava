@@ -17,7 +17,7 @@ for aLanguage in [["Ring",["Ring 1.29","RingDotNet","RingJava"]],["Java",["JDK 2
 next
 
 oTree = new JTree(oRoot)
-oTree.addTreeSelectionListener(jCallback("onSelect"))
+oTree.addTreeSelectionListener("onSelect")
 for nRow = 0 to 2
 	oTree.expandRow(nRow)
 next
