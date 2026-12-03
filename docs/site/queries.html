@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queries · RingJava</title>
+<meta name="description" content="jQuery filters, sorts, groups and totals a Ring list or a Java collection with one chain of calls.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="queries.html" class="cur">Queries</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>Queries</h1><p class="lead">jQuery filters, sorts, groups and totals a Ring list or a Java collection with one chain of calls.</p>
+<p><code>jQuery(source)</code> starts a chain, like LINQ in .NET or streams in Java. The source is a Ring list, a Java collection, array, map or stream, or another query. Each operator gives a new query and leaves the source as it was; <code>toList()</code> or one of the value operators ends the chain.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"java.ring"</span>
+
+aPeople = [[<span class="s">"Ali"</span>,<span class="s">"Cairo"</span>,<span class="n">31</span>],[<span class="s">"Sara"</span>,<span class="s">"Dubai"</span>,<span class="n">27</span>],[<span class="s">"Omar"</span>,<span class="s">"Cairo"</span>,<span class="n">45</span>]]
+
+? jQuery(aPeople).<span class="f">filter</span>(<span class="s">"x[3] &gt; 25"</span>).<span class="f">sortByDesc</span>(<span class="s">"x[3]"</span>).<span class="f">map</span>(<span class="s">"x[1]"</span>).<span class="f">join</span>(<span class="s">", "</span>)</code></pre></div>
+<p>A Java source is copied to a Ring list once (one call into Java, not one per item), and then the chain runs in Ring.</p>
+<h2 id="the-code-of-an-operator">The code of an operator<a class="anchor" href="#the-code-of-an-operator">#</a></h2>
+<p>The code is Ring text, or the name of a Ring function.</p>
+<ul><li><strong>Text</strong>: <code>x</code> is the item and <code>y</code> the second value of <code>reduce</code>. A text such as <code>"x[3] &gt; 25"</code> is an expression; a text that starts with <code>return</code> or has several lines is a function body. The text is compiled once with <code>eval</code> and kept, so a chain in a loop does not compile again.</li><li><strong>A function name</strong>: <code>filter("isSmall")</code> calls <code>func isSmall x</code> with the item.</li><li>The text sees global variables and functions only, not the local variables of the function that builds the chain.</li><li>A Java <code>String</code> is a Ring text and a Java <code>Integer</code> a Ring number when it comes out of a collection; other objects stay Java objects, so <code>x.compareTo(y)</code> and their methods work.</li></ul>
+<h2 id="operators-that-give-a-query">Operators that give a query<a class="anchor" href="#operators-that-give-a-query">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Operator</th><th>Meaning</th></tr></thead><tbody><tr><td><code>filter(code)</code></td><td>the items for which the code is true</td></tr><tr><td><code>map(code)</code></td><td>the results of the code</td></tr><tr><td><code>flatMap(code)</code></td><td>the lists that the code gives, joined into one</td></tr><tr><td><code>sortBy(code)</code>, <code>sortByDesc(code)</code></td><td>sorted by the key that the code gives (stable)</td></tr><tr><td><code>thenBy(code)</code>, <code>thenByDesc(code)</code></td><td>a second (third ...) key after <code>sortBy</code></td></tr><tr><td><code>sorted()</code>, <code>reverse()</code></td><td>sorted by the items themselves; reversed</td></tr><tr><td><code>skip(n)</code>, <code>limit(n)</code></td><td>drop or keep the first n</td></tr><tr><td><code>takeWhile(code)</code>, <code>dropWhile(code)</code></td><td>keep or drop the start while the code is true</td></tr><tr><td><code>distinct()</code></td><td>each value once</td></tr><tr><td><code>concat(list)</code>, <code>union(list)</code>, <code>intersect(list)</code>, <code>except(list)</code></td><td>sets and joins</td></tr><tr><td><code>groupBy(code)</code></td><td>a list of <code>[key, items]</code> in the order of the first item of each key</td></tr></tbody></table></div>
+<h2 id="operators-that-give-a-value">Operators that give a value<a class="anchor" href="#operators-that-give-a-value">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Operator</th><th>Meaning</th></tr></thead><tbody><tr><td><code>toList()</code>, <code>toJava()</code></td><td>a Ring list; a Java <code>ArrayList</code></td></tr><tr><td><code>toMap(keyCode, valueCode)</code></td><td>a list of <code>[key, value]</code> (empty <code>valueCode</code> means the item)</td></tr><tr><td><code>count()</code>, <code>countWhere(code)</code>, <code>isEmpty()</code></td><td>the number of items</td></tr><tr><td><code>anyMatch(code)</code>, <code>allMatch(code)</code>, <code>noneMatch(code)</code>, <code>contains(value)</code></td><td>true or false</td></tr><tr><td><code>first()</code>, <code>firstWhere(code)</code>, <code>firstOr(value)</code>, <code>last()</code>, <code>elementAt(n)</code></td><td>one item; <code>first()</code> of nothing is an error</td></tr><tr><td><code>sum(code)</code>, <code>average(code)</code>, <code>min(code)</code>, <code>max(code)</code></td><td>an empty code means the items themselves</td></tr><tr><td><code>reduce(start, code)</code></td><td><code>x</code> is the result so far and <code>y</code> the item</td></tr><tr><td><code>join(text)</code></td><td>the items as one text</td></tr><tr><td><code>each(code)</code></td><td>run the code for each item</td></tr></tbody></table></div>
+<p><code>jRange(from, to)</code> is the numbers from <code>from</code> to <code>to</code> (down when <code>to</code> is smaller).</p>
+<h2 id="comparing-and-equality">Comparing and equality<a class="anchor" href="#comparing-and-equality">#</a></h2>
+<ul><li>Numbers compare as numbers, texts case-sensitively with <code>strcmp</code>, and Java objects with <code>compareTo</code>.</li><li><code>distinct</code>, <code>union</code>, <code>intersect</code>, <code>except</code>, <code>groupBy</code> and <code>toMap</code> treat numbers and texts by value and Java objects by <code>hashCode</code> and <code>equals</code>, so two equal <code>ArrayList</code> objects are one value.</li><li>A query is eager: each operator runs when you call it.</li></ul>
+<p>An error has the text <code>Java Error: ...</code> like the other errors of the package, for example <code>first()</code> of an empty query: <code>no items</code>.</p>
+<div class="pager"><a href="core-api.html"><small>Previous</small>Core API</a><a class="next" href="callbacks-threads.html"><small>Next</small>Callbacks and threads</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

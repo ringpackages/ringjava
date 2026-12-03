@@ -69,6 +69,14 @@ The output below comes from running the programs (`ringdoc build --refresh` runs
 
 {{output:samples/UsingJava/introduction/08_dynamic.ring}}
 
+## Queries
+
+`samples/UsingJava/introduction/09_query.ring`
+
+{{source:samples/UsingJava/introduction/09_query.ring}}
+
+{{output:samples/UsingJava/introduction/09_query.ring}}
+
 ## A database with H2
 
 `samples/UsingJava/ecosystem/01_h2_database.ring`

@@ -30,6 +30,7 @@ aDocProject = [
 		["distribution","Installing and distributing","Start"],
 		["concepts","Core concepts","Start"],
 		["core-api","Core API","Using Java"],
+		["queries","Queries","Using Java"],
 		["callbacks-threads","Callbacks and threads","Using Java"],
 		["gui","Windows and events","Using Java"],
 		["tutorials","Tutorials home","Tutorials"],

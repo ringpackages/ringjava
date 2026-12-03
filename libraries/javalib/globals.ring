@@ -46,3 +46,7 @@ lJavaStaticsLoading = false   # true while statics.ring makes its objects: they 
 aJavaTimers = []
 nJavaGuiKind = 0          # 0 usual, 1 Swing, 2 JavaFX
 nJavaAutoCloseAt = 0
+
+# The functions that jQuery makes from the Ring code of its operators (query.ring): the code and the name of the function
+aJavaLambdaKeys = []
+aJavaLambdaNames = []

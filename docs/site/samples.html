@@ -30,6 +30,7 @@
 <a href="concepts.html">Core concepts</a>
 <h4>Using Java</h4>
 <a href="core-api.html">Core API</a>
+<a href="queries.html">Queries</a>
 <a href="callbacks-threads.html">Callbacks and threads</a>
 <a href="gui.html">Windows and events</a>
 <h4>Tutorials</h4>
@@ -264,7 +265,7 @@ oReader.<span class="f">close</span>()
 
 oFiles.<span class="f">delete</span>(oPath)
 ? oFiles.<span class="f">exists</span>(oPath,[])                   <span class="c"># 0</span></code></pre></div></details>
-<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>temp file: ringjava15623435809317228783.txt
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>temp file: ringjava3233293201738855036.txt
 33
 first line
 second line
@@ -401,6 +402,58 @@ b
 c
 
 1</code></pre></div>
+<h2 id="queries">Queries<a class="anchor" href="#queries">#</a></h2>
+<p><code>samples/UsingJava/introduction/09_query.ring</code></p>
+<details class="src"><summary>samples/UsingJava/introduction/09_query.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/introduction/09_query.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># jQuery: filter, sort, group and total a list (or any Java collection) with one chain</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+using {
+	<span class="s">"java.util"</span>
+}
+
+aPeople = [
+	[<span class="s">"Ali"</span>,<span class="s">"Cairo"</span>,<span class="n">31</span>],
+	[<span class="s">"Sara"</span>,<span class="s">"Dubai"</span>,<span class="n">27</span>],
+	[<span class="s">"Omar"</span>,<span class="s">"Cairo"</span>,<span class="n">45</span>],
+	[<span class="s">"Lina"</span>,<span class="s">"Riyadh"</span>,<span class="n">38</span>],
+	[<span class="s">"Zaid"</span>,<span class="s">"Dubai"</span>,<span class="n">19</span>]
+]
+
+<span class="c"># the code is Ring text: x is the item (a second value is y)</span>
+? <span class="s">"Over 25, by age, oldest first:"</span>
+<span class="k">for</span> aPerson <span class="k">in</span> jQuery(aPeople).<span class="f">filter</span>(<span class="s">"x[3] &gt; 25"</span>).<span class="f">sortByDesc</span>(<span class="s">"x[3]"</span>).<span class="f">toList</span>()
+	? <span class="s">"  "</span> + aPerson[<span class="n">1</span>] + <span class="s">" ("</span> + aPerson[<span class="n">3</span>] + <span class="s">")"</span>
+<span class="k">next</span>
+
+? <span class="s">"Names: "</span> + jQuery(aPeople).<span class="f">sortBy</span>(<span class="s">"x[1]"</span>).<span class="f">map</span>(<span class="s">"x[1]"</span>).<span class="f">join</span>(<span class="s">", "</span>)
+? <span class="s">"Average age: "</span> + jQuery(aPeople).<span class="f">average</span>(<span class="s">"x[3]"</span>)
+? <span class="s">"Oldest: "</span> + jQuery(aPeople).<span class="f">sortByDesc</span>(<span class="s">"x[3]"</span>).<span class="f">first</span>()[<span class="n">1</span>]
+
+? <span class="s">"By city:"</span>
+<span class="k">for</span> aGroup <span class="k">in</span> jQuery(aPeople).<span class="f">sortBy</span>(<span class="s">"x[2]"</span>).<span class="f">groupBy</span>(<span class="s">"x[2]"</span>).<span class="f">toList</span>()
+	? <span class="s">"  "</span> + aGroup[<span class="n">1</span>] + <span class="s">": "</span> + jQuery(aGroup[<span class="n">2</span>]).<span class="f">map</span>(<span class="s">"x[1]"</span>).<span class="f">join</span>(<span class="s">", "</span>)
+<span class="k">next</span>
+
+<span class="c"># a Java collection is a source too</span>
+oList = <span class="k">new</span> <span class="t">ArrayList</span>
+oList.<span class="f">add</span>(<span class="s">"pear"</span>)
+oList.<span class="f">add</span>(<span class="s">"fig"</span>)
+oList.<span class="f">add</span>(<span class="s">"apple"</span>)
+? jQuery(oList).<span class="f">sortBy</span>(<span class="s">"len(x)"</span>).<span class="f">join</span>(<span class="s">" &lt; "</span>)
+? jQuery(jRange(<span class="n">1</span>,<span class="n">10</span>)).<span class="f">filter</span>(<span class="s">"x % 2 = 0"</span>).<span class="f">map</span>(<span class="s">"x * x"</span>).<span class="f">join</span>(<span class="s">" "</span>)</code></pre></div></details>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>Over 25, by age, oldest first:
+  Omar (45)
+  Lina (38)
+  Ali (31)
+  Sara (27)
+Names: Ali, Lina, Omar, Sara, Zaid
+Average age: 32
+Oldest: Omar
+By city:
+  Cairo: Ali, Omar
+  Dubai: Sara, Zaid
+  Riyadh: Lina
+fig &lt; pear &lt; apple
+4 16 36 64 100</code></pre></div>
 <h2 id="a-database-with-h2">A database with H2<a class="anchor" href="#a-database-with-h2">#</a></h2>
 <p><code>samples/UsingJava/ecosystem/01_h2_database.ring</code></p>
 <details class="src"><summary>samples/UsingJava/ecosystem/01_h2_database.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/ecosystem/01_h2_database.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A database from Ring: the H2 database (a jar from Maven Central) through JDBC. The first run downloads the jar (about 2.5 MB) to ~/.ringjava/maven.</span>

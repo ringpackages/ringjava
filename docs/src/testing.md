@@ -30,13 +30,14 @@ sh samples/UsingJava/tests/run.sh [path/to/ring]
 | `t19_apps` | the buttons of the applications do what they say (a copy of the program presses them and prints what it sees) |
 | `t18_speed` | the caches and shortcuts do not change what a call does: the overload for each kind of values, prototype objects, deferred default objects, the release of handles |
 | `t17_mixins` | an object that is several interfaces at once: the combined Ring class (a compiled class that implements `Runnable`, `Comparable` and `Supplier`), `List.of` |
+| `t20_query` | `jQuery`: every operator, stable and multi-key sorts, Java collections, arrays, maps and streams as sources, objects by `equals` and `compareTo`, the errors |
 | `t16_tutorials` | every tutorial and every application runs without an error (the windows close by themselves; needs the package installed and a display) |
 
 The windows of the samples are checked by `samples/UsingJava/gui/run_all.ps1` or `run_all.sh` (needs a display; each window closes by itself).
 
 ## Linux
 
-The same tests run on Linux (tried on Ubuntu with Ring 1.28 and JDK 21: 19 files, all checks pass, about two minutes). `JAVA_HOME` names the JDK, and `libring.so` (and `libring_java.so`) must be found by the loader when Ring is built as a shared library:
+The same tests run on Linux (tried on Ubuntu with Ring 1.28 and JDK 21: 20 files, all checks pass, about two minutes). `JAVA_HOME` names the JDK, and `libring.so` (and `libring_java.so`) must be found by the loader when Ring is built as a shared library:
 
 ```
 export JAVA_HOME=$HOME/jdk/jdk-21

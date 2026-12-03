@@ -30,6 +30,7 @@
 <a href="concepts.html">Core concepts</a>
 <h4>Using Java</h4>
 <a href="core-api.html">Core API</a>
+<a href="queries.html">Queries</a>
 <a href="callbacks-threads.html" class="cur">Callbacks and threads</a>
 <a href="gui.html">Windows and events</a>
 <h4>Tutorials</h4>
@@ -97,7 +98,7 @@ jWaitUntil(<span class="s">"futureDone"</span>,<span class="n">5000</span>)     
 ? oFuture.@<span class="k">get</span>()</code></pre></div>
 <p>Blocking calls of Java (<code>Thread.join</code>, <code>Future.get</code>, <code>CountDownLatch.await</code>, <code>Thread.sleep</code>) block the Ring program. When no thread needs a callback they are fine; when one does, use the helpers above or poll (<code>isDone()</code>, <code>isAlive()</code>, <code>getCount()</code>).</p>
 <p>Windows and event handlers of Swing run on the event thread of Java (another thread): the Ring program keeps the application alive with a loop that pumps, <code>while oFrame.isVisible() jPump(20) end</code> (see <a href="gui.html">Windows and events</a> for <code>jMainLoop</code>).</p>
-<div class="pager"><a href="core-api.html"><small>Previous</small>Core API</a><a class="next" href="gui.html"><small>Next</small>Windows and events</a></div>
+<div class="pager"><a href="queries.html"><small>Previous</small>Queries</a><a class="next" href="gui.html"><small>Next</small>Windows and events</a></div>
 <footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
 </article>
 <aside class="toc" id="toc"></aside>
