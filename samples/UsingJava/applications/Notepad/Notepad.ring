@@ -93,3 +93,15 @@ func onSaveAs aArgs
 
 func onExit aArgs
 	oFrame.dispose()
+
+# the checks of --selftest: a list of [name, actual, expected]
+func selfTest
+	aChecks = []
+	cFile = currentdir() + "/_note.txt"
+	oText.setText("hello")
+	saveFile()
+	oText.setText("")
+	openFile(cFile)
+	aChecks + ["save and open a file",oText.getText(NULL),"hello"]
+	remove(cFile)
+	return aChecks

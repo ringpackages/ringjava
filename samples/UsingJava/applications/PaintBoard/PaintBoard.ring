@@ -95,3 +95,17 @@ func smaller a, b
 		return a
 	ok
 	return b
+
+# the checks of --selftest: a list of [name, actual, expected]
+func selfTest
+	aChecks = []
+	oTool.setSelectedIndex(2)
+	onPress(10,10)
+	onRelease(60,40)
+	aChecks + ["the rectangle outline",oCanvas.pixel(10,20),0]
+	aChecks + ["the inside is empty",oCanvas.pixel(30,30),16777215]
+	aColourButtons[2].doClick(NULL)
+	aChecks + ["a colour button",cColour,"red"]
+	oClear.doClick(NULL)
+	aChecks + ["Clear",oCanvas.pixel(10,20),16777215]
+	return aChecks

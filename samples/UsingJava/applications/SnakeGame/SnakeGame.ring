@@ -126,3 +126,22 @@ func draw
 	next
 	g.dispose()
 	oLabel.repaint(NULL)
+
+# the checks of --selftest: a list of [name, actual, expected]
+func selfTest
+	aChecks = []
+	aFood = [12,10]
+	nDX = 1
+	nDY = 0
+	onTick(NULL)
+	onTick(NULL)
+	aChecks + ["the snake eats",nScore,1]
+	aChecks + ["the snake grows",len(aSnake),4]
+	restart()
+	aChecks + ["restart",len(aSnake),3]
+	aSnake = [[19,10],[18,10],[17,10]]
+	nDX = 1
+	nDY = 0
+	onTick(NULL)
+	aChecks + ["the wall ends the game",left(oStatus.getText(),9),"Game over"]
+	return aChecks

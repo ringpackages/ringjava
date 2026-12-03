@@ -69,7 +69,7 @@ a modal dialog blocks the program.
 | `jInput(cText,cTitle)` | a box for a text: the text, or `""` when cancelled |
 | `jColor(r,g,b)` | a `java.awt.Color` |
 | `jScreenSize()` | `[width, height]` of the screen |
-| `jAutoClose()` | closes the windows after `RINGJAVA_AUTOCLOSE` milliseconds when that environment variable is set (for the automatic run of the samples) |
+| `jAutoClose()` | closes the windows after `RINGJAVA_AUTOCLOSE` milliseconds when that environment variable is set (for the automatic run of the samples); with `--selftest` it first runs the `selfTest()` function of the program (see [the applications](applications.html)) |
 
 ## Events
 

@@ -105,3 +105,21 @@ func copyOf oSource
 	oG.drawImage([oSource,0,0,NULL])
 	oG.dispose()
 	return oNew
+
+# the checks of --selftest: a list of [name, actual, expected]
+func selfTest
+	aChecks = []
+	aChecks + ["the first pixel",oImage.getRGB([0,0]) & 16777215,16711680]
+	oInvert.doClick(NULL)
+	aChecks + ["Invert",oImage.getRGB([0,0]) & 16777215,65535]
+	oReset.doClick(NULL)
+	oFlip.doClick(NULL)
+	aChecks + ["Flip",oImage.getRGB([239,0]) & 16777215,16711680]
+	oReset.doClick(NULL)
+	oHalf.doClick(NULL)
+	aChecks + ["Half the size",oImage.getWidth(NULL),120]
+	oReset.doClick(NULL)
+	oGray.doClick(NULL)
+	nPixel = oImage.getRGB([0,0]) & 16777215
+	aChecks + ["Grey has equal channels",floor(nPixel / 65536) = floor(nPixel / 256) % 256,1]
+	return aChecks

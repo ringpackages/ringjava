@@ -128,3 +128,16 @@ func convertTemperature nValue,nFrom,nTo
 		return nCelsius + 273.15
 	ok
 	return nCelsius
+
+# the checks of --selftest: a list of [name, actual, expected]
+func selfTest
+	aChecks = []
+	oValue.setText("100")
+	aChecks + ["100 metres in kilometres",oResult.getText(),"0.1"]
+	oValue.setText("x")
+	aChecks + ["not a number",oResult.getText(),"-"]
+	oKind.setSelectedIndex(2)
+	oValue.setText("100")
+	oTo.setSelectedIndex(1)
+	aChecks + ["100 degrees Celsius in Fahrenheit",oResult.getText(),"212"]
+	return aChecks

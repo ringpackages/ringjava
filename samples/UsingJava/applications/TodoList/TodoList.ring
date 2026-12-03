@@ -89,3 +89,20 @@ func onDelete aArgs
 		oDb.remove("Tasks",nId)
 		refresh()
 	ok
+
+# the checks of --selftest: a list of [name, actual, expected]
+func selfTest
+	aChecks = []
+	aChecks + ["the tasks at the start",len(aIds),3]
+	oTitle.setText("Water the plants")
+	oAdd.doClick(NULL)
+	aChecks + ["Add",len(aIds),4]
+	oList.setSelectedIndex(0)
+	oToggle.doClick(NULL)
+	oFilter.setSelectedIndex(1)
+	aChecks + ["the filter of the open tasks",len(aIds),2]
+	oFilter.setSelectedIndex(0)
+	oList.setSelectedIndex(0)
+	oDelete.doClick(NULL)
+	aChecks + ["Delete",len(aIds),3]
+	return aChecks

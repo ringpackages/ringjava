@@ -102,3 +102,19 @@ func onHide aArgs
 	aOpen = []
 	lBusy = false
 	oStatus.setText("Found " + nFound + " pairs, " + nMoves + " moves")
+
+# the checks of --selftest: a list of [name, actual, expected]
+func selfTest
+	aChecks = []
+	nB = 0
+	for n = 2 to 16
+		if aCards[n] = aCards[1]
+			nB = n
+		ok
+	next
+	aButtons[1].doClick(NULL)
+	aButtons[nB].doClick(NULL)
+	aChecks + ["a pair found",nFound,1]
+	oNew.doClick(NULL)
+	aChecks + ["New game",nFound,0]
+	return aChecks

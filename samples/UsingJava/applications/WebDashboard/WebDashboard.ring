@@ -69,3 +69,14 @@ func pageHello oRequest
 	nHits++
 	say("GET " + oRequest.path())
 	return "Hello " + oRequest.param("name")
+
+# the checks of --selftest: a list of [name, actual, expected]
+func selfTest
+	aChecks = []
+	oStart.doClick(NULL)
+	aChecks + ["the address",left(cBase,7),"http://"]
+	aChecks + ["a request",jHttpGet(cBase + "/hello/Ann")[2],"Hello Ann"]
+	aChecks + ["the hits",nHits,1]
+	oStop.doClick(NULL)
+	aChecks + ["stopped",oAddress.getText(),"not running"]
+	return aChecks

@@ -67,3 +67,19 @@ func refresh
 
 func onRefresh aArgs
 	refresh()
+
+# the checks of --selftest: a list of [name, actual, expected]
+func selfTest
+	aChecks = []
+	aChecks + ["all the sales",oModel.getRowCount(),40]
+	oRegion.setSelectedIndex(1)
+	refresh()
+	aChecks + ["one region",oModel.getRowCount(),10]
+	oRegion.setSelectedIndex(0)
+	oSearch.setText("coffee")
+	refresh()
+	aChecks + ["a product",oModel.getRowCount(),10]
+	oRegion.setSelectedIndex(1)
+	refresh()
+	aChecks + ["a product in a region",oModel.getRowCount(),0]
+	return aChecks

@@ -91,3 +91,19 @@ func onDelete aArgs
 	nId = oModel.getValueAt(oTable.convertRowIndexToModel(nRow),0)
 	jSqlExec(oDb,"delete from contact where id = ?",[nId])
 	load_rows(oSearch.getText(NULL))
+
+# the checks of --selftest: a list of [name, actual, expected]
+func selfTest
+	aChecks = []
+	aChecks + ["the contacts at the start",oModel.getRowCount(),4]
+	oSearch.setText("cairo")
+	aChecks + ["the search keeps the contacts of Cairo",oModel.getRowCount(),2]
+	oSearch.setText("")
+	oName.setText("Zed")
+	oCity.setText("Luxor")
+	oAdd.doClick(NULL)
+	aChecks + ["Add makes a row",oModel.getRowCount(),5]
+	oTable.setRowSelectionInterval(0,0)
+	oDelete.doClick(NULL)
+	aChecks + ["Delete removes the selected row",oModel.getRowCount(),4]
+	return aChecks

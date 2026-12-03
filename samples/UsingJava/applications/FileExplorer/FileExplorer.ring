@@ -87,3 +87,11 @@ func onSelect aArgs
 		next
 	ok
 	oStatus.setText(" " + oDir.getAbsolutePath() + " - " + nCount + " items")
+
+# the checks of --selftest: a list of [name, actual, expected]
+func selfTest
+	aChecks = []
+	aChecks + ["the start folder is listed",oModel.getRowCount() > 0,1]
+	aChecks + ["the status names the items",substr(oStatus.getText()," items") > 0,1]
+	aChecks + ["the root of the tree",oTree.getRowCount() > 0,1]
+	return aChecks

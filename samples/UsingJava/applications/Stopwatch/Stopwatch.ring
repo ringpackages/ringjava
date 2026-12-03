@@ -86,3 +86,14 @@ func onReset aArgs
 	oStartStop.setText("Start")
 	oLaps.clear()
 	oTime.setText("00:00.0")
+
+# the checks of --selftest: a list of [name, actual, expected]
+func selfTest
+	aChecks = []
+	oStartStop.doClick(NULL)
+	oLap.doClick(NULL)
+	aChecks + ["a lap",oLaps.getSize(),1]
+	oReset.doClick(NULL)
+	aChecks + ["Reset clears the time",oTime.getText(),"00:00.0"]
+	aChecks + ["Reset clears the laps",oLaps.getSize(),0]
+	return aChecks

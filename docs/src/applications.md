@@ -29,3 +29,20 @@ Every application has its own folder: for example `cd samples/UsingJava/applicat
 | ImageViewer | Java2D operations on a picture: gray, invert, flip, half size |
 
 {{gallery:apps}}
+
+## Self test
+
+Every application checks itself: `ring TicTacToe.ring --selftest` builds the window, presses its buttons, compares what it shows with what it should show, prints a line for each check and ends with status 0 (all passed) or 1.
+
+```
+ring TicTacToe.ring --selftest
+```
+
+```
+ok   after five moves
+ok   X completes the line
+ok   New game
+3 passed, 0 failed
+```
+
+The checks are in the function `selfTest()` at the end of the program: it returns a list of `[name, actual, expected]`. `jAutoClose()` (called before `jMainLoop()`) runs it when the argument `--selftest` or the variable `RINGJAVA_SELFTEST` is present, so the same works in an application of your own, and in a program made by ring2exe. The test `t25_selftest.ring` runs the twenty applications this way.

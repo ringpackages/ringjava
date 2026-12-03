@@ -109,13 +109,56 @@ func jScreenSize
 
 # Close the windows after n milliseconds when the environment variable RINGJAVA_AUTOCLOSE is set (for the automatic runs of the samples): the sample
 # calls jAutoClose() once before jMainLoop(). Without the variable nothing happens.
+# When the program is started with the argument --selftest (or RINGJAVA_SELFTEST is set) and defines the function selfTest(), which returns a
+# list of checks [ [name, actual, expected], ... ], the checks run here (the window is built, nothing is pumped yet), each one is printed as
+# "ok" or "FAIL", then the program ends with status 0 (all passed) or 1.
 func jAutoClose
+	if jvSelfTestAsked() and isfunction("selfTest")
+		jvSelfTestRun()
+	ok
 	j_cMillis = sysget("RINGJAVA_AUTOCLOSE")
 	if j_cMillis = "" or not isdigit(j_cMillis[1])
 		return false
 	ok
 	nJavaAutoCloseAt = java_now() + (0 + j_cMillis)
 	return true
+
+func jvSelfTestAsked
+	if sysget("RINGJAVA_SELFTEST") != ""
+		return true
+	ok
+	return find(sysargv,"--selftest") > 0
+
+func jvSelfTestRun
+	j_aChecks = selfTest()
+	j_nPassed = 0
+	j_nFailed = 0
+	for j_aCheck in j_aChecks
+		j_cActual = jvSelfTestText(j_aCheck[2])
+		j_cExpected = jvSelfTestText(j_aCheck[3])
+		if j_cActual = j_cExpected
+			? "ok   " + j_aCheck[1]
+			j_nPassed++
+		else
+			? "FAIL " + j_aCheck[1] + ": expected " + j_cExpected + ", got " + j_cActual
+			j_nFailed++
+		ok
+	next
+	? "" + j_nPassed + " passed, " + j_nFailed + " failed"
+	j_nStatus = 0
+	if j_nFailed > 0
+		j_nStatus = 1
+	ok
+	jStatic("java.lang.System","exit",[j_nStatus])
+
+func jvSelfTestText j_xValue
+	if isnumber(j_xValue)
+		return "" + j_xValue
+	ok
+	if isstring(j_xValue)
+		return j_xValue
+	ok
+	return "<" + type(j_xValue) + ">"
 
 func jvAutoCloseNow  j_aArgs
 	if nJavaGuiKind = 2

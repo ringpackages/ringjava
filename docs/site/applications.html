@@ -184,7 +184,23 @@ oDb.<span class="f">close</span>()
 	<span class="k">ok</span>
 	nId = oModel.<span class="f">getValueAt</span>(oTable.<span class="f">convertRowIndexToModel</span>(nRow),<span class="n">0</span>)
 	jSqlExec(oDb,<span class="s">"delete from contact where id = ?"</span>,[nId])
-	load_rows(oSearch.<span class="f">getText</span>(<span class="k">NULL</span>))</code></pre></div></details></div></div><div class="item" id="color-mixer"><div class="pic"><img src="img/shots/app-ColorMixer.png" alt="Color Mixer" loading="lazy"></div><div class="info"><h3>Color Mixer</h3><p>A color mixer: three sliders make a color; the page shows the color, its hex code and the name of the nearest basic color.</p><div class="run"><code>cd samples/UsingJava/applications/ColorMixer  then  ring ColorMixer.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A color mixer: three sliders make a color; the page shows the color, its hex code and the name of the nearest basic color.</span>
+	load_rows(oSearch.<span class="f">getText</span>(<span class="k">NULL</span>))
+
+<span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
+<span class="k">func</span> <span class="f">selfTest</span>
+	aChecks = []
+	aChecks + [<span class="s">"the contacts at the start"</span>,oModel.<span class="f">getRowCount</span>(),<span class="n">4</span>]
+	oSearch.<span class="f">setText</span>(<span class="s">"cairo"</span>)
+	aChecks + [<span class="s">"the search keeps the contacts of Cairo"</span>,oModel.<span class="f">getRowCount</span>(),<span class="n">2</span>]
+	oSearch.<span class="f">setText</span>(<span class="s">""</span>)
+	oName.<span class="f">setText</span>(<span class="s">"Zed"</span>)
+	oCity.<span class="f">setText</span>(<span class="s">"Luxor"</span>)
+	oAdd.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"Add makes a row"</span>,oModel.<span class="f">getRowCount</span>(),<span class="n">5</span>]
+	oTable.<span class="f">setRowSelectionInterval</span>(<span class="n">0</span>,<span class="n">0</span>)
+	oDelete.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"Delete removes the selected row"</span>,oModel.<span class="f">getRowCount</span>(),<span class="n">4</span>]
+	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="color-mixer"><div class="pic"><img src="img/shots/app-ColorMixer.png" alt="Color Mixer" loading="lazy"></div><div class="info"><h3>Color Mixer</h3><p>A color mixer: three sliders make a color; the page shows the color, its hex code and the name of the nearest basic color.</p><div class="run"><code>cd samples/UsingJava/applications/ColorMixer  then  ring ColorMixer.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A color mixer: three sliders make a color; the page shows the color, its hex code and the name of the nearest basic color.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
@@ -252,7 +268,21 @@ jMainLoop()
 			nBest = nI
 		<span class="k">ok</span>
 	<span class="k">next</span>
-	<span class="k">return</span> aBasic[nBest][<span class="n">1</span>]</code></pre></div></details></div></div><div class="item" id="expense-tracker"><div class="pic"><img src="img/shots/app-ExpenseTracker.png" alt="Expense Tracker" loading="lazy"></div><div class="info"><h3>Expense Tracker</h3><p>An expense tracker: JavaDatabase keeps the rows, a JTable lists them and a JCanvas draws the total of each category.</p><div class="run"><code>cd samples/UsingJava/applications/ExpenseTracker  then  ring ExpenseTracker.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># An expense tracker: JavaDatabase keeps the rows, a JTable lists them and a JCanvas draws the total of each category.</span>
+	<span class="k">return</span> aBasic[nBest][<span class="n">1</span>]
+
+<span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
+<span class="k">func</span> <span class="f">selfTest</span>
+	aChecks = []
+	aSliders[<span class="n">1</span>].<span class="f">setValue</span>(<span class="n">255</span>)
+	aSliders[<span class="n">2</span>].<span class="f">setValue</span>(<span class="n">0</span>)
+	aSliders[<span class="n">3</span>].<span class="f">setValue</span>(<span class="n">0</span>)
+	aChecks + [<span class="s">"red slider gives red"</span>,oHex.<span class="f">getText</span>(),<span class="s">"#FF0000   red"</span>]
+	aSliders[<span class="n">1</span>].<span class="f">setValue</span>(<span class="n">255</span>)
+	aSliders[<span class="n">2</span>].<span class="f">setValue</span>(<span class="n">255</span>)
+	aSliders[<span class="n">3</span>].<span class="f">setValue</span>(<span class="n">255</span>)
+	aChecks + [<span class="s">"all sliders give white"</span>,oHex.<span class="f">getText</span>(),<span class="s">"#FFFFFF   white"</span>]
+	aChecks + [<span class="s">"the label follows the slider"</span>,aLabels[<span class="n">1</span>].<span class="f">getText</span>(),<span class="s">"Red: 255"</span>]
+	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="expense-tracker"><div class="pic"><img src="img/shots/app-ExpenseTracker.png" alt="Expense Tracker" loading="lazy"></div><div class="info"><h3>Expense Tracker</h3><p>An expense tracker: JavaDatabase keeps the rows, a JTable lists them and a JCanvas draws the total of each category.</p><div class="run"><code>cd samples/UsingJava/applications/ExpenseTracker  then  ring ExpenseTracker.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># An expense tracker: JavaDatabase keeps the rows, a JTable lists them and a JCanvas draws the total of each category.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
@@ -355,7 +385,20 @@ oDb.<span class="f">close</span>()
 	<span class="k">if</span> nRow &gt;= <span class="n">0</span>
 		oDb.<span class="f">remove</span>(<span class="s">"Expenses"</span>,oModel.<span class="f">getValueAt</span>(nRow,<span class="n">0</span>))
 		refresh()
-	<span class="k">ok</span></code></pre></div></details></div></div><div class="item" id="file-explorer"><div class="pic"><img src="img/shots/app-FileExplorer.png" alt="File Explorer" loading="lazy"></div><div class="info"><h3>File Explorer</h3><p>File explorer: a tree of folders on the left, the files of the selected folder in a table on the right.</p><div class="run"><code>cd samples/UsingJava/applications/FileExplorer  then  ring FileExplorer.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># File explorer: a tree of folders on the left, the files of the selected folder in a table on the right.</span>
+	<span class="k">ok</span>
+
+<span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
+<span class="k">func</span> <span class="f">selfTest</span>
+	aChecks = []
+	aChecks + [<span class="s">"the expenses at the start"</span>,oModel.<span class="f">getRowCount</span>(),<span class="n">5</span>]
+	oAmount.<span class="f">setText</span>(<span class="s">"12.5"</span>)
+	oAdd.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"Add"</span>,oModel.<span class="f">getRowCount</span>(),<span class="n">6</span>]
+	aChecks + [<span class="s">"the total"</span>,oDb.<span class="f">sum</span>(<span class="s">"Expenses"</span>,<span class="s">"Amount"</span>,[]),<span class="n">101.75</span>]
+	oTable.<span class="f">setRowSelectionInterval</span>(<span class="n">0</span>,<span class="n">0</span>)
+	oDelete.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"Delete"</span>,oModel.<span class="f">getRowCount</span>(),<span class="n">5</span>]
+	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="file-explorer"><div class="pic"><img src="img/shots/app-FileExplorer.png" alt="File Explorer" loading="lazy"></div><div class="info"><h3>File Explorer</h3><p>File explorer: a tree of folders on the left, the files of the selected folder in a table on the right.</p><div class="run"><code>cd samples/UsingJava/applications/FileExplorer  then  ring FileExplorer.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># File explorer: a tree of folders on the left, the files of the selected folder in a table on the right.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
@@ -443,7 +486,15 @@ jMainLoop()
 			nCount++
 		<span class="k">next</span>
 	<span class="k">ok</span>
-	oStatus.<span class="f">setText</span>(<span class="s">" "</span> + oDir.<span class="f">getAbsolutePath</span>() + <span class="s">" - "</span> + nCount + <span class="s">" items"</span>)</code></pre></div></details></div></div><div class="item" id="game-of-life"><div class="pic"><img src="img/shots/app-GameOfLife.png" alt="Game Of Life" loading="lazy"></div><div class="info"><h3>Game Of Life</h3><p>Conway's Game of Life: a grid of cells, a timer makes the next generation; click a cell to flip it.</p><div class="run"><code>cd samples/UsingJava/applications/GameOfLife  then  ring GameOfLife.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Conway's Game of Life: a grid of cells, a timer makes the next generation; click a cell to flip it.</span>
+	oStatus.<span class="f">setText</span>(<span class="s">" "</span> + oDir.<span class="f">getAbsolutePath</span>() + <span class="s">" - "</span> + nCount + <span class="s">" items"</span>)
+
+<span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
+<span class="k">func</span> <span class="f">selfTest</span>
+	aChecks = []
+	aChecks + [<span class="s">"the start folder is listed"</span>,oModel.<span class="f">getRowCount</span>() &gt; <span class="n">0</span>,<span class="n">1</span>]
+	aChecks + [<span class="s">"the status names the items"</span>,substr(oStatus.<span class="f">getText</span>(),<span class="s">" items"</span>) &gt; <span class="n">0</span>,<span class="n">1</span>]
+	aChecks + [<span class="s">"the root of the tree"</span>,oTree.<span class="f">getRowCount</span>() &gt; <span class="n">0</span>,<span class="n">1</span>]
+	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="game-of-life"><div class="pic"><img src="img/shots/app-GameOfLife.png" alt="Game Of Life" loading="lazy"></div><div class="info"><h3>Game Of Life</h3><p>Conway's Game of Life: a grid of cells, a timer makes the next generation; click a cell to flip it.</p><div class="run"><code>cd samples/UsingJava/applications/GameOfLife  then  ring GameOfLife.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Conway's Game of Life: a grid of cells, a timer makes the next generation; click a cell to flip it.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
@@ -585,7 +636,36 @@ oTimer.<span class="f">stop</span>()
 	<span class="k">next</span>
 	g.<span class="f">dispose</span>()
 	oLabel.<span class="f">repaint</span>(<span class="k">NULL</span>)
-	oInfo.<span class="f">setText</span>(<span class="s">"Generation "</span> + nGeneration)</code></pre></div></details></div></div><div class="item" id="image-viewer"><div class="pic"><img src="img/shots/app-ImageViewer.png" alt="Image Viewer" loading="lazy"></div><div class="info"><h3>Image Viewer</h3><p>An image viewer: a picture is drawn at the start (or opened from a file) and changed by Java2D operations: grayscale, invert, flip, half size.</p><div class="run"><code>cd samples/UsingJava/applications/ImageViewer  then  ring ImageViewer.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># An image viewer: a picture is drawn at the start (or opened from a file) and changed by Java2D operations: grayscale, invert, flip, half size.</span>
+	oInfo.<span class="f">setText</span>(<span class="s">"Generation "</span> + nGeneration)
+
+<span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
+<span class="k">func</span> <span class="f">selfTest</span>
+	aChecks = []
+	nAlive = <span class="n">0</span>
+	<span class="k">for</span> aRow <span class="k">in</span> aGrid
+		nAlive += sum_row(aRow)
+	<span class="k">next</span>
+	aChecks + [<span class="s">"the cells at the start"</span>,nAlive,<span class="n">10</span>]
+	onTick(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"a generation"</span>,nGeneration,<span class="n">1</span>]
+	onPause(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"Pause"</span>,oPause.<span class="f">getText</span>(),<span class="s">"Run"</span>]
+	onTick(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"a paused game does not move"</span>,nGeneration,<span class="n">1</span>]
+	onClear(<span class="k">NULL</span>)
+	nAlive = <span class="n">0</span>
+	<span class="k">for</span> aRow <span class="k">in</span> aGrid
+		nAlive += sum_row(aRow)
+	<span class="k">next</span>
+	aChecks + [<span class="s">"Clear"</span>,nAlive,<span class="n">0</span>]
+	<span class="k">return</span> aChecks
+
+<span class="k">func</span> <span class="f">sum_row</span> aRow
+	nSum = <span class="n">0</span>
+	<span class="k">for</span> nCell2 <span class="k">in</span> aRow
+		nSum += nCell2
+	<span class="k">next</span>
+	<span class="k">return</span> nSum</code></pre></div></details></div></div><div class="item" id="image-viewer"><div class="pic"><img src="img/shots/app-ImageViewer.png" alt="Image Viewer" loading="lazy"></div><div class="info"><h3>Image Viewer</h3><p>An image viewer: a picture is drawn at the start (or opened from a file) and changed by Java2D operations: grayscale, invert, flip, half size.</p><div class="run"><code>cd samples/UsingJava/applications/ImageViewer  then  ring ImageViewer.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># An image viewer: a picture is drawn at the start (or opened from a file) and changed by Java2D operations: grayscale, invert, flip, half size.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
@@ -691,7 +771,25 @@ jMainLoop()
 	oG = oNew.<span class="f">createGraphics</span>()
 	oG.<span class="f">drawImage</span>([oSource,<span class="n">0</span>,<span class="n">0</span>,<span class="k">NULL</span>])
 	oG.<span class="f">dispose</span>()
-	<span class="k">return</span> oNew</code></pre></div></details></div></div><div class="item" id="log-analyzer"><div class="pic"><img src="img/shots/app-LogAnalyzer.png" alt="Log Analyzer" loading="lazy"></div><div class="info"><h3>Log Analyzer</h3><p>A log analyzer: jQuery counts and filters the lines of a log file (a sample log is made at the start; "Open..." reads another one).</p><div class="run"><code>cd samples/UsingJava/applications/LogAnalyzer  then  ring LogAnalyzer.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A log analyzer: jQuery counts and filters the lines of a log file (a sample log is made at the start; "Open..." reads another one).</span>
+	<span class="k">return</span> oNew
+
+<span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
+<span class="k">func</span> <span class="f">selfTest</span>
+	aChecks = []
+	aChecks + [<span class="s">"the first pixel"</span>,oImage.<span class="f">getRGB</span>([<span class="n">0</span>,<span class="n">0</span>]) &amp; <span class="n">16777215</span>,<span class="n">16711680</span>]
+	oInvert.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"Invert"</span>,oImage.<span class="f">getRGB</span>([<span class="n">0</span>,<span class="n">0</span>]) &amp; <span class="n">16777215</span>,<span class="n">65535</span>]
+	oReset.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oFlip.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"Flip"</span>,oImage.<span class="f">getRGB</span>([<span class="n">239</span>,<span class="n">0</span>]) &amp; <span class="n">16777215</span>,<span class="n">16711680</span>]
+	oReset.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oHalf.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"Half the size"</span>,oImage.<span class="f">getWidth</span>(<span class="k">NULL</span>),<span class="n">120</span>]
+	oReset.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oGray.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	nPixel = oImage.<span class="f">getRGB</span>([<span class="n">0</span>,<span class="n">0</span>]) &amp; <span class="n">16777215</span>
+	aChecks + [<span class="s">"Grey has equal channels"</span>,floor(nPixel / <span class="n">65536</span>) = floor(nPixel / <span class="n">256</span>) % <span class="n">256</span>,<span class="n">1</span>]
+	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="log-analyzer"><div class="pic"><img src="img/shots/app-LogAnalyzer.png" alt="Log Analyzer" loading="lazy"></div><div class="info"><h3>Log Analyzer</h3><p>A log analyzer: jQuery counts and filters the lines of a log file (a sample log is made at the start; "Open..." reads another one).</p><div class="run"><code>cd samples/UsingJava/applications/LogAnalyzer  then  ring LogAnalyzer.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A log analyzer: jQuery counts and filters the lines of a log file (a sample log is made at the start; "Open..." reads another one).</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
@@ -775,7 +873,20 @@ jMainLoop()
 	cName = jOpenFile(<span class="s">"Open a log file"</span>)
 	<span class="k">if</span> cName != <span class="s">""</span>
 		loadFile(cName)
-	<span class="k">ok</span></code></pre></div></details></div></div><div class="item" id="memory-game"><div class="pic"><img src="img/shots/app-MemoryGame.png" alt="Memory Game" loading="lazy"></div><div class="info"><h3>Memory Game</h3><p>A memory game: find the pairs. A Swing timer turns two different cards back.</p><div class="run"><code>cd samples/UsingJava/applications/MemoryGame  then  ring MemoryGame.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A memory game: find the pairs. A Swing timer turns two different cards back.</span>
+	<span class="k">ok</span>
+
+<span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
+<span class="k">func</span> <span class="f">selfTest</span>
+	aChecks = []
+	aChecks + [<span class="s">"the entries"</span>,len(aEntries),<span class="n">60</span>]
+	oLevel.<span class="f">setSelectedIndex</span>(<span class="n">3</span>)
+	refresh()
+	aChecks + [<span class="s">"one level"</span>,oModel.<span class="f">getRowCount</span>(),<span class="n">12</span>]
+	oSearch.<span class="f">setText</span>(<span class="s">"number 5"</span>)
+	refresh()
+	aChecks + [<span class="s">"a search in a level"</span>,oModel.<span class="f">getRowCount</span>(),<span class="n">2</span>]
+	aChecks + [<span class="s">"the first entry"</span>,aEntries[<span class="n">1</span>][<span class="n">1</span>],<span class="s">"12:00:00"</span>]
+	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="memory-game"><div class="pic"><img src="img/shots/app-MemoryGame.png" alt="Memory Game" loading="lazy"></div><div class="info"><h3>Memory Game</h3><p>A memory game: find the pairs. A Swing timer turns two different cards back.</p><div class="run"><code>cd samples/UsingJava/applications/MemoryGame  then  ring MemoryGame.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A memory game: find the pairs. A Swing timer turns two different cards back.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
@@ -878,7 +989,23 @@ jMainLoop()
 	<span class="k">next</span>
 	aOpen = []
 	lBusy = <span class="k">false</span>
-	oStatus.<span class="f">setText</span>(<span class="s">"Found "</span> + nFound + <span class="s">" pairs, "</span> + nMoves + <span class="s">" moves"</span>)</code></pre></div></details></div></div><div class="item" id="minesweeper"><div class="pic"><img src="img/shots/app-Minesweeper.png" alt="Minesweeper" loading="lazy"></div><div class="info"><h3>Minesweeper</h3><p>Minesweeper: a 9 x 9 grid of buttons, 10 mines. Click a cell to open it (an empty cell opens its neighbours); the "Flag" box marks a mine instead of opening.</p><div class="run"><code>cd samples/UsingJava/applications/Minesweeper  then  ring Minesweeper.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Minesweeper: a 9 x 9 grid of buttons, 10 mines. Click a cell to open it (an empty cell opens its neighbours); the "Flag" box marks a mine instead of opening.</span>
+	oStatus.<span class="f">setText</span>(<span class="s">"Found "</span> + nFound + <span class="s">" pairs, "</span> + nMoves + <span class="s">" moves"</span>)
+
+<span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
+<span class="k">func</span> <span class="f">selfTest</span>
+	aChecks = []
+	nB = <span class="n">0</span>
+	<span class="k">for</span> n = <span class="n">2</span> <span class="k">to</span> <span class="n">16</span>
+		<span class="k">if</span> aCards[n] = aCards[<span class="n">1</span>]
+			nB = n
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	aButtons[<span class="n">1</span>].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aButtons[nB].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"a pair found"</span>,nFound,<span class="n">1</span>]
+	oNew.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"New game"</span>,nFound,<span class="n">0</span>]
+	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="minesweeper"><div class="pic"><img src="img/shots/app-Minesweeper.png" alt="Minesweeper" loading="lazy"></div><div class="info"><h3>Minesweeper</h3><p>Minesweeper: a 9 x 9 grid of buttons, 10 mines. Click a cell to open it (an empty cell opens its neighbours); the "Flag" box marks a mine instead of opening.</p><div class="run"><code>cd samples/UsingJava/applications/Minesweeper  then  ring Minesweeper.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Minesweeper: a 9 x 9 grid of buttons, 10 mines. Click a cell to open it (an empty cell opens its neighbours); the "Flag" box marks a mine instead of opening.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
 nSize = <span class="n">9</span>
@@ -1012,7 +1139,29 @@ jMainLoop()
 	<span class="k">ok</span>
 
 <span class="k">func</span> <span class="f">onNew</span> aArgs
-	newGame()</code></pre></div></details></div></div><div class="item" id="notepad"><div class="pic"><img src="img/shots/app-Notepad.png" alt="Notepad" loading="lazy"></div><div class="info"><h3>Notepad</h3><p>Notepad: a menu, a text area, and the open/save dialogs (JFileChooser) with Java file I/O.</p><div class="run"><code>cd samples/UsingJava/applications/Notepad  then  ring Notepad.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Notepad: a menu, a text area, and the open/save dialogs (JFileChooser) with Java file I/O.</span>
+	newGame()
+
+<span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
+<span class="k">func</span> <span class="f">selfTest</span>
+	aChecks = []
+	nSafe = find(aMine,<span class="n">0</span>)
+	aButtons[nSafe].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"a safe cell opens"</span>,nOpened &gt; <span class="n">0</span>,<span class="n">1</span>]
+	nMineAt = find(aMine,<span class="n">1</span>)
+	oFlag.<span class="f">setSelected</span>(<span class="k">true</span>)
+	aButtons[nMineAt].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"a flag"</span>,aFlag[nMineAt],<span class="n">1</span>]
+	oFlag.<span class="f">setSelected</span>(<span class="k">false</span>)
+	aButtons[nMineAt].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"a flagged cell does not open"</span>,oStatus.<span class="f">getText</span>(),<span class="s">"Mines: 10"</span>]
+	oFlag.<span class="f">setSelected</span>(<span class="k">true</span>)
+	aButtons[nMineAt].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oFlag.<span class="f">setSelected</span>(<span class="k">false</span>)
+	aButtons[nMineAt].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"a mine ends the game"</span>,oStatus.<span class="f">getText</span>(),<span class="s">"Game over"</span>]
+	oNew.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"New game"</span>,oStatus.<span class="f">getText</span>(),<span class="s">"Mines: 10"</span>]
+	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="notepad"><div class="pic"><img src="img/shots/app-Notepad.png" alt="Notepad" loading="lazy"></div><div class="info"><h3>Notepad</h3><p>Notepad: a menu, a text area, and the open/save dialogs (JFileChooser) with Java file I/O.</p><div class="run"><code>cd samples/UsingJava/applications/Notepad  then  ring Notepad.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Notepad: a menu, a text area, and the open/save dialogs (JFileChooser) with Java file I/O.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
@@ -1106,7 +1255,19 @@ jMainLoop()
 	<span class="k">ok</span>
 
 <span class="k">func</span> <span class="f">onExit</span> aArgs
-	oFrame.<span class="f">dispose</span>()</code></pre></div></details></div></div><div class="item" id="paint-board"><div class="pic"><img src="img/shots/app-PaintBoard.png" alt="Paint Board" loading="lazy"></div><div class="info"><h3>Paint Board</h3><p>A paint program on JCanvas: a pen, lines, rectangles and ovals, colours, a brush size, an eraser, clear and save as a PNG file.</p><div class="run"><code>cd samples/UsingJava/applications/PaintBoard  then  ring PaintBoard.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A paint program on JCanvas: a pen, lines, rectangles and ovals, colours, a brush size, an eraser, clear and save as a PNG file.</span>
+	oFrame.<span class="f">dispose</span>()
+
+<span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
+<span class="k">func</span> <span class="f">selfTest</span>
+	aChecks = []
+	cFile = currentdir() + <span class="s">"/_note.txt"</span>
+	oText.<span class="f">setText</span>(<span class="s">"hello"</span>)
+	saveFile()
+	oText.<span class="f">setText</span>(<span class="s">""</span>)
+	openFile(cFile)
+	aChecks + [<span class="s">"save and open a file"</span>,oText.<span class="f">getText</span>(<span class="k">NULL</span>),<span class="s">"hello"</span>]
+	remove(cFile)
+	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="paint-board"><div class="pic"><img src="img/shots/app-PaintBoard.png" alt="Paint Board" loading="lazy"></div><div class="info"><h3>Paint Board</h3><p>A paint program on JCanvas: a pen, lines, rectangles and ovals, colours, a brush size, an eraser, clear and save as a PNG file.</p><div class="run"><code>cd samples/UsingJava/applications/PaintBoard  then  ring PaintBoard.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A paint program on JCanvas: a pen, lines, rectangles and ovals, colours, a brush size, an eraser, clear and save as a PNG file.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
 oWin = jWindow(<span class="s">"Paint board"</span>,<span class="n">640</span>,<span class="n">520</span>)
@@ -1202,7 +1363,21 @@ jMainLoop()
 	<span class="k">if</span> a &lt; b
 		<span class="k">return</span> a
 	<span class="k">ok</span>
-	<span class="k">return</span> b</code></pre></div></details></div></div><div class="item" id="password-generator"><div class="pic"><img src="img/shots/app-PasswordGenerator.png" alt="Password Generator" loading="lazy"></div><div class="info"><h3>Password Generator</h3><p>A password generator: SecureRandom picks the characters, a slider the length, check boxes the kinds of characters.</p><div class="run"><code>cd samples/UsingJava/applications/PasswordGenerator  then  ring PasswordGenerator.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A password generator: SecureRandom picks the characters, a slider the length, check boxes the kinds of characters.</span>
+	<span class="k">return</span> b
+
+<span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
+<span class="k">func</span> <span class="f">selfTest</span>
+	aChecks = []
+	oTool.<span class="f">setSelectedIndex</span>(<span class="n">2</span>)
+	onPress(<span class="n">10</span>,<span class="n">10</span>)
+	onRelease(<span class="n">60</span>,<span class="n">40</span>)
+	aChecks + [<span class="s">"the rectangle outline"</span>,oCanvas.<span class="f">pixel</span>(<span class="n">10</span>,<span class="n">20</span>),<span class="n">0</span>]
+	aChecks + [<span class="s">"the inside is empty"</span>,oCanvas.<span class="f">pixel</span>(<span class="n">30</span>,<span class="n">30</span>),<span class="n">16777215</span>]
+	aColourButtons[<span class="n">2</span>].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"a colour button"</span>,cColour,<span class="s">"red"</span>]
+	oClear.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"Clear"</span>,oCanvas.<span class="f">pixel</span>(<span class="n">10</span>,<span class="n">20</span>),<span class="n">16777215</span>]
+	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="password-generator"><div class="pic"><img src="img/shots/app-PasswordGenerator.png" alt="Password Generator" loading="lazy"></div><div class="info"><h3>Password Generator</h3><p>A password generator: SecureRandom picks the characters, a slider the length, check boxes the kinds of characters.</p><div class="run"><code>cd samples/UsingJava/applications/PasswordGenerator  then  ring PasswordGenerator.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A password generator: SecureRandom picks the characters, a slider the length, check boxes the kinds of characters.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
@@ -1282,7 +1457,30 @@ jMainLoop()
 
 <span class="k">func</span> <span class="f">onCopy</span> aArgs
 	oClipboard = jStatic(<span class="s">"java.awt.Toolkit"</span>,<span class="s">"getDefaultToolkit"</span>,[]).<span class="f">getSystemClipboard</span>()
-	oClipboard.<span class="f">setContents</span>(<span class="k">new</span> <span class="t">StringSelection</span>(oPassword.<span class="f">getText</span>(<span class="k">NULL</span>)),<span class="k">NULL</span>)</code></pre></div></details></div></div><div class="item" id="sales-explorer"><div class="pic"><img src="img/shots/app-SalesExplorer.png" alt="Sales Explorer" loading="lazy"></div><div class="info"><h3>Sales Explorer</h3><p>Explore a list of sales with jQuery: filter by region and product, sort, and see the totals by product. The window is made with the builders.</p><div class="run"><code>cd samples/UsingJava/applications/SalesExplorer  then  ring SalesExplorer.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Explore a list of sales with jQuery: filter by region and product, sort, and see the totals by product. The window is made with the builders.</span>
+	oClipboard.<span class="f">setContents</span>(<span class="k">new</span> <span class="t">StringSelection</span>(oPassword.<span class="f">getText</span>(<span class="k">NULL</span>)),<span class="k">NULL</span>)
+
+<span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
+<span class="k">func</span> <span class="f">selfTest</span>
+	aChecks = []
+	aChecks + [<span class="s">"the length at the start"</span>,len(oPassword.<span class="f">getText</span>(<span class="k">NULL</span>)),<span class="n">16</span>]
+	oLength.<span class="f">setValue</span>(<span class="n">8</span>)
+	onGenerate(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"a shorter password"</span>,len(oPassword.<span class="f">getText</span>(<span class="k">NULL</span>)),<span class="n">8</span>]
+	oLower.<span class="f">setSelected</span>(<span class="k">false</span>)
+	oUpper.<span class="f">setSelected</span>(<span class="k">false</span>)
+	onGenerate(<span class="k">NULL</span>)
+	cText = oPassword.<span class="f">getText</span>(<span class="k">NULL</span>)
+	nDigits = <span class="n">0</span>
+	<span class="k">for</span> nI = <span class="n">1</span> <span class="k">to</span> len(cText)
+		<span class="k">if</span> isdigit(cText[nI])
+			nDigits++
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	aChecks + [<span class="s">"digits only"</span>,nDigits,<span class="n">8</span>]
+	oDigits.<span class="f">setSelected</span>(<span class="k">false</span>)
+	onGenerate(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"nothing chosen"</span>,oPassword.<span class="f">getText</span>(<span class="k">NULL</span>),<span class="s">"choose some characters"</span>]
+	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="sales-explorer"><div class="pic"><img src="img/shots/app-SalesExplorer.png" alt="Sales Explorer" loading="lazy"></div><div class="info"><h3>Sales Explorer</h3><p>Explore a list of sales with jQuery: filter by region and product, sort, and see the totals by product. The window is made with the builders.</p><div class="run"><code>cd samples/UsingJava/applications/SalesExplorer  then  ring SalesExplorer.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Explore a list of sales with jQuery: filter by region and product, sort, and see the totals by product. The window is made with the builders.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
@@ -1350,7 +1548,23 @@ jMainLoop()
 	oByProduct.<span class="f">setText</span>(<span class="s">" "</span> + jQuery(aGroups).<span class="f">join</span>(<span class="s">"   "</span>))
 
 <span class="k">func</span> <span class="f">onRefresh</span> aArgs
-	refresh()</code></pre></div></details></div></div><div class="item" id="snake-game"><div class="pic"><img src="img/shots/app-SnakeGame.png" alt="Snake Game" loading="lazy"></div><div class="info"><h3>Snake Game</h3><p>Snake: arrow keys steer, a timer moves the snake, the board is a picture that the timer draws again.</p><div class="run"><code>cd samples/UsingJava/applications/SnakeGame  then  ring SnakeGame.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Snake: arrow keys steer, a timer moves the snake, the board is a picture that the timer draws again.</span>
+	refresh()
+
+<span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
+<span class="k">func</span> <span class="f">selfTest</span>
+	aChecks = []
+	aChecks + [<span class="s">"all the sales"</span>,oModel.<span class="f">getRowCount</span>(),<span class="n">40</span>]
+	oRegion.<span class="f">setSelectedIndex</span>(<span class="n">1</span>)
+	refresh()
+	aChecks + [<span class="s">"one region"</span>,oModel.<span class="f">getRowCount</span>(),<span class="n">10</span>]
+	oRegion.<span class="f">setSelectedIndex</span>(<span class="n">0</span>)
+	oSearch.<span class="f">setText</span>(<span class="s">"coffee"</span>)
+	refresh()
+	aChecks + [<span class="s">"a product"</span>,oModel.<span class="f">getRowCount</span>(),<span class="n">10</span>]
+	oRegion.<span class="f">setSelectedIndex</span>(<span class="n">1</span>)
+	refresh()
+	aChecks + [<span class="s">"a product in a region"</span>,oModel.<span class="f">getRowCount</span>(),<span class="n">0</span>]
+	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="snake-game"><div class="pic"><img src="img/shots/app-SnakeGame.png" alt="Snake Game" loading="lazy"></div><div class="info"><h3>Snake Game</h3><p>Snake: arrow keys steer, a timer moves the snake, the board is a picture that the timer draws again.</p><div class="run"><code>cd samples/UsingJava/applications/SnakeGame  then  ring SnakeGame.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Snake: arrow keys steer, a timer moves the snake, the board is a picture that the timer draws again.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
@@ -1477,7 +1691,26 @@ oTimer.<span class="f">stop</span>()
 		g.<span class="f">fillRect</span>(aSnake[nI][<span class="n">1</span>] * nSize + <span class="n">1</span>,aSnake[nI][<span class="n">2</span>] * nSize + <span class="n">1</span>,nSize - <span class="n">2</span>,nSize - <span class="n">2</span>)
 	<span class="k">next</span>
 	g.<span class="f">dispose</span>()
-	oLabel.<span class="f">repaint</span>(<span class="k">NULL</span>)</code></pre></div></details></div></div><div class="item" id="stopwatch"><div class="pic"><img src="img/shots/app-Stopwatch.png" alt="Stopwatch" loading="lazy"></div><div class="info"><h3>Stopwatch</h3><p>A stopwatch with laps: a Swing timer updates the time, System.nanoTime measures it.</p><div class="run"><code>cd samples/UsingJava/applications/Stopwatch  then  ring Stopwatch.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A stopwatch with laps: a Swing timer updates the time, System.nanoTime measures it.</span>
+	oLabel.<span class="f">repaint</span>(<span class="k">NULL</span>)
+
+<span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
+<span class="k">func</span> <span class="f">selfTest</span>
+	aChecks = []
+	aFood = [<span class="n">12</span>,<span class="n">10</span>]
+	nDX = <span class="n">1</span>
+	nDY = <span class="n">0</span>
+	onTick(<span class="k">NULL</span>)
+	onTick(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"the snake eats"</span>,nScore,<span class="n">1</span>]
+	aChecks + [<span class="s">"the snake grows"</span>,len(aSnake),<span class="n">4</span>]
+	restart()
+	aChecks + [<span class="s">"restart"</span>,len(aSnake),<span class="n">3</span>]
+	aSnake = [[<span class="n">19</span>,<span class="n">10</span>],[<span class="n">18</span>,<span class="n">10</span>],[<span class="n">17</span>,<span class="n">10</span>]]
+	nDX = <span class="n">1</span>
+	nDY = <span class="n">0</span>
+	onTick(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"the wall ends the game"</span>,left(oStatus.<span class="f">getText</span>(),<span class="n">9</span>),<span class="s">"Game over"</span>]
+	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="stopwatch"><div class="pic"><img src="img/shots/app-Stopwatch.png" alt="Stopwatch" loading="lazy"></div><div class="info"><h3>Stopwatch</h3><p>A stopwatch with laps: a Swing timer updates the time, System.nanoTime measures it.</p><div class="run"><code>cd samples/UsingJava/applications/Stopwatch  then  ring Stopwatch.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A stopwatch with laps: a Swing timer updates the time, System.nanoTime measures it.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
@@ -1564,7 +1797,18 @@ oTimer.<span class="f">stop</span>()
 	nBefore = <span class="n">0</span>
 	oStartStop.<span class="f">setText</span>(<span class="s">"Start"</span>)
 	oLaps.<span class="f">clear</span>()
-	oTime.<span class="f">setText</span>(<span class="s">"00:00.0"</span>)</code></pre></div></details></div></div><div class="item" id="tic-tac-toe"><div class="pic"><img src="img/shots/app-TicTacToe.png" alt="Tic Tac Toe" loading="lazy"></div><div class="info"><h3>Tic Tac Toe</h3><p>Tic-tac-toe: two players, nine buttons. A Ring function is the listener of all the buttons.</p><div class="run"><code>cd samples/UsingJava/applications/TicTacToe  then  ring TicTacToe.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tic-tac-toe: two players, nine buttons. A Ring function is the listener of all the buttons.</span>
+	oTime.<span class="f">setText</span>(<span class="s">"00:00.0"</span>)
+
+<span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
+<span class="k">func</span> <span class="f">selfTest</span>
+	aChecks = []
+	oStartStop.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oLap.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"a lap"</span>,oLaps.<span class="f">getSize</span>(),<span class="n">1</span>]
+	oReset.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"Reset clears the time"</span>,oTime.<span class="f">getText</span>(),<span class="s">"00:00.0"</span>]
+	aChecks + [<span class="s">"Reset clears the laps"</span>,oLaps.<span class="f">getSize</span>(),<span class="n">0</span>]
+	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="tic-tac-toe"><div class="pic"><img src="img/shots/app-TicTacToe.png" alt="Tic Tac Toe" loading="lazy"></div><div class="info"><h3>Tic Tac Toe</h3><p>Tic-tac-toe: two players, nine buttons. A Ring function is the listener of all the buttons.</p><div class="run"><code>cd samples/UsingJava/applications/TicTacToe  then  ring TicTacToe.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tic-tac-toe: two players, nine buttons. A Ring function is the listener of all the buttons.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
@@ -1648,7 +1892,21 @@ jMainLoop()
 			<span class="k">return</span> <span class="k">true</span>
 		<span class="k">ok</span>
 	<span class="k">next</span>
-	<span class="k">return</span> <span class="k">false</span></code></pre></div></details></div></div><div class="item" id="todo-list"><div class="pic"><img src="img/shots/app-TodoList.png" alt="Todo List" loading="lazy"></div><div class="info"><h3>Todo List</h3><p>A to-do list kept in a database: JavaDatabase for the rows, the window builders for the screen.</p><div class="run"><code>cd samples/UsingJava/applications/TodoList  then  ring TodoList.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A to-do list kept in a database: JavaDatabase for the rows, the window builders for the screen.</span>
+	<span class="k">return</span> <span class="k">false</span>
+
+<span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
+<span class="k">func</span> <span class="f">selfTest</span>
+	aChecks = []
+	<span class="k">for</span> n = <span class="n">1</span> <span class="k">to</span> <span class="n">5</span>
+		aButtons[n].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	<span class="k">next</span>
+	aChecks + [<span class="s">"after five moves"</span>,oStatus.<span class="f">getText</span>(),<span class="s">"O plays"</span>]
+	aButtons[<span class="n">6</span>].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aButtons[<span class="n">7</span>].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"X completes the line"</span>,oStatus.<span class="f">getText</span>(),<span class="s">"X wins!"</span>]
+	oNew.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"New game"</span>,oStatus.<span class="f">getText</span>(),<span class="s">"X plays"</span>]
+	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="todo-list"><div class="pic"><img src="img/shots/app-TodoList.png" alt="Todo List" loading="lazy"></div><div class="info"><h3>Todo List</h3><p>A to-do list kept in a database: JavaDatabase for the rows, the window builders for the screen.</p><div class="run"><code>cd samples/UsingJava/applications/TodoList  then  ring TodoList.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A to-do list kept in a database: JavaDatabase for the rows, the window builders for the screen.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
 jMaven(<span class="s">"com.h2database:h2:2.2.224"</span>)
@@ -1738,7 +1996,24 @@ oDb.<span class="f">close</span>()
 	<span class="k">if</span> nId &gt; <span class="n">0</span>
 		oDb.<span class="f">remove</span>(<span class="s">"Tasks"</span>,nId)
 		refresh()
-	<span class="k">ok</span></code></pre></div></details></div></div><div class="item" id="unit-converter"><div class="pic"><img src="img/shots/app-UnitConverter.png" alt="Unit Converter" loading="lazy"></div><div class="info"><h3>Unit Converter</h3><p>A unit converter: lengths, weights and temperatures. A combo box chooses the kind, two combos the units.</p><div class="run"><code>cd samples/UsingJava/applications/UnitConverter  then  ring UnitConverter.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A unit converter: lengths, weights and temperatures. A combo box chooses the kind, two combos the units.</span>
+	<span class="k">ok</span>
+
+<span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
+<span class="k">func</span> <span class="f">selfTest</span>
+	aChecks = []
+	aChecks + [<span class="s">"the tasks at the start"</span>,len(aIds),<span class="n">3</span>]
+	oTitle.<span class="f">setText</span>(<span class="s">"Water the plants"</span>)
+	oAdd.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"Add"</span>,len(aIds),<span class="n">4</span>]
+	oList.<span class="f">setSelectedIndex</span>(<span class="n">0</span>)
+	oToggle.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oFilter.<span class="f">setSelectedIndex</span>(<span class="n">1</span>)
+	aChecks + [<span class="s">"the filter of the open tasks"</span>,len(aIds),<span class="n">2</span>]
+	oFilter.<span class="f">setSelectedIndex</span>(<span class="n">0</span>)
+	oList.<span class="f">setSelectedIndex</span>(<span class="n">0</span>)
+	oDelete.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"Delete"</span>,len(aIds),<span class="n">3</span>]
+	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="unit-converter"><div class="pic"><img src="img/shots/app-UnitConverter.png" alt="Unit Converter" loading="lazy"></div><div class="info"><h3>Unit Converter</h3><p>A unit converter: lengths, weights and temperatures. A combo box chooses the kind, two combos the units.</p><div class="run"><code>cd samples/UsingJava/applications/UnitConverter  then  ring UnitConverter.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A unit converter: lengths, weights and temperatures. A combo box chooses the kind, two combos the units.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
@@ -1867,7 +2142,20 @@ jMainLoop()
 	<span class="k">but</span> nTo = <span class="n">3</span>
 		<span class="k">return</span> nCelsius + <span class="n">273.15</span>
 	<span class="k">ok</span>
-	<span class="k">return</span> nCelsius</code></pre></div></details></div></div><div class="item" id="web-dashboard"><div class="pic"><img src="img/shots/app-WebDashboard.png" alt="Web Dashboard" loading="lazy"></div><div class="info"><h3>Web Dashboard</h3><p>A small web server with a window: start and stop it, and watch the requests. The handlers are Ring functions; the window shows what they did.</p><div class="run"><code>cd samples/UsingJava/applications/WebDashboard  then  ring WebDashboard.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A small web server with a window: start and stop it, and watch the requests. The handlers are Ring functions; the window shows what they did.</span>
+	<span class="k">return</span> nCelsius
+
+<span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
+<span class="k">func</span> <span class="f">selfTest</span>
+	aChecks = []
+	oValue.<span class="f">setText</span>(<span class="s">"100"</span>)
+	aChecks + [<span class="s">"100 metres in kilometres"</span>,oResult.<span class="f">getText</span>(),<span class="s">"0.1"</span>]
+	oValue.<span class="f">setText</span>(<span class="s">"x"</span>)
+	aChecks + [<span class="s">"not a number"</span>,oResult.<span class="f">getText</span>(),<span class="s">"-"</span>]
+	oKind.<span class="f">setSelectedIndex</span>(<span class="n">2</span>)
+	oValue.<span class="f">setText</span>(<span class="s">"100"</span>)
+	oTo.<span class="f">setSelectedIndex</span>(<span class="n">1</span>)
+	aChecks + [<span class="s">"100 degrees Celsius in Fahrenheit"</span>,oResult.<span class="f">getText</span>(),<span class="s">"212"</span>]
+	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="web-dashboard"><div class="pic"><img src="img/shots/app-WebDashboard.png" alt="Web Dashboard" loading="lazy"></div><div class="info"><h3>Web Dashboard</h3><p>A small web server with a window: start and stop it, and watch the requests. The handlers are Ring functions; the window shows what they did.</p><div class="run"><code>cd samples/UsingJava/applications/WebDashboard  then  ring WebDashboard.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A small web server with a window: start and stop it, and watch the requests. The handlers are Ring functions; the window shows what they did.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
 oWin = jWindow(<span class="s">"Web dashboard"</span>,<span class="n">520</span>,<span class="n">380</span>)
@@ -1937,7 +2225,18 @@ jMainLoop()
 <span class="k">func</span> <span class="f">pageHello</span> oRequest
 	nHits++
 	say(<span class="s">"GET "</span> + oRequest.<span class="f">path</span>())
-	<span class="k">return</span> <span class="s">"Hello "</span> + oRequest.<span class="f">param</span>(<span class="s">"name"</span>)</code></pre></div></details></div></div><div class="item" id="word-counter"><div class="pic"><img src="img/shots/app-WordCounter.png" alt="Word Counter" loading="lazy"></div><div class="info"><h3>Word Counter</h3><p>Word counter: type or paste text, the statistics and the most frequent words update while you type.</p><div class="run"><code>cd samples/UsingJava/applications/WordCounter  then  ring WordCounter.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Word counter: type or paste text, the statistics and the most frequent words update while you type.</span>
+	<span class="k">return</span> <span class="s">"Hello "</span> + oRequest.<span class="f">param</span>(<span class="s">"name"</span>)
+
+<span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
+<span class="k">func</span> <span class="f">selfTest</span>
+	aChecks = []
+	oStart.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"the address"</span>,left(cBase,<span class="n">7</span>),<span class="s">"http://"</span>]
+	aChecks + [<span class="s">"a request"</span>,jHttpGet(cBase + <span class="s">"/hello/Ann"</span>)[<span class="n">2</span>],<span class="s">"Hello Ann"</span>]
+	aChecks + [<span class="s">"the hits"</span>,nHits,<span class="n">1</span>]
+	oStop.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aChecks + [<span class="s">"stopped"</span>,oAddress.<span class="f">getText</span>(),<span class="s">"not running"</span>]
+	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="word-counter"><div class="pic"><img src="img/shots/app-WordCounter.png" alt="Word Counter" loading="lazy"></div><div class="info"><h3>Word Counter</h3><p>Word counter: type or paste text, the statistics and the most frequent words update while you type.</p><div class="run"><code>cd samples/UsingJava/applications/WordCounter  then  ring WordCounter.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Word counter: type or paste text, the statistics and the most frequent words update while you type.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
 using {
@@ -2008,7 +2307,22 @@ jMainLoop()
 			<span class="k">ok</span>
 		<span class="k">ok</span>
 	<span class="k">next</span>
-	<span class="k">return</span> aList</code></pre></div></details></div></div></div>
+	<span class="k">return</span> aList
+
+<span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
+<span class="k">func</span> <span class="f">selfTest</span>
+	aChecks = []
+	oText.<span class="f">setText</span>(<span class="s">"a b a"</span>)
+	aChecks + [<span class="s">"the statistics"</span>,oStats.<span class="f">getText</span>(),<span class="s">" 3 words, 2 different, 5 characters"</span>]
+	<span class="k">return</span> aChecks</code></pre></div></details></div></div></div>
+<h2 id="self-test">Self test<a class="anchor" href="#self-test">#</a></h2>
+<p>Every application checks itself: <code>ring TicTacToe.ring --selftest</code> builds the window, presses its buttons, compares what it shows with what it should show, prints a line for each check and ends with status 0 (all passed) or 1.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ring TicTacToe.ring --selftest</code></pre></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ok   after five moves
+ok   X completes the line
+ok   New game
+3 passed, 0 failed</code></pre></div>
+<p>The checks are in the function <code>selfTest()</code> at the end of the program: it returns a list of <code>[name, actual, expected]</code>. <code>jAutoClose()</code> (called before <code>jMainLoop()</code>) runs it when the argument <code>--selftest</code> or the variable <code>RINGJAVA_SELFTEST</code> is present, so the same works in an application of your own, and in a program made by ring2exe. The test <code>t25_selftest.ring</code> runs the twenty applications this way.</p>
 <div class="pager"><a href="tut-28-json-api.html"><small>Previous</small>A JSON API</a><a class="next" href="samples.html"><small>Next</small>Samples with their output</a></div>
 <footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
 </article>

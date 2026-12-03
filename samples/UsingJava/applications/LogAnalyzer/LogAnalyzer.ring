@@ -83,3 +83,16 @@ func onOpen aArgs
 	if cName != ""
 		loadFile(cName)
 	ok
+
+# the checks of --selftest: a list of [name, actual, expected]
+func selfTest
+	aChecks = []
+	aChecks + ["the entries",len(aEntries),60]
+	oLevel.setSelectedIndex(3)
+	refresh()
+	aChecks + ["one level",oModel.getRowCount(),12]
+	oSearch.setText("number 5")
+	refresh()
+	aChecks + ["a search in a level",oModel.getRowCount(),2]
+	aChecks + ["the first entry",aEntries[1][1],"12:00:00"]
+	return aChecks

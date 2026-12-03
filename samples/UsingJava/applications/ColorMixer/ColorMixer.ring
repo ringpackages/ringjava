@@ -67,3 +67,17 @@ func nearest nR,nG,nB
 		ok
 	next
 	return aBasic[nBest][1]
+
+# the checks of --selftest: a list of [name, actual, expected]
+func selfTest
+	aChecks = []
+	aSliders[1].setValue(255)
+	aSliders[2].setValue(0)
+	aSliders[3].setValue(0)
+	aChecks + ["red slider gives red",oHex.getText(),"#FF0000   red"]
+	aSliders[1].setValue(255)
+	aSliders[2].setValue(255)
+	aSliders[3].setValue(255)
+	aChecks + ["all sliders give white",oHex.getText(),"#FFFFFF   white"]
+	aChecks + ["the label follows the slider",aLabels[1].getText(),"Red: 255"]
+	return aChecks

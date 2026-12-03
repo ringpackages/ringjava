@@ -35,13 +35,14 @@ sh samples/UsingJava/tests/run.sh [path/to/ring]
 | `t22_data` | `JavaDatabase` on H2 and on SQLite: the model, keys, parameters, queries as data, aggregates, relations, transactions, the errors |
 | `t23_web` | `JavaWebServer` with `jHttpGet` and `jHttpPost` in one program: routes, parameters, forms, JSON, errors, headers |
 | `t24_maven_central` | ten packages of Maven Central (Gson, Guava, commons-io, ...) downloaded and called; skipped when offline |
+| `t25_selftest` | every application started with `--selftest`: its own checks pass and its status is 0 |
 | `t16_tutorials` | every tutorial and every application runs without an error (the windows close by themselves; needs the package installed and a display) |
 
 The windows of the samples are checked by `samples/UsingJava/gui/run_all.ps1` or `run_all.sh` (needs a display; each window closes by itself).
 
 ## Linux
 
-The same tests run on Linux (tried on Ubuntu with Ring 1.28 and JDK 21: 24 files, all checks pass, about two minutes). `JAVA_HOME` names the JDK, and `libring.so` (and `libring_java.so`) must be found by the loader when Ring is built as a shared library:
+The same tests run on Linux (tried on Ubuntu with Ring 1.28 and JDK 21: 25 files, all checks pass, about two minutes). `JAVA_HOME` names the JDK, and `libring.so` (and `libring_java.so`) must be found by the loader when Ring is built as a shared library:
 
 ```
 export JAVA_HOME=$HOME/jdk/jdk-21

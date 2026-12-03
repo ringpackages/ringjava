@@ -102,3 +102,16 @@ func onDelete aArgs
 		oDb.remove("Expenses",oModel.getValueAt(nRow,0))
 		refresh()
 	ok
+
+# the checks of --selftest: a list of [name, actual, expected]
+func selfTest
+	aChecks = []
+	aChecks + ["the expenses at the start",oModel.getRowCount(),5]
+	oAmount.setText("12.5")
+	oAdd.doClick(NULL)
+	aChecks + ["Add",oModel.getRowCount(),6]
+	aChecks + ["the total",oDb.sum("Expenses","Amount",[]),101.75]
+	oTable.setRowSelectionInterval(0,0)
+	oDelete.doClick(NULL)
+	aChecks + ["Delete",oModel.getRowCount(),5]
+	return aChecks

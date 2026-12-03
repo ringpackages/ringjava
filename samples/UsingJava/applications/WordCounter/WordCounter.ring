@@ -70,3 +70,10 @@ func words cText
 		ok
 	next
 	return aList
+
+# the checks of --selftest: a list of [name, actual, expected]
+func selfTest
+	aChecks = []
+	oText.setText("a b a")
+	aChecks + ["the statistics",oStats.getText()," 3 words, 2 different, 5 characters"]
+	return aChecks

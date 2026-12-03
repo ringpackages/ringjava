@@ -79,3 +79,26 @@ func onGenerate aArgs
 func onCopy aArgs
 	oClipboard = jStatic("java.awt.Toolkit","getDefaultToolkit",[]).getSystemClipboard()
 	oClipboard.setContents(new StringSelection(oPassword.getText(NULL)),NULL)
+
+# the checks of --selftest: a list of [name, actual, expected]
+func selfTest
+	aChecks = []
+	aChecks + ["the length at the start",len(oPassword.getText(NULL)),16]
+	oLength.setValue(8)
+	onGenerate(NULL)
+	aChecks + ["a shorter password",len(oPassword.getText(NULL)),8]
+	oLower.setSelected(false)
+	oUpper.setSelected(false)
+	onGenerate(NULL)
+	cText = oPassword.getText(NULL)
+	nDigits = 0
+	for nI = 1 to len(cText)
+		if isdigit(cText[nI])
+			nDigits++
+		ok
+	next
+	aChecks + ["digits only",nDigits,8]
+	oDigits.setSelected(false)
+	onGenerate(NULL)
+	aChecks + ["nothing chosen",oPassword.getText(NULL),"choose some characters"]
+	return aChecks

@@ -141,3 +141,32 @@ func draw
 	g.dispose()
 	oLabel.repaint(NULL)
 	oInfo.setText("Generation " + nGeneration)
+
+# the checks of --selftest: a list of [name, actual, expected]
+func selfTest
+	aChecks = []
+	nAlive = 0
+	for aRow in aGrid
+		nAlive += sum_row(aRow)
+	next
+	aChecks + ["the cells at the start",nAlive,10]
+	onTick(NULL)
+	aChecks + ["a generation",nGeneration,1]
+	onPause(NULL)
+	aChecks + ["Pause",oPause.getText(),"Run"]
+	onTick(NULL)
+	aChecks + ["a paused game does not move",nGeneration,1]
+	onClear(NULL)
+	nAlive = 0
+	for aRow in aGrid
+		nAlive += sum_row(aRow)
+	next
+	aChecks + ["Clear",nAlive,0]
+	return aChecks
+
+func sum_row aRow
+	nSum = 0
+	for nCell2 in aRow
+		nSum += nCell2
+	next
+	return nSum
