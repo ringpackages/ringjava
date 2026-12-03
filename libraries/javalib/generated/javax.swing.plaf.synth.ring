@@ -1248,10 +1248,16 @@ Class SynthIcon from JavaObject
 	Func init
 		return self
 
-	Func getIconHeight P1
+	Func getIconHeight
+		return java_do("call",[nHandle,"getIconHeight"])
+
+	Func @getIconHeight P1
 		return java_do("callone",[nHandle,"getIconHeight",P1])
 
-	Func getIconWidth P1
+	Func getIconWidth
+		return java_do("call",[nHandle,"getIconWidth"])
+
+	Func @getIconWidth P1
 		return java_do("callone",[nHandle,"getIconWidth",P1])
 
 	Func paintIcon P1

@@ -16,7 +16,7 @@ cSentence = "  Ring meets Java, and Java meets Ring  "
 # a Java String object has all the methods of Java
 oText = new String(trim(cSentence))
 ? oText.length()
-? oText.toLowerCase(NULL)
+? oText.toLowerCase()
 ? oText.indexOf("Java")
 ? oText.contains("meets")
 ? oText.replace("Java","Kotlin")
@@ -40,8 +40,8 @@ oSB.setLength(oSB.length() - 1)
 # regular expressions: Pattern and Matcher
 oPattern = Pattern.compile("[a-z]+@[a-z]+\.com")
 oMatcher = oPattern.matcher("mail ann@site.com or bob@work.com today")
-while oMatcher.find(NULL)
-	? "found: " + oMatcher.group(NULL)
+while oMatcher.find()
+	? "found: " + oMatcher.group()
 end
 ? Pattern.matches("^[0-9]+$","12345")
 ? Pattern.matches("^[0-9]+$","12x45")
@@ -50,4 +50,4 @@ end
 # Unicode: Ring text is UTF-8, Java text is UTF-16, the conversion is automatic
 oArabic = new String("مرحبا")
 ? oArabic.length()
-? oArabic.toUpperCase(NULL)
+? oArabic.toUpperCase()

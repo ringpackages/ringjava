@@ -88,12 +88,12 @@ func winner cPlayer
 func selfTest
 	aChecks = []
 	for n = 1 to 5
-		aButtons[n].doClick(NULL)
+		aButtons[n].doClick()
 	next
 	aChecks + ["after five moves",oStatus.getText(),"O plays"]
-	aButtons[6].doClick(NULL)
-	aButtons[7].doClick(NULL)
+	aButtons[6].doClick()
+	aButtons[7].doClick()
 	aChecks + ["X completes the line",oStatus.getText(),"X wins!"]
-	oNew.doClick(NULL)
+	oNew.doClick()
 	aChecks + ["New game",oStatus.getText(),"X plays"]
 	return aChecks

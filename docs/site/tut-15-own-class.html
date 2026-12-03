@@ -126,9 +126,9 @@ oSourceFolder = oFolder.<span class="f">resolve</span>(<span class="s">"demo"</s
 Files.<span class="f">createDirectory</span>(oSourceFolder,[])
 oFile = oSourceFolder.<span class="f">resolve</span>(<span class="s">"Greeter.java"</span>)
 Files.<span class="f">writeString</span>([oFile,cSource,[]])
-oCompiler = jStatic(<span class="s">"javax.tools.ToolProvider"</span>,<span class="s">"getSystemJavaCompiler"</span>,[])       <span class="c"># javax.tools has no generated classes: the dynamic API reaches it</span>
+oCompiler = jStatic(<span class="s">"javax.tools.ToolProvider"</span>,<span class="s">"getSystemJavaCompiler"</span>,[])       <span class="c"># a JavaCompiler: its Ring class (javax.tools) loads by itself</span>
 ? <span class="s">"compiler found: "</span> + (<span class="k">not</span> jIsNull(oCompiler))
-nResult = oCompiler.<span class="f">callMethod</span>(<span class="s">"run"</span>,[<span class="k">NULL</span>,<span class="k">NULL</span>,<span class="k">NULL</span>,[ oFile.<span class="f">toString</span>() ]])
+nResult = oCompiler.<span class="f">run</span>(<span class="k">NULL</span>,<span class="k">NULL</span>,<span class="k">NULL</span>,[ oFile.<span class="f">toString</span>() ])
 ? <span class="s">"compile result (0 = ok): "</span> + nResult
 
 <span class="c"># 3. the folder of the classes goes to the class path, and the class is a Java class like any other</span>

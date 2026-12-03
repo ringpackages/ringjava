@@ -210,7 +210,10 @@ Class DragGestureEvent from EventObject
 		java_do("callone",[nHandle,"startDrag",P1])
 		return self
 
-	Func toArray P1
+	Func toArray
+		return jFinish(java_do("call",[nHandle,"toArray"]))
+
+	Func @toArray P1
 		return jFinish(java_do("callone",[nHandle,"toArray",P1]))
 
 # java.awt.dnd.DragGestureListener (interface)

@@ -61,7 +61,7 @@ func onRefresh aArgs
 	refresh()
 
 func onAdd aArgs
-	cTitle = trim(oTitle.getText(NULL))
+	cTitle = trim(oTitle.getText())
 	if cTitle != ""
 		oDb.insert("Tasks",[["Title",cTitle]])
 		oTitle.setText("")
@@ -95,14 +95,14 @@ func selfTest
 	aChecks = []
 	aChecks + ["the tasks at the start",len(aIds),3]
 	oTitle.setText("Water the plants")
-	oAdd.doClick(NULL)
+	oAdd.doClick()
 	aChecks + ["Add",len(aIds),4]
 	oList.setSelectedIndex(0)
-	oToggle.doClick(NULL)
+	oToggle.doClick()
 	oFilter.setSelectedIndex(1)
 	aChecks + ["the filter of the open tasks",len(aIds),2]
 	oFilter.setSelectedIndex(0)
 	oList.setSelectedIndex(0)
-	oDelete.doClick(NULL)
+	oDelete.doClick()
 	aChecks + ["Delete",len(aIds),3]
 	return aChecks

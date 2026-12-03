@@ -30,7 +30,10 @@ Class ServerSocketFactory from Object
 	Func init
 		return self
 
-	Func createServerSocket P1
+	Func createServerSocket
+		return jFinish(java_do("call",[nHandle,"createServerSocket"]))
+
+	Func @createServerSocket P1
 		return jFinish(java_do("callone",[nHandle,"createServerSocket",P1]))
 
 	Func getDefault
@@ -57,7 +60,10 @@ Class SocketFactory from Object
 	Func init
 		return self
 
-	Func createSocket P1
+	Func createSocket
+		return jFinish(java_do("call",[nHandle,"createSocket"]))
+
+	Func @createSocket P1
 		return jFinish(java_do("callone",[nHandle,"createSocket",P1]))
 
 	Func getDefault

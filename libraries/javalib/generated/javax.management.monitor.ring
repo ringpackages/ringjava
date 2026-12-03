@@ -144,10 +144,16 @@ Class CounterMonitor from Monitor
 	Func init
 		return self
 
-	Func getDerivedGauge P1
+	Func getDerivedGauge
+		return jFinish(java_do("call",[nHandle,"getDerivedGauge"]))
+
+	Func @getDerivedGauge P1
 		return jFinish(java_do("callone",[nHandle,"getDerivedGauge",P1]))
 
-	Func getDerivedGaugeTimeStamp P1
+	Func getDerivedGaugeTimeStamp
+		return java_do("call",[nHandle,"getDerivedGaugeTimeStamp"])
+
+	Func @getDerivedGaugeTimeStamp P1
 		return java_do("callone",[nHandle,"getDerivedGaugeTimeStamp",P1])
 
 	Func getDifferenceMode
@@ -165,7 +171,10 @@ Class CounterMonitor from Monitor
 	Func getOffset
 		return jFinish(java_do("call",[nHandle,"getOffset"]))
 
-	Func getThreshold P1
+	Func getThreshold
+		return jFinish(java_do("call",[nHandle,"getThreshold"]))
+
+	Func @getThreshold P1
 		return jFinish(java_do("callone",[nHandle,"getThreshold",P1]))
 
 	Func setDifferenceMode P1
@@ -220,10 +229,16 @@ Class CounterMonitorMBean from JavaObject
 	Func containsObservedObject P1
 		return java_do("call",[nHandle,"containsObservedObject",P1])
 
-	Func getDerivedGauge P1
+	Func getDerivedGauge
+		return jFinish(java_do("call",[nHandle,"getDerivedGauge"]))
+
+	Func @getDerivedGauge P1
 		return jFinish(java_do("callone",[nHandle,"getDerivedGauge",P1]))
 
-	Func getDerivedGaugeTimeStamp P1
+	Func getDerivedGaugeTimeStamp
+		return java_do("call",[nHandle,"getDerivedGaugeTimeStamp"])
+
+	Func @getDerivedGaugeTimeStamp P1
 		return java_do("callone",[nHandle,"getDerivedGaugeTimeStamp",P1])
 
 	Func getDifferenceMode
@@ -253,7 +268,10 @@ Class CounterMonitorMBean from JavaObject
 	Func getOffset
 		return jFinish(java_do("call",[nHandle,"getOffset"]))
 
-	Func getThreshold P1
+	Func getThreshold
+		return jFinish(java_do("call",[nHandle,"getThreshold"]))
+
+	Func @getThreshold P1
 		return jFinish(java_do("callone",[nHandle,"getThreshold",P1]))
 
 	Func isActive
@@ -328,10 +346,16 @@ Class GaugeMonitor from Monitor
 	Func init
 		return self
 
-	Func getDerivedGauge P1
+	Func getDerivedGauge
+		return jFinish(java_do("call",[nHandle,"getDerivedGauge"]))
+
+	Func @getDerivedGauge P1
 		return jFinish(java_do("callone",[nHandle,"getDerivedGauge",P1]))
 
-	Func getDerivedGaugeTimeStamp P1
+	Func getDerivedGaugeTimeStamp
+		return java_do("call",[nHandle,"getDerivedGaugeTimeStamp"])
+
+	Func @getDerivedGaugeTimeStamp P1
 		return java_do("callone",[nHandle,"getDerivedGaugeTimeStamp",P1])
 
 	Func getDifferenceMode
@@ -393,10 +417,16 @@ Class GaugeMonitorMBean from JavaObject
 	Func containsObservedObject P1
 		return java_do("call",[nHandle,"containsObservedObject",P1])
 
-	Func getDerivedGauge P1
+	Func getDerivedGauge
+		return jFinish(java_do("call",[nHandle,"getDerivedGauge"]))
+
+	Func @getDerivedGauge P1
 		return jFinish(java_do("callone",[nHandle,"getDerivedGauge",P1]))
 
-	Func getDerivedGaugeTimeStamp P1
+	Func getDerivedGaugeTimeStamp
+		return java_do("call",[nHandle,"getDerivedGaugeTimeStamp"])
+
+	Func @getDerivedGaugeTimeStamp P1
 		return java_do("callone",[nHandle,"getDerivedGaugeTimeStamp",P1])
 
 	Func getDifferenceMode
@@ -652,10 +682,16 @@ Class StringMonitor from Monitor
 	Func init
 		return self
 
-	Func getDerivedGauge P1
+	Func getDerivedGauge
+		return jFinish(java_do("call",[nHandle,"getDerivedGauge"]))
+
+	Func @getDerivedGauge P1
 		return jFinish(java_do("callone",[nHandle,"getDerivedGauge",P1]))
 
-	Func getDerivedGaugeTimeStamp P1
+	Func getDerivedGaugeTimeStamp
+		return java_do("call",[nHandle,"getDerivedGaugeTimeStamp"])
+
+	Func @getDerivedGaugeTimeStamp P1
 		return java_do("callone",[nHandle,"getDerivedGaugeTimeStamp",P1])
 
 	Func getNotifyDiffer
@@ -707,10 +743,16 @@ Class StringMonitorMBean from JavaObject
 	Func containsObservedObject P1
 		return java_do("call",[nHandle,"containsObservedObject",P1])
 
-	Func getDerivedGauge P1
+	Func getDerivedGauge
+		return jFinish(java_do("call",[nHandle,"getDerivedGauge"]))
+
+	Func @getDerivedGauge P1
 		return jFinish(java_do("callone",[nHandle,"getDerivedGauge",P1]))
 
-	Func getDerivedGaugeTimeStamp P1
+	Func getDerivedGaugeTimeStamp
+		return java_do("call",[nHandle,"getDerivedGaugeTimeStamp"])
+
+	Func @getDerivedGaugeTimeStamp P1
 		return java_do("callone",[nHandle,"getDerivedGaugeTimeStamp",P1])
 
 	Func getGranularityPeriod

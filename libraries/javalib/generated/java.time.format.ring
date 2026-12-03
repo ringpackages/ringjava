@@ -128,7 +128,10 @@ Class DateTimeFormatter from Object
 	Func parseUnresolved P1,P2
 		return jFinish(java_do("call",[nHandle,"parseUnresolved",P1,P2]))
 
-	Func toFormat P1
+	Func toFormat
+		return jFinish(java_do("call",[nHandle,"toFormat"]))
+
+	Func @toFormat P1
 		return jFinish(java_do("callone",[nHandle,"toFormat",P1]))
 
 	Func withChronology P1
@@ -233,7 +236,10 @@ Class DateTimeFormatterBuilder from Object
 	Func appendGenericZoneText P1
 		return jFinish(java_do("callone",[nHandle,"appendGenericZoneText",P1]))
 
-	Func appendInstant P1
+	Func appendInstant
+		return jFinish(java_do("call",[nHandle,"appendInstant"]))
+
+	Func @appendInstant P1
 		return jFinish(java_do("callone",[nHandle,"appendInstant",P1]))
 
 	Func appendLiteral P1
@@ -305,7 +311,10 @@ Class DateTimeFormatterBuilder from Object
 	Func parseStrict
 		return jFinish(java_do("call",[nHandle,"parseStrict"]))
 
-	Func toFormatter P1
+	Func toFormatter
+		return jFinish(java_do("call",[nHandle,"toFormatter"]))
+
+	Func @toFormatter P1
 		return jFinish(java_do("callone",[nHandle,"toFormatter",P1]))
 
 # java.time.format.DateTimeParseException (class)

@@ -95,12 +95,12 @@ func selfTest
 	aChecks = []
 	aLights = list(C_SIZE * C_SIZE)
 	nPresses = 0
-	aCells[13].doClick(NULL)
+	aCells[13].doClick()
 	aChecks + ["a press in the middle turns on five lights",lightsOn(),5]
-	aCells[13].doClick(NULL)
+	aCells[13].doClick()
 	aChecks + ["the same press turns them off",lightsOn(),0]
 	aChecks + ["the message",left(oInfo.getText(),23),"All lights are off - yo"]
-	aCells[1].doClick(NULL)
+	aCells[1].doClick()
 	aChecks + ["a corner turns on three lights",lightsOn(),3]
 	aChecks + ["a lit cell is gold",aCells[1].getBackground().getRed(),255]
 	aChecks + ["an unlit cell is gray",aCells[25].getBackground().getRed(),90]

@@ -50,5 +50,5 @@ func step aArgs
 	g.setColor(jColor(255,255,255))
 	g.drawString("frame " + nFrames,10,20)
 	g.dispose()
-	oLabel.repaint(NULL)
+	oLabel.repaint()
 	nFrames++

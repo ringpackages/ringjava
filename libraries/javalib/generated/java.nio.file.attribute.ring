@@ -126,7 +126,10 @@ Class AclEntry from Object
 	Func flags
 		return jFinish(java_do("call",[nHandle,"flags"]))
 
-	Func newBuilder P1
+	Func newBuilder
+		return jFinish(java_do("scall",["java.nio.file.attribute.AclEntry","newBuilder"]))
+
+	Func @newBuilder P1
 		return jFinish(java_do("scallone",["java.nio.file.attribute.AclEntry","newBuilder",P1]))
 
 	Func permissions

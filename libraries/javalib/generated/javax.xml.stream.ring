@@ -227,7 +227,10 @@ Class XMLEventFactory from Object
 	Func createSpace P1
 		return jFinish(java_do("call",[nHandle,"createSpace",P1]))
 
-	Func createStartDocument P1
+	Func createStartDocument
+		return jFinish(java_do("call",[nHandle,"createStartDocument"]))
+
+	Func @createStartDocument P1
 		return jFinish(java_do("callone",[nHandle,"createStartDocument",P1]))
 
 	Func createStartElement P1
@@ -236,10 +239,16 @@ Class XMLEventFactory from Object
 	Func newDefaultFactory
 		return jFinish(java_do("scall",["javax.xml.stream.XMLEventFactory","newDefaultFactory"]))
 
-	Func newFactory P1
+	Func newFactory
+		return jFinish(java_do("scall",["javax.xml.stream.XMLEventFactory","newFactory"]))
+
+	Func @newFactory P1
 		return jFinish(java_do("scallone",["javax.xml.stream.XMLEventFactory","newFactory",P1]))
 
-	Func newInstance P1
+	Func newInstance
+		return jFinish(java_do("scall",["javax.xml.stream.XMLEventFactory","newInstance"]))
+
+	Func @newInstance P1
 		return jFinish(java_do("scallone",["javax.xml.stream.XMLEventFactory","newInstance",P1]))
 
 	Func setLocation P1
@@ -408,10 +417,16 @@ Class XMLInputFactory from Object
 	Func newDefaultFactory
 		return jFinish(java_do("scall",["javax.xml.stream.XMLInputFactory","newDefaultFactory"]))
 
-	Func newFactory P1
+	Func newFactory
+		return jFinish(java_do("scall",["javax.xml.stream.XMLInputFactory","newFactory"]))
+
+	Func @newFactory P1
 		return jFinish(java_do("scallone",["javax.xml.stream.XMLInputFactory","newFactory",P1]))
 
-	Func newInstance P1
+	Func newInstance
+		return jFinish(java_do("scall",["javax.xml.stream.XMLInputFactory","newInstance"]))
+
+	Func @newInstance P1
 		return jFinish(java_do("scallone",["javax.xml.stream.XMLInputFactory","newInstance",P1]))
 
 	Func setEventAllocator P1
@@ -494,10 +509,16 @@ Class XMLOutputFactory from Object
 	Func newDefaultFactory
 		return jFinish(java_do("scall",["javax.xml.stream.XMLOutputFactory","newDefaultFactory"]))
 
-	Func newFactory P1
+	Func newFactory
+		return jFinish(java_do("scall",["javax.xml.stream.XMLOutputFactory","newFactory"]))
+
+	Func @newFactory P1
 		return jFinish(java_do("scallone",["javax.xml.stream.XMLOutputFactory","newFactory",P1]))
 
-	Func newInstance P1
+	Func newInstance
+		return jFinish(java_do("scall",["javax.xml.stream.XMLOutputFactory","newInstance"]))
+
+	Func @newInstance P1
 		return jFinish(java_do("scallone",["javax.xml.stream.XMLOutputFactory","newInstance",P1]))
 
 	Func setProperty P1,P2
@@ -756,7 +777,10 @@ Class XMLStreamReader from JavaObject
 	Func getNamespacePrefix P1
 		return jFinish(java_do("call",[nHandle,"getNamespacePrefix",P1]))
 
-	Func getNamespaceURI P1
+	Func getNamespaceURI
+		return jFinish(java_do("call",[nHandle,"getNamespaceURI"]))
+
+	Func @getNamespaceURI P1
 		return jFinish(java_do("callone",[nHandle,"getNamespaceURI",P1]))
 
 	Func getPIData
@@ -774,8 +798,11 @@ Class XMLStreamReader from JavaObject
 	Func getText
 		return jFinish(java_do("call",[nHandle,"getText"]))
 
-	Func getTextCharacters P1
-		return jFinish(java_do("callone",[nHandle,"getTextCharacters",P1]))
+	Func getTextCharacters
+		return jFinish(java_do("call",[nHandle,"getTextCharacters"]))
+
+	Func @getTextCharacters P1
+		return java_do("callone",[nHandle,"getTextCharacters",P1])
 
 	Func getTextLength
 		return java_do("call",[nHandle,"getTextLength"])
@@ -969,7 +996,11 @@ Class XMLStreamWriter from JavaObject
 		java_do("callone",[nHandle,"writeProcessingInstruction",P1])
 		return self
 
-	Func writeStartDocument P1
+	Func writeStartDocument
+		java_do("call",[nHandle,"writeStartDocument"])
+		return self
+
+	Func @writeStartDocument P1
 		java_do("callone",[nHandle,"writeStartDocument",P1])
 		return self
 

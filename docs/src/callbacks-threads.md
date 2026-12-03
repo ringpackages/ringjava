@@ -41,7 +41,7 @@ The Ring program runs on one thread and Ring is not thread safe. When Java calls
 ```ring
 oThread = new Thread(jCallback("work"))        # a Thread also has a String constructor (the name): jCallback says that it is code
 oThread.start()
-jJoin(oThread)                       # not oThread.join(NULL): that blocks the Ring program and the callback could never run
+jJoin(oThread)                       # not oThread.join(): that blocks the Ring program and the callback could never run
 
 oFuture = oPool.submit("compute")
 jWaitUntil("futureDone",5000)        # a Ring function that returns true when it is done

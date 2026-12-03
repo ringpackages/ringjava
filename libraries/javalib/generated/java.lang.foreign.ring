@@ -182,7 +182,10 @@ Class AddressLayout from JavaObject
 	Func targetLayout
 		return jFinish(java_do("call",[nHandle,"targetLayout"]))
 
-	Func varHandle P1
+	Func varHandle
+		return jFinish(java_do("call",[nHandle,"varHandle"]))
+
+	Func @varHandle P1
 		return jFinish(java_do("callone",[nHandle,"varHandle",P1]))
 
 	Func withByteAlignment P1
@@ -594,7 +597,10 @@ Class MemoryLayoutPathElement from JavaObject
 	Func groupElement P1
 		return jFinish(java_do("scall",["java.lang.foreign.MemoryLayout$PathElement","groupElement",P1]))
 
-	Func sequenceElement P1
+	Func sequenceElement
+		return jFinish(java_do("scall",["java.lang.foreign.MemoryLayout$PathElement","sequenceElement"]))
+
+	Func @sequenceElement P1
 		return jFinish(java_do("scallone",["java.lang.foreign.MemoryLayout$PathElement","sequenceElement",P1]))
 
 # java.lang.foreign.MemorySegment (interface)
@@ -1215,7 +1221,10 @@ Class ValueLayout from JavaObject
 	Func sliceHandle P1
 		return jFinish(java_do("call",[nHandle,"sliceHandle",P1]))
 
-	Func varHandle P1
+	Func varHandle
+		return jFinish(java_do("call",[nHandle,"varHandle"]))
+
+	Func @varHandle P1
 		return jFinish(java_do("callone",[nHandle,"varHandle",P1]))
 
 	Func withByteAlignment P1
@@ -1357,7 +1366,10 @@ Class ValueLayoutOfByte from JavaObject
 	Func sliceHandle P1
 		return jFinish(java_do("call",[nHandle,"sliceHandle",P1]))
 
-	Func varHandle P1
+	Func varHandle
+		return jFinish(java_do("call",[nHandle,"varHandle"]))
+
+	Func @varHandle P1
 		return jFinish(java_do("callone",[nHandle,"varHandle",P1]))
 
 	Func withByteAlignment P1
@@ -1499,7 +1511,10 @@ Class ValueLayoutOfBoolean from JavaObject
 	Func sliceHandle P1
 		return jFinish(java_do("call",[nHandle,"sliceHandle",P1]))
 
-	Func varHandle P1
+	Func varHandle
+		return jFinish(java_do("call",[nHandle,"varHandle"]))
+
+	Func @varHandle P1
 		return jFinish(java_do("callone",[nHandle,"varHandle",P1]))
 
 	Func withByteAlignment P1
@@ -1641,7 +1656,10 @@ Class ValueLayoutOfChar from JavaObject
 	Func sliceHandle P1
 		return jFinish(java_do("call",[nHandle,"sliceHandle",P1]))
 
-	Func varHandle P1
+	Func varHandle
+		return jFinish(java_do("call",[nHandle,"varHandle"]))
+
+	Func @varHandle P1
 		return jFinish(java_do("callone",[nHandle,"varHandle",P1]))
 
 	Func withByteAlignment P1
@@ -1783,7 +1801,10 @@ Class ValueLayoutOfShort from JavaObject
 	Func sliceHandle P1
 		return jFinish(java_do("call",[nHandle,"sliceHandle",P1]))
 
-	Func varHandle P1
+	Func varHandle
+		return jFinish(java_do("call",[nHandle,"varHandle"]))
+
+	Func @varHandle P1
 		return jFinish(java_do("callone",[nHandle,"varHandle",P1]))
 
 	Func withByteAlignment P1
@@ -1925,7 +1946,10 @@ Class ValueLayoutOfInt from JavaObject
 	Func sliceHandle P1
 		return jFinish(java_do("call",[nHandle,"sliceHandle",P1]))
 
-	Func varHandle P1
+	Func varHandle
+		return jFinish(java_do("call",[nHandle,"varHandle"]))
+
+	Func @varHandle P1
 		return jFinish(java_do("callone",[nHandle,"varHandle",P1]))
 
 	Func withByteAlignment P1
@@ -2067,7 +2091,10 @@ Class ValueLayoutOfLong from JavaObject
 	Func sliceHandle P1
 		return jFinish(java_do("call",[nHandle,"sliceHandle",P1]))
 
-	Func varHandle P1
+	Func varHandle
+		return jFinish(java_do("call",[nHandle,"varHandle"]))
+
+	Func @varHandle P1
 		return jFinish(java_do("callone",[nHandle,"varHandle",P1]))
 
 	Func withByteAlignment P1
@@ -2209,7 +2236,10 @@ Class ValueLayoutOfFloat from JavaObject
 	Func sliceHandle P1
 		return jFinish(java_do("call",[nHandle,"sliceHandle",P1]))
 
-	Func varHandle P1
+	Func varHandle
+		return jFinish(java_do("call",[nHandle,"varHandle"]))
+
+	Func @varHandle P1
 		return jFinish(java_do("callone",[nHandle,"varHandle",P1]))
 
 	Func withByteAlignment P1
@@ -2351,7 +2381,10 @@ Class ValueLayoutOfDouble from JavaObject
 	Func sliceHandle P1
 		return jFinish(java_do("call",[nHandle,"sliceHandle",P1]))
 
-	Func varHandle P1
+	Func varHandle
+		return jFinish(java_do("call",[nHandle,"varHandle"]))
+
+	Func @varHandle P1
 		return jFinish(java_do("callone",[nHandle,"varHandle",P1]))
 
 	Func withByteAlignment P1

@@ -115,7 +115,7 @@ URI = <span class="k">new</span> <span class="t">URI</span>
 HttpServer = <span class="k">new</span> <span class="t">HttpServer</span>
 
 <span class="c"># 1. the server: a handler is a Ring function that Java calls for each request</span>
-oServer = HttpServer.<span class="f">create</span>([ (<span class="k">new</span> <span class="t">InetSocketAddress</span>).@<span class="k">New</span>([<span class="s">"127.0.0.1"</span>,<span class="n">0</span>]) , <span class="n">0</span> ])
+oServer = HttpServer.@create([ (<span class="k">new</span> <span class="t">InetSocketAddress</span>).@<span class="k">New</span>([<span class="s">"127.0.0.1"</span>,<span class="n">0</span>]) , <span class="n">0</span> ])
 oServer.<span class="f">createContext</span>([<span class="s">"/hello"</span>,<span class="s">"onHello"</span>])
 oServer.<span class="f">createContext</span>([<span class="s">"/echo"</span>,<span class="s">"onEcho"</span>])
 oServer.<span class="f">start</span>()
@@ -126,17 +126,17 @@ cBase = <span class="s">"http://127.0.0.1:"</span> + nPort
 <span class="c"># 2. the client sends a GET request. The handler of the server is Ring code, and the Ring program is also the one that waits for the answer, so the request is sent</span>
 <span class="c"># with sendAsync and the program waits with jWaitUntil, which runs the handler meanwhile (send() would block the program and the handler could not run)</span>
 oClient = HttpClient.<span class="f">newHttpClient</span>()
-oRequest = HttpRequest.<span class="f">newBuilder</span>(<span class="k">NULL</span>).<span class="f">uri</span>(URI.<span class="f">create</span>(cBase + <span class="s">"/hello?name=Ring"</span>)).<span class="f">build</span>()
+oRequest = HttpRequest.<span class="f">newBuilder</span>().<span class="f">uri</span>(URI.<span class="f">create</span>(cBase + <span class="s">"/hello?name=Ring"</span>)).<span class="f">build</span>()
 oResponse = fetch(oRequest)
 ? oResponse.<span class="f">statusCode</span>()
 ? oResponse.<span class="f">body</span>()
 
 <span class="c"># 3. a POST request with a body</span>
-oPost = HttpRequest.<span class="f">newBuilder</span>(<span class="k">NULL</span>).<span class="f">uri</span>(URI.<span class="f">create</span>(cBase + <span class="s">"/echo"</span>)).<span class="f">POST</span>(BodyPublishers.<span class="f">ofString</span>(<span class="s">"text from the client"</span>)).<span class="f">build</span>()
+oPost = HttpRequest.<span class="f">newBuilder</span>().<span class="f">uri</span>(URI.<span class="f">create</span>(cBase + <span class="s">"/echo"</span>)).<span class="f">POST</span>(BodyPublishers.<span class="f">ofString</span>(<span class="s">"text from the client"</span>)).<span class="f">build</span>()
 ? fetch(oPost).<span class="f">body</span>()
 
 <span class="c"># 4. a missing path gives 404</span>
-oMissing = HttpRequest.<span class="f">newBuilder</span>(<span class="k">NULL</span>).<span class="f">uri</span>(URI.<span class="f">create</span>(cBase + <span class="s">"/nothing"</span>)).<span class="f">build</span>()
+oMissing = HttpRequest.<span class="f">newBuilder</span>().<span class="f">uri</span>(URI.<span class="f">create</span>(cBase + <span class="s">"/nothing"</span>)).<span class="f">build</span>()
 ? fetch(oMissing).<span class="f">statusCode</span>()
 
 oServer.<span class="f">stop</span>(<span class="n">0</span>)
@@ -144,7 +144,7 @@ oServer.<span class="f">stop</span>(<span class="n">0</span>)
 
 <span class="c"># sends a request and waits for the response</span>
 <span class="k">func</span> <span class="f">fetch</span> oRequest
-	oFuture = oClient.<span class="f">sendAsync</span>([oRequest,BodyHandlers.<span class="f">ofString</span>(<span class="k">NULL</span>)])
+	oFuture = oClient.<span class="f">sendAsync</span>([oRequest,BodyHandlers.<span class="f">ofString</span>()])
 	jWaitUntil(<span class="s">"futureReady"</span>,<span class="n">10000</span>)
 	<span class="k">return</span> oFuture.<span class="f">join</span>()
 
@@ -168,7 +168,7 @@ oServer.<span class="f">stop</span>(<span class="n">0</span>)
 	reply(oExchange,<span class="s">"echo: "</span> + cText)
 
 <span class="k">func</span> <span class="f">reply</span> oExchange,cText
-	oBytes = <span class="k">new</span> <span class="t">String</span>(cText).<span class="f">getBytes</span>(<span class="s">"UTF-8"</span>)
+	oBytes = <span class="k">new</span> <span class="t">String</span>(cText).@getBytes(<span class="s">"UTF-8"</span>)
 	oExchange.<span class="f">sendResponseHeaders</span>(<span class="n">200</span>,len(cText))
 	oOut = oExchange.<span class="f">getResponseBody</span>()
 	oOut.<span class="f">write</span>(oBytes)

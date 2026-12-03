@@ -109,7 +109,10 @@ Class DirectoryAttribute from JavaObject
 	Func contains P1
 		return java_do("call",[nHandle,"contains",P1])
 
-	Func @get P1
+	Func @get
+		return jFinish(java_do("call",[nHandle,"get"]))
+
+	Func @@get P1
 		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func getAll
@@ -271,7 +274,10 @@ Class BasicAttribute from Object
 	Func contains P1
 		return java_do("call",[nHandle,"contains",P1])
 
-	Func @get P1
+	Func @get
+		return jFinish(java_do("call",[nHandle,"get"]))
+
+	Func @@get P1
 		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func getAll

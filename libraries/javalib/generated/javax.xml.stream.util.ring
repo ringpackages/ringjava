@@ -171,7 +171,10 @@ Class StreamReaderDelegate from Object
 	Func getNamespacePrefix P1
 		return jFinish(java_do("call",[nHandle,"getNamespacePrefix",P1]))
 
-	Func getNamespaceURI P1
+	Func getNamespaceURI
+		return jFinish(java_do("call",[nHandle,"getNamespaceURI"]))
+
+	Func @getNamespaceURI P1
 		return jFinish(java_do("callone",[nHandle,"getNamespaceURI",P1]))
 
 	Func getParent
@@ -192,8 +195,11 @@ Class StreamReaderDelegate from Object
 	Func getText
 		return jFinish(java_do("call",[nHandle,"getText"]))
 
-	Func getTextCharacters P1
-		return jFinish(java_do("callone",[nHandle,"getTextCharacters",P1]))
+	Func getTextCharacters
+		return jFinish(java_do("call",[nHandle,"getTextCharacters"]))
+
+	Func @getTextCharacters P1
+		return java_do("callone",[nHandle,"getTextCharacters",P1])
 
 	Func getTextLength
 		return java_do("call",[nHandle,"getTextLength"])

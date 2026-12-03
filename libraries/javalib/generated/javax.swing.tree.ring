@@ -693,7 +693,11 @@ Class DefaultTreeModel from Object
 		java_do("call",[nHandle,"nodesWereRemoved",P1,P2,P3])
 		return self
 
-	Func reload P1
+	Func reload
+		java_do("call",[nHandle,"reload"])
+		return self
+
+	Func @reload P1
 		java_do("callone",[nHandle,"reload",P1])
 		return self
 

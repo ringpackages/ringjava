@@ -2535,7 +2535,10 @@ Class ClassFile from JavaObject
 	Func latestMinorVersion
 		return java_do("scall",["java.lang.classfile.ClassFile","latestMinorVersion"])
 
-	Func of P1
+	Func of
+		return jFinish(java_do("scall",["java.lang.classfile.ClassFile","of"]))
+
+	Func @of P1
 		return jFinish(java_do("scallone",["java.lang.classfile.ClassFile","of",P1]))
 
 	Func parse P1
@@ -3208,7 +3211,10 @@ Class ClassHierarchyResolver from JavaObject
 	Func init
 		return self
 
-	Func cached P1
+	Func cached
+		return jFinish(java_do("call",[nHandle,"cached"]))
+
+	Func @cached P1
 		return jFinish(java_do("callone",[nHandle,"cached",P1]))
 
 	Func defaultResolver
@@ -4080,7 +4086,10 @@ Class CodeBuilder from JavaObject
 	Func receiverSlot
 		return java_do("call",[nHandle,"receiverSlot"])
 
-	Func return_ P1
+	Func return_
+		return jFinish(java_do("call",[nHandle,"return_"]))
+
+	Func @return_ P1
 		return jFinish(java_do("callone",[nHandle,"return_",P1]))
 
 	Func saload
@@ -4703,7 +4712,10 @@ Class CodeBuilderBlockCodeBuilder from JavaObject
 	Func receiverSlot
 		return java_do("call",[nHandle,"receiverSlot"])
 
-	Func return_ P1
+	Func return_
+		return jFinish(java_do("call",[nHandle,"return_"]))
+
+	Func @return_ P1
 		return jFinish(java_do("callone",[nHandle,"return_",P1]))
 
 	Func saload

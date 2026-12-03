@@ -364,7 +364,11 @@ Class CachedRowSet from JavaObject
 	Func absolute P1
 		return java_do("call",[nHandle,"absolute",P1])
 
-	Func acceptChanges P1
+	Func acceptChanges
+		java_do("call",[nHandle,"acceptChanges"])
+		return self
+
+	Func @acceptChanges P1
 		java_do("callone",[nHandle,"acceptChanges",P1])
 		return self
 
@@ -419,7 +423,11 @@ Class CachedRowSet from JavaObject
 		java_do("call",[nHandle,"deleteRow"])
 		return self
 
-	Func execute P1
+	Func execute
+		java_do("call",[nHandle,"execute"])
+		return self
+
+	Func @execute P1
 		java_do("callone",[nHandle,"execute",P1])
 		return self
 
@@ -594,7 +602,10 @@ Class CachedRowSet from JavaObject
 	Func getUnicodeStream P1
 		return jFinish(java_do("call",[nHandle,"getUnicodeStream",P1]))
 
-	Func getUrl P1
+	Func getUrl
+		return jFinish(java_do("call",[nHandle,"getUrl"]))
+
+	Func @getUrl P1
 		return jFinish(java_do("callone",[nHandle,"getUrl",P1]))
 
 	Func getUsername
@@ -674,7 +685,11 @@ Class CachedRowSet from JavaObject
 		java_do("call",[nHandle,"restoreOriginal"])
 		return self
 
-	Func rollback P1
+	Func rollback
+		java_do("call",[nHandle,"rollback"])
+		return self
+
+	Func @rollback P1
 		java_do("callone",[nHandle,"rollback",P1])
 		return self
 
@@ -898,7 +913,10 @@ Class CachedRowSet from JavaObject
 	Func size
 		return java_do("call",[nHandle,"size"])
 
-	Func toCollection P1
+	Func toCollection
+		return jFinish(java_do("call",[nHandle,"toCollection"]))
+
+	Func @toCollection P1
 		return jFinish(java_do("callone",[nHandle,"toCollection",P1]))
 
 	Func undoDelete
@@ -1105,7 +1123,11 @@ Class FilteredRowSet from JavaObject
 	Func absolute P1
 		return java_do("call",[nHandle,"absolute",P1])
 
-	Func acceptChanges P1
+	Func acceptChanges
+		java_do("call",[nHandle,"acceptChanges"])
+		return self
+
+	Func @acceptChanges P1
 		java_do("callone",[nHandle,"acceptChanges",P1])
 		return self
 
@@ -1160,7 +1182,11 @@ Class FilteredRowSet from JavaObject
 		java_do("call",[nHandle,"deleteRow"])
 		return self
 
-	Func execute P1
+	Func execute
+		java_do("call",[nHandle,"execute"])
+		return self
+
+	Func @execute P1
 		java_do("callone",[nHandle,"execute",P1])
 		return self
 
@@ -1338,7 +1364,10 @@ Class FilteredRowSet from JavaObject
 	Func getUnicodeStream P1
 		return jFinish(java_do("call",[nHandle,"getUnicodeStream",P1]))
 
-	Func getUrl P1
+	Func getUrl
+		return jFinish(java_do("call",[nHandle,"getUrl"]))
+
+	Func @getUrl P1
 		return jFinish(java_do("callone",[nHandle,"getUrl",P1]))
 
 	Func getUsername
@@ -1422,7 +1451,11 @@ Class FilteredRowSet from JavaObject
 		java_do("call",[nHandle,"restoreOriginal"])
 		return self
 
-	Func rollback P1
+	Func rollback
+		java_do("call",[nHandle,"rollback"])
+		return self
+
+	Func @rollback P1
 		java_do("callone",[nHandle,"rollback",P1])
 		return self
 
@@ -1650,7 +1683,10 @@ Class FilteredRowSet from JavaObject
 	Func size
 		return java_do("call",[nHandle,"size"])
 
-	Func toCollection P1
+	Func toCollection
+		return jFinish(java_do("call",[nHandle,"toCollection"]))
+
+	Func @toCollection P1
 		return jFinish(java_do("callone",[nHandle,"toCollection",P1]))
 
 	Func undoDelete
@@ -2060,7 +2096,10 @@ Class JdbcRowSet from JavaObject
 	Func getUnicodeStream P1
 		return jFinish(java_do("call",[nHandle,"getUnicodeStream",P1]))
 
-	Func getUrl P1
+	Func getUrl
+		return jFinish(java_do("call",[nHandle,"getUrl"]))
+
+	Func @getUrl P1
 		return jFinish(java_do("callone",[nHandle,"getUrl",P1]))
 
 	Func getUsername
@@ -2122,7 +2161,11 @@ Class JdbcRowSet from JavaObject
 		java_do("call",[nHandle,"removeRowSetListener",P1])
 		return self
 
-	Func rollback P1
+	Func rollback
+		java_do("call",[nHandle,"rollback"])
+		return self
+
+	Func @rollback P1
 		java_do("callone",[nHandle,"rollback",P1])
 		return self
 
@@ -2513,7 +2556,11 @@ Class JoinRowSet from JavaObject
 	Func absolute P1
 		return java_do("call",[nHandle,"absolute",P1])
 
-	Func acceptChanges P1
+	Func acceptChanges
+		java_do("call",[nHandle,"acceptChanges"])
+		return self
+
+	Func @acceptChanges P1
 		java_do("callone",[nHandle,"acceptChanges",P1])
 		return self
 
@@ -2572,7 +2619,11 @@ Class JoinRowSet from JavaObject
 		java_do("call",[nHandle,"deleteRow"])
 		return self
 
-	Func execute P1
+	Func execute
+		java_do("call",[nHandle,"execute"])
+		return self
+
+	Func @execute P1
 		java_do("callone",[nHandle,"execute",P1])
 		return self
 
@@ -2756,7 +2807,10 @@ Class JoinRowSet from JavaObject
 	Func getUnicodeStream P1
 		return jFinish(java_do("call",[nHandle,"getUnicodeStream",P1]))
 
-	Func getUrl P1
+	Func getUrl
+		return jFinish(java_do("call",[nHandle,"getUrl"]))
+
+	Func @getUrl P1
 		return jFinish(java_do("callone",[nHandle,"getUrl",P1]))
 
 	Func getUsername
@@ -2843,7 +2897,11 @@ Class JoinRowSet from JavaObject
 		java_do("call",[nHandle,"restoreOriginal"])
 		return self
 
-	Func rollback P1
+	Func rollback
+		java_do("call",[nHandle,"rollback"])
+		return self
+
+	Func @rollback P1
 		java_do("callone",[nHandle,"rollback",P1])
 		return self
 
@@ -3089,7 +3147,10 @@ Class JoinRowSet from JavaObject
 	Func toCachedRowSet
 		return jFinish(java_do("call",[nHandle,"toCachedRowSet"]))
 
-	Func toCollection P1
+	Func toCollection
+		return jFinish(java_do("call",[nHandle,"toCollection"]))
+
+	Func @toCollection P1
 		return jFinish(java_do("callone",[nHandle,"toCollection",P1]))
 
 	Func undoDelete
@@ -3570,7 +3631,10 @@ Class RowSetProvider from Object
 	Func init
 		return self
 
-	Func newFactory P1
+	Func newFactory
+		return jFinish(java_do("scall",["javax.sql.rowset.RowSetProvider","newFactory"]))
+
+	Func @newFactory P1
 		return jFinish(java_do("scallone",["javax.sql.rowset.RowSetProvider","newFactory",P1]))
 
 # javax.sql.rowset.RowSetWarning (class)
@@ -3639,7 +3703,11 @@ Class WebRowSet from JavaObject
 	Func absolute P1
 		return java_do("call",[nHandle,"absolute",P1])
 
-	Func acceptChanges P1
+	Func acceptChanges
+		java_do("call",[nHandle,"acceptChanges"])
+		return self
+
+	Func @acceptChanges P1
 		java_do("callone",[nHandle,"acceptChanges",P1])
 		return self
 
@@ -3694,7 +3762,11 @@ Class WebRowSet from JavaObject
 		java_do("call",[nHandle,"deleteRow"])
 		return self
 
-	Func execute P1
+	Func execute
+		java_do("call",[nHandle,"execute"])
+		return self
+
+	Func @execute P1
 		java_do("callone",[nHandle,"execute",P1])
 		return self
 
@@ -3869,7 +3941,10 @@ Class WebRowSet from JavaObject
 	Func getUnicodeStream P1
 		return jFinish(java_do("call",[nHandle,"getUnicodeStream",P1]))
 
-	Func getUrl P1
+	Func getUrl
+		return jFinish(java_do("call",[nHandle,"getUrl"]))
+
+	Func @getUrl P1
 		return jFinish(java_do("callone",[nHandle,"getUrl",P1]))
 
 	Func getUsername
@@ -3953,7 +4028,11 @@ Class WebRowSet from JavaObject
 		java_do("call",[nHandle,"restoreOriginal"])
 		return self
 
-	Func rollback P1
+	Func rollback
+		java_do("call",[nHandle,"rollback"])
+		return self
+
+	Func @rollback P1
 		java_do("callone",[nHandle,"rollback",P1])
 		return self
 
@@ -4177,7 +4256,10 @@ Class WebRowSet from JavaObject
 	Func size
 		return java_do("call",[nHandle,"size"])
 
-	Func toCollection P1
+	Func toCollection
+		return jFinish(java_do("call",[nHandle,"toCollection"]))
+
+	Func @toCollection P1
 		return jFinish(java_do("callone",[nHandle,"toCollection",P1]))
 
 	Func undoDelete

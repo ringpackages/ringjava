@@ -345,7 +345,7 @@ Class CompositeType from OpenmbeanOpenType
 	Func containsKey P1
 		return java_do("call",[nHandle,"containsKey",P1])
 
-	Func getDescription P1
+	Func @getDescription P1
 		return jFinish(java_do("callone",[nHandle,"getDescription",P1]))
 
 	Func getType P1

@@ -70,7 +70,11 @@ Class ServiceRegistry from Object
 	Func contains P1
 		return java_do("call",[nHandle,"contains",P1])
 
-	Func deregisterAll P1
+	Func deregisterAll
+		java_do("call",[nHandle,"deregisterAll"])
+		return self
+
+	Func @deregisterAll P1
 		java_do("callone",[nHandle,"deregisterAll",P1])
 		return self
 
@@ -320,7 +324,10 @@ Class ImageReaderSpi from ImageReaderWriterSpi
 	Func canDecodeInput P1
 		return java_do("call",[nHandle,"canDecodeInput",P1])
 
-	Func createReaderInstance P1
+	Func createReaderInstance
+		return jFinish(java_do("call",[nHandle,"createReaderInstance"]))
+
+	Func @createReaderInstance P1
 		return jFinish(java_do("callone",[nHandle,"createReaderInstance",P1]))
 
 	Func getImageWriterSpiNames
@@ -390,7 +397,10 @@ Class ImageWriterSpi from ImageReaderWriterSpi
 	Func canEncodeImage P1
 		return java_do("call",[nHandle,"canEncodeImage",P1])
 
-	Func createWriterInstance P1
+	Func createWriterInstance
+		return jFinish(java_do("call",[nHandle,"createWriterInstance"]))
+
+	Func @createWriterInstance P1
 		return jFinish(java_do("callone",[nHandle,"createWriterInstance",P1]))
 
 	Func getImageReaderSpiNames

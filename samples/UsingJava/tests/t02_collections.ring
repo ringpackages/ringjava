@@ -65,6 +65,6 @@ oDeque.addLast(2)
 jtCheck("deque",oDeque.pollFirst(),1)
 
 jtCheck("Arrays.asList",(new Arrays).asList(["x","y"]).size(),2)
-jtCheck("List.of",(new List).of(["p","q","r"]).size(),3)
+jtCheck("List.of",(new List).@of(["p","q","r"]).size(),3)
 
 jtSummary()

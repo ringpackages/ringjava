@@ -100,8 +100,9 @@
 <h2 id="reading">Reading the Ring call column<a class="anchor" href="#reading">#</a></h2>
 <ul>
 <li><code>name(p1,p2)</code>: a method that has one number of parameters takes them in order.</li>
-<li><code>name(NULL)</code>, <code>name(value)</code>, <code>name([v1,v2])</code>, <code>name([ :param = v ])</code>: a method with several numbers of parameters is one Ring method with one argument: <code>NULL</code> for none, a value for one, a list for several, or a list of named values.</li>
-<li>A name with <code>@</code> (<code>@get</code>) is a Java name that Ring does not accept after a dot, or that every Java object already has in Ring.</li>
+<li><code>name()</code> and <code>@name(x)</code>: a Java name that has a form without parameters and forms with parameters is two Ring methods. <code>name()</code> is the form without parameters. <code>@name(value)</code>, <code>@name([v1,v2])</code> and <code>@name([ :param = v ])</code> take one argument: a value for one parameter, a list for several, or a list of named values (a hash list).</li>
+<li><code>name(value)</code>, <code>name([v1,v2])</code>, <code>name([ :param = v ])</code>: a name with several numbers of parameters and no form without parameters is one Ring method with one argument, used in the same way.</li>
+<li>A name with <code>@</code> (<code>@get</code>) is a Java name that Ring does not accept after a dot, or that every Java object already has in Ring; when it also has the two forms above they are <code>@get()</code> and <code>@@get(x)</code>.</li>
 <li>Static methods are called on the global object of the class (<code>Math.max(3,9)</code>) or on any object of it.</li>
 </ul>
 <h2 id="packages">Packages<a class="anchor" href="#packages">#</a></h2>

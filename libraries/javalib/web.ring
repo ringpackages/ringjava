@@ -326,7 +326,7 @@ class JavaRequest
 	# send the response now: the status code, the content type and the text
 	func respond  nStatus, cType, cText
 		rq_oExchange.getResponseHeaders().set("Content-Type",cType + "; charset=utf-8")
-		oBytes = jNew("java.lang.String",[cText]).getBytes("UTF-8")
+		oBytes = jNew("java.lang.String",[cText]).@getBytes("UTF-8")
 		nLength = len(oBytes)
 		if nStatus = 204 or nStatus = 304 or method() = "HEAD"
 			nLength = -1

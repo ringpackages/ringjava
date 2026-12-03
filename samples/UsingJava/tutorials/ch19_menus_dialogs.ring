@@ -55,7 +55,7 @@ func onDate aArgs
 	oArea.append(jStatic("java.time.LocalDate","now",[]).toString() + nl)
 
 func onCount aArgs
-	nWords = len(str2list(substr(trim(substr(oArea.getText(NULL)," ",nl)),"  ",nl)))
+	nWords = len(str2list(substr(trim(substr(oArea.getText()," ",nl)),"  ",nl)))
 	jMessage("Words","The text has " + nWords + " words")
 
 func onExit aArgs

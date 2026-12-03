@@ -545,8 +545,11 @@ Class SampleModel from Object
 	Func getSamples P1,P2,P3,P4,P5,P6,P7
 		return jFinish(java_do("call",[nHandle,"getSamples",P1,P2,P3,P4,P5,P6,P7]))
 
-	Func getSampleSize P1
-		return jFinish(java_do("callone",[nHandle,"getSampleSize",P1]))
+	Func getSampleSize
+		return jFinish(java_do("call",[nHandle,"getSampleSize"]))
+
+	Func @getSampleSize P1
+		return java_do("callone",[nHandle,"getSampleSize",P1])
 
 	Func getTransferType
 		return java_do("call",[nHandle,"getTransferType"])
@@ -755,10 +758,16 @@ Class BufferedImage from Image
 	Func getColorModel
 		return jFinish(java_do("call",[nHandle,"getColorModel"]))
 
-	Func getData P1
+	Func getData
+		return jFinish(java_do("call",[nHandle,"getData"]))
+
+	Func @getData P1
 		return jFinish(java_do("callone",[nHandle,"getData",P1]))
 
-	Func getHeight P1
+	Func getHeight
+		return java_do("call",[nHandle,"getHeight"])
+
+	Func @getHeight P1
 		return java_do("callone",[nHandle,"getHeight",P1])
 
 	Func getMinTileX
@@ -821,7 +830,10 @@ Class BufferedImage from Image
 	Func getType
 		return java_do("call",[nHandle,"getType"])
 
-	Func getWidth P1
+	Func getWidth
+		return java_do("call",[nHandle,"getWidth"])
+
+	Func @getWidth P1
 		return java_do("callone",[nHandle,"getWidth",P1])
 
 	Func getWritableTile P1,P2
@@ -1113,8 +1125,11 @@ Class ColorModel from Object
 	Func getComponents P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getComponents",P1,P2,P3]))
 
-	Func getComponentSize P1
-		return jFinish(java_do("callone",[nHandle,"getComponentSize",P1]))
+	Func getComponentSize
+		return jFinish(java_do("call",[nHandle,"getComponentSize"]))
+
+	Func @getComponentSize P1
+		return java_do("callone",[nHandle,"getComponentSize",P1])
 
 	Func getDataElement P1,P2
 		return java_do("call",[nHandle,"getDataElement",P1,P2])
@@ -1387,7 +1402,10 @@ Class DataBufferByte from DataBuffer
 	Func getBankData
 		return jFinish(java_do("call",[nHandle,"getBankData"]))
 
-	Func getData P1
+	Func getData
+		return jFinish(java_do("call",[nHandle,"getData"]))
+
+	Func @getData P1
 		return jFinish(java_do("callone",[nHandle,"getData",P1]))
 
 # java.awt.image.DataBufferDouble (class)
@@ -1415,7 +1433,10 @@ Class DataBufferDouble from DataBuffer
 	Func getBankData
 		return jFinish(java_do("call",[nHandle,"getBankData"]))
 
-	Func getData P1
+	Func getData
+		return jFinish(java_do("call",[nHandle,"getData"]))
+
+	Func @getData P1
 		return jFinish(java_do("callone",[nHandle,"getData",P1]))
 
 # java.awt.image.DataBufferFloat (class)
@@ -1443,7 +1464,10 @@ Class DataBufferFloat from DataBuffer
 	Func getBankData
 		return jFinish(java_do("call",[nHandle,"getBankData"]))
 
-	Func getData P1
+	Func getData
+		return jFinish(java_do("call",[nHandle,"getData"]))
+
+	Func @getData P1
 		return jFinish(java_do("callone",[nHandle,"getData",P1]))
 
 # java.awt.image.DataBufferInt (class)
@@ -1471,7 +1495,10 @@ Class DataBufferInt from DataBuffer
 	Func getBankData
 		return jFinish(java_do("call",[nHandle,"getBankData"]))
 
-	Func getData P1
+	Func getData
+		return jFinish(java_do("call",[nHandle,"getData"]))
+
+	Func @getData P1
 		return jFinish(java_do("callone",[nHandle,"getData",P1]))
 
 # java.awt.image.DataBufferShort (class)
@@ -1499,7 +1526,10 @@ Class DataBufferShort from DataBuffer
 	Func getBankData
 		return jFinish(java_do("call",[nHandle,"getBankData"]))
 
-	Func getData P1
+	Func getData
+		return jFinish(java_do("call",[nHandle,"getData"]))
+
+	Func @getData P1
 		return jFinish(java_do("callone",[nHandle,"getData",P1]))
 
 # java.awt.image.DataBufferUShort (class)
@@ -1527,7 +1557,10 @@ Class DataBufferUShort from DataBuffer
 	Func getBankData
 		return jFinish(java_do("call",[nHandle,"getBankData"]))
 
-	Func getData P1
+	Func getData
+		return jFinish(java_do("call",[nHandle,"getData"]))
+
+	Func @getData P1
 		return jFinish(java_do("callone",[nHandle,"getData",P1]))
 
 # java.awt.image.PackedColorModel (abstract)
@@ -1885,7 +1918,10 @@ Class IndexColorModel from ColorModel
 	Func getValidPixels
 		return jFinish(java_do("call",[nHandle,"getValidPixels"]))
 
-	Func isValid P1
+	Func isValid
+		return java_do("call",[nHandle,"isValid"])
+
+	Func @isValid P1
 		return java_do("callone",[nHandle,"isValid",P1])
 
 # java.awt.image.Kernel (class)
@@ -2000,7 +2036,11 @@ Class MemoryImageSource from Object
 	Func isConsumer P1
 		return java_do("call",[nHandle,"isConsumer",P1])
 
-	Func newPixels P1
+	Func newPixels
+		java_do("call",[nHandle,"newPixels"])
+		return self
+
+	Func @newPixels P1
 		java_do("callone",[nHandle,"newPixels",P1])
 		return self
 
@@ -2138,7 +2178,10 @@ Class PixelGrabber from Object
 	Func getWidth
 		return java_do("call",[nHandle,"getWidth"])
 
-	Func grabPixels P1
+	Func grabPixels
+		return java_do("call",[nHandle,"grabPixels"])
+
+	Func @grabPixels P1
 		return java_do("callone",[nHandle,"grabPixels",P1])
 
 	Func imageComplete P1
@@ -2283,7 +2326,10 @@ Class Raster from Object
 	Func createChild P1,P2,P3,P4,P5,P6,P7
 		return jFinish(java_do("call",[nHandle,"createChild",P1,P2,P3,P4,P5,P6,P7]))
 
-	Func createCompatibleWritableRaster P1
+	Func createCompatibleWritableRaster
+		return jFinish(java_do("call",[nHandle,"createCompatibleWritableRaster"]))
+
+	Func @createCompatibleWritableRaster P1
 		return jFinish(java_do("callone",[nHandle,"createCompatibleWritableRaster",P1]))
 
 	Func createInterleavedRaster P1
@@ -2446,7 +2492,10 @@ Class RenderedImage from JavaObject
 	Func getColorModel
 		return jFinish(java_do("call",[nHandle,"getColorModel"]))
 
-	Func getData P1
+	Func getData
+		return jFinish(java_do("call",[nHandle,"getData"]))
+
+	Func @getData P1
 		return jFinish(java_do("callone",[nHandle,"getData",P1]))
 
 	Func getHeight
@@ -2666,10 +2715,16 @@ Class VolatileImage from Image
 	Func createGraphics
 		return jFinish(java_do("call",[nHandle,"createGraphics"]))
 
-	Func getCapabilities P1
+	Func getCapabilities
+		return jFinish(java_do("call",[nHandle,"getCapabilities"]))
+
+	Func @getCapabilities P1
 		return jFinish(java_do("callone",[nHandle,"getCapabilities",P1]))
 
-	Func getHeight P1
+	Func getHeight
+		return java_do("call",[nHandle,"getHeight"])
+
+	Func @getHeight P1
 		return java_do("callone",[nHandle,"getHeight",P1])
 
 	Func getSnapshot
@@ -2678,7 +2733,10 @@ Class VolatileImage from Image
 	Func getTransparency
 		return java_do("call",[nHandle,"getTransparency"])
 
-	Func getWidth P1
+	Func getWidth
+		return java_do("call",[nHandle,"getWidth"])
+
+	Func @getWidth P1
 		return java_do("callone",[nHandle,"getWidth",P1])
 
 	Func validate P1
@@ -2787,7 +2845,10 @@ Class WritableRenderedImage from JavaObject
 	Func getColorModel
 		return jFinish(java_do("call",[nHandle,"getColorModel"]))
 
-	Func getData P1
+	Func getData
+		return jFinish(java_do("call",[nHandle,"getData"]))
+
+	Func @getData P1
 		return jFinish(java_do("callone",[nHandle,"getData",P1]))
 
 	Func getHeight

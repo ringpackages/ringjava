@@ -380,7 +380,10 @@ Class InputStream from Object
 	Func nullInputStream
 		return jFinish(java_do("scall",["java.io.InputStream","nullInputStream"]))
 
-	Func read P1
+	Func read
+		return java_do("call",[nHandle,"read"])
+
+	Func @read P1
 		return java_do("callone",[nHandle,"read",P1])
 
 	Func readAllBytes
@@ -564,7 +567,10 @@ Class Reader from Object
 	Func of P1
 		return jFinish(java_do("scall",["java.io.Reader","of",P1]))
 
-	Func read P1
+	Func read
+		return java_do("call",[nHandle,"read"])
+
+	Func @read P1
 		return java_do("callone",[nHandle,"read",P1])
 
 	Func readAllAsString
@@ -911,10 +917,16 @@ Class Console from Object
 	Func reader
 		return jFinish(java_do("call",[nHandle,"reader"]))
 
-	Func readLine P1
+	Func readLine
+		return jFinish(java_do("call",[nHandle,"readLine"]))
+
+	Func @readLine P1
 		return jFinish(java_do("callone",[nHandle,"readLine",P1]))
 
-	Func readPassword P1
+	Func readPassword
+		return jFinish(java_do("call",[nHandle,"readPassword"]))
+
+	Func @readPassword P1
 		return jFinish(java_do("callone",[nHandle,"readPassword",P1]))
 
 	Func writer
@@ -1043,11 +1055,11 @@ Class DataInputStream from FilterInputStream
 	Func readUnsignedShort
 		return java_do("call",[nHandle,"readUnsignedShort"])
 
-	Func readUTF P1
-		if nHandle = 0
-			return jFinish(java_do("scallone",["java.io.DataInputStream","readUTF",P1]))
-		ok
-		return jFinish(java_do("callone",[nHandle,"readUTF",P1]))
+	Func readUTF
+		return jFinish(java_do("call",[nHandle,"readUTF"]))
+
+	Func @readUTF P1
+		return jFinish(java_do("scallone",["java.io.DataInputStream","readUTF",P1]))
 
 	Func skipBytes P1
 		return java_do("call",[nHandle,"skipBytes",P1])
@@ -1346,10 +1358,16 @@ Class File from Object
 	Func length
 		return java_do("call",[nHandle,"length"])
 
-	Func list P1
+	Func list
+		return jFinish(java_do("call",[nHandle,"list"]))
+
+	Func @list P1
 		return jFinish(java_do("callone",[nHandle,"list",P1]))
 
-	Func listFiles P1
+	Func listFiles
+		return jFinish(java_do("call",[nHandle,"listFiles"]))
+
+	Func @listFiles P1
 		return jFinish(java_do("callone",[nHandle,"listFiles",P1]))
 
 	Func listRoots
@@ -2002,7 +2020,10 @@ Class ObjectInput from JavaObject
 		java_do("call",[nHandle,"close"])
 		return self
 
-	Func read P1
+	Func read
+		return java_do("call",[nHandle,"read"])
+
+	Func @read P1
 		return java_do("callone",[nHandle,"read",P1])
 
 	Func readBoolean
@@ -3203,7 +3224,11 @@ Class PrintStream from FilterOutputStream
 	Func printf P1
 		return jFinish(java_do("callone",[nHandle,"printf",P1]))
 
-	Func println P1
+	Func println
+		java_do("call",[nHandle,"println"])
+		return self
+
+	Func @println P1
 		java_do("callone",[nHandle,"println",P1])
 		return self
 
@@ -3246,7 +3271,11 @@ Class PrintWriter from Writer
 	Func printf P1
 		return jFinish(java_do("callone",[nHandle,"printf",P1]))
 
-	Func println P1
+	Func println
+		java_do("call",[nHandle,"println"])
+		return self
+
+	Func @println P1
 		java_do("callone",[nHandle,"println",P1])
 		return self
 
@@ -3340,7 +3369,10 @@ Class RandomAccessFile from Object
 	Func length
 		return java_do("call",[nHandle,"length"])
 
-	Func read P1
+	Func read
+		return java_do("call",[nHandle,"read"])
+
+	Func @read P1
 		return java_do("callone",[nHandle,"read",P1])
 
 	Func readBoolean

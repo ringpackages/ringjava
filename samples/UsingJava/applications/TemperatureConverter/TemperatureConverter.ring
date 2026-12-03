@@ -63,44 +63,44 @@ func show oBox, nValue
 	oBox.setText(formatNumber(nValue))
 
 func fromCelsius
-	if not isValidNumber(oCelsius.getText(NULL))
+	if not isValidNumber(oCelsius.getText())
 		return
 	ok
-	nValue = number(oCelsius.getText(NULL))
+	nValue = number(oCelsius.getText())
 	show(oFahrenheit,nValue * 9 / 5 + 32)
 	show(oKelvin,nValue + 273.15)
 
 func fromFahrenheit
-	if not isValidNumber(oFahrenheit.getText(NULL))
+	if not isValidNumber(oFahrenheit.getText())
 		return
 	ok
-	nValue = (number(oFahrenheit.getText(NULL)) - 32) * 5 / 9
+	nValue = (number(oFahrenheit.getText()) - 32) * 5 / 9
 	show(oCelsius,nValue)
 	show(oKelvin,nValue + 273.15)
 
 func fromKelvin
-	if not isValidNumber(oKelvin.getText(NULL))
+	if not isValidNumber(oKelvin.getText())
 		return
 	ok
-	nValue = number(oKelvin.getText(NULL)) - 273.15
+	nValue = number(oKelvin.getText()) - 273.15
 	show(oCelsius,nValue)
 	show(oFahrenheit,nValue * 9 / 5 + 32)
 
 # the checks of --selftest: a list of [name, actual, expected]
 func selfTest
 	aChecks = []
-	aChecks + ["20 C in F",oFahrenheit.getText(NULL),"68"]
-	aChecks + ["20 C in K",oKelvin.getText(NULL),"293.15"]
+	aChecks + ["20 C in F",oFahrenheit.getText(),"68"]
+	aChecks + ["20 C in K",oKelvin.getText(),"293.15"]
 	oFahrenheit.setText("212")
 	fromFahrenheit()
-	aChecks + ["212 F in C",oCelsius.getText(NULL),"100"]
-	aChecks + ["212 F in K",oKelvin.getText(NULL),"373.15"]
+	aChecks + ["212 F in C",oCelsius.getText(),"100"]
+	aChecks + ["212 F in K",oKelvin.getText(),"373.15"]
 	oKelvin.setText("0")
 	fromKelvin()
-	aChecks + ["0 K in C",oCelsius.getText(NULL),"-273.15"]
+	aChecks + ["0 K in C",oCelsius.getText(),"-273.15"]
 	oCelsius.setText("-")
 	fromCelsius()
-	aChecks + ["half a number changes nothing",oKelvin.getText(NULL),"0"]
+	aChecks + ["half a number changes nothing",oKelvin.getText(),"0"]
 	aChecks + ["valid number",isValidNumber("-12.5"),true]
 	aChecks + ["invalid number",isValidNumber("12a"),false]
 	return aChecks

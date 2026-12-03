@@ -131,7 +131,7 @@ oDb.<span class="f">setAutoCommit</span>(<span class="k">false</span>)
 	jSqlExec(oDb,<span class="s">"insert into product (name, price, stock) values (?, ?, ?)"</span>,[<span class="k">NULL</span>,<span class="s">"not a number"</span>,<span class="n">1</span>])
 	oDb.<span class="f">commit</span>()
 <span class="k">catch</span>
-	oDb.<span class="f">rollback</span>(<span class="k">NULL</span>)
+	oDb.<span class="f">rollback</span>()
 	? <span class="s">"rolled back"</span>
 <span class="k">done</span>
 oDb.<span class="f">setAutoCommit</span>(<span class="k">true</span>)

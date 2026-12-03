@@ -70,7 +70,7 @@ func onNow aArgs
 
 func epochToDate
 	oMessage.setText(" ")
-	cEpoch = trim(oEpoch.getText(NULL))
+	cEpoch = trim(oEpoch.getText())
 	if cEpoch = "" or not isdigit(substr(cEpoch,"-","")[1])
 		oMessage.setText("Invalid epoch value")
 		return
@@ -86,7 +86,7 @@ func epochToDate
 func dateToEpoch
 	oMessage.setText(" ")
 	try
-		nEpoch = epochOf(trim(oUtc.getText(NULL)))
+		nEpoch = epochOf(trim(oUtc.getText()))
 		oEpoch.setText("" + floor(nEpoch))
 		epochToDate()
 	catch
@@ -101,22 +101,22 @@ func showNow
 func selfTest
 	aChecks = []
 	oEpoch.setText("0")
-	oToDate.doClick(NULL)
-	aChecks + ["the epoch 0",oUtc.getText(NULL),"1970-01-01 00:00:00"]
-	aChecks + ["its local text has the format",len(oLocal.getText(NULL)),19]
+	oToDate.doClick()
+	aChecks + ["the epoch 0",oUtc.getText(),"1970-01-01 00:00:00"]
+	aChecks + ["its local text has the format",len(oLocal.getText()),19]
 	oEpoch.setText("1700000000")
-	oToDate.doClick(NULL)
-	aChecks + ["1.7 billion",oUtc.getText(NULL),"2023-11-14 22:13:20"]
+	oToDate.doClick()
+	aChecks + ["1.7 billion",oUtc.getText(),"2023-11-14 22:13:20"]
 	oEpoch.setText("")
 	oUtc.setText("2000-01-01 00:00:00")
-	oToEpoch.doClick(NULL)
-	aChecks + ["the year 2000",oEpoch.getText(NULL),"946684800"]
+	oToEpoch.doClick()
+	aChecks + ["the year 2000",oEpoch.getText(),"946684800"]
 	oUtc.setText("yesterday")
-	oToEpoch.doClick(NULL)
+	oToEpoch.doClick()
 	aChecks + ["a bad date",left(oMessage.getText(),12),"Invalid date"]
 	oEpoch.setText("abc")
-	oToDate.doClick(NULL)
+	oToDate.doClick()
 	aChecks + ["a bad epoch",oMessage.getText(),"Invalid epoch value"]
-	oNow.doClick(NULL)
-	aChecks + ["now is after 2023",number(oEpoch.getText(NULL)) > 1700000000,true]
+	oNow.doClick()
+	aChecks + ["now is after 2023",number(oEpoch.getText()) > 1700000000,true]
 	return aChecks

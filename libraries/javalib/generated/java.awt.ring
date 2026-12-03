@@ -1553,7 +1553,11 @@ Class Component from Object
 		java_do("call",[nHandle,"doLayout"])
 		return self
 
-	Func enable P1
+	Func enable
+		java_do("call",[nHandle,"enable"])
+		return self
+
+	Func @enable P1
 		java_do("callone",[nHandle,"enable",P1])
 		return self
 
@@ -1583,7 +1587,10 @@ Class Component from Object
 	Func getBaselineResizeBehavior
 		return jFinish(java_do("call",[nHandle,"getBaselineResizeBehavior"]))
 
-	Func getBounds P1
+	Func getBounds
+		return jFinish(java_do("call",[nHandle,"getBounds"]))
+
+	Func @getBounds P1
 		return jFinish(java_do("callone",[nHandle,"getBounds",P1]))
 
 	Func getColorModel
@@ -1661,7 +1668,10 @@ Class Component from Object
 	Func getLocale
 		return jFinish(java_do("call",[nHandle,"getLocale"]))
 
-	Func getLocation P1
+	Func getLocation
+		return jFinish(java_do("call",[nHandle,"getLocation"]))
+
+	Func @getLocation P1
 		return jFinish(java_do("callone",[nHandle,"getLocation",P1]))
 
 	Func getLocationOnScreen
@@ -1694,10 +1704,16 @@ Class Component from Object
 	Func getPreferredSize
 		return jFinish(java_do("call",[nHandle,"getPreferredSize"]))
 
-	Func getPropertyChangeListeners P1
+	Func getPropertyChangeListeners
+		return jFinish(java_do("call",[nHandle,"getPropertyChangeListeners"]))
+
+	Func @getPropertyChangeListeners P1
 		return jFinish(java_do("callone",[nHandle,"getPropertyChangeListeners",P1]))
 
-	Func getSize P1
+	Func getSize
+		return jFinish(java_do("call",[nHandle,"getSize"]))
+
+	Func @getSize P1
 		return jFinish(java_do("callone",[nHandle,"getSize",P1]))
 
 	Func getToolkit
@@ -1805,7 +1821,11 @@ Class Component from Object
 		java_do("call",[nHandle,"layout"])
 		return self
 
-	Func list P1
+	Func list
+		java_do("call",[nHandle,"list"])
+		return self
+
+	Func @list P1
 		java_do("callone",[nHandle,"list",P1])
 		return self
 
@@ -1920,15 +1940,26 @@ Class Component from Object
 		java_do("callone",[nHandle,"removePropertyChangeListener",P1])
 		return self
 
-	Func repaint P1
+	Func repaint
+		java_do("call",[nHandle,"repaint"])
+		return self
+
+	Func @repaint P1
 		java_do("callone",[nHandle,"repaint",P1])
 		return self
 
-	Func requestFocus P1
+	Func requestFocus
+		java_do("call",[nHandle,"requestFocus"])
+		return self
+
+	Func @requestFocus P1
 		java_do("callone",[nHandle,"requestFocus",P1])
 		return self
 
-	Func requestFocusInWindow P1
+	Func requestFocusInWindow
+		return java_do("call",[nHandle,"requestFocusInWindow"])
+
+	Func @requestFocusInWindow P1
 		return java_do("callone",[nHandle,"requestFocusInWindow",P1])
 
 	Func reshape P1,P2,P3,P4
@@ -2027,7 +2058,11 @@ Class Component from Object
 		java_do("call",[nHandle,"setVisible",P1])
 		return self
 
-	Func show P1
+	Func show
+		java_do("call",[nHandle,"show"])
+		return self
+
+	Func @show P1
 		java_do("callone",[nHandle,"show",P1])
 		return self
 
@@ -2432,7 +2467,11 @@ Class MenuItem from MenuComponent
 		java_do("call",[nHandle,"disable"])
 		return self
 
-	Func enable P1
+	Func enable
+		java_do("call",[nHandle,"enable"])
+		return self
+
+	Func @enable P1
 		java_do("callone",[nHandle,"enable",P1])
 		return self
 
@@ -2921,7 +2960,7 @@ Class Container from Component
 	Func getLayout
 		return jFinish(java_do("call",[nHandle,"getLayout"]))
 
-	Func getMousePosition P1
+	Func @getMousePosition P1
 		return jFinish(java_do("callone",[nHandle,"getMousePosition",P1]))
 
 	Func insets
@@ -2930,7 +2969,10 @@ Class Container from Component
 	Func isAncestorOf P1
 		return java_do("call",[nHandle,"isAncestorOf",P1])
 
-	Func isFocusCycleRoot P1
+	Func isFocusCycleRoot
+		return java_do("call",[nHandle,"isFocusCycleRoot"])
+
+	Func @isFocusCycleRoot P1
 		return java_do("callone",[nHandle,"isFocusCycleRoot",P1])
 
 	Func isFocusTraversalPolicyProvider
@@ -3222,15 +3264,27 @@ Class KeyboardFocusManager from Object
 	Func dispatchKeyEvent P1
 		return java_do("call",[nHandle,"dispatchKeyEvent",P1])
 
-	Func downFocusCycle P1
+	Func downFocusCycle
+		java_do("call",[nHandle,"downFocusCycle"])
+		return self
+
+	Func @downFocusCycle P1
 		java_do("callone",[nHandle,"downFocusCycle",P1])
 		return self
 
-	Func focusNextComponent P1
+	Func focusNextComponent
+		java_do("call",[nHandle,"focusNextComponent"])
+		return self
+
+	Func @focusNextComponent P1
 		java_do("callone",[nHandle,"focusNextComponent",P1])
 		return self
 
-	Func focusPreviousComponent P1
+	Func focusPreviousComponent
+		java_do("call",[nHandle,"focusPreviousComponent"])
+		return self
+
+	Func @focusPreviousComponent P1
 		java_do("callone",[nHandle,"focusPreviousComponent",P1])
 		return self
 
@@ -3258,10 +3312,16 @@ Class KeyboardFocusManager from Object
 	Func getPermanentFocusOwner
 		return jFinish(java_do("call",[nHandle,"getPermanentFocusOwner"]))
 
-	Func getPropertyChangeListeners P1
+	Func getPropertyChangeListeners
+		return jFinish(java_do("call",[nHandle,"getPropertyChangeListeners"]))
+
+	Func @getPropertyChangeListeners P1
 		return jFinish(java_do("callone",[nHandle,"getPropertyChangeListeners",P1]))
 
-	Func getVetoableChangeListeners P1
+	Func getVetoableChangeListeners
+		return jFinish(java_do("call",[nHandle,"getVetoableChangeListeners"]))
+
+	Func @getVetoableChangeListeners P1
 		return jFinish(java_do("callone",[nHandle,"getVetoableChangeListeners",P1]))
 
 	Func postProcessKeyEvent P1
@@ -3307,7 +3367,11 @@ Class KeyboardFocusManager from Object
 		java_do("call",[nHandle,"setGlobalCurrentFocusCycleRoot",P1])
 		return self
 
-	Func upFocusCycle P1
+	Func upFocusCycle
+		java_do("call",[nHandle,"upFocusCycle"])
+		return self
+
+	Func @upFocusCycle P1
 		java_do("callone",[nHandle,"upFocusCycle",P1])
 		return self
 
@@ -3398,7 +3462,11 @@ Class Desktop from Object
 	Func isSupported P1
 		return java_do("call",[nHandle,"isSupported",P1])
 
-	Func mail P1
+	Func mail
+		java_do("call",[nHandle,"mail"])
+		return self
+
+	Func @mail P1
 		java_do("callone",[nHandle,"mail",P1])
 		return self
 
@@ -4381,7 +4449,10 @@ Class EventQueue from Object
 	Func isDispatchThread
 		return java_do("scall",["java.awt.EventQueue","isDispatchThread"])
 
-	Func peekEvent P1
+	Func peekEvent
+		return jFinish(java_do("call",[nHandle,"peekEvent"]))
+
+	Func @peekEvent P1
 		return jFinish(java_do("callone",[nHandle,"peekEvent",P1]))
 
 	Func postEvent P1
@@ -4617,13 +4688,19 @@ Class Font from Object
 	Func getBaselineFor P1
 		return java_do("call",[nHandle,"getBaselineFor",P1])
 
-	Func getFamily P1
+	Func getFamily
+		return jFinish(java_do("call",[nHandle,"getFamily"]))
+
+	Func @getFamily P1
 		return jFinish(java_do("callone",[nHandle,"getFamily",P1]))
 
 	Func getFont P1
 		return jFinish(java_do("scallone",["java.awt.Font","getFont",P1]))
 
-	Func getFontName P1
+	Func getFontName
+		return jFinish(java_do("call",[nHandle,"getFontName"]))
+
+	Func @getFontName P1
 		return jFinish(java_do("callone",[nHandle,"getFontName",P1]))
 
 	Func getItalicAngle
@@ -5081,7 +5158,10 @@ Class Graphics from Object
 		java_do("call",[nHandle,"copyArea",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func create P1
+	Func create
+		return jFinish(java_do("call",[nHandle,"create"]))
+
+	Func @create P1
 		return jFinish(java_do("callone",[nHandle,"create",P1]))
 
 	Func dispose
@@ -5166,7 +5246,10 @@ Class Graphics from Object
 	Func getClip
 		return jFinish(java_do("call",[nHandle,"getClip"]))
 
-	Func getClipBounds P1
+	Func getClipBounds
+		return jFinish(java_do("call",[nHandle,"getClipBounds"]))
+
+	Func @getClipBounds P1
 		return jFinish(java_do("callone",[nHandle,"getClipBounds",P1]))
 
 	Func getClipRect
@@ -5178,7 +5261,10 @@ Class Graphics from Object
 	Func getFont
 		return jFinish(java_do("call",[nHandle,"getFont"]))
 
-	Func getFontMetrics P1
+	Func getFontMetrics
+		return jFinish(java_do("call",[nHandle,"getFontMetrics"]))
+
+	Func @getFontMetrics P1
 		return jFinish(java_do("callone",[nHandle,"getFontMetrics",P1]))
 
 	Func hitClip P1,P2,P3,P4
@@ -5403,7 +5489,10 @@ Class GraphicsConfiguration from Object
 	Func getBufferCapabilities
 		return jFinish(java_do("call",[nHandle,"getBufferCapabilities"]))
 
-	Func getColorModel P1
+	Func getColorModel
+		return jFinish(java_do("call",[nHandle,"getColorModel"]))
+
+	Func @getColorModel P1
 		return jFinish(java_do("callone",[nHandle,"getColorModel",P1]))
 
 	Func getDefaultTransform
@@ -5564,7 +5653,10 @@ Class GraphicsEnvironment from Object
 	Func getAllFonts
 		return jFinish(java_do("call",[nHandle,"getAllFonts"]))
 
-	Func getAvailableFontFamilyNames P1
+	Func getAvailableFontFamilyNames
+		return jFinish(java_do("call",[nHandle,"getAvailableFontFamilyNames"]))
+
+	Func @getAvailableFontFamilyNames P1
 		return jFinish(java_do("callone",[nHandle,"getAvailableFontFamilyNames",P1]))
 
 	Func getCenterPoint
@@ -6891,10 +6983,10 @@ Class AwtList from Component
 	Func getItems
 		return jFinish(java_do("call",[nHandle,"getItems"]))
 
-	Func getMinimumSize P1
+	Func @getMinimumSize P1
 		return jFinish(java_do("callone",[nHandle,"getMinimumSize",P1]))
 
-	Func getPreferredSize P1
+	Func @getPreferredSize P1
 		return jFinish(java_do("callone",[nHandle,"getPreferredSize",P1]))
 
 	Func getRows
@@ -6931,10 +7023,10 @@ Class AwtList from Component
 		java_do("call",[nHandle,"makeVisible",P1])
 		return self
 
-	Func minimumSize P1
+	Func @minimumSize P1
 		return jFinish(java_do("callone",[nHandle,"minimumSize",P1]))
 
-	Func preferredSize P1
+	Func @preferredSize P1
 		return jFinish(java_do("callone",[nHandle,"preferredSize",P1]))
 
 	Func removeActionListener P1
@@ -6995,7 +7087,10 @@ Class MediaTracker from Object
 		java_do("callone",[nHandle,"addImage",P1])
 		return self
 
-	Func checkAll P1
+	Func checkAll
+		return java_do("call",[nHandle,"checkAll"])
+
+	Func @checkAll P1
 		return java_do("callone",[nHandle,"checkAll",P1])
 
 	Func checkID P1
@@ -7023,7 +7118,11 @@ Class MediaTracker from Object
 	Func statusID P1,P2
 		return java_do("call",[nHandle,"statusID",P1,P2])
 
-	Func waitForAll P1
+	Func waitForAll
+		java_do("call",[nHandle,"waitForAll"])
+		return self
+
+	Func @waitForAll P1
 		return java_do("callone",[nHandle,"waitForAll",P1])
 
 	Func waitForID P1
@@ -9929,10 +10028,10 @@ Class TextArea from TextComponent
 	Func getColumns
 		return java_do("call",[nHandle,"getColumns"])
 
-	Func getMinimumSize P1
+	Func @getMinimumSize P1
 		return jFinish(java_do("callone",[nHandle,"getMinimumSize",P1]))
 
-	Func getPreferredSize P1
+	Func @getPreferredSize P1
 		return jFinish(java_do("callone",[nHandle,"getPreferredSize",P1]))
 
 	Func getRows
@@ -9949,10 +10048,10 @@ Class TextArea from TextComponent
 		java_do("call",[nHandle,"insertText",P1,P2])
 		return self
 
-	Func minimumSize P1
+	Func @minimumSize P1
 		return jFinish(java_do("callone",[nHandle,"minimumSize",P1]))
 
-	Func preferredSize P1
+	Func @preferredSize P1
 		return jFinish(java_do("callone",[nHandle,"preferredSize",P1]))
 
 	Func replaceRange P1,P2,P3
@@ -10021,16 +10120,16 @@ Class TextField from TextComponent
 	Func getEchoChar
 		return java_do("call",[nHandle,"getEchoChar"])
 
-	Func getMinimumSize P1
+	Func @getMinimumSize P1
 		return jFinish(java_do("callone",[nHandle,"getMinimumSize",P1]))
 
-	Func getPreferredSize P1
+	Func @getPreferredSize P1
 		return jFinish(java_do("callone",[nHandle,"getPreferredSize",P1]))
 
-	Func minimumSize P1
+	Func @minimumSize P1
 		return jFinish(java_do("callone",[nHandle,"minimumSize",P1]))
 
-	Func preferredSize P1
+	Func @preferredSize P1
 		return jFinish(java_do("callone",[nHandle,"preferredSize",P1]))
 
 	Func removeActionListener P1
@@ -10143,7 +10242,10 @@ Class Toolkit from Object
 	Func createImage P1
 		return jFinish(java_do("callone",[nHandle,"createImage",P1]))
 
-	Func getAWTEventListeners P1
+	Func getAWTEventListeners
+		return jFinish(java_do("call",[nHandle,"getAWTEventListeners"]))
+
+	Func @getAWTEventListeners P1
 		return jFinish(java_do("callone",[nHandle,"getAWTEventListeners",P1]))
 
 	Func getBestCursorSize P1,P2
@@ -10185,7 +10287,10 @@ Class Toolkit from Object
 	Func getProperty P1,P2
 		return jFinish(java_do("scall",["java.awt.Toolkit","getProperty",P1,P2]))
 
-	Func getPropertyChangeListeners P1
+	Func getPropertyChangeListeners
+		return jFinish(java_do("call",[nHandle,"getPropertyChangeListeners"]))
+
+	Func @getPropertyChangeListeners P1
 		return jFinish(java_do("callone",[nHandle,"getPropertyChangeListeners",P1]))
 
 	Func getScreenInsets P1

@@ -77,8 +77,8 @@ func onClear aArgs
 	oHistory.clear()
 
 func onCalculate aArgs
-	nWeight = number(oWeight.getText(NULL))
-	nHeight = number(oHeight.getText(NULL))
+	nWeight = number(oWeight.getText())
+	nHeight = number(oHeight.getText())
 	if nWeight <= 0 or nHeight <= 0
 		oBmi.setText("Enter a weight and a height")
 		oCategory.setText(" ")
@@ -100,14 +100,14 @@ func selfTest
 	aChecks = []
 	oWeight.setText("70")
 	oHeight.setText("175")
-	oCalc.doClick(NULL)
+	oCalc.doClick()
 	aChecks + ["70 kg, 175 cm",oBmi.getText(),"BMI 22.9"]
 	aChecks + ["the category",oCategory.getText(),"Normal weight"]
 	oUnits.setSelectedIndex(1)
 	aChecks + ["imperial labels",oWeightLabel.getText(),"Weight (lb)"]
 	oWeight.setText("220")
 	oHeight.setText("70")
-	oCalc.doClick(NULL)
+	oCalc.doClick()
 	aChecks + ["220 lb, 70 in",oBmi.getText(),"BMI 31.6"]
 	aChecks + ["obese",oCategory.getText(),"Obese"]
 	aChecks + ["two lines in the history",oHistory.getSize(),2]
@@ -115,8 +115,8 @@ func selfTest
 	aChecks + ["underweight",category(17),"Underweight"]
 	aChecks + ["overweight",category(27),"Overweight"]
 	oWeight.setText("")
-	oCalc.doClick(NULL)
+	oCalc.doClick()
 	aChecks + ["empty input",oBmi.getText(),"Enter a weight and a height"]
-	oClear.doClick(NULL)
+	oClear.doClick()
 	aChecks + ["clear history",oHistory.getSize(),0]
 	return aChecks

@@ -16,4 +16,4 @@ oSB.append(", Ring!")
 ? jVersion()                                # the version of the JDK that runs the program
 
 # System.out is a Java object too
-System.out.println("printed by Java's System.out")
+System.out.@println("printed by Java's System.out")

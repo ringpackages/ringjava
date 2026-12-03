@@ -590,7 +590,10 @@ Class ConstantPoolBuilder from JavaObject
 	Func nameAndTypeEntry P1,P2
 		return jFinish(java_do("call",[nHandle,"nameAndTypeEntry",P1,P2]))
 
-	Func of P1
+	Func of
+		return jFinish(java_do("scall",["java.lang.classfile.constantpool.ConstantPoolBuilder","of"]))
+
+	Func @of P1
 		return jFinish(java_do("scallone",["java.lang.classfile.constantpool.ConstantPoolBuilder","of",P1]))
 
 	Func packageEntry P1

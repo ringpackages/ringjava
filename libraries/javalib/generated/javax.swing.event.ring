@@ -565,7 +565,10 @@ Class EventListenerList from Object
 		java_do("call",[nHandle,"add",P1,P2])
 		return self
 
-	Func getListenerCount P1
+	Func getListenerCount
+		return java_do("call",[nHandle,"getListenerCount"])
+
+	Func @getListenerCount P1
 		return java_do("callone",[nHandle,"getListenerCount",P1])
 
 	Func getListenerList
@@ -1696,7 +1699,10 @@ Class TreeSelectionEvent from EventObject
 	Func getPaths
 		return jFinish(java_do("call",[nHandle,"getPaths"]))
 
-	Func isAddedPath P1
+	Func isAddedPath
+		return java_do("call",[nHandle,"isAddedPath"])
+
+	Func @isAddedPath P1
 		return java_do("callone",[nHandle,"isAddedPath",P1])
 
 # javax.swing.event.TreeSelectionListener (interface)

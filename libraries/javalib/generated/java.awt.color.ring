@@ -393,7 +393,10 @@ Class ICC_Profile from Object
 	Func getColorSpaceType
 		return java_do("call",[nHandle,"getColorSpaceType"])
 
-	Func getData P1
+	Func getData
+		return jFinish(java_do("call",[nHandle,"getData"]))
+
+	Func @getData P1
 		return jFinish(java_do("callone",[nHandle,"getData",P1]))
 
 	Func getInstance P1

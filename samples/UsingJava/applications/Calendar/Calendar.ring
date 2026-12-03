@@ -71,7 +71,7 @@ func factsOf nY, nM, nD
 	ok
 	cText = "<html><b>" + aDays[oDate.getDayOfWeek().getValue()] + ", " + aMonths[nM] + " " + nD + ", " + nY + "</b><br><br>"
 	cText += "Day of the year: " + nDayOfYear + "<br>"
-	cText += "ISO week: " + oDate.callMethod("get",[oField]) + "<br>"
+	cText += "ISO week: " + oDate.@get(oField) + "<br>"
 	cText += "Days left in the year: " + (nYearLength - nDayOfYear) + "<br>"
 	cText += "Leap year: " + cLeap + "<br>"
 	cText += "Days in the month: " + oDate.lengthOfMonth() + "<br>"
@@ -142,13 +142,13 @@ func selfTest
 	aChecks + ["the facts: day of the year",substr(oFacts.getText(),"Day of the year: 60") > 0,true]
 	aChecks + ["the facts: leap year",substr(oFacts.getText(),"Leap year: yes") > 0,true]
 	aChecks + ["the facts: ISO week",substr(oFacts.getText(),"ISO week: 9") > 0,true]
-	oNext.doClick(NULL)
+	oNext.doClick()
 	aChecks + ["next month",oTitle.getText(),"March 2024"]
-	oPrev.doClick(NULL)
-	oPrev.doClick(NULL)
-	oPrev.doClick(NULL)
-	oPrev.doClick(NULL)
+	oPrev.doClick()
+	oPrev.doClick()
+	oPrev.doClick()
+	oPrev.doClick()
 	aChecks + ["back over the new year",oTitle.getText(),"November 2023"]
-	aDayButtons[10].doClick(NULL)
+	aDayButtons[10].doClick()
 	aChecks + ["a day is chosen",nDay,8]
 	return aChecks

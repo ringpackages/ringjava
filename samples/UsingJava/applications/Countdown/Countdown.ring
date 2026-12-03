@@ -116,16 +116,16 @@ func selfTest
 	oTimer.stop()
 	oMinutes.setValue(0)
 	oSeconds.setValue(4)
-	oReset.doClick(NULL)
+	oReset.doClick()
 	aChecks + ["the chosen time",oDisplay.getText(),"00:04"]
-	oStart.doClick(NULL)
+	oStart.doClick()
 	aChecks + ["the button says pause",oStart.getText(),"Pause"]
 	tick()
 	aChecks + ["one second passed",oDisplay.getText(),"00:03"]
 	aChecks + ["the bar",oProgress.getValue(),25]
-	oStart.doClick(NULL)
+	oStart.doClick()
 	aChecks + ["paused",oStart.getText(),"Start"]
-	oStart.doClick(NULL)
+	oStart.doClick()
 	tick()
 	tick()
 	tick()
@@ -133,7 +133,7 @@ func selfTest
 	aChecks + ["the bar is full",oProgress.getValue(),100]
 	oMinutes.setValue(2)
 	oSeconds.setValue(5)
-	oReset.doClick(NULL)
+	oReset.doClick()
 	aChecks + ["reset to 2:05",oDisplay.getText(),"02:05"]
 	oTimer.stop()
 	return aChecks

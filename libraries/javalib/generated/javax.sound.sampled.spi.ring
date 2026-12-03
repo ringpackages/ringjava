@@ -65,7 +65,10 @@ Class AudioFileWriter from Object
 	Func init
 		return self
 
-	Func getAudioFileTypes P1
+	Func getAudioFileTypes
+		return jFinish(java_do("call",[nHandle,"getAudioFileTypes"]))
+
+	Func @getAudioFileTypes P1
 		return jFinish(java_do("callone",[nHandle,"getAudioFileTypes",P1]))
 
 	Func isFileTypeSupported P1
@@ -101,7 +104,10 @@ Class FormatConversionProvider from Object
 	Func getSourceEncodings
 		return jFinish(java_do("call",[nHandle,"getSourceEncodings"]))
 
-	Func getTargetEncodings P1
+	Func getTargetEncodings
+		return jFinish(java_do("call",[nHandle,"getTargetEncodings"]))
+
+	Func @getTargetEncodings P1
 		return jFinish(java_do("callone",[nHandle,"getTargetEncodings",P1]))
 
 	Func getTargetFormats P1,P2

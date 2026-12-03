@@ -166,7 +166,7 @@ jAutoClose()
 jMainLoop()
 
 <span class="k">func</span> <span class="f">onSave</span> aArgs
-	cName = oName.<span class="f">getText</span>(<span class="k">NULL</span>)
+	cName = oName.<span class="f">getText</span>()
 	<span class="k">if</span> trim(cName) = <span class="s">""</span>
 		jMessage(<span class="s">"Please write the name"</span>,<span class="s">"Registration"</span>)
 		<span class="k">return</span>
@@ -175,7 +175,7 @@ jMainLoop()
 	<span class="k">if</span> oNews.<span class="f">isSelected</span>()
 		cNews = <span class="s">"yes"</span>
 	<span class="k">ok</span>
-	? <span class="s">"Saved: "</span> + cName + <span class="s">", "</span> + oEmail.<span class="f">getText</span>(<span class="k">NULL</span>) + <span class="s">", "</span> + oCountry.<span class="f">getSelectedItem</span>() + <span class="s">", news: "</span> + cNews
+	? <span class="s">"Saved: "</span> + cName + <span class="s">", "</span> + oEmail.<span class="f">getText</span>() + <span class="s">", "</span> + oCountry.<span class="f">getSelectedItem</span>() + <span class="s">", news: "</span> + cNews
 	jMessage(<span class="s">"Saved "</span> + cName,<span class="s">"Registration"</span>)</code></pre></div></details></div></div><div class="item" id="todo-list"><div class="pic"><img src="img/shots/gui-03_todo_list.png" alt="Todo list" loading="lazy"></div><div class="info"><h3>Todo list</h3><p>A to-do list: a JList with a model, add/remove buttons, and Enter in the text field</p><div class="run"><code>ring samples/UsingJava/gui/03_todo_list.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A to-do list: a JList with a model, add/remove buttons, and Enter in the text field</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 using {
@@ -224,7 +224,7 @@ jAutoClose()
 jMainLoop()
 
 <span class="k">func</span> <span class="f">onAdd</span> aArgs
-	cText = trim(oField.<span class="f">getText</span>(<span class="k">NULL</span>))
+	cText = trim(oField.<span class="f">getText</span>())
 	<span class="k">if</span> cText != <span class="s">""</span>
 		oModel.<span class="f">addElement</span>(cText)
 		oField.<span class="f">setText</span>(<span class="s">""</span>)
@@ -522,12 +522,12 @@ jMainLoop()
 		<span class="k">ok</span>
 		cFile = oChooser.<span class="f">getSelectedFile</span>().<span class="f">getPath</span>()
 	<span class="k">ok</span>
-	write(cFile,oArea.<span class="f">getText</span>(<span class="k">NULL</span>))
+	write(cFile,oArea.<span class="f">getText</span>())
 	oStatus.<span class="f">setText</span>(<span class="s">" Saved "</span> + cFile)
 	oFrame.<span class="f">setTitle</span>(<span class="s">"Editor - "</span> + cFile)
 
 <span class="k">func</span> <span class="f">onCount</span> aArgs
-	nWords = len(str2list(substr(trim(substr(oArea.<span class="f">getText</span>(<span class="k">NULL</span>),<span class="s">" "</span>,nl)),<span class="s">"  "</span>,nl))) 
+	nWords = len(str2list(substr(trim(substr(oArea.<span class="f">getText</span>(),<span class="s">" "</span>,nl)),<span class="s">"  "</span>,nl))) 
 	jMessage(<span class="s">"Words: "</span> + nWords,<span class="s">"Count"</span>)
 
 <span class="k">func</span> <span class="f">onExit</span> aArgs
@@ -625,11 +625,11 @@ jMainLoop()
 	oSummary.<span class="f">setText</span>(string(nCount) + <span class="s">" x "</span> + oSize.<span class="f">getSelectedItem</span>() + <span class="s">" = "</span> + string(nPrice * nCount))
 
 <span class="k">func</span> <span class="f">onOrder</span> aArgs
-	<span class="k">if</span> oName.<span class="f">getText</span>(<span class="k">NULL</span>) = <span class="s">""</span>
+	<span class="k">if</span> oName.<span class="f">getText</span>() = <span class="s">""</span>
 		jMessage(<span class="s">"Please type a name"</span>,<span class="s">"Order"</span>)
 		<span class="k">return</span>
 	<span class="k">ok</span>
-	jMessage(<span class="s">"Thank you "</span> + oName.<span class="f">getText</span>(<span class="k">NULL</span>) + <span class="s">": "</span> + oSummary.<span class="f">getText</span>(),<span class="s">"Order"</span>)
+	jMessage(<span class="s">"Thank you "</span> + oName.<span class="f">getText</span>() + <span class="s">": "</span> + oSummary.<span class="f">getText</span>(),<span class="s">"Order"</span>)
 
 <span class="k">func</span> <span class="f">onClear</span> aArgs
 	oName.<span class="f">setText</span>(<span class="s">""</span>)

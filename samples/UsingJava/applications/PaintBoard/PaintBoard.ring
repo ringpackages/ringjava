@@ -104,8 +104,8 @@ func selfTest
 	onRelease(60,40)
 	aChecks + ["the rectangle outline",oCanvas.pixel(10,20),0]
 	aChecks + ["the inside is empty",oCanvas.pixel(30,30),16777215]
-	aColourButtons[2].doClick(NULL)
+	aColourButtons[2].doClick()
 	aChecks + ["a colour button",cColour,"red"]
-	oClear.doClick(NULL)
+	oClear.doClick()
 	aChecks + ["Clear",oCanvas.pixel(10,20),16777215]
 	return aChecks

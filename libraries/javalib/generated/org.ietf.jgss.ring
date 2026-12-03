@@ -246,7 +246,10 @@ Class GSSCredential from JavaObject
 	Func getMechs
 		return jFinish(java_do("call",[nHandle,"getMechs"]))
 
-	Func getName P1
+	Func getName
+		return jFinish(java_do("call",[nHandle,"getName"]))
+
+	Func @getName P1
 		return jFinish(java_do("callone",[nHandle,"getName",P1]))
 
 	Func getRemainingAcceptLifetime P1
@@ -258,7 +261,10 @@ Class GSSCredential from JavaObject
 	Func getRemainingLifetime
 		return java_do("call",[nHandle,"getRemainingLifetime"])
 
-	Func getUsage P1
+	Func getUsage
+		return java_do("call",[nHandle,"getUsage"])
+
+	Func @getUsage P1
 		return java_do("callone",[nHandle,"getUsage",P1])
 
 	Func hashCode

@@ -9,21 +9,21 @@ oSearch.setText("cairo")
 oSearch.setText("")
 oName.setText("Zed")
 oCity.setText("Luxor")
-oAdd.doClick(NULL)
+oAdd.doClick()
 ? oModel.getRowCount()
 oTable.setRowSelectionInterval(0,0)
-oDelete.doClick(NULL)
+oDelete.doClick()
 ? oModel.getRowCount()
 '),"4,2,5,4")
 
 jtCheck("TicTacToe",runApp("TicTacToe",'
 for n = 1 to 5
-	aButtons[n].doClick(NULL)
+	aButtons[n].doClick()
 next
 ? oStatus.getText()
-aButtons[6].doClick(NULL) aButtons[7].doClick(NULL)
+aButtons[6].doClick() aButtons[7].doClick()
 ? oStatus.getText()
-oNew.doClick(NULL)
+oNew.doClick()
 ? oStatus.getText()
 '),"O plays,X wins!,X plays")
 
@@ -44,10 +44,10 @@ oText.setText("a b a")
 '),"3 words, 2 different, 5 characters")
 
 jtCheck("Stopwatch",runApp("Stopwatch",'
-oStartStop.doClick(NULL)
-oLap.doClick(NULL)
+oStartStop.doClick()
+oLap.doClick()
 ? oLaps.getSize()
-oReset.doClick(NULL)
+oReset.doClick()
 ? oTime.getText() + " " + oLaps.getSize()
 '),"1,00:00.0 0")
 
@@ -58,10 +58,10 @@ for n = 2 to 16
 		nB = n
 	ok
 next
-aButtons[1].doClick(NULL)
-aButtons[nB].doClick(NULL)
+aButtons[1].doClick()
+aButtons[nB].doClick()
 ? nFound
-oNew.doClick(NULL)
+oNew.doClick()
 ? nFound
 '),"1,0")
 
@@ -71,21 +71,21 @@ oText.setText("hello")
 saveFile()
 oText.setText("")
 openFile(cFile)
-? oText.getText(NULL)
+? oText.getText()
 remove(cFile)
 '),"hello")
 jtCheck("TodoList",runApp("TodoList",'
 ? len(aIds)
 oTitle.setText("Water the plants")
-oAdd.doClick(NULL)
+oAdd.doClick()
 ? len(aIds)
 oList.setSelectedIndex(0)
-oToggle.doClick(NULL)
+oToggle.doClick()
 oFilter.setSelectedIndex(1)
 ? len(aIds)
 oFilter.setSelectedIndex(0)
 oList.setSelectedIndex(0)
-oDelete.doClick(NULL)
+oDelete.doClick()
 ? len(aIds)
 '),"3,4,2,3")
 
@@ -95,9 +95,9 @@ onPress(10,10)
 onRelease(60,40)
 ? oCanvas.pixel(10,20)
 ? oCanvas.pixel(30,30)
-aColourButtons[2].doClick(NULL)
+aColourButtons[2].doClick()
 ? cColour
-oClear.doClick(NULL)
+oClear.doClick()
 ? oCanvas.pixel(10,20)
 '),"0,16777215,red,16777215")
 
@@ -116,21 +116,21 @@ refresh()
 '),"40,10,10,0")
 
 jtCheck("WebDashboard",runApp("WebDashboard",'
-oStart.doClick(NULL)
+oStart.doClick()
 ? left(cBase,7)
 ? jHttpGet(cBase + "/hello/Ann")[2]
 ? nHits
-oStop.doClick(NULL)
+oStop.doClick()
 ? oAddress.getText()
 '),"http://,Hello Ann,1,not running")
 jtCheck("ExpenseTracker",runApp("ExpenseTracker",'
 ? oModel.getRowCount()
 oAmount.setText("12.5")
-oAdd.doClick(NULL)
+oAdd.doClick()
 ? oModel.getRowCount()
 ? oDb.sum("Expenses","Amount",[])
 oTable.setRowSelectionInterval(0,0)
-oDelete.doClick(NULL)
+oDelete.doClick()
 ? oModel.getRowCount()
 '),"5,6,101.75,5")
 
@@ -147,36 +147,36 @@ refresh()
 
 jtCheck("Minesweeper",runApp("Minesweeper",'
 nSafe = find(aMine,0)
-aButtons[nSafe].doClick(NULL)
+aButtons[nSafe].doClick()
 ? nOpened > 0
 nMineAt = find(aMine,1)
 oFlag.setSelected(true)
-aButtons[nMineAt].doClick(NULL)
+aButtons[nMineAt].doClick()
 ? aFlag[nMineAt]
 oFlag.setSelected(false)
-aButtons[nMineAt].doClick(NULL)
+aButtons[nMineAt].doClick()
 ? oStatus.getText()
 oFlag.setSelected(true)
-aButtons[nMineAt].doClick(NULL)
+aButtons[nMineAt].doClick()
 oFlag.setSelected(false)
-aButtons[nMineAt].doClick(NULL)
+aButtons[nMineAt].doClick()
 ? oStatus.getText()
-oNew.doClick(NULL)
+oNew.doClick()
 ? oStatus.getText()
 '),"1,1,Mines: 10,Game over,Mines: 10")
 
 jtCheck("ImageViewer",runApp("ImageViewer",'
 ? oImage.getRGB([0,0]) & 16777215
-oInvert.doClick(NULL)
+oInvert.doClick()
 ? oImage.getRGB([0,0]) & 16777215
-oReset.doClick(NULL)
-oFlip.doClick(NULL)
+oReset.doClick()
+oFlip.doClick()
 ? oImage.getRGB([239,0]) & 16777215
-oReset.doClick(NULL)
-oHalf.doClick(NULL)
-? oImage.getWidth(NULL)
-oReset.doClick(NULL)
-oGray.doClick(NULL)
+oReset.doClick()
+oHalf.doClick()
+? oImage.getWidth()
+oReset.doClick()
+oGray.doClick()
 nPixel = oImage.getRGB([0,0]) & 16777215
 ? floor(nPixel / 65536) = floor(nPixel / 256) % 256
 '),"16711680,65535,16711680,120,1")

@@ -35,7 +35,7 @@ try
 	jSqlExec(oDb,"insert into product (name, price, stock) values (?, ?, ?)",[NULL,"not a number",1])
 	oDb.commit()
 catch
-	oDb.rollback(NULL)
+	oDb.rollback()
 	? "rolled back"
 done
 oDb.setAutoCommit(true)

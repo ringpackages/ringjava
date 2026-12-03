@@ -139,10 +139,16 @@ Class DocumentBuilderFactory from Object
 	Func newDocumentBuilder
 		return jFinish(java_do("call",[nHandle,"newDocumentBuilder"]))
 
-	Func newInstance P1
+	Func newInstance
+		return jFinish(java_do("scall",["javax.xml.parsers.DocumentBuilderFactory","newInstance"]))
+
+	Func @newInstance P1
 		return jFinish(java_do("scallone",["javax.xml.parsers.DocumentBuilderFactory","newInstance",P1]))
 
-	Func newNSInstance P1
+	Func newNSInstance
+		return jFinish(java_do("scall",["javax.xml.parsers.DocumentBuilderFactory","newNSInstance"]))
+
+	Func @newNSInstance P1
 		return jFinish(java_do("scallone",["javax.xml.parsers.DocumentBuilderFactory","newNSInstance",P1]))
 
 	Func setAttribute P1,P2
@@ -328,10 +334,16 @@ Class SAXParserFactory from Object
 	Func newDefaultNSInstance
 		return jFinish(java_do("scall",["javax.xml.parsers.SAXParserFactory","newDefaultNSInstance"]))
 
-	Func newInstance P1
+	Func newInstance
+		return jFinish(java_do("scall",["javax.xml.parsers.SAXParserFactory","newInstance"]))
+
+	Func @newInstance P1
 		return jFinish(java_do("scallone",["javax.xml.parsers.SAXParserFactory","newInstance",P1]))
 
-	Func newNSInstance P1
+	Func newNSInstance
+		return jFinish(java_do("scall",["javax.xml.parsers.SAXParserFactory","newNSInstance"]))
+
+	Func @newNSInstance P1
 		return jFinish(java_do("scallone",["javax.xml.parsers.SAXParserFactory","newNSInstance",P1]))
 
 	Func newSAXParser

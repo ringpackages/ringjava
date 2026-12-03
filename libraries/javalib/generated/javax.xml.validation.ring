@@ -98,7 +98,10 @@ Class SchemaFactory from Object
 	Func newInstance P1
 		return jFinish(java_do("scallone",["javax.xml.validation.SchemaFactory","newInstance",P1]))
 
-	Func newSchema P1
+	Func newSchema
+		return jFinish(java_do("call",[nHandle,"newSchema"]))
+
+	Func @newSchema P1
 		return jFinish(java_do("callone",[nHandle,"newSchema",P1]))
 
 	Func setErrorHandler P1

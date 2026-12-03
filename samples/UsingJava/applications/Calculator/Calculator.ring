@@ -47,7 +47,7 @@ oFrame.setSize([300,400])
 oFrame.setLocationRelativeTo(NULL)
 oFrame.setVisible(true)
 oScreen.addKeyListener("onKey")
-oScreen.requestFocus(NULL)
+oScreen.requestFocus()
 jAutoClose()
 jMainLoop()
 
@@ -198,7 +198,7 @@ func selfTest
 	press("C")
 	typeKeys("12+30=")
 	aChecks + ["12 + 30",cDisplay,"42"]
-	aChecks + ["the screen shows it",oScreen.getText(NULL),"42"]
+	aChecks + ["the screen shows it",oScreen.getText(),"42"]
 	press("C")
 	typeKeys("7/2=")
 	aChecks + ["7 / 2",cDisplay,"3.5"]

@@ -208,7 +208,10 @@ Class ConnectionPoolDataSource from JavaObject
 	Func getParentLogger
 		return jFinish(java_do("call",[nHandle,"getParentLogger"]))
 
-	Func getPooledConnection P1
+	Func getPooledConnection
+		return jFinish(java_do("call",[nHandle,"getPooledConnection"]))
+
+	Func @getPooledConnection P1
 		return jFinish(java_do("callone",[nHandle,"getPooledConnection",P1]))
 
 	Func setLoginTimeout P1
@@ -246,7 +249,10 @@ Class DataSource from JavaObject
 	Func createShardingKeyBuilder
 		return jFinish(java_do("call",[nHandle,"createShardingKeyBuilder"]))
 
-	Func getConnection P1
+	Func getConnection
+		return jFinish(java_do("call",[nHandle,"getConnection"]))
+
+	Func @getConnection P1
 		return jFinish(java_do("callone",[nHandle,"getConnection",P1]))
 
 	Func getLoginTimeout
@@ -563,7 +569,10 @@ Class RowSet from JavaObject
 	Func getUnicodeStream P1
 		return jFinish(java_do("call",[nHandle,"getUnicodeStream",P1]))
 
-	Func getUrl P1
+	Func getUrl
+		return jFinish(java_do("call",[nHandle,"getUrl"]))
+
+	Func @getUrl P1
 		return jFinish(java_do("callone",[nHandle,"getUrl",P1]))
 
 	Func getUsername
@@ -1441,7 +1450,10 @@ Class XADataSource from JavaObject
 	Func getParentLogger
 		return jFinish(java_do("call",[nHandle,"getParentLogger"]))
 
-	Func getXAConnection P1
+	Func getXAConnection
+		return jFinish(java_do("call",[nHandle,"getXAConnection"]))
+
+	Func @getXAConnection P1
 		return jFinish(java_do("callone",[nHandle,"getXAConnection",P1]))
 
 	Func setLoginTimeout P1

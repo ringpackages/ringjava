@@ -115,7 +115,10 @@ Class AbstractChronology from Object
 	Func dateEpochDay P1
 		return jFinish(java_do("call",[nHandle,"dateEpochDay",P1]))
 
-	Func dateNow P1
+	Func dateNow
+		return jFinish(java_do("call",[nHandle,"dateNow"]))
+
+	Func @dateNow P1
 		return jFinish(java_do("callone",[nHandle,"dateNow",P1]))
 
 	Func dateYearDay P1
@@ -565,7 +568,10 @@ Class Chronology from JavaObject
 	Func dateEpochDay P1
 		return jFinish(java_do("call",[nHandle,"dateEpochDay",P1]))
 
-	Func dateNow P1
+	Func dateNow
+		return jFinish(java_do("call",[nHandle,"dateNow"]))
+
+	Func @dateNow P1
 		return jFinish(java_do("callone",[nHandle,"dateNow",P1]))
 
 	Func dateYearDay P1
@@ -773,7 +779,10 @@ Class HijrahDate from Object
 	Func minus P1
 		return jFinish(java_do("callone",[nHandle,"minus",P1]))
 
-	Func now P1
+	Func now
+		return jFinish(java_do("scall",["java.time.chrono.HijrahDate","now"]))
+
+	Func @now P1
 		return jFinish(java_do("scallone",["java.time.chrono.HijrahDate","now",P1]))
 
 	Func of P1,P2,P3
@@ -1042,7 +1051,10 @@ Class JapaneseDate from Object
 	Func minus P1
 		return jFinish(java_do("callone",[nHandle,"minus",P1]))
 
-	Func now P1
+	Func now
+		return jFinish(java_do("scall",["java.time.chrono.JapaneseDate","now"]))
+
+	Func @now P1
 		return jFinish(java_do("scallone",["java.time.chrono.JapaneseDate","now",P1]))
 
 	Func of P1
@@ -1237,7 +1249,10 @@ Class MinguoDate from Object
 	Func minus P1
 		return jFinish(java_do("callone",[nHandle,"minus",P1]))
 
-	Func now P1
+	Func now
+		return jFinish(java_do("scall",["java.time.chrono.MinguoDate","now"]))
+
+	Func @now P1
 		return jFinish(java_do("scallone",["java.time.chrono.MinguoDate","now",P1]))
 
 	Func of P1,P2,P3
@@ -1420,7 +1435,10 @@ Class ThaiBuddhistDate from Object
 	Func minus P1
 		return jFinish(java_do("callone",[nHandle,"minus",P1]))
 
-	Func now P1
+	Func now
+		return jFinish(java_do("scall",["java.time.chrono.ThaiBuddhistDate","now"]))
+
+	Func @now P1
 		return jFinish(java_do("scallone",["java.time.chrono.ThaiBuddhistDate","now",P1]))
 
 	Func of P1,P2,P3

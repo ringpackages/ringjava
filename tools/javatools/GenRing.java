@@ -219,7 +219,7 @@ public class GenRing {
 	static final class Group {
 		String javaName;
 		int arity;
-		boolean hasStatic, hasInstance, allVoid = true, allDirect = true, one;
+		boolean hasStatic, hasInstance, allVoid = true, allDirect = true, one, skipZero;
 	}
 
 	/** Ring method (name, arity) -> its group; a name with one number of parameters keeps them, a name with several gets one parameter */
@@ -249,8 +249,25 @@ public class GenRing {
 				// one number of parameters: the Ring method has these parameters
 				Group g = e.getValue().values().iterator().next();
 				out.put(ring.toLowerCase() + "/" + g.arity, withName(g, ring));
+			} else if (e.getValue().containsKey(0)) {
+				// a name with a form without parameters and forms with parameters: two Ring methods.
+				// name() is the form without parameters; @name(x) takes the others with one parameter:
+				// a value or a list of values (in order) or a list of :name = value pairs (the overload with these parameter names)
+				out.put(ring.toLowerCase() + "/0", withName(e.getValue().get(0), ring));
+				Group h = new Group();
+				h.javaName = e.getValue().get(0).javaName;
+				h.arity = 1;
+				h.one = true;
+				h.skipZero = true;
+				for (Map.Entry<Integer, Group> a : e.getValue().entrySet()) {
+					if (a.getKey() == 0) continue;
+					Group g = a.getValue();
+					h.hasStatic |= g.hasStatic; h.hasInstance |= g.hasInstance; h.allVoid &= g.allVoid; h.allDirect &= g.allDirect;
+				}
+				String withParams = "@" + ring;
+				out.put(withParams.toLowerCase() + "/*", withName(h, withParams));
 			} else {
-				// several numbers of parameters: one Ring method with one parameter (as in RingDotNet):
+				// several numbers of parameters, none without parameters: one Ring method with one parameter (as in RingDotNet):
 				// NULL = no parameters, a list of :name = value pairs = the overload with these parameter names, a value or a list of values = the parameters in order
 				Group h = new Group();
 				h.javaName = e.getValue().values().iterator().next().javaName;
@@ -267,7 +284,7 @@ public class GenRing {
 
 	static Group copy(Group g) {
 		Group h = new Group();
-		h.javaName = g.javaName; h.arity = g.arity; h.one = g.one; h.hasStatic = g.hasStatic; h.hasInstance = g.hasInstance; h.allVoid = g.allVoid; h.allDirect = g.allDirect;
+		h.javaName = g.javaName; h.arity = g.arity; h.one = g.one; h.skipZero = g.skipZero; h.hasStatic = g.hasStatic; h.hasInstance = g.hasInstance; h.allVoid = g.allVoid; h.allDirect = g.allDirect;
 		return h;
 	}
 
@@ -539,6 +556,7 @@ public class GenRing {
 				if (!m.getName().toLowerCase().equals(g.javaName.toLowerCase())) continue;
 				if (lowName.equals("@tostring".substring(1)) || rm.equals("@toString")) { if (m.getParameterCount() == 0) continue; }
 				if (!g.one && m.getParameterCount() != g.arity) continue;
+				if (g.skipZero && m.getParameterCount() == 0) continue;
 				ms.add(m);
 			}
 			ms.sort((a, b) -> a.getParameterCount() - b.getParameterCount());
@@ -551,7 +569,7 @@ public class GenRing {
 				int n = m.getParameterCount();
 				String call;
 				if (!g.one) call = rm + "(" + String.join(",", nm) + ")";
-				else if (n == 0) call = rm + "(NULL)";
+				else if (n == 0) call = rm + "()";
 				else if (n == 1) call = rm + "(" + nm[0] + ")";
 				else call = rm + "([" + String.join(",", nm) + "])";
 				calls.add(code(call));
@@ -591,8 +609,9 @@ public class GenRing {
 		o.append("<p>Each entry shows the Java class, its constructors, fields and methods, and the way to call each one from Ring. Name a package in <code>using { }</code> to load its classes:</p>\n<pre><code>using {\n\t\"java.util\"\n}</code></pre>\n");
 		o.append("<h2 id=\"reading\">Reading the Ring call column<a class=\"anchor\" href=\"#reading\">#</a></h2>\n<ul>\n");
 		o.append("<li><code>name(p1,p2)</code>: a method that has one number of parameters takes them in order.</li>\n");
-		o.append("<li><code>name(NULL)</code>, <code>name(value)</code>, <code>name([v1,v2])</code>, <code>name([ :param = v ])</code>: a method with several numbers of parameters is one Ring method with one argument: <code>NULL</code> for none, a value for one, a list for several, or a list of named values.</li>\n");
-		o.append("<li>A name with <code>@</code> (<code>@get</code>) is a Java name that Ring does not accept after a dot, or that every Java object already has in Ring.</li>\n");
+		o.append("<li><code>name()</code> and <code>@name(x)</code>: a Java name that has a form without parameters and forms with parameters is two Ring methods. <code>name()</code> is the form without parameters. <code>@name(value)</code>, <code>@name([v1,v2])</code> and <code>@name([ :param = v ])</code> take one argument: a value for one parameter, a list for several, or a list of named values (a hash list).</li>\n");
+		o.append("<li><code>name(value)</code>, <code>name([v1,v2])</code>, <code>name([ :param = v ])</code>: a name with several numbers of parameters and no form without parameters is one Ring method with one argument, used in the same way.</li>\n");
+		o.append("<li>A name with <code>@</code> (<code>@get</code>) is a Java name that Ring does not accept after a dot, or that every Java object already has in Ring; when it also has the two forms above they are <code>@get()</code> and <code>@@get(x)</code>.</li>\n");
 		o.append("<li>Static methods are called on the global object of the class (<code>Math.max(3,9)</code>) or on any object of it.</li>\n</ul>\n");
 		o.append("<h2 id=\"packages\">Packages<a class=\"anchor\" href=\"#packages\">#</a></h2>\n<div class=\"tablewrap\"><table><thead><tr><th>Package</th><th>Types</th><th>Module</th></tr></thead><tbody>\n").append(rows).append("</tbody></table></div>\n");
 		Files.write(apiDir.resolve("api.html"), o.toString().getBytes(StandardCharsets.UTF_8));

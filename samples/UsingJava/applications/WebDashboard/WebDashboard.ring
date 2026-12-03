@@ -73,10 +73,10 @@ func pageHello oRequest
 # the checks of --selftest: a list of [name, actual, expected]
 func selfTest
 	aChecks = []
-	oStart.doClick(NULL)
+	oStart.doClick()
 	aChecks + ["the address",left(cBase,7),"http://"]
 	aChecks + ["a request",jHttpGet(cBase + "/hello/Ann")[2],"Hello Ann"]
 	aChecks + ["the hits",nHits,1]
-	oStop.doClick(NULL)
+	oStop.doClick()
 	aChecks + ["stopped",oAddress.getText(),"not running"]
 	return aChecks

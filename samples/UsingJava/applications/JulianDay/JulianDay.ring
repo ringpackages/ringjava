@@ -83,7 +83,7 @@ func fromDate
 	oInfo.setText("<html>&nbsp;" + oDate.getDayOfWeek().toString() + "<br>&nbsp;Modified Julian day: " + (nJulian - 2400001) + "<br>&nbsp;Day of the year: " + oDate.getDayOfYear() + "</html>")
 
 func fromJulian
-	nJulian = floor(number(oJulian.getText(NULL)))
+	nJulian = floor(number(oJulian.getText()))
 	aDate = calendarDate(nJulian)
 	oYear.setValue(aDate[1])
 	oMonth.setValue(aDate[2])
@@ -98,11 +98,11 @@ func selfTest
 	oMonth.setValue(2)
 	oDay.setValue(29)
 	fromDate()
-	aChecks + ["the text field follows the date",oJulian.getText(NULL),"2460370"]
+	aChecks + ["the text field follows the date",oJulian.getText(),"2460370"]
 	aChecks + ["the weekday",substr(oInfo.getText(),"THURSDAY") > 0,true]
 	aChecks + ["day of the year",substr(oInfo.getText(),"Day of the year: 60") > 0,true]
 	oJulian.setText("2451545")
-	oToDate.doClick(NULL)
+	oToDate.doClick()
 	aChecks + ["to date: year",floor(0 + oYear.getValue()),2000]
 	aChecks + ["to date: month",floor(0 + oMonth.getValue()),1]
 	aChecks + ["to date: day",floor(0 + oDay.getValue()),1]

@@ -88,7 +88,10 @@ Class KeyInfoFactory from Object
 	Func init
 		return self
 
-	Func getInstance P1
+	Func getInstance
+		return jFinish(java_do("scall",["javax.xml.crypto.dsig.keyinfo.KeyInfoFactory","getInstance"]))
+
+	Func @getInstance P1
 		return jFinish(java_do("scallone",["javax.xml.crypto.dsig.keyinfo.KeyInfoFactory","getInstance",P1]))
 
 	Func getMechanismType

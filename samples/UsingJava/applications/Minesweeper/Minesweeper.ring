@@ -138,20 +138,20 @@ func onNew aArgs
 func selfTest
 	aChecks = []
 	nSafe = find(aMine,0)
-	aButtons[nSafe].doClick(NULL)
+	aButtons[nSafe].doClick()
 	aChecks + ["a safe cell opens",nOpened > 0,1]
 	nMineAt = find(aMine,1)
 	oFlag.setSelected(true)
-	aButtons[nMineAt].doClick(NULL)
+	aButtons[nMineAt].doClick()
 	aChecks + ["a flag",aFlag[nMineAt],1]
 	oFlag.setSelected(false)
-	aButtons[nMineAt].doClick(NULL)
+	aButtons[nMineAt].doClick()
 	aChecks + ["a flagged cell does not open",oStatus.getText(),"Mines: 10"]
 	oFlag.setSelected(true)
-	aButtons[nMineAt].doClick(NULL)
+	aButtons[nMineAt].doClick()
 	oFlag.setSelected(false)
-	aButtons[nMineAt].doClick(NULL)
+	aButtons[nMineAt].doClick()
 	aChecks + ["a mine ends the game",oStatus.getText(),"Game over"]
-	oNew.doClick(NULL)
+	oNew.doClick()
 	aChecks + ["New game",oStatus.getText(),"Mines: 10"]
 	return aChecks

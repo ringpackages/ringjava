@@ -179,18 +179,18 @@ func findOne nColumn, aPlaced
 func selfTest
 	aChecks = []
 	aQueens = list(C_SIZE)
-	aSquares[squareOf(1,1)].doClick(NULL)
-	aSquares[squareOf(2,2)].doClick(NULL)
+	aSquares[squareOf(1,1)].doClick()
+	aSquares[squareOf(2,2)].doClick()
 	aChecks + ["two queens on a diagonal attack",conflicts()[1] + conflicts()[2],2]
 	aChecks + ["the square shows a queen",aSquares[squareOf(1,1)].getText(),"Q"]
 	aChecks + ["and the conflict is in red",aSquares[squareOf(1,1)].getForeground().getRed(),255]
-	aSquares[squareOf(2,2)].doClick(NULL)
+	aSquares[squareOf(2,2)].doClick()
 	aChecks + ["clicking again removes it",aQueens[2],0]
 	aChecks + ["no conflict now",left(trim(oInfo.getText()),9),"Queens: 1"]
-	oSolve.doClick(NULL)
+	oSolve.doClick()
 	aChecks + ["solved",trim(oInfo.getText()),"Solved!"]
 	aChecks + ["the first solution starts at row 1",aQueens[1],1]
 	aChecks + ["there are 92 solutions",countSolutions(1,list(C_SIZE)),92]
-	oClear.doClick(NULL)
+	oClear.doClick()
 	aChecks + ["clear",aQueens[1],0]
 	return aChecks

@@ -68,19 +68,19 @@ func load_rows cFilter
 	oStatus.setText(" " + len(aRows) + " contacts")
 
 func onSearch aArgs
-	load_rows(oSearch.getText(NULL))
+	load_rows(oSearch.getText())
 
 func onAdd aArgs
-	cName = oName.getText(NULL)
+	cName = oName.getText()
 	if trim(cName) = ""
 		oStatus.setText(" The name is required")
 		return
 	ok
-	jSqlExec(oDb,"insert into contact (name, phone, city) values (?, ?, ?)",[cName,oPhone.getText(NULL),oCity.getText(NULL)])
+	jSqlExec(oDb,"insert into contact (name, phone, city) values (?, ?, ?)",[cName,oPhone.getText(),oCity.getText()])
 	oName.setText("")
 	oPhone.setText("")
 	oCity.setText("")
-	load_rows(oSearch.getText(NULL))
+	load_rows(oSearch.getText())
 
 func onDelete aArgs
 	nRow = oTable.getSelectedRow()
@@ -90,7 +90,7 @@ func onDelete aArgs
 	ok
 	nId = oModel.getValueAt(oTable.convertRowIndexToModel(nRow),0)
 	jSqlExec(oDb,"delete from contact where id = ?",[nId])
-	load_rows(oSearch.getText(NULL))
+	load_rows(oSearch.getText())
 
 # the checks of --selftest: a list of [name, actual, expected]
 func selfTest
@@ -101,9 +101,9 @@ func selfTest
 	oSearch.setText("")
 	oName.setText("Zed")
 	oCity.setText("Luxor")
-	oAdd.doClick(NULL)
+	oAdd.doClick()
 	aChecks + ["Add makes a row",oModel.getRowCount(),5]
 	oTable.setRowSelectionInterval(0,0)
-	oDelete.doClick(NULL)
+	oDelete.doClick()
 	aChecks + ["Delete removes the selected row",oModel.getRowCount(),4]
 	return aChecks

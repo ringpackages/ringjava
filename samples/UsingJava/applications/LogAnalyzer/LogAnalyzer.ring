@@ -63,7 +63,7 @@ func refresh
 	if oLevel.getSelectedIndex() > 0
 		oQuery = oQuery.filter("x[2] = '" + oLevel.getSelectedItem() + "'")
 	ok
-	cText = trim(oSearch.getText(NULL))
+	cText = trim(oSearch.getText())
 	if cText != ""
 		oQuery = oQuery.filter("substr(x[4],'" + cText + "') > 0")
 	ok

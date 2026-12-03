@@ -36,7 +36,7 @@ jMainLoop()
 func onGreet aArgs
 	aWords = ["Hello","Marhaba","Bonjour"]
 	cWord = aWords[oLanguage.getSelectedIndex() + 1]
-	cText = cWord + " " + oName.getText(NULL)
+	cText = cWord + " " + oName.getText()
 	if oLoud.isSelected()
 		cText = upper(cText) + "!"
 	ok

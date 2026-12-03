@@ -344,7 +344,10 @@ Class XPathFactory from Object
 	Func newDefaultInstance
 		return jFinish(java_do("scall",["javax.xml.xpath.XPathFactory","newDefaultInstance"]))
 
-	Func newInstance P1
+	Func newInstance
+		return jFinish(java_do("scall",["javax.xml.xpath.XPathFactory","newInstance"]))
+
+	Func @newInstance P1
 		return jFinish(java_do("scallone",["javax.xml.xpath.XPathFactory","newInstance",P1]))
 
 	Func newXPath

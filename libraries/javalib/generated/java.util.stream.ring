@@ -257,7 +257,10 @@ Class Collectors from Object
 	Func groupingByConcurrent P1
 		return jFinish(java_do("scallone",["java.util.stream.Collectors","groupingByConcurrent",P1]))
 
-	Func joining P1
+	Func joining
+		return jFinish(java_do("scall",["java.util.stream.Collectors","joining"]))
+
+	Func @joining P1
 		return jFinish(java_do("scallone",["java.util.stream.Collectors","joining",P1]))
 
 	Func mapping P1,P2
@@ -1319,7 +1322,10 @@ Class Stream from JavaObject
 	Func skip P1
 		return jFinish(java_do("call",[nHandle,"skip",P1]))
 
-	Func sorted P1
+	Func sorted
+		return jFinish(java_do("call",[nHandle,"sorted"]))
+
+	Func @sorted P1
 		return jFinish(java_do("callone",[nHandle,"sorted",P1]))
 
 	Func spliterator
@@ -1328,7 +1334,10 @@ Class Stream from JavaObject
 	Func takeWhile P1
 		return jFinish(java_do("call",[nHandle,"takeWhile",P1]))
 
-	Func toArray P1
+	Func toArray
+		return jFinish(java_do("call",[nHandle,"toArray"]))
+
+	Func @toArray P1
 		return jFinish(java_do("callone",[nHandle,"toArray",P1]))
 
 	Func @toList

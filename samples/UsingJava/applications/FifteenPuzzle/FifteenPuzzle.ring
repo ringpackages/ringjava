@@ -119,12 +119,12 @@ func selfTest
 	next
 	nMoves = 0
 	aChecks + ["the ordered board is solved",isSolved(),true]
-	aCells[15].doClick(NULL)
+	aCells[15].doClick()
 	aChecks + ["a tile moves into the empty cell",aTiles[16],15]
 	aChecks + ["and counts as a move",nMoves,1]
-	aCells[1].doClick(NULL)
+	aCells[1].doClick()
 	aChecks + ["a far tile does not move",nMoves,1]
 	aChecks + ["the board is no longer solved",isSolved(),false]
-	aCells[16].doClick(NULL)
+	aCells[16].doClick()
 	aChecks + ["moving back solves it",oMoves.getText(),"Solved in 2 moves!"]
 	return aChecks

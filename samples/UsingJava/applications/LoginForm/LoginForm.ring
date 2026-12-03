@@ -45,7 +45,7 @@ jMainLoop()
 # the SHA-256 hash of a text, in hexadecimal
 func hashOf cPassword
 	oDigest = jStatic("java.security.MessageDigest","getInstance",["SHA-256"])
-	oBytes = oDigest.digest(cPassword)
+	oBytes = oDigest.@digest(cPassword)
 	cHex = ""
 	for nPos = 1 to len(oBytes)          # a byte[] arrives as a Ring text of raw bytes
 		nByte = ascii(oBytes[nPos])
@@ -82,12 +82,12 @@ func onShow aArgs
 	ok
 
 func passwordText
-	return oPassword.getText(NULL)
+	return oPassword.getText()
 
 # true when the fields are filled; an empty field gets a red border
 func validate
 	lValid = true
-	for aField in [[oUser,trim(oUser.getText(NULL))],[oPassword,passwordText()]]
+	for aField in [[oUser,trim(oUser.getText())],[oPassword,passwordText()]]
 		if aField[2] = ""
 			aField[1].setBorder(jStatic("javax.swing.BorderFactory","createLineBorder",[jColor(220,0,0)]))
 			lValid = false
@@ -107,9 +107,9 @@ func signIn
 		return
 	ok
 	nAttempts++
-	if checkLogin(oUser.getText(NULL),passwordText())
+	if checkLogin(oUser.getText(),passwordText())
 		oMessage.setForeground(jColor(0,100,0))
-		oMessage.setText("Welcome, " + oUser.getText(NULL) + "!")
+		oMessage.setText("Welcome, " + oUser.getText() + "!")
 		nAttempts = 0
 	else
 		oMessage.setForeground(jColor(178,34,34))
@@ -122,9 +122,9 @@ func signIn
 
 func onRegister aArgs
 	if validate()
-		if register(oUser.getText(NULL),passwordText())
+		if register(oUser.getText(),passwordText())
 			oMessage.setForeground(jColor(0,100,0))
-			oMessage.setText("User " + oUser.getText(NULL) + " created")
+			oMessage.setText("User " + oUser.getText() + " created")
 		else
 			oMessage.setForeground(jColor(178,34,34))
 			oMessage.setText("That user name is taken")
@@ -137,23 +137,23 @@ func selfTest
 	aChecks + ["the SHA-256 of abc",hashOf("abc"),"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"]
 	aChecks + ["the admin exists",checkLogin("ADMIN","secret"),true]
 	aChecks + ["a wrong password",checkLogin("admin","nope"),false]
-	oSignIn.doClick(NULL)
+	oSignIn.doClick()
 	aChecks + ["empty fields",oMessage.getText(),"Please fill in both fields"]
 	oUser.setText("admin")
 	oPassword.setText("secret")
-	oSignIn.doClick(NULL)
+	oSignIn.doClick()
 	aChecks + ["a good login",oMessage.getText(),"Welcome, admin!"]
 	oPassword.setText("bad")
-	oSignIn.doClick(NULL)
+	oSignIn.doClick()
 	aChecks + ["a bad login",left(oMessage.getText(),5),"Wrong"]
-	oSignIn.doClick(NULL)
-	oSignIn.doClick(NULL)
+	oSignIn.doClick()
+	oSignIn.doClick()
 	aChecks + ["three attempts lock it",oSignIn.isEnabled(),false]
 	oUser.setText("Ann")
 	oPassword.setText("pw")
-	oRegister.doClick(NULL)
+	oRegister.doClick()
 	aChecks + ["register",oMessage.getText(),"User Ann created"]
-	oRegister.doClick(NULL)
+	oRegister.doClick()
 	aChecks + ["a name that is taken",oMessage.getText(),"That user name is taken"]
 	aChecks + ["the new user can sign in",checkLogin("ann","pw"),true]
 	return aChecks

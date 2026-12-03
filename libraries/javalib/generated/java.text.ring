@@ -215,10 +215,16 @@ Class AttributedCharacterIterator from JavaObject
 	Func getIndex
 		return java_do("call",[nHandle,"getIndex"])
 
-	Func getRunLimit P1
+	Func getRunLimit
+		return java_do("call",[nHandle,"getRunLimit"])
+
+	Func @getRunLimit P1
 		return java_do("callone",[nHandle,"getRunLimit",P1])
 
-	Func getRunStart P1
+	Func getRunStart
+		return java_do("call",[nHandle,"getRunStart"])
+
+	Func @getRunStart P1
 		return java_do("callone",[nHandle,"getRunStart",P1])
 
 	Func last
@@ -299,7 +305,10 @@ Class AttributedString from Object
 		java_do("call",[nHandle,"addAttributes",P1,P2,P3])
 		return self
 
-	Func getIterator P1
+	Func getIterator
+		return jFinish(java_do("call",[nHandle,"getIterator"]))
+
+	Func @getIterator P1
 		return jFinish(java_do("callone",[nHandle,"getIterator",P1]))
 
 # java.text.Bidi (class)
@@ -420,19 +429,31 @@ Class BreakIterator from Object
 	Func getAvailableLocales
 		return jFinish(java_do("scall",["java.text.BreakIterator","getAvailableLocales"]))
 
-	Func getCharacterInstance P1
+	Func getCharacterInstance
+		return jFinish(java_do("scall",["java.text.BreakIterator","getCharacterInstance"]))
+
+	Func @getCharacterInstance P1
 		return jFinish(java_do("scallone",["java.text.BreakIterator","getCharacterInstance",P1]))
 
-	Func getLineInstance P1
+	Func getLineInstance
+		return jFinish(java_do("scall",["java.text.BreakIterator","getLineInstance"]))
+
+	Func @getLineInstance P1
 		return jFinish(java_do("scallone",["java.text.BreakIterator","getLineInstance",P1]))
 
-	Func getSentenceInstance P1
+	Func getSentenceInstance
+		return jFinish(java_do("scall",["java.text.BreakIterator","getSentenceInstance"]))
+
+	Func @getSentenceInstance P1
 		return jFinish(java_do("scallone",["java.text.BreakIterator","getSentenceInstance",P1]))
 
 	Func getText
 		return jFinish(java_do("call",[nHandle,"getText"]))
 
-	Func getWordInstance P1
+	Func getWordInstance
+		return jFinish(java_do("scall",["java.text.BreakIterator","getWordInstance"]))
+
+	Func @getWordInstance P1
 		return jFinish(java_do("scallone",["java.text.BreakIterator","getWordInstance",P1]))
 
 	Func isBoundary P1
@@ -441,7 +462,10 @@ Class BreakIterator from Object
 	Func last
 		return java_do("call",[nHandle,"last"])
 
-	Func @next P1
+	Func @next
+		return java_do("call",[nHandle,"next"])
+
+	Func @@next P1
 		return java_do("callone",[nHandle,"next",P1])
 
 	Func preceding P1
@@ -571,19 +595,31 @@ Class NumberFormat from Format
 	Func getAvailableLocales
 		return jFinish(java_do("scall",["java.text.NumberFormat","getAvailableLocales"]))
 
-	Func getCompactNumberInstance P1
+	Func getCompactNumberInstance
+		return jFinish(java_do("scall",["java.text.NumberFormat","getCompactNumberInstance"]))
+
+	Func @getCompactNumberInstance P1
 		return jFinish(java_do("scallone",["java.text.NumberFormat","getCompactNumberInstance",P1]))
 
 	Func getCurrency
 		return jFinish(java_do("call",[nHandle,"getCurrency"]))
 
-	Func getCurrencyInstance P1
+	Func getCurrencyInstance
+		return jFinish(java_do("scall",["java.text.NumberFormat","getCurrencyInstance"]))
+
+	Func @getCurrencyInstance P1
 		return jFinish(java_do("scallone",["java.text.NumberFormat","getCurrencyInstance",P1]))
 
-	Func getInstance P1
+	Func getInstance
+		return jFinish(java_do("scall",["java.text.NumberFormat","getInstance"]))
+
+	Func @getInstance P1
 		return jFinish(java_do("scallone",["java.text.NumberFormat","getInstance",P1]))
 
-	Func getIntegerInstance P1
+	Func getIntegerInstance
+		return jFinish(java_do("scall",["java.text.NumberFormat","getIntegerInstance"]))
+
+	Func @getIntegerInstance P1
 		return jFinish(java_do("scallone",["java.text.NumberFormat","getIntegerInstance",P1]))
 
 	Func getMaximumFractionDigits
@@ -598,10 +634,16 @@ Class NumberFormat from Format
 	Func getMinimumIntegerDigits
 		return java_do("call",[nHandle,"getMinimumIntegerDigits"])
 
-	Func getNumberInstance P1
+	Func getNumberInstance
+		return jFinish(java_do("scall",["java.text.NumberFormat","getNumberInstance"]))
+
+	Func @getNumberInstance P1
 		return jFinish(java_do("scallone",["java.text.NumberFormat","getNumberInstance",P1]))
 
-	Func getPercentInstance P1
+	Func getPercentInstance
+		return jFinish(java_do("scall",["java.text.NumberFormat","getPercentInstance"]))
+
+	Func @getPercentInstance P1
 		return jFinish(java_do("scallone",["java.text.NumberFormat","getPercentInstance",P1]))
 
 	Func getRoundingMode
@@ -840,7 +882,10 @@ Class Collator from Object
 	Func getDecomposition
 		return java_do("call",[nHandle,"getDecomposition"])
 
-	Func getInstance P1
+	Func getInstance
+		return jFinish(java_do("scall",["java.text.Collator","getInstance"]))
+
+	Func @getInstance P1
 		return jFinish(java_do("scallone",["java.text.Collator","getInstance",P1]))
 
 	Func getStrength
@@ -976,10 +1021,16 @@ Class DateFormat from Format
 	Func getCalendar
 		return jFinish(java_do("call",[nHandle,"getCalendar"]))
 
-	Func getDateInstance P1
+	Func getDateInstance
+		return jFinish(java_do("scall",["java.text.DateFormat","getDateInstance"]))
+
+	Func @getDateInstance P1
 		return jFinish(java_do("scallone",["java.text.DateFormat","getDateInstance",P1]))
 
-	Func getDateTimeInstance P1
+	Func getDateTimeInstance
+		return jFinish(java_do("scall",["java.text.DateFormat","getDateTimeInstance"]))
+
+	Func @getDateTimeInstance P1
 		return jFinish(java_do("scallone",["java.text.DateFormat","getDateTimeInstance",P1]))
 
 	Func getInstance
@@ -988,7 +1039,10 @@ Class DateFormat from Format
 	Func getNumberFormat
 		return jFinish(java_do("call",[nHandle,"getNumberFormat"]))
 
-	Func getTimeInstance P1
+	Func getTimeInstance
+		return jFinish(java_do("scall",["java.text.DateFormat","getTimeInstance"]))
+
+	Func @getTimeInstance P1
 		return jFinish(java_do("scallone",["java.text.DateFormat","getTimeInstance",P1]))
 
 	Func getTimeZone
@@ -1239,7 +1293,10 @@ Class DateFormatSymbols from Object
 	Func getEras
 		return jFinish(java_do("call",[nHandle,"getEras"]))
 
-	Func getInstance P1
+	Func getInstance
+		return jFinish(java_do("scall",["java.text.DateFormatSymbols","getInstance"]))
+
+	Func @getInstance P1
 		return jFinish(java_do("scallone",["java.text.DateFormatSymbols","getInstance",P1]))
 
 	Func getLocalPatternChars
@@ -1440,7 +1497,10 @@ Class DecimalFormatSymbols from Object
 	Func getInfinity
 		return jFinish(java_do("call",[nHandle,"getInfinity"]))
 
-	Func getInstance P1
+	Func getInstance
+		return jFinish(java_do("scall",["java.text.DecimalFormatSymbols","getInstance"]))
+
+	Func @getInstance P1
 		return jFinish(java_do("scallone",["java.text.DecimalFormatSymbols","getInstance",P1]))
 
 	Func getInternationalCurrencySymbol
@@ -1603,7 +1663,10 @@ Class ListFormat from Format
 	Func getAvailableLocales
 		return jFinish(java_do("scall",["java.text.ListFormat","getAvailableLocales"]))
 
-	Func getInstance P1
+	Func getInstance
+		return jFinish(java_do("scall",["java.text.ListFormat","getInstance"]))
+
+	Func @getInstance P1
 		return jFinish(java_do("scallone",["java.text.ListFormat","getInstance",P1]))
 
 	Func getLocale

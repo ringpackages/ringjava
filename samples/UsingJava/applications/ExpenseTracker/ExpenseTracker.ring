@@ -87,11 +87,11 @@ func drawChart
 	oCanvas.update()
 
 func onAdd aArgs
-	cAmount = trim(oAmount.getText(NULL))
+	cAmount = trim(oAmount.getText())
 	if cAmount = "" or not isnumber(0 + cAmount)
 		return
 	ok
-	oDb.insert("Expenses",[["Spent",oDay.getText(NULL)],["Category",oCategory.getSelectedItem()],["Amount",0 + cAmount],["Note",oNote.getText(NULL)]])
+	oDb.insert("Expenses",[["Spent",oDay.getText()],["Category",oCategory.getSelectedItem()],["Amount",0 + cAmount],["Note",oNote.getText()]])
 	oAmount.setText("")
 	oNote.setText("")
 	refresh()
@@ -108,10 +108,10 @@ func selfTest
 	aChecks = []
 	aChecks + ["the expenses at the start",oModel.getRowCount(),5]
 	oAmount.setText("12.5")
-	oAdd.doClick(NULL)
+	oAdd.doClick()
 	aChecks + ["Add",oModel.getRowCount(),6]
 	aChecks + ["the total",oDb.sum("Expenses","Amount",[]),101.75]
 	oTable.setRowSelectionInterval(0,0)
-	oDelete.doClick(NULL)
+	oDelete.doClick()
 	aChecks + ["Delete",oModel.getRowCount(),5]
 	return aChecks

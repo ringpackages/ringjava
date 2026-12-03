@@ -111,7 +111,7 @@ oG.<span class="f">fillRect</span>(<span class="n">0</span>,<span class="n">0</s
 oG.<span class="f">setColor</span>(jColor(<span class="n">30</span>,<span class="n">30</span>,<span class="n">220</span>))
 oG.<span class="f">fillRect</span>(<span class="n">60</span>,<span class="n">10</span>,<span class="n">30</span>,<span class="n">30</span>)
 oG.<span class="f">dispose</span>()
-? <span class="s">"size "</span> + oImage.<span class="f">getWidth</span>(<span class="k">NULL</span>) + <span class="s">" x "</span> + oImage.<span class="f">getHeight</span>(<span class="k">NULL</span>)
+? <span class="s">"size "</span> + oImage.<span class="f">getWidth</span>() + <span class="s">" x "</span> + oImage.<span class="f">getHeight</span>()
 
 <span class="c"># 2. the colour of a pixel is a number 0xRRGGBB</span>
 ? <span class="s">"pixel (5,5)   = "</span> + (oImage.<span class="f">getRGB</span>([<span class="n">5</span>,<span class="n">5</span>]) &amp; <span class="n">16777215</span>)
@@ -127,7 +127,7 @@ oFile = jNew(<span class="s">"java.io.File"</span>,[jProperty(<span class="s">"j
 jStatic(<span class="s">"javax.imageio.ImageIO"</span>,<span class="s">"write"</span>,[oImage,<span class="s">"png"</span>,oFile])
 ? <span class="s">"saved "</span> + oFile.<span class="f">length</span>() + <span class="s">" bytes? "</span> + (oFile.<span class="f">length</span>() &gt; <span class="n">100</span>)
 oBack = jStatic(<span class="s">"javax.imageio.ImageIO"</span>,<span class="s">"read"</span>,[oFile])
-? <span class="s">"read back "</span> + oBack.<span class="f">getWidth</span>(<span class="k">NULL</span>) + <span class="s">" x "</span> + oBack.<span class="f">getHeight</span>(<span class="k">NULL</span>) + <span class="s">", same pixel: "</span> + (oBack.<span class="f">getRGB</span>([<span class="n">70</span>,<span class="n">20</span>]) = oImage.<span class="f">getRGB</span>([<span class="n">70</span>,<span class="n">20</span>]))
+? <span class="s">"read back "</span> + oBack.<span class="f">getWidth</span>() + <span class="s">" x "</span> + oBack.<span class="f">getHeight</span>() + <span class="s">", same pixel: "</span> + (oBack.<span class="f">getRGB</span>([<span class="n">70</span>,<span class="n">20</span>]) = oImage.<span class="f">getRGB</span>([<span class="n">70</span>,<span class="n">20</span>]))
 oFile.<span class="f">delete</span>()
 
 <span class="c"># 5. a loop over the pixels is a call into Java for every pixel: count the blue ones for a small picture</span>

@@ -107,7 +107,7 @@ jShow(oWin)
 jMainLoop()
 
 <span class="k">func</span> <span class="f">onHello</span> aArgs
-	jMessage(<span class="s">"Hello "</span> + oName.<span class="f">getText</span>(<span class="k">NULL</span>),<span class="s">"Hello"</span>)</code></pre></div>
+	jMessage(<span class="s">"Hello "</span> + oName.<span class="f">getText</span>(),<span class="s">"Hello"</span>)</code></pre></div>
 <p>A <strong>handler</strong> is the name of a Ring function that gets the Java event in <code>aArgs</code> (as in <code>oButton.addActionListener("name")</code>), or <code>""</code> for none.</p>
 <h2 id="windows-and-controls">Windows and controls<a class="anchor" href="#windows-and-controls">#</a></h2>
 <div class="tablewrap"><table><thead><tr><th>Function</th><th>Meaning</th></tr></thead><tbody><tr><td><code>jWindow(title, width, height)</code></td><td>a <code>JFrame</code>, centred, that closes itself (not the program) when the user closes it; size <code>0</code> leaves the size to <code>jPack()</code></td></tr><tr><td><code>jPack(oWindow)</code>, <code>jShow(oWindow)</code></td><td>fit the window to its contents; show it</td></tr><tr><td><code>jLabel(text)</code></td><td>a label</td></tr><tr><td><code>jButton(text, handler)</code></td><td>a button</td></tr><tr><td><code>jField(text, columns, handler)</code></td><td>a text field; the handler runs on Enter</td></tr><tr><td><code>jTextArea(text, rows, columns)</code></td><td>a text area (put it in <code>jScroll()</code>)</td></tr><tr><td><code>jCheck(text, lOn, handler)</code></td><td>a check box</td></tr><tr><td><code>jCombo(items, handler)</code></td><td>a drop-down list of texts; the handler runs when the choice changes</td></tr><tr><td><code>jListBox(items)</code></td><td>a list of texts</td></tr><tr><td><code>jSlider(min, max, value, handler)</code></td><td>a slider; the handler runs when the value changes</td></tr></tbody></table></div>
@@ -195,11 +195,11 @@ jMainLoop()
 	oSummary.<span class="f">setText</span>(string(nCount) + <span class="s">" x "</span> + oSize.<span class="f">getSelectedItem</span>() + <span class="s">" = "</span> + string(nPrice * nCount))
 
 <span class="k">func</span> <span class="f">onOrder</span> aArgs
-	<span class="k">if</span> oName.<span class="f">getText</span>(<span class="k">NULL</span>) = <span class="s">""</span>
+	<span class="k">if</span> oName.<span class="f">getText</span>() = <span class="s">""</span>
 		jMessage(<span class="s">"Please type a name"</span>,<span class="s">"Order"</span>)
 		<span class="k">return</span>
 	<span class="k">ok</span>
-	jMessage(<span class="s">"Thank you "</span> + oName.<span class="f">getText</span>(<span class="k">NULL</span>) + <span class="s">": "</span> + oSummary.<span class="f">getText</span>(),<span class="s">"Order"</span>)
+	jMessage(<span class="s">"Thank you "</span> + oName.<span class="f">getText</span>() + <span class="s">": "</span> + oSummary.<span class="f">getText</span>(),<span class="s">"Order"</span>)
 
 <span class="k">func</span> <span class="f">onClear</span> aArgs
 	oName.<span class="f">setText</span>(<span class="s">""</span>)

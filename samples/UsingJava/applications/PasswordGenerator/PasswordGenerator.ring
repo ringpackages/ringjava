@@ -72,25 +72,25 @@ func onGenerate aArgs
 	ok
 	cPassword = ""
 	for nI = 1 to oLength.getValue()
-		cPassword += cChars[1 + oRandom.nextInt(len(cChars))]
+		cPassword += cChars[1 + oRandom.@nextInt(len(cChars))]
 	next
 	oPassword.setText(cPassword)
 
 func onCopy aArgs
 	oClipboard = jStatic("java.awt.Toolkit","getDefaultToolkit",[]).getSystemClipboard()
-	oClipboard.setContents(new StringSelection(oPassword.getText(NULL)),NULL)
+	oClipboard.setContents(new StringSelection(oPassword.getText()),NULL)
 
 # the checks of --selftest: a list of [name, actual, expected]
 func selfTest
 	aChecks = []
-	aChecks + ["the length at the start",len(oPassword.getText(NULL)),16]
+	aChecks + ["the length at the start",len(oPassword.getText()),16]
 	oLength.setValue(8)
 	onGenerate(NULL)
-	aChecks + ["a shorter password",len(oPassword.getText(NULL)),8]
+	aChecks + ["a shorter password",len(oPassword.getText()),8]
 	oLower.setSelected(false)
 	oUpper.setSelected(false)
 	onGenerate(NULL)
-	cText = oPassword.getText(NULL)
+	cText = oPassword.getText()
 	nDigits = 0
 	for nI = 1 to len(cText)
 		if isdigit(cText[nI])
@@ -100,5 +100,5 @@ func selfTest
 	aChecks + ["digits only",nDigits,8]
 	oDigits.setSelected(false)
 	onGenerate(NULL)
-	aChecks + ["nothing chosen",oPassword.getText(NULL),"choose some characters"]
+	aChecks + ["nothing chosen",oPassword.getText(),"choose some characters"]
 	return aChecks

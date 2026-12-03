@@ -41,7 +41,7 @@ jtCheck("deleted",(new Files).exists(oPath,[]),0)
 # readers and writers
 oSW = new StringWriter
 oPW = new PrintWriter(oSW)
-oPW.println("a")
+oPW.@println("a")
 oPW.print("b")
 oPW.flush()
 cLS = System.lineSeparator()
@@ -59,8 +59,8 @@ jtCheck("File exists",oFile.exists(),0)
 # regex
 oPattern = (new Pattern).compile("(\d+)-(\d+)")
 oMatcher = oPattern.matcher("tel 12-345 end")
-jtCheck("regex find",oMatcher.find(NULL),1)
-jtCheck("regex group",oMatcher.group(2),"345")
+jtCheck("regex find",oMatcher.find(),1)
+jtCheck("regex group",oMatcher.@group(2),"345")
 jtCheck("matches",(new Pattern).matches("a.c","abc"),1)
 
 # math
@@ -71,7 +71,7 @@ jtCheck("BigInteger pow",(new BigInteger("2")).pow(100).toString(),"126765060022
 # system and properties
 jtCheck("property",System.getProperty("file.encoding"),"UTF-8")
 jtCheck("java version",jVersion() != "",1)
-jtCheck("getenv",System.getenv("PATH") != "",1)
+jtCheck("getenv",System.@getenv("PATH") != "",1)
 jtCheck("currentTimeMillis",System.currentTimeMillis() > 1700000000000,1)
 
 # the output of Java in the order of the output of Ring

@@ -174,7 +174,10 @@ Class SelectorProvider from Object
 	Func inheritedChannel
 		return jFinish(java_do("call",[nHandle,"inheritedChannel"]))
 
-	Func openDatagramChannel P1
+	Func openDatagramChannel
+		return jFinish(java_do("call",[nHandle,"openDatagramChannel"]))
+
+	Func @openDatagramChannel P1
 		return jFinish(java_do("callone",[nHandle,"openDatagramChannel",P1]))
 
 	Func openPipe
@@ -183,10 +186,16 @@ Class SelectorProvider from Object
 	Func openSelector
 		return jFinish(java_do("call",[nHandle,"openSelector"]))
 
-	Func openServerSocketChannel P1
+	Func openServerSocketChannel
+		return jFinish(java_do("call",[nHandle,"openServerSocketChannel"]))
+
+	Func @openServerSocketChannel P1
 		return jFinish(java_do("callone",[nHandle,"openServerSocketChannel",P1]))
 
-	Func openSocketChannel P1
+	Func openSocketChannel
+		return jFinish(java_do("call",[nHandle,"openSocketChannel"]))
+
+	Func @openSocketChannel P1
 		return jFinish(java_do("callone",[nHandle,"openSocketChannel",P1]))
 
 	Func provider

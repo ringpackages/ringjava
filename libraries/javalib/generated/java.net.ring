@@ -1160,7 +1160,10 @@ Class URLConnection from Object
 	Func getConnectTimeout
 		return java_do("call",[nHandle,"getConnectTimeout"])
 
-	Func getContent P1
+	Func getContent
+		return jFinish(java_do("call",[nHandle,"getContent"]))
+
+	Func @getContent P1
 		return jFinish(java_do("callone",[nHandle,"getContent",P1]))
 
 	Func getContentEncoding
@@ -1184,11 +1187,11 @@ Class URLConnection from Object
 	Func getDefaultRequestProperty P1
 		return jFinish(java_do("scall",["java.net.URLConnection","getDefaultRequestProperty",P1]))
 
-	Func getDefaultUseCaches P1
-		if nHandle = 0
-			return java_do("scallone",["java.net.URLConnection","getDefaultUseCaches",P1])
-		ok
-		return java_do("callone",[nHandle,"getDefaultUseCaches",P1])
+	Func getDefaultUseCaches
+		return java_do("call",[nHandle,"getDefaultUseCaches"])
+
+	Func @getDefaultUseCaches P1
+		return java_do("scallone",["java.net.URLConnection","getDefaultUseCaches",P1])
 
 	Func getDoInput
 		return java_do("call",[nHandle,"getDoInput"])
@@ -3120,7 +3123,10 @@ Class URL from Object
 	Func getAuthority
 		return jFinish(java_do("call",[nHandle,"getAuthority"]))
 
-	Func getContent P1
+	Func getContent
+		return jFinish(java_do("call",[nHandle,"getContent"]))
+
+	Func @getContent P1
 		return jFinish(java_do("callone",[nHandle,"getContent",P1]))
 
 	Func getDefaultPort
@@ -3153,7 +3159,10 @@ Class URL from Object
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.net.URL","of",P1,P2]))
 
-	Func openConnection P1
+	Func openConnection
+		return jFinish(java_do("call",[nHandle,"openConnection"]))
+
+	Func @openConnection P1
 		return jFinish(java_do("callone",[nHandle,"openConnection",P1]))
 
 	Func openStream

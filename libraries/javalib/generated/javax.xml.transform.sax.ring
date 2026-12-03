@@ -155,7 +155,10 @@ Class SAXTransformerFactory from TransformerFactory
 	Func newTemplatesHandler
 		return jFinish(java_do("call",[nHandle,"newTemplatesHandler"]))
 
-	Func newTransformerHandler P1
+	Func newTransformerHandler
+		return jFinish(java_do("call",[nHandle,"newTransformerHandler"]))
+
+	Func @newTransformerHandler P1
 		return jFinish(java_do("callone",[nHandle,"newTransformerHandler",P1]))
 
 	Func newXMLFilter P1

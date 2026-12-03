@@ -182,7 +182,10 @@ Class AccessFlag from Enum
 	Func init
 		return self
 
-	Func locations P1
+	Func locations
+		return jFinish(java_do("call",[nHandle,"locations"]))
+
+	Func @locations P1
 		return jFinish(java_do("callone",[nHandle,"locations",P1]))
 
 	Func mask
@@ -299,10 +302,16 @@ Class AccessFlagLocation from Enum
 	Func init
 		return self
 
-	Func flags P1
+	Func flags
+		return jFinish(java_do("call",[nHandle,"flags"]))
+
+	Func @flags P1
 		return jFinish(java_do("callone",[nHandle,"flags",P1]))
 
-	Func flagsMask P1
+	Func flagsMask
+		return java_do("call",[nHandle,"flagsMask"])
+
+	Func @flagsMask P1
 		return java_do("callone",[nHandle,"flagsMask",P1])
 
 	Func valueOf P1

@@ -478,7 +478,10 @@ Class ImageReader from Object
 	Func getRawImageType P1
 		return jFinish(java_do("call",[nHandle,"getRawImageType",P1]))
 
-	Func getStreamMetadata P1
+	Func getStreamMetadata
+		return jFinish(java_do("call",[nHandle,"getStreamMetadata"]))
+
+	Func @getStreamMetadata P1
 		return jFinish(java_do("callone",[nHandle,"getStreamMetadata",P1]))
 
 	Func getThumbnailHeight P1,P2
@@ -665,7 +668,10 @@ Class ImageTypeSpecifier from Object
 	Func getNumComponents
 		return java_do("call",[nHandle,"getNumComponents"])
 
-	Func getSampleModel P1
+	Func getSampleModel
+		return jFinish(java_do("call",[nHandle,"getSampleModel"]))
+
+	Func @getSampleModel P1
 		return jFinish(java_do("callone",[nHandle,"getSampleModel",P1]))
 
 # javax.imageio.ImageWriteParam (class)

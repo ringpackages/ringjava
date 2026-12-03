@@ -112,7 +112,7 @@ cSentence = <span class="s">"  Ring meets Java, and Java meets Ring  "</span>
 <span class="c"># a Java String object has all the methods of Java</span>
 oText = <span class="k">new</span> <span class="t">String</span>(trim(cSentence))
 ? oText.<span class="f">length</span>()
-? oText.<span class="f">toLowerCase</span>(<span class="k">NULL</span>)
+? oText.<span class="f">toLowerCase</span>()
 ? oText.<span class="f">indexOf</span>(<span class="s">"Java"</span>)
 ? oText.<span class="f">contains</span>(<span class="s">"meets"</span>)
 ? oText.<span class="f">replace</span>(<span class="s">"Java"</span>,<span class="s">"Kotlin"</span>)
@@ -136,8 +136,8 @@ oSB.<span class="f">setLength</span>(oSB.<span class="f">length</span>() - <span
 <span class="c"># regular expressions: Pattern and Matcher</span>
 oPattern = Pattern.<span class="f">compile</span>(<span class="s">"[a-z]+@[a-z]+\.com"</span>)
 oMatcher = oPattern.<span class="f">matcher</span>(<span class="s">"mail ann@site.com or bob@work.com today"</span>)
-<span class="k">while</span> oMatcher.<span class="f">find</span>(<span class="k">NULL</span>)
-	? <span class="s">"found: "</span> + oMatcher.<span class="f">group</span>(<span class="k">NULL</span>)
+<span class="k">while</span> oMatcher.<span class="f">find</span>()
+	? <span class="s">"found: "</span> + oMatcher.<span class="f">group</span>()
 <span class="k">end</span>
 ? Pattern.<span class="f">matches</span>(<span class="s">"^[0-9]+$"</span>,<span class="s">"12345"</span>)
 ? Pattern.<span class="f">matches</span>(<span class="s">"^[0-9]+$"</span>,<span class="s">"12x45"</span>)
@@ -146,7 +146,7 @@ oMatcher = oPattern.<span class="f">matcher</span>(<span class="s">"mail ann@sit
 <span class="c"># Unicode: Ring text is UTF-8, Java text is UTF-16, the conversion is automatic</span>
 oArabic = <span class="k">new</span> <span class="t">String</span>(<span class="s">"مرحبا"</span>)
 ? oArabic.<span class="f">length</span>()
-? oArabic.<span class="f">toUpperCase</span>(<span class="k">NULL</span>)</code></pre></div>
+? oArabic.<span class="f">toUpperCase</span>()</code></pre></div>
 <div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>RING MEETS JAVA, AND JAVA MEETS RING
 36
 ring meets java, and java meets ring

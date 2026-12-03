@@ -113,7 +113,10 @@ Class Charset from Object
 	Func defaultCharset
 		return jFinish(java_do("scall",["java.nio.charset.Charset","defaultCharset"]))
 
-	Func displayName P1
+	Func displayName
+		return jFinish(java_do("call",[nHandle,"displayName"]))
+
+	Func @displayName P1
 		return jFinish(java_do("callone",[nHandle,"displayName",P1]))
 
 	Func encode P1

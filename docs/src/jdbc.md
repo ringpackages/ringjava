@@ -30,7 +30,7 @@ oDb.close()
 
 **Why not `DriverManager.getConnection`?** `DriverManager` only sees the drivers of the class loader of the caller, and the jars that a Ring program adds are loaded later. `jSqlConnect` finds the driver itself
 (`ServiceLoader`) on the class path of the program. The objects of the driver (the connection, the statements) are wrapped in the Ring class of the widest public interface they implement
-(`Connection`, `ResultSet`), so `oDb.prepareStatement(...)` works. Methods of `java.sql` follow the usual rules: `executeQuery(NULL)` for the version without a statement text,
+(`Connection`, `ResultSet`), so `oDb.prepareStatement(...)` works. Methods of `java.sql` follow the usual rules: `oStmt.executeQuery()` for the version without a statement text (a `PreparedStatement`) and `oStmt.@executeQuery("select ...")` for the others,
 `@next()` for `ResultSet.next`.
 
 `t13_jdbc.ring` tests the functions with a driver that has no database (`tests/data/fakedb.jar`).

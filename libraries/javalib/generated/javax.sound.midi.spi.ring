@@ -95,7 +95,10 @@ Class MidiFileWriter from Object
 	Func init
 		return self
 
-	Func getMidiFileTypes P1
+	Func getMidiFileTypes
+		return jFinish(java_do("call",[nHandle,"getMidiFileTypes"]))
+
+	Func @getMidiFileTypes P1
 		return jFinish(java_do("callone",[nHandle,"getMidiFileTypes",P1]))
 
 	Func isFileTypeSupported P1

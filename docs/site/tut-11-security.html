@@ -114,24 +114,24 @@ SecretKeyFactory = <span class="k">new</span> <span class="t">SecretKeyFactory</
 
 <span class="c"># 1. a hash: the same text always gives the same 32 bytes, and nothing gives the text back</span>
 oDigest = MessageDigest.<span class="f">getInstance</span>(<span class="s">"SHA-256"</span>)
-oHash = oDigest.<span class="f">digest</span>(<span class="k">new</span> <span class="t">String</span>(<span class="s">"Ring"</span>).<span class="f">getBytes</span>(<span class="s">"UTF-8"</span>))
+oHash = oDigest.@digest(<span class="k">new</span> <span class="t">String</span>(<span class="s">"Ring"</span>).@getBytes(<span class="s">"UTF-8"</span>))
 ? HexFormat.<span class="f">of</span>().<span class="f">formatHex</span>(oHash)
 
 <span class="c"># 2. Base64: bytes as text (the e-mail and web way to carry binary data)</span>
 oEncoder = Base64.<span class="f">getEncoder</span>()
-cEncoded = oEncoder.<span class="f">encodeToString</span>(<span class="k">new</span> <span class="t">String</span>(<span class="s">"Ring meets Java"</span>).<span class="f">getBytes</span>(<span class="s">"UTF-8"</span>))
+cEncoded = oEncoder.<span class="f">encodeToString</span>(<span class="k">new</span> <span class="t">String</span>(<span class="s">"Ring meets Java"</span>).@getBytes(<span class="s">"UTF-8"</span>))
 ? cEncoded
 oBytes = Base64.<span class="f">getDecoder</span>().<span class="f">decode</span>(cEncoded)
 ? (<span class="k">new</span> <span class="t">String</span>(oBytes)).<span class="f">toString</span>()
 
 <span class="c"># 3. secret key encryption with AES: the same key encrypts and decrypts</span>
-oKey = <span class="k">new</span> <span class="t">SecretKeySpec</span>((<span class="k">new</span> <span class="t">String</span>(<span class="s">"0123456789abcdef"</span>)).<span class="f">getBytes</span>(<span class="s">"UTF-8"</span>),<span class="s">"AES"</span>)
+oKey = <span class="k">new</span> <span class="t">SecretKeySpec</span>((<span class="k">new</span> <span class="t">String</span>(<span class="s">"0123456789abcdef"</span>)).@getBytes(<span class="s">"UTF-8"</span>),<span class="s">"AES"</span>)
 oCipher = Cipher.<span class="f">getInstance</span>(<span class="s">"AES/ECB/PKCS5Padding"</span>)
 oCipher.@init([Cipher.ENCRYPT_MODE,oKey])
-oSecret = oCipher.<span class="f">doFinal</span>(<span class="k">new</span> <span class="t">String</span>(<span class="s">"a secret message"</span>).<span class="f">getBytes</span>(<span class="s">"UTF-8"</span>))
+oSecret = oCipher.@doFinal(<span class="k">new</span> <span class="t">String</span>(<span class="s">"a secret message"</span>).@getBytes(<span class="s">"UTF-8"</span>))
 ? Base64.<span class="f">getEncoder</span>().<span class="f">encodeToString</span>(oSecret)
 oCipher.@init([Cipher.DECRYPT_MODE,oKey])
-? (<span class="k">new</span> <span class="t">String</span>(oCipher.<span class="f">doFinal</span>(oSecret))).<span class="f">toString</span>()
+? (<span class="k">new</span> <span class="t">String</span>(oCipher.@doFinal(oSecret))).<span class="f">toString</span>()
 
 <span class="c"># 4. random numbers that are good for secrets</span>
 oRandom = <span class="k">new</span> <span class="t">SecureRandom</span>
@@ -141,7 +141,7 @@ oRandom.<span class="f">nextBytes</span>(oToken)
 
 <span class="c"># 5. a password hash with a salt: PBKDF2</span>
 oFactory = SecretKeyFactory.<span class="f">getInstance</span>(<span class="s">"PBKDF2WithHmacSHA256"</span>)
-oSpec = (<span class="k">new</span> <span class="t">PBEKeySpec</span>).@<span class="k">New</span>([ (<span class="k">new</span> <span class="t">String</span>(<span class="s">"password"</span>)).<span class="f">toCharArray</span>() , (<span class="k">new</span> <span class="t">String</span>(<span class="s">"salt1234"</span>)).<span class="f">getBytes</span>(<span class="s">"UTF-8"</span>) , <span class="n">1000</span> , <span class="n">256</span> ])
+oSpec = (<span class="k">new</span> <span class="t">PBEKeySpec</span>).@<span class="k">New</span>([ (<span class="k">new</span> <span class="t">String</span>(<span class="s">"password"</span>)).<span class="f">toCharArray</span>() , (<span class="k">new</span> <span class="t">String</span>(<span class="s">"salt1234"</span>)).@getBytes(<span class="s">"UTF-8"</span>) , <span class="n">1000</span> , <span class="n">256</span> ])
 ? len(HexFormat.<span class="f">of</span>().<span class="f">formatHex</span>(oFactory.<span class="f">generateSecret</span>(oSpec).<span class="f">getEncoded</span>()))</code></pre></div>
 <div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>b3f952e8b6787ce08c5b04c6969fa74919a86c47008d9130cce38483541337b1
 UmluZyBtZWV0cyBKYXZh

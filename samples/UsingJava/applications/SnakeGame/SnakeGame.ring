@@ -30,7 +30,7 @@ oFrame.setLocationRelativeTo(NULL)
 oFrame.setVisible(true)
 
 oLabel.addKeyListener("onKey")
-oLabel.requestFocus(NULL)
+oLabel.requestFocus()
 oTimer = jTimer(120,"onTick")
 oTimer.start()
 draw()
@@ -125,7 +125,7 @@ func draw
 		g.fillRect(aSnake[nI][1] * nSize + 1,aSnake[nI][2] * nSize + 1,nSize - 2,nSize - 2)
 	next
 	g.dispose()
-	oLabel.repaint(NULL)
+	oLabel.repaint()
 
 # the checks of --selftest: a list of [name, actual, expected]
 func selfTest

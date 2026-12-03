@@ -408,7 +408,7 @@ Class ArrayBlockingQueue from AbstractQueue
 	Func offer P1
 		return java_do("callone",[nHandle,"offer",P1])
 
-	Func poll P1
+	Func @poll P1
 		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
 	Func @put P1
@@ -518,13 +518,22 @@ Class BlockingDeque from JavaObject
 	Func peekLast
 		return jFinish(java_do("call",[nHandle,"peekLast"]))
 
-	Func poll P1
+	Func poll
+		return jFinish(java_do("call",[nHandle,"poll"]))
+
+	Func @poll P1
 		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
-	Func pollFirst P1
+	Func pollFirst
+		return jFinish(java_do("call",[nHandle,"pollFirst"]))
+
+	Func @pollFirst P1
 		return jFinish(java_do("callone",[nHandle,"pollFirst",P1]))
 
-	Func pollLast P1
+	Func pollLast
+		return jFinish(java_do("call",[nHandle,"pollLast"]))
+
+	Func @pollLast P1
 		return jFinish(java_do("callone",[nHandle,"pollLast",P1]))
 
 	Func pop
@@ -549,8 +558,11 @@ Class BlockingDeque from JavaObject
 	Func remainingCapacity
 		return java_do("call",[nHandle,"remainingCapacity"])
 
-	Func remove P1
-		return jFinish(java_do("callone",[nHandle,"remove",P1]))
+	Func remove
+		return jFinish(java_do("call",[nHandle,"remove"]))
+
+	Func @remove P1
+		return java_do("callone",[nHandle,"remove",P1])
 
 	Func removeAll P1
 		return java_do("call",[nHandle,"removeAll",P1])
@@ -594,7 +606,10 @@ Class BlockingDeque from JavaObject
 	Func takeLast
 		return jFinish(java_do("call",[nHandle,"takeLast"]))
 
-	Func toArray P1
+	Func toArray
+		return jFinish(java_do("call",[nHandle,"toArray"]))
+
+	Func @toArray P1
 		return jFinish(java_do("callone",[nHandle,"toArray",P1]))
 
 # java.util.concurrent.BlockingQueue (interface)
@@ -665,7 +680,10 @@ Class BlockingQueue from JavaObject
 	Func peek
 		return jFinish(java_do("call",[nHandle,"peek"]))
 
-	Func poll P1
+	Func poll
+		return jFinish(java_do("call",[nHandle,"poll"]))
+
+	Func @poll P1
 		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
 	Func @put P1
@@ -675,8 +693,11 @@ Class BlockingQueue from JavaObject
 	Func remainingCapacity
 		return java_do("call",[nHandle,"remainingCapacity"])
 
-	Func remove P1
-		return jFinish(java_do("callone",[nHandle,"remove",P1]))
+	Func remove
+		return jFinish(java_do("call",[nHandle,"remove"]))
+
+	Func @remove P1
+		return java_do("callone",[nHandle,"remove",P1])
 
 	Func removeAll P1
 		return java_do("call",[nHandle,"removeAll",P1])
@@ -699,7 +720,10 @@ Class BlockingQueue from JavaObject
 	Func take
 		return jFinish(java_do("call",[nHandle,"take"]))
 
-	Func toArray P1
+	Func toArray
+		return jFinish(java_do("call",[nHandle,"toArray"]))
+
+	Func @toArray P1
 		return jFinish(java_do("callone",[nHandle,"toArray",P1]))
 
 # java.util.concurrent.BrokenBarrierException (class)
@@ -860,7 +884,10 @@ Class CompletableFuture from Object
 	Func failedStage P1
 		return jFinish(java_do("scall",["java.util.concurrent.CompletableFuture","failedStage",P1]))
 
-	Func @get P1
+	Func @get
+		return jFinish(java_do("call",[nHandle,"get"]))
+
+	Func @@get P1
 		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func getNow P1
@@ -1037,7 +1064,10 @@ Class CompletionService from JavaObject
 	Func init
 		return self
 
-	Func poll P1
+	Func poll
+		return jFinish(java_do("call",[nHandle,"poll"]))
+
+	Func @poll P1
 		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
 	Func submit P1
@@ -1201,13 +1231,16 @@ Class ConcurrentHashMap from AbstractMap
 	Func keys
 		return jFinish(java_do("call",[nHandle,"keys"]))
 
-	Func keySet P1
+	Func @keySet P1
 		return jFinish(java_do("callone",[nHandle,"keySet",P1]))
 
 	Func mappingCount
 		return java_do("call",[nHandle,"mappingCount"])
 
-	Func newKeySet P1
+	Func newKeySet
+		return jFinish(java_do("scall",["java.util.concurrent.ConcurrentHashMap","newKeySet"]))
+
+	Func @newKeySet P1
 		return jFinish(java_do("scallone",["java.util.concurrent.ConcurrentHashMap","newKeySet",P1]))
 
 	Func reduce P1,P2,P3
@@ -1347,7 +1380,10 @@ Class ConcurrentHashMapKeySetView from Object
 	Func stream
 		return jFinish(java_do("call",[nHandle,"stream"]))
 
-	Func toArray P1
+	Func toArray
+		return jFinish(java_do("call",[nHandle,"toArray"]))
+
+	Func @toArray P1
 		return jFinish(java_do("callone",[nHandle,"toArray",P1]))
 
 # java.util.concurrent.ConcurrentLinkedDeque (class)
@@ -1426,8 +1462,11 @@ Class ConcurrentLinkedDeque from AbstractCollection
 		java_do("call",[nHandle,"push",P1])
 		return self
 
-	Func remove P1
-		return jFinish(java_do("callone",[nHandle,"remove",P1]))
+	Func remove
+		return jFinish(java_do("call",[nHandle,"remove"]))
+
+	Func @remove P1
+		return java_do("callone",[nHandle,"remove",P1])
 
 	Func removeFirst
 		return jFinish(java_do("call",[nHandle,"removeFirst"]))
@@ -2011,7 +2050,10 @@ Class CopyOnWriteArrayList from Object
 	Func lastIndexOf P1
 		return java_do("callone",[nHandle,"lastIndexOf",P1])
 
-	Func listIterator P1
+	Func listIterator
+		return jFinish(java_do("call",[nHandle,"listIterator"]))
+
+	Func @listIterator P1
 		return jFinish(java_do("callone",[nHandle,"listIterator",P1]))
 
 	Func parallelStream
@@ -2061,7 +2103,10 @@ Class CopyOnWriteArrayList from Object
 	Func subList P1,P2
 		return jFinish(java_do("call",[nHandle,"subList",P1,P2]))
 
-	Func toArray P1
+	Func toArray
+		return jFinish(java_do("call",[nHandle,"toArray"]))
+
+	Func @toArray P1
 		return jFinish(java_do("callone",[nHandle,"toArray",P1]))
 
 # java.util.concurrent.CopyOnWriteArraySet (class)
@@ -2108,7 +2153,11 @@ Class CountDownLatch from Object
 		jvConstruct(["java.util.concurrent.CountDownLatch",P1])
 		return self
 
-	Func await P1
+	Func await
+		java_do("call",[nHandle,"await"])
+		return self
+
+	Func @await P1
 		return java_do("callone",[nHandle,"await",P1])
 
 	Func countDown
@@ -2165,7 +2214,10 @@ Class ForkJoinTask from Object
 	Func fork
 		return jFinish(java_do("call",[nHandle,"fork"]))
 
-	Func @get P1
+	Func @get
+		return jFinish(java_do("call",[nHandle,"get"]))
+
+	Func @@get P1
 		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func getException
@@ -2222,7 +2274,11 @@ Class ForkJoinTask from Object
 		java_do("call",[nHandle,"quietlyInvoke"])
 		return self
 
-	Func quietlyJoin P1
+	Func quietlyJoin
+		java_do("call",[nHandle,"quietlyJoin"])
+		return self
+
+	Func @quietlyJoin P1
 		return java_do("callone",[nHandle,"quietlyJoin",P1])
 
 	Func quietlyJoinUninterruptibly P1,P2
@@ -2343,7 +2399,10 @@ Class CyclicBarrier from Object
 		jvConstruct(["java.util.concurrent.CyclicBarrier",P1])
 		return self
 
-	Func await P1
+	Func await
+		return java_do("call",[nHandle,"await"])
+
+	Func @await P1
 		return java_do("callone",[nHandle,"await",P1])
 
 	Func getNumberWaiting
@@ -2387,7 +2446,7 @@ Class DelayQueue from AbstractQueue
 	Func offer P1
 		return java_do("callone",[nHandle,"offer",P1])
 
-	Func poll P1
+	Func @poll P1
 		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
 	Func @put P1
@@ -2520,7 +2579,10 @@ Class ExecutorCompletionService from Object
 		jvConstruct(["java.util.concurrent.ExecutorCompletionService",P1])
 		return self
 
-	Func poll P1
+	Func poll
+		return jFinish(java_do("call",[nHandle,"poll"]))
+
+	Func @poll P1
 		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
 	Func submit P1
@@ -2610,7 +2672,10 @@ Class Executors from Object
 	Func defaultThreadFactory
 		return jFinish(java_do("scall",["java.util.concurrent.Executors","defaultThreadFactory"]))
 
-	Func newCachedThreadPool P1
+	Func newCachedThreadPool
+		return jFinish(java_do("scall",["java.util.concurrent.Executors","newCachedThreadPool"]))
+
+	Func @newCachedThreadPool P1
 		return jFinish(java_do("scallone",["java.util.concurrent.Executors","newCachedThreadPool",P1]))
 
 	Func newFixedThreadPool P1
@@ -2619,10 +2684,16 @@ Class Executors from Object
 	Func newScheduledThreadPool P1
 		return jFinish(java_do("scallone",["java.util.concurrent.Executors","newScheduledThreadPool",P1]))
 
-	Func newSingleThreadExecutor P1
+	Func newSingleThreadExecutor
+		return jFinish(java_do("scall",["java.util.concurrent.Executors","newSingleThreadExecutor"]))
+
+	Func @newSingleThreadExecutor P1
 		return jFinish(java_do("scallone",["java.util.concurrent.Executors","newSingleThreadExecutor",P1]))
 
-	Func newSingleThreadScheduledExecutor P1
+	Func newSingleThreadScheduledExecutor
+		return jFinish(java_do("scall",["java.util.concurrent.Executors","newSingleThreadScheduledExecutor"]))
+
+	Func @newSingleThreadScheduledExecutor P1
 		return jFinish(java_do("scallone",["java.util.concurrent.Executors","newSingleThreadScheduledExecutor",P1]))
 
 	Func newThreadPerTaskExecutor P1
@@ -2631,7 +2702,10 @@ Class Executors from Object
 	Func newVirtualThreadPerTaskExecutor
 		return jFinish(java_do("scall",["java.util.concurrent.Executors","newVirtualThreadPerTaskExecutor"]))
 
-	Func newWorkStealingPool P1
+	Func newWorkStealingPool
+		return jFinish(java_do("scall",["java.util.concurrent.Executors","newWorkStealingPool"]))
+
+	Func @newWorkStealingPool P1
 		return jFinish(java_do("scallone",["java.util.concurrent.Executors","newWorkStealingPool",P1]))
 
 	Func privilegedCallable P1
@@ -3025,7 +3099,10 @@ Class Future from JavaObject
 	Func exceptionNow
 		return jFinish(java_do("call",[nHandle,"exceptionNow"]))
 
-	Func @get P1
+	Func @get
+		return jFinish(java_do("call",[nHandle,"get"]))
+
+	Func @@get P1
 		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func isCancelled
@@ -3111,7 +3188,10 @@ Class FutureTask from Object
 	Func exceptionNow
 		return jFinish(java_do("call",[nHandle,"exceptionNow"]))
 
-	Func @get P1
+	Func @get
+		return jFinish(java_do("call",[nHandle,"get"]))
+
+	Func @@get P1
 		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func isCancelled
@@ -3187,13 +3267,19 @@ Class LinkedBlockingDeque from AbstractQueue
 	Func peekLast
 		return jFinish(java_do("call",[nHandle,"peekLast"]))
 
-	Func poll P1
+	Func @poll P1
 		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
-	Func pollFirst P1
+	Func pollFirst
+		return jFinish(java_do("call",[nHandle,"pollFirst"]))
+
+	Func @pollFirst P1
 		return jFinish(java_do("callone",[nHandle,"pollFirst",P1]))
 
-	Func pollLast P1
+	Func pollLast
+		return jFinish(java_do("call",[nHandle,"pollLast"]))
+
+	Func @pollLast P1
 		return jFinish(java_do("callone",[nHandle,"pollLast",P1]))
 
 	Func pop
@@ -3270,7 +3356,7 @@ Class LinkedBlockingQueue from AbstractQueue
 	Func offer P1
 		return java_do("callone",[nHandle,"offer",P1])
 
-	Func poll P1
+	Func @poll P1
 		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
 	Func @put P1
@@ -3317,7 +3403,7 @@ Class LinkedTransferQueue from AbstractQueue
 	Func offer P1
 		return java_do("callone",[nHandle,"offer",P1])
 
-	Func poll P1
+	Func @poll P1
 		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
 	Func @put P1
@@ -3436,7 +3522,7 @@ Class PriorityBlockingQueue from AbstractQueue
 	Func offer P1
 		return java_do("callone",[nHandle,"offer",P1])
 
-	Func poll P1
+	Func @poll P1
 		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
 	Func @put P1
@@ -3565,7 +3651,10 @@ Class RunnableFuture from JavaObject
 	Func exceptionNow
 		return jFinish(java_do("call",[nHandle,"exceptionNow"]))
 
-	Func @get P1
+	Func @get
+		return jFinish(java_do("call",[nHandle,"get"]))
+
+	Func @@get P1
 		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func isCancelled
@@ -3614,7 +3703,10 @@ Class RunnableScheduledFuture from JavaObject
 	Func exceptionNow
 		return jFinish(java_do("call",[nHandle,"exceptionNow"]))
 
-	Func @get P1
+	Func @get
+		return jFinish(java_do("call",[nHandle,"get"]))
+
+	Func @@get P1
 		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func getDelay P1
@@ -3732,7 +3824,10 @@ Class ScheduledFuture from JavaObject
 	Func exceptionNow
 		return jFinish(java_do("call",[nHandle,"exceptionNow"]))
 
-	Func @get P1
+	Func @get
+		return jFinish(java_do("call",[nHandle,"get"]))
+
+	Func @@get P1
 		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func getDelay P1
@@ -3922,11 +4017,19 @@ Class Semaphore from Object
 		jvConstruct(["java.util.concurrent.Semaphore",P1])
 		return self
 
-	Func acquire P1
+	Func acquire
+		java_do("call",[nHandle,"acquire"])
+		return self
+
+	Func @acquire P1
 		java_do("callone",[nHandle,"acquire",P1])
 		return self
 
-	Func acquireUninterruptibly P1
+	Func acquireUninterruptibly
+		java_do("call",[nHandle,"acquireUninterruptibly"])
+		return self
+
+	Func @acquireUninterruptibly P1
 		java_do("callone",[nHandle,"acquireUninterruptibly",P1])
 		return self
 
@@ -3945,11 +4048,18 @@ Class Semaphore from Object
 	Func isFair
 		return java_do("call",[nHandle,"isFair"])
 
-	Func release P1
+	Func release
+		java_do("call",[nHandle,"release"])
+		return self
+
+	Func @release P1
 		java_do("callone",[nHandle,"release",P1])
 		return self
 
-	Func tryAcquire P1
+	Func tryAcquire
+		return java_do("call",[nHandle,"tryAcquire"])
+
+	Func @tryAcquire P1
 		return java_do("callone",[nHandle,"tryAcquire",P1])
 
 # java.util.concurrent.StructureViolationException (class)
@@ -4008,7 +4118,10 @@ Class StructuredTaskScope from JavaObject
 	Func join
 		return jFinish(java_do("call",[nHandle,"join"]))
 
-	Func open P1
+	Func open
+		return jFinish(java_do("scall",["java.util.concurrent.StructuredTaskScope","open"]))
+
+	Func @open P1
 		return jFinish(java_do("scallone",["java.util.concurrent.StructuredTaskScope","open",P1]))
 
 # java.util.concurrent.StructuredTaskScope$Joiner (interface)
@@ -4298,7 +4411,7 @@ Class SynchronousQueue from AbstractQueue
 	Func offer P1
 		return java_do("callone",[nHandle,"offer",P1])
 
-	Func poll P1
+	Func @poll P1
 		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
 	Func @put P1
@@ -4652,7 +4765,10 @@ Class TransferQueue from JavaObject
 	Func peek
 		return jFinish(java_do("call",[nHandle,"peek"]))
 
-	Func poll P1
+	Func poll
+		return jFinish(java_do("call",[nHandle,"poll"]))
+
+	Func @poll P1
 		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
 	Func @put P1
@@ -4662,8 +4778,11 @@ Class TransferQueue from JavaObject
 	Func remainingCapacity
 		return java_do("call",[nHandle,"remainingCapacity"])
 
-	Func remove P1
-		return jFinish(java_do("callone",[nHandle,"remove",P1]))
+	Func remove
+		return jFinish(java_do("call",[nHandle,"remove"]))
+
+	Func @remove P1
+		return java_do("callone",[nHandle,"remove",P1])
 
 	Func removeAll P1
 		return java_do("call",[nHandle,"removeAll",P1])
@@ -4686,7 +4805,10 @@ Class TransferQueue from JavaObject
 	Func take
 		return jFinish(java_do("call",[nHandle,"take"]))
 
-	Func toArray P1
+	Func toArray
+		return jFinish(java_do("call",[nHandle,"toArray"]))
+
+	Func @toArray P1
 		return jFinish(java_do("callone",[nHandle,"toArray",P1]))
 
 	Func transfer P1

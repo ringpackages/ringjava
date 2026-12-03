@@ -164,19 +164,19 @@ oDb.<span class="f">close</span>()
 	oStatus.<span class="f">setText</span>(<span class="s">" "</span> + len(aRows) + <span class="s">" contacts"</span>)
 
 <span class="k">func</span> <span class="f">onSearch</span> aArgs
-	load_rows(oSearch.<span class="f">getText</span>(<span class="k">NULL</span>))
+	load_rows(oSearch.<span class="f">getText</span>())
 
 <span class="k">func</span> <span class="f">onAdd</span> aArgs
-	cName = oName.<span class="f">getText</span>(<span class="k">NULL</span>)
+	cName = oName.<span class="f">getText</span>()
 	<span class="k">if</span> trim(cName) = <span class="s">""</span>
 		oStatus.<span class="f">setText</span>(<span class="s">" The name is required"</span>)
 		<span class="k">return</span>
 	<span class="k">ok</span>
-	jSqlExec(oDb,<span class="s">"insert into contact (name, phone, city) values (?, ?, ?)"</span>,[cName,oPhone.<span class="f">getText</span>(<span class="k">NULL</span>),oCity.<span class="f">getText</span>(<span class="k">NULL</span>)])
+	jSqlExec(oDb,<span class="s">"insert into contact (name, phone, city) values (?, ?, ?)"</span>,[cName,oPhone.<span class="f">getText</span>(),oCity.<span class="f">getText</span>()])
 	oName.<span class="f">setText</span>(<span class="s">""</span>)
 	oPhone.<span class="f">setText</span>(<span class="s">""</span>)
 	oCity.<span class="f">setText</span>(<span class="s">""</span>)
-	load_rows(oSearch.<span class="f">getText</span>(<span class="k">NULL</span>))
+	load_rows(oSearch.<span class="f">getText</span>())
 
 <span class="k">func</span> <span class="f">onDelete</span> aArgs
 	nRow = oTable.<span class="f">getSelectedRow</span>()
@@ -186,7 +186,7 @@ oDb.<span class="f">close</span>()
 	<span class="k">ok</span>
 	nId = oModel.<span class="f">getValueAt</span>(oTable.<span class="f">convertRowIndexToModel</span>(nRow),<span class="n">0</span>)
 	jSqlExec(oDb,<span class="s">"delete from contact where id = ?"</span>,[nId])
-	load_rows(oSearch.<span class="f">getText</span>(<span class="k">NULL</span>))
+	load_rows(oSearch.<span class="f">getText</span>())
 
 <span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
 <span class="k">func</span> <span class="f">selfTest</span>
@@ -197,10 +197,10 @@ oDb.<span class="f">close</span>()
 	oSearch.<span class="f">setText</span>(<span class="s">""</span>)
 	oName.<span class="f">setText</span>(<span class="s">"Zed"</span>)
 	oCity.<span class="f">setText</span>(<span class="s">"Luxor"</span>)
-	oAdd.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oAdd.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"Add makes a row"</span>,oModel.<span class="f">getRowCount</span>(),<span class="n">5</span>]
 	oTable.<span class="f">setRowSelectionInterval</span>(<span class="n">0</span>,<span class="n">0</span>)
-	oDelete.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oDelete.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"Delete removes the selected row"</span>,oModel.<span class="f">getRowCount</span>(),<span class="n">4</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="analog-clock"><div class="pic"><img src="img/shots/app-AnalogClock.png" alt="Analog Clock" loading="lazy"></div><div class="info"><h3>Analog Clock</h3><p>An analog clock: a Swing timer draws the hands every second on a JCanvas.</p><div class="run"><code>cd samples/UsingJava/applications/AnalogClock  then  ring AnalogClock.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># An analog clock: a Swing timer draws the hands every second on a JCanvas.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
@@ -351,7 +351,7 @@ jMainLoop()
 	fillTable()
 
 <span class="k">func</span> <span class="f">fillTable</span>
-	cFilter = lower(oFilter.<span class="f">getText</span>(<span class="k">NULL</span>))
+	cFilter = lower(oFilter.<span class="f">getText</span>())
 	oModel.<span class="f">setRowCount</span>(<span class="n">0</span>)
 	nShown = <span class="n">0</span>
 	<span class="k">for</span> nCode = <span class="n">0</span> <span class="k">to</span> <span class="n">127</span>
@@ -462,8 +462,8 @@ jMainLoop()
 	oHistory.<span class="f">clear</span>()
 
 <span class="k">func</span> <span class="f">onCalculate</span> aArgs
-	nWeight = number(oWeight.<span class="f">getText</span>(<span class="k">NULL</span>))
-	nHeight = number(oHeight.<span class="f">getText</span>(<span class="k">NULL</span>))
+	nWeight = number(oWeight.<span class="f">getText</span>())
+	nHeight = number(oHeight.<span class="f">getText</span>())
 	<span class="k">if</span> nWeight &lt;= <span class="n">0</span> <span class="k">or</span> nHeight &lt;= <span class="n">0</span>
 		oBmi.<span class="f">setText</span>(<span class="s">"Enter a weight and a height"</span>)
 		oCategory.<span class="f">setText</span>(<span class="s">" "</span>)
@@ -485,14 +485,14 @@ jMainLoop()
 	aChecks = []
 	oWeight.<span class="f">setText</span>(<span class="s">"70"</span>)
 	oHeight.<span class="f">setText</span>(<span class="s">"175"</span>)
-	oCalc.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oCalc.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"70 kg, 175 cm"</span>,oBmi.<span class="f">getText</span>(),<span class="s">"BMI 22.9"</span>]
 	aChecks + [<span class="s">"the category"</span>,oCategory.<span class="f">getText</span>(),<span class="s">"Normal weight"</span>]
 	oUnits.<span class="f">setSelectedIndex</span>(<span class="n">1</span>)
 	aChecks + [<span class="s">"imperial labels"</span>,oWeightLabel.<span class="f">getText</span>(),<span class="s">"Weight (lb)"</span>]
 	oWeight.<span class="f">setText</span>(<span class="s">"220"</span>)
 	oHeight.<span class="f">setText</span>(<span class="s">"70"</span>)
-	oCalc.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oCalc.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"220 lb, 70 in"</span>,oBmi.<span class="f">getText</span>(),<span class="s">"BMI 31.6"</span>]
 	aChecks + [<span class="s">"obese"</span>,oCategory.<span class="f">getText</span>(),<span class="s">"Obese"</span>]
 	aChecks + [<span class="s">"two lines in the history"</span>,oHistory.<span class="f">getSize</span>(),<span class="n">2</span>]
@@ -500,9 +500,9 @@ jMainLoop()
 	aChecks + [<span class="s">"underweight"</span>,category(<span class="n">17</span>),<span class="s">"Underweight"</span>]
 	aChecks + [<span class="s">"overweight"</span>,category(<span class="n">27</span>),<span class="s">"Overweight"</span>]
 	oWeight.<span class="f">setText</span>(<span class="s">""</span>)
-	oCalc.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oCalc.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"empty input"</span>,oBmi.<span class="f">getText</span>(),<span class="s">"Enter a weight and a height"</span>]
-	oClear.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oClear.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"clear history"</span>,oHistory.<span class="f">getSize</span>(),<span class="n">0</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="calculator"><div class="pic"><img src="img/shots/app-Calculator.png" alt="Calculator" loading="lazy"></div><div class="info"><h3>Calculator</h3><p>Calculator: buttons and the keyboard (digits, + - * /, Enter, Escape, Backspace).</p><div class="run"><code>cd samples/UsingJava/applications/Calculator  then  ring Calculator.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Calculator: buttons and the keyboard (digits, + - * /, Enter, Escape, Backspace).</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
@@ -553,7 +553,7 @@ oFrame.<span class="f">setSize</span>([<span class="n">300</span>,<span class="n
 oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
 oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
 oScreen.<span class="f">addKeyListener</span>(<span class="s">"onKey"</span>)
-oScreen.<span class="f">requestFocus</span>(<span class="k">NULL</span>)
+oScreen.<span class="f">requestFocus</span>()
 jAutoClose()
 jMainLoop()
 
@@ -704,7 +704,7 @@ jMainLoop()
 	press(<span class="s">"C"</span>)
 	typeKeys(<span class="s">"12+30="</span>)
 	aChecks + [<span class="s">"12 + 30"</span>,cDisplay,<span class="s">"42"</span>]
-	aChecks + [<span class="s">"the screen shows it"</span>,oScreen.<span class="f">getText</span>(<span class="k">NULL</span>),<span class="s">"42"</span>]
+	aChecks + [<span class="s">"the screen shows it"</span>,oScreen.<span class="f">getText</span>(),<span class="s">"42"</span>]
 	press(<span class="s">"C"</span>)
 	typeKeys(<span class="s">"7/2="</span>)
 	aChecks + [<span class="s">"7 / 2"</span>,cDisplay,<span class="s">"3.5"</span>]
@@ -805,7 +805,7 @@ jMainLoop()
 	<span class="k">ok</span>
 	cText = <span class="s">"&lt;html&gt;&lt;b&gt;"</span> + aDays[oDate.<span class="f">getDayOfWeek</span>().<span class="f">getValue</span>()] + <span class="s">", "</span> + aMonths[nM] + <span class="s">" "</span> + nD + <span class="s">", "</span> + nY + <span class="s">"&lt;/b&gt;&lt;br&gt;&lt;br&gt;"</span>
 	cText += <span class="s">"Day of the year: "</span> + nDayOfYear + <span class="s">"&lt;br&gt;"</span>
-	cText += <span class="s">"ISO week: "</span> + oDate.<span class="f">callMethod</span>(<span class="s">"get"</span>,[oField]) + <span class="s">"&lt;br&gt;"</span>
+	cText += <span class="s">"ISO week: "</span> + oDate.@<span class="k">get</span>(oField) + <span class="s">"&lt;br&gt;"</span>
 	cText += <span class="s">"Days left in the year: "</span> + (nYearLength - nDayOfYear) + <span class="s">"&lt;br&gt;"</span>
 	cText += <span class="s">"Leap year: "</span> + cLeap + <span class="s">"&lt;br&gt;"</span>
 	cText += <span class="s">"Days in the month: "</span> + oDate.<span class="f">lengthOfMonth</span>() + <span class="s">"&lt;br&gt;"</span>
@@ -876,14 +876,14 @@ jMainLoop()
 	aChecks + [<span class="s">"the facts: day of the year"</span>,substr(oFacts.<span class="f">getText</span>(),<span class="s">"Day of the year: 60"</span>) &gt; <span class="n">0</span>,<span class="k">true</span>]
 	aChecks + [<span class="s">"the facts: leap year"</span>,substr(oFacts.<span class="f">getText</span>(),<span class="s">"Leap year: yes"</span>) &gt; <span class="n">0</span>,<span class="k">true</span>]
 	aChecks + [<span class="s">"the facts: ISO week"</span>,substr(oFacts.<span class="f">getText</span>(),<span class="s">"ISO week: 9"</span>) &gt; <span class="n">0</span>,<span class="k">true</span>]
-	oNext.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oNext.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"next month"</span>,oTitle.<span class="f">getText</span>(),<span class="s">"March 2024"</span>]
-	oPrev.<span class="f">doClick</span>(<span class="k">NULL</span>)
-	oPrev.<span class="f">doClick</span>(<span class="k">NULL</span>)
-	oPrev.<span class="f">doClick</span>(<span class="k">NULL</span>)
-	oPrev.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oPrev.<span class="f">doClick</span>()
+	oPrev.<span class="f">doClick</span>()
+	oPrev.<span class="f">doClick</span>()
+	oPrev.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"back over the new year"</span>,oTitle.<span class="f">getText</span>(),<span class="s">"November 2023"</span>]
-	aDayButtons[<span class="n">10</span>].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aDayButtons[<span class="n">10</span>].<span class="f">doClick</span>()
 	aChecks + [<span class="s">"a day is chosen"</span>,nDay,<span class="n">8</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="color-mixer"><div class="pic"><img src="img/shots/app-ColorMixer.png" alt="Color Mixer" loading="lazy"></div><div class="info"><h3>Color Mixer</h3><p>A color mixer: three sliders make a color; the page shows the color, its hex code and the name of the nearest basic color.</p><div class="run"><code>cd samples/UsingJava/applications/ColorMixer  then  ring ColorMixer.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A color mixer: three sliders make a color; the page shows the color, its hex code and the name of the nearest basic color.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
@@ -1145,16 +1145,16 @@ oTimer.<span class="f">stop</span>()
 	oTimer.<span class="f">stop</span>()
 	oMinutes.<span class="f">setValue</span>(<span class="n">0</span>)
 	oSeconds.<span class="f">setValue</span>(<span class="n">4</span>)
-	oReset.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oReset.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"the chosen time"</span>,oDisplay.<span class="f">getText</span>(),<span class="s">"00:04"</span>]
-	oStart.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oStart.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"the button says pause"</span>,oStart.<span class="f">getText</span>(),<span class="s">"Pause"</span>]
 	tick()
 	aChecks + [<span class="s">"one second passed"</span>,oDisplay.<span class="f">getText</span>(),<span class="s">"00:03"</span>]
 	aChecks + [<span class="s">"the bar"</span>,oProgress.<span class="f">getValue</span>(),<span class="n">25</span>]
-	oStart.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oStart.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"paused"</span>,oStart.<span class="f">getText</span>(),<span class="s">"Start"</span>]
-	oStart.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oStart.<span class="f">doClick</span>()
 	tick()
 	tick()
 	tick()
@@ -1162,7 +1162,7 @@ oTimer.<span class="f">stop</span>()
 	aChecks + [<span class="s">"the bar is full"</span>,oProgress.<span class="f">getValue</span>(),<span class="n">100</span>]
 	oMinutes.<span class="f">setValue</span>(<span class="n">2</span>)
 	oSeconds.<span class="f">setValue</span>(<span class="n">5</span>)
-	oReset.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oReset.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"reset to 2:05"</span>,oDisplay.<span class="f">getText</span>(),<span class="s">"02:05"</span>]
 	oTimer.<span class="f">stop</span>()
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="dice-roller"><div class="pic"><img src="img/shots/app-DiceRoller.png" alt="Dice Roller" loading="lazy"></div><div class="info"><h3>Dice Roller</h3><p>Dice roller: five dice drawn with their pips on a JCanvas, and statistics.</p><div class="run"><code>cd samples/UsingJava/applications/DiceRoller  then  ring DiceRoller.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Dice roller: five dice drawn with their pips on a JCanvas, and statistics.</span>
@@ -1276,7 +1276,7 @@ jMainLoop()
 	aChecks = []
 	aChecks + [<span class="s">"a six has six pips"</span>,len(pips(<span class="n">6</span>)),<span class="n">6</span>]
 	aChecks + [<span class="s">"a one has one pip"</span>,len(pips(<span class="n">1</span>)),<span class="n">1</span>]
-	oRoll.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oRoll.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"five dice were rolled"</span>,nRolls,<span class="n">5</span>]
 	nInRange = <span class="n">0</span>
 	<span class="k">for</span> nFace <span class="k">in</span> aDice
@@ -1285,7 +1285,7 @@ jMainLoop()
 		<span class="k">ok</span>
 	<span class="k">next</span>
 	aChecks + [<span class="s">"all faces are 1 to 6"</span>,nInRange,<span class="n">5</span>]
-	oMany.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oMany.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"a thousand more"</span>,nRolls,<span class="n">1005</span>]
 	nSum = <span class="n">0</span>
 	<span class="k">for</span> nCount <span class="k">in</span> aCounts
@@ -1293,7 +1293,7 @@ jMainLoop()
 	<span class="k">next</span>
 	aChecks + [<span class="s">"the counts add up"</span>,nSum,<span class="n">1005</span>]
 	aChecks + [<span class="s">"the total label"</span>,left(oTotal.<span class="f">getText</span>(),<span class="n">6</span>),<span class="s">"Total:"</span>]
-	aChecks + [<span class="s">"the statistics"</span>,left(oStats.<span class="f">getText</span>(<span class="k">NULL</span>),<span class="n">22</span>),<span class="s">"Rolls of a single die:"</span>]
+	aChecks + [<span class="s">"the statistics"</span>,left(oStats.<span class="f">getText</span>(),<span class="n">22</span>),<span class="s">"Rolls of a single die:"</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="eight-queens"><div class="pic"><img src="img/shots/app-EightQueens.png" alt="Eight Queens" loading="lazy"></div><div class="info"><h3>Eight Queens</h3><p>Eight queens: place 8 queens so that none attacks another. Click a square to put or remove a queen; "Solve" uses backtracking.</p><div class="run"><code>cd samples/UsingJava/applications/EightQueens  then  ring EightQueens.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Eight queens: place 8 queens so that none attacks another. Click a square to put or remove a queen; "Solve" uses backtracking.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
@@ -1475,19 +1475,19 @@ jMainLoop()
 <span class="k">func</span> <span class="f">selfTest</span>
 	aChecks = []
 	aQueens = list(C_SIZE)
-	aSquares[squareOf(<span class="n">1</span>,<span class="n">1</span>)].<span class="f">doClick</span>(<span class="k">NULL</span>)
-	aSquares[squareOf(<span class="n">2</span>,<span class="n">2</span>)].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aSquares[squareOf(<span class="n">1</span>,<span class="n">1</span>)].<span class="f">doClick</span>()
+	aSquares[squareOf(<span class="n">2</span>,<span class="n">2</span>)].<span class="f">doClick</span>()
 	aChecks + [<span class="s">"two queens on a diagonal attack"</span>,conflicts()[<span class="n">1</span>] + conflicts()[<span class="n">2</span>],<span class="n">2</span>]
 	aChecks + [<span class="s">"the square shows a queen"</span>,aSquares[squareOf(<span class="n">1</span>,<span class="n">1</span>)].<span class="f">getText</span>(),<span class="s">"Q"</span>]
 	aChecks + [<span class="s">"and the conflict is in red"</span>,aSquares[squareOf(<span class="n">1</span>,<span class="n">1</span>)].<span class="f">getForeground</span>().<span class="f">getRed</span>(),<span class="n">255</span>]
-	aSquares[squareOf(<span class="n">2</span>,<span class="n">2</span>)].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aSquares[squareOf(<span class="n">2</span>,<span class="n">2</span>)].<span class="f">doClick</span>()
 	aChecks + [<span class="s">"clicking again removes it"</span>,aQueens[<span class="n">2</span>],<span class="n">0</span>]
 	aChecks + [<span class="s">"no conflict now"</span>,left(trim(oInfo.<span class="f">getText</span>()),<span class="n">9</span>),<span class="s">"Queens: 1"</span>]
-	oSolve.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oSolve.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"solved"</span>,trim(oInfo.<span class="f">getText</span>()),<span class="s">"Solved!"</span>]
 	aChecks + [<span class="s">"the first solution starts at row 1"</span>,aQueens[<span class="n">1</span>],<span class="n">1</span>]
 	aChecks + [<span class="s">"there are 92 solutions"</span>,countSolutions(<span class="n">1</span>,list(C_SIZE)),<span class="n">92</span>]
-	oClear.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oClear.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"clear"</span>,aQueens[<span class="n">1</span>],<span class="n">0</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="epoch-time"><div class="pic"><img src="img/shots/app-EpochTime.png" alt="Epoch Time" loading="lazy"></div><div class="info"><h3>Epoch Time</h3><p>Epoch (Unix) time converter: both directions, UTC and local time. The dates come from java.time.</p><div class="run"><code>cd samples/UsingJava/applications/EpochTime  then  ring EpochTime.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Epoch (Unix) time converter: both directions, UTC and local time. The dates come from java.time.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
@@ -1561,7 +1561,7 @@ jMainLoop()
 
 <span class="k">func</span> <span class="f">epochToDate</span>
 	oMessage.<span class="f">setText</span>(<span class="s">" "</span>)
-	cEpoch = trim(oEpoch.<span class="f">getText</span>(<span class="k">NULL</span>))
+	cEpoch = trim(oEpoch.<span class="f">getText</span>())
 	<span class="k">if</span> cEpoch = <span class="s">""</span> <span class="k">or</span> <span class="k">not</span> isdigit(substr(cEpoch,<span class="s">"-"</span>,<span class="s">""</span>)[<span class="n">1</span>])
 		oMessage.<span class="f">setText</span>(<span class="s">"Invalid epoch value"</span>)
 		<span class="k">return</span>
@@ -1577,7 +1577,7 @@ jMainLoop()
 <span class="k">func</span> <span class="f">dateToEpoch</span>
 	oMessage.<span class="f">setText</span>(<span class="s">" "</span>)
 	<span class="k">try</span>
-		nEpoch = epochOf(trim(oUtc.<span class="f">getText</span>(<span class="k">NULL</span>)))
+		nEpoch = epochOf(trim(oUtc.<span class="f">getText</span>()))
 		oEpoch.<span class="f">setText</span>(<span class="s">""</span> + floor(nEpoch))
 		epochToDate()
 	<span class="k">catch</span>
@@ -1592,24 +1592,24 @@ jMainLoop()
 <span class="k">func</span> <span class="f">selfTest</span>
 	aChecks = []
 	oEpoch.<span class="f">setText</span>(<span class="s">"0"</span>)
-	oToDate.<span class="f">doClick</span>(<span class="k">NULL</span>)
-	aChecks + [<span class="s">"the epoch 0"</span>,oUtc.<span class="f">getText</span>(<span class="k">NULL</span>),<span class="s">"1970-01-01 00:00:00"</span>]
-	aChecks + [<span class="s">"its local text has the format"</span>,len(oLocal.<span class="f">getText</span>(<span class="k">NULL</span>)),<span class="n">19</span>]
+	oToDate.<span class="f">doClick</span>()
+	aChecks + [<span class="s">"the epoch 0"</span>,oUtc.<span class="f">getText</span>(),<span class="s">"1970-01-01 00:00:00"</span>]
+	aChecks + [<span class="s">"its local text has the format"</span>,len(oLocal.<span class="f">getText</span>()),<span class="n">19</span>]
 	oEpoch.<span class="f">setText</span>(<span class="s">"1700000000"</span>)
-	oToDate.<span class="f">doClick</span>(<span class="k">NULL</span>)
-	aChecks + [<span class="s">"1.7 billion"</span>,oUtc.<span class="f">getText</span>(<span class="k">NULL</span>),<span class="s">"2023-11-14 22:13:20"</span>]
+	oToDate.<span class="f">doClick</span>()
+	aChecks + [<span class="s">"1.7 billion"</span>,oUtc.<span class="f">getText</span>(),<span class="s">"2023-11-14 22:13:20"</span>]
 	oEpoch.<span class="f">setText</span>(<span class="s">""</span>)
 	oUtc.<span class="f">setText</span>(<span class="s">"2000-01-01 00:00:00"</span>)
-	oToEpoch.<span class="f">doClick</span>(<span class="k">NULL</span>)
-	aChecks + [<span class="s">"the year 2000"</span>,oEpoch.<span class="f">getText</span>(<span class="k">NULL</span>),<span class="s">"946684800"</span>]
+	oToEpoch.<span class="f">doClick</span>()
+	aChecks + [<span class="s">"the year 2000"</span>,oEpoch.<span class="f">getText</span>(),<span class="s">"946684800"</span>]
 	oUtc.<span class="f">setText</span>(<span class="s">"yesterday"</span>)
-	oToEpoch.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oToEpoch.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"a bad date"</span>,left(oMessage.<span class="f">getText</span>(),<span class="n">12</span>),<span class="s">"Invalid date"</span>]
 	oEpoch.<span class="f">setText</span>(<span class="s">"abc"</span>)
-	oToDate.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oToDate.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"a bad epoch"</span>,oMessage.<span class="f">getText</span>(),<span class="s">"Invalid epoch value"</span>]
-	oNow.<span class="f">doClick</span>(<span class="k">NULL</span>)
-	aChecks + [<span class="s">"now is after 2023"</span>,number(oEpoch.<span class="f">getText</span>(<span class="k">NULL</span>)) &gt; <span class="n">1700000000</span>,<span class="k">true</span>]
+	oNow.<span class="f">doClick</span>()
+	aChecks + [<span class="s">"now is after 2023"</span>,number(oEpoch.<span class="f">getText</span>()) &gt; <span class="n">1700000000</span>,<span class="k">true</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="expense-tracker"><div class="pic"><img src="img/shots/app-ExpenseTracker.png" alt="Expense Tracker" loading="lazy"></div><div class="info"><h3>Expense Tracker</h3><p>An expense tracker: JavaDatabase keeps the rows, a JTable lists them and a JCanvas draws the total of each category.</p><div class="run"><code>cd samples/UsingJava/applications/ExpenseTracker  then  ring ExpenseTracker.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># An expense tracker: JavaDatabase keeps the rows, a JTable lists them and a JCanvas draws the total of each category.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
@@ -1699,11 +1699,11 @@ oDb.<span class="f">close</span>()
 	oCanvas.<span class="f">update</span>()
 
 <span class="k">func</span> <span class="f">onAdd</span> aArgs
-	cAmount = trim(oAmount.<span class="f">getText</span>(<span class="k">NULL</span>))
+	cAmount = trim(oAmount.<span class="f">getText</span>())
 	<span class="k">if</span> cAmount = <span class="s">""</span> <span class="k">or</span> <span class="k">not</span> isnumber(<span class="n">0</span> + cAmount)
 		<span class="k">return</span>
 	<span class="k">ok</span>
-	oDb.<span class="f">insert</span>(<span class="s">"Expenses"</span>,[[<span class="s">"Spent"</span>,oDay.<span class="f">getText</span>(<span class="k">NULL</span>)],[<span class="s">"Category"</span>,oCategory.<span class="f">getSelectedItem</span>()],[<span class="s">"Amount"</span>,<span class="n">0</span> + cAmount],[<span class="s">"Note"</span>,oNote.<span class="f">getText</span>(<span class="k">NULL</span>)]])
+	oDb.<span class="f">insert</span>(<span class="s">"Expenses"</span>,[[<span class="s">"Spent"</span>,oDay.<span class="f">getText</span>()],[<span class="s">"Category"</span>,oCategory.<span class="f">getSelectedItem</span>()],[<span class="s">"Amount"</span>,<span class="n">0</span> + cAmount],[<span class="s">"Note"</span>,oNote.<span class="f">getText</span>()]])
 	oAmount.<span class="f">setText</span>(<span class="s">""</span>)
 	oNote.<span class="f">setText</span>(<span class="s">""</span>)
 	refresh()
@@ -1720,11 +1720,11 @@ oDb.<span class="f">close</span>()
 	aChecks = []
 	aChecks + [<span class="s">"the expenses at the start"</span>,oModel.<span class="f">getRowCount</span>(),<span class="n">5</span>]
 	oAmount.<span class="f">setText</span>(<span class="s">"12.5"</span>)
-	oAdd.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oAdd.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"Add"</span>,oModel.<span class="f">getRowCount</span>(),<span class="n">6</span>]
 	aChecks + [<span class="s">"the total"</span>,oDb.<span class="f">sum</span>(<span class="s">"Expenses"</span>,<span class="s">"Amount"</span>,[]),<span class="n">101.75</span>]
 	oTable.<span class="f">setRowSelectionInterval</span>(<span class="n">0</span>,<span class="n">0</span>)
-	oDelete.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oDelete.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"Delete"</span>,oModel.<span class="f">getRowCount</span>(),<span class="n">5</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="fifteen-puzzle"><div class="pic"><img src="img/shots/app-FifteenPuzzle.png" alt="Fifteen Puzzle" loading="lazy"></div><div class="info"><h3>Fifteen Puzzle</h3><p>Fifteen puzzle: slide the tiles into order. A tile next to the empty cell moves when you click it.</p><div class="run"><code>cd samples/UsingJava/applications/FifteenPuzzle  then  ring FifteenPuzzle.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Fifteen puzzle: slide the tiles into order. A tile next to the empty cell moves when you click it.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
@@ -1847,13 +1847,13 @@ jMainLoop()
 	<span class="k">next</span>
 	nMoves = <span class="n">0</span>
 	aChecks + [<span class="s">"the ordered board is solved"</span>,isSolved(),<span class="k">true</span>]
-	aCells[<span class="n">15</span>].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aCells[<span class="n">15</span>].<span class="f">doClick</span>()
 	aChecks + [<span class="s">"a tile moves into the empty cell"</span>,aTiles[<span class="n">16</span>],<span class="n">15</span>]
 	aChecks + [<span class="s">"and counts as a move"</span>,nMoves,<span class="n">1</span>]
-	aCells[<span class="n">1</span>].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aCells[<span class="n">1</span>].<span class="f">doClick</span>()
 	aChecks + [<span class="s">"a far tile does not move"</span>,nMoves,<span class="n">1</span>]
 	aChecks + [<span class="s">"the board is no longer solved"</span>,isSolved(),<span class="k">false</span>]
-	aCells[<span class="n">16</span>].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aCells[<span class="n">16</span>].<span class="f">doClick</span>()
 	aChecks + [<span class="s">"moving back solves it"</span>,oMoves.<span class="f">getText</span>(),<span class="s">"Solved in 2 moves!"</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="file-explorer"><div class="pic"><img src="img/shots/app-FileExplorer.png" alt="File Explorer" loading="lazy"></div><div class="info"><h3>File Explorer</h3><p>File explorer: a tree of folders on the left, the files of the selected folder in a table on the right.</p><div class="run"><code>cd samples/UsingJava/applications/FileExplorer  then  ring FileExplorer.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># File explorer: a tree of folders on the left, the files of the selected folder in a table on the right.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
@@ -1897,7 +1897,7 @@ jMainLoop()
 
 <span class="k">func</span> <span class="f">add_folders</span> oNode,cPath
 	oDir = <span class="k">new</span> <span class="t">File</span>(cPath)
-	aFiles = jToList(oDir.<span class="f">listFiles</span>(<span class="k">NULL</span>))
+	aFiles = jToList(oDir.<span class="f">listFiles</span>())
 	<span class="k">if</span> isnull(aFiles) <span class="k">or</span> len(aFiles) = <span class="n">0</span>
 		<span class="k">return</span>
 	<span class="k">ok</span>
@@ -1928,7 +1928,7 @@ jMainLoop()
 	<span class="k">ok</span>
 	oDir = (<span class="k">new</span> <span class="t">File</span>).@<span class="k">New</span>([<span class="t">oPaths</span>.@<span class="k">get</span>(oNode)])
 	oModel.<span class="f">setRowCount</span>(<span class="n">0</span>)
-	aFiles = jToList(oDir.<span class="f">listFiles</span>(<span class="k">NULL</span>))
+	aFiles = jToList(oDir.<span class="f">listFiles</span>())
 	nCount = <span class="n">0</span>
 	<span class="k">if</span> <span class="k">not</span> isnull(aFiles)
 		<span class="k">for</span> oFile <span class="k">in</span> aFiles
@@ -1976,7 +1976,7 @@ oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
 oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
 oCanvas.<span class="f">component</span>().<span class="f">setFocusable</span>(<span class="k">true</span>)
 oCanvas.<span class="f">component</span>().<span class="f">addKeyListener</span>(<span class="s">"onKey"</span>)
-oCanvas.<span class="f">component</span>().<span class="f">requestFocus</span>(<span class="k">NULL</span>)
+oCanvas.<span class="f">component</span>().<span class="f">requestFocus</span>()
 newGame()
 jAutoClose()
 jMainLoop()
@@ -2311,7 +2311,7 @@ oTimer.<span class="f">stop</span>()
 		<span class="k">next</span>
 	<span class="k">next</span>
 	g.<span class="f">dispose</span>()
-	oLabel.<span class="f">repaint</span>(<span class="k">NULL</span>)
+	oLabel.<span class="f">repaint</span>()
 	oInfo.<span class="f">setText</span>(<span class="s">"Generation "</span> + nGeneration)
 
 <span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
@@ -2537,7 +2537,7 @@ jMainLoop()
 
 <span class="k">func</span> <span class="f">show</span>
 	oPicture.<span class="f">setIcon</span>(<span class="k">new</span> <span class="t">ImageIcon</span>(oImage))
-	oStatus.<span class="f">setText</span>(<span class="s">" "</span> + oImage.<span class="f">getWidth</span>(<span class="k">NULL</span>) + <span class="s">" x "</span> + oImage.<span class="f">getHeight</span>(<span class="k">NULL</span>))
+	oStatus.<span class="f">setText</span>(<span class="s">" "</span> + oImage.<span class="f">getWidth</span>() + <span class="s">" x "</span> + oImage.<span class="f">getHeight</span>())
 
 <span class="k">func</span> <span class="f">onGray</span> aArgs
 	oOp = (<span class="k">new</span> <span class="t">ColorConvertOp</span>).@<span class="k">New</span>([<span class="t">jStatic</span>(<span class="s">"java.awt.color.ColorSpace"</span>,<span class="s">"getInstance"</span>,[<span class="n">1003</span>]),<span class="k">NULL</span>])
@@ -2550,8 +2550,8 @@ jMainLoop()
 	show()
 
 <span class="k">func</span> <span class="f">onFlip</span> aArgs
-	nWidth = oImage.<span class="f">getWidth</span>(<span class="k">NULL</span>)
-	nHeight = oImage.<span class="f">getHeight</span>(<span class="k">NULL</span>)
+	nWidth = oImage.<span class="f">getWidth</span>()
+	nHeight = oImage.<span class="f">getHeight</span>()
 	oNew = (<span class="k">new</span> <span class="t">BufferedImage</span>).@<span class="k">New</span>([<span class="t">nWidth</span>,nHeight,<span class="n">1</span>])
 	oG = oNew.<span class="f">createGraphics</span>()
 	oG.<span class="f">drawImage</span>([oImage,nWidth,<span class="n">0</span>,-nWidth,nHeight,<span class="k">NULL</span>])
@@ -2560,8 +2560,8 @@ jMainLoop()
 	show()
 
 <span class="k">func</span> <span class="f">onHalf</span> aArgs
-	nWidth = floor(oImage.<span class="f">getWidth</span>(<span class="k">NULL</span>) / <span class="n">2</span>)
-	nHeight = floor(oImage.<span class="f">getHeight</span>(<span class="k">NULL</span>) / <span class="n">2</span>)
+	nWidth = floor(oImage.<span class="f">getWidth</span>() / <span class="n">2</span>)
+	nHeight = floor(oImage.<span class="f">getHeight</span>() / <span class="n">2</span>)
 	oNew = (<span class="k">new</span> <span class="t">BufferedImage</span>).@<span class="k">New</span>([<span class="t">nWidth</span>,nHeight,<span class="n">1</span>])
 	oG = oNew.<span class="f">createGraphics</span>()
 	oG.<span class="f">setRenderingHint</span>(jGetStatic(<span class="s">"java.awt.RenderingHints"</span>,<span class="s">"KEY_INTERPOLATION"</span>),jGetStatic(<span class="s">"java.awt.RenderingHints"</span>,<span class="s">"VALUE_INTERPOLATION_BILINEAR"</span>))
@@ -2587,8 +2587,8 @@ jMainLoop()
 
 <span class="c"># a copy of any image as an RGB image</span>
 <span class="k">func</span> <span class="f">copyOf</span> oSource
-	nWidth = oSource.<span class="f">getWidth</span>(<span class="k">NULL</span>)
-	nHeight = oSource.<span class="f">getHeight</span>(<span class="k">NULL</span>)
+	nWidth = oSource.<span class="f">getWidth</span>()
+	nHeight = oSource.<span class="f">getHeight</span>()
 	oNew = (<span class="k">new</span> <span class="t">BufferedImage</span>).@<span class="k">New</span>([<span class="t">nWidth</span>,nHeight,<span class="n">1</span>])
 	oG = oNew.<span class="f">createGraphics</span>()
 	oG.<span class="f">drawImage</span>([oSource,<span class="n">0</span>,<span class="n">0</span>,<span class="k">NULL</span>])
@@ -2599,16 +2599,16 @@ jMainLoop()
 <span class="k">func</span> <span class="f">selfTest</span>
 	aChecks = []
 	aChecks + [<span class="s">"the first pixel"</span>,oImage.<span class="f">getRGB</span>([<span class="n">0</span>,<span class="n">0</span>]) &amp; <span class="n">16777215</span>,<span class="n">16711680</span>]
-	oInvert.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oInvert.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"Invert"</span>,oImage.<span class="f">getRGB</span>([<span class="n">0</span>,<span class="n">0</span>]) &amp; <span class="n">16777215</span>,<span class="n">65535</span>]
-	oReset.<span class="f">doClick</span>(<span class="k">NULL</span>)
-	oFlip.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oReset.<span class="f">doClick</span>()
+	oFlip.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"Flip"</span>,oImage.<span class="f">getRGB</span>([<span class="n">239</span>,<span class="n">0</span>]) &amp; <span class="n">16777215</span>,<span class="n">16711680</span>]
-	oReset.<span class="f">doClick</span>(<span class="k">NULL</span>)
-	oHalf.<span class="f">doClick</span>(<span class="k">NULL</span>)
-	aChecks + [<span class="s">"Half the size"</span>,oImage.<span class="f">getWidth</span>(<span class="k">NULL</span>),<span class="n">120</span>]
-	oReset.<span class="f">doClick</span>(<span class="k">NULL</span>)
-	oGray.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oReset.<span class="f">doClick</span>()
+	oHalf.<span class="f">doClick</span>()
+	aChecks + [<span class="s">"Half the size"</span>,oImage.<span class="f">getWidth</span>(),<span class="n">120</span>]
+	oReset.<span class="f">doClick</span>()
+	oGray.<span class="f">doClick</span>()
 	nPixel = oImage.<span class="f">getRGB</span>([<span class="n">0</span>,<span class="n">0</span>]) &amp; <span class="n">16777215</span>
 	aChecks + [<span class="s">"Grey has equal channels"</span>,floor(nPixel / <span class="n">65536</span>) = floor(nPixel / <span class="n">256</span>) % <span class="n">256</span>,<span class="n">1</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="julian-day"><div class="pic"><img src="img/shots/app-JulianDay.png" alt="Julian Day" loading="lazy"></div><div class="info"><h3>Julian Day</h3><p>Julian day converter: dates and Julian day numbers in both directions.</p><div class="run"><code>cd samples/UsingJava/applications/JulianDay  then  ring JulianDay.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Julian day converter: dates and Julian day numbers in both directions.</span>
@@ -2696,7 +2696,7 @@ jMainLoop()
 	oInfo.<span class="f">setText</span>(<span class="s">"&lt;html&gt;&amp;nbsp;"</span> + oDate.<span class="f">getDayOfWeek</span>().<span class="f">toString</span>() + <span class="s">"&lt;br&gt;&amp;nbsp;Modified Julian day: "</span> + (nJulian - <span class="n">2400001</span>) + <span class="s">"&lt;br&gt;&amp;nbsp;Day of the year: "</span> + oDate.<span class="f">getDayOfYear</span>() + <span class="s">"&lt;/html&gt;"</span>)
 
 <span class="k">func</span> <span class="f">fromJulian</span>
-	nJulian = floor(number(oJulian.<span class="f">getText</span>(<span class="k">NULL</span>)))
+	nJulian = floor(number(oJulian.<span class="f">getText</span>()))
 	aDate = calendarDate(nJulian)
 	oYear.<span class="f">setValue</span>(aDate[<span class="n">1</span>])
 	oMonth.<span class="f">setValue</span>(aDate[<span class="n">2</span>])
@@ -2711,11 +2711,11 @@ jMainLoop()
 	oMonth.<span class="f">setValue</span>(<span class="n">2</span>)
 	oDay.<span class="f">setValue</span>(<span class="n">29</span>)
 	fromDate()
-	aChecks + [<span class="s">"the text field follows the date"</span>,oJulian.<span class="f">getText</span>(<span class="k">NULL</span>),<span class="s">"2460370"</span>]
+	aChecks + [<span class="s">"the text field follows the date"</span>,oJulian.<span class="f">getText</span>(),<span class="s">"2460370"</span>]
 	aChecks + [<span class="s">"the weekday"</span>,substr(oInfo.<span class="f">getText</span>(),<span class="s">"THURSDAY"</span>) &gt; <span class="n">0</span>,<span class="k">true</span>]
 	aChecks + [<span class="s">"day of the year"</span>,substr(oInfo.<span class="f">getText</span>(),<span class="s">"Day of the year: 60"</span>) &gt; <span class="n">0</span>,<span class="k">true</span>]
 	oJulian.<span class="f">setText</span>(<span class="s">"2451545"</span>)
-	oToDate.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oToDate.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"to date: year"</span>,floor(<span class="n">0</span> + oYear.<span class="f">getValue</span>()),<span class="n">2000</span>]
 	aChecks + [<span class="s">"to date: month"</span>,floor(<span class="n">0</span> + oMonth.<span class="f">getValue</span>()),<span class="n">1</span>]
 	aChecks + [<span class="s">"to date: day"</span>,floor(<span class="n">0</span> + oDay.<span class="f">getValue</span>()),<span class="n">1</span>]
@@ -2820,12 +2820,12 @@ jMainLoop()
 	aChecks = []
 	aLights = list(C_SIZE * C_SIZE)
 	nPresses = <span class="n">0</span>
-	aCells[<span class="n">13</span>].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aCells[<span class="n">13</span>].<span class="f">doClick</span>()
 	aChecks + [<span class="s">"a press in the middle turns on five lights"</span>,lightsOn(),<span class="n">5</span>]
-	aCells[<span class="n">13</span>].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aCells[<span class="n">13</span>].<span class="f">doClick</span>()
 	aChecks + [<span class="s">"the same press turns them off"</span>,lightsOn(),<span class="n">0</span>]
 	aChecks + [<span class="s">"the message"</span>,left(oInfo.<span class="f">getText</span>(),<span class="n">23</span>),<span class="s">"All lights are off - yo"</span>]
-	aCells[<span class="n">1</span>].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aCells[<span class="n">1</span>].<span class="f">doClick</span>()
 	aChecks + [<span class="s">"a corner turns on three lights"</span>,lightsOn(),<span class="n">3</span>]
 	aChecks + [<span class="s">"a lit cell is gold"</span>,aCells[<span class="n">1</span>].<span class="f">getBackground</span>().<span class="f">getRed</span>(),<span class="n">255</span>]
 	aChecks + [<span class="s">"an unlit cell is gray"</span>,aCells[<span class="n">25</span>].<span class="f">getBackground</span>().<span class="f">getRed</span>(),<span class="n">90</span>]
@@ -2900,9 +2900,9 @@ jMainLoop()
 	calculate()
 
 <span class="k">func</span> <span class="f">calculate</span>
-	nAmount = number(oAmount.<span class="f">getText</span>(<span class="k">NULL</span>))
-	nRate = number(oRate.<span class="f">getText</span>(<span class="k">NULL</span>))
-	nYears = number(oYears.<span class="f">getText</span>(<span class="k">NULL</span>))
+	nAmount = number(oAmount.<span class="f">getText</span>())
+	nRate = number(oRate.<span class="f">getText</span>())
+	nYears = number(oYears.<span class="f">getText</span>())
 	oModel.<span class="f">setRowCount</span>(<span class="n">0</span>)
 	<span class="k">if</span> nAmount &lt;= <span class="n">0</span> <span class="k">or</span> nYears &lt;= <span class="n">0</span> <span class="k">or</span> nRate &lt; <span class="n">0</span>
 		oPayment.<span class="f">setText</span>(<span class="s">"Check the input"</span>)
@@ -2937,10 +2937,10 @@ jMainLoop()
 	oRate.<span class="f">setText</span>(<span class="s">"0"</span>)
 	oAmount.<span class="f">setText</span>(<span class="s">"1200"</span>)
 	oYears.<span class="f">setText</span>(<span class="s">"1"</span>)
-	oCalc.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oCalc.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"no interest"</span>,oPayment.<span class="f">getText</span>(),<span class="s">"Monthly payment: 100.00"</span>]
 	oYears.<span class="f">setText</span>(<span class="s">"0"</span>)
-	oCalc.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oCalc.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"bad input"</span>,oPayment.<span class="f">getText</span>(),<span class="s">"Check the input"</span>]
 	aChecks + [<span class="s">"and no rows"</span>,oModel.<span class="f">getRowCount</span>(),<span class="n">0</span>]
 	aChecks + [<span class="s">"money rounds"</span>,money(<span class="n">2.005</span> + <span class="n">0.001</span>),<span class="s">"2.01"</span>]
@@ -3009,7 +3009,7 @@ jMainLoop()
 	<span class="k">if</span> oLevel.<span class="f">getSelectedIndex</span>() &gt; <span class="n">0</span>
 		oQuery = oQuery.<span class="f">filter</span>(<span class="s">"x[2] = '"</span> + oLevel.<span class="f">getSelectedItem</span>() + <span class="s">"'"</span>)
 	<span class="k">ok</span>
-	cText = trim(oSearch.<span class="f">getText</span>(<span class="k">NULL</span>))
+	cText = trim(oSearch.<span class="f">getText</span>())
 	<span class="k">if</span> cText != <span class="s">""</span>
 		oQuery = oQuery.<span class="f">filter</span>(<span class="s">"substr(x[4],'"</span> + cText + <span class="s">"') &gt; 0"</span>)
 	<span class="k">ok</span>
@@ -3088,7 +3088,7 @@ jMainLoop()
 <span class="c"># the SHA-256 hash of a text, in hexadecimal</span>
 <span class="k">func</span> <span class="f">hashOf</span> cPassword
 	oDigest = jStatic(<span class="s">"java.security.MessageDigest"</span>,<span class="s">"getInstance"</span>,[<span class="s">"SHA-256"</span>])
-	oBytes = oDigest.<span class="f">digest</span>(cPassword)
+	oBytes = oDigest.@digest(cPassword)
 	cHex = <span class="s">""</span>
 	<span class="k">for</span> nPos = <span class="n">1</span> <span class="k">to</span> len(oBytes)          <span class="c"># a byte[] arrives as a Ring text of raw bytes</span>
 		nByte = ascii(oBytes[nPos])
@@ -3125,12 +3125,12 @@ jMainLoop()
 	<span class="k">ok</span>
 
 <span class="k">func</span> <span class="f">passwordText</span>
-	<span class="k">return</span> oPassword.<span class="f">getText</span>(<span class="k">NULL</span>)
+	<span class="k">return</span> oPassword.<span class="f">getText</span>()
 
 <span class="c"># true when the fields are filled; an empty field gets a red border</span>
 <span class="k">func</span> <span class="f">validate</span>
 	lValid = <span class="k">true</span>
-	<span class="k">for</span> aField <span class="k">in</span> [[oUser,trim(oUser.<span class="f">getText</span>(<span class="k">NULL</span>))],[oPassword,passwordText()]]
+	<span class="k">for</span> aField <span class="k">in</span> [[oUser,trim(oUser.<span class="f">getText</span>())],[oPassword,passwordText()]]
 		<span class="k">if</span> aField[<span class="n">2</span>] = <span class="s">""</span>
 			aField[<span class="n">1</span>].<span class="f">setBorder</span>(jStatic(<span class="s">"javax.swing.BorderFactory"</span>,<span class="s">"createLineBorder"</span>,[jColor(<span class="n">220</span>,<span class="n">0</span>,<span class="n">0</span>)]))
 			lValid = <span class="k">false</span>
@@ -3150,9 +3150,9 @@ jMainLoop()
 		<span class="k">return</span>
 	<span class="k">ok</span>
 	nAttempts++
-	<span class="k">if</span> checkLogin(oUser.<span class="f">getText</span>(<span class="k">NULL</span>),passwordText())
+	<span class="k">if</span> checkLogin(oUser.<span class="f">getText</span>(),passwordText())
 		oMessage.<span class="f">setForeground</span>(jColor(<span class="n">0</span>,<span class="n">100</span>,<span class="n">0</span>))
-		oMessage.<span class="f">setText</span>(<span class="s">"Welcome, "</span> + oUser.<span class="f">getText</span>(<span class="k">NULL</span>) + <span class="s">"!"</span>)
+		oMessage.<span class="f">setText</span>(<span class="s">"Welcome, "</span> + oUser.<span class="f">getText</span>() + <span class="s">"!"</span>)
 		nAttempts = <span class="n">0</span>
 	<span class="k">else</span>
 		oMessage.<span class="f">setForeground</span>(jColor(<span class="n">178</span>,<span class="n">34</span>,<span class="n">34</span>))
@@ -3165,9 +3165,9 @@ jMainLoop()
 
 <span class="k">func</span> <span class="f">onRegister</span> aArgs
 	<span class="k">if</span> validate()
-		<span class="k">if</span> register(oUser.<span class="f">getText</span>(<span class="k">NULL</span>),passwordText())
+		<span class="k">if</span> register(oUser.<span class="f">getText</span>(),passwordText())
 			oMessage.<span class="f">setForeground</span>(jColor(<span class="n">0</span>,<span class="n">100</span>,<span class="n">0</span>))
-			oMessage.<span class="f">setText</span>(<span class="s">"User "</span> + oUser.<span class="f">getText</span>(<span class="k">NULL</span>) + <span class="s">" created"</span>)
+			oMessage.<span class="f">setText</span>(<span class="s">"User "</span> + oUser.<span class="f">getText</span>() + <span class="s">" created"</span>)
 		<span class="k">else</span>
 			oMessage.<span class="f">setForeground</span>(jColor(<span class="n">178</span>,<span class="n">34</span>,<span class="n">34</span>))
 			oMessage.<span class="f">setText</span>(<span class="s">"That user name is taken"</span>)
@@ -3180,23 +3180,23 @@ jMainLoop()
 	aChecks + [<span class="s">"the SHA-256 of abc"</span>,hashOf(<span class="s">"abc"</span>),<span class="s">"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"</span>]
 	aChecks + [<span class="s">"the admin exists"</span>,checkLogin(<span class="s">"ADMIN"</span>,<span class="s">"secret"</span>),<span class="k">true</span>]
 	aChecks + [<span class="s">"a wrong password"</span>,checkLogin(<span class="s">"admin"</span>,<span class="s">"nope"</span>),<span class="k">false</span>]
-	oSignIn.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oSignIn.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"empty fields"</span>,oMessage.<span class="f">getText</span>(),<span class="s">"Please fill in both fields"</span>]
 	oUser.<span class="f">setText</span>(<span class="s">"admin"</span>)
 	oPassword.<span class="f">setText</span>(<span class="s">"secret"</span>)
-	oSignIn.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oSignIn.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"a good login"</span>,oMessage.<span class="f">getText</span>(),<span class="s">"Welcome, admin!"</span>]
 	oPassword.<span class="f">setText</span>(<span class="s">"bad"</span>)
-	oSignIn.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oSignIn.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"a bad login"</span>,left(oMessage.<span class="f">getText</span>(),<span class="n">5</span>),<span class="s">"Wrong"</span>]
-	oSignIn.<span class="f">doClick</span>(<span class="k">NULL</span>)
-	oSignIn.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oSignIn.<span class="f">doClick</span>()
+	oSignIn.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"three attempts lock it"</span>,oSignIn.<span class="f">isEnabled</span>(),<span class="k">false</span>]
 	oUser.<span class="f">setText</span>(<span class="s">"Ann"</span>)
 	oPassword.<span class="f">setText</span>(<span class="s">"pw"</span>)
-	oRegister.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oRegister.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"register"</span>,oMessage.<span class="f">getText</span>(),<span class="s">"User Ann created"</span>]
-	oRegister.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oRegister.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"a name that is taken"</span>,oMessage.<span class="f">getText</span>(),<span class="s">"That user name is taken"</span>]
 	aChecks + [<span class="s">"the new user can sign in"</span>,checkLogin(<span class="s">"ann"</span>,<span class="s">"pw"</span>),<span class="k">true</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="memory-game"><div class="pic"><img src="img/shots/app-MemoryGame.png" alt="Memory Game" loading="lazy"></div><div class="info"><h3>Memory Game</h3><p>A memory game: find the pairs. A Swing timer turns two different cards back.</p><div class="run"><code>cd samples/UsingJava/applications/MemoryGame  then  ring MemoryGame.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A memory game: find the pairs. A Swing timer turns two different cards back.</span>
@@ -3313,10 +3313,10 @@ jMainLoop()
 			nB = n
 		<span class="k">ok</span>
 	<span class="k">next</span>
-	aButtons[<span class="n">1</span>].<span class="f">doClick</span>(<span class="k">NULL</span>)
-	aButtons[nB].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aButtons[<span class="n">1</span>].<span class="f">doClick</span>()
+	aButtons[nB].<span class="f">doClick</span>()
 	aChecks + [<span class="s">"a pair found"</span>,nFound,<span class="n">1</span>]
-	oNew.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oNew.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"New game"</span>,nFound,<span class="n">0</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="minesweeper"><div class="pic"><img src="img/shots/app-Minesweeper.png" alt="Minesweeper" loading="lazy"></div><div class="info"><h3>Minesweeper</h3><p>Minesweeper: a 9 x 9 grid of buttons, 10 mines. Click a cell to open it (an empty cell opens its neighbours); the "Flag" box marks a mine instead of opening.</p><div class="run"><code>cd samples/UsingJava/applications/Minesweeper  then  ring Minesweeper.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Minesweeper: a 9 x 9 grid of buttons, 10 mines. Click a cell to open it (an empty cell opens its neighbours); the "Flag" box marks a mine instead of opening.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
@@ -3458,21 +3458,21 @@ jMainLoop()
 <span class="k">func</span> <span class="f">selfTest</span>
 	aChecks = []
 	nSafe = find(aMine,<span class="n">0</span>)
-	aButtons[nSafe].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aButtons[nSafe].<span class="f">doClick</span>()
 	aChecks + [<span class="s">"a safe cell opens"</span>,nOpened &gt; <span class="n">0</span>,<span class="n">1</span>]
 	nMineAt = find(aMine,<span class="n">1</span>)
 	oFlag.<span class="f">setSelected</span>(<span class="k">true</span>)
-	aButtons[nMineAt].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aButtons[nMineAt].<span class="f">doClick</span>()
 	aChecks + [<span class="s">"a flag"</span>,aFlag[nMineAt],<span class="n">1</span>]
 	oFlag.<span class="f">setSelected</span>(<span class="k">false</span>)
-	aButtons[nMineAt].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aButtons[nMineAt].<span class="f">doClick</span>()
 	aChecks + [<span class="s">"a flagged cell does not open"</span>,oStatus.<span class="f">getText</span>(),<span class="s">"Mines: 10"</span>]
 	oFlag.<span class="f">setSelected</span>(<span class="k">true</span>)
-	aButtons[nMineAt].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aButtons[nMineAt].<span class="f">doClick</span>()
 	oFlag.<span class="f">setSelected</span>(<span class="k">false</span>)
-	aButtons[nMineAt].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aButtons[nMineAt].<span class="f">doClick</span>()
 	aChecks + [<span class="s">"a mine ends the game"</span>,oStatus.<span class="f">getText</span>(),<span class="s">"Game over"</span>]
-	oNew.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oNew.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"New game"</span>,oStatus.<span class="f">getText</span>(),<span class="s">"Mines: 10"</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="notepad"><div class="pic"><img src="img/shots/app-Notepad.png" alt="Notepad" loading="lazy"></div><div class="info"><h3>Notepad</h3><p>Notepad: a menu, a text area, and the open/save dialogs (JFileChooser) with Java file I/O.</p><div class="run"><code>cd samples/UsingJava/applications/Notepad  then  ring Notepad.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Notepad: a menu, a text area, and the open/save dialogs (JFileChooser) with Java file I/O.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
@@ -3519,7 +3519,7 @@ jMainLoop()
 
 <span class="k">func</span> <span class="f">onEdit</span> aArgs
 	lChanged = <span class="k">true</span>
-	oStatus.<span class="f">setText</span>(<span class="s">" "</span> + len(oText.<span class="f">getText</span>(<span class="k">NULL</span>)) + <span class="s">" characters, "</span> + oText.<span class="f">getLineCount</span>() + <span class="s">" lines"</span>)
+	oStatus.<span class="f">setText</span>(<span class="s">" "</span> + len(oText.<span class="f">getText</span>()) + <span class="s">" characters, "</span> + oText.<span class="f">getLineCount</span>() + <span class="s">" lines"</span>)
 
 <span class="k">func</span> <span class="f">title</span>
 	cName = <span class="s">"untitled"</span>
@@ -3555,7 +3555,7 @@ jMainLoop()
 
 <span class="k">func</span> <span class="f">saveFile</span>
 	oPath = (<span class="k">new</span> <span class="t">File</span>).@<span class="k">New</span>([<span class="t">cFile</span>]).<span class="f">toPath</span>()
-	Files.<span class="f">write</span>([oPath,(<span class="k">new</span> <span class="t">String</span>(oText.<span class="f">getText</span>(<span class="k">NULL</span>))).<span class="f">getBytes</span>(StandardCharsets.UTF_8),jArray(<span class="s">"java.nio.file.OpenOption"</span>,[])])
+	Files.<span class="f">write</span>([oPath,(<span class="k">new</span> <span class="t">String</span>(oText.<span class="f">getText</span>())).@getBytes(StandardCharsets.UTF_8),jArray(<span class="s">"java.nio.file.OpenOption"</span>,[])])
 	lChanged = <span class="k">false</span>
 	oStatus.<span class="f">setText</span>(<span class="s">" Saved "</span> + cFile)
 
@@ -3578,7 +3578,7 @@ jMainLoop()
 	saveFile()
 	oText.<span class="f">setText</span>(<span class="s">""</span>)
 	openFile(cFile)
-	aChecks + [<span class="s">"save and open a file"</span>,oText.<span class="f">getText</span>(<span class="k">NULL</span>),<span class="s">"hello"</span>]
+	aChecks + [<span class="s">"save and open a file"</span>,oText.<span class="f">getText</span>(),<span class="s">"hello"</span>]
 	remove(cFile)
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="number-guess"><div class="pic"><img src="img/shots/app-NumberGuess.png" alt="Number Guess" loading="lazy"></div><div class="info"><h3>Number Guess</h3><p>Guess the number between 1 and 100: higher/lower hints and a list of the guesses.</p><div class="run"><code>cd samples/UsingJava/applications/NumberGuess  then  ring NumberGuess.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Guess the number between 1 and 100: higher/lower hints and a list of the guesses.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
@@ -3659,17 +3659,17 @@ jMainLoop()
 	nAttempts = <span class="n">0</span>
 	oHistory.<span class="f">clear</span>()
 	oGuess.<span class="f">setValue</span>(<span class="n">10</span>)
-	oGuessButton.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oGuessButton.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"too low"</span>,oHint.<span class="f">getText</span>(),<span class="s">"Try a number that is lower"</span>]
 	oGuess.<span class="f">setValue</span>(<span class="n">90</span>)
-	oGuessButton.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oGuessButton.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"too high"</span>,oHint.<span class="f">getText</span>(),<span class="s">"Try a number that is higher"</span>]
 	oGuess.<span class="f">setValue</span>(<span class="n">40</span>)
-	oGuessButton.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oGuessButton.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"correct"</span>,oHint.<span class="f">getText</span>(),<span class="s">"Yes! 40 in 3 attempts"</span>]
 	aChecks + [<span class="s">"three lines in the list"</span>,oHistory.<span class="f">getSize</span>(),<span class="n">3</span>]
 	aChecks + [<span class="s">"the best score"</span>,nBest,<span class="n">3</span>]
-	oNew.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oNew.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"new game"</span>,nAttempts,<span class="n">0</span>]
 	aChecks + [<span class="s">"the secret is in range"</span>,nSecret &gt;= <span class="n">1</span> <span class="k">and</span> nSecret &lt;= <span class="n">100</span>,<span class="k">true</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="paint-board"><div class="pic"><img src="img/shots/app-PaintBoard.png" alt="Paint Board" loading="lazy"></div><div class="info"><h3>Paint Board</h3><p>A paint program on JCanvas: a pen, lines, rectangles and ovals, colours, a brush size, an eraser, clear and save as a PNG file.</p><div class="run"><code>cd samples/UsingJava/applications/PaintBoard  then  ring PaintBoard.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A paint program on JCanvas: a pen, lines, rectangles and ovals, colours, a brush size, an eraser, clear and save as a PNG file.</span>
@@ -3778,9 +3778,9 @@ jMainLoop()
 	onRelease(<span class="n">60</span>,<span class="n">40</span>)
 	aChecks + [<span class="s">"the rectangle outline"</span>,oCanvas.<span class="f">pixel</span>(<span class="n">10</span>,<span class="n">20</span>),<span class="n">0</span>]
 	aChecks + [<span class="s">"the inside is empty"</span>,oCanvas.<span class="f">pixel</span>(<span class="n">30</span>,<span class="n">30</span>),<span class="n">16777215</span>]
-	aColourButtons[<span class="n">2</span>].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aColourButtons[<span class="n">2</span>].<span class="f">doClick</span>()
 	aChecks + [<span class="s">"a colour button"</span>,cColour,<span class="s">"red"</span>]
-	oClear.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oClear.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"Clear"</span>,oCanvas.<span class="f">pixel</span>(<span class="n">10</span>,<span class="n">20</span>),<span class="n">16777215</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="password-generator"><div class="pic"><img src="img/shots/app-PasswordGenerator.png" alt="Password Generator" loading="lazy"></div><div class="info"><h3>Password Generator</h3><p>A password generator: SecureRandom picks the characters, a slider the length, check boxes the kinds of characters.</p><div class="run"><code>cd samples/UsingJava/applications/PasswordGenerator  then  ring PasswordGenerator.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A password generator: SecureRandom picks the characters, a slider the length, check boxes the kinds of characters.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
@@ -3856,25 +3856,25 @@ jMainLoop()
 	<span class="k">ok</span>
 	cPassword = <span class="s">""</span>
 	<span class="k">for</span> nI = <span class="n">1</span> <span class="k">to</span> oLength.<span class="f">getValue</span>()
-		cPassword += cChars[<span class="n">1</span> + oRandom.<span class="f">nextInt</span>(len(cChars))]
+		cPassword += cChars[<span class="n">1</span> + oRandom.@nextInt(len(cChars))]
 	<span class="k">next</span>
 	oPassword.<span class="f">setText</span>(cPassword)
 
 <span class="k">func</span> <span class="f">onCopy</span> aArgs
 	oClipboard = jStatic(<span class="s">"java.awt.Toolkit"</span>,<span class="s">"getDefaultToolkit"</span>,[]).<span class="f">getSystemClipboard</span>()
-	oClipboard.<span class="f">setContents</span>(<span class="k">new</span> <span class="t">StringSelection</span>(oPassword.<span class="f">getText</span>(<span class="k">NULL</span>)),<span class="k">NULL</span>)
+	oClipboard.<span class="f">setContents</span>(<span class="k">new</span> <span class="t">StringSelection</span>(oPassword.<span class="f">getText</span>()),<span class="k">NULL</span>)
 
 <span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
 <span class="k">func</span> <span class="f">selfTest</span>
 	aChecks = []
-	aChecks + [<span class="s">"the length at the start"</span>,len(oPassword.<span class="f">getText</span>(<span class="k">NULL</span>)),<span class="n">16</span>]
+	aChecks + [<span class="s">"the length at the start"</span>,len(oPassword.<span class="f">getText</span>()),<span class="n">16</span>]
 	oLength.<span class="f">setValue</span>(<span class="n">8</span>)
 	onGenerate(<span class="k">NULL</span>)
-	aChecks + [<span class="s">"a shorter password"</span>,len(oPassword.<span class="f">getText</span>(<span class="k">NULL</span>)),<span class="n">8</span>]
+	aChecks + [<span class="s">"a shorter password"</span>,len(oPassword.<span class="f">getText</span>()),<span class="n">8</span>]
 	oLower.<span class="f">setSelected</span>(<span class="k">false</span>)
 	oUpper.<span class="f">setSelected</span>(<span class="k">false</span>)
 	onGenerate(<span class="k">NULL</span>)
-	cText = oPassword.<span class="f">getText</span>(<span class="k">NULL</span>)
+	cText = oPassword.<span class="f">getText</span>()
 	nDigits = <span class="n">0</span>
 	<span class="k">for</span> nI = <span class="n">1</span> <span class="k">to</span> len(cText)
 		<span class="k">if</span> isdigit(cText[nI])
@@ -3884,7 +3884,7 @@ jMainLoop()
 	aChecks + [<span class="s">"digits only"</span>,nDigits,<span class="n">8</span>]
 	oDigits.<span class="f">setSelected</span>(<span class="k">false</span>)
 	onGenerate(<span class="k">NULL</span>)
-	aChecks + [<span class="s">"nothing chosen"</span>,oPassword.<span class="f">getText</span>(<span class="k">NULL</span>),<span class="s">"choose some characters"</span>]
+	aChecks + [<span class="s">"nothing chosen"</span>,oPassword.<span class="f">getText</span>(),<span class="s">"choose some characters"</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="pong"><div class="pic"><img src="img/shots/app-Pong.png" alt="Pong" loading="lazy"></div><div class="info"><h3>Pong</h3><p>Pong: Up/Down (or W/S) move your paddle, the computer plays the other one. A Swing timer moves the ball.</p><div class="run"><code>cd samples/UsingJava/applications/Pong  then  ring Pong.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Pong: Up/Down (or W/S) move your paddle, the computer plays the other one. A Swing timer moves the ball.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
@@ -3919,7 +3919,7 @@ oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
 oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
 oCanvas.<span class="f">component</span>().<span class="f">setFocusable</span>(<span class="k">true</span>)
 oCanvas.<span class="f">component</span>().<span class="f">addKeyListener</span>(<span class="s">"onKey"</span>)
-oCanvas.<span class="f">component</span>().<span class="f">requestFocus</span>(<span class="k">NULL</span>)
+oCanvas.<span class="f">component</span>().<span class="f">requestFocus</span>()
 oTimer = jTimer(<span class="n">20</span>,<span class="s">"onTick"</span>)
 oTimer.<span class="f">start</span>()
 draw()
@@ -4132,7 +4132,7 @@ jMainLoop()
 	playAgainst(<span class="n">3</span>,<span class="n">3</span>)
 	aChecks + [<span class="s">"a tie text"</span>,oResult.<span class="f">getText</span>(),<span class="s">"Tie: both chose Scissors"</span>]
 	aChecks + [<span class="s">"the score"</span>,oScore.<span class="f">getText</span>(),<span class="s">"Wins 1   Losses 1   Ties 1"</span>]
-	aButtons[<span class="n">2</span>].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aButtons[<span class="n">2</span>].<span class="f">doClick</span>()
 	aChecks + [<span class="s">"a button plays a round"</span>,nWins + nLosses + nTies,<span class="n">4</span>]
 	aChecks + [<span class="s">"the history"</span>,oHistory.<span class="f">getSize</span>(),<span class="n">4</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="sales-explorer"><div class="pic"><img src="img/shots/app-SalesExplorer.png" alt="Sales Explorer" loading="lazy"></div><div class="info"><h3>Sales Explorer</h3><p>Explore a list of sales with jQuery: filter by region and product, sort, and see the totals by product. The window is made with the builders.</p><div class="run"><code>cd samples/UsingJava/applications/SalesExplorer  then  ring SalesExplorer.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Explore a list of sales with jQuery: filter by region and product, sort, and see the totals by product. The window is made with the builders.</span>
@@ -4180,7 +4180,7 @@ jMainLoop()
 		cRegion = oRegion.<span class="f">getSelectedItem</span>()
 		oQuery = oQuery.<span class="f">filter</span>(<span class="s">"x[1] = '"</span> + cRegion + <span class="s">"'"</span>)
 	<span class="k">ok</span>
-	cText = lower(trim(oSearch.<span class="f">getText</span>(<span class="k">NULL</span>)))
+	cText = lower(trim(oSearch.<span class="f">getText</span>()))
 	<span class="k">if</span> cText != <span class="s">""</span>
 		oQuery = oQuery.<span class="f">filter</span>(<span class="s">"substr(lower(x[2]),'"</span> + cText + <span class="s">"') &gt; 0"</span>)
 	<span class="k">ok</span>
@@ -4251,7 +4251,7 @@ oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
 oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
 
 oLabel.<span class="f">addKeyListener</span>(<span class="s">"onKey"</span>)
-oLabel.<span class="f">requestFocus</span>(<span class="k">NULL</span>)
+oLabel.<span class="f">requestFocus</span>()
 oTimer = jTimer(<span class="n">120</span>,<span class="s">"onTick"</span>)
 oTimer.<span class="f">start</span>()
 draw()
@@ -4346,7 +4346,7 @@ oTimer.<span class="f">stop</span>()
 		g.<span class="f">fillRect</span>(aSnake[nI][<span class="n">1</span>] * nSize + <span class="n">1</span>,aSnake[nI][<span class="n">2</span>] * nSize + <span class="n">1</span>,nSize - <span class="n">2</span>,nSize - <span class="n">2</span>)
 	<span class="k">next</span>
 	g.<span class="f">dispose</span>()
-	oLabel.<span class="f">repaint</span>(<span class="k">NULL</span>)
+	oLabel.<span class="f">repaint</span>()
 
 <span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
 <span class="k">func</span> <span class="f">selfTest</span>
@@ -4423,18 +4423,18 @@ oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
 oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
 oCanvas.<span class="f">component</span>().<span class="f">setFocusable</span>(<span class="k">true</span>)
 oCanvas.<span class="f">component</span>().<span class="f">addKeyListener</span>(<span class="s">"onKey"</span>)
-oCanvas.<span class="f">component</span>().<span class="f">requestFocus</span>(<span class="k">NULL</span>)
+oCanvas.<span class="f">component</span>().<span class="f">requestFocus</span>()
 loadLevel(<span class="n">1</span>)
 jAutoClose()
 jMainLoop()
 
 <span class="k">func</span> <span class="f">onRestart</span> aArgs
 	loadLevel(nLevel)
-	oCanvas.<span class="f">component</span>().<span class="f">requestFocus</span>(<span class="k">NULL</span>)
+	oCanvas.<span class="f">component</span>().<span class="f">requestFocus</span>()
 
 <span class="k">func</span> <span class="f">onNext</span> aArgs
 	nextLevel()
-	oCanvas.<span class="f">component</span>().<span class="f">requestFocus</span>(<span class="k">NULL</span>)
+	oCanvas.<span class="f">component</span>().<span class="f">requestFocus</span>()
 
 <span class="k">func</span> <span class="f">loadLevel</span> nNumber
 	nLevel = nNumber
@@ -4601,7 +4601,7 @@ jMainLoop()
 	nextLevel()
 	aChecks + [<span class="s">"the levels go round"</span>,nLevel,<span class="n">1</span>]
 	loadLevel(<span class="n">1</span>)
-	oRestart.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oRestart.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"restart"</span>,nMoves,<span class="n">0</span>]
 	<span class="c"># solve level 1: walk round the box, then push it left onto the target</span>
 	loadLevel(<span class="n">1</span>)
@@ -4709,10 +4709,10 @@ oTimer.<span class="f">stop</span>()
 <span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
 <span class="k">func</span> <span class="f">selfTest</span>
 	aChecks = []
-	oStartStop.<span class="f">doClick</span>(<span class="k">NULL</span>)
-	oLap.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oStartStop.<span class="f">doClick</span>()
+	oLap.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"a lap"</span>,oLaps.<span class="f">getSize</span>(),<span class="n">1</span>]
-	oReset.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oReset.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"Reset clears the time"</span>,oTime.<span class="f">getText</span>(),<span class="s">"00:00.0"</span>]
 	aChecks + [<span class="s">"Reset clears the laps"</span>,oLaps.<span class="f">getSize</span>(),<span class="n">0</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="sudoku"><div class="pic"><img src="img/shots/app-Sudoku.png" alt="Sudoku" loading="lazy"></div><div class="info"><h3>Sudoku</h3><p>Sudoku: type the digits, "Check" marks the mistakes, "Solve" uses backtracking.</p><div class="run"><code>cd samples/UsingJava/applications/Sudoku  then  ring Sudoku.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sudoku: type the digits, "Check" marks the mistakes, "Solve" uses backtracking.</span>
@@ -4796,7 +4796,7 @@ jMainLoop()
 	<span class="k">if</span> aFixed[nCell]
 		<span class="k">return</span>
 	<span class="k">ok</span>
-	cText = aBoxes[nCell].<span class="f">getText</span>(<span class="k">NULL</span>)
+	cText = aBoxes[nCell].<span class="f">getText</span>()
 	<span class="k">if</span> len(cText) &gt; <span class="n">1</span>
 		cText = right(cText,<span class="n">1</span>)
 	<span class="k">ok</span>
@@ -4806,7 +4806,7 @@ jMainLoop()
 		cText = <span class="s">""</span>
 		aGrid[nCell] = <span class="n">0</span>
 	<span class="k">ok</span>
-	<span class="k">if</span> aBoxes[nCell].<span class="f">getText</span>(<span class="k">NULL</span>) != cText
+	<span class="k">if</span> aBoxes[nCell].<span class="f">getText</span>() != cText
 		aBoxes[nCell].<span class="f">setText</span>(cText)
 	<span class="k">ok</span>
 	aBoxes[nCell].<span class="f">setForeground</span>(jColor(<span class="n">0</span>,<span class="n">0</span>,<span class="n">0</span>))
@@ -4897,7 +4897,7 @@ jMainLoop()
 <span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
 <span class="k">func</span> <span class="f">selfTest</span>
 	aChecks = []
-	aChecks + [<span class="s">"the puzzle is loaded"</span>,aBoxes[<span class="n">1</span>].<span class="f">getText</span>(<span class="k">NULL</span>),<span class="s">"5"</span>]
+	aChecks + [<span class="s">"the puzzle is loaded"</span>,aBoxes[<span class="n">1</span>].<span class="f">getText</span>(),<span class="s">"5"</span>]
 	aChecks + [<span class="s">"a fixed box cannot be edited"</span>,aBoxes[<span class="n">1</span>].<span class="f">isEditable</span>(),<span class="k">false</span>]
 	aChecks + [<span class="s">"an empty box can"</span>,aBoxes[<span class="n">3</span>].<span class="f">isEditable</span>(),<span class="k">true</span>]
 	aBoxes[<span class="n">3</span>].<span class="f">setText</span>(<span class="s">"5"</span>)                    <span class="c"># a 5 again in the first row</span>
@@ -4908,10 +4908,10 @@ jMainLoop()
 	aChecks + [<span class="s">"and shown in red"</span>,aBoxes[<span class="n">3</span>].<span class="f">getForeground</span>().<span class="f">getRed</span>(),<span class="n">255</span>]
 	aBoxes[<span class="n">3</span>].<span class="f">setText</span>(<span class="s">"x"</span>)
 	typed(<span class="n">3</span>)
-	aChecks + [<span class="s">"a letter is refused"</span>,aBoxes[<span class="n">3</span>].<span class="f">getText</span>(<span class="k">NULL</span>),<span class="s">""</span>]
+	aChecks + [<span class="s">"a letter is refused"</span>,aBoxes[<span class="n">3</span>].<span class="f">getText</span>(),<span class="s">""</span>]
 	aChecks + [<span class="s">"and the digit is gone"</span>,aGrid[<span class="n">3</span>],<span class="n">0</span>]
 	solveBoard()
-	aChecks + [<span class="s">"solved: the first row"</span>,aBoxes[<span class="n">3</span>].<span class="f">getText</span>(<span class="k">NULL</span>),<span class="s">"4"</span>]
+	aChecks + [<span class="s">"solved: the first row"</span>,aBoxes[<span class="n">3</span>].<span class="f">getText</span>(),<span class="s">"4"</span>]
 	checkBoard()
 	aChecks + [<span class="s">"the solution is correct"</span>,trim(oInfo.<span class="f">getText</span>()),<span class="s">"Complete and correct!"</span>]
 	loadPuzzle(<span class="s">"123456780"</span> + <span class="s">"000000009"</span> + copy(<span class="s">"0"</span>,<span class="n">63</span>))
@@ -4982,44 +4982,44 @@ jMainLoop()
 	oBox.<span class="f">setText</span>(formatNumber(nValue))
 
 <span class="k">func</span> <span class="f">fromCelsius</span>
-	<span class="k">if</span> <span class="k">not</span> isValidNumber(oCelsius.<span class="f">getText</span>(<span class="k">NULL</span>))
+	<span class="k">if</span> <span class="k">not</span> isValidNumber(oCelsius.<span class="f">getText</span>())
 		<span class="k">return</span>
 	<span class="k">ok</span>
-	nValue = number(oCelsius.<span class="f">getText</span>(<span class="k">NULL</span>))
+	nValue = number(oCelsius.<span class="f">getText</span>())
 	show(oFahrenheit,nValue * <span class="n">9</span> / <span class="n">5</span> + <span class="n">32</span>)
 	show(oKelvin,nValue + <span class="n">273.15</span>)
 
 <span class="k">func</span> <span class="f">fromFahrenheit</span>
-	<span class="k">if</span> <span class="k">not</span> isValidNumber(oFahrenheit.<span class="f">getText</span>(<span class="k">NULL</span>))
+	<span class="k">if</span> <span class="k">not</span> isValidNumber(oFahrenheit.<span class="f">getText</span>())
 		<span class="k">return</span>
 	<span class="k">ok</span>
-	nValue = (number(oFahrenheit.<span class="f">getText</span>(<span class="k">NULL</span>)) - <span class="n">32</span>) * <span class="n">5</span> / <span class="n">9</span>
+	nValue = (number(oFahrenheit.<span class="f">getText</span>()) - <span class="n">32</span>) * <span class="n">5</span> / <span class="n">9</span>
 	show(oCelsius,nValue)
 	show(oKelvin,nValue + <span class="n">273.15</span>)
 
 <span class="k">func</span> <span class="f">fromKelvin</span>
-	<span class="k">if</span> <span class="k">not</span> isValidNumber(oKelvin.<span class="f">getText</span>(<span class="k">NULL</span>))
+	<span class="k">if</span> <span class="k">not</span> isValidNumber(oKelvin.<span class="f">getText</span>())
 		<span class="k">return</span>
 	<span class="k">ok</span>
-	nValue = number(oKelvin.<span class="f">getText</span>(<span class="k">NULL</span>)) - <span class="n">273.15</span>
+	nValue = number(oKelvin.<span class="f">getText</span>()) - <span class="n">273.15</span>
 	show(oCelsius,nValue)
 	show(oFahrenheit,nValue * <span class="n">9</span> / <span class="n">5</span> + <span class="n">32</span>)
 
 <span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
 <span class="k">func</span> <span class="f">selfTest</span>
 	aChecks = []
-	aChecks + [<span class="s">"20 C in F"</span>,oFahrenheit.<span class="f">getText</span>(<span class="k">NULL</span>),<span class="s">"68"</span>]
-	aChecks + [<span class="s">"20 C in K"</span>,oKelvin.<span class="f">getText</span>(<span class="k">NULL</span>),<span class="s">"293.15"</span>]
+	aChecks + [<span class="s">"20 C in F"</span>,oFahrenheit.<span class="f">getText</span>(),<span class="s">"68"</span>]
+	aChecks + [<span class="s">"20 C in K"</span>,oKelvin.<span class="f">getText</span>(),<span class="s">"293.15"</span>]
 	oFahrenheit.<span class="f">setText</span>(<span class="s">"212"</span>)
 	fromFahrenheit()
-	aChecks + [<span class="s">"212 F in C"</span>,oCelsius.<span class="f">getText</span>(<span class="k">NULL</span>),<span class="s">"100"</span>]
-	aChecks + [<span class="s">"212 F in K"</span>,oKelvin.<span class="f">getText</span>(<span class="k">NULL</span>),<span class="s">"373.15"</span>]
+	aChecks + [<span class="s">"212 F in C"</span>,oCelsius.<span class="f">getText</span>(),<span class="s">"100"</span>]
+	aChecks + [<span class="s">"212 F in K"</span>,oKelvin.<span class="f">getText</span>(),<span class="s">"373.15"</span>]
 	oKelvin.<span class="f">setText</span>(<span class="s">"0"</span>)
 	fromKelvin()
-	aChecks + [<span class="s">"0 K in C"</span>,oCelsius.<span class="f">getText</span>(<span class="k">NULL</span>),<span class="s">"-273.15"</span>]
+	aChecks + [<span class="s">"0 K in C"</span>,oCelsius.<span class="f">getText</span>(),<span class="s">"-273.15"</span>]
 	oCelsius.<span class="f">setText</span>(<span class="s">"-"</span>)
 	fromCelsius()
-	aChecks + [<span class="s">"half a number changes nothing"</span>,oKelvin.<span class="f">getText</span>(<span class="k">NULL</span>),<span class="s">"0"</span>]
+	aChecks + [<span class="s">"half a number changes nothing"</span>,oKelvin.<span class="f">getText</span>(),<span class="s">"0"</span>]
 	aChecks + [<span class="s">"valid number"</span>,isValidNumber(<span class="s">"-12.5"</span>),<span class="k">true</span>]
 	aChecks + [<span class="s">"invalid number"</span>,isValidNumber(<span class="s">"12a"</span>),<span class="k">false</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="tetris"><div class="pic"><img src="img/shots/app-Tetris.png" alt="Tetris" loading="lazy"></div><div class="info"><h3>Tetris</h3><p>Tetris: Left/Right move, Up turns, Down drops one row, Space drops all the way, R restarts. A Swing timer lets the piece fall.</p><div class="run"><code>cd samples/UsingJava/applications/Tetris  then  ring Tetris.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tetris: Left/Right move, Up turns, Down drops one row, Space drops all the way, R restarts. A Swing timer lets the piece fall.</span>
@@ -5070,7 +5070,7 @@ oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
 oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
 oCanvas.<span class="f">component</span>().<span class="f">setFocusable</span>(<span class="k">true</span>)
 oCanvas.<span class="f">component</span>().<span class="f">addKeyListener</span>(<span class="s">"onKey"</span>)
-oCanvas.<span class="f">component</span>().<span class="f">requestFocus</span>(<span class="k">NULL</span>)
+oCanvas.<span class="f">component</span>().<span class="f">requestFocus</span>()
 oTimer = jTimer(<span class="n">500</span>,<span class="s">"onTick"</span>)
 newGame()
 jAutoClose()
@@ -5350,13 +5350,13 @@ jMainLoop()
 <span class="k">func</span> <span class="f">selfTest</span>
 	aChecks = []
 	<span class="k">for</span> n = <span class="n">1</span> <span class="k">to</span> <span class="n">5</span>
-		aButtons[n].<span class="f">doClick</span>(<span class="k">NULL</span>)
+		aButtons[n].<span class="f">doClick</span>()
 	<span class="k">next</span>
 	aChecks + [<span class="s">"after five moves"</span>,oStatus.<span class="f">getText</span>(),<span class="s">"O plays"</span>]
-	aButtons[<span class="n">6</span>].<span class="f">doClick</span>(<span class="k">NULL</span>)
-	aButtons[<span class="n">7</span>].<span class="f">doClick</span>(<span class="k">NULL</span>)
+	aButtons[<span class="n">6</span>].<span class="f">doClick</span>()
+	aButtons[<span class="n">7</span>].<span class="f">doClick</span>()
 	aChecks + [<span class="s">"X completes the line"</span>,oStatus.<span class="f">getText</span>(),<span class="s">"X wins!"</span>]
-	oNew.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oNew.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"New game"</span>,oStatus.<span class="f">getText</span>(),<span class="s">"X plays"</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="todo-list"><div class="pic"><img src="img/shots/app-TodoList.png" alt="Todo List" loading="lazy"></div><div class="info"><h3>Todo List</h3><p>A to-do list kept in a database: JavaDatabase for the rows, the window builders for the screen.</p><div class="run"><code>cd samples/UsingJava/applications/TodoList  then  ring TodoList.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A to-do list kept in a database: JavaDatabase for the rows, the window builders for the screen.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
@@ -5421,7 +5421,7 @@ oDb.<span class="f">close</span>()
 	refresh()
 
 <span class="k">func</span> <span class="f">onAdd</span> aArgs
-	cTitle = trim(oTitle.<span class="f">getText</span>(<span class="k">NULL</span>))
+	cTitle = trim(oTitle.<span class="f">getText</span>())
 	<span class="k">if</span> cTitle != <span class="s">""</span>
 		oDb.<span class="f">insert</span>(<span class="s">"Tasks"</span>,[[<span class="s">"Title"</span>,cTitle]])
 		oTitle.<span class="f">setText</span>(<span class="s">""</span>)
@@ -5455,15 +5455,15 @@ oDb.<span class="f">close</span>()
 	aChecks = []
 	aChecks + [<span class="s">"the tasks at the start"</span>,len(aIds),<span class="n">3</span>]
 	oTitle.<span class="f">setText</span>(<span class="s">"Water the plants"</span>)
-	oAdd.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oAdd.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"Add"</span>,len(aIds),<span class="n">4</span>]
 	oList.<span class="f">setSelectedIndex</span>(<span class="n">0</span>)
-	oToggle.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oToggle.<span class="f">doClick</span>()
 	oFilter.<span class="f">setSelectedIndex</span>(<span class="n">1</span>)
 	aChecks + [<span class="s">"the filter of the open tasks"</span>,len(aIds),<span class="n">2</span>]
 	oFilter.<span class="f">setSelectedIndex</span>(<span class="n">0</span>)
 	oList.<span class="f">setSelectedIndex</span>(<span class="n">0</span>)
-	oDelete.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oDelete.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"Delete"</span>,len(aIds),<span class="n">3</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="towers-of-hanoi"><div class="pic"><img src="img/shots/app-TowersOfHanoi.png" alt="Towers Of Hanoi" loading="lazy"></div><div class="info"><h3>Towers Of Hanoi</h3><p>Towers of Hanoi: click a peg to pick its top disk, click another peg to drop it; or let the program solve it.</p><div class="run"><code>cd samples/UsingJava/applications/TowersOfHanoi  then  ring TowersOfHanoi.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Towers of Hanoi: click a peg to pick its top disk, click another peg to drop it; or let the program solve it.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
@@ -5635,7 +5635,7 @@ oSolver.<span class="f">stop</span>()
 	clicked(<span class="n">300</span>)
 	aChecks + [<span class="s">"a bigger disk is refused"</span>,len(aPegs[<span class="n">2</span>]),<span class="n">1</span>]
 	oCount.<span class="f">setValue</span>(<span class="n">3</span>)
-	oNew.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oNew.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"the spinner sets the disks"</span>,nDisks,<span class="n">3</span>]
 	aPlan = []
 	solve(nDisks,<span class="n">1</span>,<span class="n">3</span>,<span class="n">2</span>)
@@ -5704,7 +5704,7 @@ jMainLoop()
 	oResult.<span class="f">setText</span>(<span class="s">"Start typing..."</span>)
 	oResult.<span class="f">setForeground</span>(jColor(<span class="n">0</span>,<span class="n">0</span>,<span class="n">0</span>))
 	lStarted = <span class="k">false</span>
-	oInput.<span class="f">requestFocus</span>(<span class="k">NULL</span>)
+	oInput.<span class="f">requestFocus</span>()
 
 <span class="c"># the number of typed characters that differ from the target (the part that is not typed yet does not count)</span>
 <span class="k">func</span> <span class="f">mistakes</span> cTyped
@@ -5730,7 +5730,7 @@ jMainLoop()
 	typed()
 
 <span class="k">func</span> <span class="f">typed</span>
-	cTyped = oInput.<span class="f">getText</span>(<span class="k">NULL</span>)
+	cTyped = oInput.<span class="f">getText</span>()
 	<span class="k">if</span> cTyped = <span class="s">""</span> <span class="k">or</span> cTarget = <span class="s">""</span>
 		<span class="k">return</span>
 	<span class="k">but</span> <span class="k">not</span> lStarted
@@ -5774,7 +5774,7 @@ jMainLoop()
 	oInput.<span class="f">setText</span>(<span class="s">"Ring"</span>)
 	typed()
 	aChecks + [<span class="s">"done"</span>,left(oResult.<span class="f">getText</span>(),<span class="n">5</span>),<span class="s">"Done!"</span>]
-	oNew.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oNew.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"a new sentence"</span>,oResult.<span class="f">getText</span>(),<span class="s">"Start typing..."</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="unit-converter"><div class="pic"><img src="img/shots/app-UnitConverter.png" alt="Unit Converter" loading="lazy"></div><div class="info"><h3>Unit Converter</h3><p>A unit converter: lengths, weights and temperatures. A combo box chooses the kind, two combos the units.</p><div class="run"><code>cd samples/UsingJava/applications/UnitConverter  then  ring UnitConverter.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A unit converter: lengths, weights and temperatures. A combo box chooses the kind, two combos the units.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
@@ -5848,7 +5848,7 @@ jMainLoop()
 	<span class="k">if</span> nFrom &lt; <span class="n">1</span> <span class="k">or</span> nTo &lt; <span class="n">1</span>
 		<span class="k">return</span>
 	<span class="k">ok</span>
-	cText = trim(oValue.<span class="f">getText</span>(<span class="k">NULL</span>))
+	cText = trim(oValue.<span class="f">getText</span>())
 	<span class="k">if</span> <span class="k">not</span> isNumeric(cText)
 		oResult.<span class="f">setText</span>(<span class="s">"-"</span>)
 		<span class="k">return</span>
@@ -6073,11 +6073,11 @@ jMainLoop()
 <span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
 <span class="k">func</span> <span class="f">selfTest</span>
 	aChecks = []
-	oStart.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oStart.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"the address"</span>,left(cBase,<span class="n">7</span>),<span class="s">"http://"</span>]
 	aChecks + [<span class="s">"a request"</span>,jHttpGet(cBase + <span class="s">"/hello/Ann"</span>)[<span class="n">2</span>],<span class="s">"Hello Ann"</span>]
 	aChecks + [<span class="s">"the hits"</span>,nHits,<span class="n">1</span>]
-	oStop.<span class="f">doClick</span>(<span class="k">NULL</span>)
+	oStop.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"stopped"</span>,oAddress.<span class="f">getText</span>(),<span class="s">"not running"</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="word-counter"><div class="pic"><img src="img/shots/app-WordCounter.png" alt="Word Counter" loading="lazy"></div><div class="info"><h3>Word Counter</h3><p>Word counter: type or paste text, the statistics and the most frequent words update while you type.</p><div class="run"><code>cd samples/UsingJava/applications/WordCounter  then  ring WordCounter.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Word counter: type or paste text, the statistics and the most frequent words update while you type.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
@@ -6114,7 +6114,7 @@ jMainLoop()
 	update()
 
 <span class="k">func</span> <span class="f">update</span>
-	cText = oText.<span class="f">getText</span>(<span class="k">NULL</span>)
+	cText = oText.<span class="f">getText</span>()
 	aWords = words(cText)
 	aCount = []                                <span class="c"># [word, count] pairs, as a list with a lookup table</span>
 	aIndex = []
@@ -6234,7 +6234,7 @@ jAutoClose()
 jMainLoop()
 
 <span class="k">func</span> <span class="f">onSave</span> aArgs
-	cName = oName.<span class="f">getText</span>(<span class="k">NULL</span>)
+	cName = oName.<span class="f">getText</span>()
 	<span class="k">if</span> trim(cName) = <span class="s">""</span>
 		jMessage(<span class="s">"Please write the name"</span>,<span class="s">"Registration"</span>)
 		<span class="k">return</span>
@@ -6243,7 +6243,7 @@ jMainLoop()
 	<span class="k">if</span> oNews.<span class="f">isSelected</span>()
 		cNews = <span class="s">"yes"</span>
 	<span class="k">ok</span>
-	? <span class="s">"Saved: "</span> + cName + <span class="s">", "</span> + oEmail.<span class="f">getText</span>(<span class="k">NULL</span>) + <span class="s">", "</span> + oCountry.<span class="f">getSelectedItem</span>() + <span class="s">", news: "</span> + cNews
+	? <span class="s">"Saved: "</span> + cName + <span class="s">", "</span> + oEmail.<span class="f">getText</span>() + <span class="s">", "</span> + oCountry.<span class="f">getSelectedItem</span>() + <span class="s">", news: "</span> + cNews
 	jMessage(<span class="s">"Saved "</span> + cName,<span class="s">"Registration"</span>)</code></pre></div></details></div></div><div class="item" id="todo-list"><div class="pic"><img src="img/shots/gui-03_todo_list.png" alt="Todo list" loading="lazy"></div><div class="info"><h3>Todo list</h3><p>A to-do list: a JList with a model, add/remove buttons, and Enter in the text field</p><div class="run"><code>ring samples/UsingJava/gui/03_todo_list.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A to-do list: a JList with a model, add/remove buttons, and Enter in the text field</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 using {
@@ -6292,7 +6292,7 @@ jAutoClose()
 jMainLoop()
 
 <span class="k">func</span> <span class="f">onAdd</span> aArgs
-	cText = trim(oField.<span class="f">getText</span>(<span class="k">NULL</span>))
+	cText = trim(oField.<span class="f">getText</span>())
 	<span class="k">if</span> cText != <span class="s">""</span>
 		oModel.<span class="f">addElement</span>(cText)
 		oField.<span class="f">setText</span>(<span class="s">""</span>)
@@ -6590,12 +6590,12 @@ jMainLoop()
 		<span class="k">ok</span>
 		cFile = oChooser.<span class="f">getSelectedFile</span>().<span class="f">getPath</span>()
 	<span class="k">ok</span>
-	write(cFile,oArea.<span class="f">getText</span>(<span class="k">NULL</span>))
+	write(cFile,oArea.<span class="f">getText</span>())
 	oStatus.<span class="f">setText</span>(<span class="s">" Saved "</span> + cFile)
 	oFrame.<span class="f">setTitle</span>(<span class="s">"Editor - "</span> + cFile)
 
 <span class="k">func</span> <span class="f">onCount</span> aArgs
-	nWords = len(str2list(substr(trim(substr(oArea.<span class="f">getText</span>(<span class="k">NULL</span>),<span class="s">" "</span>,nl)),<span class="s">"  "</span>,nl))) 
+	nWords = len(str2list(substr(trim(substr(oArea.<span class="f">getText</span>(),<span class="s">" "</span>,nl)),<span class="s">"  "</span>,nl))) 
 	jMessage(<span class="s">"Words: "</span> + nWords,<span class="s">"Count"</span>)
 
 <span class="k">func</span> <span class="f">onExit</span> aArgs
@@ -6693,11 +6693,11 @@ jMainLoop()
 	oSummary.<span class="f">setText</span>(string(nCount) + <span class="s">" x "</span> + oSize.<span class="f">getSelectedItem</span>() + <span class="s">" = "</span> + string(nPrice * nCount))
 
 <span class="k">func</span> <span class="f">onOrder</span> aArgs
-	<span class="k">if</span> oName.<span class="f">getText</span>(<span class="k">NULL</span>) = <span class="s">""</span>
+	<span class="k">if</span> oName.<span class="f">getText</span>() = <span class="s">""</span>
 		jMessage(<span class="s">"Please type a name"</span>,<span class="s">"Order"</span>)
 		<span class="k">return</span>
 	<span class="k">ok</span>
-	jMessage(<span class="s">"Thank you "</span> + oName.<span class="f">getText</span>(<span class="k">NULL</span>) + <span class="s">": "</span> + oSummary.<span class="f">getText</span>(),<span class="s">"Order"</span>)
+	jMessage(<span class="s">"Thank you "</span> + oName.<span class="f">getText</span>() + <span class="s">": "</span> + oSummary.<span class="f">getText</span>(),<span class="s">"Order"</span>)
 
 <span class="k">func</span> <span class="f">onClear</span> aArgs
 	oName.<span class="f">setText</span>(<span class="s">""</span>)

@@ -69,9 +69,9 @@ func onCalculate aArgs
 	calculate()
 
 func calculate
-	nAmount = number(oAmount.getText(NULL))
-	nRate = number(oRate.getText(NULL))
-	nYears = number(oYears.getText(NULL))
+	nAmount = number(oAmount.getText())
+	nRate = number(oRate.getText())
+	nYears = number(oYears.getText())
 	oModel.setRowCount(0)
 	if nAmount <= 0 or nYears <= 0 or nRate < 0
 		oPayment.setText("Check the input")
@@ -106,10 +106,10 @@ func selfTest
 	oRate.setText("0")
 	oAmount.setText("1200")
 	oYears.setText("1")
-	oCalc.doClick(NULL)
+	oCalc.doClick()
 	aChecks + ["no interest",oPayment.getText(),"Monthly payment: 100.00"]
 	oYears.setText("0")
-	oCalc.doClick(NULL)
+	oCalc.doClick()
 	aChecks + ["bad input",oPayment.getText(),"Check the input"]
 	aChecks + ["and no rows",oModel.getRowCount(),0]
 	aChecks + ["money rounds",money(2.005 + 0.001),"2.01"]

@@ -85,7 +85,7 @@ func onKey aArgs
 
 - `new JFrame` takes the title: `new JFrame("Title")`. A constructor with more values is `@New`: `(new GridLayout).@New([4,4,4,4])`, `(new Font).@New(["Monospaced",1,14])`.
 - Methods that have a version with one value and a version with two (`setSize(Dimension)` / `setSize(w,h)`, `add(Component)` / `add(Component,constraint)`) take one parameter:
-  `oFrame.setSize([320,160])`, `oFrame.add([oPanel,"North"])`. A method with no value and with values takes `NULL` for no value: `oField.getText(NULL)`.
+  `oFrame.setSize([320,160])`, `oFrame.add([oPanel,"North"])`. A name that has a version without values and versions with values is two methods: `oField.getText()` and `oField.@getText([0,5])`.
 - `NULL` (an empty text) is the null reference for a parameter that is an object: `oFrame.setLocationRelativeTo(NULL)`.
 - Numbers that Java gives back as `int` are Ring numbers; do not add a number to a text (`"x" + nCount` is fine, `nCount + "x"` is an error in Ring): use `string(n) + " items"`.
 - Custom painting needs a Java class that overrides `paintComponent`, which Ring cannot write. Draw into a `BufferedImage` with `Graphics2D` and show it in a `JLabel` (see `06_drawing.ring`).

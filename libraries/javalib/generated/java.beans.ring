@@ -1107,7 +1107,10 @@ Class PropertyChangeSupport from Object
 		java_do("callone",[nHandle,"firePropertyChange",P1])
 		return self
 
-	Func getPropertyChangeListeners P1
+	Func getPropertyChangeListeners
+		return jFinish(java_do("call",[nHandle,"getPropertyChangeListeners"]))
+
+	Func @getPropertyChangeListeners P1
 		return jFinish(java_do("callone",[nHandle,"getPropertyChangeListeners",P1]))
 
 	Func hasListeners P1
@@ -1461,7 +1464,10 @@ Class VetoableChangeSupport from Object
 		java_do("callone",[nHandle,"fireVetoableChange",P1])
 		return self
 
-	Func getVetoableChangeListeners P1
+	Func getVetoableChangeListeners
+		return jFinish(java_do("call",[nHandle,"getVetoableChangeListeners"]))
+
+	Func @getVetoableChangeListeners P1
 		return jFinish(java_do("callone",[nHandle,"getVetoableChangeListeners",P1]))
 
 	Func hasListeners P1

@@ -139,7 +139,7 @@ func draw
 		next
 	next
 	g.dispose()
-	oLabel.repaint(NULL)
+	oLabel.repaint()
 	oInfo.setText("Generation " + nGeneration)
 
 # the checks of --selftest: a list of [name, actual, expected]

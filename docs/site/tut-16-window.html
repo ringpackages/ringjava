@@ -136,14 +136,14 @@ oButton.<span class="f">addActionListener</span>(<span class="s">"onGreet"</span
 oField.<span class="f">addActionListener</span>(<span class="s">"onGreet"</span>)             <span class="c"># Enter in the field does the same</span>
 
 oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
-oField.<span class="f">requestFocus</span>(<span class="k">NULL</span>)
+oField.<span class="f">requestFocus</span>()
 
 jAutoClose()                                    <span class="c"># the samples close by themselves when RINGJAVA_AUTOCLOSE is set</span>
 jMainLoop()
 ? <span class="s">"greetings: "</span> + nCount
 
 <span class="k">func</span> <span class="f">onGreet</span> aArgs
-	cName = trim(oField.<span class="f">getText</span>(<span class="k">NULL</span>))
+	cName = trim(oField.<span class="f">getText</span>())
 	<span class="k">if</span> cName = <span class="s">""</span>
 		oAnswer.<span class="f">setText</span>(<span class="s">"Please type a name"</span>)
 		<span class="k">return</span>

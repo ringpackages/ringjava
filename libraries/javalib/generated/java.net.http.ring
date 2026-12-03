@@ -419,7 +419,10 @@ Class HttpRequest from Object
 	Func method
 		return jFinish(java_do("call",[nHandle,"method"]))
 
-	Func newBuilder P1
+	Func newBuilder
+		return jFinish(java_do("scall",["java.net.http.HttpRequest","newBuilder"]))
+
+	Func @newBuilder P1
 		return jFinish(java_do("scallone",["java.net.http.HttpRequest","newBuilder",P1]))
 
 	Func timeout
@@ -806,7 +809,10 @@ Class HttpResponseBodyHandlers from Object
 	Func ofPublisher
 		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodyHandlers","ofPublisher"]))
 
-	Func ofString P1
+	Func ofString
+		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodyHandlers","ofString"]))
+
+	Func @ofString P1
 		return jFinish(java_do("scallone",["java.net.http.HttpResponse$BodyHandlers","ofString",P1]))
 
 	Func replacing P1

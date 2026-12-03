@@ -52,7 +52,7 @@ Files.delete(oFolder.resolve("copy.txt"))
 
 # the old classes still work: PrintWriter and BufferedReader
 oWriter = new PrintWriter(new FileWriter(oFolder.resolve("old.txt").toString()))
-oWriter.println("written with a PrintWriter")
+oWriter.@println("written with a PrintWriter")
 oWriter.close()
 oReader = new BufferedReader(new FileReader(oFolder.resolve("old.txt").toString()))
 ? oReader.readLine()

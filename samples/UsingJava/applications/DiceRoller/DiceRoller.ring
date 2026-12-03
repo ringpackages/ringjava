@@ -109,7 +109,7 @@ func selfTest
 	aChecks = []
 	aChecks + ["a six has six pips",len(pips(6)),6]
 	aChecks + ["a one has one pip",len(pips(1)),1]
-	oRoll.doClick(NULL)
+	oRoll.doClick()
 	aChecks + ["five dice were rolled",nRolls,5]
 	nInRange = 0
 	for nFace in aDice
@@ -118,7 +118,7 @@ func selfTest
 		ok
 	next
 	aChecks + ["all faces are 1 to 6",nInRange,5]
-	oMany.doClick(NULL)
+	oMany.doClick()
 	aChecks + ["a thousand more",nRolls,1005]
 	nSum = 0
 	for nCount in aCounts
@@ -126,5 +126,5 @@ func selfTest
 	next
 	aChecks + ["the counts add up",nSum,1005]
 	aChecks + ["the total label",left(oTotal.getText(),6),"Total:"]
-	aChecks + ["the statistics",left(oStats.getText(NULL),22),"Rolls of a single die:"]
+	aChecks + ["the statistics",left(oStats.getText(),22),"Rolls of a single die:"]
 	return aChecks

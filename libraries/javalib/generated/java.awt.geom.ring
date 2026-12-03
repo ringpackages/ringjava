@@ -699,17 +699,17 @@ Class CubicCurve2D from Object
 	Func getCtrlY2
 		return java_do("call",[nHandle,"getCtrlY2"])
 
-	Func getFlatness P1
-		if nHandle = 0
-			return java_do("scallone",["java.awt.geom.CubicCurve2D","getFlatness",P1])
-		ok
-		return java_do("callone",[nHandle,"getFlatness",P1])
+	Func getFlatness
+		return java_do("call",[nHandle,"getFlatness"])
 
-	Func getFlatnessSq P1
-		if nHandle = 0
-			return java_do("scallone",["java.awt.geom.CubicCurve2D","getFlatnessSq",P1])
-		ok
-		return java_do("callone",[nHandle,"getFlatnessSq",P1])
+	Func @getFlatness P1
+		return java_do("scallone",["java.awt.geom.CubicCurve2D","getFlatness",P1])
+
+	Func getFlatnessSq
+		return java_do("call",[nHandle,"getFlatnessSq"])
+
+	Func @getFlatnessSq P1
+		return java_do("scallone",["java.awt.geom.CubicCurve2D","getFlatnessSq",P1])
 
 	Func getP1
 		return jFinish(java_do("call",[nHandle,"getP1"]))
@@ -1509,17 +1509,17 @@ Class QuadCurve2D from Object
 	Func getCtrlY
 		return java_do("call",[nHandle,"getCtrlY"])
 
-	Func getFlatness P1
-		if nHandle = 0
-			return java_do("scallone",["java.awt.geom.QuadCurve2D","getFlatness",P1])
-		ok
-		return java_do("callone",[nHandle,"getFlatness",P1])
+	Func getFlatness
+		return java_do("call",[nHandle,"getFlatness"])
 
-	Func getFlatnessSq P1
-		if nHandle = 0
-			return java_do("scallone",["java.awt.geom.QuadCurve2D","getFlatnessSq",P1])
-		ok
-		return java_do("callone",[nHandle,"getFlatnessSq",P1])
+	Func @getFlatness P1
+		return java_do("scallone",["java.awt.geom.QuadCurve2D","getFlatness",P1])
+
+	Func getFlatnessSq
+		return java_do("call",[nHandle,"getFlatnessSq"])
+
+	Func @getFlatnessSq P1
+		return java_do("scallone",["java.awt.geom.QuadCurve2D","getFlatnessSq",P1])
 
 	Func getP1
 		return jFinish(java_do("call",[nHandle,"getP1"]))

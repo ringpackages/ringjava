@@ -29,8 +29,8 @@ Read the **last lines** of an error first: for a Java error they say which Java 
 
 | Message or symptom | Cause | What to do |
 | --- | --- | --- |
-| `Error (R19) : Calling function with less number of parameters` on a call like `oField.getText()` | Ring needs every parameter; the method has an overload with parameters | give `NULL` for the missing one (`oField.getText(NULL)`), or the values as a list when the method has several overloads |
-| `Error (R20) : Calling function with extra number of parameters` | the values were given as separate arguments, and the generated method takes one list (a method with overloads) | put the arguments in a list: `oServer.createContext(["/",oHandler])` |
+| `Error (R19) : Calling function with less number of parameters` on a call like `oSb.append()` | Ring needs every parameter; this method has no form without parameters | give the value, or the values as a list when the method has several overloads |
+| `Error (R20) : Calling function with extra number of parameters` on a call like `oField.getText(NULL)` or `oRandom.nextInt(1000)` | the method has a form without parameters, so the plain name takes no value; the forms with values are `@name(x)` | `oField.getText()` and `oRandom.@nextInt(1000)`; a method with overloads takes the values as one list: `oServer.createContext(["/",oHandler])` |
 | `Error (R21) : Using operator with values of incorrect type` or `Error (R41) : Invalid numeric string` on `+` | Ring adds when the left side is a number and joins when it is a text | `string(n)` first, or start the sum with a text: `"" + n + " items"` |
 | a Java `String` is a Ring text, but `x.length()` fails on it | strings and numbers that come back from Java are Ring values, not objects | use `len(x)`; wrap with `jNew("java.lang.String",[x])` when the Java method is needed |
 | a list element or attribute stays `""` after a call | a Java `null` is an empty text | `jIsNull(x)` tells a null object from an empty text; `jNull()` makes one |

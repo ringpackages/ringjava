@@ -362,7 +362,7 @@ Class ModelMBeanInfoSupport from MBeanInfo
 	Func getConstructor P1
 		return jFinish(java_do("call",[nHandle,"getConstructor",P1]))
 
-	Func getDescriptor P1
+	Func @getDescriptor P1
 		return jFinish(java_do("callone",[nHandle,"getDescriptor",P1]))
 
 	Func getDescriptors P1

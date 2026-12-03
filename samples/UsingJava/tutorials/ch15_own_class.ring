@@ -30,9 +30,9 @@ oSourceFolder = oFolder.resolve("demo")
 Files.createDirectory(oSourceFolder,[])
 oFile = oSourceFolder.resolve("Greeter.java")
 Files.writeString([oFile,cSource,[]])
-oCompiler = jStatic("javax.tools.ToolProvider","getSystemJavaCompiler",[])       # javax.tools has no generated classes: the dynamic API reaches it
+oCompiler = jStatic("javax.tools.ToolProvider","getSystemJavaCompiler",[])       # a JavaCompiler: its Ring class (javax.tools) loads by itself
 ? "compiler found: " + (not jIsNull(oCompiler))
-nResult = oCompiler.callMethod("run",[NULL,NULL,NULL,[ oFile.toString() ]])
+nResult = oCompiler.run(NULL,NULL,NULL,[ oFile.toString() ])
 ? "compile result (0 = ok): " + nResult
 
 # 3. the folder of the classes goes to the class path, and the class is a Java class like any other

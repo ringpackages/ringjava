@@ -646,7 +646,7 @@ class JavaDatabase
 
 	# Drop the changes of the transaction
 	func rollback
-		db_oConn.rollback(NULL)
+		db_oConn.rollback()
 		db_oConn.setAutoCommit(true)
 
 	# the names of the tables of the database

@@ -148,7 +148,7 @@ Files.<span class="f">delete</span>(oFolder.<span class="f">resolve</span>(<span
 
 <span class="c"># the old classes still work: PrintWriter and BufferedReader</span>
 oWriter = <span class="k">new</span> <span class="t">PrintWriter</span>(<span class="k">new</span> <span class="t">FileWriter</span>(oFolder.<span class="f">resolve</span>(<span class="s">"old.txt"</span>).<span class="f">toString</span>()))
-oWriter.<span class="f">println</span>(<span class="s">"written with a PrintWriter"</span>)
+oWriter.@println(<span class="s">"written with a PrintWriter"</span>)
 oWriter.<span class="f">close</span>()
 oReader = <span class="k">new</span> <span class="t">BufferedReader</span>(<span class="k">new</span> <span class="t">FileReader</span>(oFolder.<span class="f">resolve</span>(<span class="s">"old.txt"</span>).<span class="f">toString</span>()))
 ? oReader.<span class="f">readLine</span>()

@@ -51,7 +51,10 @@ Class BigDecimal from Number
 		jvConstruct(["java.math.BigDecimal",P1])
 		return self
 
-	Func abs P1
+	Func abs
+		return jFinish(java_do("call",[nHandle,"abs"]))
+
+	Func @abs P1
 		return jFinish(java_do("callone",[nHandle,"abs",P1]))
 
 	Func add P1
@@ -93,10 +96,16 @@ Class BigDecimal from Number
 	Func multiply P1
 		return jFinish(java_do("callone",[nHandle,"multiply",P1]))
 
-	Func negate P1
+	Func negate
+		return jFinish(java_do("call",[nHandle,"negate"]))
+
+	Func @negate P1
 		return jFinish(java_do("callone",[nHandle,"negate",P1]))
 
-	Func plus P1
+	Func plus
+		return jFinish(java_do("call",[nHandle,"plus"]))
+
+	Func @plus P1
 		return jFinish(java_do("callone",[nHandle,"plus",P1]))
 
 	Func pow P1

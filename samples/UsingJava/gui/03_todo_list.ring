@@ -46,7 +46,7 @@ jAutoClose()
 jMainLoop()
 
 func onAdd aArgs
-	cText = trim(oField.getText(NULL))
+	cText = trim(oField.getText())
 	if cText != ""
 		oModel.addElement(cText)
 		oField.setText("")

@@ -52,11 +52,11 @@ func onChange aArgs
 	oSummary.setText(string(nCount) + " x " + oSize.getSelectedItem() + " = " + string(nPrice * nCount))
 
 func onOrder aArgs
-	if oName.getText(NULL) = ""
+	if oName.getText() = ""
 		jMessage("Please type a name","Order")
 		return
 	ok
-	jMessage("Thank you " + oName.getText(NULL) + ": " + oSummary.getText(),"Order")
+	jMessage("Thank you " + oName.getText() + ": " + oSummary.getText(),"Order")
 
 func onClear aArgs
 	oName.setText("")

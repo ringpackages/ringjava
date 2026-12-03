@@ -90,10 +90,10 @@ func onReset aArgs
 # the checks of --selftest: a list of [name, actual, expected]
 func selfTest
 	aChecks = []
-	oStartStop.doClick(NULL)
-	oLap.doClick(NULL)
+	oStartStop.doClick()
+	oLap.doClick()
 	aChecks + ["a lap",oLaps.getSize(),1]
-	oReset.doClick(NULL)
+	oReset.doClick()
 	aChecks + ["Reset clears the time",oTime.getText(),"00:00.0"]
 	aChecks + ["Reset clears the laps",oLaps.getSize(),0]
 	return aChecks

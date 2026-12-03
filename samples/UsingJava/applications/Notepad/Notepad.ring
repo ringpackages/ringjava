@@ -43,7 +43,7 @@ jMainLoop()
 
 func onEdit aArgs
 	lChanged = true
-	oStatus.setText(" " + len(oText.getText(NULL)) + " characters, " + oText.getLineCount() + " lines")
+	oStatus.setText(" " + len(oText.getText()) + " characters, " + oText.getLineCount() + " lines")
 
 func title
 	cName = "untitled"
@@ -79,7 +79,7 @@ func onSave aArgs
 
 func saveFile
 	oPath = (new File).@New([cFile]).toPath()
-	Files.write([oPath,(new String(oText.getText(NULL))).getBytes(StandardCharsets.UTF_8),jArray("java.nio.file.OpenOption",[])])
+	Files.write([oPath,(new String(oText.getText())).@getBytes(StandardCharsets.UTF_8),jArray("java.nio.file.OpenOption",[])])
 	lChanged = false
 	oStatus.setText(" Saved " + cFile)
 
@@ -102,6 +102,6 @@ func selfTest
 	saveFile()
 	oText.setText("")
 	openFile(cFile)
-	aChecks + ["save and open a file",oText.getText(NULL),"hello"]
+	aChecks + ["save and open a file",oText.getText(),"hello"]
 	remove(cFile)
 	return aChecks

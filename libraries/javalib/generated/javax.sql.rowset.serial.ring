@@ -115,7 +115,10 @@ Class SQLInputImpl from Object
 	Func readNString
 		return jFinish(java_do("call",[nHandle,"readNString"]))
 
-	Func readObject P1
+	Func readObject
+		return jFinish(java_do("call",[nHandle,"readObject"]))
+
+	Func @readObject P1
 		return jFinish(java_do("callone",[nHandle,"readObject",P1]))
 
 	Func readRef
@@ -304,7 +307,10 @@ Class SerialArray from Object
 		java_do("call",[nHandle,"free"])
 		return self
 
-	Func getArray P1
+	Func getArray
+		return jFinish(java_do("call",[nHandle,"getArray"]))
+
+	Func @getArray P1
 		return jFinish(java_do("callone",[nHandle,"getArray",P1]))
 
 	Func getBaseType
@@ -313,7 +319,10 @@ Class SerialArray from Object
 	Func getBaseTypeName
 		return jFinish(java_do("call",[nHandle,"getBaseTypeName"]))
 
-	Func getResultSet P1
+	Func getResultSet
+		return jFinish(java_do("call",[nHandle,"getResultSet"]))
+
+	Func @getResultSet P1
 		return jFinish(java_do("callone",[nHandle,"getResultSet",P1]))
 
 # javax.sql.rowset.serial.SerialBlob (class)
@@ -345,7 +354,10 @@ Class SerialBlob from Object
 		java_do("call",[nHandle,"free"])
 		return self
 
-	Func getBinaryStream P1
+	Func getBinaryStream
+		return jFinish(java_do("call",[nHandle,"getBinaryStream"]))
+
+	Func @getBinaryStream P1
 		return jFinish(java_do("callone",[nHandle,"getBinaryStream",P1]))
 
 	Func getBytes P1,P2
@@ -399,7 +411,10 @@ Class SerialClob from Object
 	Func getAsciiStream
 		return jFinish(java_do("call",[nHandle,"getAsciiStream"]))
 
-	Func getCharacterStream P1
+	Func getCharacterStream
+		return jFinish(java_do("call",[nHandle,"getCharacterStream"]))
+
+	Func @getCharacterStream P1
 		return jFinish(java_do("callone",[nHandle,"getCharacterStream",P1]))
 
 	Func getSubString P1,P2
@@ -533,7 +548,10 @@ Class SerialRef from Object
 	Func getBaseTypeName
 		return jFinish(java_do("call",[nHandle,"getBaseTypeName"]))
 
-	Func getObject P1
+	Func getObject
+		return jFinish(java_do("call",[nHandle,"getObject"]))
+
+	Func @getObject P1
 		return jFinish(java_do("callone",[nHandle,"getObject",P1]))
 
 	Func setObject P1
@@ -565,7 +583,10 @@ Class SerialStruct from Object
 	Func clone
 		return jFinish(java_do("call",[nHandle,"clone"]))
 
-	Func getAttributes P1
+	Func getAttributes
+		return jFinish(java_do("call",[nHandle,"getAttributes"]))
+
+	Func @getAttributes P1
 		return jFinish(java_do("callone",[nHandle,"getAttributes",P1]))
 
 	Func getSQLTypeName

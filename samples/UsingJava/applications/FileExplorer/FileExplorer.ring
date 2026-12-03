@@ -40,7 +40,7 @@ jMainLoop()
 
 func add_folders oNode,cPath
 	oDir = new File(cPath)
-	aFiles = jToList(oDir.listFiles(NULL))
+	aFiles = jToList(oDir.listFiles())
 	if isnull(aFiles) or len(aFiles) = 0
 		return
 	ok
@@ -71,7 +71,7 @@ func onSelect aArgs
 	ok
 	oDir = (new File).@New([oPaths.@get(oNode)])
 	oModel.setRowCount(0)
-	aFiles = jToList(oDir.listFiles(NULL))
+	aFiles = jToList(oDir.listFiles())
 	nCount = 0
 	if not isnull(aFiles)
 		for oFile in aFiles

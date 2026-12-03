@@ -1764,7 +1764,10 @@ Class WatchService from JavaObject
 		java_do("call",[nHandle,"close"])
 		return self
 
-	Func poll P1
+	Func poll
+		return jFinish(java_do("call",[nHandle,"poll"]))
+
+	Func @poll P1
 		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
 	Func take

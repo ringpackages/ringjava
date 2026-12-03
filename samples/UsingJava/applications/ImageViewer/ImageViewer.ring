@@ -48,7 +48,7 @@ func makePicture
 
 func show
 	oPicture.setIcon(new ImageIcon(oImage))
-	oStatus.setText(" " + oImage.getWidth(NULL) + " x " + oImage.getHeight(NULL))
+	oStatus.setText(" " + oImage.getWidth() + " x " + oImage.getHeight())
 
 func onGray aArgs
 	oOp = (new ColorConvertOp).@New([jStatic("java.awt.color.ColorSpace","getInstance",[1003]),NULL])
@@ -61,8 +61,8 @@ func onInvert aArgs
 	show()
 
 func onFlip aArgs
-	nWidth = oImage.getWidth(NULL)
-	nHeight = oImage.getHeight(NULL)
+	nWidth = oImage.getWidth()
+	nHeight = oImage.getHeight()
 	oNew = (new BufferedImage).@New([nWidth,nHeight,1])
 	oG = oNew.createGraphics()
 	oG.drawImage([oImage,nWidth,0,-nWidth,nHeight,NULL])
@@ -71,8 +71,8 @@ func onFlip aArgs
 	show()
 
 func onHalf aArgs
-	nWidth = floor(oImage.getWidth(NULL) / 2)
-	nHeight = floor(oImage.getHeight(NULL) / 2)
+	nWidth = floor(oImage.getWidth() / 2)
+	nHeight = floor(oImage.getHeight() / 2)
 	oNew = (new BufferedImage).@New([nWidth,nHeight,1])
 	oG = oNew.createGraphics()
 	oG.setRenderingHint(jGetStatic("java.awt.RenderingHints","KEY_INTERPOLATION"),jGetStatic("java.awt.RenderingHints","VALUE_INTERPOLATION_BILINEAR"))
@@ -98,8 +98,8 @@ func onOpen aArgs
 
 # a copy of any image as an RGB image
 func copyOf oSource
-	nWidth = oSource.getWidth(NULL)
-	nHeight = oSource.getHeight(NULL)
+	nWidth = oSource.getWidth()
+	nHeight = oSource.getHeight()
 	oNew = (new BufferedImage).@New([nWidth,nHeight,1])
 	oG = oNew.createGraphics()
 	oG.drawImage([oSource,0,0,NULL])
@@ -110,16 +110,16 @@ func copyOf oSource
 func selfTest
 	aChecks = []
 	aChecks + ["the first pixel",oImage.getRGB([0,0]) & 16777215,16711680]
-	oInvert.doClick(NULL)
+	oInvert.doClick()
 	aChecks + ["Invert",oImage.getRGB([0,0]) & 16777215,65535]
-	oReset.doClick(NULL)
-	oFlip.doClick(NULL)
+	oReset.doClick()
+	oFlip.doClick()
 	aChecks + ["Flip",oImage.getRGB([239,0]) & 16777215,16711680]
-	oReset.doClick(NULL)
-	oHalf.doClick(NULL)
-	aChecks + ["Half the size",oImage.getWidth(NULL),120]
-	oReset.doClick(NULL)
-	oGray.doClick(NULL)
+	oReset.doClick()
+	oHalf.doClick()
+	aChecks + ["Half the size",oImage.getWidth(),120]
+	oReset.doClick()
+	oGray.doClick()
 	nPixel = oImage.getRGB([0,0]) & 16777215
 	aChecks + ["Grey has equal channels",floor(nPixel / 65536) = floor(nPixel / 256) % 256,1]
 	return aChecks

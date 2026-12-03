@@ -43,7 +43,7 @@ func refresh
 		cRegion = oRegion.getSelectedItem()
 		oQuery = oQuery.filter("x[1] = '" + cRegion + "'")
 	ok
-	cText = lower(trim(oSearch.getText(NULL)))
+	cText = lower(trim(oSearch.getText()))
 	if cText != ""
 		oQuery = oQuery.filter("substr(lower(x[2]),'" + cText + "') > 0")
 	ok

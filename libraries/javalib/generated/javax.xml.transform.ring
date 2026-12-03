@@ -437,13 +437,19 @@ Class TransformerFactory from Object
 	Func newDefaultInstance
 		return jFinish(java_do("scall",["javax.xml.transform.TransformerFactory","newDefaultInstance"]))
 
-	Func newInstance P1
+	Func newInstance
+		return jFinish(java_do("scall",["javax.xml.transform.TransformerFactory","newInstance"]))
+
+	Func @newInstance P1
 		return jFinish(java_do("scallone",["javax.xml.transform.TransformerFactory","newInstance",P1]))
 
 	Func newTemplates P1
 		return jFinish(java_do("call",[nHandle,"newTemplates",P1]))
 
-	Func newTransformer P1
+	Func newTransformer
+		return jFinish(java_do("call",[nHandle,"newTransformer"]))
+
+	Func @newTransformer P1
 		return jFinish(java_do("callone",[nHandle,"newTransformer",P1]))
 
 	Func setAttribute P1,P2

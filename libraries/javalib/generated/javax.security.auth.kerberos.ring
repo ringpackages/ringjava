@@ -366,7 +366,10 @@ Class KeyTab from Object
 	Func exists
 		return java_do("call",[nHandle,"exists"])
 
-	Func getInstance P1
+	Func getInstance
+		return jFinish(java_do("scall",["javax.security.auth.kerberos.KeyTab","getInstance"]))
+
+	Func @getInstance P1
 		return jFinish(java_do("scallone",["javax.security.auth.kerberos.KeyTab","getInstance",P1]))
 
 	Func getKeys P1
@@ -375,7 +378,10 @@ Class KeyTab from Object
 	Func getPrincipal
 		return jFinish(java_do("call",[nHandle,"getPrincipal"]))
 
-	Func getUnboundInstance P1
+	Func getUnboundInstance
+		return jFinish(java_do("scall",["javax.security.auth.kerberos.KeyTab","getUnboundInstance"]))
+
+	Func @getUnboundInstance P1
 		return jFinish(java_do("scallone",["javax.security.auth.kerberos.KeyTab","getUnboundInstance",P1]))
 
 	Func isBound

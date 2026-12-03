@@ -37,7 +37,10 @@ Class LocateRegistry from Object
 	Func createRegistry P1
 		return jFinish(java_do("scallone",["java.rmi.registry.LocateRegistry","createRegistry",P1]))
 
-	Func getRegistry P1
+	Func getRegistry
+		return jFinish(java_do("scall",["java.rmi.registry.LocateRegistry","getRegistry"]))
+
+	Func @getRegistry P1
 		return jFinish(java_do("scallone",["java.rmi.registry.LocateRegistry","getRegistry",P1]))
 
 # java.rmi.registry.Registry (interface)

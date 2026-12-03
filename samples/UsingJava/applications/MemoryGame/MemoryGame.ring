@@ -112,9 +112,9 @@ func selfTest
 			nB = n
 		ok
 	next
-	aButtons[1].doClick(NULL)
-	aButtons[nB].doClick(NULL)
+	aButtons[1].doClick()
+	aButtons[nB].doClick()
 	aChecks + ["a pair found",nFound,1]
-	oNew.doClick(NULL)
+	oNew.doClick()
 	aChecks + ["New game",nFound,0]
 	return aChecks

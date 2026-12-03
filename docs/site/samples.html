@@ -112,7 +112,7 @@ oSB.<span class="f">append</span>(<span class="s">", Ring!"</span>)
 ? jVersion()                                <span class="c"># the version of the JDK that runs the program</span>
 
 <span class="c"># System.out is a Java object too</span>
-System.out.<span class="f">println</span>(<span class="s">"printed by Java's System.out"</span>)</code></pre></div></details>
+System.out.@println(<span class="s">"printed by Java's System.out"</span>)</code></pre></div></details>
 <div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>9
 Hello, Ring!
 12
@@ -129,7 +129,7 @@ using {
 }
 
 oText = <span class="k">new</span> <span class="t">String</span>(<span class="s">"Ring and Java"</span>)
-? oText.<span class="f">toUpperCase</span>(<span class="k">NULL</span>)                       <span class="c"># RING AND JAVA</span>
+? oText.<span class="f">toUpperCase</span>()                       <span class="c"># RING AND JAVA</span>
 ? oText.<span class="f">length</span>()                            <span class="c"># 13</span>
 ? oText.<span class="f">indexOf</span>(<span class="s">"and"</span>)                      <span class="c"># 5</span>
 ? oText.<span class="f">substring</span>(<span class="n">5</span>)                        <span class="c"># and Java</span>
@@ -272,7 +272,7 @@ aLines = oFiles.<span class="f">readAllLines</span>(oPath).<span class="f">toLis
 <span class="k">next</span>
 
 oWriter = <span class="k">new</span> <span class="t">PrintWriter</span>(<span class="k">new</span> <span class="t">FileWriter</span>(oPath.<span class="f">toString</span>()))
-oWriter.<span class="f">println</span>(<span class="s">"written with a PrintWriter"</span>)
+oWriter.@println(<span class="s">"written with a PrintWriter"</span>)
 oWriter.<span class="f">close</span>()
 oReader = <span class="k">new</span> <span class="t">BufferedReader</span>(<span class="k">new</span> <span class="t">FileReader</span>(oPath.<span class="f">toString</span>()))
 ? oReader.<span class="f">readLine</span>()
@@ -359,7 +359,7 @@ aThreads = []
 oPool = (<span class="k">new</span> <span class="t">Executors</span>).<span class="f">newFixedThreadPool</span>(<span class="n">2</span>)
 oFuture = oPool.<span class="f">submit</span>(<span class="s">"compute"</span>)
 jWaitUntil(<span class="s">"futureDone"</span>,<span class="n">5000</span>)
-? <span class="s">"future = "</span> + oFuture.@<span class="k">get</span>(<span class="k">NULL</span>)
+? <span class="s">"future = "</span> + oFuture.@<span class="k">get</span>()
 oPool.<span class="f">shutdown</span>()
 
 <span class="k">func</span> <span class="f">work</span> aArgs

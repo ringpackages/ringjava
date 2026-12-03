@@ -3619,11 +3619,11 @@ Class JTextComponent from JComponent
 	Func getHighlighter
 		return jFinish(java_do("call",[nHandle,"getHighlighter"]))
 
-	Func getKeymap P1
-		if nHandle = 0
-			return jFinish(java_do("scallone",["javax.swing.text.JTextComponent","getKeymap",P1]))
-		ok
-		return jFinish(java_do("callone",[nHandle,"getKeymap",P1]))
+	Func getKeymap
+		return jFinish(java_do("call",[nHandle,"getKeymap"]))
+
+	Func @getKeymap P1
+		return jFinish(java_do("scallone",["javax.swing.text.JTextComponent","getKeymap",P1]))
 
 	Func getMargin
 		return jFinish(java_do("call",[nHandle,"getMargin"]))
@@ -3664,7 +3664,10 @@ Class JTextComponent from JComponent
 	Func getSelectionStart
 		return java_do("call",[nHandle,"getSelectionStart"])
 
-	Func getText P1
+	Func getText
+		return jFinish(java_do("call",[nHandle,"getText"]))
+
+	Func @getText P1
 		return jFinish(java_do("callone",[nHandle,"getText",P1]))
 
 	Func isEditable
@@ -3688,7 +3691,10 @@ Class JTextComponent from JComponent
 		java_do("call",[nHandle,"paste"])
 		return self
 
-	Func print P1
+	Func print
+		return java_do("call",[nHandle,"print"])
+
+	Func @print P1
 		return java_do("callone",[nHandle,"print",P1])
 
 	Func read P1,P2

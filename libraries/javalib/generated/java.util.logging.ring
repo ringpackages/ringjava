@@ -431,7 +431,11 @@ Class LogManager from Object
 	Func getProperty P1
 		return jFinish(java_do("call",[nHandle,"getProperty",P1]))
 
-	Func readConfiguration P1
+	Func readConfiguration
+		java_do("call",[nHandle,"readConfiguration"])
+		return self
+
+	Func @readConfiguration P1
 		java_do("callone",[nHandle,"readConfiguration",P1])
 		return self
 
@@ -619,7 +623,10 @@ Class Logger from Object
 		java_do("call",[nHandle,"finest",P1])
 		return self
 
-	Func getAnonymousLogger P1
+	Func getAnonymousLogger
+		return jFinish(java_do("scall",["java.util.logging.Logger","getAnonymousLogger"]))
+
+	Func @getAnonymousLogger P1
 		return jFinish(java_do("scallone",["java.util.logging.Logger","getAnonymousLogger",P1]))
 
 	Func getFilter

@@ -348,7 +348,10 @@ Class NamespaceSupport from Object
 	Func getPrefix P1
 		return jFinish(java_do("call",[nHandle,"getPrefix",P1]))
 
-	Func getPrefixes P1
+	Func getPrefixes
+		return jFinish(java_do("call",[nHandle,"getPrefixes"]))
+
+	Func @getPrefixes P1
 		return jFinish(java_do("callone",[nHandle,"getPrefixes",P1]))
 
 	Func getURI P1
@@ -503,7 +506,10 @@ Class ParserFactory from Object
 	Func init
 		return self
 
-	Func makeParser P1
+	Func makeParser
+		return jFinish(java_do("scall",["org.xml.sax.helpers.ParserFactory","makeParser"]))
+
+	Func @makeParser P1
 		return jFinish(java_do("scallone",["org.xml.sax.helpers.ParserFactory","makeParser",P1]))
 
 # org.xml.sax.helpers.XMLFilterImpl (class)
@@ -767,6 +773,9 @@ Class XMLReaderFactory from Object
 	Func init
 		return self
 
-	Func createXMLReader P1
+	Func createXMLReader
+		return jFinish(java_do("scall",["org.xml.sax.helpers.XMLReaderFactory","createXMLReader"]))
+
+	Func @createXMLReader P1
 		return jFinish(java_do("scallone",["org.xml.sax.helpers.XMLReaderFactory","createXMLReader",P1]))
 

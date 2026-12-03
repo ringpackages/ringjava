@@ -145,7 +145,7 @@ oFile = (<span class="k">new</span> <span class="t">File</span>).@<span class="k
 ImageIO.<span class="f">write</span>(oImage,<span class="s">"png"</span>,oFile)
 ? <span class="s">"file written: "</span> + oFile.<span class="f">exists</span>() + <span class="s">", "</span> + (oFile.<span class="f">length</span>() &gt; <span class="n">1000</span>)
 oBack = ImageIO.<span class="f">read</span>(oFile)
-? <span class="s">"size: "</span> + oBack.<span class="f">getWidth</span>(<span class="k">NULL</span>) + <span class="s">" x "</span> + oBack.<span class="f">getHeight</span>(<span class="k">NULL</span>)
+? <span class="s">"size: "</span> + oBack.<span class="f">getWidth</span>() + <span class="s">" x "</span> + oBack.<span class="f">getHeight</span>()
 oFile.<span class="f">delete</span>()
 
 <span class="c"># the window shows the image in a label</span>

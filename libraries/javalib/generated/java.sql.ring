@@ -248,7 +248,10 @@ Class SqlArray from JavaObject
 		java_do("call",[nHandle,"free"])
 		return self
 
-	Func getArray P1
+	Func getArray
+		return jFinish(java_do("call",[nHandle,"getArray"]))
+
+	Func @getArray P1
 		return jFinish(java_do("callone",[nHandle,"getArray",P1]))
 
 	Func getBaseType
@@ -257,7 +260,10 @@ Class SqlArray from JavaObject
 	Func getBaseTypeName
 		return jFinish(java_do("call",[nHandle,"getBaseTypeName"]))
 
-	Func getResultSet P1
+	Func getResultSet
+		return jFinish(java_do("call",[nHandle,"getResultSet"]))
+
+	Func @getResultSet P1
 		return jFinish(java_do("callone",[nHandle,"getResultSet",P1]))
 
 # java.sql.SQLException (class)
@@ -358,7 +364,10 @@ Class Blob from JavaObject
 		java_do("call",[nHandle,"free"])
 		return self
 
-	Func getBinaryStream P1
+	Func getBinaryStream
+		return jFinish(java_do("call",[nHandle,"getBinaryStream"]))
+
+	Func @getBinaryStream P1
 		return jFinish(java_do("callone",[nHandle,"getBinaryStream",P1]))
 
 	Func getBytes P1,P2
@@ -408,7 +417,11 @@ Class CallableStatement from JavaObject
 	Func init
 		return self
 
-	Func addBatch P1
+	Func addBatch
+		java_do("call",[nHandle,"addBatch"])
+		return self
+
+	Func @addBatch P1
 		java_do("callone",[nHandle,"addBatch",P1])
 		return self
 
@@ -445,7 +458,10 @@ Class CallableStatement from JavaObject
 	Func enquoteNCharLiteral P1
 		return jFinish(java_do("call",[nHandle,"enquoteNCharLiteral",P1]))
 
-	Func execute P1
+	Func execute
+		return java_do("call",[nHandle,"execute"])
+
+	Func @execute P1
 		return java_do("callone",[nHandle,"execute",P1])
 
 	Func executeBatch
@@ -454,13 +470,22 @@ Class CallableStatement from JavaObject
 	Func executeLargeBatch
 		return jFinish(java_do("call",[nHandle,"executeLargeBatch"]))
 
-	Func executeLargeUpdate P1
+	Func executeLargeUpdate
+		return java_do("call",[nHandle,"executeLargeUpdate"])
+
+	Func @executeLargeUpdate P1
 		return java_do("callone",[nHandle,"executeLargeUpdate",P1])
 
-	Func executeQuery P1
+	Func executeQuery
+		return jFinish(java_do("call",[nHandle,"executeQuery"]))
+
+	Func @executeQuery P1
 		return jFinish(java_do("callone",[nHandle,"executeQuery",P1]))
 
-	Func executeUpdate P1
+	Func executeUpdate
+		return java_do("call",[nHandle,"executeUpdate"])
+
+	Func @executeUpdate P1
 		return java_do("callone",[nHandle,"executeUpdate",P1])
 
 	Func getArray P1
@@ -529,7 +554,10 @@ Class CallableStatement from JavaObject
 	Func getMetaData
 		return jFinish(java_do("call",[nHandle,"getMetaData"]))
 
-	Func getMoreResults P1
+	Func getMoreResults
+		return java_do("call",[nHandle,"getMoreResults"])
+
+	Func @getMoreResults P1
 		return java_do("callone",[nHandle,"getMoreResults",P1])
 
 	Func getNCharacterStream P1
@@ -861,7 +889,10 @@ Class Clob from JavaObject
 	Func getAsciiStream
 		return jFinish(java_do("call",[nHandle,"getAsciiStream"]))
 
-	Func getCharacterStream P1
+	Func getCharacterStream
+		return jFinish(java_do("call",[nHandle,"getCharacterStream"]))
+
+	Func @getCharacterStream P1
 		return jFinish(java_do("callone",[nHandle,"getCharacterStream",P1]))
 
 	Func getSubString P1,P2
@@ -947,7 +978,10 @@ Class Connection from JavaObject
 	Func createSQLXML
 		return jFinish(java_do("call",[nHandle,"createSQLXML"]))
 
-	Func createStatement P1
+	Func createStatement
+		return jFinish(java_do("call",[nHandle,"createStatement"]))
+
+	Func @createStatement P1
 		return jFinish(java_do("callone",[nHandle,"createStatement",P1]))
 
 	Func createStruct P1,P2
@@ -963,7 +997,10 @@ Class Connection from JavaObject
 	Func getCatalog
 		return jFinish(java_do("call",[nHandle,"getCatalog"]))
 
-	Func getClientInfo P1
+	Func getClientInfo
+		return jFinish(java_do("call",[nHandle,"getClientInfo"]))
+
+	Func @getClientInfo P1
 		return jFinish(java_do("callone",[nHandle,"getClientInfo",P1]))
 
 	Func getHoldability
@@ -1012,7 +1049,11 @@ Class Connection from JavaObject
 		java_do("call",[nHandle,"releaseSavepoint",P1])
 		return self
 
-	Func rollback P1
+	Func rollback
+		java_do("call",[nHandle,"rollback"])
+		return self
+
+	Func @rollback P1
 		java_do("callone",[nHandle,"rollback",P1])
 		return self
 
@@ -1040,7 +1081,10 @@ Class Connection from JavaObject
 		java_do("call",[nHandle,"setReadOnly",P1])
 		return self
 
-	Func setSavepoint P1
+	Func setSavepoint
+		return jFinish(java_do("call",[nHandle,"setSavepoint"]))
+
+	Func @setSavepoint P1
 		return jFinish(java_do("callone",[nHandle,"setSavepoint",P1]))
 
 	Func setSchema P1
@@ -1459,7 +1503,10 @@ Class DatabaseMetaData from JavaObject
 	Func getRowIdLifetime
 		return jFinish(java_do("call",[nHandle,"getRowIdLifetime"]))
 
-	Func getSchemas P1
+	Func getSchemas
+		return jFinish(java_do("call",[nHandle,"getSchemas"]))
+
+	Func @getSchemas P1
 		return jFinish(java_do("callone",[nHandle,"getSchemas",P1]))
 
 	Func getSchemaTerm
@@ -1615,7 +1662,10 @@ Class DatabaseMetaData from JavaObject
 	Func supportsColumnAliasing
 		return java_do("call",[nHandle,"supportsColumnAliasing"])
 
-	Func supportsConvert P1
+	Func supportsConvert
+		return java_do("call",[nHandle,"supportsConvert"])
+
+	Func @supportsConvert P1
 		return java_do("callone",[nHandle,"supportsConvert",P1])
 
 	Func supportsCoreSQLGrammar
@@ -2416,7 +2466,10 @@ Class NClob from JavaObject
 	Func getAsciiStream
 		return jFinish(java_do("call",[nHandle,"getAsciiStream"]))
 
-	Func getCharacterStream P1
+	Func getCharacterStream
+		return jFinish(java_do("call",[nHandle,"getCharacterStream"]))
+
+	Func @getCharacterStream P1
 		return jFinish(java_do("callone",[nHandle,"getCharacterStream",P1]))
 
 	Func getSubString P1,P2
@@ -2551,7 +2604,11 @@ Class PreparedStatement from JavaObject
 	Func init
 		return self
 
-	Func addBatch P1
+	Func addBatch
+		java_do("call",[nHandle,"addBatch"])
+		return self
+
+	Func @addBatch P1
 		java_do("callone",[nHandle,"addBatch",P1])
 		return self
 
@@ -2588,7 +2645,10 @@ Class PreparedStatement from JavaObject
 	Func enquoteNCharLiteral P1
 		return jFinish(java_do("call",[nHandle,"enquoteNCharLiteral",P1]))
 
-	Func execute P1
+	Func execute
+		return java_do("call",[nHandle,"execute"])
+
+	Func @execute P1
 		return java_do("callone",[nHandle,"execute",P1])
 
 	Func executeBatch
@@ -2597,13 +2657,22 @@ Class PreparedStatement from JavaObject
 	Func executeLargeBatch
 		return jFinish(java_do("call",[nHandle,"executeLargeBatch"]))
 
-	Func executeLargeUpdate P1
+	Func executeLargeUpdate
+		return java_do("call",[nHandle,"executeLargeUpdate"])
+
+	Func @executeLargeUpdate P1
 		return java_do("callone",[nHandle,"executeLargeUpdate",P1])
 
-	Func executeQuery P1
+	Func executeQuery
+		return jFinish(java_do("call",[nHandle,"executeQuery"]))
+
+	Func @executeQuery P1
 		return jFinish(java_do("callone",[nHandle,"executeQuery",P1]))
 
-	Func executeUpdate P1
+	Func executeUpdate
+		return java_do("call",[nHandle,"executeUpdate"])
+
+	Func @executeUpdate P1
 		return java_do("callone",[nHandle,"executeUpdate",P1])
 
 	Func getConnection
@@ -2633,7 +2702,10 @@ Class PreparedStatement from JavaObject
 	Func getMetaData
 		return jFinish(java_do("call",[nHandle,"getMetaData"]))
 
-	Func getMoreResults P1
+	Func getMoreResults
+		return java_do("call",[nHandle,"getMoreResults"])
+
+	Func @getMoreResults P1
 		return java_do("callone",[nHandle,"getMoreResults",P1])
 
 	Func getParameterMetaData
@@ -2918,7 +2990,10 @@ Class Ref from JavaObject
 	Func getBaseTypeName
 		return jFinish(java_do("call",[nHandle,"getBaseTypeName"]))
 
-	Func getObject P1
+	Func getObject
+		return jFinish(java_do("call",[nHandle,"getObject"]))
+
+	Func @getObject P1
 		return jFinish(java_do("callone",[nHandle,"getObject",P1]))
 
 	Func setObject P1
@@ -3688,7 +3763,10 @@ Class SQLInput from JavaObject
 	Func readNString
 		return jFinish(java_do("call",[nHandle,"readNString"]))
 
-	Func readObject P1
+	Func readObject
+		return jFinish(java_do("call",[nHandle,"readObject"]))
+
+	Func @readObject P1
 		return jFinish(java_do("callone",[nHandle,"readObject",P1]))
 
 	Func readRef
@@ -4325,7 +4403,10 @@ Class Statement from JavaObject
 	Func getMaxRows
 		return java_do("call",[nHandle,"getMaxRows"])
 
-	Func getMoreResults P1
+	Func getMoreResults
+		return java_do("call",[nHandle,"getMoreResults"])
+
+	Func @getMoreResults P1
 		return java_do("callone",[nHandle,"getMoreResults",P1])
 
 	Func getQueryTimeout
@@ -4445,7 +4526,10 @@ Class Struct from JavaObject
 	Func init
 		return self
 
-	Func getAttributes P1
+	Func getAttributes
+		return jFinish(java_do("call",[nHandle,"getAttributes"]))
+
+	Func @getAttributes P1
 		return jFinish(java_do("callone",[nHandle,"getAttributes",P1]))
 
 	Func getSQLTypeName

@@ -1019,7 +1019,10 @@ Class PrintServiceLookup from Object
 	Func getMultiDocPrintServices P1,P2
 		return jFinish(java_do("call",[nHandle,"getMultiDocPrintServices",P1,P2]))
 
-	Func getPrintServices P1
+	Func getPrintServices
+		return jFinish(java_do("call",[nHandle,"getPrintServices"]))
+
+	Func @getPrintServices P1
 		return jFinish(java_do("callone",[nHandle,"getPrintServices",P1]))
 
 	Func lookupDefaultPrintService

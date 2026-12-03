@@ -214,7 +214,10 @@ Class BeanContext from JavaObject
 	Func stream
 		return jFinish(java_do("call",[nHandle,"stream"]))
 
-	Func toArray P1
+	Func toArray
+		return jFinish(java_do("call",[nHandle,"toArray"]))
+
+	Func @toArray P1
 		return jFinish(java_do("callone",[nHandle,"toArray",P1]))
 
 	Func GetglobalHierarchyLock
@@ -870,7 +873,10 @@ Class BeanContextServices from JavaObject
 	Func stream
 		return jFinish(java_do("call",[nHandle,"stream"]))
 
-	Func toArray P1
+	Func toArray
+		return jFinish(java_do("call",[nHandle,"toArray"]))
+
+	Func @toArray P1
 		return jFinish(java_do("callone",[nHandle,"toArray",P1]))
 
 	Func GetglobalHierarchyLock
@@ -1044,7 +1050,10 @@ Class BeanContextSupport from BeanContextChildSupport
 	Func stream
 		return jFinish(java_do("call",[nHandle,"stream"]))
 
-	Func toArray P1
+	Func toArray
+		return jFinish(java_do("call",[nHandle,"toArray"]))
+
+	Func @toArray P1
 		return jFinish(java_do("callone",[nHandle,"toArray",P1]))
 
 	Func vetoableChange P1

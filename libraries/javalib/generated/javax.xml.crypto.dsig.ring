@@ -957,7 +957,10 @@ Class XMLSignatureFactory from Object
 	Func init
 		return self
 
-	Func getInstance P1
+	Func getInstance
+		return jFinish(java_do("scall",["javax.xml.crypto.dsig.XMLSignatureFactory","getInstance"]))
+
+	Func @getInstance P1
 		return jFinish(java_do("scallone",["javax.xml.crypto.dsig.XMLSignatureFactory","getInstance",P1]))
 
 	Func getKeyInfoFactory

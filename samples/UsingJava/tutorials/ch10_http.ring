@@ -19,7 +19,7 @@ URI = new URI
 HttpServer = new HttpServer
 
 # 1. the server: a handler is a Ring function that Java calls for each request
-oServer = HttpServer.create([ (new InetSocketAddress).@New(["127.0.0.1",0]) , 0 ])
+oServer = HttpServer.@create([ (new InetSocketAddress).@New(["127.0.0.1",0]) , 0 ])
 oServer.createContext(["/hello","onHello"])
 oServer.createContext(["/echo","onEcho"])
 oServer.start()
@@ -30,17 +30,17 @@ cBase = "http://127.0.0.1:" + nPort
 # 2. the client sends a GET request. The handler of the server is Ring code, and the Ring program is also the one that waits for the answer, so the request is sent
 # with sendAsync and the program waits with jWaitUntil, which runs the handler meanwhile (send() would block the program and the handler could not run)
 oClient = HttpClient.newHttpClient()
-oRequest = HttpRequest.newBuilder(NULL).uri(URI.create(cBase + "/hello?name=Ring")).build()
+oRequest = HttpRequest.newBuilder().uri(URI.create(cBase + "/hello?name=Ring")).build()
 oResponse = fetch(oRequest)
 ? oResponse.statusCode()
 ? oResponse.body()
 
 # 3. a POST request with a body
-oPost = HttpRequest.newBuilder(NULL).uri(URI.create(cBase + "/echo")).POST(BodyPublishers.ofString("text from the client")).build()
+oPost = HttpRequest.newBuilder().uri(URI.create(cBase + "/echo")).POST(BodyPublishers.ofString("text from the client")).build()
 ? fetch(oPost).body()
 
 # 4. a missing path gives 404
-oMissing = HttpRequest.newBuilder(NULL).uri(URI.create(cBase + "/nothing")).build()
+oMissing = HttpRequest.newBuilder().uri(URI.create(cBase + "/nothing")).build()
 ? fetch(oMissing).statusCode()
 
 oServer.stop(0)
@@ -48,7 +48,7 @@ oServer.stop(0)
 
 # sends a request and waits for the response
 func fetch oRequest
-	oFuture = oClient.sendAsync([oRequest,BodyHandlers.ofString(NULL)])
+	oFuture = oClient.sendAsync([oRequest,BodyHandlers.ofString()])
 	jWaitUntil("futureReady",10000)
 	return oFuture.join()
 
@@ -72,7 +72,7 @@ func onEcho aArgs
 	reply(oExchange,"echo: " + cText)
 
 func reply oExchange,cText
-	oBytes = new String(cText).getBytes("UTF-8")
+	oBytes = new String(cText).@getBytes("UTF-8")
 	oExchange.sendResponseHeaders(200,len(cText))
 	oOut = oExchange.getResponseBody()
 	oOut.write(oBytes)

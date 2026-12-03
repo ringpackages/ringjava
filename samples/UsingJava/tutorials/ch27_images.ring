@@ -15,7 +15,7 @@ oG.fillRect(0,0,100,60)
 oG.setColor(jColor(30,30,220))
 oG.fillRect(60,10,30,30)
 oG.dispose()
-? "size " + oImage.getWidth(NULL) + " x " + oImage.getHeight(NULL)
+? "size " + oImage.getWidth() + " x " + oImage.getHeight()
 
 # 2. the colour of a pixel is a number 0xRRGGBB
 ? "pixel (5,5)   = " + (oImage.getRGB([5,5]) & 16777215)
@@ -31,7 +31,7 @@ oFile = jNew("java.io.File",[jProperty("java.io.tmpdir") + "/ringjava_tutorial.p
 jStatic("javax.imageio.ImageIO","write",[oImage,"png",oFile])
 ? "saved " + oFile.length() + " bytes? " + (oFile.length() > 100)
 oBack = jStatic("javax.imageio.ImageIO","read",[oFile])
-? "read back " + oBack.getWidth(NULL) + " x " + oBack.getHeight(NULL) + ", same pixel: " + (oBack.getRGB([70,20]) = oImage.getRGB([70,20]))
+? "read back " + oBack.getWidth() + " x " + oBack.getHeight() + ", same pixel: " + (oBack.getRGB([70,20]) = oImage.getRGB([70,20]))
 oFile.delete()
 
 # 5. a loop over the pixels is a call into Java for every pixel: count the blue ones for a small picture

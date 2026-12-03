@@ -43,7 +43,7 @@ jAutoClose()
 jMainLoop()
 
 func onSave aArgs
-	cName = oName.getText(NULL)
+	cName = oName.getText()
 	if trim(cName) = ""
 		jMessage("Please write the name","Registration")
 		return
@@ -52,5 +52,5 @@ func onSave aArgs
 	if oNews.isSelected()
 		cNews = "yes"
 	ok
-	? "Saved: " + cName + ", " + oEmail.getText(NULL) + ", " + oCountry.getSelectedItem() + ", news: " + cNews
+	? "Saved: " + cName + ", " + oEmail.getText() + ", " + oCountry.getSelectedItem() + ", news: " + cNews
 	jMessage("Saved " + cName,"Registration")

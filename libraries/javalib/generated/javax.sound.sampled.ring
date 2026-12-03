@@ -394,13 +394,19 @@ Class AudioSystem from Object
 	Func getAudioFileFormat P1
 		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getAudioFileFormat",P1]))
 
-	Func getAudioFileTypes P1
+	Func getAudioFileTypes
+		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getAudioFileTypes"]))
+
+	Func @getAudioFileTypes P1
 		return jFinish(java_do("scallone",["javax.sound.sampled.AudioSystem","getAudioFileTypes",P1]))
 
 	Func getAudioInputStream P1
 		return jFinish(java_do("scallone",["javax.sound.sampled.AudioSystem","getAudioInputStream",P1]))
 
-	Func getClip P1
+	Func getClip
+		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getClip"]))
+
+	Func @getClip P1
 		return jFinish(java_do("scallone",["javax.sound.sampled.AudioSystem","getClip",P1]))
 
 	Func getLine P1
@@ -640,7 +646,11 @@ Class Clip from JavaObject
 		java_do("call",[nHandle,"loop",P1])
 		return self
 
-	Func open P1
+	Func open
+		java_do("call",[nHandle,"open"])
+		return self
+
+	Func @open P1
 		java_do("callone",[nHandle,"open",P1])
 		return self
 
@@ -1256,13 +1266,19 @@ Class Mixer from JavaObject
 	Func getMixerInfo
 		return jFinish(java_do("call",[nHandle,"getMixerInfo"]))
 
-	Func getSourceLineInfo P1
+	Func getSourceLineInfo
+		return jFinish(java_do("call",[nHandle,"getSourceLineInfo"]))
+
+	Func @getSourceLineInfo P1
 		return jFinish(java_do("callone",[nHandle,"getSourceLineInfo",P1]))
 
 	Func getSourceLines
 		return jFinish(java_do("call",[nHandle,"getSourceLines"]))
 
-	Func getTargetLineInfo P1
+	Func getTargetLineInfo
+		return jFinish(java_do("call",[nHandle,"getTargetLineInfo"]))
+
+	Func @getTargetLineInfo P1
 		return jFinish(java_do("callone",[nHandle,"getTargetLineInfo",P1]))
 
 	Func getTargetLines
@@ -1551,7 +1567,11 @@ Class SourceDataLine from JavaObject
 	Func isRunning
 		return java_do("call",[nHandle,"isRunning"])
 
-	Func open P1
+	Func open
+		java_do("call",[nHandle,"open"])
+		return self
+
+	Func @open P1
 		java_do("callone",[nHandle,"open",P1])
 		return self
 
@@ -1649,7 +1669,11 @@ Class TargetDataLine from JavaObject
 	Func isRunning
 		return java_do("call",[nHandle,"isRunning"])
 
-	Func open P1
+	Func open
+		java_do("call",[nHandle,"open"])
+		return self
+
+	Func @open P1
 		java_do("callone",[nHandle,"open",P1])
 		return self
 

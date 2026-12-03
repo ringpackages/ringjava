@@ -34,7 +34,7 @@ jtCheck("script statements",jSqlScript(oDb,"create table a(x int); insert into a
 
 # the whole JDBC through the generated classes
 oStmt = oDb.prepareStatement("select * from people")
-oRs = oStmt.executeQuery(NULL)
+oRs = oStmt.executeQuery()
 nRows = 0
 while oRs.@next()
 	nRows++

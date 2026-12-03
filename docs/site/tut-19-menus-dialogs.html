@@ -151,7 +151,7 @@ jMainLoop()
 	oArea.<span class="f">append</span>(jStatic(<span class="s">"java.time.LocalDate"</span>,<span class="s">"now"</span>,[]).<span class="f">toString</span>() + nl)
 
 <span class="k">func</span> <span class="f">onCount</span> aArgs
-	nWords = len(str2list(substr(trim(substr(oArea.<span class="f">getText</span>(<span class="k">NULL</span>),<span class="s">" "</span>,nl)),<span class="s">"  "</span>,nl)))
+	nWords = len(str2list(substr(trim(substr(oArea.<span class="f">getText</span>(),<span class="s">" "</span>,nl)),<span class="s">"  "</span>,nl)))
 	jMessage(<span class="s">"Words"</span>,<span class="s">"The text has "</span> + nWords + <span class="s">" words"</span>)
 
 <span class="k">func</span> <span class="f">onExit</span> aArgs

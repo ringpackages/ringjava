@@ -27,7 +27,7 @@ jtCheck("array setItem",oInts.item(1),100)
 oZeros = jArray("double",3)
 jtCheck("zero array",oZeros.toList(),[0,0,0])
 jtCheck("string array",jToList(jArray("java.lang.String",["x","y"])),["x","y"])
-oBytes = (new String("Hi!")).getBytes(NULL)
+oBytes = (new String("Hi!")).getBytes()
 jtCheck("bytes are a text",oBytes,"Hi!")
 jtCheck("text to bytes",(new String(oBytes)).length(),3)
 

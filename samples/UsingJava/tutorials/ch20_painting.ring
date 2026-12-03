@@ -49,7 +49,7 @@ oFile = (new File).@New([ "painting.png" ])
 ImageIO.write(oImage,"png",oFile)
 ? "file written: " + oFile.exists() + ", " + (oFile.length() > 1000)
 oBack = ImageIO.read(oFile)
-? "size: " + oBack.getWidth(NULL) + " x " + oBack.getHeight(NULL)
+? "size: " + oBack.getWidth() + " x " + oBack.getHeight()
 oFile.delete()
 
 # the window shows the image in a label

@@ -115,16 +115,28 @@ Class BevelBorder from AbstractBorder
 	Func getBevelType
 		return java_do("call",[nHandle,"getBevelType"])
 
-	Func getHighlightInnerColor P1
+	Func getHighlightInnerColor
+		return jFinish(java_do("call",[nHandle,"getHighlightInnerColor"]))
+
+	Func @getHighlightInnerColor P1
 		return jFinish(java_do("callone",[nHandle,"getHighlightInnerColor",P1]))
 
-	Func getHighlightOuterColor P1
+	Func getHighlightOuterColor
+		return jFinish(java_do("call",[nHandle,"getHighlightOuterColor"]))
+
+	Func @getHighlightOuterColor P1
 		return jFinish(java_do("callone",[nHandle,"getHighlightOuterColor",P1]))
 
-	Func getShadowInnerColor P1
+	Func getShadowInnerColor
+		return jFinish(java_do("call",[nHandle,"getShadowInnerColor"]))
+
+	Func @getShadowInnerColor P1
 		return jFinish(java_do("callone",[nHandle,"getShadowInnerColor",P1]))
 
-	Func getShadowOuterColor P1
+	Func getShadowOuterColor
+		return jFinish(java_do("call",[nHandle,"getShadowOuterColor"]))
+
+	Func @getShadowOuterColor P1
 		return jFinish(java_do("callone",[nHandle,"getShadowOuterColor",P1]))
 
 	Func GetRAISED
@@ -214,6 +226,12 @@ Class EmptyBorder from AbstractBorder
 		jvConstruct(["javax.swing.border.EmptyBorder",P1])
 		return self
 
+	Func getBorderInsets
+		return jFinish(java_do("call",[nHandle,"getBorderInsets"]))
+
+	Func @getBorderInsets P1
+		return jFinish(java_do("callone",[nHandle,"getBorderInsets",P1]))
+
 # javax.swing.border.EtchedBorder (class)
 Class EtchedBorder from AbstractBorder
 
@@ -241,10 +259,16 @@ Class EtchedBorder from AbstractBorder
 	Func getEtchType
 		return java_do("call",[nHandle,"getEtchType"])
 
-	Func getHighlightColor P1
+	Func getHighlightColor
+		return jFinish(java_do("call",[nHandle,"getHighlightColor"]))
+
+	Func @getHighlightColor P1
 		return jFinish(java_do("callone",[nHandle,"getHighlightColor",P1]))
 
-	Func getShadowColor P1
+	Func getShadowColor
+		return jFinish(java_do("call",[nHandle,"getShadowColor"]))
+
+	Func @getShadowColor P1
 		return jFinish(java_do("callone",[nHandle,"getShadowColor",P1]))
 
 	Func GetRAISED

@@ -259,8 +259,11 @@ Class ContentModel from Object
 	Func empty
 		return java_do("call",[nHandle,"empty"])
 
-	Func first P1
-		return jFinish(java_do("callone",[nHandle,"first",P1]))
+	Func first
+		return jFinish(java_do("call",[nHandle,"first"]))
+
+	Func @first P1
+		return java_do("callone",[nHandle,"first",P1])
 
 	Func getElements P1
 		java_do("call",[nHandle,"getElements",P1])

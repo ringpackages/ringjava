@@ -89,7 +89,7 @@ func selfTest
 	playAgainst(3,3)
 	aChecks + ["a tie text",oResult.getText(),"Tie: both chose Scissors"]
 	aChecks + ["the score",oScore.getText(),"Wins 1   Losses 1   Ties 1"]
-	aButtons[2].doClick(NULL)
+	aButtons[2].doClick()
 	aChecks + ["a button plays a round",nWins + nLosses + nTies,4]
 	aChecks + ["the history",oHistory.getSize(),4]
 	return aChecks

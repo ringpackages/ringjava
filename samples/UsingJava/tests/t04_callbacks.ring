@@ -63,7 +63,7 @@ oPool = (new Executors).newFixedThreadPool(2)
 oFuture = oPool.submit("compute")
 nWait = 0
 jWaitUntil("futureDone",5000)
-jtCheck("future value",oFuture.@get(NULL),42)
+jtCheck("future value",oFuture.@get(),42)
 oPool.shutdown()
 
 

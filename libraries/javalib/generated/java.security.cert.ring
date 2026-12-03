@@ -381,7 +381,10 @@ Class CertPath from Object
 	Func getCertificates
 		return jFinish(java_do("call",[nHandle,"getCertificates"]))
 
-	Func getEncoded P1
+	Func getEncoded
+		return jFinish(java_do("call",[nHandle,"getEncoded"]))
+
+	Func @getEncoded P1
 		return jFinish(java_do("callone",[nHandle,"getEncoded",P1]))
 
 	Func getEncodings
@@ -2201,7 +2204,11 @@ Class X509Certificate from CertCertificate
 	Func init
 		return self
 
-	Func checkValidity P1
+	Func checkValidity
+		java_do("call",[nHandle,"checkValidity"])
+		return self
+
+	Func @checkValidity P1
 		java_do("callone",[nHandle,"checkValidity",P1])
 		return self
 

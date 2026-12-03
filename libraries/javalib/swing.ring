@@ -10,7 +10,7 @@
 	jMainLoop()
 
 	func onHello aArgs
-		jMessage("Hello " + oName.getText(NULL),"Hello")
+		jMessage("Hello " + oName.getText(),"Hello")
 
 	The objects are the ones of Swing (JFrame, JPanel, JButton ...), so every method of Swing can still be used on them. A handler is the name of a Ring
 	function that gets the Java event in aArgs (the same as oButton.addActionListener("name")), or "" for none.
@@ -451,11 +451,11 @@ class JCanvas
 
 	# The width of a text in pixels, in the current font
 	func textWidth  cText
-		return cv_oGraphics.getFontMetrics(NULL).stringWidth(cText)
+		return cv_oGraphics.getFontMetrics().stringWidth(cText)
 
 	# The height of a line of text in pixels, in the current font
 	func textHeight
-		return cv_oGraphics.getFontMetrics(NULL).getHeight()
+		return cv_oGraphics.getFontMetrics().getHeight()
 
 	# A text with its base line at nY
 	func text  cText, nX, nY
@@ -483,7 +483,7 @@ class JCanvas
 
 	# Show what has been drawn
 	func update
-		cv_oLabel.repaint(NULL)
+		cv_oLabel.repaint()
 		return self
 
 	# Save the picture: oCanvas.save("picture.png")  (the format is the extension: png, jpg, bmp, gif). An error when the picture could not be written

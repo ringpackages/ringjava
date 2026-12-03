@@ -37,7 +37,10 @@ Class X500Principal from Object
 	Func getEncoded
 		return jFinish(java_do("call",[nHandle,"getEncoded"]))
 
-	Func getName P1
+	Func getName
+		return jFinish(java_do("call",[nHandle,"getName"]))
+
+	Func @getName P1
 		return jFinish(java_do("callone",[nHandle,"getName",P1]))
 
 	Func implies P1

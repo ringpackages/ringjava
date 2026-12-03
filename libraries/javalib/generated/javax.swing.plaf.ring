@@ -884,7 +884,10 @@ Class LayerUI from ComponentUI
 		java_do("call",[nHandle,"eventDispatched",P1,P2])
 		return self
 
-	Func getPropertyChangeListeners P1
+	Func getPropertyChangeListeners
+		return jFinish(java_do("call",[nHandle,"getPropertyChangeListeners"]))
+
+	Func @getPropertyChangeListeners P1
 		return jFinish(java_do("callone",[nHandle,"getPropertyChangeListeners",P1]))
 
 	Func imageUpdate P1,P2,P3,P4,P5,P6,P7

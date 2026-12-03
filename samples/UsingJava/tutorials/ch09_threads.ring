@@ -21,7 +21,7 @@ jJoin(oThread)
 oPool = Executors.newFixedThreadPool(2)
 oFuture = oPool.submit("compute")
 jWaitUntil("futureDone",5000)           # get() would block the Ring program, which has to run the callback: wait with jWaitUntil first
-? "future: " + oFuture.@get(NULL)
+? "future: " + oFuture.@get()
 
 # 3. several tasks: each one is a Ring function that runs while the Ring program waits
 aFutures = []
@@ -31,7 +31,7 @@ next
 jWaitUntil("allDone",5000)
 nSum = 0
 for oOne in aFutures
-	nSum += oOne.@get(NULL)
+	nSum += oOne.@get()
 next
 ? "sum of four results: " + nSum
 

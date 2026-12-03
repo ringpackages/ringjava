@@ -536,7 +536,11 @@ Class Object from JavaObject
 		java_do("call",[nHandle,"notifyAll"])
 		return self
 
-	Func wait P1
+	Func wait
+		java_do("call",[nHandle,"wait"])
+		return self
+
+	Func @wait P1
 		java_do("callone",[nHandle,"wait",P1])
 		return self
 
@@ -587,7 +591,11 @@ Class Throwable from Object
 	Func initCause P1
 		return jFinish(java_do("call",[nHandle,"initCause",P1]))
 
-	Func printStackTrace P1
+	Func printStackTrace
+		java_do("call",[nHandle,"printStackTrace"])
+		return self
+
+	Func @printStackTrace P1
 		java_do("callone",[nHandle,"printStackTrace",P1])
 		return self
 
@@ -925,11 +933,8 @@ Class Boolean from Object
 	Func getBoolean P1
 		return java_do("scall",["java.lang.Boolean","getBoolean",P1])
 
-	Func hashCode P1
-		if nHandle = 0
-			return java_do("scallone",["java.lang.Boolean","hashCode",P1])
-		ok
-		return java_do("callone",[nHandle,"hashCode",P1])
+	Func @hashCode P1
+		return java_do("scallone",["java.lang.Boolean","hashCode",P1])
 
 	Func logicalAnd P1,P2
 		return java_do("scall",["java.lang.Boolean","logicalAnd",P1,P2])
@@ -1060,11 +1065,8 @@ Class Byte from Number
 	Func describeConstable
 		return jFinish(java_do("call",[nHandle,"describeConstable"]))
 
-	Func hashCode P1
-		if nHandle = 0
-			return java_do("scallone",["java.lang.Byte","hashCode",P1])
-		ok
-		return java_do("callone",[nHandle,"hashCode",P1])
+	Func @hashCode P1
+		return java_do("scallone",["java.lang.Byte","hashCode",P1])
 
 	Func parseByte P1
 		return java_do("scallone",["java.lang.Byte","parseByte",P1])
@@ -1277,11 +1279,8 @@ Class Character from Object
 	Func getType P1
 		return java_do("scall",["java.lang.Character","getType",P1])
 
-	Func hashCode P1
-		if nHandle = 0
-			return java_do("scallone",["java.lang.Character","hashCode",P1])
-		ok
-		return java_do("callone",[nHandle,"hashCode",P1])
+	Func @hashCode P1
+		return java_do("scallone",["java.lang.Character","hashCode",P1])
 
 	Func highSurrogate P1
 		return java_do("scall",["java.lang.Character","highSurrogate",P1])
@@ -4381,26 +4380,23 @@ Class Double from Number
 	Func doubleToRawLongBits P1
 		return java_do("scall",["java.lang.Double","doubleToRawLongBits",P1])
 
-	Func hashCode P1
-		if nHandle = 0
-			return java_do("scallone",["java.lang.Double","hashCode",P1])
-		ok
-		return java_do("callone",[nHandle,"hashCode",P1])
+	Func @hashCode P1
+		return java_do("scallone",["java.lang.Double","hashCode",P1])
 
 	Func isFinite P1
 		return java_do("scall",["java.lang.Double","isFinite",P1])
 
-	Func isInfinite P1
-		if nHandle = 0
-			return java_do("scallone",["java.lang.Double","isInfinite",P1])
-		ok
-		return java_do("callone",[nHandle,"isInfinite",P1])
+	Func isInfinite
+		return java_do("call",[nHandle,"isInfinite"])
 
-	Func isNaN P1
-		if nHandle = 0
-			return java_do("scallone",["java.lang.Double","isNaN",P1])
-		ok
-		return java_do("callone",[nHandle,"isNaN",P1])
+	Func @isInfinite P1
+		return java_do("scallone",["java.lang.Double","isInfinite",P1])
+
+	Func isNaN
+		return java_do("call",[nHandle,"isNaN"])
+
+	Func @isNaN P1
+		return java_do("scallone",["java.lang.Double","isNaN",P1])
 
 	Func longBitsToDouble P1
 		return java_do("scall",["java.lang.Double","longBitsToDouble",P1])
@@ -4593,11 +4589,8 @@ Class Float from Number
 	Func floatToRawIntBits P1
 		return java_do("scall",["java.lang.Float","floatToRawIntBits",P1])
 
-	Func hashCode P1
-		if nHandle = 0
-			return java_do("scallone",["java.lang.Float","hashCode",P1])
-		ok
-		return java_do("callone",[nHandle,"hashCode",P1])
+	Func @hashCode P1
+		return java_do("scallone",["java.lang.Float","hashCode",P1])
 
 	Func intBitsToFloat P1
 		return java_do("scall",["java.lang.Float","intBitsToFloat",P1])
@@ -4605,17 +4598,17 @@ Class Float from Number
 	Func isFinite P1
 		return java_do("scall",["java.lang.Float","isFinite",P1])
 
-	Func isInfinite P1
-		if nHandle = 0
-			return java_do("scallone",["java.lang.Float","isInfinite",P1])
-		ok
-		return java_do("callone",[nHandle,"isInfinite",P1])
+	Func isInfinite
+		return java_do("call",[nHandle,"isInfinite"])
 
-	Func isNaN P1
-		if nHandle = 0
-			return java_do("scallone",["java.lang.Float","isNaN",P1])
-		ok
-		return java_do("callone",[nHandle,"isNaN",P1])
+	Func @isInfinite P1
+		return java_do("scallone",["java.lang.Float","isInfinite",P1])
+
+	Func isNaN
+		return java_do("call",[nHandle,"isNaN"])
+
+	Func @isNaN P1
+		return java_do("scallone",["java.lang.Float","isNaN",P1])
 
 	Func max P1,P2
 		return java_do("scall",["java.lang.Float","max",P1,P2])
@@ -4702,11 +4695,18 @@ Class IO from Object
 		java_do("scall",["java.lang.IO","print",P1])
 		return 1
 
-	Func println P1
+	Func println
+		java_do("scall",["java.lang.IO","println"])
+		return 1
+
+	Func @println P1
 		java_do("scallone",["java.lang.IO","println",P1])
 		return 1
 
-	Func readln P1
+	Func readln
+		return jFinish(java_do("scall",["java.lang.IO","readln"]))
+
+	Func @readln P1
 		return jFinish(java_do("scallone",["java.lang.IO","readln",P1]))
 
 # java.lang.IllegalAccessError (class)
@@ -5019,11 +5019,8 @@ Class Integer from Number
 	Func getInteger P1
 		return jFinish(java_do("scallone",["java.lang.Integer","getInteger",P1]))
 
-	Func hashCode P1
-		if nHandle = 0
-			return java_do("scallone",["java.lang.Integer","hashCode",P1])
-		ok
-		return java_do("callone",[nHandle,"hashCode",P1])
+	Func @hashCode P1
+		return java_do("scallone",["java.lang.Integer","hashCode",P1])
 
 	Func highestOneBit P1
 		return java_do("scall",["java.lang.Integer","highestOneBit",P1])
@@ -5283,11 +5280,8 @@ Class Long from Number
 	Func getLong P1
 		return jFinish(java_do("scallone",["java.lang.Long","getLong",P1]))
 
-	Func hashCode P1
-		if nHandle = 0
-			return java_do("scallone",["java.lang.Long","hashCode",P1])
-		ok
-		return java_do("callone",[nHandle,"hashCode",P1])
+	Func @hashCode P1
+		return java_do("scallone",["java.lang.Long","hashCode",P1])
 
 	Func highestOneBit P1
 		return java_do("scall",["java.lang.Long","highestOneBit",P1])
@@ -6064,7 +6058,10 @@ Class Package_ from Object
 	Func isCompatibleWith P1
 		return java_do("call",[nHandle,"isCompatibleWith",P1])
 
-	Func isSealed P1
+	Func isSealed
+		return java_do("call",[nHandle,"isSealed"])
+
+	Func @isSealed P1
 		return java_do("callone",[nHandle,"isSealed",P1])
 
 # java.lang.Process (abstract)
@@ -6101,7 +6098,10 @@ Class Process from Object
 	Func destroyForcibly
 		return jFinish(java_do("call",[nHandle,"destroyForcibly"]))
 
-	Func errorReader P1
+	Func errorReader
+		return jFinish(java_do("call",[nHandle,"errorReader"]))
+
+	Func @errorReader P1
 		return jFinish(java_do("callone",[nHandle,"errorReader",P1]))
 
 	Func exitValue
@@ -6119,7 +6119,10 @@ Class Process from Object
 	Func info
 		return jFinish(java_do("call",[nHandle,"info"]))
 
-	Func inputReader P1
+	Func inputReader
+		return jFinish(java_do("call",[nHandle,"inputReader"]))
+
+	Func @inputReader P1
 		return jFinish(java_do("callone",[nHandle,"inputReader",P1]))
 
 	Func isAlive
@@ -6128,7 +6131,10 @@ Class Process from Object
 	Func onExit
 		return jFinish(java_do("call",[nHandle,"onExit"]))
 
-	Func outputWriter P1
+	Func outputWriter
+		return jFinish(java_do("call",[nHandle,"outputWriter"]))
+
+	Func @outputWriter P1
 		return jFinish(java_do("callone",[nHandle,"outputWriter",P1]))
 
 	Func pid
@@ -6140,7 +6146,10 @@ Class Process from Object
 	Func toHandle
 		return jFinish(java_do("call",[nHandle,"toHandle"]))
 
-	Func waitFor P1
+	Func waitFor
+		return java_do("call",[nHandle,"waitFor"])
+
+	Func @waitFor P1
 		return java_do("callone",[nHandle,"waitFor",P1])
 
 # java.lang.ProcessBuilder (class)
@@ -6165,10 +6174,16 @@ Class ProcessBuilder from Object
 		jvConstruct(["java.lang.ProcessBuilder",P1])
 		return self
 
-	Func command P1
+	Func command
+		return jFinish(java_do("call",[nHandle,"command"]))
+
+	Func @command P1
 		return jFinish(java_do("callone",[nHandle,"command",P1]))
 
-	Func directory P1
+	Func directory
+		return jFinish(java_do("call",[nHandle,"directory"]))
+
+	Func @directory P1
 		return jFinish(java_do("callone",[nHandle,"directory",P1]))
 
 	Func environment
@@ -6177,16 +6192,28 @@ Class ProcessBuilder from Object
 	Func inheritIO
 		return jFinish(java_do("call",[nHandle,"inheritIO"]))
 
-	Func redirectError P1
+	Func redirectError
+		return jFinish(java_do("call",[nHandle,"redirectError"]))
+
+	Func @redirectError P1
 		return jFinish(java_do("callone",[nHandle,"redirectError",P1]))
 
-	Func redirectErrorStream P1
+	Func redirectErrorStream
+		return java_do("call",[nHandle,"redirectErrorStream"])
+
+	Func @redirectErrorStream P1
 		return jFinish(java_do("callone",[nHandle,"redirectErrorStream",P1]))
 
-	Func redirectInput P1
+	Func redirectInput
+		return jFinish(java_do("call",[nHandle,"redirectInput"]))
+
+	Func @redirectInput P1
 		return jFinish(java_do("callone",[nHandle,"redirectInput",P1]))
 
-	Func redirectOutput P1
+	Func redirectOutput
+		return jFinish(java_do("call",[nHandle,"redirectOutput"]))
+
+	Func @redirectOutput P1
 		return jFinish(java_do("callone",[nHandle,"redirectOutput",P1]))
 
 	Func start
@@ -6896,11 +6923,8 @@ Class Short from Number
 	Func describeConstable
 		return jFinish(java_do("call",[nHandle,"describeConstable"]))
 
-	Func hashCode P1
-		if nHandle = 0
-			return java_do("scallone",["java.lang.Short","hashCode",P1])
-		ok
-		return java_do("callone",[nHandle,"hashCode",P1])
+	Func @hashCode P1
+		return java_do("scallone",["java.lang.Short","hashCode",P1])
 
 	Func parseShort P1
 		return java_do("scallone",["java.lang.Short","parseShort",P1])
@@ -6977,7 +7001,10 @@ Class StableValue from JavaObject
 	Func map P1,P2
 		return jFinish(java_do("scall",["java.lang.StableValue","map",P1,P2]))
 
-	Func of P1
+	Func of
+		return jFinish(java_do("scall",["java.lang.StableValue","of"]))
+
+	Func @of P1
 		return jFinish(java_do("scallone",["java.lang.StableValue","of",P1]))
 
 	Func orElse P1
@@ -7095,7 +7122,10 @@ Class StackWalker from Object
 	Func getCallerClass
 		return jFinish(java_do("call",[nHandle,"getCallerClass"]))
 
-	Func getInstance P1
+	Func getInstance
+		return jFinish(java_do("scall",["java.lang.StackWalker","getInstance"]))
+
+	Func @getInstance P1
 		return jFinish(java_do("scallone",["java.lang.StackWalker","getInstance",P1]))
 
 	Func walk P1
@@ -7485,7 +7515,10 @@ Class String from Object
 	Func formatted P1
 		return jFinish(java_do("call",[nHandle,"formatted",P1]))
 
-	Func getBytes P1
+	Func getBytes
+		return jFinish(java_do("call",[nHandle,"getBytes"]))
+
+	Func @getBytes P1
 		return jFinish(java_do("callone",[nHandle,"getBytes",P1]))
 
 	Func getChars P1,P2,P3,P4
@@ -7573,10 +7606,16 @@ Class String from Object
 	Func toCharArray
 		return jFinish(java_do("call",[nHandle,"toCharArray"]))
 
-	Func toLowerCase P1
+	Func toLowerCase
+		return jFinish(java_do("call",[nHandle,"toLowerCase"]))
+
+	Func @toLowerCase P1
 		return jFinish(java_do("callone",[nHandle,"toLowerCase",P1]))
 
-	Func toUpperCase P1
+	Func toUpperCase
+		return jFinish(java_do("call",[nHandle,"toUpperCase"]))
+
+	Func @toUpperCase P1
 		return jFinish(java_do("callone",[nHandle,"toUpperCase",P1]))
 
 	Func transform P1
@@ -7883,7 +7922,10 @@ Class System from Object
 		java_do("scall",["java.lang.System","gc"])
 		return 1
 
-	Func getenv P1
+	Func getenv
+		return jFinish(java_do("scall",["java.lang.System","getenv"]))
+
+	Func @getenv P1
 		return jFinish(java_do("scallone",["java.lang.System","getenv",P1]))
 
 	Func getLogger P1
@@ -8173,7 +8215,11 @@ Class Thread from Object
 	Func isVirtual
 		return java_do("call",[nHandle,"isVirtual"])
 
-	Func join P1
+	Func join
+		java_do("call",[nHandle,"join"])
+		return self
+
+	Func @join P1
 		return java_do("callone",[nHandle,"join",P1])
 
 	Func ofPlatform
@@ -8420,7 +8466,10 @@ Class ThreadBuilderOfPlatform from JavaObject
 	Func init
 		return self
 
-	Func daemon P1
+	Func daemon
+		return jFinish(java_do("call",[nHandle,"daemon"]))
+
+	Func @daemon P1
 		return jFinish(java_do("callone",[nHandle,"daemon",P1]))
 
 	Func factory

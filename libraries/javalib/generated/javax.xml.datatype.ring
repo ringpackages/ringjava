@@ -271,10 +271,16 @@ Class DatatypeFactory from Object
 	Func newDurationYearMonth P1
 		return jFinish(java_do("callone",[nHandle,"newDurationYearMonth",P1]))
 
-	Func newInstance P1
+	Func newInstance
+		return jFinish(java_do("scall",["javax.xml.datatype.DatatypeFactory","newInstance"]))
+
+	Func @newInstance P1
 		return jFinish(java_do("scallone",["javax.xml.datatype.DatatypeFactory","newInstance",P1]))
 
-	Func newXMLGregorianCalendar P1
+	Func newXMLGregorianCalendar
+		return jFinish(java_do("call",[nHandle,"newXMLGregorianCalendar"]))
+
+	Func @newXMLGregorianCalendar P1
 		return jFinish(java_do("callone",[nHandle,"newXMLGregorianCalendar",P1]))
 
 	Func newXMLGregorianCalendarDate P1,P2,P3,P4
@@ -433,7 +439,10 @@ Class XMLGregorianCalendar from Object
 	Func getSecond
 		return java_do("call",[nHandle,"getSecond"])
 
-	Func getTimezone P1
+	Func getTimezone
+		return java_do("call",[nHandle,"getTimezone"])
+
+	Func @getTimezone P1
 		return jFinish(java_do("callone",[nHandle,"getTimezone",P1]))
 
 	Func getXMLSchemaType
@@ -492,7 +501,10 @@ Class XMLGregorianCalendar from Object
 		java_do("call",[nHandle,"setYear",P1])
 		return self
 
-	Func toGregorianCalendar P1
+	Func toGregorianCalendar
+		return jFinish(java_do("call",[nHandle,"toGregorianCalendar"]))
+
+	Func @toGregorianCalendar P1
 		return jFinish(java_do("callone",[nHandle,"toGregorianCalendar",P1]))
 
 	Func toXMLFormat

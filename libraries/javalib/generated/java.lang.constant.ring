@@ -70,7 +70,10 @@ Class ClassDesc from JavaObject
 	Func init
 		return self
 
-	Func arrayType P1
+	Func arrayType
+		return jFinish(java_do("call",[nHandle,"arrayType"]))
+
+	Func @arrayType P1
 		return jFinish(java_do("callone",[nHandle,"arrayType",P1]))
 
 	Func componentType

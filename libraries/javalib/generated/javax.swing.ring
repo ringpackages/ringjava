@@ -864,13 +864,16 @@ Class JComponent from Container
 	Func getInheritsPopupMenu
 		return java_do("call",[nHandle,"getInheritsPopupMenu"])
 
-	Func getInputMap P1
+	Func getInputMap
+		return jFinish(java_do("call",[nHandle,"getInputMap"]))
+
+	Func @getInputMap P1
 		return jFinish(java_do("callone",[nHandle,"getInputMap",P1]))
 
 	Func getInputVerifier
 		return jFinish(java_do("call",[nHandle,"getInputVerifier"]))
 
-	Func getInsets P1
+	Func @getInsets P1
 		return jFinish(java_do("callone",[nHandle,"getInsets",P1]))
 
 	Func getNextFocusableComponent
@@ -888,7 +891,10 @@ Class JComponent from Container
 	Func getToolTipLocation P1
 		return jFinish(java_do("call",[nHandle,"getToolTipLocation",P1]))
 
-	Func getToolTipText P1
+	Func getToolTipText
+		return jFinish(java_do("call",[nHandle,"getToolTipText"]))
+
+	Func @getToolTipText P1
 		return jFinish(java_do("callone",[nHandle,"getToolTipText",P1]))
 
 	Func getTopLevelAncestor
@@ -1131,7 +1137,11 @@ Class AbstractButton from JComponent
 		java_do("call",[nHandle,"addItemListener",P1])
 		return self
 
-	Func doClick P1
+	Func doClick
+		java_do("call",[nHandle,"doClick"])
+		return self
+
+	Func @doClick P1
 		java_do("callone",[nHandle,"doClick",P1])
 		return self
 
@@ -1773,16 +1783,25 @@ Class BorderFactory from Object
 	Func createBevelBorder P1
 		return jFinish(java_do("scallone",["javax.swing.BorderFactory","createBevelBorder",P1]))
 
-	Func createCompoundBorder P1
+	Func createCompoundBorder
+		return jFinish(java_do("scall",["javax.swing.BorderFactory","createCompoundBorder"]))
+
+	Func @createCompoundBorder P1
 		return jFinish(java_do("scallone",["javax.swing.BorderFactory","createCompoundBorder",P1]))
 
 	Func createDashedBorder P1
 		return jFinish(java_do("scallone",["javax.swing.BorderFactory","createDashedBorder",P1]))
 
-	Func createEmptyBorder P1
+	Func createEmptyBorder
+		return jFinish(java_do("scall",["javax.swing.BorderFactory","createEmptyBorder"]))
+
+	Func @createEmptyBorder P1
 		return jFinish(java_do("scallone",["javax.swing.BorderFactory","createEmptyBorder",P1]))
 
-	Func createEtchedBorder P1
+	Func createEtchedBorder
+		return jFinish(java_do("scall",["javax.swing.BorderFactory","createEtchedBorder"]))
+
+	Func @createEtchedBorder P1
 		return jFinish(java_do("scallone",["javax.swing.BorderFactory","createEtchedBorder",P1]))
 
 	Func createLineBorder P1
@@ -3802,7 +3821,10 @@ Class SwingGroupLayout from Object
 	Func createBaselineGroup P1,P2
 		return jFinish(java_do("call",[nHandle,"createBaselineGroup",P1,P2]))
 
-	Func createParallelGroup P1
+	Func createParallelGroup
+		return jFinish(java_do("call",[nHandle,"createParallelGroup"]))
+
+	Func @createParallelGroup P1
 		return jFinish(java_do("callone",[nHandle,"createParallelGroup",P1]))
 
 	Func createSequentialGroup
@@ -4003,7 +4025,10 @@ Class GroupLayoutSequentialGroup from GroupLayoutGroup
 	Func init
 		return self
 
-	Func addContainerGap P1
+	Func addContainerGap
+		return jFinish(java_do("call",[nHandle,"addContainerGap"]))
+
+	Func @addContainerGap P1
 		return jFinish(java_do("callone",[nHandle,"addContainerGap",P1]))
 
 	Func addGroup P1
@@ -4332,7 +4357,10 @@ Class JMenuItem from AbstractButton
 	Func getAccelerator
 		return jFinish(java_do("call",[nHandle,"getAccelerator"]))
 
-	Func getComponent P1
+	Func getComponent
+		return jFinish(java_do("call",[nHandle,"getComponent"]))
+
+	Func @getComponent P1
 		return jFinish(java_do("callone",[nHandle,"getComponent",P1]))
 
 	Func getMenuDragMouseListeners
@@ -5339,7 +5367,7 @@ Class JFileChooser from JComponent
 	Func getIcon P1
 		return jFinish(java_do("call",[nHandle,"getIcon",P1]))
 
-	Func getName P1
+	Func @getName P1
 		return jFinish(java_do("callone",[nHandle,"getName",P1]))
 
 	Func getSelectedFile
@@ -6717,7 +6745,10 @@ Class JMenuBar from JComponent
 	Func init
 		return self
 
-	Func getComponent P1
+	Func getComponent
+		return jFinish(java_do("call",[nHandle,"getComponent"]))
+
+	Func @getComponent P1
 		return jFinish(java_do("callone",[nHandle,"getComponent",P1]))
 
 	Func getComponentAtIndex P1
@@ -7140,7 +7171,10 @@ Class JPopupMenu from JComponent
 		java_do("call",[nHandle,"addSeparator"])
 		return self
 
-	Func getComponent P1
+	Func getComponent
+		return jFinish(java_do("call",[nHandle,"getComponent"]))
+
+	Func @getComponent P1
 		return jFinish(java_do("callone",[nHandle,"getComponent",P1]))
 
 	Func getComponentAtIndex P1
@@ -7741,7 +7775,10 @@ Class JScrollBar from JComponent
 	Func getAdjustmentListeners
 		return jFinish(java_do("call",[nHandle,"getAdjustmentListeners"]))
 
-	Func getBlockIncrement P1
+	Func getBlockIncrement
+		return java_do("call",[nHandle,"getBlockIncrement"])
+
+	Func @getBlockIncrement P1
 		return java_do("callone",[nHandle,"getBlockIncrement",P1])
 
 	Func getMaximum
@@ -7756,7 +7793,10 @@ Class JScrollBar from JComponent
 	Func getOrientation
 		return java_do("call",[nHandle,"getOrientation"])
 
-	Func getUnitIncrement P1
+	Func getUnitIncrement
+		return java_do("call",[nHandle,"getUnitIncrement"])
+
+	Func @getUnitIncrement P1
 		return java_do("callone",[nHandle,"getUnitIncrement",P1])
 
 	Func getValue
@@ -8995,7 +9035,10 @@ Class JTable from JComponent
 	Func getAutoResizeMode
 		return java_do("call",[nHandle,"getAutoResizeMode"])
 
-	Func getCellEditor P1
+	Func getCellEditor
+		return jFinish(java_do("call",[nHandle,"getCellEditor"]))
+
+	Func @getCellEditor P1
 		return jFinish(java_do("callone",[nHandle,"getCellEditor",P1]))
 
 	Func getCellRect P1,P2,P3
@@ -9070,7 +9113,10 @@ Class JTable from JComponent
 	Func getRowCount
 		return java_do("call",[nHandle,"getRowCount"])
 
-	Func getRowHeight P1
+	Func getRowHeight
+		return java_do("call",[nHandle,"getRowHeight"])
+
+	Func @getRowHeight P1
 		return java_do("callone",[nHandle,"getRowHeight",P1])
 
 	Func getRowMargin
@@ -9164,7 +9210,10 @@ Class JTable from JComponent
 	Func prepareRenderer P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"prepareRenderer",P1,P2,P3]))
 
-	Func print P1
+	Func print
+		return java_do("call",[nHandle,"print"])
+
+	Func @print P1
 		return java_do("callone",[nHandle,"print",P1])
 
 	Func removeColumn P1
@@ -9647,7 +9696,11 @@ Class JToolBar from JComponent
 		jvConstruct(["javax.swing.JToolBar",P1])
 		return self
 
-	Func addSeparator P1
+	Func addSeparator
+		java_do("call",[nHandle,"addSeparator"])
+		return self
+
+	Func @addSeparator P1
 		java_do("callone",[nHandle,"addSeparator",P1])
 		return self
 
@@ -9803,7 +9856,10 @@ Class JToolTip from JComponent
 	Func init
 		return self
 
-	Func getComponent P1
+	Func getComponent
+		return jFinish(java_do("call",[nHandle,"getComponent"]))
+
+	Func @getComponent P1
 		return jFinish(java_do("callone",[nHandle,"getComponent",P1]))
 
 	Func getTipText
@@ -10098,7 +10154,7 @@ Class JTree from JComponent
 	Func isSelectionEmpty
 		return java_do("call",[nHandle,"isSelectionEmpty"])
 
-	Func isVisible P1
+	Func @isVisible P1
 		return java_do("callone",[nHandle,"isVisible",P1])
 
 	Func makeVisible P1
@@ -12891,7 +12947,10 @@ Class SwingWorker from Object
 		java_do("call",[nHandle,"firePropertyChange",P1,P2,P3])
 		return self
 
-	Func @get P1
+	Func @get
+		return jFinish(java_do("call",[nHandle,"get"]))
+
+	Func @@get P1
 		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func getProgress

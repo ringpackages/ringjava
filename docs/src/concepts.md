@@ -54,18 +54,22 @@ oSB.append("x").append(5)             # an answer that is an object can be used 
 The values you pass are converted by the type of the parameter (see below). Ring has no overloading and needs the exact number of values, so, as in RingDotNet:
 
 - a Java method name that has **one number of parameters** is one Ring method with these parameters: `oM.max(3,9)`, `oList.get(0)` is `oList.@get(0)`;
-- a Java method name that has **several overloads with different numbers of parameters** is **one Ring method with one parameter**, and the value you pass chooses the overload:
+- a Java method name that has a form **without parameters** and forms **with parameters** is **two Ring methods**: `name()` is the form without parameters, and `@name(x)` takes the forms with parameters as **one argument**: `oText.toUpperCase()` and `oText.@toUpperCase(oLocale)`, `oMatcher.find()` and `oMatcher.@find(5)`, `oField.getText()` and `oField.@getText([0,5])`, `oRandom.nextInt()` and `oRandom.@nextInt(1000)`;
+- a Java method name that has **several overloads with different numbers of parameters and none without parameters** is **one Ring method with one argument** (`oText.substring(5)`, `oText.substring([5,8])`);
+
+The one argument of `@name(x)` (and of the method of the last kind) is a hash list or a value, and it chooses the overload:
 
 | You pass | What happens | Example |
 | --- | --- | --- |
-| `NULL` (an empty text) | the version **without parameters** | `oText.toUpperCase(NULL)`, `oFuture.@get(NULL)`, `oMatcher.find(NULL)` |
-| a list of `:name = value` pairs | the version with these **parameter names** (see below) | `oList.add([ :index = 0 , :element = "x" ])` |
-| a value | the version with **one parameter** | `oText.substring(5)`, `oRandom.nextInt(1000)` |
+| a list of `:name = value` pairs (a hash list) | the version with these **parameter names** (see below) | `oList.add([ :index = 0 , :element = "x" ])`, `oSb.@append([ :str = "x" , :start = 0 , :end = 1 ])` |
+| a value | the version with **one parameter** | `oText.substring(5)`, `oRandom.@nextInt(1000)` |
 | a plain list, when no version takes the list as its one parameter | the values **in order** | `oText.substring([5,8])`, `String.format(["%s-%s",["x","y"]])` |
+
+The function index of each package (`api-*.html`) shows the two forms of every method.
 
 | Ring | Java |
 | --- | --- |
-| `@get(0)` | a word that Ring does not accept after a dot (`get`, `put`, `next`, `end`, `new`, `load`, `class`, `import`, `call`...) gets an `@` at the start |
+| `@get(0)` | a word that Ring does not accept after a dot (`get`, `put`, `next`, `end`, `new`, `load`, `class`, `import`, `call`...) gets an `@` at the start; when it has the two forms above, they are `@get()` (no parameters) and `@@get(x)` |
 | `oText.toString()` | every object has `toString()`; the forms with parameters are `@toString(x)`: `Integer.@toString(255)` |
 
 `callMethod("name",[args])` of every object calls any version with the values in order: `oList.callMethod("add",[0,"x"])`. The bridge still picks the real overload from the types of the values.
@@ -117,7 +121,7 @@ oMath = new Math
 ? oMath.max(3,9)
 ? oMath.PI
 ? Integer.MAX_VALUE
-System.out.println("hello")
+System.out.@println("hello")
 ```
 
 or without Ring classes: `jStatic(class, method, [args])`, `jGetStatic(class, field)`, `jClass("java.lang.Math")`.

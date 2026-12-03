@@ -280,7 +280,10 @@ Class AccessibleBundle from Object
 	Func init
 		return self
 
-	Func toDisplayString P1
+	Func toDisplayString
+		return jFinish(java_do("call",[nHandle,"toDisplayString"]))
+
+	Func @toDisplayString P1
 		return jFinish(java_do("callone",[nHandle,"toDisplayString",P1]))
 
 # javax.accessibility.AccessibleComponent (interface)

@@ -77,17 +77,17 @@ func selfTest
 	nAttempts = 0
 	oHistory.clear()
 	oGuess.setValue(10)
-	oGuessButton.doClick(NULL)
+	oGuessButton.doClick()
 	aChecks + ["too low",oHint.getText(),"Try a number that is lower"]
 	oGuess.setValue(90)
-	oGuessButton.doClick(NULL)
+	oGuessButton.doClick()
 	aChecks + ["too high",oHint.getText(),"Try a number that is higher"]
 	oGuess.setValue(40)
-	oGuessButton.doClick(NULL)
+	oGuessButton.doClick()
 	aChecks + ["correct",oHint.getText(),"Yes! 40 in 3 attempts"]
 	aChecks + ["three lines in the list",oHistory.getSize(),3]
 	aChecks + ["the best score",nBest,3]
-	oNew.doClick(NULL)
+	oNew.doClick()
 	aChecks + ["new game",nAttempts,0]
 	aChecks + ["the secret is in range",nSecret >= 1 and nSecret <= 100,true]
 	return aChecks

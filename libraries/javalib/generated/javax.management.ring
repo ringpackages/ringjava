@@ -1768,7 +1768,10 @@ Class MBeanServerFactory from Object
 	Func init
 		return self
 
-	Func createMBeanServer P1
+	Func createMBeanServer
+		return jFinish(java_do("scall",["javax.management.MBeanServerFactory","createMBeanServer"]))
+
+	Func @createMBeanServer P1
 		return jFinish(java_do("scallone",["javax.management.MBeanServerFactory","createMBeanServer",P1]))
 
 	Func findMBeanServer P1
@@ -1777,7 +1780,10 @@ Class MBeanServerFactory from Object
 	Func getClassLoaderRepository P1
 		return jFinish(java_do("scall",["javax.management.MBeanServerFactory","getClassLoaderRepository",P1]))
 
-	Func newMBeanServer P1
+	Func newMBeanServer
+		return jFinish(java_do("scall",["javax.management.MBeanServerFactory","newMBeanServer"]))
+
+	Func @newMBeanServer P1
 		return jFinish(java_do("scallone",["javax.management.MBeanServerFactory","newMBeanServer",P1]))
 
 	Func releaseMBeanServer P1
@@ -2221,7 +2227,10 @@ Class ObjectName from Object
 	Func isPropertyPattern
 		return java_do("call",[nHandle,"isPropertyPattern"])
 
-	Func isPropertyValuePattern P1
+	Func isPropertyValuePattern
+		return java_do("call",[nHandle,"isPropertyValuePattern"])
+
+	Func @isPropertyValuePattern P1
 		return java_do("callone",[nHandle,"isPropertyValuePattern",P1])
 
 	Func quote P1

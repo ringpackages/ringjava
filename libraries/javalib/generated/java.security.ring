@@ -589,7 +589,10 @@ Class AlgorithmParameters from Object
 	Func getAlgorithm
 		return jFinish(java_do("call",[nHandle,"getAlgorithm"]))
 
-	Func getEncoded P1
+	Func getEncoded
+		return jFinish(java_do("call",[nHandle,"getEncoded"]))
+
+	Func @getEncoded P1
 		return jFinish(java_do("callone",[nHandle,"getEncoded",P1]))
 
 	Func getInstance P1
@@ -2381,7 +2384,10 @@ Class MessageDigest from MessageDigestSpi
 	Func init
 		return self
 
-	Func digest P1
+	Func digest
+		return jFinish(java_do("call",[nHandle,"digest"]))
+
+	Func @digest P1
 		return jFinish(java_do("callone",[nHandle,"digest",P1]))
 
 	Func getAlgorithm
@@ -3097,7 +3103,11 @@ Class SecureRandom from Random
 		java_do("callone",[nHandle,"nextBytes",P1])
 		return self
 
-	Func reseed P1
+	Func reseed
+		java_do("call",[nHandle,"reseed"])
+		return self
+
+	Func @reseed P1
 		java_do("callone",[nHandle,"reseed",P1])
 		return self
 
@@ -3179,7 +3189,10 @@ Class Security from Object
 	Func getProvider P1
 		return jFinish(java_do("scall",["java.security.Security","getProvider",P1]))
 
-	Func getProviders P1
+	Func getProviders
+		return jFinish(java_do("scall",["java.security.Security","getProviders"]))
+
+	Func @getProviders P1
 		return jFinish(java_do("scallone",["java.security.Security","getProviders",P1]))
 
 	Func insertProviderAt P1,P2
@@ -3287,8 +3300,11 @@ Class SecuritySignature from SignatureSpi
 		java_do("callone",[nHandle,"setParameter",P1])
 		return self
 
-	Func sign P1
-		return jFinish(java_do("callone",[nHandle,"sign",P1]))
+	Func sign
+		return jFinish(java_do("call",[nHandle,"sign"]))
+
+	Func @sign P1
+		return java_do("callone",[nHandle,"sign",P1])
 
 	Func update P1
 		java_do("callone",[nHandle,"update",P1])

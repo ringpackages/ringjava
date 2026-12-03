@@ -79,7 +79,7 @@ func typed nCell
 	if aFixed[nCell]
 		return
 	ok
-	cText = aBoxes[nCell].getText(NULL)
+	cText = aBoxes[nCell].getText()
 	if len(cText) > 1
 		cText = right(cText,1)
 	ok
@@ -89,7 +89,7 @@ func typed nCell
 		cText = ""
 		aGrid[nCell] = 0
 	ok
-	if aBoxes[nCell].getText(NULL) != cText
+	if aBoxes[nCell].getText() != cText
 		aBoxes[nCell].setText(cText)
 	ok
 	aBoxes[nCell].setForeground(jColor(0,0,0))
@@ -180,7 +180,7 @@ func checkBoard
 # the checks of --selftest: a list of [name, actual, expected]
 func selfTest
 	aChecks = []
-	aChecks + ["the puzzle is loaded",aBoxes[1].getText(NULL),"5"]
+	aChecks + ["the puzzle is loaded",aBoxes[1].getText(),"5"]
 	aChecks + ["a fixed box cannot be edited",aBoxes[1].isEditable(),false]
 	aChecks + ["an empty box can",aBoxes[3].isEditable(),true]
 	aBoxes[3].setText("5")                    # a 5 again in the first row
@@ -191,10 +191,10 @@ func selfTest
 	aChecks + ["and shown in red",aBoxes[3].getForeground().getRed(),255]
 	aBoxes[3].setText("x")
 	typed(3)
-	aChecks + ["a letter is refused",aBoxes[3].getText(NULL),""]
+	aChecks + ["a letter is refused",aBoxes[3].getText(),""]
 	aChecks + ["and the digit is gone",aGrid[3],0]
 	solveBoard()
-	aChecks + ["solved: the first row",aBoxes[3].getText(NULL),"4"]
+	aChecks + ["solved: the first row",aBoxes[3].getText(),"4"]
 	checkBoard()
 	aChecks + ["the solution is correct",trim(oInfo.getText()),"Complete and correct!"]
 	loadPuzzle("123456780" + "000000009" + copy("0",63))

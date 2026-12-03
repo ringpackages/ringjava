@@ -21,7 +21,7 @@ for cLine in aLines
 next
 
 oWriter = new PrintWriter(new FileWriter(oPath.toString()))
-oWriter.println("written with a PrintWriter")
+oWriter.@println("written with a PrintWriter")
 oWriter.close()
 oReader = new BufferedReader(new FileReader(oPath.toString()))
 ? oReader.readLine()

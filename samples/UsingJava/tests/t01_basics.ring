@@ -32,7 +32,7 @@ jtCheck("reverse",oSB.reverse().toString(),"!gniR ,olleH >>")
 jtCheck("chain objects",(new StringBuilder("ab")).append("cd").append(5).toString(),"abcd5")
 
 oStr = new String("Ring and Java")
-jtCheck("toUpperCase",oStr.toUpperCase(NULL),"RING AND JAVA")
+jtCheck("toUpperCase",oStr.toUpperCase(),"RING AND JAVA")
 jtCheck("indexOf",oStr.indexOf("and"),5)
 jtCheck("substring 1",oStr.substring(5),"and Java")
 jtCheck("substring 2",oStr.substring([5,8]),"and")
@@ -45,12 +45,12 @@ jtCheck("equalsIgnoreCase",oStr.equalsIgnoreCase("ring AND java"),1)
 
 # unicode text travels as UTF-8
 jtCheck("unicode length",(new String("مرحبا")).length(),5)
-jtCheck("unicode roundtrip",(new String("héllo")).toUpperCase(NULL),"HÉLLO")
+jtCheck("unicode roundtrip",(new String("héllo")).toUpperCase(),"HÉLLO")
 
 # Random with a seed is repeatable
 oRandom = new Random(42)
-n1 = oRandom.nextInt(1000)
+n1 = oRandom.@nextInt(1000)
 oRandom2 = new Random(42)
-jtCheck("random seed",oRandom2.nextInt(1000),n1)
+jtCheck("random seed",oRandom2.@nextInt(1000),n1)
 
 jtSummary()

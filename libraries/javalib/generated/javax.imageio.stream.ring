@@ -106,7 +106,10 @@ Class ImageInputStreamImpl from Object
 		java_do("call",[nHandle,"mark"])
 		return self
 
-	Func read P1
+	Func read
+		return java_do("call",[nHandle,"read"])
+
+	Func @read P1
 		return java_do("callone",[nHandle,"read",P1])
 
 	Func readBit
@@ -470,7 +473,10 @@ Class ImageInputStream from JavaObject
 		java_do("call",[nHandle,"mark"])
 		return self
 
-	Func read P1
+	Func read
+		return java_do("call",[nHandle,"read"])
+
+	Func @read P1
 		return java_do("callone",[nHandle,"read",P1])
 
 	Func readBit
@@ -606,7 +612,10 @@ Class ImageOutputStream from JavaObject
 		java_do("call",[nHandle,"mark"])
 		return self
 
-	Func read P1
+	Func read
+		return java_do("call",[nHandle,"read"])
+
+	Func @read P1
 		return java_do("callone",[nHandle,"read",P1])
 
 	Func readBit

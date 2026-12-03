@@ -388,7 +388,10 @@ Class PrinterJob from Object
 		java_do("call",[nHandle,"cancel"])
 		return self
 
-	Func defaultPage P1
+	Func defaultPage
+		return jFinish(java_do("call",[nHandle,"defaultPage"]))
+
+	Func @defaultPage P1
 		return jFinish(java_do("callone",[nHandle,"defaultPage",P1]))
 
 	Func getCopies
@@ -421,11 +424,18 @@ Class PrinterJob from Object
 	Func pageDialog P1
 		return jFinish(java_do("call",[nHandle,"pageDialog",P1]))
 
-	Func print P1
+	Func print
+		java_do("call",[nHandle,"print"])
+		return self
+
+	Func @print P1
 		java_do("callone",[nHandle,"print",P1])
 		return self
 
-	Func printDialog P1
+	Func printDialog
+		return java_do("call",[nHandle,"printDialog"])
+
+	Func @printDialog P1
 		return java_do("callone",[nHandle,"printDialog",P1])
 
 	Func setCopies P1

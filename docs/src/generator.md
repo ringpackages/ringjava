@@ -26,6 +26,8 @@ Class ArrayList from AbstractList
 		...
 	Func init P1                                # the constructor with the smallest number of values (one or more)
 	Func add P1                                 # Java add(E) and add(int,E): a name with several arities has one parameter
+	Func getText                                # Java getText() and getText(int,int): a name with a form without parameters is two methods:
+	Func @getText P1                            #   getText() has no parameters, @getText(x) takes the others as one argument (a value, a list or a hash list)
 	Func ensureCapacity P1                      # a name with one arity keeps its parameters
 	Func @toString P1                           # toString() is the method of JavaObject; the forms with parameters are @toString
 	Func GetSomeField / SetSomeField            # public fields (attributes)

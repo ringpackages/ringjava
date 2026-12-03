@@ -218,13 +218,22 @@ Class Subject from Object
 	Func doAsPrivileged P1,P2,P3
 		return jFinish(java_do("scall",["javax.security.auth.Subject","doAsPrivileged",P1,P2,P3]))
 
-	Func getPrincipals P1
+	Func getPrincipals
+		return jFinish(java_do("call",[nHandle,"getPrincipals"]))
+
+	Func @getPrincipals P1
 		return jFinish(java_do("callone",[nHandle,"getPrincipals",P1]))
 
-	Func getPrivateCredentials P1
+	Func getPrivateCredentials
+		return jFinish(java_do("call",[nHandle,"getPrivateCredentials"]))
+
+	Func @getPrivateCredentials P1
 		return jFinish(java_do("callone",[nHandle,"getPrivateCredentials",P1]))
 
-	Func getPublicCredentials P1
+	Func getPublicCredentials
+		return jFinish(java_do("call",[nHandle,"getPublicCredentials"]))
+
+	Func @getPublicCredentials P1
 		return jFinish(java_do("callone",[nHandle,"getPublicCredentials",P1]))
 
 	Func getSubject P1

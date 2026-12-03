@@ -21,7 +21,7 @@ jShow(oWin)
 jMainLoop()
 
 func onHello aArgs
-	jMessage("Hello " + oName.getText(NULL),"Hello")
+	jMessage("Hello " + oName.getText(),"Hello")
 ```
 
 A **handler** is the name of a Ring function that gets the Java event in `aArgs` (as in `oButton.addActionListener("name")`), or `""` for none.

@@ -117,7 +117,7 @@ jJoin(oThread)
 oPool = Executors.<span class="f">newFixedThreadPool</span>(<span class="n">2</span>)
 oFuture = oPool.<span class="f">submit</span>(<span class="s">"compute"</span>)
 jWaitUntil(<span class="s">"futureDone"</span>,<span class="n">5000</span>)           <span class="c"># get() would block the Ring program, which has to run the callback: wait with jWaitUntil first</span>
-? <span class="s">"future: "</span> + oFuture.@<span class="k">get</span>(<span class="k">NULL</span>)
+? <span class="s">"future: "</span> + oFuture.@<span class="k">get</span>()
 
 <span class="c"># 3. several tasks: each one is a Ring function that runs while the Ring program waits</span>
 aFutures = []
@@ -127,7 +127,7 @@ aFutures = []
 jWaitUntil(<span class="s">"allDone"</span>,<span class="n">5000</span>)
 nSum = <span class="n">0</span>
 <span class="k">for</span> oOne <span class="k">in</span> aFutures
-	nSum += oOne.@<span class="k">get</span>(<span class="k">NULL</span>)
+	nSum += oOne.@<span class="k">get</span>()
 <span class="k">next</span>
 ? <span class="s">"sum of four results: "</span> + nSum
 

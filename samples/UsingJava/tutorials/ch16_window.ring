@@ -40,14 +40,14 @@ oButton.addActionListener("onGreet")
 oField.addActionListener("onGreet")             # Enter in the field does the same
 
 oFrame.setVisible(true)
-oField.requestFocus(NULL)
+oField.requestFocus()
 
 jAutoClose()                                    # the samples close by themselves when RINGJAVA_AUTOCLOSE is set
 jMainLoop()
 ? "greetings: " + nCount
 
 func onGreet aArgs
-	cName = trim(oField.getText(NULL))
+	cName = trim(oField.getText())
 	if cName = ""
 		oAnswer.setText("Please type a name")
 		return

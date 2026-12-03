@@ -56,7 +56,7 @@ func newSentence
 	oResult.setText("Start typing...")
 	oResult.setForeground(jColor(0,0,0))
 	lStarted = false
-	oInput.requestFocus(NULL)
+	oInput.requestFocus()
 
 # the number of typed characters that differ from the target (the part that is not typed yet does not count)
 func mistakes cTyped
@@ -82,7 +82,7 @@ func onChange aArgs
 	typed()
 
 func typed
-	cTyped = oInput.getText(NULL)
+	cTyped = oInput.getText()
 	if cTyped = "" or cTarget = ""
 		return
 	but not lStarted
@@ -126,6 +126,6 @@ func selfTest
 	oInput.setText("Ring")
 	typed()
 	aChecks + ["done",left(oResult.getText(),5),"Done!"]
-	oNew.doClick(NULL)
+	oNew.doClick()
 	aChecks + ["a new sentence",oResult.getText(),"Start typing..."]
 	return aChecks

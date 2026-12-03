@@ -191,7 +191,11 @@ Class CertX509Certificate from CertCertificate2
 	Func init
 		return self
 
-	Func checkValidity P1
+	Func checkValidity
+		java_do("call",[nHandle,"checkValidity"])
+		return self
+
+	Func @checkValidity P1
 		java_do("callone",[nHandle,"checkValidity",P1])
 		return self
 

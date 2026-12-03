@@ -108,13 +108,19 @@ Class Buffer from Object
 	Func isReadOnly
 		return java_do("call",[nHandle,"isReadOnly"])
 
-	Func limit P1
+	Func limit
+		return java_do("call",[nHandle,"limit"])
+
+	Func @limit P1
 		return jFinish(java_do("callone",[nHandle,"limit",P1]))
 
 	Func mark
 		return jFinish(java_do("call",[nHandle,"mark"]))
 
-	Func position P1
+	Func position
+		return java_do("call",[nHandle,"position"])
+
+	Func @position P1
 		return jFinish(java_do("callone",[nHandle,"position",P1]))
 
 	Func remaining
@@ -126,7 +132,10 @@ Class Buffer from Object
 	Func rewind
 		return jFinish(java_do("call",[nHandle,"rewind"]))
 
-	Func slice P1
+	Func slice
+		return jFinish(java_do("call",[nHandle,"slice"]))
+
+	Func @slice P1
 		return jFinish(java_do("callone",[nHandle,"slice",P1]))
 
 # java.nio.BufferOverflowException (class)
@@ -231,31 +240,55 @@ Class ByteBuffer from Buffer
 	Func compareTo P1
 		return java_do("call",[nHandle,"compareTo",P1])
 
-	Func @get P1
+	Func @get
+		return java_do("call",[nHandle,"get"])
+
+	Func @@get P1
 		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
-	Func getChar P1
+	Func getChar
+		return java_do("call",[nHandle,"getChar"])
+
+	Func @getChar P1
 		return java_do("callone",[nHandle,"getChar",P1])
 
-	Func getDouble P1
+	Func getDouble
+		return java_do("call",[nHandle,"getDouble"])
+
+	Func @getDouble P1
 		return java_do("callone",[nHandle,"getDouble",P1])
 
-	Func getFloat P1
+	Func getFloat
+		return java_do("call",[nHandle,"getFloat"])
+
+	Func @getFloat P1
 		return java_do("callone",[nHandle,"getFloat",P1])
 
-	Func getInt P1
+	Func getInt
+		return java_do("call",[nHandle,"getInt"])
+
+	Func @getInt P1
 		return java_do("callone",[nHandle,"getInt",P1])
 
-	Func getLong P1
+	Func getLong
+		return java_do("call",[nHandle,"getLong"])
+
+	Func @getLong P1
 		return java_do("callone",[nHandle,"getLong",P1])
 
-	Func getShort P1
+	Func getShort
+		return java_do("call",[nHandle,"getShort"])
+
+	Func @getShort P1
 		return java_do("callone",[nHandle,"getShort",P1])
 
 	Func mismatch P1
 		return java_do("call",[nHandle,"mismatch",P1])
 
-	Func order P1
+	Func order
+		return jFinish(java_do("call",[nHandle,"order"]))
+
+	Func @order P1
 		return jFinish(java_do("callone",[nHandle,"order",P1]))
 
 	Func @put P1
@@ -359,7 +392,10 @@ Class CharBuffer from Buffer
 	Func compareTo P1
 		return java_do("call",[nHandle,"compareTo",P1])
 
-	Func @get P1
+	Func @get
+		return java_do("call",[nHandle,"get"])
+
+	Func @@get P1
 		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func getChars P1,P2,P3,P4
@@ -423,7 +459,10 @@ Class DoubleBuffer from Buffer
 	Func compareTo P1
 		return java_do("call",[nHandle,"compareTo",P1])
 
-	Func @get P1
+	Func @get
+		return java_do("call",[nHandle,"get"])
+
+	Func @@get P1
 		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func mismatch P1
@@ -471,7 +510,10 @@ Class FloatBuffer from Buffer
 	Func compareTo P1
 		return java_do("call",[nHandle,"compareTo",P1])
 
-	Func @get P1
+	Func @get
+		return java_do("call",[nHandle,"get"])
+
+	Func @@get P1
 		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func mismatch P1
@@ -519,7 +561,10 @@ Class IntBuffer from Buffer
 	Func compareTo P1
 		return java_do("call",[nHandle,"compareTo",P1])
 
-	Func @get P1
+	Func @get
+		return java_do("call",[nHandle,"get"])
+
+	Func @@get P1
 		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func mismatch P1
@@ -588,7 +633,10 @@ Class LongBuffer from Buffer
 	Func compareTo P1
 		return java_do("call",[nHandle,"compareTo",P1])
 
-	Func @get P1
+	Func @get
+		return java_do("call",[nHandle,"get"])
+
+	Func @@get P1
 		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func mismatch P1
@@ -624,7 +672,10 @@ Class MappedByteBuffer from ByteBuffer
 	Func init
 		return self
 
-	Func force P1
+	Func force
+		return jFinish(java_do("call",[nHandle,"force"]))
+
+	Func @force P1
 		return jFinish(java_do("callone",[nHandle,"force",P1]))
 
 	Func isLoaded
@@ -687,7 +738,10 @@ Class ShortBuffer from Buffer
 	Func compareTo P1
 		return java_do("call",[nHandle,"compareTo",P1])
 
-	Func @get P1
+	Func @get
+		return java_do("call",[nHandle,"get"])
+
+	Func @@get P1
 		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func mismatch P1

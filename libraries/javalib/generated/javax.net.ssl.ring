@@ -701,7 +701,10 @@ Class SSLContext from Object
 	Func init
 		return self
 
-	Func createSSLEngine P1
+	Func createSSLEngine
+		return jFinish(java_do("call",[nHandle,"createSSLEngine"]))
+
+	Func @createSSLEngine P1
 		return jFinish(java_do("callone",[nHandle,"createSSLEngine",P1]))
 
 	Func getClientSessionContext

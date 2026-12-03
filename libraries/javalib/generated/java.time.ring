@@ -506,7 +506,10 @@ Class Instant from Object
 	Func minusSeconds P1
 		return jFinish(java_do("call",[nHandle,"minusSeconds",P1]))
 
-	Func now P1
+	Func now
+		return jFinish(java_do("scall",["java.time.Instant","now"]))
+
+	Func @now P1
 		return jFinish(java_do("scallone",["java.time.Instant","now",P1]))
 
 	Func ofEpochMilli P1
@@ -626,7 +629,10 @@ Class LocalDate from Object
 	Func adjustInto P1
 		return jFinish(java_do("call",[nHandle,"adjustInto",P1]))
 
-	Func atStartOfDay P1
+	Func atStartOfDay
+		return jFinish(java_do("call",[nHandle,"atStartOfDay"]))
+
+	Func @atStartOfDay P1
 		return jFinish(java_do("callone",[nHandle,"atStartOfDay",P1]))
 
 	Func atTime P1
@@ -710,7 +716,10 @@ Class LocalDate from Object
 	Func minusYears P1
 		return jFinish(java_do("call",[nHandle,"minusYears",P1]))
 
-	Func now P1
+	Func now
+		return jFinish(java_do("scall",["java.time.LocalDate","now"]))
+
+	Func @now P1
 		return jFinish(java_do("scallone",["java.time.LocalDate","now",P1]))
 
 	Func of P1,P2,P3
@@ -901,7 +910,10 @@ Class LocalDateTime from Object
 	Func minusYears P1
 		return jFinish(java_do("call",[nHandle,"minusYears",P1]))
 
-	Func now P1
+	Func now
+		return jFinish(java_do("scall",["java.time.LocalDateTime","now"]))
+
+	Func @now P1
 		return jFinish(java_do("scallone",["java.time.LocalDateTime","now",P1]))
 
 	Func of P1
@@ -1085,7 +1097,10 @@ Class LocalTime from Object
 	Func minusSeconds P1
 		return jFinish(java_do("call",[nHandle,"minusSeconds",P1]))
 
-	Func now P1
+	Func now
+		return jFinish(java_do("scall",["java.time.LocalTime","now"]))
+
+	Func @now P1
 		return jFinish(java_do("scallone",["java.time.LocalTime","now",P1]))
 
 	Func of P1
@@ -1355,7 +1370,10 @@ Class MonthDay from Object
 	Func isValidYear P1
 		return java_do("call",[nHandle,"isValidYear",P1])
 
-	Func now P1
+	Func now
+		return jFinish(java_do("scall",["java.time.MonthDay","now"]))
+
+	Func @now P1
 		return jFinish(java_do("scallone",["java.time.MonthDay","now",P1]))
 
 	Func of P1,P2
@@ -1498,7 +1516,10 @@ Class OffsetDateTime from Object
 	Func minusYears P1
 		return jFinish(java_do("call",[nHandle,"minusYears",P1]))
 
-	Func now P1
+	Func now
+		return jFinish(java_do("scall",["java.time.OffsetDateTime","now"]))
+
+	Func @now P1
 		return jFinish(java_do("scallone",["java.time.OffsetDateTime","now",P1]))
 
 	Func of P1
@@ -1698,7 +1719,10 @@ Class OffsetTime from Object
 	Func minusSeconds P1
 		return jFinish(java_do("call",[nHandle,"minusSeconds",P1]))
 
-	Func now P1
+	Func now
+		return jFinish(java_do("scall",["java.time.OffsetTime","now"]))
+
+	Func @now P1
 		return jFinish(java_do("scallone",["java.time.OffsetTime","now",P1]))
 
 	Func of P1
@@ -1953,11 +1977,11 @@ Class Year from Object
 	Func isBefore P1
 		return java_do("call",[nHandle,"isBefore",P1])
 
-	Func isLeap P1
-		if nHandle = 0
-			return java_do("scallone",["java.time.Year","isLeap",P1])
-		ok
-		return java_do("callone",[nHandle,"isLeap",P1])
+	Func isLeap
+		return java_do("call",[nHandle,"isLeap"])
+
+	Func @isLeap P1
+		return java_do("scallone",["java.time.Year","isLeap",P1])
 
 	Func isSupported P1
 		return java_do("call",[nHandle,"isSupported",P1])
@@ -1974,7 +1998,10 @@ Class Year from Object
 	Func minusYears P1
 		return jFinish(java_do("call",[nHandle,"minusYears",P1]))
 
-	Func now P1
+	Func now
+		return jFinish(java_do("scall",["java.time.Year","now"]))
+
+	Func @now P1
 		return jFinish(java_do("scallone",["java.time.Year","now",P1]))
 
 	Func of P1
@@ -2091,7 +2118,10 @@ Class YearMonth from Object
 	Func minusYears P1
 		return jFinish(java_do("call",[nHandle,"minusYears",P1]))
 
-	Func now P1
+	Func now
+		return jFinish(java_do("scall",["java.time.YearMonth","now"]))
+
+	Func @now P1
 		return jFinish(java_do("scallone",["java.time.YearMonth","now",P1]))
 
 	Func of P1,P2
@@ -2362,7 +2392,10 @@ Class ZonedDateTime from Object
 	Func minusYears P1
 		return jFinish(java_do("call",[nHandle,"minusYears",P1]))
 
-	Func now P1
+	Func now
+		return jFinish(java_do("scall",["java.time.ZonedDateTime","now"]))
+
+	Func @now P1
 		return jFinish(java_do("scallone",["java.time.ZonedDateTime","now",P1]))
 
 	Func of P1

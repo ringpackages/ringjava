@@ -6,7 +6,7 @@ using {
 }
 
 oText = new String("Ring and Java")
-? oText.toUpperCase(NULL)                       # RING AND JAVA
+? oText.toUpperCase()                       # RING AND JAVA
 ? oText.length()                            # 13
 ? oText.indexOf("and")                      # 5
 ? oText.substring(5)                        # and Java

@@ -18,7 +18,7 @@ lead: A form with a menu in a few lines: jWindow, jForm, jBorder, jRow and jMenu
 
 ## How it works
 
-The builders return the objects of Swing, so `oName.getText(NULL)` and every other method still work. A handler is the name of a Ring function; here one function serves the field, the combo box, the check box, the button and the menu item. The program needs no `using { }`: the builders load Swing and switch the program to GUI mode. See [Window builders](builders.html) for the list.
+The builders return the objects of Swing, so `oName.getText()` and every other method still work. A handler is the name of a Ring function; here one function serves the field, the combo box, the check box, the button and the menu item. The program needs no `using { }`: the builders load Swing and switch the program to GUI mode. See [Window builders](builders.html) for the list.
 
 ## Exercises
 

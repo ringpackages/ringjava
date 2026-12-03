@@ -267,7 +267,10 @@ Class CompiledScript from Object
 	Func init
 		return self
 
-	Func eval P1
+	Func eval
+		return jFinish(java_do("call",[nHandle,"eval"]))
+
+	Func @eval P1
 		return jFinish(java_do("callone",[nHandle,"eval",P1]))
 
 	Func getEngine

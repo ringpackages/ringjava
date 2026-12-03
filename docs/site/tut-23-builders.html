@@ -132,7 +132,7 @@ jMainLoop()
 <span class="k">func</span> <span class="f">onGreet</span> aArgs
 	aWords = [<span class="s">"Hello"</span>,<span class="s">"Marhaba"</span>,<span class="s">"Bonjour"</span>]
 	cWord = aWords[oLanguage.<span class="f">getSelectedIndex</span>() + <span class="n">1</span>]
-	cText = cWord + <span class="s">" "</span> + oName.<span class="f">getText</span>(<span class="k">NULL</span>)
+	cText = cWord + <span class="s">" "</span> + oName.<span class="f">getText</span>()
 	<span class="k">if</span> oLoud.<span class="f">isSelected</span>()
 		cText = upper(cText) + <span class="s">"!"</span>
 	<span class="k">ok</span>
@@ -142,7 +142,7 @@ jMainLoop()
 	jStopLoop()</code></pre></div>
 <figure class="shot"><img src="img/shots/tut-ch23_builders.png" alt="The greeting form" loading="lazy"><figcaption>ch23_builders.ring</figcaption></figure>
 <h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
-<p>The builders return the objects of Swing, so <code>oName.getText(NULL)</code> and every other method still work. A handler is the name of a Ring function; here one function serves the field, the combo box, the check box, the button and the menu item. The program needs no <code>using { }</code>: the builders load Swing and switch the program to GUI mode. See <a href="builders.html">Window builders</a> for the list.</p>
+<p>The builders return the objects of Swing, so <code>oName.getText()</code> and every other method still work. A handler is the name of a Ring function; here one function serves the field, the combo box, the check box, the button and the menu item. The program needs no <code>using { }</code>: the builders load Swing and switch the program to GUI mode. See <a href="builders.html">Window builders</a> for the list.</p>
 <h2 id="exercises">Exercises<a class="anchor" href="#exercises">#</a></h2>
 <ol><li>Add a slider for the size of the greeting.</li><li>Put the controls in a <code>jGrid</code> instead of a <code>jForm</code>.</li><li>Add a menu item that clears the name.</li></ol>
 <h2 id="next">Next<a class="anchor" href="#next">#</a></h2>

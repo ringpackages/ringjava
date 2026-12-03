@@ -24,7 +24,7 @@ oSB.append(" + ").append("Java").append("!")
 ? oSB.toString()
 
 # 4. System.out is a Java object
-System.out.println("printed by System.out.println")
+System.out.@println("printed by System.out.println")
 
 # 5. which Java runs the program?
 ? "Java " + jVersion()

@@ -50,4 +50,4 @@ end
 ? "first Sunday of July 2024: " + oFirst.toString()
 
 # today is different every day: only its shape is shown
-? len(LocalDate.now(NULL).toString())
+? len(LocalDate.now().toString())

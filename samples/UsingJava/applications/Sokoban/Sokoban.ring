@@ -56,18 +56,18 @@ oFrame.setLocationRelativeTo(NULL)
 oFrame.setVisible(true)
 oCanvas.component().setFocusable(true)
 oCanvas.component().addKeyListener("onKey")
-oCanvas.component().requestFocus(NULL)
+oCanvas.component().requestFocus()
 loadLevel(1)
 jAutoClose()
 jMainLoop()
 
 func onRestart aArgs
 	loadLevel(nLevel)
-	oCanvas.component().requestFocus(NULL)
+	oCanvas.component().requestFocus()
 
 func onNext aArgs
 	nextLevel()
-	oCanvas.component().requestFocus(NULL)
+	oCanvas.component().requestFocus()
 
 func loadLevel nNumber
 	nLevel = nNumber
@@ -234,7 +234,7 @@ func selfTest
 	nextLevel()
 	aChecks + ["the levels go round",nLevel,1]
 	loadLevel(1)
-	oRestart.doClick(NULL)
+	oRestart.doClick()
 	aChecks + ["restart",nMoves,0]
 	# solve level 1: walk round the box, then push it left onto the target
 	loadLevel(1)

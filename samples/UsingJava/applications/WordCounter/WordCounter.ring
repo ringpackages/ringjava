@@ -33,7 +33,7 @@ func onChange aArgs
 	update()
 
 func update
-	cText = oText.getText(NULL)
+	cText = oText.getText()
 	aWords = words(cText)
 	aCount = []                                # [word, count] pairs, as a list with a lookup table
 	aIndex = []

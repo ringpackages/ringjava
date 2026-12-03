@@ -638,7 +638,10 @@ Class HttpServer from Object
 		java_do("call",[nHandle,"bind",P1,P2])
 		return self
 
-	Func create P1
+	Func create
+		return jFinish(java_do("scall",["com.sun.net.httpserver.HttpServer","create"]))
+
+	Func @create P1
 		return jFinish(java_do("scallone",["com.sun.net.httpserver.HttpServer","create",P1]))
 
 	Func createContext P1

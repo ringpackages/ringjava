@@ -38,10 +38,16 @@ Class MatchResult from JavaObject
 	Func init
 		return self
 
-	Func @end P1
+	Func @end
+		return java_do("call",[nHandle,"end"])
+
+	Func @@end P1
 		return java_do("callone",[nHandle,"end",P1])
 
-	Func group P1
+	Func group
+		return jFinish(java_do("call",[nHandle,"group"]))
+
+	Func @group P1
 		return jFinish(java_do("callone",[nHandle,"group",P1]))
 
 	Func groupCount
@@ -53,7 +59,10 @@ Class MatchResult from JavaObject
 	Func namedGroups
 		return jFinish(java_do("call",[nHandle,"namedGroups"]))
 
-	Func start P1
+	Func start
+		return java_do("call",[nHandle,"start"])
+
+	Func @start P1
 		return java_do("callone",[nHandle,"start",P1])
 
 # java.util.regex.Matcher (class)
@@ -83,13 +92,22 @@ Class Matcher from Object
 	Func appendTail P1
 		return jFinish(java_do("call",[nHandle,"appendTail",P1]))
 
-	Func @end P1
+	Func @end
+		return java_do("call",[nHandle,"end"])
+
+	Func @@end P1
 		return java_do("callone",[nHandle,"end",P1])
 
-	Func find P1
+	Func find
+		return java_do("call",[nHandle,"find"])
+
+	Func @find P1
 		return java_do("callone",[nHandle,"find",P1])
 
-	Func group P1
+	Func group
+		return jFinish(java_do("call",[nHandle,"group"]))
+
+	Func @group P1
 		return jFinish(java_do("callone",[nHandle,"group",P1]))
 
 	Func groupCount
@@ -140,13 +158,19 @@ Class Matcher from Object
 	Func requireEnd
 		return java_do("call",[nHandle,"requireEnd"])
 
-	Func reset P1
+	Func reset
+		return jFinish(java_do("call",[nHandle,"reset"]))
+
+	Func @reset P1
 		return jFinish(java_do("callone",[nHandle,"reset",P1]))
 
 	Func results
 		return jFinish(java_do("call",[nHandle,"results"]))
 
-	Func start P1
+	Func start
+		return java_do("call",[nHandle,"start"])
+
+	Func @start P1
 		return java_do("callone",[nHandle,"start",P1])
 
 	Func toMatchResult

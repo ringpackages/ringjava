@@ -683,7 +683,10 @@ Class MidiSystem from Object
 	Func getMidiFileFormat P1
 		return jFinish(java_do("scall",["javax.sound.midi.MidiSystem","getMidiFileFormat",P1]))
 
-	Func getMidiFileTypes P1
+	Func getMidiFileTypes
+		return jFinish(java_do("scall",["javax.sound.midi.MidiSystem","getMidiFileTypes"]))
+
+	Func @getMidiFileTypes P1
 		return jFinish(java_do("scallone",["javax.sound.midi.MidiSystem","getMidiFileTypes",P1]))
 
 	Func getReceiver
@@ -692,7 +695,10 @@ Class MidiSystem from Object
 	Func getSequence P1
 		return jFinish(java_do("scall",["javax.sound.midi.MidiSystem","getSequence",P1]))
 
-	Func getSequencer P1
+	Func getSequencer
+		return jFinish(java_do("scall",["javax.sound.midi.MidiSystem","getSequencer"]))
+
+	Func @getSequencer P1
 		return jFinish(java_do("scallone",["javax.sound.midi.MidiSystem","getSequencer",P1]))
 
 	Func getSoundbank P1

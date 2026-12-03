@@ -195,14 +195,21 @@ Class JMXConnector from JavaObject
 		java_do("call",[nHandle,"close"])
 		return self
 
-	Func connect P1
+	Func connect
+		java_do("call",[nHandle,"connect"])
+		return self
+
+	Func @connect P1
 		java_do("callone",[nHandle,"connect",P1])
 		return self
 
 	Func getConnectionId
 		return jFinish(java_do("call",[nHandle,"getConnectionId"]))
 
-	Func getMBeanServerConnection P1
+	Func getMBeanServerConnection
+		return jFinish(java_do("call",[nHandle,"getMBeanServerConnection"]))
+
+	Func @getMBeanServerConnection P1
 		return jFinish(java_do("callone",[nHandle,"getMBeanServerConnection",P1]))
 
 	Func removeConnectionNotificationListener P1

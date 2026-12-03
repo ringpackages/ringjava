@@ -188,7 +188,11 @@ Class AbstractQueuedLongSynchronizerConditionObject from Object
 		jvConstruct(["java.util.concurrent.locks.AbstractQueuedLongSynchronizer$ConditionObject",P1])
 		return self
 
-	Func await P1
+	Func await
+		java_do("call",[nHandle,"await"])
+		return self
+
+	Func @await P1
 		return java_do("callone",[nHandle,"await",P1])
 
 	Func awaitNanos P1
@@ -319,7 +323,11 @@ Class AbstractQueuedSynchronizerConditionObject from Object
 		jvConstruct(["java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject",P1])
 		return self
 
-	Func await P1
+	Func await
+		java_do("call",[nHandle,"await"])
+		return self
+
+	Func @await P1
 		return java_do("callone",[nHandle,"await",P1])
 
 	Func awaitNanos P1
@@ -361,7 +369,11 @@ Class Condition from JavaObject
 	Func init
 		return self
 
-	Func await P1
+	Func await
+		java_do("call",[nHandle,"await"])
+		return self
+
+	Func @await P1
 		return java_do("callone",[nHandle,"await",P1])
 
 	Func awaitNanos P1
@@ -414,7 +426,10 @@ Class Lock from JavaObject
 	Func newCondition
 		return jFinish(java_do("call",[nHandle,"newCondition"]))
 
-	Func tryLock P1
+	Func tryLock
+		return java_do("call",[nHandle,"tryLock"])
+
+	Func @tryLock P1
 		return java_do("callone",[nHandle,"tryLock",P1])
 
 	Func unlock
@@ -445,7 +460,11 @@ Class LockSupport from Object
 	Func getBlocker P1
 		return jFinish(java_do("scall",["java.util.concurrent.locks.LockSupport","getBlocker",P1]))
 
-	Func park P1
+	Func park
+		java_do("scall",["java.util.concurrent.locks.LockSupport","park"])
+		return 1
+
+	Func @park P1
 		java_do("scallone",["java.util.concurrent.locks.LockSupport","park",P1])
 		return 1
 
@@ -552,7 +571,10 @@ Class ReentrantLock from Object
 	Func newCondition
 		return jFinish(java_do("call",[nHandle,"newCondition"]))
 
-	Func tryLock P1
+	Func tryLock
+		return java_do("call",[nHandle,"tryLock"])
+
+	Func @tryLock P1
 		return java_do("callone",[nHandle,"tryLock",P1])
 
 	Func unlock
@@ -652,7 +674,10 @@ Class ReentrantReadWriteLockReadLock from Object
 	Func newCondition
 		return jFinish(java_do("call",[nHandle,"newCondition"]))
 
-	Func tryLock P1
+	Func tryLock
+		return java_do("call",[nHandle,"tryLock"])
+
+	Func @tryLock P1
 		return java_do("callone",[nHandle,"tryLock",P1])
 
 	Func unlock
@@ -697,7 +722,10 @@ Class ReentrantReadWriteLockWriteLock from Object
 	Func newCondition
 		return jFinish(java_do("call",[nHandle,"newCondition"]))
 
-	Func tryLock P1
+	Func tryLock
+		return java_do("call",[nHandle,"tryLock"])
+
+	Func @tryLock P1
 		return java_do("callone",[nHandle,"tryLock",P1])
 
 	Func unlock
@@ -773,7 +801,10 @@ Class StampedLock from Object
 	Func tryOptimisticRead
 		return java_do("call",[nHandle,"tryOptimisticRead"])
 
-	Func tryReadLock P1
+	Func tryReadLock
+		return java_do("call",[nHandle,"tryReadLock"])
+
+	Func @tryReadLock P1
 		return java_do("callone",[nHandle,"tryReadLock",P1])
 
 	Func tryUnlockRead
@@ -782,7 +813,10 @@ Class StampedLock from Object
 	Func tryUnlockWrite
 		return java_do("call",[nHandle,"tryUnlockWrite"])
 
-	Func tryWriteLock P1
+	Func tryWriteLock
+		return java_do("call",[nHandle,"tryWriteLock"])
+
+	Func @tryWriteLock P1
 		return java_do("callone",[nHandle,"tryWriteLock",P1])
 
 	Func unlock P1

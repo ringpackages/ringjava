@@ -895,7 +895,10 @@ Class StartTlsResponse from Object
 	Func getID
 		return jFinish(java_do("call",[nHandle,"getID"]))
 
-	Func negotiate P1
+	Func negotiate
+		return jFinish(java_do("call",[nHandle,"negotiate"]))
+
+	Func @negotiate P1
 		return jFinish(java_do("callone",[nHandle,"negotiate",P1]))
 
 	Func setEnabledCipherSuites P1

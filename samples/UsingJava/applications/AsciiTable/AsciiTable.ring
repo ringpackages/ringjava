@@ -54,7 +54,7 @@ func onFilter aArgs
 	fillTable()
 
 func fillTable
-	cFilter = lower(oFilter.getText(NULL))
+	cFilter = lower(oFilter.getText())
 	oModel.setRowCount(0)
 	nShown = 0
 	for nCode = 0 to 127

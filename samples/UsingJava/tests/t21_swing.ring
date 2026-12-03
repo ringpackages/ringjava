@@ -10,19 +10,19 @@ aMenuHits = []
 
 # controls
 oButton = jButton("Go","onClick")
-oButton.doClick(NULL)
-oButton.doClick(NULL)
+oButton.doClick()
+oButton.doClick()
 jtCheck("button with a handler",nClicks,2)
 jtCheck("button text",oButton.getText(),"Go")
 jtCheck("a button without a handler",jButton("x","").getText(),"x")
 
 oField = jField("abc",12,"")
-jtCheck("field text",oField.getText(NULL),"abc")
+jtCheck("field text",oField.getText(),"abc")
 jtCheck("field columns",oField.getColumns(),12)
 
 oCheck = jCheck("On",true,"onChange")
 jtCheck("check is selected",oCheck.isSelected(),true)
-oCheck.doClick(NULL)
+oCheck.doClick()
 jtCheck("check handler",nChanges,1)
 jtCheck("check is cleared",oCheck.isSelected(),false)
 
@@ -74,8 +74,8 @@ oMenuHost = jMenuBar(oHostWin,[
 ])
 jtCheck("menu bar menus",oMenuHost.getMenuCount(),2)
 jtCheck("menu items and the separator",oMenuHost.getMenu(0).getItemCount(),3)
-oMenuHost.getMenu(0).getItem(0).doClick(NULL)
-oMenuHost.getMenu(1).getItem(0).doClick(NULL)
+oMenuHost.getMenu(0).getItem(0).doClick()
+oMenuHost.getMenu(1).getItem(0).doClick()
 jtCheck("menu handlers",aMenuHits,["Open","About"])
 
 # colours

@@ -1528,7 +1528,10 @@ Class ReferralException from NamingException
 	Func init
 		return self
 
-	Func getReferralContext P1
+	Func getReferralContext
+		return jFinish(java_do("call",[nHandle,"getReferralContext"]))
+
+	Func @getReferralContext P1
 		return jFinish(java_do("callone",[nHandle,"getReferralContext",P1]))
 
 	Func getReferralInfo

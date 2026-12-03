@@ -70,7 +70,7 @@ func onConvert aArgs
 	if nFrom < 1 or nTo < 1
 		return
 	ok
-	cText = trim(oValue.getText(NULL))
+	cText = trim(oValue.getText())
 	if not isNumeric(cText)
 		oResult.setText("-")
 		return

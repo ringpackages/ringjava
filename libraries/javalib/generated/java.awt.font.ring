@@ -357,7 +357,10 @@ Class GlyphVector from Object
 	Func getNumGlyphs
 		return java_do("call",[nHandle,"getNumGlyphs"])
 
-	Func getOutline P1
+	Func getOutline
+		return jFinish(java_do("call",[nHandle,"getOutline"]))
+
+	Func @getOutline P1
 		return jFinish(java_do("callone",[nHandle,"getOutline",P1]))
 
 	Func getPixelBounds P1,P2,P3

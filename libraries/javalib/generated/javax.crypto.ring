@@ -215,7 +215,10 @@ Class Cipher from Object
 	Func init
 		return self
 
-	Func doFinal P1
+	Func doFinal
+		return jFinish(java_do("call",[nHandle,"doFinal"]))
+
+	Func @doFinal P1
 		return jFinish(java_do("callone",[nHandle,"doFinal",P1]))
 
 	Func getAlgorithm
@@ -437,8 +440,11 @@ Class ExemptionMechanism from Object
 	Func init
 		return self
 
-	Func genExemptionBlob P1
-		return jFinish(java_do("callone",[nHandle,"genExemptionBlob",P1]))
+	Func genExemptionBlob
+		return jFinish(java_do("call",[nHandle,"genExemptionBlob"]))
+
+	Func @genExemptionBlob P1
+		return java_do("callone",[nHandle,"genExemptionBlob",P1])
 
 	Func getInstance P1
 		return jFinish(java_do("scallone",["javax.crypto.ExemptionMechanism","getInstance",P1]))
@@ -659,7 +665,10 @@ Class KEMEncapsulator from Object
 	Func init
 		return self
 
-	Func encapsulate P1
+	Func encapsulate
+		return jFinish(java_do("call",[nHandle,"encapsulate"]))
+
+	Func @encapsulate P1
 		return jFinish(java_do("callone",[nHandle,"encapsulate",P1]))
 
 	Func encapsulationSize
@@ -846,7 +855,10 @@ Class KeyAgreement from Object
 	Func doPhase P1,P2
 		return jFinish(java_do("call",[nHandle,"doPhase",P1,P2]))
 
-	Func generateSecret P1
+	Func generateSecret
+		return jFinish(java_do("call",[nHandle,"generateSecret"]))
+
+	Func @generateSecret P1
 		return jFinish(java_do("callone",[nHandle,"generateSecret",P1]))
 
 	Func getAlgorithm
@@ -965,7 +977,10 @@ Class Mac from Object
 	Func clone
 		return jFinish(java_do("call",[nHandle,"clone"]))
 
-	Func doFinal P1
+	Func doFinal
+		return jFinish(java_do("call",[nHandle,"doFinal"]))
+
+	Func @doFinal P1
 		return jFinish(java_do("callone",[nHandle,"doFinal",P1]))
 
 	Func getAlgorithm

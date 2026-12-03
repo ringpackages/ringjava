@@ -168,7 +168,7 @@ func selfTest
 	clicked(300)
 	aChecks + ["a bigger disk is refused",len(aPegs[2]),1]
 	oCount.setValue(3)
-	oNew.doClick(NULL)
+	oNew.doClick()
 	aChecks + ["the spinner sets the disks",nDisks,3]
 	aPlan = []
 	solve(nDisks,1,3,2)

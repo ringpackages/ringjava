@@ -460,7 +460,10 @@ Class SyncResolver from JavaObject
 	Func getUnicodeStream P1
 		return jFinish(java_do("call",[nHandle,"getUnicodeStream",P1]))
 
-	Func getUrl P1
+	Func getUrl
+		return jFinish(java_do("call",[nHandle,"getUrl"]))
+
+	Func @getUrl P1
 		return jFinish(java_do("callone",[nHandle,"getUrl",P1]))
 
 	Func getUsername
@@ -898,7 +901,11 @@ Class TransactionalWriter from JavaObject
 		java_do("call",[nHandle,"commit"])
 		return self
 
-	Func rollback P1
+	Func rollback
+		java_do("call",[nHandle,"rollback"])
+		return self
+
+	Func @rollback P1
 		java_do("callone",[nHandle,"rollback",P1])
 		return self
 

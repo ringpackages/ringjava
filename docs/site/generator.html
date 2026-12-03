@@ -106,6 +106,8 @@ ring checkgenerated.ring                                                        
 		...
 	<span class="k">Func</span> <span class="f">init</span> P1                                <span class="c"># the constructor with the smallest number of values (one or more)</span>
 	<span class="k">Func</span> <span class="f">add</span> P1                                 <span class="c"># Java add(E) and add(int,E): a name with several arities has one parameter</span>
+	<span class="k">Func</span> <span class="f">getText</span>                                <span class="c"># Java getText() and getText(int,int): a name with a form without parameters is two methods:</span>
+	<span class="k">Func</span> @<span class="f">getText</span> P1                            <span class="c">#   getText() has no parameters, @getText(x) takes the others as one argument (a value, a list or a hash list)</span>
 	<span class="k">Func</span> <span class="f">ensureCapacity</span> P1                      <span class="c"># a name with one arity keeps its parameters</span>
 	<span class="k">Func</span> @<span class="f">toString</span> P1                           <span class="c"># toString() is the method of JavaObject; the forms with parameters are @toString</span>
 	<span class="k">Func</span> <span class="f">GetSomeField</span> / SetSomeField            <span class="c"># public fields (attributes)</span></code></pre></div>
