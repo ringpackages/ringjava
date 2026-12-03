@@ -1850,8 +1850,14 @@ Class TIFFField from Object
 	Func clone
 		return jFinish(java_do("call",[nHandle,"clone"]))
 
+	Func createArrayForType_1 P1
+		return jFinish(java_do("scall",["javax.imageio.plugins.tiff.TIFFField","createArrayForType",P1]))
+
 	Func createArrayForType P1,P2
 		return jFinish(java_do("scall",["javax.imageio.plugins.tiff.TIFFField","createArrayForType",P1,P2]))
+
+	Func createFromMetadataNode_1 P1
+		return jFinish(java_do("scall",["javax.imageio.plugins.tiff.TIFFField","createFromMetadataNode",P1]))
 
 	Func createFromMetadataNode P1,P2
 		return jFinish(java_do("scall",["javax.imageio.plugins.tiff.TIFFField","createFromMetadataNode",P1,P2]))

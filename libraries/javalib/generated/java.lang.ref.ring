@@ -59,6 +59,9 @@ Class Cleaner from Object
 	Func create_1 P1
 		return jFinish(java_do("scall",["java.lang.ref.Cleaner","create",P1]))
 
+	Func register_1 P1
+		return jFinish(java_do("call",[nHandle,"register",P1]))
+
 	Func register P1,P2
 		return jFinish(java_do("call",[nHandle,"register",P1,P2]))
 
@@ -115,7 +118,7 @@ Class Reference from Object
 	Func enqueue
 		return java_do("call",[nHandle,"enqueue"])
 
-	Func get_
+	Func @get
 		return jFinish(java_do("call",[nHandle,"get"]))
 
 	Func isEnqueued

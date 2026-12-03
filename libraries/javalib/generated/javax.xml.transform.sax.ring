@@ -191,8 +191,16 @@ Class TemplatesHandler from JavaObject
 	Func init
 		return self
 
+	Func characters_1 P1
+		java_do("call",[nHandle,"characters",P1])
+		return self
+
 	Func characters P1,P2,P3
 		java_do("call",[nHandle,"characters",P1,P2,P3])
+		return self
+
+	Func declaration_1 P1
+		java_do("call",[nHandle,"declaration",P1])
 		return self
 
 	Func declaration P1,P2,P3
@@ -201,6 +209,10 @@ Class TemplatesHandler from JavaObject
 
 	Func endDocument
 		java_do("call",[nHandle,"endDocument"])
+		return self
+
+	Func endElement_1 P1
+		java_do("call",[nHandle,"endElement",P1])
 		return self
 
 	Func endElement P1,P2,P3
@@ -217,8 +229,16 @@ Class TemplatesHandler from JavaObject
 	Func getTemplates
 		return jFinish(java_do("call",[nHandle,"getTemplates"]))
 
+	Func ignorableWhitespace_1 P1
+		java_do("call",[nHandle,"ignorableWhitespace",P1])
+		return self
+
 	Func ignorableWhitespace P1,P2,P3
 		java_do("call",[nHandle,"ignorableWhitespace",P1,P2,P3])
+		return self
+
+	Func processingInstruction_1 P1
+		java_do("call",[nHandle,"processingInstruction",P1])
 		return self
 
 	Func processingInstruction P1,P2
@@ -241,8 +261,16 @@ Class TemplatesHandler from JavaObject
 		java_do("call",[nHandle,"startDocument"])
 		return self
 
+	Func startElement_1 P1
+		java_do("call",[nHandle,"startElement",P1])
+		return self
+
 	Func startElement P1,P2,P3,P4
 		java_do("call",[nHandle,"startElement",P1,P2,P3,P4])
+		return self
+
+	Func startPrefixMapping_1 P1
+		java_do("call",[nHandle,"startPrefixMapping",P1])
 		return self
 
 	Func startPrefixMapping P1,P2
@@ -270,12 +298,24 @@ Class TransformerHandler from JavaObject
 	Func init
 		return self
 
+	Func characters_1 P1
+		java_do("call",[nHandle,"characters",P1])
+		return self
+
 	Func characters P1,P2,P3
 		java_do("call",[nHandle,"characters",P1,P2,P3])
 		return self
 
+	Func comment_1 P1
+		java_do("call",[nHandle,"comment",P1])
+		return self
+
 	Func comment P1,P2,P3
 		java_do("call",[nHandle,"comment",P1,P2,P3])
+		return self
+
+	Func declaration_1 P1
+		java_do("call",[nHandle,"declaration",P1])
 		return self
 
 	Func declaration P1,P2,P3
@@ -292,6 +332,10 @@ Class TransformerHandler from JavaObject
 
 	Func endDTD
 		java_do("call",[nHandle,"endDTD"])
+		return self
+
+	Func endElement_1 P1
+		java_do("call",[nHandle,"endElement",P1])
 		return self
 
 	Func endElement P1,P2,P3
@@ -312,12 +356,24 @@ Class TransformerHandler from JavaObject
 	Func getTransformer
 		return jFinish(java_do("call",[nHandle,"getTransformer"]))
 
+	Func ignorableWhitespace_1 P1
+		java_do("call",[nHandle,"ignorableWhitespace",P1])
+		return self
+
 	Func ignorableWhitespace P1,P2,P3
 		java_do("call",[nHandle,"ignorableWhitespace",P1,P2,P3])
 		return self
 
+	Func notationDecl_1 P1
+		java_do("call",[nHandle,"notationDecl",P1])
+		return self
+
 	Func notationDecl P1,P2,P3
 		java_do("call",[nHandle,"notationDecl",P1,P2,P3])
+		return self
+
+	Func processingInstruction_1 P1
+		java_do("call",[nHandle,"processingInstruction",P1])
 		return self
 
 	Func processingInstruction P1,P2
@@ -348,8 +404,16 @@ Class TransformerHandler from JavaObject
 		java_do("call",[nHandle,"startDocument"])
 		return self
 
+	Func startDTD_1 P1
+		java_do("call",[nHandle,"startDTD",P1])
+		return self
+
 	Func startDTD P1,P2,P3
 		java_do("call",[nHandle,"startDTD",P1,P2,P3])
+		return self
+
+	Func startElement_1 P1
+		java_do("call",[nHandle,"startElement",P1])
 		return self
 
 	Func startElement P1,P2,P3,P4
@@ -360,8 +424,16 @@ Class TransformerHandler from JavaObject
 		java_do("call",[nHandle,"startEntity",P1])
 		return self
 
+	Func startPrefixMapping_1 P1
+		java_do("call",[nHandle,"startPrefixMapping",P1])
+		return self
+
 	Func startPrefixMapping P1,P2
 		java_do("call",[nHandle,"startPrefixMapping",P1,P2])
+		return self
+
+	Func unparsedEntityDecl_1 P1
+		java_do("call",[nHandle,"unparsedEntityDecl",P1])
 		return self
 
 	Func unparsedEntityDecl P1,P2,P3,P4

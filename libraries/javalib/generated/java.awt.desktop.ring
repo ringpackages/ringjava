@@ -594,6 +594,10 @@ Class QuitHandler from JavaObject
 	Func init
 		return self
 
+	Func handleQuitRequestWith_1 P1
+		java_do("call",[nHandle,"handleQuitRequestWith",P1])
+		return self
+
 	Func handleQuitRequestWith P1,P2
 		java_do("call",[nHandle,"handleQuitRequestWith",P1,P2])
 		return self
@@ -651,9 +655,6 @@ Class QuitStrategy from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.awt.desktop.QuitStrategy","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.awt.desktop.QuitStrategy","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -840,9 +841,6 @@ Class UserSessionEventReason from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.awt.desktop.UserSessionEvent$Reason","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.awt.desktop.UserSessionEvent$Reason","valueOf",P1]))
 
 	Func valueOf_2 P1,P2

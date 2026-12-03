@@ -191,6 +191,9 @@ Class XMLEventFactory from Object
 	Func init
 		return self
 
+	Func createAttribute_1 P1
+		return jFinish(java_do("call",[nHandle,"createAttribute",P1]))
+
 	Func createAttribute P1,P2
 		return jFinish(java_do("call",[nHandle,"createAttribute",P1,P2]))
 
@@ -215,6 +218,9 @@ Class XMLEventFactory from Object
 	Func createEndDocument
 		return jFinish(java_do("call",[nHandle,"createEndDocument"]))
 
+	Func createEndElement_1 P1
+		return jFinish(java_do("call",[nHandle,"createEndElement",P1]))
+
 	Func createEndElement P1,P2
 		return jFinish(java_do("call",[nHandle,"createEndElement",P1,P2]))
 
@@ -226,6 +232,9 @@ Class XMLEventFactory from Object
 
 	Func createEndElement_4 P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"createEndElement",P1,P2,P3,P4]))
+
+	Func createEntityReference_1 P1
+		return jFinish(java_do("call",[nHandle,"createEntityReference",P1]))
 
 	Func createEntityReference P1,P2
 		return jFinish(java_do("call",[nHandle,"createEntityReference",P1,P2]))
@@ -241,6 +250,9 @@ Class XMLEventFactory from Object
 
 	Func createNamespace_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"createNamespace",P1,P2]))
+
+	Func createProcessingInstruction_1 P1
+		return jFinish(java_do("call",[nHandle,"createProcessingInstruction",P1]))
 
 	Func createProcessingInstruction P1,P2
 		return jFinish(java_do("call",[nHandle,"createProcessingInstruction",P1,P2]))
@@ -263,6 +275,9 @@ Class XMLEventFactory from Object
 	Func createStartDocument_3 P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"createStartDocument",P1,P2,P3]))
 
+	Func createStartElement_1 P1
+		return jFinish(java_do("call",[nHandle,"createStartElement",P1]))
+
 	Func createStartElement P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"createStartElement",P1,P2,P3]))
 
@@ -278,6 +293,9 @@ Class XMLEventFactory from Object
 	Func newDefaultFactory
 		return jFinish(java_do("scall",["javax.xml.stream.XMLEventFactory","newDefaultFactory"]))
 
+	Func newFactory_1 P1
+		return jFinish(java_do("scall",["javax.xml.stream.XMLEventFactory","newFactory",P1]))
+
 	Func newFactory
 		return jFinish(java_do("scall",["javax.xml.stream.XMLEventFactory","newFactory"]))
 
@@ -286,6 +304,9 @@ Class XMLEventFactory from Object
 
 	Func newFactory_2 P1,P2
 		return jFinish(java_do("scall",["javax.xml.stream.XMLEventFactory","newFactory",P1,P2]))
+
+	Func newInstance_1 P1
+		return jFinish(java_do("scall",["javax.xml.stream.XMLEventFactory","newInstance",P1]))
 
 	Func newInstance
 		return jFinish(java_do("scall",["javax.xml.stream.XMLEventFactory","newInstance"]))
@@ -338,7 +359,7 @@ Class XMLEventReader from JavaObject
 	Func hasNext
 		return java_do("call",[nHandle,"hasNext"])
 
-	Func next_
+	Func @next
 		return jFinish(java_do("call",[nHandle,"next"]))
 
 	Func nextEvent
@@ -401,6 +422,10 @@ Class XMLEventWriter from JavaObject
 		java_do("call",[nHandle,"setNamespaceContext",P1])
 		return self
 
+	Func setPrefix_1 P1
+		java_do("call",[nHandle,"setPrefix",P1])
+		return self
+
 	Func setPrefix P1,P2
 		java_do("call",[nHandle,"setPrefix",P1,P2])
 		return self
@@ -434,6 +459,9 @@ Class XMLInputFactory from Object
 
 	Func init
 		return self
+
+	Func createFilteredReader_1 P1
+		return jFinish(java_do("call",[nHandle,"createFilteredReader",P1]))
 
 	Func createFilteredReader P1,P2
 		return jFinish(java_do("call",[nHandle,"createFilteredReader",P1,P2]))
@@ -474,6 +502,9 @@ Class XMLInputFactory from Object
 	Func newDefaultFactory
 		return jFinish(java_do("scall",["javax.xml.stream.XMLInputFactory","newDefaultFactory"]))
 
+	Func newFactory_1 P1
+		return jFinish(java_do("scall",["javax.xml.stream.XMLInputFactory","newFactory",P1]))
+
 	Func newFactory
 		return jFinish(java_do("scall",["javax.xml.stream.XMLInputFactory","newFactory"]))
 
@@ -482,6 +513,9 @@ Class XMLInputFactory from Object
 
 	Func newFactory_2 P1,P2
 		return jFinish(java_do("scall",["javax.xml.stream.XMLInputFactory","newFactory",P1,P2]))
+
+	Func newInstance_1 P1
+		return jFinish(java_do("scall",["javax.xml.stream.XMLInputFactory","newInstance",P1]))
 
 	Func newInstance
 		return jFinish(java_do("scall",["javax.xml.stream.XMLInputFactory","newInstance"]))
@@ -494,6 +528,10 @@ Class XMLInputFactory from Object
 
 	Func setEventAllocator P1
 		java_do("call",[nHandle,"setEventAllocator",P1])
+		return self
+
+	Func setProperty_1 P1
+		java_do("call",[nHandle,"setProperty",P1])
 		return self
 
 	Func setProperty P1,P2
@@ -584,6 +622,9 @@ Class XMLOutputFactory from Object
 	Func newDefaultFactory
 		return jFinish(java_do("scall",["javax.xml.stream.XMLOutputFactory","newDefaultFactory"]))
 
+	Func newFactory_1 P1
+		return jFinish(java_do("scall",["javax.xml.stream.XMLOutputFactory","newFactory",P1]))
+
 	Func newFactory
 		return jFinish(java_do("scall",["javax.xml.stream.XMLOutputFactory","newFactory"]))
 
@@ -593,6 +634,9 @@ Class XMLOutputFactory from Object
 	Func newFactory_2 P1,P2
 		return jFinish(java_do("scall",["javax.xml.stream.XMLOutputFactory","newFactory",P1,P2]))
 
+	Func newInstance_1 P1
+		return jFinish(java_do("scall",["javax.xml.stream.XMLOutputFactory","newInstance",P1]))
+
 	Func newInstance
 		return jFinish(java_do("scall",["javax.xml.stream.XMLOutputFactory","newInstance"]))
 
@@ -601,6 +645,10 @@ Class XMLOutputFactory from Object
 
 	Func newInstance_2 P1,P2
 		return jFinish(java_do("scall",["javax.xml.stream.XMLOutputFactory","newInstance",P1,P2]))
+
+	Func setProperty_1 P1
+		java_do("call",[nHandle,"setProperty",P1])
+		return self
 
 	Func setProperty P1,P2
 		java_do("call",[nHandle,"setProperty",P1,P2])
@@ -630,6 +678,10 @@ Class XMLReporter from JavaObject
 	Func init
 		return self
 
+	Func report_1 P1
+		java_do("call",[nHandle,"report",P1])
+		return self
+
 	Func report P1,P2,P3,P4
 		java_do("call",[nHandle,"report",P1,P2,P3,P4])
 		return self
@@ -654,6 +706,9 @@ Class XMLResolver from JavaObject
 
 	Func init
 		return self
+
+	Func resolveEntity_1 P1
+		return jFinish(java_do("call",[nHandle,"resolveEntity",P1]))
 
 	Func resolveEntity P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"resolveEntity",P1,P2,P3,P4]))
@@ -888,6 +943,9 @@ Class XMLStreamReader from JavaObject
 	Func getText
 		return jFinish(java_do("call",[nHandle,"getText"]))
 
+	Func getTextCharacters_1 P1
+		return java_do("call",[nHandle,"getTextCharacters",P1])
+
 	Func getTextCharacters
 		return jFinish(java_do("call",[nHandle,"getTextCharacters"]))
 
@@ -933,11 +991,15 @@ Class XMLStreamReader from JavaObject
 	Func isWhiteSpace
 		return java_do("call",[nHandle,"isWhiteSpace"])
 
-	Func next_
+	Func @next
 		return java_do("call",[nHandle,"next"])
 
 	Func nextTag
 		return java_do("call",[nHandle,"nextTag"])
+
+	Func require_1 P1
+		java_do("call",[nHandle,"require",P1])
+		return self
 
 	Func require P1,P2,P3
 		java_do("call",[nHandle,"require",P1,P2,P3])
@@ -1037,8 +1099,16 @@ Class XMLStreamWriter from JavaObject
 		java_do("call",[nHandle,"setNamespaceContext",P1])
 		return self
 
+	Func setPrefix_1 P1
+		java_do("call",[nHandle,"setPrefix",P1])
+		return self
+
 	Func setPrefix P1,P2
 		java_do("call",[nHandle,"setPrefix",P1,P2])
+		return self
+
+	Func writeAttribute_1 P1
+		java_do("call",[nHandle,"writeAttribute",P1])
 		return self
 
 	Func writeAttribute P1,P2
@@ -1111,6 +1181,10 @@ Class XMLStreamWriter from JavaObject
 
 	Func writeEntityRef P1
 		java_do("call",[nHandle,"writeEntityRef",P1])
+		return self
+
+	Func writeNamespace_1 P1
+		java_do("call",[nHandle,"writeNamespace",P1])
 		return self
 
 	Func writeNamespace P1,P2

@@ -206,14 +206,23 @@ Class Subject from Object
 		jvReplace(java_do("new",["javax.security.auth.Subject",P1,P2,P3,P4])[2])
 		return self
 
+	Func callAs_1 P1
+		return jFinish(java_do("scall",["javax.security.auth.Subject","callAs",P1]))
+
 	Func callAs P1,P2
 		return jFinish(java_do("scall",["javax.security.auth.Subject","callAs",P1,P2]))
 
 	Func current
 		return jFinish(java_do("scall",["javax.security.auth.Subject","current"]))
 
+	Func doAs_1 P1
+		return jFinish(java_do("scall",["javax.security.auth.Subject","doAs",P1]))
+
 	Func doAs P1,P2
 		return jFinish(java_do("scall",["javax.security.auth.Subject","doAs",P1,P2]))
+
+	Func doAsPrivileged_1 P1
+		return jFinish(java_do("scall",["javax.security.auth.Subject","doAsPrivileged",P1]))
 
 	Func doAsPrivileged P1,P2,P3
 		return jFinish(java_do("scall",["javax.security.auth.Subject","doAsPrivileged",P1,P2,P3]))
@@ -276,6 +285,9 @@ Class SubjectDomainCombiner from Object
 	Func init P1
 		jvReplace(java_do("new",["javax.security.auth.SubjectDomainCombiner",P1])[2])
 		return self
+
+	Func combine_1 P1
+		return jFinish(java_do("call",[nHandle,"combine",P1]))
 
 	Func combine P1,P2
 		return jFinish(java_do("call",[nHandle,"combine",P1,P2]))

@@ -595,6 +595,11 @@ public final class Bridge {
 	}
 
 	static Object invokeMethod(Class<?> cls, Object target, boolean isStatic, String name, List<Object> args) throws Exception {
+		return invokeMethod(cls, target, isStatic, name, args, null);
+	}
+
+	/** with names: the arguments are named values (the parameters of the Java method are found by their names) */
+	static Object invokeMethod(Class<?> cls, Object target, boolean isStatic, String name, List<Object> args, List<String> names) throws Exception {
 		List<Method> cands = new ArrayList<>();
 		// the methods with this name: the real ones first (a bridge method is the public face of a method that a hidden class declares)
 		for (int pass = 0; pass < 2 && cands.isEmpty(); pass++) {
@@ -609,9 +614,16 @@ public final class Bridge {
 		if (cands.isEmpty()) throw new NoSuchMethodException("Java method not found: " + cls.getName() + "." + name);
 		Call best = null;
 		for (Method m : cands) {
-			Call c = match(m, m.getParameterTypes(), m.isVarArgs(), args);
+			List<Object> use = args;
+			if (names != null) {
+				use = ParamNames.order(m, m.getParameterTypes(), names, args);
+				if (use == null) continue;
+			}
+			Call c = match(m, m.getParameterTypes(), m.isVarArgs(), use);
 			if (c != null && (best == null || c.cost < best.cost)) best = c;
 		}
+		if (best == null && names != null) throw new NoNamedMatch("No overload of " + cls.getName() + "." + cands.get(0).getName() + " has the parameters named " + names
+			+ " (the names of the parameters are in the Java documentation; a name list is loaded with the package: see the manual, \"Named values\")\n  candidates:\n" + signaturesNamed(cands));
 		if (best == null) throw new NoSuchMethodException("No overload of " + cls.getName() + "." + cands.get(0).getName() + " accepts these arguments: " + describeArgs(args)
 			+ "\n  candidates:\n" + signatures(cands));
 		Method m = (Method) best.member;
@@ -623,11 +635,20 @@ public final class Bridge {
 	}
 
 	static Object construct(Class<?> cls, List<Object> args) throws Exception {
+		return construct(cls, args, null);
+	}
+
+	static Object construct(Class<?> cls, List<Object> args, List<String> names) throws Exception {
 		if (cls.isInterface() || Modifier.isAbstract(cls.getModifiers()))
 			throw new InstantiationException(cls.getName() + " is " + (cls.isInterface() ? "an interface" : "abstract") + " and has no constructor to call: pass a callback or use a concrete class");
 		Call best = null;
 		for (Constructor<?> c : cls.getConstructors()) {
-			Call k = match(c, c.getParameterTypes(), c.isVarArgs(), args);
+			List<Object> use = args;
+			if (names != null) {
+				use = ParamNames.order(c, c.getParameterTypes(), names, args);
+				if (use == null) continue;
+			}
+			Call k = match(c, c.getParameterTypes(), c.isVarArgs(), use);
 			if (k != null && (best == null || k.cost < best.cost)) best = k;
 		}
 		if (best == null) {
@@ -649,6 +670,15 @@ public final class Bridge {
 		return sb.append(")").toString();
 	}
 
+	private static String signaturesNamed(List<Method> ms) {
+		StringBuilder sb = new StringBuilder();
+		for (Method m : ms) {
+			String[] pn = ParamNames.of(m, m.getParameterTypes());
+			sb.append("    ").append(m.toGenericString()).append(pn == null ? "   (names not known)" : "   names: " + String.join(", ", pn)).append('\n');
+		}
+		return sb.toString();
+	}
+
 	private static String signatures(List<Method> ms) {
 		StringBuilder sb = new StringBuilder();
 		for (Method m : ms) sb.append("    ").append(m.toGenericString()).append('\n');
@@ -659,6 +689,34 @@ public final class Bridge {
 		for (Field f : c.getFields()) if (f.getName().equals(name) && (!isStatic || Modifier.isStatic(f.getModifiers()))) return f;
 		for (Field f : c.getFields()) if (f.getName().equalsIgnoreCase(name) && (!isStatic || Modifier.isStatic(f.getModifiers()))) return f;
 		throw new NoSuchFieldException("Java field not found: " + c.getName() + "." + name);
+	}
+
+	/** thrown when no overload has the parameter names: the list is then a usual value */
+	static final class NoNamedMatch extends NoSuchMethodException { NoNamedMatch(String m) { super(m); } }
+
+	/** a Ring list of [name, value] pairs, every name is a word: oObject.method([ :a = 1, :b = 2 ]) */
+	private static boolean namedShape(Object o) {
+		if (!(o instanceof RList)) return false;
+		List<Object> l = ((RList) o).items;
+		if (l.isEmpty()) return false;
+		for (Object p : l) {
+			if (!(p instanceof RList)) return false;
+			List<Object> pr = ((RList) p).items;
+			if (pr.size() != 2 || !(pr.get(0) instanceof Str)) return false;
+			String n = s(pr.get(0));
+			if (n.isEmpty() || !Character.isJavaIdentifierStart(n.charAt(0))) return false;
+			for (int i = 1; i < n.length(); i++) if (!Character.isJavaIdentifierPart(n.charAt(i))) return false;
+		}
+		return true;
+	}
+
+	/** a list of [name, value] pairs -> the names and the values */
+	private static void splitNamed(Object pairs, List<String> names, List<Object> vals) {
+		for (Object p : ((RList) pairs).items) {
+			List<Object> pr = ((RList) p).items;
+			names.add(s(pr.get(0)));
+			vals.add(pr.get(1));
+		}
 	}
 
 	private static List<Object> rest(List<Object> a, int from) { return new ArrayList<>(a.subList(from, a.size())); }
@@ -708,16 +766,75 @@ public final class Bridge {
 		switch (op) {
 			case "new": {
 				Class<?> c = findClass(s(a.get(0)));
-				Object o = construct(c, rest(a, 1));
-				return new ObjectResult(o);
+				NoNamedMatch named = null;
+				if (a.size() == 2 && namedShape(a.get(1))) {
+					try {
+						List<String> names = new ArrayList<>();
+						List<Object> vals = new ArrayList<>();
+						splitNamed(a.get(1), names, vals);
+						return new ObjectResult(construct(c, vals, names));
+					} catch (NoNamedMatch e) { named = e; }
+				}
+				try { return new ObjectResult(construct(c, rest(a, 1))); } catch (NoSuchMethodException e) { throw named != null && a.size() == 2 ? named : e; }
 			}
 			case "call": {
 				Object t = target(a.get(0));
-				return invokeMethod(t.getClass(), t, false, s(a.get(1)), rest(a, 2));
+				NoNamedMatch named = null;
+				if (a.size() == 3 && namedShape(a.get(2))) {
+					try {
+						List<String> names = new ArrayList<>();
+						List<Object> vals = new ArrayList<>();
+						splitNamed(a.get(2), names, vals);
+						return invokeMethod(t.getClass(), t, false, s(a.get(1)), vals, names);
+					} catch (NoNamedMatch e) { named = e; }
+				}
+				try { return invokeMethod(t.getClass(), t, false, s(a.get(1)), rest(a, 2)); } catch (NoSuchMethodException e) { throw named != null ? named : e; }
 			}
 			case "scall": {
 				Class<?> c = findClass(s(a.get(0)));
-				return invokeMethod(c, null, true, s(a.get(1)), rest(a, 2));
+				NoNamedMatch named = null;
+				if (a.size() == 3 && namedShape(a.get(2))) {
+					try {
+						List<String> names = new ArrayList<>();
+						List<Object> vals = new ArrayList<>();
+						splitNamed(a.get(2), names, vals);
+						return invokeMethod(c, null, true, s(a.get(1)), vals, names);
+					} catch (NoNamedMatch e) { named = e; }
+				}
+				try { return invokeMethod(c, null, true, s(a.get(1)), rest(a, 2)); } catch (NoSuchMethodException e) { throw named != null ? named : e; }
+			}
+			case "newnamed": {
+				Class<?> c = findClass(s(a.get(0)));
+				List<String> names = new ArrayList<>();
+				List<Object> vals = new ArrayList<>();
+				splitNamed(a.get(1), names, vals);
+				return new ObjectResult(construct(c, vals, names));
+			}
+			case "callnamed": {
+				Object t = target(a.get(0));
+				List<String> names = new ArrayList<>();
+				List<Object> vals = new ArrayList<>();
+				splitNamed(a.get(2), names, vals);
+				return invokeMethod(t.getClass(), t, false, s(a.get(1)), vals, names);
+			}
+			case "scallnamed": {
+				Class<?> c = findClass(s(a.get(0)));
+				List<String> names = new ArrayList<>();
+				List<Object> vals = new ArrayList<>();
+				splitNamed(a.get(2), names, vals);
+				return invokeMethod(c, null, true, s(a.get(1)), vals, names);
+			}
+			case "names": return ParamNames.load(s(a.get(0)));
+			case "paramnames": {
+				Object t = a.get(0);
+				Class<?> c = findClass(s(t));
+				StringBuilder out = new StringBuilder();
+				for (Method m : c.getMethods()) {
+					if (!m.getName().equalsIgnoreCase(s(a.get(1)))) continue;
+					String[] pn = ParamNames.of(m, m.getParameterTypes());
+					out.append(pn == null ? "?" : String.join(",", pn)).append((char) 10);
+				}
+				return out.toString();
 			}
 			case "get": {
 				Object t = target(a.get(0));

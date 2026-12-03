@@ -213,7 +213,7 @@ Class CompositeData from JavaObject
 	Func equals P1
 		return java_do("call",[nHandle,"equals",P1])
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func getAll P1
@@ -256,6 +256,9 @@ Class CompositeDataInvocationHandler from Object
 	Func getCompositeData
 		return jFinish(java_do("call",[nHandle,"getCompositeData"]))
 
+	Func invoke_1 P1
+		return jFinish(java_do("call",[nHandle,"invoke",P1]))
+
 	Func invoke P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"invoke",P1,P2,P3]))
 
@@ -287,7 +290,7 @@ Class CompositeDataSupport from Object
 	Func containsValue P1
 		return java_do("call",[nHandle,"containsValue",P1])
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func getAll P1
@@ -1014,7 +1017,7 @@ Class TabularData from JavaObject
 	Func equals P1
 		return java_do("call",[nHandle,"equals",P1])
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func getTabularType
@@ -1029,7 +1032,7 @@ Class TabularData from JavaObject
 	Func keySet
 		return jFinish(java_do("call",[nHandle,"keySet"]))
 
-	Func put_ P1
+	Func @put P1
 		java_do("call",[nHandle,"put",P1])
 		return self
 
@@ -1081,11 +1084,20 @@ Class TabularDataSupport from Object
 	Func clone
 		return jFinish(java_do("call",[nHandle,"clone"]))
 
+	Func compute_1 P1
+		return jFinish(java_do("call",[nHandle,"compute",P1]))
+
 	Func compute P1,P2
 		return jFinish(java_do("call",[nHandle,"compute",P1,P2]))
 
+	Func computeIfAbsent_1 P1
+		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1]))
+
 	Func computeIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1,P2]))
+
+	Func computeIfPresent_1 P1
+		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1]))
 
 	Func computeIfPresent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1,P2]))
@@ -1099,12 +1111,15 @@ Class TabularDataSupport from Object
 	Func entrySet
 		return jFinish(java_do("call",[nHandle,"entrySet"]))
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
+
+	Func getOrDefault_1 P1
+		return jFinish(java_do("call",[nHandle,"getOrDefault",P1]))
 
 	Func getOrDefault P1,P2
 		return jFinish(java_do("call",[nHandle,"getOrDefault",P1,P2]))
@@ -1118,23 +1133,29 @@ Class TabularDataSupport from Object
 	Func keySet
 		return jFinish(java_do("call",[nHandle,"keySet"]))
 
+	Func merge_1 P1
+		return jFinish(java_do("call",[nHandle,"merge",P1]))
+
 	Func merge P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"merge",P1,P2,P3]))
 
-	Func put_ P1
+	Func @put P1
 		java_do("call",[nHandle,"put",P1])
 		return self
 
-	Func put__1 P1
+	Func @put_1 P1
 		java_do("call",[nHandle,"put",P1])
 		return self
 
-	Func put__2 P1,P2
+	Func @put_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
 
 	Func putAll P1
 		java_do("call",[nHandle,"putAll",P1])
 		return self
+
+	Func putIfAbsent_1 P1
+		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1]))
 
 	Func putIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1,P2]))
@@ -1147,6 +1168,9 @@ Class TabularDataSupport from Object
 
 	Func remove_2 P1,P2
 		return java_do("call",[nHandle,"remove",P1,P2])
+
+	Func replace_1 P1
+		return java_do("call",[nHandle,"replace",P1])
 
 	Func replace P1,P2
 		return jFinish(java_do("call",[nHandle,"replace",P1,P2]))

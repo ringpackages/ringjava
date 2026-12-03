@@ -78,7 +78,7 @@ Class Applet from Panel
 	Func getParameterInfo
 		return jFinish(java_do("call",[nHandle,"getParameterInfo"]))
 
-	Func init_
+	Func @init
 		java_do("call",[nHandle,"init"])
 		return self
 
@@ -155,6 +155,10 @@ Class AppletContext from JavaObject
 	Func getStreamKeys
 		return jFinish(java_do("call",[nHandle,"getStreamKeys"]))
 
+	Func setStream_1 P1
+		java_do("call",[nHandle,"setStream",P1])
+		return self
+
 	Func setStream P1,P2
 		java_do("call",[nHandle,"setStream",P1,P2])
 		return self
@@ -194,6 +198,10 @@ Class AppletStub from JavaObject
 	ok
 
 	Func init
+		return self
+
+	Func appletResize_1 P1
+		java_do("call",[nHandle,"appletResize",P1])
 		return self
 
 	Func appletResize P1,P2
@@ -236,7 +244,7 @@ Class AudioClip from JavaObject
 	Func init
 		return self
 
-	Func loop_
+	Func @loop
 		java_do("call",[nHandle,"loop"])
 		return self
 

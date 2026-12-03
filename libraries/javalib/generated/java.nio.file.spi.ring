@@ -30,20 +30,40 @@ Class FileSystemProvider from Object
 	Func init
 		return self
 
+	Func checkAccess_1 P1
+		java_do("call",[nHandle,"checkAccess",P1])
+		return self
+
 	Func checkAccess P1,P2
 		java_do("call",[nHandle,"checkAccess",P1,P2])
+		return self
+
+	Func copy_1 P1
+		java_do("call",[nHandle,"copy",P1])
 		return self
 
 	Func copy P1,P2,P3
 		java_do("call",[nHandle,"copy",P1,P2,P3])
 		return self
 
+	Func createDirectory_1 P1
+		java_do("call",[nHandle,"createDirectory",P1])
+		return self
+
 	Func createDirectory P1,P2
 		java_do("call",[nHandle,"createDirectory",P1,P2])
 		return self
 
+	Func createLink_1 P1
+		java_do("call",[nHandle,"createLink",P1])
+		return self
+
 	Func createLink P1,P2
 		java_do("call",[nHandle,"createLink",P1,P2])
+		return self
+
+	Func createSymbolicLink_1 P1
+		java_do("call",[nHandle,"createSymbolicLink",P1])
 		return self
 
 	Func createSymbolicLink P1,P2,P3
@@ -57,8 +77,14 @@ Class FileSystemProvider from Object
 	Func deleteIfExists P1
 		return java_do("call",[nHandle,"deleteIfExists",P1])
 
+	Func exists_1 P1
+		return java_do("call",[nHandle,"exists",P1])
+
 	Func exists P1,P2
 		return java_do("call",[nHandle,"exists",P1,P2])
+
+	Func getFileAttributeView_1 P1
+		return jFinish(java_do("call",[nHandle,"getFileAttributeView",P1]))
 
 	Func getFileAttributeView P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getFileAttributeView",P1,P2,P3]))
@@ -81,42 +107,80 @@ Class FileSystemProvider from Object
 	Func isHidden P1
 		return java_do("call",[nHandle,"isHidden",P1])
 
+	Func isSameFile_1 P1
+		return java_do("call",[nHandle,"isSameFile",P1])
+
 	Func isSameFile P1,P2
 		return java_do("call",[nHandle,"isSameFile",P1,P2])
+
+	Func move_1 P1
+		java_do("call",[nHandle,"move",P1])
+		return self
 
 	Func move P1,P2,P3
 		java_do("call",[nHandle,"move",P1,P2,P3])
 		return self
 
+	Func newAsynchronousFileChannel_1 P1
+		return jFinish(java_do("call",[nHandle,"newAsynchronousFileChannel",P1]))
+
 	Func newAsynchronousFileChannel P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"newAsynchronousFileChannel",P1,P2,P3,P4]))
+
+	Func newByteChannel_1 P1
+		return jFinish(java_do("call",[nHandle,"newByteChannel",P1]))
 
 	Func newByteChannel P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"newByteChannel",P1,P2,P3]))
 
+	Func newDirectoryStream_1 P1
+		return jFinish(java_do("call",[nHandle,"newDirectoryStream",P1]))
+
 	Func newDirectoryStream P1,P2
 		return jFinish(java_do("call",[nHandle,"newDirectoryStream",P1,P2]))
+
+	Func newFileChannel_1 P1
+		return jFinish(java_do("call",[nHandle,"newFileChannel",P1]))
 
 	Func newFileChannel P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"newFileChannel",P1,P2,P3]))
 
+	Func newFileSystem_1 P1
+		return jFinish(java_do("call",[nHandle,"newFileSystem",P1]))
+
 	Func newFileSystem P1,P2
 		return jFinish(java_do("call",[nHandle,"newFileSystem",P1,P2]))
+
+	Func newInputStream_1 P1
+		return jFinish(java_do("call",[nHandle,"newInputStream",P1]))
 
 	Func newInputStream P1,P2
 		return jFinish(java_do("call",[nHandle,"newInputStream",P1,P2]))
 
+	Func newOutputStream_1 P1
+		return jFinish(java_do("call",[nHandle,"newOutputStream",P1]))
+
 	Func newOutputStream P1,P2
 		return jFinish(java_do("call",[nHandle,"newOutputStream",P1,P2]))
 
+	Func readAttributes_1 P1
+		return jFinish(java_do("call",[nHandle,"readAttributes",P1]))
+
 	Func readAttributes P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"readAttributes",P1,P2,P3]))
+
+	Func readAttributesIfExists_1 P1
+		return jFinish(java_do("call",[nHandle,"readAttributesIfExists",P1]))
 
 	Func readAttributesIfExists P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"readAttributesIfExists",P1,P2,P3]))
 
 	Func readSymbolicLink P1
 		return jFinish(java_do("call",[nHandle,"readSymbolicLink",P1]))
+
+	Func setAttribute_1 P1
+		java_do("call",[nHandle,"setAttribute",P1])
+		return self
 
 	Func setAttribute P1,P2,P3,P4
 		java_do("call",[nHandle,"setAttribute",P1,P2,P3,P4])

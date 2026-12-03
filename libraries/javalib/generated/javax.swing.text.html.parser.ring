@@ -46,7 +46,7 @@ Func JavaNew_TagElement
 Class ParserAttributeList from Object
 
 	cJavaClass = "javax.swing.text.html.parser.AttributeList"
-	next_
+	@next
 	CDATA
 	ENTITY
 	ENTITIES
@@ -123,10 +123,10 @@ Class ParserAttributeList from Object
 	Func type2name P1
 		return jFinish(java_do("scall",["javax.swing.text.html.parser.AttributeList","type2name",P1]))
 
-	Func Getnext_
+	Func Get@next
 		return jFinish(java_do("get",[nHandle,"next"]))
 
-	Func Setnext_ P1
+	Func Set@next P1
 		java_do("set",[nHandle,"next",P1])
 
 	Func GetCDATA
@@ -237,7 +237,7 @@ Class ContentModel from Object
 	cJavaClass = "javax.swing.text.html.parser.ContentModel"
 	type
 	content
-	next_
+	@next
 
 	if classname(self) = "contentmodel"
 		if nJavaWrapHandle != 0
@@ -284,10 +284,10 @@ Class ContentModel from Object
 	Func Setcontent P1
 		java_do("set",[nHandle,"content",P1])
 
-	Func Getnext_
+	Func Get@next
 		return jFinish(java_do("get",[nHandle,"next"]))
 
-	Func Setnext_ P1
+	Func Set@next P1
 		java_do("set",[nHandle,"next",P1])
 
 # javax.swing.text.html.parser.DTD (class)
@@ -359,15 +359,28 @@ Class ParserDTD from Object
 	Func init
 		return self
 
+	Func defEntity_1 P1
+		return jFinish(java_do("call",[nHandle,"defEntity",P1]))
+
 	Func defEntity P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"defEntity",P1,P2,P3]))
+
+	Func defineAttributes_1 P1
+		java_do("call",[nHandle,"defineAttributes",P1])
+		return self
 
 	Func defineAttributes P1,P2
 		java_do("call",[nHandle,"defineAttributes",P1,P2])
 		return self
 
+	Func defineElement_1 P1
+		return jFinish(java_do("call",[nHandle,"defineElement",P1]))
+
 	Func defineElement P1,P2,P3,P4,P5,P6,P7,P8
 		return jFinish(java_do("call",[nHandle,"defineElement",P1,P2,P3,P4,P5,P6,P7,P8]))
+
+	Func defineEntity_1 P1
+		return jFinish(java_do("call",[nHandle,"defineEntity",P1]))
 
 	Func defineEntity P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"defineEntity",P1,P2,P3]))
@@ -383,6 +396,10 @@ Class ParserDTD from Object
 
 	Func getName
 		return jFinish(java_do("call",[nHandle,"getName"]))
+
+	Func putDTDHash_1 P1
+		java_do("scall",["javax.swing.text.html.parser.DTD","putDTDHash",P1])
+		return 1
 
 	Func putDTDHash P1,P2
 		java_do("scall",["javax.swing.text.html.parser.DTD","putDTDHash",P1,P2])

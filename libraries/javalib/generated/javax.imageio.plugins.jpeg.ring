@@ -95,6 +95,10 @@ Class JPEGImageReadParam from ImageReadParam
 	Func getQTables
 		return jFinish(java_do("call",[nHandle,"getQTables"]))
 
+	Func setDecodeTables_1 P1
+		java_do("call",[nHandle,"setDecodeTables",P1])
+		return self
+
 	Func setDecodeTables P1,P2,P3
 		java_do("call",[nHandle,"setDecodeTables",P1,P2,P3])
 		return self
@@ -140,6 +144,10 @@ Class JPEGImageWriteParam from ImageWriteParam
 	Func getQTables
 		return jFinish(java_do("call",[nHandle,"getQTables"]))
 
+	Func setEncodeTables_1 P1
+		java_do("call",[nHandle,"setEncodeTables",P1])
+		return self
+
 	Func setEncodeTables P1,P2,P3
 		java_do("call",[nHandle,"setEncodeTables",P1,P2,P3])
 		return self
@@ -177,6 +185,9 @@ Class JPEGQTable from Object
 	Func init P1
 		jvReplace(java_do("new",["javax.imageio.plugins.jpeg.JPEGQTable",P1])[2])
 		return self
+
+	Func getScaledInstance_1 P1
+		return jFinish(java_do("call",[nHandle,"getScaledInstance",P1]))
 
 	Func getScaledInstance P1,P2
 		return jFinish(java_do("call",[nHandle,"getScaledInstance",P1,P2]))

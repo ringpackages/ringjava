@@ -119,7 +119,7 @@ Class ElementType from Enum
 	CONSTRUCTOR
 	LOCAL_VARIABLE
 	ANNOTATION_TYPE
-	PACKAGE_
+	@PACKAGE
 	TYPE_PARAMETER
 	TYPE_USE
 	MODULE
@@ -142,9 +142,6 @@ Class ElementType from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.annotation.ElementType","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.lang.annotation.ElementType","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -174,7 +171,7 @@ Class ElementType from Enum
 	Func GetANNOTATION_TYPE
 		return jFinish(java_do("sget",["java.lang.annotation.ElementType","ANNOTATION_TYPE"]))
 
-	Func GetPACKAGE_
+	Func Get@PACKAGE
 		return jFinish(java_do("sget",["java.lang.annotation.ElementType","PACKAGE"]))
 
 	Func GetTYPE_PARAMETER
@@ -222,7 +219,7 @@ Class RetentionPolicy from Enum
 
 	cJavaClass = "java.lang.annotation.RetentionPolicy"
 	SOURCE
-	CLASS_
+	@CLASS
 	RUNTIME
 
 	if classname(self) = "retentionpolicy"
@@ -244,9 +241,6 @@ Class RetentionPolicy from Enum
 	Func valueOf P1
 		return jFinish(java_do("scall",["java.lang.annotation.RetentionPolicy","valueOf",P1]))
 
-	Func valueOf_1 P1
-		return jFinish(java_do("scall",["java.lang.annotation.RetentionPolicy","valueOf",P1]))
-
 	Func valueOf_2 P1,P2
 		return jFinish(java_do("scall",["java.lang.annotation.RetentionPolicy","valueOf",P1,P2]))
 
@@ -256,7 +250,7 @@ Class RetentionPolicy from Enum
 	Func GetSOURCE
 		return jFinish(java_do("sget",["java.lang.annotation.RetentionPolicy","SOURCE"]))
 
-	Func GetCLASS_
+	Func Get@CLASS
 		return jFinish(java_do("sget",["java.lang.annotation.RetentionPolicy","CLASS"]))
 
 	Func GetRUNTIME

@@ -252,7 +252,7 @@ Class LockInfo from Object
 		jvReplace(java_do("new",["java.lang.management.LockInfo",P1,P2])[2])
 		return self
 
-	Func from_ P1
+	Func from P1
 		return jFinish(java_do("scall",["java.lang.management.LockInfo","from",P1]))
 
 	Func getClassName
@@ -341,6 +341,9 @@ Class ManagementFactory from Object
 
 	Func getThreadMXBean
 		return jFinish(java_do("scall",["java.lang.management.ManagementFactory","getThreadMXBean"]))
+
+	Func newPlatformMXBeanProxy_1 P1
+		return jFinish(java_do("scall",["java.lang.management.ManagementFactory","newPlatformMXBeanProxy",P1]))
 
 	Func newPlatformMXBeanProxy P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.management.ManagementFactory","newPlatformMXBeanProxy",P1,P2,P3]))
@@ -495,7 +498,7 @@ Class MemoryNotificationInfo from Object
 		jvReplace(java_do("new",["java.lang.management.MemoryNotificationInfo",P1,P2,P3])[2])
 		return self
 
-	Func from_ P1
+	Func from P1
 		return jFinish(java_do("scall",["java.lang.management.MemoryNotificationInfo","from",P1]))
 
 	Func getCount
@@ -620,9 +623,6 @@ Class MemoryType from Enum
 	Func valueOf P1
 		return jFinish(java_do("scall",["java.lang.management.MemoryType","valueOf",P1]))
 
-	Func valueOf_1 P1
-		return jFinish(java_do("scall",["java.lang.management.MemoryType","valueOf",P1]))
-
 	Func valueOf_2 P1,P2
 		return jFinish(java_do("scall",["java.lang.management.MemoryType","valueOf",P1,P2]))
 
@@ -657,7 +657,7 @@ Class MemoryUsage from Object
 		jvReplace(java_do("new",["java.lang.management.MemoryUsage",P1,P2,P3,P4])[2])
 		return self
 
-	Func from_ P1
+	Func from P1
 		return jFinish(java_do("scall",["java.lang.management.MemoryUsage","from",P1]))
 
 	Func getCommitted
@@ -771,6 +771,10 @@ Class PlatformLoggingMXBean from JavaObject
 
 	Func getParentLoggerName P1
 		return jFinish(java_do("call",[nHandle,"getParentLoggerName",P1]))
+
+	Func setLoggerLevel_1 P1
+		java_do("call",[nHandle,"setLoggerLevel",P1])
+		return self
 
 	Func setLoggerLevel P1,P2
 		java_do("call",[nHandle,"setLoggerLevel",P1,P2])
@@ -896,7 +900,7 @@ Class ThreadInfo from Object
 	Func init
 		return self
 
-	Func from_ P1
+	Func from P1
 		return jFinish(java_do("scall",["java.lang.management.ThreadInfo","from",P1]))
 
 	Func getBlockedCount
@@ -973,6 +977,9 @@ Class ThreadMXBean from JavaObject
 
 	Func init
 		return self
+
+	Func dumpAllThreads_1 P1
+		return jFinish(java_do("call",[nHandle,"dumpAllThreads",P1]))
 
 	Func dumpAllThreads P1,P2
 		return jFinish(java_do("call",[nHandle,"dumpAllThreads",P1,P2]))

@@ -454,11 +454,17 @@ Class AudioSystem from Object
 	Func getTargetEncodings P1
 		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getTargetEncodings",P1]))
 
+	Func getTargetFormats_1 P1
+		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getTargetFormats",P1]))
+
 	Func getTargetFormats P1,P2
 		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getTargetFormats",P1,P2]))
 
 	Func getTargetLineInfo P1
 		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getTargetLineInfo",P1]))
+
+	Func isConversionSupported_1 P1
+		return java_do("scall",["javax.sound.sampled.AudioSystem","isConversionSupported",P1])
 
 	Func isConversionSupported P1,P2
 		return java_do("scall",["javax.sound.sampled.AudioSystem","isConversionSupported",P1,P2])
@@ -474,6 +480,9 @@ Class AudioSystem from Object
 
 	Func isLineSupported P1
 		return java_do("scall",["javax.sound.sampled.AudioSystem","isLineSupported",P1])
+
+	Func write_1 P1
+		return java_do("scall",["javax.sound.sampled.AudioSystem","write",P1])
 
 	Func write P1,P2,P3
 		return java_do("scall",["javax.sound.sampled.AudioSystem","write",P1,P2,P3])
@@ -672,7 +681,7 @@ Class Clip from JavaObject
 	Func isRunning
 		return java_do("call",[nHandle,"isRunning"])
 
-	Func loop_ P1
+	Func @loop P1
 		java_do("call",[nHandle,"loop",P1])
 		return self
 
@@ -698,6 +707,10 @@ Class Clip from JavaObject
 
 	Func setFramePosition P1
 		java_do("call",[nHandle,"setFramePosition",P1])
+		return self
+
+	Func setLoopPoints_1 P1
+		java_do("call",[nHandle,"setLoopPoints",P1])
 		return self
 
 	Func setLoopPoints P1,P2
@@ -1029,6 +1042,10 @@ Class FloatControl from Control
 		java_do("call",[nHandle,"setValue",P1])
 		return self
 
+	Func shift_1 P1
+		java_do("call",[nHandle,"shift",P1])
+		return self
+
 	Func shift P1,P2,P3
 		java_do("call",[nHandle,"shift",P1,P2,P3])
 		return self
@@ -1337,6 +1354,9 @@ Class Mixer from JavaObject
 	Func isOpen
 		return java_do("call",[nHandle,"isOpen"])
 
+	Func isSynchronizationSupported_1 P1
+		return java_do("call",[nHandle,"isSynchronizationSupported",P1])
+
 	Func isSynchronizationSupported P1,P2
 		return java_do("call",[nHandle,"isSynchronizationSupported",P1,P2])
 
@@ -1346,6 +1366,10 @@ Class Mixer from JavaObject
 
 	Func removeLineListener P1
 		java_do("call",[nHandle,"removeLineListener",P1])
+		return self
+
+	Func synchronize_1 P1
+		java_do("call",[nHandle,"synchronize",P1])
 		return self
 
 	Func synchronize P1,P2
@@ -1639,6 +1663,9 @@ Class SourceDataLine from JavaObject
 		java_do("call",[nHandle,"stop"])
 		return self
 
+	Func write_1 P1
+		return java_do("call",[nHandle,"write",P1])
+
 	Func write P1,P2,P3
 		return java_do("call",[nHandle,"write",P1,P2,P3])
 
@@ -1736,6 +1763,9 @@ Class TargetDataLine from JavaObject
 	Func open_2 P1,P2
 		java_do("call",[nHandle,"open",P1,P2])
 		return self
+
+	Func read_1 P1
+		return java_do("call",[nHandle,"read",P1])
 
 	Func read P1,P2,P3
 		return java_do("call",[nHandle,"read",P1,P2,P3])

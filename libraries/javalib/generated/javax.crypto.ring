@@ -272,21 +272,28 @@ Class Cipher from Object
 	Func getProvider
 		return jFinish(java_do("call",[nHandle,"getProvider"]))
 
-	Func init_ P1,P2
+	Func @init_1 P1
+		java_do("call",[nHandle,"init",P1])
+		return self
+
+	Func @init P1,P2
 		java_do("call",[nHandle,"init",P1,P2])
 		return self
 
-	Func init__2 P1,P2
+	Func @init_2 P1,P2
 		java_do("call",[nHandle,"init",P1,P2])
 		return self
 
-	Func init__3 P1,P2,P3
+	Func @init_3 P1,P2,P3
 		java_do("call",[nHandle,"init",P1,P2,P3])
 		return self
 
-	Func init__4 P1,P2,P3,P4
+	Func @init_4 P1,P2,P3,P4
 		java_do("call",[nHandle,"init",P1,P2,P3,P4])
 		return self
+
+	Func unwrap_1 P1
+		return jFinish(java_do("call",[nHandle,"unwrap",P1]))
 
 	Func unwrap P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"unwrap",P1,P2,P3]))
@@ -454,6 +461,9 @@ Class EncryptedPrivateKeyInfo from Object
 		jvReplace(java_do("new",["javax.crypto.EncryptedPrivateKeyInfo",P1])[2])
 		return self
 
+	Func encryptKey_1 P1
+		return jFinish(java_do("scall",["javax.crypto.EncryptedPrivateKeyInfo","encryptKey",P1]))
+
 	Func encryptKey P1,P2
 		return jFinish(java_do("scall",["javax.crypto.EncryptedPrivateKeyInfo","encryptKey",P1,P2]))
 
@@ -547,15 +557,15 @@ Class ExemptionMechanism from Object
 	Func getProvider
 		return jFinish(java_do("call",[nHandle,"getProvider"]))
 
-	Func init_ P1
+	Func @init P1
 		java_do("call",[nHandle,"init",P1])
 		return self
 
-	Func init__1 P1
+	Func @init_1 P1
 		java_do("call",[nHandle,"init",P1])
 		return self
 
-	Func init__2 P1,P2
+	Func @init_2 P1,P2
 		java_do("call",[nHandle,"init",P1,P2])
 		return self
 
@@ -650,6 +660,9 @@ Class KDF from Object
 
 	Func deriveData P1
 		return jFinish(java_do("call",[nHandle,"deriveData",P1]))
+
+	Func deriveKey_1 P1
+		return jFinish(java_do("call",[nHandle,"deriveKey",P1]))
 
 	Func deriveKey P1,P2
 		return jFinish(java_do("call",[nHandle,"deriveKey",P1,P2]))
@@ -792,6 +805,9 @@ Class KEMEncapsulator from Object
 	Func init
 		return self
 
+	Func encapsulate_1 P1
+		return jFinish(java_do("call",[nHandle,"encapsulate",P1]))
+
 	Func encapsulate
 		return jFinish(java_do("call",[nHandle,"encapsulate"]))
 
@@ -901,8 +917,14 @@ Class KEMSpi from JavaObject
 	Func init
 		return self
 
+	Func engineNewDecapsulator_1 P1
+		return jFinish(java_do("call",[nHandle,"engineNewDecapsulator",P1]))
+
 	Func engineNewDecapsulator P1,P2
 		return jFinish(java_do("call",[nHandle,"engineNewDecapsulator",P1,P2]))
+
+	Func engineNewEncapsulator_1 P1
+		return jFinish(java_do("call",[nHandle,"engineNewEncapsulator",P1]))
 
 	Func engineNewEncapsulator P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"engineNewEncapsulator",P1,P2,P3]))
@@ -927,6 +949,9 @@ Class KEMSpiDecapsulatorSpi from JavaObject
 
 	Func init
 		return self
+
+	Func engineDecapsulate_1 P1
+		return jFinish(java_do("call",[nHandle,"engineDecapsulate",P1]))
 
 	Func engineDecapsulate P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"engineDecapsulate",P1,P2,P3,P4]))
@@ -958,6 +983,9 @@ Class KEMSpiEncapsulatorSpi from JavaObject
 	Func init
 		return self
 
+	Func engineEncapsulate_1 P1
+		return jFinish(java_do("call",[nHandle,"engineEncapsulate",P1]))
+
 	Func engineEncapsulate P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"engineEncapsulate",P1,P2,P3]))
 
@@ -987,6 +1015,9 @@ Class KeyAgreement from Object
 
 	Func init
 		return self
+
+	Func doPhase_1 P1
+		return jFinish(java_do("call",[nHandle,"doPhase",P1]))
 
 	Func doPhase P1,P2
 		return jFinish(java_do("call",[nHandle,"doPhase",P1,P2]))
@@ -1018,19 +1049,19 @@ Class KeyAgreement from Object
 	Func getProvider
 		return jFinish(java_do("call",[nHandle,"getProvider"]))
 
-	Func init_ P1
+	Func @init P1
 		java_do("call",[nHandle,"init",P1])
 		return self
 
-	Func init__1 P1
+	Func @init_1 P1
 		java_do("call",[nHandle,"init",P1])
 		return self
 
-	Func init__2 P1,P2
+	Func @init_2 P1,P2
 		java_do("call",[nHandle,"init",P1,P2])
 		return self
 
-	Func init__3 P1,P2,P3
+	Func @init_3 P1,P2,P3
 		java_do("call",[nHandle,"init",P1,P2,P3])
 		return self
 
@@ -1094,15 +1125,15 @@ Class KeyGenerator from Object
 	Func getProvider
 		return jFinish(java_do("call",[nHandle,"getProvider"]))
 
-	Func init_ P1
+	Func @init P1
 		java_do("call",[nHandle,"init",P1])
 		return self
 
-	Func init__1 P1
+	Func @init_1 P1
 		java_do("call",[nHandle,"init",P1])
 		return self
 
-	Func init__2 P1,P2
+	Func @init_2 P1,P2
 		java_do("call",[nHandle,"init",P1,P2])
 		return self
 
@@ -1182,15 +1213,15 @@ Class Mac from Object
 	Func getProvider
 		return jFinish(java_do("call",[nHandle,"getProvider"]))
 
-	Func init_ P1
+	Func @init P1
 		java_do("call",[nHandle,"init",P1])
 		return self
 
-	Func init__1 P1
+	Func @init_1 P1
 		java_do("call",[nHandle,"init",P1])
 		return self
 
-	Func init__2 P1,P2
+	Func @init_2 P1,P2
 		java_do("call",[nHandle,"init",P1,P2])
 		return self
 
@@ -1387,6 +1418,9 @@ Class SecretKeyFactory from Object
 
 	Func getInstance_2 P1,P2
 		return jFinish(java_do("scall",["javax.crypto.SecretKeyFactory","getInstance",P1,P2]))
+
+	Func getKeySpec_1 P1
+		return jFinish(java_do("call",[nHandle,"getKeySpec",P1]))
 
 	Func getKeySpec P1,P2
 		return jFinish(java_do("call",[nHandle,"getKeySpec",P1,P2]))

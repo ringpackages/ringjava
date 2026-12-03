@@ -39,6 +39,9 @@ Class TimerTimer from NotificationBroadcasterSupport
 	Func init
 		return self
 
+	Func addNotification_1 P1
+		return jFinish(java_do("call",[nHandle,"addNotification",P1]))
+
 	Func addNotification P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"addNotification",P1,P2,P3,P4]))
 
@@ -105,6 +108,9 @@ Class TimerTimer from NotificationBroadcasterSupport
 		java_do("call",[nHandle,"preDeregister"])
 		return self
 
+	Func preRegister_1 P1
+		return jFinish(java_do("call",[nHandle,"preRegister",P1]))
+
 	Func preRegister P1,P2
 		return jFinish(java_do("call",[nHandle,"preRegister",P1,P2]))
 
@@ -167,6 +173,9 @@ Class TimerMBean from JavaObject
 
 	Func init
 		return self
+
+	Func addNotification_1 P1
+		return jFinish(java_do("call",[nHandle,"addNotification",P1]))
 
 	Func addNotification P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"addNotification",P1,P2,P3,P4]))

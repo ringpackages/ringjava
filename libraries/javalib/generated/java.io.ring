@@ -948,6 +948,9 @@ Class Console from Object
 		java_do("call",[nHandle,"flush"])
 		return self
 
+	Func format_1 P1
+		return jFinish(java_do("call",[nHandle,"format",P1]))
+
 	Func format P1,P2
 		return jFinish(java_do("call",[nHandle,"format",P1,P2]))
 
@@ -959,6 +962,9 @@ Class Console from Object
 
 	Func isTerminal
 		return java_do("call",[nHandle,"isTerminal"])
+
+	Func printf_1 P1
+		return jFinish(java_do("call",[nHandle,"printf",P1]))
 
 	Func printf P1,P2
 		return jFinish(java_do("call",[nHandle,"printf",P1,P2]))
@@ -972,6 +978,9 @@ Class Console from Object
 	Func reader
 		return jFinish(java_do("call",[nHandle,"reader"]))
 
+	Func readLine_1 P1
+		return jFinish(java_do("call",[nHandle,"readLine",P1]))
+
 	Func readLine
 		return jFinish(java_do("call",[nHandle,"readLine"]))
 
@@ -983,6 +992,9 @@ Class Console from Object
 
 	Func readLine_3 P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"readLine",P1,P2,P3]))
+
+	Func readPassword_1 P1
+		return jFinish(java_do("call",[nHandle,"readPassword",P1]))
 
 	Func readPassword
 		return jFinish(java_do("call",[nHandle,"readPassword"]))
@@ -1388,6 +1400,9 @@ Class File from Object
 	Func createNewFile
 		return java_do("call",[nHandle,"createNewFile"])
 
+	Func createTempFile_1 P1
+		return jFinish(java_do("scall",["java.io.File","createTempFile",P1]))
+
 	Func createTempFile P1,P2
 		return jFinish(java_do("scall",["java.io.File","createTempFile",P1,P2]))
 
@@ -1546,7 +1561,7 @@ Class File from Object
 Class FileDescriptor from Object
 
 	cJavaClass = "java.io.FileDescriptor"
-	in_
+	in
 	out
 	err
 
@@ -1573,7 +1588,7 @@ Class FileDescriptor from Object
 	Func valid
 		return java_do("call",[nHandle,"valid"])
 
-	Func Getin_
+	Func Getin
 		return jFinish(java_do("sget",["java.io.FileDescriptor","in"]))
 
 	Func Getout
@@ -1820,6 +1835,9 @@ Class FilenameFilter from JavaObject
 
 	Func init
 		return self
+
+	Func accept_1 P1
+		return java_do("call",[nHandle,"accept",P1])
 
 	Func accept P1,P2
 		return java_do("call",[nHandle,"accept",P1,P2])
@@ -2234,14 +2252,23 @@ Class ObjectInputFilter from JavaObject
 	Func init
 		return self
 
+	Func allowFilter_1 P1
+		return jFinish(java_do("scall",["java.io.ObjectInputFilter","allowFilter",P1]))
+
 	Func allowFilter P1,P2
 		return jFinish(java_do("scall",["java.io.ObjectInputFilter","allowFilter",P1,P2]))
 
 	Func checkInput P1
 		return jFinish(java_do("call",[nHandle,"checkInput",P1]))
 
+	Func merge_1 P1
+		return jFinish(java_do("scall",["java.io.ObjectInputFilter","merge",P1]))
+
 	Func merge P1,P2
 		return jFinish(java_do("scall",["java.io.ObjectInputFilter","merge",P1,P2]))
+
+	Func rejectFilter_1 P1
+		return jFinish(java_do("scall",["java.io.ObjectInputFilter","rejectFilter",P1]))
 
 	Func rejectFilter P1,P2
 		return jFinish(java_do("scall",["java.io.ObjectInputFilter","rejectFilter",P1,P2]))
@@ -2312,9 +2339,6 @@ Class ObjectInputFilterStatus from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.io.ObjectInputFilter$Status","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.io.ObjectInputFilter$Status","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -2484,6 +2508,10 @@ Class ObjectInputStream from InputStream
 	Func readUTF
 		return jFinish(java_do("call",[nHandle,"readUTF"]))
 
+	Func registerValidation_1 P1
+		java_do("call",[nHandle,"registerValidation",P1])
+		return self
+
 	Func registerValidation P1,P2
 		java_do("call",[nHandle,"registerValidation",P1,P2])
 		return self
@@ -2609,7 +2637,10 @@ Class ObjectInputStreamGetField from Object
 	Func defaulted P1
 		return java_do("call",[nHandle,"defaulted",P1])
 
-	Func get_ P1,P2
+	Func @get_1 P1
+		return jFinish(java_do("call",[nHandle,"get",P1]))
+
+	Func @get P1,P2
 		return jFinish(java_do("call",[nHandle,"get",P1,P2]))
 
 	Func getObjectStreamClass
@@ -2963,7 +2994,11 @@ Class ObjectOutputStreamPutField from Object
 	Func init
 		return self
 
-	Func put_ P1,P2
+	Func @put_1 P1
+		java_do("call",[nHandle,"put",P1])
+		return self
+
+	Func @put P1,P2
 		java_do("call",[nHandle,"put",P1,P2])
 		return self
 
@@ -3377,6 +3412,9 @@ Class PrintStream from FilterOutputStream
 	Func checkError
 		return java_do("call",[nHandle,"checkError"])
 
+	Func format_1 P1
+		return jFinish(java_do("call",[nHandle,"format",P1]))
+
 	Func format P1,P2
 		return jFinish(java_do("call",[nHandle,"format",P1,P2]))
 
@@ -3389,6 +3427,9 @@ Class PrintStream from FilterOutputStream
 	Func print P1
 		java_do("call",[nHandle,"print",P1])
 		return self
+
+	Func printf_1 P1
+		return jFinish(java_do("call",[nHandle,"printf",P1]))
 
 	Func printf P1,P2
 		return jFinish(java_do("call",[nHandle,"printf",P1,P2]))
@@ -3440,6 +3481,9 @@ Class PrintWriter from Writer
 	Func checkError
 		return java_do("call",[nHandle,"checkError"])
 
+	Func format_1 P1
+		return jFinish(java_do("call",[nHandle,"format",P1]))
+
 	Func format P1,P2
 		return jFinish(java_do("call",[nHandle,"format",P1,P2]))
 
@@ -3452,6 +3496,9 @@ Class PrintWriter from Writer
 	Func print P1
 		java_do("call",[nHandle,"print",P1])
 		return self
+
+	Func printf_1 P1
+		return jFinish(java_do("call",[nHandle,"printf",P1]))
 
 	Func printf P1,P2
 		return jFinish(java_do("call",[nHandle,"printf",P1,P2]))
@@ -3845,6 +3892,10 @@ Class StreamTokenizer from Object
 		java_do("call",[nHandle,"ordinaryChar",P1])
 		return self
 
+	Func ordinaryChars_1 P1
+		java_do("call",[nHandle,"ordinaryChars",P1])
+		return self
+
 	Func ordinaryChars P1,P2
 		java_do("call",[nHandle,"ordinaryChars",P1,P2])
 		return self
@@ -3873,8 +3924,16 @@ Class StreamTokenizer from Object
 		java_do("call",[nHandle,"slashStarComments",P1])
 		return self
 
+	Func whitespaceChars_1 P1
+		java_do("call",[nHandle,"whitespaceChars",P1])
+		return self
+
 	Func whitespaceChars P1,P2
 		java_do("call",[nHandle,"whitespaceChars",P1,P2])
+		return self
+
+	Func wordChars_1 P1
+		java_do("call",[nHandle,"wordChars",P1])
 		return self
 
 	Func wordChars P1,P2

@@ -187,6 +187,10 @@ Class JMXConnector from JavaObject
 	Func init
 		return self
 
+	Func addConnectionNotificationListener_1 P1
+		java_do("call",[nHandle,"addConnectionNotificationListener",P1])
+		return self
+
 	Func addConnectionNotificationListener P1,P2,P3
 		java_do("call",[nHandle,"addConnectionNotificationListener",P1,P2,P3])
 		return self
@@ -267,6 +271,9 @@ Class JMXConnectorFactory from Object
 	Func connect_2 P1,P2
 		return jFinish(java_do("scall",["javax.management.remote.JMXConnectorFactory","connect",P1,P2]))
 
+	Func newJMXConnector_1 P1
+		return jFinish(java_do("scall",["javax.management.remote.JMXConnectorFactory","newJMXConnector",P1]))
+
 	Func newJMXConnector P1,P2
 		return jFinish(java_do("scall",["javax.management.remote.JMXConnectorFactory","newJMXConnector",P1,P2]))
 
@@ -299,6 +306,9 @@ Class JMXConnectorProvider from JavaObject
 
 	Func init
 		return self
+
+	Func newJMXConnector_1 P1
+		return jFinish(java_do("call",[nHandle,"newJMXConnector",P1]))
 
 	Func newJMXConnector P1,P2
 		return jFinish(java_do("call",[nHandle,"newJMXConnector",P1,P2]))
@@ -352,6 +362,9 @@ Class JMXConnectorServer from NotificationBroadcasterSupport
 		java_do("call",[nHandle,"preDeregister"])
 		return self
 
+	Func preRegister_1 P1
+		return jFinish(java_do("call",[nHandle,"preRegister",P1]))
+
 	Func preRegister P1,P2
 		return jFinish(java_do("call",[nHandle,"preRegister",P1,P2]))
 
@@ -397,6 +410,9 @@ Class JMXConnectorServerFactory from Object
 
 	Func init
 		return self
+
+	Func newJMXConnectorServer_1 P1
+		return jFinish(java_do("scall",["javax.management.remote.JMXConnectorServerFactory","newJMXConnectorServer",P1]))
 
 	Func newJMXConnectorServer P1,P2,P3
 		return jFinish(java_do("scall",["javax.management.remote.JMXConnectorServerFactory","newJMXConnectorServer",P1,P2,P3]))
@@ -481,6 +497,9 @@ Class JMXConnectorServerProvider from JavaObject
 
 	Func init
 		return self
+
+	Func newJMXConnectorServer_1 P1
+		return jFinish(java_do("call",[nHandle,"newJMXConnectorServer",P1]))
 
 	Func newJMXConnectorServer P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"newJMXConnectorServer",P1,P2,P3]))
@@ -612,9 +631,16 @@ Class MBeanServerForwarder from JavaObject
 	Func init
 		return self
 
+	Func addNotificationListener_1 P1
+		java_do("call",[nHandle,"addNotificationListener",P1])
+		return self
+
 	Func addNotificationListener P1,P2,P3,P4
 		java_do("call",[nHandle,"addNotificationListener",P1,P2,P3,P4])
 		return self
+
+	Func createMBean_1 P1
+		return jFinish(java_do("call",[nHandle,"createMBean",P1]))
 
 	Func createMBean P1,P2
 		return jFinish(java_do("call",[nHandle,"createMBean",P1,P2]))
@@ -631,6 +657,9 @@ Class MBeanServerForwarder from JavaObject
 	Func createMBean_5 P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"createMBean",P1,P2,P3,P4,P5]))
 
+	Func deserialize_1 P1
+		return jFinish(java_do("call",[nHandle,"deserialize",P1]))
+
 	Func deserialize P1,P2
 		return jFinish(java_do("call",[nHandle,"deserialize",P1,P2]))
 
@@ -640,8 +669,14 @@ Class MBeanServerForwarder from JavaObject
 	Func deserialize_3 P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"deserialize",P1,P2,P3]))
 
+	Func getAttribute_1 P1
+		return jFinish(java_do("call",[nHandle,"getAttribute",P1]))
+
 	Func getAttribute P1,P2
 		return jFinish(java_do("call",[nHandle,"getAttribute",P1,P2]))
+
+	Func getAttributes_1 P1
+		return jFinish(java_do("call",[nHandle,"getAttributes",P1]))
 
 	Func getAttributes P1,P2
 		return jFinish(java_do("call",[nHandle,"getAttributes",P1,P2]))
@@ -688,8 +723,14 @@ Class MBeanServerForwarder from JavaObject
 	Func instantiate_4 P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"instantiate",P1,P2,P3,P4]))
 
+	Func invoke_1 P1
+		return jFinish(java_do("call",[nHandle,"invoke",P1]))
+
 	Func invoke P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"invoke",P1,P2,P3,P4]))
+
+	Func isInstanceOf_1 P1
+		return java_do("call",[nHandle,"isInstanceOf",P1])
 
 	Func isInstanceOf P1,P2
 		return java_do("call",[nHandle,"isInstanceOf",P1,P2])
@@ -697,14 +738,27 @@ Class MBeanServerForwarder from JavaObject
 	Func isRegistered P1
 		return java_do("call",[nHandle,"isRegistered",P1])
 
+	Func queryMBeans_1 P1
+		return jFinish(java_do("call",[nHandle,"queryMBeans",P1]))
+
 	Func queryMBeans P1,P2
 		return jFinish(java_do("call",[nHandle,"queryMBeans",P1,P2]))
+
+	Func queryNames_1 P1
+		return jFinish(java_do("call",[nHandle,"queryNames",P1]))
 
 	Func queryNames P1,P2
 		return jFinish(java_do("call",[nHandle,"queryNames",P1,P2]))
 
+	Func registerMBean_1 P1
+		return jFinish(java_do("call",[nHandle,"registerMBean",P1]))
+
 	Func registerMBean P1,P2
 		return jFinish(java_do("call",[nHandle,"registerMBean",P1,P2]))
+
+	Func removeNotificationListener_1 P1
+		java_do("call",[nHandle,"removeNotificationListener",P1])
+		return self
 
 	Func removeNotificationListener P1,P2
 		java_do("call",[nHandle,"removeNotificationListener",P1,P2])
@@ -718,9 +772,16 @@ Class MBeanServerForwarder from JavaObject
 		java_do("call",[nHandle,"removeNotificationListener",P1,P2,P3,P4])
 		return self
 
+	Func setAttribute_1 P1
+		java_do("call",[nHandle,"setAttribute",P1])
+		return self
+
 	Func setAttribute P1,P2
 		java_do("call",[nHandle,"setAttribute",P1,P2])
 		return self
+
+	Func setAttributes_1 P1
+		return jFinish(java_do("call",[nHandle,"setAttributes",P1]))
 
 	Func setAttributes P1,P2
 		return jFinish(java_do("call",[nHandle,"setAttributes",P1,P2]))

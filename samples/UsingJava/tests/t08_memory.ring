@@ -33,9 +33,9 @@ jtCheck("javaRelease",jHandles() < n1,true)
 # a long loop of calls
 oMap = new HashMap
 for i = 1 to 2000
-	oMap.put_("k" + i,i)
+	oMap.@put("k" + i,i)
 next
 jtCheck("many calls",oMap.size(),2000)
-jtCheck("many calls value",oMap.get_("k1999"),1999)
+jtCheck("many calls value",oMap.@get("k1999"),1999)
 
 jtSummary()

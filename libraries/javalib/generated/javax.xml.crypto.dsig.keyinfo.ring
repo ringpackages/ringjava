@@ -63,6 +63,10 @@ Class KeyInfo from JavaObject
 	Func isFeatureSupported P1
 		return java_do("call",[nHandle,"isFeatureSupported",P1])
 
+	Func marshal_1 P1
+		java_do("call",[nHandle,"marshal",P1])
+		return self
+
 	Func marshal P1,P2
 		java_do("call",[nHandle,"marshal",P1,P2])
 		return self
@@ -150,6 +154,9 @@ Class KeyInfoFactory from Object
 
 	Func newX509Data P1
 		return jFinish(java_do("call",[nHandle,"newX509Data",P1]))
+
+	Func newX509IssuerSerial_1 P1
+		return jFinish(java_do("call",[nHandle,"newX509IssuerSerial",P1]))
 
 	Func newX509IssuerSerial P1,P2
 		return jFinish(java_do("call",[nHandle,"newX509IssuerSerial",P1,P2]))

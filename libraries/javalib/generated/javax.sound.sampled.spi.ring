@@ -83,6 +83,9 @@ Class AudioFileWriter from Object
 	Func isFileTypeSupported_2 P1,P2
 		return java_do("call",[nHandle,"isFileTypeSupported",P1,P2])
 
+	Func write_1 P1
+		return java_do("call",[nHandle,"write",P1])
+
 	Func write P1,P2,P3
 		return java_do("call",[nHandle,"write",P1,P2,P3])
 
@@ -107,6 +110,9 @@ Class FormatConversionProvider from Object
 	Func init
 		return self
 
+	Func getAudioInputStream_1 P1
+		return jFinish(java_do("call",[nHandle,"getAudioInputStream",P1]))
+
 	Func getAudioInputStream P1,P2
 		return jFinish(java_do("call",[nHandle,"getAudioInputStream",P1,P2]))
 
@@ -122,8 +128,14 @@ Class FormatConversionProvider from Object
 	Func getTargetEncodings_1 P1
 		return jFinish(java_do("call",[nHandle,"getTargetEncodings",P1]))
 
+	Func getTargetFormats_1 P1
+		return jFinish(java_do("call",[nHandle,"getTargetFormats",P1]))
+
 	Func getTargetFormats P1,P2
 		return jFinish(java_do("call",[nHandle,"getTargetFormats",P1,P2]))
+
+	Func isConversionSupported_1 P1
+		return java_do("call",[nHandle,"isConversionSupported",P1])
 
 	Func isConversionSupported P1,P2
 		return java_do("call",[nHandle,"isConversionSupported",P1,P2])

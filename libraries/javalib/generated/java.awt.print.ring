@@ -63,6 +63,10 @@ Class Book from Object
 	Func init
 		return self
 
+	Func append_1 P1
+		java_do("call",[nHandle,"append",P1])
+		return self
+
 	Func append P1,P2
 		java_do("call",[nHandle,"append",P1,P2])
 		return self
@@ -83,6 +87,10 @@ Class Book from Object
 
 	Func getPrintable P1
 		return jFinish(java_do("call",[nHandle,"getPrintable",P1]))
+
+	Func setPage_1 P1
+		java_do("call",[nHandle,"setPage",P1])
+		return self
 
 	Func setPage P1,P2,P3
 		java_do("call",[nHandle,"setPage",P1,P2,P3])
@@ -238,8 +246,16 @@ Class Paper from Object
 	Func getWidth
 		return java_do("call",[nHandle,"getWidth"])
 
+	Func setImageableArea_1 P1
+		java_do("call",[nHandle,"setImageableArea",P1])
+		return self
+
 	Func setImageableArea P1,P2,P3,P4
 		java_do("call",[nHandle,"setImageableArea",P1,P2,P3,P4])
+		return self
+
+	Func setSize_1 P1
+		java_do("call",[nHandle,"setSize",P1])
 		return self
 
 	Func setSize P1,P2
@@ -268,6 +284,9 @@ Class Printable from JavaObject
 
 	Func init
 		return self
+
+	Func print_1 P1
+		return java_do("call",[nHandle,"print",P1])
 
 	Func print P1,P2,P3
 		return java_do("call",[nHandle,"print",P1,P2,P3])

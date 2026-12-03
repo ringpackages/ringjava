@@ -547,7 +547,7 @@ Class CompositeName from Object
 	Func endsWith P1
 		return java_do("call",[nHandle,"endsWith",P1])
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func getAll
@@ -624,7 +624,7 @@ Class CompoundName from Object
 	Func endsWith P1
 		return java_do("call",[nHandle,"endsWith",P1])
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func getAll
@@ -708,8 +708,15 @@ Class Context from JavaObject
 	Func init
 		return self
 
+	Func addToEnvironment_1 P1
+		return jFinish(java_do("call",[nHandle,"addToEnvironment",P1]))
+
 	Func addToEnvironment P1,P2
 		return jFinish(java_do("call",[nHandle,"addToEnvironment",P1,P2]))
+
+	Func bind_1 P1
+		java_do("call",[nHandle,"bind",P1])
+		return self
 
 	Func bind P1,P2
 		java_do("call",[nHandle,"bind",P1,P2])
@@ -718,6 +725,9 @@ Class Context from JavaObject
 	Func close
 		java_do("call",[nHandle,"close"])
 		return self
+
+	Func composeName_1 P1
+		return jFinish(java_do("call",[nHandle,"composeName",P1]))
 
 	Func composeName P1,P2
 		return jFinish(java_do("call",[nHandle,"composeName",P1,P2]))
@@ -750,12 +760,20 @@ Class Context from JavaObject
 	Func lookupLink P1
 		return jFinish(java_do("call",[nHandle,"lookupLink",P1]))
 
+	Func rebind_1 P1
+		java_do("call",[nHandle,"rebind",P1])
+		return self
+
 	Func rebind P1,P2
 		java_do("call",[nHandle,"rebind",P1,P2])
 		return self
 
 	Func removeFromEnvironment P1
 		return jFinish(java_do("call",[nHandle,"removeFromEnvironment",P1]))
+
+	Func rename_1 P1
+		java_do("call",[nHandle,"rename",P1])
+		return self
 
 	Func rename P1,P2
 		java_do("call",[nHandle,"rename",P1,P2])
@@ -865,8 +883,15 @@ Class InitialContext from Object
 		jvReplace(java_do("new",["javax.naming.InitialContext",P1])[2])
 		return self
 
+	Func addToEnvironment_1 P1
+		return jFinish(java_do("call",[nHandle,"addToEnvironment",P1]))
+
 	Func addToEnvironment P1,P2
 		return jFinish(java_do("call",[nHandle,"addToEnvironment",P1,P2]))
+
+	Func bind_1 P1
+		java_do("call",[nHandle,"bind",P1])
+		return self
 
 	Func bind P1,P2
 		java_do("call",[nHandle,"bind",P1,P2])
@@ -875,6 +900,9 @@ Class InitialContext from Object
 	Func close
 		java_do("call",[nHandle,"close"])
 		return self
+
+	Func composeName_1 P1
+		return jFinish(java_do("call",[nHandle,"composeName",P1]))
 
 	Func composeName P1,P2
 		return jFinish(java_do("call",[nHandle,"composeName",P1,P2]))
@@ -910,12 +938,20 @@ Class InitialContext from Object
 	Func lookupLink P1
 		return jFinish(java_do("call",[nHandle,"lookupLink",P1]))
 
+	Func rebind_1 P1
+		java_do("call",[nHandle,"rebind",P1])
+		return self
+
 	Func rebind P1,P2
 		java_do("call",[nHandle,"rebind",P1,P2])
 		return self
 
 	Func removeFromEnvironment P1
 		return jFinish(java_do("call",[nHandle,"removeFromEnvironment",P1]))
+
+	Func rename_1 P1
+		java_do("call",[nHandle,"rename",P1])
+		return self
 
 	Func rename P1,P2
 		java_do("call",[nHandle,"rename",P1,P2])
@@ -1168,7 +1204,7 @@ Class NamingReference from Object
 	Func clone
 		return jFinish(java_do("call",[nHandle,"clone"]))
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func getAll
@@ -1285,7 +1321,7 @@ Class Name from JavaObject
 	Func endsWith P1
 		return java_do("call",[nHandle,"endsWith",P1])
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func getAll
@@ -1414,7 +1450,7 @@ Class NamingEnumeration from JavaObject
 	Func hasMoreElements
 		return java_do("call",[nHandle,"hasMoreElements"])
 
-	Func next_
+	Func @next
 		return jFinish(java_do("call",[nHandle,"next"]))
 
 	Func nextElement

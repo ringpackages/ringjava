@@ -305,7 +305,7 @@ Class BigInteger from Number
 	Func add P1
 		return jFinish(java_do("call",[nHandle,"add",P1]))
 
-	Func and_ P1
+	Func @and P1
 		return jFinish(java_do("call",[nHandle,"and",P1]))
 
 	Func andNot P1
@@ -362,6 +362,9 @@ Class BigInteger from Number
 	Func modInverse P1
 		return jFinish(java_do("call",[nHandle,"modInverse",P1]))
 
+	Func modPow_1 P1
+		return jFinish(java_do("call",[nHandle,"modPow",P1]))
+
 	Func modPow P1,P2
 		return jFinish(java_do("call",[nHandle,"modPow",P1,P2]))
 
@@ -374,10 +377,10 @@ Class BigInteger from Number
 	Func nextProbablePrime
 		return jFinish(java_do("call",[nHandle,"nextProbablePrime"]))
 
-	Func not_
+	Func @not
 		return jFinish(java_do("call",[nHandle,"not"]))
 
-	Func or_ P1
+	Func @or P1
 		return jFinish(java_do("call",[nHandle,"or",P1]))
 
 	Func parallelMultiply P1
@@ -385,6 +388,9 @@ Class BigInteger from Number
 
 	Func pow P1
 		return jFinish(java_do("call",[nHandle,"pow",P1]))
+
+	Func probablePrime_1 P1
+		return jFinish(java_do("scall",["java.math.BigInteger","probablePrime",P1]))
 
 	Func probablePrime P1,P2
 		return jFinish(java_do("scall",["java.math.BigInteger","probablePrime",P1,P2]))
@@ -520,9 +526,6 @@ Class RoundingMode from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.math.RoundingMode","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.math.RoundingMode","valueOf",P1]))
 
 	Func valueOf_2 P1,P2

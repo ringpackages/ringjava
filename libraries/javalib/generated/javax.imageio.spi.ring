@@ -103,6 +103,9 @@ Class ServiceRegistry from Object
 	Func getServiceProviderByClass P1
 		return jFinish(java_do("call",[nHandle,"getServiceProviderByClass",P1]))
 
+	Func getServiceProviders_1 P1
+		return jFinish(java_do("call",[nHandle,"getServiceProviders",P1]))
+
 	Func getServiceProviders P1,P2
 		return jFinish(java_do("call",[nHandle,"getServiceProviders",P1,P2]))
 
@@ -136,8 +139,14 @@ Class ServiceRegistry from Object
 		java_do("call",[nHandle,"registerServiceProviders",P1])
 		return self
 
+	Func setOrdering_1 P1
+		return java_do("call",[nHandle,"setOrdering",P1])
+
 	Func setOrdering P1,P2,P3
 		return java_do("call",[nHandle,"setOrdering",P1,P2,P3])
+
+	Func unsetOrdering_1 P1
+		return java_do("call",[nHandle,"unsetOrdering",P1])
 
 	Func unsetOrdering P1,P2,P3
 		return java_do("call",[nHandle,"unsetOrdering",P1,P2,P3])
@@ -200,8 +209,16 @@ Class IIOServiceProvider from Object
 	Func getVersion
 		return jFinish(java_do("call",[nHandle,"getVersion"]))
 
+	Func onDeregistration_1 P1
+		java_do("call",[nHandle,"onDeregistration",P1])
+		return self
+
 	Func onDeregistration P1,P2
 		java_do("call",[nHandle,"onDeregistration",P1,P2])
+		return self
+
+	Func onRegistration_1 P1
+		java_do("call",[nHandle,"onRegistration",P1])
 		return self
 
 	Func onRegistration P1,P2
@@ -489,8 +506,16 @@ Class RegisterableService from JavaObject
 	Func init
 		return self
 
+	Func onDeregistration_1 P1
+		java_do("call",[nHandle,"onDeregistration",P1])
+		return self
+
 	Func onDeregistration P1,P2
 		java_do("call",[nHandle,"onDeregistration",P1,P2])
+		return self
+
+	Func onRegistration_1 P1
+		java_do("call",[nHandle,"onRegistration",P1])
 		return self
 
 	Func onRegistration P1,P2

@@ -50,10 +50,32 @@ method that exists with several numbers of parameters (an *arity*) becomes sever
 | --- | --- |
 | `substring(5)` | the version with the **smallest** number of parameters gets the plain name |
 | `substring_2(5,8)` | every arity also has the name with `_N`: `substring_1`, `substring_2` |
-| `get_(0)` | a Ring keyword (`get`, `put`, `next`, `end`, `new`, `load`, `class`, `import`, `call`...) gets a `_` at the end |
+| `@get(0)` | a word that Ring does not accept after a dot (`get`, `put`, `next`, `end`, `new`, `load`, `class`, `import`, `call`...) gets an `@` at the start |
 
 When the call with no values exists (`toString()`, `join()`, `getBytes()`) it is the plain name, except for `println`, `print`, `nextInt` and the like and for `of` and `copyOf`, where
 the call with values is. The method `callMethod("name",[args])` of every object calls any version.
+
+## Named values: the parameters as a list of key/value pairs
+
+Ring does not need the exact number of values when the one value is a list of key/value pairs, as in RingDotNet. The names are the names of the Java parameters
+(`add(int index, E element)`), the order does not matter, and the bridge finds the overload that has these names:
+
+```ring
+oList.add_1([ :index = 0 , :element = "x" ])          # name_1: the version for one value, which is the key/value list
+oList.add([ :e = "q" ])                              # the plain name also takes it when the plain name has one parameter
+oBig = new ArrayList([ :initialCapacity = 50 ])       # constructors
+oM = new Math
+? oM.max_1([ :a = 3 , :b = 9 ])                      # static methods
+oList.callMethod("set",[ [ :index = 0 , :element = "first" ] ])   # the dynamic API: the list is the one item of aArgs
+```
+
+Every method name that has no version with one parameter gets `name_1` for this. The names of the parameters come from the Java sources (`bin/paramnames.txt`,
+made by `tools/javatools/DumpParams.java` from the `src.zip` of the JDK) and for your own classes from the classes compiled with `javac -parameters`.
+`jParamNames("java.util.ArrayList","add")` shows the names of every version of a method.
+
+A list that is a usual value stays a value: when no overload has these names, the list is passed as the one argument (`(new Arrays).asList([["k","v"]])`).
+So a method that takes one `Object` (as `add(E)` does) accepts a key/value list as an item; to name the parameters of such a method, use a name that is in its signature.
+Wrong names for a method that takes no list give the error *No overload ... has the parameters named*.
 
 ## Values
 

@@ -27,7 +27,7 @@ jtCheck("period",(new Period).between(oDate,(new LocalDate).of(2024,12,25)).getM
 
 # text files
 cFile = (new Files).createTempFile("ringjava",".txt",[]).toString()
-oPath = (new Paths).get_(cFile)
+oPath = (new Paths).@get(cFile)
 (new Files).writeString(oPath,"line1" + nl + "line2" + nl + "ü",[])
 jtCheck("file size",(new Files).size(oPath),14)
 jtCheck("readString",(new Files).readString(oPath),"line1" + nl + "line2" + nl + "ü")

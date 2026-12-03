@@ -8,7 +8,7 @@ using {
 jtRaises('(new Integer).parseInt("abc")',"NumberFormatException")
 jtRaises('(new Integer).parseInt("abc")','For input string: "abc"')
 oList = new ArrayList
-jtRaises('oList.get_(5)',"IndexOutOfBoundsException")
+jtRaises('oList.@get(5)',"IndexOutOfBoundsException")
 jtRaises('(new Objects).requireNonNull(jNull())',"NullPointerException")
 
 # the message names the class, the method and the candidates

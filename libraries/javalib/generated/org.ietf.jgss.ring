@@ -87,6 +87,9 @@ Class GSSContext from JavaObject
 	Func init
 		return self
 
+	Func acceptSecContext_1 P1
+		return jFinish(java_do("call",[nHandle,"acceptSecContext",P1]))
+
 	Func acceptSecContext P1,P2
 		java_do("call",[nHandle,"acceptSecContext",P1,P2])
 		return self
@@ -126,6 +129,9 @@ Class GSSContext from JavaObject
 	Func getMech
 		return jFinish(java_do("call",[nHandle,"getMech"]))
 
+	Func getMIC_1 P1
+		return jFinish(java_do("call",[nHandle,"getMIC",P1]))
+
 	Func getMIC P1,P2,P3
 		java_do("call",[nHandle,"getMIC",P1,P2,P3])
 		return self
@@ -152,8 +158,14 @@ Class GSSContext from JavaObject
 	Func getTargName
 		return jFinish(java_do("call",[nHandle,"getTargName"]))
 
+	Func getWrapSizeLimit_1 P1
+		return java_do("call",[nHandle,"getWrapSizeLimit",P1])
+
 	Func getWrapSizeLimit P1,P2,P3
 		return java_do("call",[nHandle,"getWrapSizeLimit",P1,P2,P3])
+
+	Func initSecContext_1 P1
+		return jFinish(java_do("call",[nHandle,"initSecContext",P1]))
 
 	Func initSecContext P1,P2
 		return java_do("call",[nHandle,"initSecContext",P1,P2])
@@ -212,6 +224,9 @@ Class GSSContext from JavaObject
 		java_do("call",[nHandle,"setChannelBinding",P1])
 		return self
 
+	Func unwrap_1 P1
+		return jFinish(java_do("call",[nHandle,"unwrap",P1]))
+
 	Func unwrap P1,P2,P3
 		java_do("call",[nHandle,"unwrap",P1,P2,P3])
 		return self
@@ -222,6 +237,10 @@ Class GSSContext from JavaObject
 
 	Func unwrap_4 P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"unwrap",P1,P2,P3,P4]))
+
+	Func verifyMIC_1 P1
+		java_do("call",[nHandle,"verifyMIC",P1])
+		return self
 
 	Func verifyMIC P1,P2,P3
 		java_do("call",[nHandle,"verifyMIC",P1,P2,P3])
@@ -234,6 +253,9 @@ Class GSSContext from JavaObject
 	Func verifyMIC_7 P1,P2,P3,P4,P5,P6,P7
 		java_do("call",[nHandle,"verifyMIC",P1,P2,P3,P4,P5,P6,P7])
 		return self
+
+	Func wrap_1 P1
+		return jFinish(java_do("call",[nHandle,"wrap",P1]))
 
 	Func wrap P1,P2,P3
 		java_do("call",[nHandle,"wrap",P1,P2,P3])
@@ -276,6 +298,10 @@ Class GSSCredential from JavaObject
 	ok
 
 	Func init
+		return self
+
+	Func add_1 P1
+		java_do("call",[nHandle,"add",P1])
 		return self
 
 	Func add P1,P2,P3,P4,P5
@@ -393,6 +419,10 @@ Class GSSException from Exception
 	Func getMinorString
 		return jFinish(java_do("call",[nHandle,"getMinorString"]))
 
+	Func setMinor_1 P1
+		java_do("call",[nHandle,"setMinor",P1])
+		return self
+
 	Func setMinor P1,P2
 		java_do("call",[nHandle,"setMinor",P1,P2])
 		return self
@@ -484,8 +514,16 @@ Class GSSManager from Object
 	Func init
 		return self
 
+	Func addProviderAtEnd_1 P1
+		java_do("call",[nHandle,"addProviderAtEnd",P1])
+		return self
+
 	Func addProviderAtEnd P1,P2
 		java_do("call",[nHandle,"addProviderAtEnd",P1,P2])
+		return self
+
+	Func addProviderAtFront_1 P1
+		java_do("call",[nHandle,"addProviderAtFront",P1])
 		return self
 
 	Func addProviderAtFront P1,P2
@@ -509,6 +547,9 @@ Class GSSManager from Object
 
 	Func createCredential_4 P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"createCredential",P1,P2,P3,P4]))
+
+	Func createName_1 P1
+		return jFinish(java_do("call",[nHandle,"createName",P1]))
 
 	Func createName P1,P2
 		return jFinish(java_do("call",[nHandle,"createName",P1,P2]))
@@ -652,6 +693,10 @@ Class MessageProp from Object
 
 	Func setQOP P1
 		java_do("call",[nHandle,"setQOP",P1])
+		return self
+
+	Func setSupplementaryStates_1 P1
+		java_do("call",[nHandle,"setSupplementaryStates",P1])
 		return self
 
 	Func setSupplementaryStates P1,P2,P3,P4,P5,P6

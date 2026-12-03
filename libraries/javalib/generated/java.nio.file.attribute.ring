@@ -208,9 +208,6 @@ Class AclEntryFlag from Enum
 	Func valueOf P1
 		return jFinish(java_do("scall",["java.nio.file.attribute.AclEntryFlag","valueOf",P1]))
 
-	Func valueOf_1 P1
-		return jFinish(java_do("scall",["java.nio.file.attribute.AclEntryFlag","valueOf",P1]))
-
 	Func valueOf_2 P1,P2
 		return jFinish(java_do("scall",["java.nio.file.attribute.AclEntryFlag","valueOf",P1,P2]))
 
@@ -268,9 +265,6 @@ Class AclEntryPermission from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.nio.file.attribute.AclEntryPermission","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.nio.file.attribute.AclEntryPermission","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -356,9 +350,6 @@ Class AclEntryType from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.nio.file.attribute.AclEntryType","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.nio.file.attribute.AclEntryType","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -468,6 +459,10 @@ Class BasicFileAttributeView from JavaObject
 	Func readAttributes
 		return jFinish(java_do("call",[nHandle,"readAttributes"]))
 
+	Func setTimes_1 P1
+		java_do("call",[nHandle,"setTimes",P1])
+		return self
+
 	Func setTimes P1,P2,P3
 		java_do("call",[nHandle,"setTimes",P1,P2,P3])
 		return self
@@ -561,6 +556,10 @@ Class DosFileAttributeView from JavaObject
 
 	Func setSystem P1
 		java_do("call",[nHandle,"setSystem",P1])
+		return self
+
+	Func setTimes_1 P1
+		java_do("call",[nHandle,"setTimes",P1])
 		return self
 
 	Func setTimes P1,P2,P3
@@ -757,19 +756,19 @@ Class FileTime from Object
 	Func compareTo P1
 		return java_do("call",[nHandle,"compareTo",P1])
 
-	Func from_ P1
+	Func from P1
 		return jFinish(java_do("scall",["java.nio.file.attribute.FileTime","from",P1]))
 
-	Func from__1 P1
+	Func from_1 P1
 		return jFinish(java_do("scall",["java.nio.file.attribute.FileTime","from",P1]))
 
-	Func from__2 P1,P2
+	Func from_2 P1,P2
 		return jFinish(java_do("scall",["java.nio.file.attribute.FileTime","from",P1,P2]))
 
 	Func fromMillis P1
 		return jFinish(java_do("scall",["java.nio.file.attribute.FileTime","fromMillis",P1]))
 
-	Func to_ P1
+	Func to P1
 		return java_do("call",[nHandle,"to",P1])
 
 	Func toInstant
@@ -854,6 +853,10 @@ Class PosixFileAttributeView from JavaObject
 
 	Func setPermissions P1
 		java_do("call",[nHandle,"setPermissions",P1])
+		return self
+
+	Func setTimes_1 P1
+		java_do("call",[nHandle,"setTimes",P1])
 		return self
 
 	Func setTimes P1,P2,P3
@@ -948,9 +951,6 @@ Class PosixFilePermission from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.nio.file.attribute.PosixFilePermission","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.nio.file.attribute.PosixFilePermission","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -1050,11 +1050,17 @@ Class UserDefinedFileAttributeView from JavaObject
 	Func name
 		return jFinish(java_do("call",[nHandle,"name"]))
 
+	Func read_1 P1
+		return java_do("call",[nHandle,"read",P1])
+
 	Func read P1,P2
 		return java_do("call",[nHandle,"read",P1,P2])
 
 	Func size P1
 		return java_do("call",[nHandle,"size",P1])
+
+	Func write_1 P1
+		return java_do("call",[nHandle,"write",P1])
 
 	Func write P1,P2
 		return java_do("call",[nHandle,"write",P1,P2])

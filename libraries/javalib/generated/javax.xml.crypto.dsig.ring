@@ -114,6 +114,9 @@ Class CanonicalizationMethod from JavaObject
 	Func isFeatureSupported P1
 		return java_do("call",[nHandle,"isFeatureSupported",P1])
 
+	Func transform_1 P1
+		return jFinish(java_do("call",[nHandle,"transform",P1]))
+
 	Func transform P1,P2
 		return jFinish(java_do("call",[nHandle,"transform",P1,P2]))
 
@@ -617,6 +620,9 @@ Class Transform from JavaObject
 	Func isFeatureSupported P1
 		return java_do("call",[nHandle,"isFeatureSupported",P1])
 
+	Func transform_1 P1
+		return jFinish(java_do("call",[nHandle,"transform",P1]))
+
 	Func transform P1,P2
 		return jFinish(java_do("call",[nHandle,"transform",P1,P2]))
 
@@ -692,6 +698,9 @@ Class TransformService from Object
 	Func getAlgorithm
 		return jFinish(java_do("call",[nHandle,"getAlgorithm"]))
 
+	Func getInstance_1 P1
+		return jFinish(java_do("scall",["javax.xml.crypto.dsig.TransformService","getInstance",P1]))
+
 	Func getInstance P1,P2
 		return jFinish(java_do("scall",["javax.xml.crypto.dsig.TransformService","getInstance",P1,P2]))
 
@@ -710,24 +719,31 @@ Class TransformService from Object
 	Func getProvider
 		return jFinish(java_do("call",[nHandle,"getProvider"]))
 
-	Func init_ P1
+	Func @init P1
 		java_do("call",[nHandle,"init",P1])
 		return self
 
-	Func init__1 P1
+	Func @init_1 P1
 		java_do("call",[nHandle,"init",P1])
 		return self
 
-	Func init__2 P1,P2
+	Func @init_2 P1,P2
 		java_do("call",[nHandle,"init",P1,P2])
 		return self
 
 	Func isFeatureSupported P1
 		return java_do("call",[nHandle,"isFeatureSupported",P1])
 
+	Func marshalParams_1 P1
+		java_do("call",[nHandle,"marshalParams",P1])
+		return self
+
 	Func marshalParams P1,P2
 		java_do("call",[nHandle,"marshalParams",P1,P2])
 		return self
+
+	Func transform_1 P1
+		return jFinish(java_do("call",[nHandle,"transform",P1]))
 
 	Func transform P1,P2
 		return jFinish(java_do("call",[nHandle,"transform",P1,P2]))
@@ -814,7 +830,7 @@ Class XMLSignContext from JavaObject
 	Func init
 		return self
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func getBaseURI
@@ -826,6 +842,9 @@ Class XMLSignContext from JavaObject
 	Func getKeySelector
 		return jFinish(java_do("call",[nHandle,"getKeySelector"]))
 
+	Func getNamespacePrefix_1 P1
+		return jFinish(java_do("call",[nHandle,"getNamespacePrefix",P1]))
+
 	Func getNamespacePrefix P1,P2
 		return jFinish(java_do("call",[nHandle,"getNamespacePrefix",P1,P2]))
 
@@ -835,8 +854,14 @@ Class XMLSignContext from JavaObject
 	Func getURIDereferencer
 		return jFinish(java_do("call",[nHandle,"getURIDereferencer"]))
 
-	Func put_ P1,P2
+	Func @put_1 P1
+		return jFinish(java_do("call",[nHandle,"put",P1]))
+
+	Func @put P1,P2
 		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
+
+	Func putNamespacePrefix_1 P1
+		return jFinish(java_do("call",[nHandle,"putNamespacePrefix",P1]))
 
 	Func putNamespacePrefix P1,P2
 		return jFinish(java_do("call",[nHandle,"putNamespacePrefix",P1,P2]))
@@ -852,6 +877,9 @@ Class XMLSignContext from JavaObject
 	Func setKeySelector P1
 		java_do("call",[nHandle,"setKeySelector",P1])
 		return self
+
+	Func setProperty_1 P1
+		return jFinish(java_do("call",[nHandle,"setProperty",P1]))
 
 	Func setProperty P1,P2
 		return jFinish(java_do("call",[nHandle,"setProperty",P1,P2]))
@@ -1016,8 +1044,14 @@ Class XMLSignatureFactory from Object
 	Func isFeatureSupported P1
 		return java_do("call",[nHandle,"isFeatureSupported",P1])
 
+	Func newCanonicalizationMethod_1 P1
+		return jFinish(java_do("call",[nHandle,"newCanonicalizationMethod",P1]))
+
 	Func newCanonicalizationMethod P1,P2
 		return jFinish(java_do("call",[nHandle,"newCanonicalizationMethod",P1,P2]))
+
+	Func newDigestMethod_1 P1
+		return jFinish(java_do("call",[nHandle,"newDigestMethod",P1]))
 
 	Func newDigestMethod P1,P2
 		return jFinish(java_do("call",[nHandle,"newDigestMethod",P1,P2]))
@@ -1030,6 +1064,9 @@ Class XMLSignatureFactory from Object
 
 	Func newManifest_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"newManifest",P1,P2]))
+
+	Func newReference_1 P1
+		return jFinish(java_do("call",[nHandle,"newReference",P1]))
 
 	Func newReference P1,P2
 		return jFinish(java_do("call",[nHandle,"newReference",P1,P2]))
@@ -1046,14 +1083,26 @@ Class XMLSignatureFactory from Object
 	Func newReference_7 P1,P2,P3,P4,P5,P6,P7
 		return jFinish(java_do("call",[nHandle,"newReference",P1,P2,P3,P4,P5,P6,P7]))
 
+	Func newSignatureMethod_1 P1
+		return jFinish(java_do("call",[nHandle,"newSignatureMethod",P1]))
+
 	Func newSignatureMethod P1,P2
 		return jFinish(java_do("call",[nHandle,"newSignatureMethod",P1,P2]))
+
+	Func newSignatureProperties_1 P1
+		return jFinish(java_do("call",[nHandle,"newSignatureProperties",P1]))
 
 	Func newSignatureProperties P1,P2
 		return jFinish(java_do("call",[nHandle,"newSignatureProperties",P1,P2]))
 
+	Func newSignatureProperty_1 P1
+		return jFinish(java_do("call",[nHandle,"newSignatureProperty",P1]))
+
 	Func newSignatureProperty P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"newSignatureProperty",P1,P2,P3]))
+
+	Func newSignedInfo_1 P1
+		return jFinish(java_do("call",[nHandle,"newSignedInfo",P1]))
 
 	Func newSignedInfo P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"newSignedInfo",P1,P2,P3]))
@@ -1064,11 +1113,20 @@ Class XMLSignatureFactory from Object
 	Func newSignedInfo_4 P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"newSignedInfo",P1,P2,P3,P4]))
 
+	Func newTransform_1 P1
+		return jFinish(java_do("call",[nHandle,"newTransform",P1]))
+
 	Func newTransform P1,P2
 		return jFinish(java_do("call",[nHandle,"newTransform",P1,P2]))
 
+	Func newXMLObject_1 P1
+		return jFinish(java_do("call",[nHandle,"newXMLObject",P1]))
+
 	Func newXMLObject P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"newXMLObject",P1,P2,P3,P4]))
+
+	Func newXMLSignature_1 P1
+		return jFinish(java_do("call",[nHandle,"newXMLSignature",P1]))
 
 	Func newXMLSignature P1,P2
 		return jFinish(java_do("call",[nHandle,"newXMLSignature",P1,P2]))
@@ -1103,7 +1161,7 @@ Class XMLValidateContext from JavaObject
 	Func init
 		return self
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func getBaseURI
@@ -1115,6 +1173,9 @@ Class XMLValidateContext from JavaObject
 	Func getKeySelector
 		return jFinish(java_do("call",[nHandle,"getKeySelector"]))
 
+	Func getNamespacePrefix_1 P1
+		return jFinish(java_do("call",[nHandle,"getNamespacePrefix",P1]))
+
 	Func getNamespacePrefix P1,P2
 		return jFinish(java_do("call",[nHandle,"getNamespacePrefix",P1,P2]))
 
@@ -1124,8 +1185,14 @@ Class XMLValidateContext from JavaObject
 	Func getURIDereferencer
 		return jFinish(java_do("call",[nHandle,"getURIDereferencer"]))
 
-	Func put_ P1,P2
+	Func @put_1 P1
+		return jFinish(java_do("call",[nHandle,"put",P1]))
+
+	Func @put P1,P2
 		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
+
+	Func putNamespacePrefix_1 P1
+		return jFinish(java_do("call",[nHandle,"putNamespacePrefix",P1]))
 
 	Func putNamespacePrefix P1,P2
 		return jFinish(java_do("call",[nHandle,"putNamespacePrefix",P1,P2]))
@@ -1141,6 +1208,9 @@ Class XMLValidateContext from JavaObject
 	Func setKeySelector P1
 		java_do("call",[nHandle,"setKeySelector",P1])
 		return self
+
+	Func setProperty_1 P1
+		return jFinish(java_do("call",[nHandle,"setProperty",P1]))
 
 	Func setProperty P1,P2
 		return jFinish(java_do("call",[nHandle,"setProperty",P1,P2]))

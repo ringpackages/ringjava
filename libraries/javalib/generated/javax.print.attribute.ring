@@ -172,7 +172,7 @@ Class AttributeSet from JavaObject
 	Func equals P1
 		return java_do("call",[nHandle,"equals",P1])
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func hashCode
@@ -217,11 +217,21 @@ Class AttributeSetUtilities from Object
 	Func unmodifiableView P1
 		return jFinish(java_do("scall",["javax.print.attribute.AttributeSetUtilities","unmodifiableView",P1]))
 
+	Func verifyAttributeCategory_1 P1
+		return jFinish(java_do("scall",["javax.print.attribute.AttributeSetUtilities","verifyAttributeCategory",P1]))
+
 	Func verifyAttributeCategory P1,P2
 		return jFinish(java_do("scall",["javax.print.attribute.AttributeSetUtilities","verifyAttributeCategory",P1,P2]))
 
+	Func verifyAttributeValue_1 P1
+		return jFinish(java_do("scall",["javax.print.attribute.AttributeSetUtilities","verifyAttributeValue",P1]))
+
 	Func verifyAttributeValue P1,P2
 		return jFinish(java_do("scall",["javax.print.attribute.AttributeSetUtilities","verifyAttributeValue",P1,P2]))
+
+	Func verifyCategoryForValue_1 P1
+		java_do("scall",["javax.print.attribute.AttributeSetUtilities","verifyCategoryForValue",P1])
+		return 1
 
 	Func verifyCategoryForValue P1,P2
 		java_do("scall",["javax.print.attribute.AttributeSetUtilities","verifyCategoryForValue",P1,P2])
@@ -318,7 +328,7 @@ Class DocAttributeSet from JavaObject
 	Func equals P1
 		return java_do("call",[nHandle,"equals",P1])
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func hashCode
@@ -401,7 +411,7 @@ Class HashAttributeSet from Object
 	Func containsValue P1
 		return java_do("call",[nHandle,"containsValue",P1])
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func isEmpty
@@ -595,7 +605,7 @@ Class PrintJobAttributeSet from JavaObject
 	Func equals P1
 		return java_do("call",[nHandle,"equals",P1])
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func hashCode
@@ -680,7 +690,7 @@ Class PrintRequestAttributeSet from JavaObject
 	Func equals P1
 		return java_do("call",[nHandle,"equals",P1])
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func hashCode
@@ -765,7 +775,7 @@ Class PrintServiceAttributeSet from JavaObject
 	Func equals P1
 		return java_do("call",[nHandle,"equals",P1])
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func hashCode
@@ -818,6 +828,9 @@ Class ResolutionSyntax from Object
 	Func lessThanOrEquals P1
 		return java_do("call",[nHandle,"lessThanOrEquals",P1])
 
+	Func toString_1 P1
+		return jFinish(java_do("call",[nHandle,"toString",P1]))
+
 	Func toString_0
 		return jFinish(java_do("call",[nHandle,"toString"]))
 
@@ -857,7 +870,7 @@ Class SetOfIntegerSyntax from Object
 	Func getMembers
 		return jFinish(java_do("call",[nHandle,"getMembers"]))
 
-	Func next_ P1
+	Func @next P1
 		return java_do("call",[nHandle,"next",P1])
 
 # javax.print.attribute.Size2DSyntax (abstract)
@@ -891,6 +904,9 @@ Class Size2DSyntax from Object
 
 	Func getY P1
 		return java_do("call",[nHandle,"getY",P1])
+
+	Func toString_1 P1
+		return jFinish(java_do("call",[nHandle,"toString",P1]))
 
 	Func toString_0
 		return jFinish(java_do("call",[nHandle,"toString"]))

@@ -39,7 +39,7 @@ jJoin(oThread)                       # not oThread.join_0(): that blocks the Rin
 
 oFuture = oPool.submit(jCallback("compute"))
 jWaitUntil("futureDone",5000)        # a Ring function that returns true when it is done
-? oFuture.get_()
+? oFuture.@get()
 ```
 
 Blocking calls of Java (`Thread.join`, `Future.get`, `CountDownLatch.await`, `Thread.sleep`) block the Ring program. When no thread needs a callback they are fine; when one

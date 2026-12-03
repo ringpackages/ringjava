@@ -157,7 +157,7 @@ Class CompoundEdit from AbstractUndoableEdit
 	Func init
 		return self
 
-	Func end_
+	Func @end
 		java_do("call",[nHandle,"end"])
 		return self
 
@@ -186,7 +186,7 @@ Class StateEdit from AbstractUndoableEdit
 		jvReplace(java_do("new",["javax.swing.undo.StateEdit",P1])[2])
 		return self
 
-	Func end_
+	Func @end
 		java_do("call",[nHandle,"end"])
 		return self
 

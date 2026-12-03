@@ -576,7 +576,7 @@ Class AbstractCollection from Object
 	Func containsAll P1
 		return java_do("call",[nHandle,"containsAll",P1])
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
@@ -661,7 +661,7 @@ Class AbstractList from AbstractCollection
 		java_do("call",[nHandle,"addLast",P1])
 		return self
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func getFirst
@@ -698,12 +698,18 @@ Class AbstractList from AbstractCollection
 	Func reversed
 		return jFinish(java_do("call",[nHandle,"reversed"]))
 
+	Func set_1 P1
+		return jFinish(java_do("call",[nHandle,"set",P1]))
+
 	Func set P1,P2
 		return jFinish(java_do("call",[nHandle,"set",P1,P2]))
 
 	Func sort P1
 		java_do("call",[nHandle,"sort",P1])
 		return self
+
+	Func subList_1 P1
+		return jFinish(java_do("call",[nHandle,"subList",P1]))
 
 	Func subList P1,P2
 		return jFinish(java_do("call",[nHandle,"subList",P1,P2]))
@@ -733,11 +739,20 @@ Class AbstractMap from Object
 		java_do("call",[nHandle,"clear"])
 		return self
 
+	Func compute_1 P1
+		return jFinish(java_do("call",[nHandle,"compute",P1]))
+
 	Func compute P1,P2
 		return jFinish(java_do("call",[nHandle,"compute",P1,P2]))
 
+	Func computeIfAbsent_1 P1
+		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1]))
+
 	Func computeIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1,P2]))
+
+	Func computeIfPresent_1 P1
+		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1]))
 
 	Func computeIfPresent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1,P2]))
@@ -751,12 +766,15 @@ Class AbstractMap from Object
 	Func entrySet
 		return jFinish(java_do("call",[nHandle,"entrySet"]))
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
+
+	Func getOrDefault_1 P1
+		return jFinish(java_do("call",[nHandle,"getOrDefault",P1]))
 
 	Func getOrDefault P1,P2
 		return jFinish(java_do("call",[nHandle,"getOrDefault",P1,P2]))
@@ -767,15 +785,24 @@ Class AbstractMap from Object
 	Func keySet
 		return jFinish(java_do("call",[nHandle,"keySet"]))
 
+	Func merge_1 P1
+		return jFinish(java_do("call",[nHandle,"merge",P1]))
+
 	Func merge P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"merge",P1,P2,P3]))
 
-	Func put_ P1,P2
+	Func @put_1 P1
+		return jFinish(java_do("call",[nHandle,"put",P1]))
+
+	Func @put P1,P2
 		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
 
 	Func putAll P1
 		java_do("call",[nHandle,"putAll",P1])
 		return self
+
+	Func putIfAbsent_1 P1
+		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1]))
 
 	Func putIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1,P2]))
@@ -788,6 +815,9 @@ Class AbstractMap from Object
 
 	Func remove_2 P1,P2
 		return java_do("call",[nHandle,"remove",P1,P2])
+
+	Func replace_1 P1
+		return java_do("call",[nHandle,"replace",P1])
 
 	Func replace P1,P2
 		return jFinish(java_do("call",[nHandle,"replace",P1,P2]))
@@ -1114,6 +1144,9 @@ Class Arrays from Object
 	Func asList P1
 		return jFinish(java_do("scall",["java.util.Arrays","asList",P1]))
 
+	Func binarySearch_1 P1
+		return java_do("scall",["java.util.Arrays","binarySearch",P1])
+
 	Func binarySearch P1,P2
 		return java_do("scall",["java.util.Arrays","binarySearch",P1,P2])
 
@@ -1128,6 +1161,9 @@ Class Arrays from Object
 
 	Func binarySearch_5 P1,P2,P3,P4,P5
 		return java_do("scall",["java.util.Arrays","binarySearch",P1,P2,P3,P4,P5])
+
+	Func compare_1 P1
+		return java_do("scall",["java.util.Arrays","compare",P1])
 
 	Func compare P1,P2
 		return java_do("scall",["java.util.Arrays","compare",P1,P2])
@@ -1144,6 +1180,9 @@ Class Arrays from Object
 	Func compare_7 P1,P2,P3,P4,P5,P6,P7
 		return java_do("scall",["java.util.Arrays","compare",P1,P2,P3,P4,P5,P6,P7])
 
+	Func compareUnsigned_1 P1
+		return java_do("scall",["java.util.Arrays","compareUnsigned",P1])
+
 	Func compareUnsigned P1,P2
 		return java_do("scall",["java.util.Arrays","compareUnsigned",P1,P2])
 
@@ -1152,6 +1191,9 @@ Class Arrays from Object
 
 	Func compareUnsigned_6 P1,P2,P3,P4,P5,P6
 		return java_do("scall",["java.util.Arrays","compareUnsigned",P1,P2,P3,P4,P5,P6])
+
+	Func copyOf_1 P1
+		return jFinish(java_do("scall",["java.util.Arrays","copyOf",P1]))
 
 	Func copyOf P1,P2
 		return jFinish(java_do("scall",["java.util.Arrays","copyOf",P1,P2]))
@@ -1162,6 +1204,9 @@ Class Arrays from Object
 	Func copyOf_3 P1,P2,P3
 		return jFinish(java_do("scall",["java.util.Arrays","copyOf",P1,P2,P3]))
 
+	Func copyOfRange_1 P1
+		return jFinish(java_do("scall",["java.util.Arrays","copyOfRange",P1]))
+
 	Func copyOfRange P1,P2,P3
 		return jFinish(java_do("scall",["java.util.Arrays","copyOfRange",P1,P2,P3]))
 
@@ -1170,6 +1215,9 @@ Class Arrays from Object
 
 	Func copyOfRange_4 P1,P2,P3,P4
 		return jFinish(java_do("scall",["java.util.Arrays","copyOfRange",P1,P2,P3,P4]))
+
+	Func deepEquals_1 P1
+		return java_do("scall",["java.util.Arrays","deepEquals",P1])
 
 	Func deepEquals P1,P2
 		return java_do("scall",["java.util.Arrays","deepEquals",P1,P2])
@@ -1195,6 +1243,10 @@ Class Arrays from Object
 	Func equals_7 P1,P2,P3,P4,P5,P6,P7
 		return java_do("scall",["java.util.Arrays","equals",P1,P2,P3,P4,P5,P6,P7])
 
+	Func fill_1 P1
+		java_do("scall",["java.util.Arrays","fill",P1])
+		return 1
+
 	Func fill P1,P2
 		java_do("scall",["java.util.Arrays","fill",P1,P2])
 		return 1
@@ -1213,6 +1265,9 @@ Class Arrays from Object
 	Func hashCode_1 P1
 		return java_do("scall",["java.util.Arrays","hashCode",P1])
 
+	Func mismatch_1 P1
+		return java_do("scall",["java.util.Arrays","mismatch",P1])
+
 	Func mismatch P1,P2
 		return java_do("scall",["java.util.Arrays","mismatch",P1,P2])
 
@@ -1228,6 +1283,10 @@ Class Arrays from Object
 	Func mismatch_7 P1,P2,P3,P4,P5,P6,P7
 		return java_do("scall",["java.util.Arrays","mismatch",P1,P2,P3,P4,P5,P6,P7])
 
+	Func parallelPrefix_1 P1
+		java_do("scall",["java.util.Arrays","parallelPrefix",P1])
+		return 1
+
 	Func parallelPrefix P1,P2
 		java_do("scall",["java.util.Arrays","parallelPrefix",P1,P2])
 		return 1
@@ -1238,6 +1297,10 @@ Class Arrays from Object
 
 	Func parallelPrefix_4 P1,P2,P3,P4
 		java_do("scall",["java.util.Arrays","parallelPrefix",P1,P2,P3,P4])
+		return 1
+
+	Func parallelSetAll_1 P1
+		java_do("scall",["java.util.Arrays","parallelSetAll",P1])
 		return 1
 
 	Func parallelSetAll P1,P2
@@ -1262,6 +1325,10 @@ Class Arrays from Object
 
 	Func parallelSort_4 P1,P2,P3,P4
 		java_do("scall",["java.util.Arrays","parallelSort",P1,P2,P3,P4])
+		return 1
+
+	Func setAll_1 P1
+		java_do("scall",["java.util.Arrays","setAll",P1])
 		return 1
 
 	Func setAll P1,P2
@@ -1341,6 +1408,9 @@ Class Base64 from Object
 
 	Func getMimeDecoder
 		return jFinish(java_do("scall",["java.util.Base64","getMimeDecoder"]))
+
+	Func getMimeEncoder_1 P1
+		return jFinish(java_do("scall",["java.util.Base64","getMimeEncoder",P1]))
 
 	Func getMimeEncoder
 		return jFinish(java_do("scall",["java.util.Base64","getMimeEncoder"]))
@@ -1451,7 +1521,7 @@ Class BitSet from Object
 		jvReplace(java_do("new",["java.util.BitSet",P1])[2])
 		return self
 
-	Func and_ P1
+	Func @and P1
 		java_do("call",[nHandle,"and",P1])
 		return self
 
@@ -1493,13 +1563,13 @@ Class BitSet from Object
 		java_do("call",[nHandle,"flip",P1,P2])
 		return self
 
-	Func get_ P1
+	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
 
-	Func get__1 P1
+	Func @get_1 P1
 		return java_do("call",[nHandle,"get",P1])
 
-	Func get__2 P1,P2
+	Func @get_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"get",P1,P2]))
 
 	Func intersects P1
@@ -1517,7 +1587,7 @@ Class BitSet from Object
 	Func nextSetBit P1
 		return java_do("call",[nHandle,"nextSetBit",P1])
 
-	Func or_ P1
+	Func @or P1
 		java_do("call",[nHandle,"or",P1])
 		return self
 
@@ -1633,6 +1703,10 @@ Class Calendar from Object
 	Func init
 		return self
 
+	Func add_1 P1
+		java_do("call",[nHandle,"add",P1])
+		return self
+
 	Func add P1,P2
 		java_do("call",[nHandle,"add",P1,P2])
 		return self
@@ -1661,7 +1735,7 @@ Class Calendar from Object
 	Func compareTo P1
 		return java_do("call",[nHandle,"compareTo",P1])
 
-	Func get_ P1
+	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
 
 	Func getActualMaximum P1
@@ -1679,8 +1753,14 @@ Class Calendar from Object
 	Func getCalendarType
 		return jFinish(java_do("call",[nHandle,"getCalendarType"]))
 
+	Func getDisplayName_1 P1
+		return jFinish(java_do("call",[nHandle,"getDisplayName",P1]))
+
 	Func getDisplayName P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getDisplayName",P1,P2,P3]))
+
+	Func getDisplayNames_1 P1
+		return jFinish(java_do("call",[nHandle,"getDisplayNames",P1]))
 
 	Func getDisplayNames P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getDisplayNames",P1,P2,P3]))
@@ -1739,8 +1819,16 @@ Class Calendar from Object
 	Func isWeekDateSupported
 		return java_do("call",[nHandle,"isWeekDateSupported"])
 
+	Func roll_1 P1
+		java_do("call",[nHandle,"roll",P1])
+		return self
+
 	Func roll P1,P2
 		java_do("call",[nHandle,"roll",P1,P2])
+		return self
+
+	Func set_1 P1
+		java_do("call",[nHandle,"set",P1])
 		return self
 
 	Func set P1,P2
@@ -1785,6 +1873,10 @@ Class Calendar from Object
 
 	Func setTimeZone P1
 		java_do("call",[nHandle,"setTimeZone",P1])
+		return self
+
+	Func setWeekDate_1 P1
+		java_do("call",[nHandle,"setWeekDate",P1])
 		return self
 
 	Func setWeekDate P1,P2,P3
@@ -1968,11 +2060,17 @@ Class CalendarBuilder from Object
 	Func build
 		return jFinish(java_do("call",[nHandle,"build"]))
 
+	Func set_1 P1
+		return jFinish(java_do("call",[nHandle,"set",P1]))
+
 	Func set P1,P2
 		return jFinish(java_do("call",[nHandle,"set",P1,P2]))
 
 	Func setCalendarType P1
 		return jFinish(java_do("call",[nHandle,"setCalendarType",P1]))
+
+	Func setDate_1 P1
+		return jFinish(java_do("call",[nHandle,"setDate",P1]))
 
 	Func setDate P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"setDate",P1,P2,P3]))
@@ -1989,6 +2087,9 @@ Class CalendarBuilder from Object
 	Func setLocale P1
 		return jFinish(java_do("call",[nHandle,"setLocale",P1]))
 
+	Func setTimeOfDay_1 P1
+		return jFinish(java_do("call",[nHandle,"setTimeOfDay",P1]))
+
 	Func setTimeOfDay P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"setTimeOfDay",P1,P2,P3]))
 
@@ -2001,8 +2102,14 @@ Class CalendarBuilder from Object
 	Func setTimeZone P1
 		return jFinish(java_do("call",[nHandle,"setTimeZone",P1]))
 
+	Func setWeekDate_1 P1
+		return jFinish(java_do("call",[nHandle,"setWeekDate",P1]))
+
 	Func setWeekDate P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"setWeekDate",P1,P2,P3]))
+
+	Func setWeekDefinition_1 P1
+		return jFinish(java_do("call",[nHandle,"setWeekDefinition",P1]))
 
 	Func setWeekDefinition P1,P2
 		return jFinish(java_do("call",[nHandle,"setWeekDefinition",P1,P2]))
@@ -2047,7 +2154,7 @@ Class Collection from JavaObject
 	Func equals P1
 		return java_do("call",[nHandle,"equals",P1])
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
@@ -2117,11 +2224,17 @@ Class Collections from Object
 	Func init
 		return self
 
+	Func addAll_1 P1
+		return java_do("scall",["java.util.Collections","addAll",P1])
+
 	Func addAll P1,P2
 		return java_do("scall",["java.util.Collections","addAll",P1,P2])
 
 	Func asLifoQueue P1
 		return jFinish(java_do("scall",["java.util.Collections","asLifoQueue",P1]))
+
+	Func binarySearch_1 P1
+		return java_do("scall",["java.util.Collections","binarySearch",P1])
 
 	Func binarySearch P1,P2
 		return java_do("scall",["java.util.Collections","binarySearch",P1,P2])
@@ -2132,36 +2245,70 @@ Class Collections from Object
 	Func binarySearch_3 P1,P2,P3
 		return java_do("scall",["java.util.Collections","binarySearch",P1,P2,P3])
 
+	Func checkedCollection_1 P1
+		return jFinish(java_do("scall",["java.util.Collections","checkedCollection",P1]))
+
 	Func checkedCollection P1,P2
 		return jFinish(java_do("scall",["java.util.Collections","checkedCollection",P1,P2]))
+
+	Func checkedList_1 P1
+		return jFinish(java_do("scall",["java.util.Collections","checkedList",P1]))
 
 	Func checkedList P1,P2
 		return jFinish(java_do("scall",["java.util.Collections","checkedList",P1,P2]))
 
+	Func checkedMap_1 P1
+		return jFinish(java_do("scall",["java.util.Collections","checkedMap",P1]))
+
 	Func checkedMap P1,P2,P3
 		return jFinish(java_do("scall",["java.util.Collections","checkedMap",P1,P2,P3]))
+
+	Func checkedNavigableMap_1 P1
+		return jFinish(java_do("scall",["java.util.Collections","checkedNavigableMap",P1]))
 
 	Func checkedNavigableMap P1,P2,P3
 		return jFinish(java_do("scall",["java.util.Collections","checkedNavigableMap",P1,P2,P3]))
 
+	Func checkedNavigableSet_1 P1
+		return jFinish(java_do("scall",["java.util.Collections","checkedNavigableSet",P1]))
+
 	Func checkedNavigableSet P1,P2
 		return jFinish(java_do("scall",["java.util.Collections","checkedNavigableSet",P1,P2]))
+
+	Func checkedQueue_1 P1
+		return jFinish(java_do("scall",["java.util.Collections","checkedQueue",P1]))
 
 	Func checkedQueue P1,P2
 		return jFinish(java_do("scall",["java.util.Collections","checkedQueue",P1,P2]))
 
+	Func checkedSet_1 P1
+		return jFinish(java_do("scall",["java.util.Collections","checkedSet",P1]))
+
 	Func checkedSet P1,P2
 		return jFinish(java_do("scall",["java.util.Collections","checkedSet",P1,P2]))
+
+	Func checkedSortedMap_1 P1
+		return jFinish(java_do("scall",["java.util.Collections","checkedSortedMap",P1]))
 
 	Func checkedSortedMap P1,P2,P3
 		return jFinish(java_do("scall",["java.util.Collections","checkedSortedMap",P1,P2,P3]))
 
+	Func checkedSortedSet_1 P1
+		return jFinish(java_do("scall",["java.util.Collections","checkedSortedSet",P1]))
+
 	Func checkedSortedSet P1,P2
 		return jFinish(java_do("scall",["java.util.Collections","checkedSortedSet",P1,P2]))
+
+	Func copy_1 P1
+		java_do("scall",["java.util.Collections","copy",P1])
+		return 1
 
 	Func copy P1,P2
 		java_do("scall",["java.util.Collections","copy",P1,P2])
 		return 1
+
+	Func disjoint_1 P1
+		return java_do("scall",["java.util.Collections","disjoint",P1])
 
 	Func disjoint P1,P2
 		return java_do("scall",["java.util.Collections","disjoint",P1,P2])
@@ -2199,15 +2346,28 @@ Class Collections from Object
 	Func enumeration P1
 		return jFinish(java_do("scall",["java.util.Collections","enumeration",P1]))
 
+	Func fill_1 P1
+		java_do("scall",["java.util.Collections","fill",P1])
+		return 1
+
 	Func fill P1,P2
 		java_do("scall",["java.util.Collections","fill",P1,P2])
 		return 1
 
+	Func frequency_1 P1
+		return java_do("scall",["java.util.Collections","frequency",P1])
+
 	Func frequency P1,P2
 		return java_do("scall",["java.util.Collections","frequency",P1,P2])
 
+	Func indexOfSubList_1 P1
+		return java_do("scall",["java.util.Collections","indexOfSubList",P1])
+
 	Func indexOfSubList P1,P2
 		return java_do("scall",["java.util.Collections","indexOfSubList",P1,P2])
+
+	Func lastIndexOfSubList_1 P1
+		return java_do("scall",["java.util.Collections","lastIndexOfSubList",P1])
 
 	Func lastIndexOfSubList P1,P2
 		return java_do("scall",["java.util.Collections","lastIndexOfSubList",P1,P2])
@@ -2233,6 +2393,9 @@ Class Collections from Object
 	Func min_2 P1,P2
 		return jFinish(java_do("scall",["java.util.Collections","min",P1,P2]))
 
+	Func nCopies_1 P1
+		return jFinish(java_do("scall",["java.util.Collections","nCopies",P1]))
+
 	Func nCopies P1,P2
 		return jFinish(java_do("scall",["java.util.Collections","nCopies",P1,P2]))
 
@@ -2241,6 +2404,9 @@ Class Collections from Object
 
 	Func newSetFromMap P1
 		return jFinish(java_do("scall",["java.util.Collections","newSetFromMap",P1]))
+
+	Func replaceAll_1 P1
+		return java_do("scall",["java.util.Collections","replaceAll",P1])
 
 	Func replaceAll P1,P2,P3
 		return java_do("scall",["java.util.Collections","replaceAll",P1,P2,P3])
@@ -2257,6 +2423,10 @@ Class Collections from Object
 
 	Func reverseOrder_1 P1
 		return jFinish(java_do("scall",["java.util.Collections","reverseOrder",P1]))
+
+	Func rotate_1 P1
+		java_do("scall",["java.util.Collections","rotate",P1])
+		return 1
 
 	Func rotate P1,P2
 		java_do("scall",["java.util.Collections","rotate",P1,P2])
@@ -2280,6 +2450,9 @@ Class Collections from Object
 	Func singletonList P1
 		return jFinish(java_do("scall",["java.util.Collections","singletonList",P1]))
 
+	Func singletonMap_1 P1
+		return jFinish(java_do("scall",["java.util.Collections","singletonMap",P1]))
+
 	Func singletonMap P1,P2
 		return jFinish(java_do("scall",["java.util.Collections","singletonMap",P1,P2]))
 
@@ -2293,6 +2466,10 @@ Class Collections from Object
 
 	Func sort_2 P1,P2
 		java_do("scall",["java.util.Collections","sort",P1,P2])
+		return 1
+
+	Func swap_1 P1
+		java_do("scall",["java.util.Collections","swap",P1])
 		return 1
 
 	Func swap P1,P2,P3
@@ -2385,6 +2562,9 @@ Class Comparator from JavaObject
 
 	Func init
 		return self
+
+	Func compare_1 P1
+		return java_do("call",[nHandle,"compare",P1])
 
 	Func compare P1,P2
 		return java_do("call",[nHandle,"compare",P1,P2])
@@ -2559,7 +2739,7 @@ Class Date from Object
 	Func compareTo P1
 		return java_do("call",[nHandle,"compareTo",P1])
 
-	Func from_ P1
+	Func from P1
 		return jFinish(java_do("scall",["java.util.Date","from",P1]))
 
 	Func getDate
@@ -2629,6 +2809,9 @@ Class Date from Object
 	Func toLocaleString
 		return jFinish(java_do("call",[nHandle,"toLocaleString"]))
 
+	Func UTC_1 P1
+		return java_do("scall",["java.util.Date","UTC",P1])
+
 	Func UTC P1,P2,P3,P4,P5,P6
 		return java_do("scall",["java.util.Date","UTC",P1,P2,P3,P4,P5,P6])
 
@@ -2686,7 +2869,7 @@ Class Deque from JavaObject
 	Func equals P1
 		return java_do("call",[nHandle,"equals",P1])
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
@@ -2817,7 +3000,7 @@ Class Dictionary from Object
 	Func elements
 		return jFinish(java_do("call",[nHandle,"elements"]))
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func isEmpty
@@ -2826,7 +3009,10 @@ Class Dictionary from Object
 	Func keys
 		return jFinish(java_do("call",[nHandle,"keys"]))
 
-	Func put_ P1,P2
+	Func @put_1 P1
+		return jFinish(java_do("call",[nHandle,"put",P1]))
+
+	Func @put P1,P2
 		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
 
 	Func remove P1
@@ -3029,6 +3215,9 @@ Class EnumSet from AbstractSet
 	Func of_5 P1,P2,P3,P4,P5
 		return jFinish(java_do("scall",["java.util.EnumSet","of",P1,P2,P3,P4,P5]))
 
+	Func range_1 P1
+		return jFinish(java_do("scall",["java.util.EnumSet","range",P1]))
+
 	Func range P1,P2
 		return jFinish(java_do("scall",["java.util.EnumSet","range",P1,P2]))
 
@@ -3181,6 +3370,10 @@ Class Formattable from JavaObject
 	Func init
 		return self
 
+	Func formatTo_1 P1
+		java_do("call",[nHandle,"formatTo",P1])
+		return self
+
 	Func formatTo P1,P2,P3,P4
 		java_do("call",[nHandle,"formatTo",P1,P2,P3,P4])
 		return self
@@ -3248,6 +3441,9 @@ Class Formatter from Object
 		java_do("call",[nHandle,"flush"])
 		return self
 
+	Func format_1 P1
+		return jFinish(java_do("call",[nHandle,"format",P1]))
+
 	Func format P1,P2
 		return jFinish(java_do("call",[nHandle,"format",P1,P2]))
 
@@ -3290,9 +3486,6 @@ Class FormatterBigDecimalLayoutForm from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.util.Formatter$BigDecimalLayoutForm","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.util.Formatter$BigDecimalLayoutForm","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -3352,7 +3545,7 @@ Class GregorianCalendar from Calendar
 		jvReplace(java_do("new",["java.util.GregorianCalendar",P1])[2])
 		return self
 
-	Func from_ P1
+	Func from P1
 		return jFinish(java_do("scall",["java.util.GregorianCalendar","from",P1]))
 
 	Func getGregorianChange
@@ -3459,11 +3652,20 @@ Class Hashtable from Dictionary
 	Func clone
 		return jFinish(java_do("call",[nHandle,"clone"]))
 
+	Func compute_1 P1
+		return jFinish(java_do("call",[nHandle,"compute",P1]))
+
 	Func compute P1,P2
 		return jFinish(java_do("call",[nHandle,"compute",P1,P2]))
 
+	Func computeIfAbsent_1 P1
+		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1]))
+
 	Func computeIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1,P2]))
+
+	Func computeIfPresent_1 P1
+		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1]))
 
 	Func computeIfPresent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1,P2]))
@@ -3480,9 +3682,12 @@ Class Hashtable from Dictionary
 	Func entrySet
 		return jFinish(java_do("call",[nHandle,"entrySet"]))
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
+
+	Func getOrDefault_1 P1
+		return jFinish(java_do("call",[nHandle,"getOrDefault",P1]))
 
 	Func getOrDefault P1,P2
 		return jFinish(java_do("call",[nHandle,"getOrDefault",P1,P2]))
@@ -3490,12 +3695,18 @@ Class Hashtable from Dictionary
 	Func keySet
 		return jFinish(java_do("call",[nHandle,"keySet"]))
 
+	Func merge_1 P1
+		return jFinish(java_do("call",[nHandle,"merge",P1]))
+
 	Func merge P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"merge",P1,P2,P3]))
 
 	Func putAll P1
 		java_do("call",[nHandle,"putAll",P1])
 		return self
+
+	Func putIfAbsent_1 P1
+		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1]))
 
 	Func putIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1,P2]))
@@ -3505,6 +3716,9 @@ Class Hashtable from Dictionary
 
 	Func remove_2 P1,P2
 		return java_do("call",[nHandle,"remove",P1,P2])
+
+	Func replace_1 P1
+		return java_do("call",[nHandle,"replace",P1])
 
 	Func replace P1,P2
 		return jFinish(java_do("call",[nHandle,"replace",P1,P2]))
@@ -3959,7 +4173,7 @@ Class Iterator from JavaObject
 	Func hasNext
 		return java_do("call",[nHandle,"hasNext"])
 
-	Func next_
+	Func @next
 		return jFinish(java_do("call",[nHandle,"next"]))
 
 	Func remove
@@ -4003,8 +4217,14 @@ Class LinkedHashMap from HashMap
 	Func pollLastEntry
 		return jFinish(java_do("call",[nHandle,"pollLastEntry"]))
 
+	Func putFirst_1 P1
+		return jFinish(java_do("call",[nHandle,"putFirst",P1]))
+
 	Func putFirst P1,P2
 		return jFinish(java_do("call",[nHandle,"putFirst",P1,P2]))
+
+	Func putLast_1 P1
+		return jFinish(java_do("call",[nHandle,"putLast",P1]))
 
 	Func putLast P1,P2
 		return jFinish(java_do("call",[nHandle,"putLast",P1,P2]))
@@ -4213,11 +4433,11 @@ Class List from JavaObject
 	Func equals P1
 		return java_do("call",[nHandle,"equals",P1])
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func getFirst
@@ -4314,6 +4534,9 @@ Class List from JavaObject
 	Func reversed
 		return jFinish(java_do("call",[nHandle,"reversed"]))
 
+	Func set_1 P1
+		return jFinish(java_do("call",[nHandle,"set",P1]))
+
 	Func set P1,P2
 		return jFinish(java_do("call",[nHandle,"set",P1,P2]))
 
@@ -4329,6 +4552,9 @@ Class List from JavaObject
 
 	Func stream
 		return jFinish(java_do("call",[nHandle,"stream"]))
+
+	Func subList_1 P1
+		return jFinish(java_do("call",[nHandle,"subList",P1]))
 
 	Func subList P1,P2
 		return jFinish(java_do("call",[nHandle,"subList",P1,P2]))
@@ -4377,7 +4603,7 @@ Class ListIterator from JavaObject
 	Func hasPrevious
 		return java_do("call",[nHandle,"hasPrevious"])
 
-	Func next_
+	Func @next
 		return jFinish(java_do("call",[nHandle,"next"]))
 
 	Func nextIndex
@@ -4547,6 +4773,9 @@ Class Locale from Object
 	Func clone
 		return jFinish(java_do("call",[nHandle,"clone"]))
 
+	Func filter_1 P1
+		return jFinish(java_do("scall",["java.util.Locale","filter",P1]))
+
 	Func filter P1,P2
 		return jFinish(java_do("scall",["java.util.Locale","filter",P1,P2]))
 
@@ -4555,6 +4784,9 @@ Class Locale from Object
 
 	Func filter_3 P1,P2,P3
 		return jFinish(java_do("scall",["java.util.Locale","filter",P1,P2,P3]))
+
+	Func filterTags_1 P1
+		return jFinish(java_do("scall",["java.util.Locale","filterTags",P1]))
 
 	Func filterTags P1,P2
 		return jFinish(java_do("scall",["java.util.Locale","filterTags",P1,P2]))
@@ -4673,8 +4905,14 @@ Class Locale from Object
 	Func hasExtensions
 		return java_do("call",[nHandle,"hasExtensions"])
 
+	Func lookup_1 P1
+		return jFinish(java_do("scall",["java.util.Locale","lookup",P1]))
+
 	Func lookup P1,P2
 		return jFinish(java_do("scall",["java.util.Locale","lookup",P1,P2]))
+
+	Func lookupTag_1 P1
+		return jFinish(java_do("scall",["java.util.Locale","lookupTag",P1]))
 
 	Func lookupTag P1,P2
 		return jFinish(java_do("scall",["java.util.Locale","lookupTag",P1,P2]))
@@ -4807,9 +5045,6 @@ Class LocaleCategory from Enum
 	Func valueOf P1
 		return jFinish(java_do("scall",["java.util.Locale$Category","valueOf",P1]))
 
-	Func valueOf_1 P1
-		return jFinish(java_do("scall",["java.util.Locale$Category","valueOf",P1]))
-
 	Func valueOf_2 P1,P2
 		return jFinish(java_do("scall",["java.util.Locale$Category","valueOf",P1,P2]))
 
@@ -4847,9 +5082,6 @@ Class LocaleIsoCountryCode from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.util.Locale$IsoCountryCode","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.util.Locale$IsoCountryCode","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -4894,9 +5126,6 @@ Class LocaleFilteringMode from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.util.Locale$FilteringMode","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.util.Locale$FilteringMode","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -4949,6 +5178,9 @@ Class LocaleLanguageRange from Object
 
 	Func getWeight
 		return java_do("call",[nHandle,"getWeight"])
+
+	Func mapEquivalents_1 P1
+		return jFinish(java_do("scall",["java.util.Locale$LanguageRange","mapEquivalents",P1]))
 
 	Func mapEquivalents P1,P2
 		return jFinish(java_do("scall",["java.util.Locale$LanguageRange","mapEquivalents",P1,P2]))
@@ -5004,6 +5236,9 @@ Class LocaleBuilder from Object
 	Func removeUnicodeLocaleAttribute P1
 		return jFinish(java_do("call",[nHandle,"removeUnicodeLocaleAttribute",P1]))
 
+	Func setExtension_1 P1
+		return jFinish(java_do("call",[nHandle,"setExtension",P1]))
+
 	Func setExtension P1,P2
 		return jFinish(java_do("call",[nHandle,"setExtension",P1,P2]))
 
@@ -5021,6 +5256,9 @@ Class LocaleBuilder from Object
 
 	Func setScript P1
 		return jFinish(java_do("call",[nHandle,"setScript",P1]))
+
+	Func setUnicodeLocaleKeyword_1 P1
+		return jFinish(java_do("call",[nHandle,"setUnicodeLocaleKeyword",P1]))
 
 	Func setUnicodeLocaleKeyword P1,P2
 		return jFinish(java_do("call",[nHandle,"setUnicodeLocaleKeyword",P1,P2]))
@@ -5101,11 +5339,20 @@ Class Map from JavaObject
 		java_do("call",[nHandle,"clear"])
 		return self
 
+	Func compute_1 P1
+		return jFinish(java_do("call",[nHandle,"compute",P1]))
+
 	Func compute P1,P2
 		return jFinish(java_do("call",[nHandle,"compute",P1,P2]))
 
+	Func computeIfAbsent_1 P1
+		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1]))
+
 	Func computeIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1,P2]))
+
+	Func computeIfPresent_1 P1
+		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1]))
 
 	Func computeIfPresent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1,P2]))
@@ -5119,6 +5366,9 @@ Class Map from JavaObject
 	Func copyOf P1
 		return jFinish(java_do("scall",["java.util.Map","copyOf",P1]))
 
+	Func entry_1 P1
+		return jFinish(java_do("scall",["java.util.Map","entry",P1]))
+
 	Func entry P1,P2
 		return jFinish(java_do("scall",["java.util.Map","entry",P1,P2]))
 
@@ -5128,12 +5378,15 @@ Class Map from JavaObject
 	Func equals P1
 		return java_do("call",[nHandle,"equals",P1])
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
+
+	Func getOrDefault_1 P1
+		return jFinish(java_do("call",[nHandle,"getOrDefault",P1]))
 
 	Func getOrDefault P1,P2
 		return jFinish(java_do("call",[nHandle,"getOrDefault",P1,P2]))
@@ -5147,8 +5400,14 @@ Class Map from JavaObject
 	Func keySet
 		return jFinish(java_do("call",[nHandle,"keySet"]))
 
+	Func merge_1 P1
+		return jFinish(java_do("call",[nHandle,"merge",P1]))
+
 	Func merge P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"merge",P1,P2,P3]))
+
+	Func of_1 P1
+		return jFinish(java_do("scall",["java.util.Map","of",P1]))
 
 	Func of_0
 		return jFinish(java_do("scall",["java.util.Map","of"]))
@@ -5189,12 +5448,18 @@ Class Map from JavaObject
 	Func ofEntries P1
 		return jFinish(java_do("scall",["java.util.Map","ofEntries",P1]))
 
-	Func put_ P1,P2
+	Func @put_1 P1
+		return jFinish(java_do("call",[nHandle,"put",P1]))
+
+	Func @put P1,P2
 		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
 
 	Func putAll P1
 		java_do("call",[nHandle,"putAll",P1])
 		return self
+
+	Func putIfAbsent_1 P1
+		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1]))
 
 	Func putIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1,P2]))
@@ -5207,6 +5472,9 @@ Class Map from JavaObject
 
 	Func remove_2 P1,P2
 		return java_do("call",[nHandle,"remove",P1,P2])
+
+	Func replace_1 P1
+		return java_do("call",[nHandle,"replace",P1])
 
 	Func replace P1,P2
 		return jFinish(java_do("call",[nHandle,"replace",P1,P2]))
@@ -5396,11 +5664,20 @@ Class NavigableMap from JavaObject
 	Func comparator
 		return jFinish(java_do("call",[nHandle,"comparator"]))
 
+	Func compute_1 P1
+		return jFinish(java_do("call",[nHandle,"compute",P1]))
+
 	Func compute P1,P2
 		return jFinish(java_do("call",[nHandle,"compute",P1,P2]))
 
+	Func computeIfAbsent_1 P1
+		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1]))
+
 	Func computeIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1,P2]))
+
+	Func computeIfPresent_1 P1
+		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1]))
 
 	Func computeIfPresent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1,P2]))
@@ -5435,12 +5712,15 @@ Class NavigableMap from JavaObject
 	Func floorKey P1
 		return jFinish(java_do("call",[nHandle,"floorKey",P1]))
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
+
+	Func getOrDefault_1 P1
+		return jFinish(java_do("call",[nHandle,"getOrDefault",P1]))
 
 	Func getOrDefault P1,P2
 		return jFinish(java_do("call",[nHandle,"getOrDefault",P1,P2]))
@@ -5481,6 +5761,9 @@ Class NavigableMap from JavaObject
 	Func lowerKey P1
 		return jFinish(java_do("call",[nHandle,"lowerKey",P1]))
 
+	Func merge_1 P1
+		return jFinish(java_do("call",[nHandle,"merge",P1]))
+
 	Func merge P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"merge",P1,P2,P3]))
 
@@ -5493,18 +5776,30 @@ Class NavigableMap from JavaObject
 	Func pollLastEntry
 		return jFinish(java_do("call",[nHandle,"pollLastEntry"]))
 
-	Func put_ P1,P2
+	Func @put_1 P1
+		return jFinish(java_do("call",[nHandle,"put",P1]))
+
+	Func @put P1,P2
 		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
 
 	Func putAll P1
 		java_do("call",[nHandle,"putAll",P1])
 		return self
 
+	Func putFirst_1 P1
+		return jFinish(java_do("call",[nHandle,"putFirst",P1]))
+
 	Func putFirst P1,P2
 		return jFinish(java_do("call",[nHandle,"putFirst",P1,P2]))
 
+	Func putIfAbsent_1 P1
+		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1]))
+
 	Func putIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1,P2]))
+
+	Func putLast_1 P1
+		return jFinish(java_do("call",[nHandle,"putLast",P1]))
 
 	Func putLast P1,P2
 		return jFinish(java_do("call",[nHandle,"putLast",P1,P2]))
@@ -5517,6 +5812,9 @@ Class NavigableMap from JavaObject
 
 	Func remove_2 P1,P2
 		return java_do("call",[nHandle,"remove",P1,P2])
+
+	Func replace_1 P1
+		return java_do("call",[nHandle,"replace",P1])
 
 	Func replace P1,P2
 		return jFinish(java_do("call",[nHandle,"replace",P1,P2]))
@@ -5545,6 +5843,9 @@ Class NavigableMap from JavaObject
 
 	Func size
 		return java_do("call",[nHandle,"size"])
+
+	Func subMap_1 P1
+		return jFinish(java_do("call",[nHandle,"subMap",P1]))
 
 	Func subMap P1,P2
 		return jFinish(java_do("call",[nHandle,"subMap",P1,P2]))
@@ -5633,7 +5934,7 @@ Class NavigableSet from JavaObject
 	Func floor P1
 		return jFinish(java_do("call",[nHandle,"floor",P1]))
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
@@ -5709,6 +6010,9 @@ Class NavigableSet from JavaObject
 	Func stream
 		return jFinish(java_do("call",[nHandle,"stream"]))
 
+	Func subSet_1 P1
+		return jFinish(java_do("call",[nHandle,"subSet",P1]))
+
 	Func subSet P1,P2
 		return jFinish(java_do("call",[nHandle,"subSet",P1,P2]))
 
@@ -5757,17 +6061,32 @@ Class Objects from Object
 	Func init
 		return self
 
+	Func checkFromIndexSize_1 P1
+		return java_do("scall",["java.util.Objects","checkFromIndexSize",P1])
+
 	Func checkFromIndexSize P1,P2,P3
 		return java_do("scall",["java.util.Objects","checkFromIndexSize",P1,P2,P3])
+
+	Func checkFromToIndex_1 P1
+		return java_do("scall",["java.util.Objects","checkFromToIndex",P1])
 
 	Func checkFromToIndex P1,P2,P3
 		return java_do("scall",["java.util.Objects","checkFromToIndex",P1,P2,P3])
 
+	Func checkIndex_1 P1
+		return java_do("scall",["java.util.Objects","checkIndex",P1])
+
 	Func checkIndex P1,P2
 		return java_do("scall",["java.util.Objects","checkIndex",P1,P2])
 
+	Func compare_1 P1
+		return java_do("scall",["java.util.Objects","compare",P1])
+
 	Func compare P1,P2,P3
 		return java_do("scall",["java.util.Objects","compare",P1,P2,P3])
+
+	Func deepEquals_1 P1
+		return java_do("scall",["java.util.Objects","deepEquals",P1])
 
 	Func deepEquals P1,P2
 		return java_do("scall",["java.util.Objects","deepEquals",P1,P2])
@@ -5799,8 +6118,14 @@ Class Objects from Object
 	Func requireNonNull_2 P1,P2
 		return jFinish(java_do("scall",["java.util.Objects","requireNonNull",P1,P2]))
 
+	Func requireNonNullElse_1 P1
+		return jFinish(java_do("scall",["java.util.Objects","requireNonNullElse",P1]))
+
 	Func requireNonNullElse P1,P2
 		return jFinish(java_do("scall",["java.util.Objects","requireNonNullElse",P1,P2]))
+
+	Func requireNonNullElseGet_1 P1
+		return jFinish(java_do("scall",["java.util.Objects","requireNonNullElseGet",P1]))
 
 	Func requireNonNullElseGet P1,P2
 		return jFinish(java_do("scall",["java.util.Objects","requireNonNullElseGet",P1,P2]))
@@ -5889,6 +6214,10 @@ Class Observer from JavaObject
 	Func init
 		return self
 
+	Func update_1 P1
+		java_do("call",[nHandle,"update",P1])
+		return self
+
 	Func update P1,P2
 		java_do("call",[nHandle,"update",P1,P2])
 		return self
@@ -5923,11 +6252,15 @@ Class Optional from Object
 	Func flatMap P1
 		return jFinish(java_do("call",[nHandle,"flatMap",P1]))
 
-	Func get_
+	Func @get
 		return jFinish(java_do("call",[nHandle,"get"]))
 
 	Func ifPresent P1
 		java_do("call",[nHandle,"ifPresent",P1])
+		return self
+
+	Func ifPresentOrElse_1 P1
+		java_do("call",[nHandle,"ifPresentOrElse",P1])
 		return self
 
 	Func ifPresentOrElse P1,P2
@@ -5949,7 +6282,7 @@ Class Optional from Object
 	Func ofNullable P1
 		return jFinish(java_do("scall",["java.util.Optional","ofNullable",P1]))
 
-	Func or_ P1
+	Func @or P1
 		return jFinish(java_do("call",[nHandle,"or",P1]))
 
 	Func orElse P1
@@ -5999,6 +6332,10 @@ Class OptionalDouble from Object
 
 	Func ifPresent P1
 		java_do("call",[nHandle,"ifPresent",P1])
+		return self
+
+	Func ifPresentOrElse_1 P1
+		java_do("call",[nHandle,"ifPresentOrElse",P1])
 		return self
 
 	Func ifPresentOrElse P1,P2
@@ -6063,6 +6400,10 @@ Class OptionalInt from Object
 		java_do("call",[nHandle,"ifPresent",P1])
 		return self
 
+	Func ifPresentOrElse_1 P1
+		java_do("call",[nHandle,"ifPresentOrElse",P1])
+		return self
+
 	Func ifPresentOrElse P1,P2
 		java_do("call",[nHandle,"ifPresentOrElse",P1,P2])
 		return self
@@ -6125,6 +6466,10 @@ Class OptionalLong from Object
 		java_do("call",[nHandle,"ifPresent",P1])
 		return self
 
+	Func ifPresentOrElse_1 P1
+		java_do("call",[nHandle,"ifPresentOrElse",P1])
+		return self
+
 	Func ifPresentOrElse P1,P2
 		java_do("call",[nHandle,"ifPresentOrElse",P1,P2])
 		return self
@@ -6184,7 +6529,7 @@ Class PrimitiveIterator from JavaObject
 	Func hasNext
 		return java_do("call",[nHandle,"hasNext"])
 
-	Func next_
+	Func @next
 		return jFinish(java_do("call",[nHandle,"next"]))
 
 	Func remove
@@ -6219,7 +6564,7 @@ Class PrimitiveIteratorOfDouble from JavaObject
 	Func hasNext
 		return java_do("call",[nHandle,"hasNext"])
 
-	Func next_
+	Func @next
 		return jFinish(java_do("call",[nHandle,"next"]))
 
 	Func nextDouble
@@ -6257,7 +6602,7 @@ Class PrimitiveIteratorOfLong from JavaObject
 	Func hasNext
 		return java_do("call",[nHandle,"hasNext"])
 
-	Func next_
+	Func @next
 		return jFinish(java_do("call",[nHandle,"next"]))
 
 	Func nextLong
@@ -6295,7 +6640,7 @@ Class PrimitiveIteratorOfInt from JavaObject
 	Func hasNext
 		return java_do("call",[nHandle,"hasNext"])
 
-	Func next_
+	Func @next
 		return jFinish(java_do("call",[nHandle,"next"]))
 
 	Func nextInt
@@ -6365,7 +6710,7 @@ Class Properties from Hashtable
 		java_do("call",[nHandle,"list",P1])
 		return self
 
-	Func load_ P1
+	Func @load P1
 		java_do("call",[nHandle,"load",P1])
 		return self
 
@@ -6376,15 +6721,30 @@ Class Properties from Hashtable
 	Func propertyNames
 		return jFinish(java_do("call",[nHandle,"propertyNames"]))
 
+	Func save_1 P1
+		java_do("call",[nHandle,"save",P1])
+		return self
+
 	Func save P1,P2
 		java_do("call",[nHandle,"save",P1,P2])
 		return self
 
+	Func setProperty_1 P1
+		return jFinish(java_do("call",[nHandle,"setProperty",P1]))
+
 	Func setProperty P1,P2
 		return jFinish(java_do("call",[nHandle,"setProperty",P1,P2]))
 
+	Func store_1 P1
+		java_do("call",[nHandle,"store",P1])
+		return self
+
 	Func store P1,P2
 		java_do("call",[nHandle,"store",P1,P2])
+		return self
+
+	Func storeToXML_1 P1
+		java_do("call",[nHandle,"storeToXML",P1])
 		return self
 
 	Func storeToXML P1,P2
@@ -6492,7 +6852,7 @@ Class Queue from JavaObject
 	Func equals P1
 		return java_do("call",[nHandle,"equals",P1])
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
@@ -6590,10 +6950,13 @@ Class Random from Object
 	Func doubles_3 P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"doubles",P1,P2,P3]))
 
+	Func equiDoubles_1 P1
+		return jFinish(java_do("call",[nHandle,"equiDoubles",P1]))
+
 	Func equiDoubles P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"equiDoubles",P1,P2,P3,P4]))
 
-	Func from_ P1
+	Func from P1
 		return jFinish(java_do("scall",["java.util.Random","from",P1]))
 
 	Func ints
@@ -6662,6 +7025,9 @@ Class Random from Object
 
 	Func nextFloat_2 P1,P2
 		return java_do("call",[nHandle,"nextFloat",P1,P2])
+
+	Func nextGaussian_1 P1
+		return java_do("call",[nHandle,"nextGaussian",P1])
 
 	Func nextGaussian
 		return java_do("call",[nHandle,"nextGaussian"])
@@ -6747,11 +7113,17 @@ Class ResourceBundleControl from Object
 	Func init
 		return self
 
+	Func getCandidateLocales_1 P1
+		return jFinish(java_do("call",[nHandle,"getCandidateLocales",P1]))
+
 	Func getCandidateLocales P1,P2
 		return jFinish(java_do("call",[nHandle,"getCandidateLocales",P1,P2]))
 
 	Func getControl P1
 		return jFinish(java_do("scall",["java.util.ResourceBundle$Control","getControl",P1]))
+
+	Func getFallbackLocale_1 P1
+		return jFinish(java_do("call",[nHandle,"getFallbackLocale",P1]))
 
 	Func getFallbackLocale P1,P2
 		return jFinish(java_do("call",[nHandle,"getFallbackLocale",P1,P2]))
@@ -6762,17 +7134,32 @@ Class ResourceBundleControl from Object
 	Func getNoFallbackControl P1
 		return jFinish(java_do("scall",["java.util.ResourceBundle$Control","getNoFallbackControl",P1]))
 
+	Func getTimeToLive_1 P1
+		return java_do("call",[nHandle,"getTimeToLive",P1])
+
 	Func getTimeToLive P1,P2
 		return java_do("call",[nHandle,"getTimeToLive",P1,P2])
+
+	Func needsReload_1 P1
+		return java_do("call",[nHandle,"needsReload",P1])
 
 	Func needsReload P1,P2,P3,P4,P5,P6
 		return java_do("call",[nHandle,"needsReload",P1,P2,P3,P4,P5,P6])
 
+	Func newBundle_1 P1
+		return jFinish(java_do("call",[nHandle,"newBundle",P1]))
+
 	Func newBundle P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"newBundle",P1,P2,P3,P4,P5]))
 
+	Func toBundleName_1 P1
+		return jFinish(java_do("call",[nHandle,"toBundleName",P1]))
+
 	Func toBundleName P1,P2
 		return jFinish(java_do("call",[nHandle,"toBundleName",P1,P2]))
+
+	Func toResourceName_1 P1
+		return jFinish(java_do("call",[nHandle,"toResourceName",P1]))
 
 	Func toResourceName P1,P2
 		return jFinish(java_do("call",[nHandle,"toResourceName",P1,P2]))
@@ -6826,6 +7213,9 @@ Class Scanner from Object
 
 	Func findInLine P1
 		return jFinish(java_do("call",[nHandle,"findInLine",P1]))
+
+	Func findWithinHorizon_1 P1
+		return jFinish(java_do("call",[nHandle,"findWithinHorizon",P1]))
 
 	Func findWithinHorizon P1,P2
 		return jFinish(java_do("call",[nHandle,"findWithinHorizon",P1,P2]))
@@ -6912,13 +7302,13 @@ Class Scanner from Object
 	Func match
 		return jFinish(java_do("call",[nHandle,"match"]))
 
-	Func next_
+	Func @next
 		return jFinish(java_do("call",[nHandle,"next"]))
 
-	Func next__0
+	Func @next_0
 		return jFinish(java_do("call",[nHandle,"next"]))
 
-	Func next__1 P1
+	Func @next_1 P1
 		return jFinish(java_do("call",[nHandle,"next",P1]))
 
 	Func nextBigDecimal
@@ -7054,7 +7444,7 @@ Class SequencedCollection from JavaObject
 	Func equals P1
 		return java_do("call",[nHandle,"equals",P1])
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
@@ -7140,11 +7530,20 @@ Class SequencedMap from JavaObject
 		java_do("call",[nHandle,"clear"])
 		return self
 
+	Func compute_1 P1
+		return jFinish(java_do("call",[nHandle,"compute",P1]))
+
 	Func compute P1,P2
 		return jFinish(java_do("call",[nHandle,"compute",P1,P2]))
 
+	Func computeIfAbsent_1 P1
+		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1]))
+
 	Func computeIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1,P2]))
+
+	Func computeIfPresent_1 P1
+		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1]))
 
 	Func computeIfPresent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1,P2]))
@@ -7164,12 +7563,15 @@ Class SequencedMap from JavaObject
 	Func firstEntry
 		return jFinish(java_do("call",[nHandle,"firstEntry"]))
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
+
+	Func getOrDefault_1 P1
+		return jFinish(java_do("call",[nHandle,"getOrDefault",P1]))
 
 	Func getOrDefault P1,P2
 		return jFinish(java_do("call",[nHandle,"getOrDefault",P1,P2]))
@@ -7186,6 +7588,9 @@ Class SequencedMap from JavaObject
 	Func lastEntry
 		return jFinish(java_do("call",[nHandle,"lastEntry"]))
 
+	Func merge_1 P1
+		return jFinish(java_do("call",[nHandle,"merge",P1]))
+
 	Func merge P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"merge",P1,P2,P3]))
 
@@ -7195,18 +7600,30 @@ Class SequencedMap from JavaObject
 	Func pollLastEntry
 		return jFinish(java_do("call",[nHandle,"pollLastEntry"]))
 
-	Func put_ P1,P2
+	Func @put_1 P1
+		return jFinish(java_do("call",[nHandle,"put",P1]))
+
+	Func @put P1,P2
 		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
 
 	Func putAll P1
 		java_do("call",[nHandle,"putAll",P1])
 		return self
 
+	Func putFirst_1 P1
+		return jFinish(java_do("call",[nHandle,"putFirst",P1]))
+
 	Func putFirst P1,P2
 		return jFinish(java_do("call",[nHandle,"putFirst",P1,P2]))
 
+	Func putIfAbsent_1 P1
+		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1]))
+
 	Func putIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1,P2]))
+
+	Func putLast_1 P1
+		return jFinish(java_do("call",[nHandle,"putLast",P1]))
 
 	Func putLast P1,P2
 		return jFinish(java_do("call",[nHandle,"putLast",P1,P2]))
@@ -7219,6 +7636,9 @@ Class SequencedMap from JavaObject
 
 	Func remove_2 P1,P2
 		return java_do("call",[nHandle,"remove",P1,P2])
+
+	Func replace_1 P1
+		return java_do("call",[nHandle,"replace",P1])
 
 	Func replace P1,P2
 		return jFinish(java_do("call",[nHandle,"replace",P1,P2]))
@@ -7299,7 +7719,7 @@ Class SequencedSet from JavaObject
 	Func equals P1
 		return java_do("call",[nHandle,"equals",P1])
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
@@ -7406,20 +7826,20 @@ Class ServiceLoader from Object
 	Func findFirst
 		return jFinish(java_do("call",[nHandle,"findFirst"]))
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
 	Func iterator
 		return jFinish(java_do("call",[nHandle,"iterator"]))
 
-	Func load_ P1
+	Func @load P1
 		return jFinish(java_do("scall",["java.util.ServiceLoader","load",P1]))
 
-	Func load__1 P1
+	Func @load_1 P1
 		return jFinish(java_do("scall",["java.util.ServiceLoader","load",P1]))
 
-	Func load__2 P1,P2
+	Func @load_2 P1,P2
 		return jFinish(java_do("scall",["java.util.ServiceLoader","load",P1,P2]))
 
 	Func loadInstalled P1
@@ -7456,7 +7876,7 @@ Class ServiceLoaderProvider from JavaObject
 	Func init
 		return self
 
-	Func get_
+	Func @get
 		return jFinish(java_do("call",[nHandle,"get"]))
 
 	Func type
@@ -7505,7 +7925,7 @@ Class Set from JavaObject
 	Func equals P1
 		return java_do("call",[nHandle,"equals",P1])
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
@@ -7732,6 +8152,10 @@ Class SimpleTimeZone from TimeZone
 		java_do("call",[nHandle,"setDSTSavings",P1])
 		return self
 
+	Func setEndRule_1 P1
+		java_do("call",[nHandle,"setEndRule",P1])
+		return self
+
 	Func setEndRule P1,P2,P3
 		java_do("call",[nHandle,"setEndRule",P1,P2,P3])
 		return self
@@ -7746,6 +8170,10 @@ Class SimpleTimeZone from TimeZone
 
 	Func setEndRule_5 P1,P2,P3,P4,P5
 		java_do("call",[nHandle,"setEndRule",P1,P2,P3,P4,P5])
+		return self
+
+	Func setStartRule_1 P1
+		java_do("call",[nHandle,"setStartRule",P1])
 		return self
 
 	Func setStartRule P1,P2,P3
@@ -7805,11 +8233,20 @@ Class SortedMap from JavaObject
 	Func comparator
 		return jFinish(java_do("call",[nHandle,"comparator"]))
 
+	Func compute_1 P1
+		return jFinish(java_do("call",[nHandle,"compute",P1]))
+
 	Func compute P1,P2
 		return jFinish(java_do("call",[nHandle,"compute",P1,P2]))
 
+	Func computeIfAbsent_1 P1
+		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1]))
+
 	Func computeIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1,P2]))
+
+	Func computeIfPresent_1 P1
+		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1]))
 
 	Func computeIfPresent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1,P2]))
@@ -7832,12 +8269,15 @@ Class SortedMap from JavaObject
 	Func firstKey
 		return jFinish(java_do("call",[nHandle,"firstKey"]))
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
+
+	Func getOrDefault_1 P1
+		return jFinish(java_do("call",[nHandle,"getOrDefault",P1]))
 
 	Func getOrDefault P1,P2
 		return jFinish(java_do("call",[nHandle,"getOrDefault",P1,P2]))
@@ -7860,6 +8300,9 @@ Class SortedMap from JavaObject
 	Func lastKey
 		return jFinish(java_do("call",[nHandle,"lastKey"]))
 
+	Func merge_1 P1
+		return jFinish(java_do("call",[nHandle,"merge",P1]))
+
 	Func merge P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"merge",P1,P2,P3]))
 
@@ -7869,18 +8312,30 @@ Class SortedMap from JavaObject
 	Func pollLastEntry
 		return jFinish(java_do("call",[nHandle,"pollLastEntry"]))
 
-	Func put_ P1,P2
+	Func @put_1 P1
+		return jFinish(java_do("call",[nHandle,"put",P1]))
+
+	Func @put P1,P2
 		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
 
 	Func putAll P1
 		java_do("call",[nHandle,"putAll",P1])
 		return self
 
+	Func putFirst_1 P1
+		return jFinish(java_do("call",[nHandle,"putFirst",P1]))
+
 	Func putFirst P1,P2
 		return jFinish(java_do("call",[nHandle,"putFirst",P1,P2]))
 
+	Func putIfAbsent_1 P1
+		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1]))
+
 	Func putIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1,P2]))
+
+	Func putLast_1 P1
+		return jFinish(java_do("call",[nHandle,"putLast",P1]))
 
 	Func putLast P1,P2
 		return jFinish(java_do("call",[nHandle,"putLast",P1,P2]))
@@ -7893,6 +8348,9 @@ Class SortedMap from JavaObject
 
 	Func remove_2 P1,P2
 		return java_do("call",[nHandle,"remove",P1,P2])
+
+	Func replace_1 P1
+		return java_do("call",[nHandle,"replace",P1])
 
 	Func replace P1,P2
 		return jFinish(java_do("call",[nHandle,"replace",P1,P2]))
@@ -7921,6 +8379,9 @@ Class SortedMap from JavaObject
 
 	Func size
 		return java_do("call",[nHandle,"size"])
+
+	Func subMap_1 P1
+		return jFinish(java_do("call",[nHandle,"subMap",P1]))
 
 	Func subMap P1,P2
 		return jFinish(java_do("call",[nHandle,"subMap",P1,P2]))
@@ -7985,7 +8446,7 @@ Class SortedSet from JavaObject
 	Func first
 		return jFinish(java_do("call",[nHandle,"first"]))
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
@@ -8042,6 +8503,9 @@ Class SortedSet from JavaObject
 
 	Func stream
 		return jFinish(java_do("call",[nHandle,"stream"]))
+
+	Func subSet_1 P1
+		return jFinish(java_do("call",[nHandle,"subSet",P1]))
 
 	Func subSet P1,P2
 		return jFinish(java_do("call",[nHandle,"subSet",P1,P2]))
@@ -8484,6 +8948,9 @@ Class Spliterators from Object
 	Func iterator P1
 		return jFinish(java_do("scall",["java.util.Spliterators","iterator",P1]))
 
+	Func spliterator_1 P1
+		return jFinish(java_do("scall",["java.util.Spliterators","spliterator",P1]))
+
 	Func spliterator P1,P2
 		return jFinish(java_do("scall",["java.util.Spliterators","spliterator",P1,P2]))
 
@@ -8495,6 +8962,9 @@ Class Spliterators from Object
 
 	Func spliterator_4 P1,P2,P3,P4
 		return jFinish(java_do("scall",["java.util.Spliterators","spliterator",P1,P2,P3,P4]))
+
+	Func spliteratorUnknownSize_1 P1
+		return jFinish(java_do("scall",["java.util.Spliterators","spliteratorUnknownSize",P1]))
 
 	Func spliteratorUnknownSize P1,P2
 		return jFinish(java_do("scall",["java.util.Spliterators","spliteratorUnknownSize",P1,P2]))
@@ -8848,6 +9318,9 @@ Class SplittableRandom from Object
 	Func doubles_3 P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"doubles",P1,P2,P3]))
 
+	Func equiDoubles_1 P1
+		return jFinish(java_do("call",[nHandle,"equiDoubles",P1]))
+
 	Func equiDoubles P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"equiDoubles",P1,P2,P3,P4]))
 
@@ -8917,6 +9390,9 @@ Class SplittableRandom from Object
 
 	Func nextFloat_2 P1,P2
 		return java_do("call",[nHandle,"nextFloat",P1,P2])
+
+	Func nextGaussian_1 P1
+		return java_do("call",[nHandle,"nextGaussian",P1])
 
 	Func nextGaussian
 		return java_do("call",[nHandle,"nextGaussian"])
@@ -9036,6 +9512,10 @@ Class Vector from AbstractList
 	Func indexOf_2 P1,P2
 		return java_do("call",[nHandle,"indexOf",P1,P2])
 
+	Func insertElementAt_1 P1
+		java_do("call",[nHandle,"insertElementAt",P1])
+		return self
+
 	Func insertElementAt P1,P2
 		java_do("call",[nHandle,"insertElementAt",P1,P2])
 		return self
@@ -9058,6 +9538,10 @@ Class Vector from AbstractList
 
 	Func removeElementAt P1
 		java_do("call",[nHandle,"removeElementAt",P1])
+		return self
+
+	Func setElementAt_1 P1
+		java_do("call",[nHandle,"setElementAt",P1])
 		return self
 
 	Func setElementAt P1,P2
@@ -9217,6 +9701,10 @@ Class Timer from Object
 	Func purge
 		return java_do("call",[nHandle,"purge"])
 
+	Func schedule_1 P1
+		java_do("call",[nHandle,"schedule",P1])
+		return self
+
 	Func schedule P1,P2
 		java_do("call",[nHandle,"schedule",P1,P2])
 		return self
@@ -9227,6 +9715,10 @@ Class Timer from Object
 
 	Func schedule_3 P1,P2,P3
 		java_do("call",[nHandle,"schedule",P1,P2,P3])
+		return self
+
+	Func scheduleAtFixedRate_1 P1
+		java_do("call",[nHandle,"scheduleAtFixedRate",P1])
 		return self
 
 	Func scheduleAtFixedRate P1,P2,P3
@@ -9374,8 +9866,14 @@ Class TreeMap from AbstractMap
 	Func pollLastEntry
 		return jFinish(java_do("call",[nHandle,"pollLastEntry"]))
 
+	Func putFirst_1 P1
+		return jFinish(java_do("call",[nHandle,"putFirst",P1]))
+
 	Func putFirst P1,P2
 		return jFinish(java_do("call",[nHandle,"putFirst",P1,P2]))
+
+	Func putLast_1 P1
+		return jFinish(java_do("call",[nHandle,"putLast",P1]))
 
 	Func putLast P1,P2
 		return jFinish(java_do("call",[nHandle,"putLast",P1,P2]))
@@ -9391,6 +9889,9 @@ Class TreeMap from AbstractMap
 
 	Func sequencedValues
 		return jFinish(java_do("call",[nHandle,"sequencedValues"]))
+
+	Func subMap_1 P1
+		return jFinish(java_do("call",[nHandle,"subMap",P1]))
 
 	Func subMap P1,P2
 		return jFinish(java_do("call",[nHandle,"subMap",P1,P2]))
@@ -9499,6 +10000,9 @@ Class TreeSet from AbstractSet
 
 	Func reversed
 		return jFinish(java_do("call",[nHandle,"reversed"]))
+
+	Func subSet_1 P1
+		return jFinish(java_do("call",[nHandle,"subSet",P1]))
 
 	Func subSet P1,P2
 		return jFinish(java_do("call",[nHandle,"subSet",P1,P2]))

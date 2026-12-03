@@ -151,8 +151,16 @@ Class Attributes2Impl from AttributesImpl
 	Func isSpecified_2 P1,P2
 		return java_do("call",[nHandle,"isSpecified",P1,P2])
 
+	Func setDeclared_1 P1
+		java_do("call",[nHandle,"setDeclared",P1])
+		return self
+
 	Func setDeclared P1,P2
 		java_do("call",[nHandle,"setDeclared",P1,P2])
+		return self
+
+	Func setSpecified_1 P1
+		java_do("call",[nHandle,"setSpecified",P1])
 		return self
 
 	Func setSpecified P1,P2
@@ -180,16 +188,32 @@ Class DeclHandler from JavaObject
 	Func init
 		return self
 
+	Func attributeDecl_1 P1
+		java_do("call",[nHandle,"attributeDecl",P1])
+		return self
+
 	Func attributeDecl P1,P2,P3,P4,P5
 		java_do("call",[nHandle,"attributeDecl",P1,P2,P3,P4,P5])
+		return self
+
+	Func elementDecl_1 P1
+		java_do("call",[nHandle,"elementDecl",P1])
 		return self
 
 	Func elementDecl P1,P2
 		java_do("call",[nHandle,"elementDecl",P1,P2])
 		return self
 
+	Func externalEntityDecl_1 P1
+		java_do("call",[nHandle,"externalEntityDecl",P1])
+		return self
+
 	Func externalEntityDecl P1,P2,P3
 		java_do("call",[nHandle,"externalEntityDecl",P1,P2,P3])
+		return self
+
+	Func internalEntityDecl_1 P1
+		java_do("call",[nHandle,"internalEntityDecl",P1])
 		return self
 
 	Func internalEntityDecl P1,P2
@@ -217,12 +241,24 @@ Class DefaultHandler2 from DefaultHandler
 	Func init
 		return self
 
+	Func attributeDecl_1 P1
+		java_do("call",[nHandle,"attributeDecl",P1])
+		return self
+
 	Func attributeDecl P1,P2,P3,P4,P5
 		java_do("call",[nHandle,"attributeDecl",P1,P2,P3,P4,P5])
 		return self
 
+	Func comment_1 P1
+		java_do("call",[nHandle,"comment",P1])
+		return self
+
 	Func comment P1,P2,P3
 		java_do("call",[nHandle,"comment",P1,P2,P3])
+		return self
+
+	Func elementDecl_1 P1
+		java_do("call",[nHandle,"elementDecl",P1])
 		return self
 
 	Func elementDecl P1,P2
@@ -241,12 +277,23 @@ Class DefaultHandler2 from DefaultHandler
 		java_do("call",[nHandle,"endEntity",P1])
 		return self
 
+	Func externalEntityDecl_1 P1
+		java_do("call",[nHandle,"externalEntityDecl",P1])
+		return self
+
 	Func externalEntityDecl P1,P2,P3
 		java_do("call",[nHandle,"externalEntityDecl",P1,P2,P3])
 		return self
 
+	Func getExternalSubset_1 P1
+		return jFinish(java_do("call",[nHandle,"getExternalSubset",P1]))
+
 	Func getExternalSubset P1,P2
 		return jFinish(java_do("call",[nHandle,"getExternalSubset",P1,P2]))
+
+	Func internalEntityDecl_1 P1
+		java_do("call",[nHandle,"internalEntityDecl",P1])
+		return self
 
 	Func internalEntityDecl P1,P2
 		java_do("call",[nHandle,"internalEntityDecl",P1,P2])
@@ -260,6 +307,10 @@ Class DefaultHandler2 from DefaultHandler
 
 	Func startCDATA
 		java_do("call",[nHandle,"startCDATA"])
+		return self
+
+	Func startDTD_1 P1
+		java_do("call",[nHandle,"startDTD",P1])
 		return self
 
 	Func startDTD P1,P2,P3
@@ -291,8 +342,14 @@ Class EntityResolver2 from JavaObject
 	Func init
 		return self
 
+	Func getExternalSubset_1 P1
+		return jFinish(java_do("call",[nHandle,"getExternalSubset",P1]))
+
 	Func getExternalSubset P1,P2
 		return jFinish(java_do("call",[nHandle,"getExternalSubset",P1,P2]))
+
+	Func resolveEntity_1 P1
+		return jFinish(java_do("call",[nHandle,"resolveEntity",P1]))
 
 	Func resolveEntity P1,P2
 		return jFinish(java_do("call",[nHandle,"resolveEntity",P1,P2]))
@@ -324,6 +381,10 @@ Class LexicalHandler from JavaObject
 	Func init
 		return self
 
+	Func comment_1 P1
+		java_do("call",[nHandle,"comment",P1])
+		return self
+
 	Func comment P1,P2,P3
 		java_do("call",[nHandle,"comment",P1,P2,P3])
 		return self
@@ -342,6 +403,10 @@ Class LexicalHandler from JavaObject
 
 	Func startCDATA
 		java_do("call",[nHandle,"startCDATA"])
+		return self
+
+	Func startDTD_1 P1
+		java_do("call",[nHandle,"startDTD",P1])
 		return self
 
 	Func startDTD P1,P2,P3

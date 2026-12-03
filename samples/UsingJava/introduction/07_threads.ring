@@ -19,13 +19,13 @@ next
 for oThread in aThreads
 	jJoin(oThread)
 next
-? "counter = " + oCounter.get_()            # 3
+? "counter = " + oCounter.@get()            # 3
 
 # an executor with a pool of threads
 oPool = (new Executors).newFixedThreadPool(2)
 oFuture = oPool.submit(jCallback("compute"))
 jWaitUntil("futureDone",5000)
-? "future = " + oFuture.get_()
+? "future = " + oFuture.@get()
 oPool.shutdown()
 
 func work aArgs

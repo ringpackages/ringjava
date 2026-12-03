@@ -256,8 +256,14 @@ Class ConstantDescs from Object
 	Func init
 		return self
 
+	Func ofCallsiteBootstrap_1 P1
+		return jFinish(java_do("scall",["java.lang.constant.ConstantDescs","ofCallsiteBootstrap",P1]))
+
 	Func ofCallsiteBootstrap P1,P2,P3,P4
 		return jFinish(java_do("scall",["java.lang.constant.ConstantDescs","ofCallsiteBootstrap",P1,P2,P3,P4]))
+
+	Func ofConstantBootstrap_1 P1
+		return jFinish(java_do("scall",["java.lang.constant.ConstantDescs","ofConstantBootstrap",P1]))
 
 	Func ofConstantBootstrap P1,P2,P3,P4
 		return jFinish(java_do("scall",["java.lang.constant.ConstantDescs","ofConstantBootstrap",P1,P2,P3,P4]))
@@ -521,9 +527,6 @@ Class DirectMethodHandleDescKind from Enum
 	Func valueOf P1
 		return jFinish(java_do("scall",["java.lang.constant.DirectMethodHandleDesc$Kind","valueOf",P1]))
 
-	Func valueOf_1 P1
-		return jFinish(java_do("scall",["java.lang.constant.DirectMethodHandleDesc$Kind","valueOf",P1]))
-
 	Func valueOf_2 P1,P2
 		return jFinish(java_do("scall",["java.lang.constant.DirectMethodHandleDesc$Kind","valueOf",P1,P2]))
 
@@ -602,6 +605,9 @@ Class DynamicCallSiteDesc from Object
 	Func invocationType
 		return jFinish(java_do("call",[nHandle,"invocationType"]))
 
+	Func of_1 P1
+		return jFinish(java_do("scall",["java.lang.constant.DynamicCallSiteDesc","of",P1]))
+
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.lang.constant.DynamicCallSiteDesc","of",P1,P2]))
 
@@ -619,6 +625,9 @@ Class DynamicCallSiteDesc from Object
 
 	Func withArgs P1
 		return jFinish(java_do("call",[nHandle,"withArgs",P1]))
+
+	Func withNameAndType_1 P1
+		return jFinish(java_do("call",[nHandle,"withNameAndType",P1]))
 
 	Func withNameAndType P1,P2
 		return jFinish(java_do("call",[nHandle,"withNameAndType",P1,P2]))
@@ -668,8 +677,14 @@ Class DynamicConstantDesc from Object
 	Func of_2 P1,P2
 		return jFinish(java_do("scall",["java.lang.constant.DynamicConstantDesc","of",P1,P2]))
 
+	Func ofCanonical_1 P1
+		return jFinish(java_do("scall",["java.lang.constant.DynamicConstantDesc","ofCanonical",P1]))
+
 	Func ofCanonical P1,P2,P3,P4
 		return jFinish(java_do("scall",["java.lang.constant.DynamicConstantDesc","ofCanonical",P1,P2,P3,P4]))
+
+	Func ofNamed_1 P1
+		return jFinish(java_do("scall",["java.lang.constant.DynamicConstantDesc","ofNamed",P1]))
 
 	Func ofNamed P1,P2,P3,P4
 		return jFinish(java_do("scall",["java.lang.constant.DynamicConstantDesc","ofNamed",P1,P2,P3,P4]))
@@ -707,14 +722,26 @@ Class MethodHandleDesc from JavaObject
 	Func invocationType
 		return jFinish(java_do("call",[nHandle,"invocationType"]))
 
+	Func of_1 P1
+		return jFinish(java_do("scall",["java.lang.constant.MethodHandleDesc","of",P1]))
+
 	Func of P1,P2,P3,P4
 		return jFinish(java_do("scall",["java.lang.constant.MethodHandleDesc","of",P1,P2,P3,P4]))
+
+	Func ofConstructor_1 P1
+		return jFinish(java_do("scall",["java.lang.constant.MethodHandleDesc","ofConstructor",P1]))
 
 	Func ofConstructor P1,P2
 		return jFinish(java_do("scall",["java.lang.constant.MethodHandleDesc","ofConstructor",P1,P2]))
 
+	Func ofField_1 P1
+		return jFinish(java_do("scall",["java.lang.constant.MethodHandleDesc","ofField",P1]))
+
 	Func ofField P1,P2,P3,P4
 		return jFinish(java_do("scall",["java.lang.constant.MethodHandleDesc","ofField",P1,P2,P3,P4]))
+
+	Func ofMethod_1 P1
+		return jFinish(java_do("scall",["java.lang.constant.MethodHandleDesc","ofMethod",P1]))
 
 	Func ofMethod P1,P2,P3,P4
 		return jFinish(java_do("scall",["java.lang.constant.MethodHandleDesc","ofMethod",P1,P2,P3,P4]))
@@ -743,6 +770,9 @@ Class MethodTypeDesc from JavaObject
 	Func init
 		return self
 
+	Func changeParameterType_1 P1
+		return jFinish(java_do("call",[nHandle,"changeParameterType",P1]))
+
 	Func changeParameterType P1,P2
 		return jFinish(java_do("call",[nHandle,"changeParameterType",P1,P2]))
 
@@ -755,11 +785,17 @@ Class MethodTypeDesc from JavaObject
 	Func displayDescriptor
 		return jFinish(java_do("call",[nHandle,"displayDescriptor"]))
 
+	Func dropParameterTypes_1 P1
+		return jFinish(java_do("call",[nHandle,"dropParameterTypes",P1]))
+
 	Func dropParameterTypes P1,P2
 		return jFinish(java_do("call",[nHandle,"dropParameterTypes",P1,P2]))
 
 	Func equals P1
 		return java_do("call",[nHandle,"equals",P1])
+
+	Func insertParameterTypes_1 P1
+		return jFinish(java_do("call",[nHandle,"insertParameterTypes",P1]))
 
 	Func insertParameterTypes P1,P2
 		return jFinish(java_do("call",[nHandle,"insertParameterTypes",P1,P2]))

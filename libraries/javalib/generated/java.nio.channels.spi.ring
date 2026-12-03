@@ -138,6 +138,9 @@ Class AsynchronousChannelProvider from Object
 	Func init
 		return self
 
+	Func openAsynchronousChannelGroup_1 P1
+		return jFinish(java_do("call",[nHandle,"openAsynchronousChannelGroup",P1]))
+
 	Func openAsynchronousChannelGroup P1,P2
 		return jFinish(java_do("call",[nHandle,"openAsynchronousChannelGroup",P1,P2]))
 

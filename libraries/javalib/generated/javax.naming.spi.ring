@@ -70,6 +70,9 @@ Class DirObjectFactory from JavaObject
 	Func init
 		return self
 
+	Func getObjectInstance_1 P1
+		return jFinish(java_do("call",[nHandle,"getObjectInstance",P1]))
+
 	Func getObjectInstance P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getObjectInstance",P1,P2,P3,P4]))
 
@@ -99,6 +102,9 @@ Class DirStateFactory from JavaObject
 
 	Func init
 		return self
+
+	Func getStateToBind_1 P1
+		return jFinish(java_do("call",[nHandle,"getStateToBind",P1]))
 
 	Func getStateToBind P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getStateToBind",P1,P2,P3,P4]))
@@ -165,11 +171,20 @@ Class NamingManager from Object
 	Func getInitialContext P1
 		return jFinish(java_do("scall",["javax.naming.spi.NamingManager","getInitialContext",P1]))
 
+	Func getObjectInstance_1 P1
+		return jFinish(java_do("scall",["javax.naming.spi.NamingManager","getObjectInstance",P1]))
+
 	Func getObjectInstance P1,P2,P3,P4
 		return jFinish(java_do("scall",["javax.naming.spi.NamingManager","getObjectInstance",P1,P2,P3,P4]))
 
+	Func getStateToBind_1 P1
+		return jFinish(java_do("scall",["javax.naming.spi.NamingManager","getStateToBind",P1]))
+
 	Func getStateToBind P1,P2,P3,P4
 		return jFinish(java_do("scall",["javax.naming.spi.NamingManager","getStateToBind",P1,P2,P3,P4]))
+
+	Func getURLContext_1 P1
+		return jFinish(java_do("scall",["javax.naming.spi.NamingManager","getURLContext",P1]))
 
 	Func getURLContext P1,P2
 		return jFinish(java_do("scall",["javax.naming.spi.NamingManager","getURLContext",P1,P2]))
@@ -293,6 +308,9 @@ Class ObjectFactory from JavaObject
 	Func init
 		return self
 
+	Func getObjectInstance_1 P1
+		return jFinish(java_do("call",[nHandle,"getObjectInstance",P1]))
+
 	Func getObjectInstance P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getObjectInstance",P1,P2,P3,P4]))
 
@@ -316,6 +334,9 @@ Class ObjectFactoryBuilder from JavaObject
 
 	Func init
 		return self
+
+	Func createObjectFactory_1 P1
+		return jFinish(java_do("call",[nHandle,"createObjectFactory",P1]))
 
 	Func createObjectFactory P1,P2
 		return jFinish(java_do("call",[nHandle,"createObjectFactory",P1,P2]))
@@ -385,6 +406,9 @@ Class Resolver from JavaObject
 	Func init
 		return self
 
+	Func resolveToClass_1 P1
+		return jFinish(java_do("call",[nHandle,"resolveToClass",P1]))
+
 	Func resolveToClass P1,P2
 		return jFinish(java_do("call",[nHandle,"resolveToClass",P1,P2]))
 
@@ -408,6 +432,9 @@ Class StateFactory from JavaObject
 
 	Func init
 		return self
+
+	Func getStateToBind_1 P1
+		return jFinish(java_do("call",[nHandle,"getStateToBind",P1]))
 
 	Func getStateToBind P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getStateToBind",P1,P2,P3,P4]))

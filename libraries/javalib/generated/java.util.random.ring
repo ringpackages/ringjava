@@ -65,6 +65,9 @@ Class RandomGenerator from JavaObject
 	Func doubles_3 P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"doubles",P1,P2,P3]))
 
+	Func equiDoubles_1 P1
+		return jFinish(java_do("call",[nHandle,"equiDoubles",P1]))
+
 	Func equiDoubles P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"equiDoubles",P1,P2,P3,P4]))
 
@@ -137,6 +140,9 @@ Class RandomGenerator from JavaObject
 
 	Func nextFloat_2 P1,P2
 		return java_do("call",[nHandle,"nextFloat",P1,P2])
+
+	Func nextGaussian_1 P1
+		return java_do("call",[nHandle,"nextGaussian",P1])
 
 	Func nextGaussian
 		return java_do("call",[nHandle,"nextGaussian"])
@@ -224,6 +230,9 @@ Class RandomGeneratorArbitrarilyJumpableGenerator from JavaObject
 
 	Func doubles_3 P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"doubles",P1,P2,P3]))
+
+	Func equiDoubles_1 P1
+		return jFinish(java_do("call",[nHandle,"equiDoubles",P1]))
 
 	Func equiDoubles P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"equiDoubles",P1,P2,P3,P4]))
@@ -342,6 +351,9 @@ Class RandomGeneratorArbitrarilyJumpableGenerator from JavaObject
 	Func nextFloat_2 P1,P2
 		return java_do("call",[nHandle,"nextFloat",P1,P2])
 
+	Func nextGaussian_1 P1
+		return java_do("call",[nHandle,"nextGaussian",P1])
+
 	Func nextGaussian
 		return java_do("call",[nHandle,"nextGaussian"])
 
@@ -431,6 +443,9 @@ Class RandomGeneratorLeapableGenerator from JavaObject
 
 	Func doubles_3 P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"doubles",P1,P2,P3]))
+
+	Func equiDoubles_1 P1
+		return jFinish(java_do("call",[nHandle,"equiDoubles",P1]))
 
 	Func equiDoubles P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"equiDoubles",P1,P2,P3,P4]))
@@ -534,6 +549,9 @@ Class RandomGeneratorLeapableGenerator from JavaObject
 	Func nextFloat_2 P1,P2
 		return java_do("call",[nHandle,"nextFloat",P1,P2])
 
+	Func nextGaussian_1 P1
+		return java_do("call",[nHandle,"nextGaussian",P1])
+
 	Func nextGaussian
 		return java_do("call",[nHandle,"nextGaussian"])
 
@@ -621,6 +639,9 @@ Class RandomGeneratorJumpableGenerator from JavaObject
 	Func doubles_3 P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"doubles",P1,P2,P3]))
 
+	Func equiDoubles_1 P1
+		return jFinish(java_do("call",[nHandle,"equiDoubles",P1]))
+
 	Func equiDoubles P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"equiDoubles",P1,P2,P3,P4]))
 
@@ -707,6 +728,9 @@ Class RandomGeneratorJumpableGenerator from JavaObject
 	Func nextFloat_2 P1,P2
 		return java_do("call",[nHandle,"nextFloat",P1,P2])
 
+	Func nextGaussian_1 P1
+		return java_do("call",[nHandle,"nextGaussian",P1])
+
 	Func nextGaussian
 		return java_do("call",[nHandle,"nextGaussian"])
 
@@ -788,6 +812,9 @@ Class RandomGeneratorSplittableGenerator from JavaObject
 	Func doubles_3 P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"doubles",P1,P2,P3]))
 
+	Func equiDoubles_1 P1
+		return jFinish(java_do("call",[nHandle,"equiDoubles",P1]))
+
 	Func equiDoubles P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"equiDoubles",P1,P2,P3,P4]))
 
@@ -857,6 +884,9 @@ Class RandomGeneratorSplittableGenerator from JavaObject
 
 	Func nextFloat_2 P1,P2
 		return java_do("call",[nHandle,"nextFloat",P1,P2])
+
+	Func nextGaussian_1 P1
+		return java_do("call",[nHandle,"nextGaussian",P1])
 
 	Func nextGaussian
 		return java_do("call",[nHandle,"nextGaussian"])
@@ -960,6 +990,9 @@ Class RandomGeneratorStreamableGenerator from JavaObject
 	Func doubles_3 P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"doubles",P1,P2,P3]))
 
+	Func equiDoubles_1 P1
+		return jFinish(java_do("call",[nHandle,"equiDoubles",P1]))
+
 	Func equiDoubles P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"equiDoubles",P1,P2,P3,P4]))
 
@@ -1029,6 +1062,9 @@ Class RandomGeneratorStreamableGenerator from JavaObject
 
 	Func nextFloat_2 P1,P2
 		return java_do("call",[nHandle,"nextFloat",P1,P2])
+
+	Func nextGaussian_1 P1
+		return java_do("call",[nHandle,"nextGaussian",P1])
 
 	Func nextGaussian
 		return java_do("call",[nHandle,"nextGaussian"])

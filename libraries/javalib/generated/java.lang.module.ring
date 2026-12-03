@@ -110,6 +110,9 @@ Class Configuration from Object
 	Func parents
 		return jFinish(java_do("call",[nHandle,"parents"]))
 
+	Func resolve_1 P1
+		return jFinish(java_do("scall",["java.lang.module.Configuration","resolve",P1]))
+
 	Func resolve P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"resolve",P1,P2,P3]))
 
@@ -118,6 +121,9 @@ Class Configuration from Object
 
 	Func resolve_4 P1,P2,P3,P4
 		return jFinish(java_do("scall",["java.lang.module.Configuration","resolve",P1,P2,P3,P4]))
+
+	Func resolveAndBind_1 P1
+		return jFinish(java_do("scall",["java.lang.module.Configuration","resolveAndBind",P1]))
 
 	Func resolveAndBind P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"resolveAndBind",P1,P2,P3]))
@@ -320,9 +326,6 @@ Class ModuleDescriptorModifier from Enum
 	Func valueOf P1
 		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor$Modifier","valueOf",P1]))
 
-	Func valueOf_1 P1
-		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor$Modifier","valueOf",P1]))
-
 	Func valueOf_2 P1,P2
 		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor$Modifier","valueOf",P1,P2]))
 
@@ -517,9 +520,6 @@ Class ModuleDescriptorOpensModifier from Enum
 	Func valueOf P1
 		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor$Opens$Modifier","valueOf",P1]))
 
-	Func valueOf_1 P1
-		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor$Opens$Modifier","valueOf",P1]))
-
 	Func valueOf_2 P1,P2
 		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor$Opens$Modifier","valueOf",P1,P2]))
 
@@ -595,9 +595,6 @@ Class ModuleDescriptorExportsModifier from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor$Exports$Modifier","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor$Exports$Modifier","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -677,9 +674,6 @@ Class ModuleDescriptorRequiresModifier from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor$Requires$Modifier","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor$Requires$Modifier","valueOf",P1]))
 
 	Func valueOf_2 P1,P2

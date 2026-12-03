@@ -294,9 +294,6 @@ Class CRLReason from Enum
 	Func valueOf P1
 		return jFinish(java_do("scall",["java.security.cert.CRLReason","valueOf",P1]))
 
-	Func valueOf_1 P1
-		return jFinish(java_do("scall",["java.security.cert.CRLReason","valueOf",P1]))
-
 	Func valueOf_2 P1,P2
 		return jFinish(java_do("scall",["java.security.cert.CRLReason","valueOf",P1,P2]))
 
@@ -548,7 +545,7 @@ Class CertPathChecker from JavaObject
 		java_do("call",[nHandle,"check",P1])
 		return self
 
-	Func init_ P1
+	Func @init P1
 		java_do("call",[nHandle,"init",P1])
 		return self
 
@@ -621,6 +618,9 @@ Class CertPathValidator from Object
 	Func getRevocationChecker
 		return jFinish(java_do("call",[nHandle,"getRevocationChecker"]))
 
+	Func validate_1 P1
+		return jFinish(java_do("call",[nHandle,"validate",P1]))
+
 	Func validate P1,P2
 		return jFinish(java_do("call",[nHandle,"validate",P1,P2]))
 
@@ -684,9 +684,6 @@ Class CertPathValidatorExceptionBasicReason from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.security.cert.CertPathValidatorException$BasicReason","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.security.cert.CertPathValidatorException$BasicReason","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -785,6 +782,9 @@ Class CertPathValidatorSpi from Object
 	Func engineGetRevocationChecker
 		return jFinish(java_do("call",[nHandle,"engineGetRevocationChecker"]))
 
+	Func engineValidate_1 P1
+		return jFinish(java_do("call",[nHandle,"engineValidate",P1]))
+
 	Func engineValidate P1,P2
 		return jFinish(java_do("call",[nHandle,"engineValidate",P1,P2]))
 
@@ -847,6 +847,9 @@ Class CertStore from Object
 
 	Func getDefaultType
 		return jFinish(java_do("scall",["java.security.cert.CertStore","getDefaultType"]))
+
+	Func getInstance_1 P1
+		return jFinish(java_do("scall",["java.security.cert.CertStore","getInstance",P1]))
 
 	Func getInstance P1,P2
 		return jFinish(java_do("scall",["java.security.cert.CertStore","getInstance",P1,P2]))
@@ -1567,7 +1570,7 @@ Class PKIXCertPathChecker from Object
 	Func getSupportedExtensions
 		return jFinish(java_do("call",[nHandle,"getSupportedExtensions"]))
 
-	Func init_ P1
+	Func @init P1
 		java_do("call",[nHandle,"init",P1])
 		return self
 
@@ -1604,9 +1607,6 @@ Class PKIXReason from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.security.cert.PKIXReason","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.security.cert.PKIXReason","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -1724,9 +1724,6 @@ Class PKIXRevocationCheckerOption from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.security.cert.PKIXRevocationChecker$Option","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.security.cert.PKIXRevocationChecker$Option","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -2118,8 +2115,16 @@ Class X509CertSelector from Object
 	Func init
 		return self
 
+	Func addPathToName_1 P1
+		java_do("call",[nHandle,"addPathToName",P1])
+		return self
+
 	Func addPathToName P1,P2
 		java_do("call",[nHandle,"addPathToName",P1,P2])
+		return self
+
+	Func addSubjectAlternativeName_1 P1
+		java_do("call",[nHandle,"addSubjectAlternativeName",P1])
 		return self
 
 	Func addSubjectAlternativeName P1,P2

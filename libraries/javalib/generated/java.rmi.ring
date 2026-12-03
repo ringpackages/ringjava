@@ -243,7 +243,7 @@ Class MarshalledObject from Object
 		jvReplace(java_do("new",["java.rmi.MarshalledObject",P1])[2])
 		return self
 
-	Func get_
+	Func @get
 		return jFinish(java_do("call",[nHandle,"get"]))
 
 # java.rmi.Naming (class)
@@ -267,6 +267,10 @@ Class Naming from Object
 	Func init
 		return self
 
+	Func bind_1 P1
+		java_do("scall",["java.rmi.Naming","bind",P1])
+		return 1
+
 	Func bind P1,P2
 		java_do("scall",["java.rmi.Naming","bind",P1,P2])
 		return 1
@@ -276,6 +280,10 @@ Class Naming from Object
 
 	Func lookup P1
 		return jFinish(java_do("scall",["java.rmi.Naming","lookup",P1]))
+
+	Func rebind_1 P1
+		java_do("scall",["java.rmi.Naming","rebind",P1])
+		return 1
 
 	Func rebind P1,P2
 		java_do("scall",["java.rmi.Naming","rebind",P1,P2])

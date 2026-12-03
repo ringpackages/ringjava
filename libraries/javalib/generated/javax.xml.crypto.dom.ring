@@ -34,7 +34,7 @@ Class DOMCryptoContext from Object
 	Func init
 		return self
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func getBaseURI
@@ -49,6 +49,9 @@ Class DOMCryptoContext from Object
 	Func getKeySelector
 		return jFinish(java_do("call",[nHandle,"getKeySelector"]))
 
+	Func getNamespacePrefix_1 P1
+		return jFinish(java_do("call",[nHandle,"getNamespacePrefix",P1]))
+
 	Func getNamespacePrefix P1,P2
 		return jFinish(java_do("call",[nHandle,"getNamespacePrefix",P1,P2]))
 
@@ -61,8 +64,14 @@ Class DOMCryptoContext from Object
 	Func iterator
 		return jFinish(java_do("call",[nHandle,"iterator"]))
 
-	Func put_ P1,P2
+	Func @put_1 P1
+		return jFinish(java_do("call",[nHandle,"put",P1]))
+
+	Func @put P1,P2
 		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
+
+	Func putNamespacePrefix_1 P1
+		return jFinish(java_do("call",[nHandle,"putNamespacePrefix",P1]))
 
 	Func putNamespacePrefix P1,P2
 		return jFinish(java_do("call",[nHandle,"putNamespacePrefix",P1,P2]))
@@ -75,6 +84,10 @@ Class DOMCryptoContext from Object
 		java_do("call",[nHandle,"setDefaultNamespacePrefix",P1])
 		return self
 
+	Func setIdAttributeNS_1 P1
+		java_do("call",[nHandle,"setIdAttributeNS",P1])
+		return self
+
 	Func setIdAttributeNS P1,P2,P3
 		java_do("call",[nHandle,"setIdAttributeNS",P1,P2,P3])
 		return self
@@ -82,6 +95,9 @@ Class DOMCryptoContext from Object
 	Func setKeySelector P1
 		java_do("call",[nHandle,"setKeySelector",P1])
 		return self
+
+	Func setProperty_1 P1
+		return jFinish(java_do("call",[nHandle,"setProperty",P1]))
 
 	Func setProperty P1,P2
 		return jFinish(java_do("call",[nHandle,"setProperty",P1,P2]))

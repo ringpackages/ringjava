@@ -230,6 +230,9 @@ Class BasicAuthenticator from HttpserverAuthenticator
 	Func init
 		return self
 
+	Func checkCredentials_1 P1
+		return java_do("call",[nHandle,"checkCredentials",P1])
+
 	Func checkCredentials P1,P2
 		return java_do("call",[nHandle,"checkCredentials",P1,P2])
 
@@ -257,17 +260,30 @@ Class HttpserverFilter from Object
 	Func init
 		return self
 
+	Func adaptRequest_1 P1
+		return jFinish(java_do("scall",["com.sun.net.httpserver.Filter","adaptRequest",P1]))
+
 	Func adaptRequest P1,P2
 		return jFinish(java_do("scall",["com.sun.net.httpserver.Filter","adaptRequest",P1,P2]))
 
+	Func afterHandler_1 P1
+		return jFinish(java_do("scall",["com.sun.net.httpserver.Filter","afterHandler",P1]))
+
 	Func afterHandler P1,P2
 		return jFinish(java_do("scall",["com.sun.net.httpserver.Filter","afterHandler",P1,P2]))
+
+	Func beforeHandler_1 P1
+		return jFinish(java_do("scall",["com.sun.net.httpserver.Filter","beforeHandler",P1]))
 
 	Func beforeHandler P1,P2
 		return jFinish(java_do("scall",["com.sun.net.httpserver.Filter","beforeHandler",P1,P2]))
 
 	Func description
 		return jFinish(java_do("call",[nHandle,"description"]))
+
+	Func doFilter_1 P1
+		java_do("call",[nHandle,"doFilter",P1])
+		return self
 
 	Func doFilter P1,P2
 		java_do("call",[nHandle,"doFilter",P1,P2])
@@ -321,6 +337,10 @@ Class Headers from Object
 		jvReplace(java_do("new",["com.sun.net.httpserver.Headers",P1])[2])
 		return self
 
+	Func add_1 P1
+		java_do("call",[nHandle,"add",P1])
+		return self
+
 	Func add P1,P2
 		java_do("call",[nHandle,"add",P1,P2])
 		return self
@@ -329,11 +349,20 @@ Class Headers from Object
 		java_do("call",[nHandle,"clear"])
 		return self
 
+	Func compute_1 P1
+		return jFinish(java_do("call",[nHandle,"compute",P1]))
+
 	Func compute P1,P2
 		return jFinish(java_do("call",[nHandle,"compute",P1,P2]))
 
+	Func computeIfAbsent_1 P1
+		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1]))
+
 	Func computeIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1,P2]))
+
+	Func computeIfPresent_1 P1
+		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1]))
 
 	Func computeIfPresent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1,P2]))
@@ -347,15 +376,18 @@ Class Headers from Object
 	Func entrySet
 		return jFinish(java_do("call",[nHandle,"entrySet"]))
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func getFirst P1
 		return jFinish(java_do("call",[nHandle,"getFirst",P1]))
+
+	Func getOrDefault_1 P1
+		return jFinish(java_do("call",[nHandle,"getOrDefault",P1]))
 
 	Func getOrDefault P1,P2
 		return jFinish(java_do("call",[nHandle,"getOrDefault",P1,P2]))
@@ -366,18 +398,27 @@ Class Headers from Object
 	Func keySet
 		return jFinish(java_do("call",[nHandle,"keySet"]))
 
+	Func merge_1 P1
+		return jFinish(java_do("call",[nHandle,"merge",P1]))
+
 	Func merge P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"merge",P1,P2,P3]))
 
 	Func of P1
 		return jFinish(java_do("scall",["com.sun.net.httpserver.Headers","of",P1]))
 
-	Func put_ P1,P2
+	Func @put_1 P1
+		return jFinish(java_do("call",[nHandle,"put",P1]))
+
+	Func @put P1,P2
 		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
 
 	Func putAll P1
 		java_do("call",[nHandle,"putAll",P1])
 		return self
+
+	Func putIfAbsent_1 P1
+		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1]))
 
 	Func putIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1,P2]))
@@ -391,6 +432,9 @@ Class Headers from Object
 	Func remove_2 P1,P2
 		return java_do("call",[nHandle,"remove",P1,P2])
 
+	Func replace_1 P1
+		return java_do("call",[nHandle,"replace",P1])
+
 	Func replace P1,P2
 		return jFinish(java_do("call",[nHandle,"replace",P1,P2]))
 
@@ -402,6 +446,10 @@ Class Headers from Object
 
 	Func replaceAll P1
 		java_do("call",[nHandle,"replaceAll",P1])
+		return self
+
+	Func set_1 P1
+		java_do("call",[nHandle,"set",P1])
 		return self
 
 	Func set P1,P2
@@ -524,17 +572,32 @@ Class HttpExchange from Object
 	Func getResponseHeaders
 		return jFinish(java_do("call",[nHandle,"getResponseHeaders"]))
 
+	Func sendResponseHeaders_1 P1
+		java_do("call",[nHandle,"sendResponseHeaders",P1])
+		return self
+
 	Func sendResponseHeaders P1,P2
 		java_do("call",[nHandle,"sendResponseHeaders",P1,P2])
+		return self
+
+	Func setAttribute_1 P1
+		java_do("call",[nHandle,"setAttribute",P1])
 		return self
 
 	Func setAttribute P1,P2
 		java_do("call",[nHandle,"setAttribute",P1,P2])
 		return self
 
+	Func setStreams_1 P1
+		java_do("call",[nHandle,"setStreams",P1])
+		return self
+
 	Func setStreams P1,P2
 		java_do("call",[nHandle,"setStreams",P1,P2])
 		return self
+
+	Func with_1 P1
+		return jFinish(java_do("call",[nHandle,"with",P1]))
 
 	Func with P1,P2
 		return jFinish(java_do("call",[nHandle,"with",P1,P2]))
@@ -585,8 +648,14 @@ Class HttpHandlers from Object
 	Func init
 		return self
 
+	Func handleOrElse_1 P1
+		return jFinish(java_do("scall",["com.sun.net.httpserver.HttpHandlers","handleOrElse",P1]))
+
 	Func handleOrElse P1,P2,P3
 		return jFinish(java_do("scall",["com.sun.net.httpserver.HttpHandlers","handleOrElse",P1,P2,P3]))
+
+	Func of_1 P1
+		return jFinish(java_do("scall",["com.sun.net.httpserver.HttpHandlers","of",P1]))
 
 	Func of P1,P2,P3
 		return jFinish(java_do("scall",["com.sun.net.httpserver.HttpHandlers","of",P1,P2,P3]))
@@ -646,9 +715,16 @@ Class HttpServer from Object
 	Func init
 		return self
 
+	Func bind_1 P1
+		java_do("call",[nHandle,"bind",P1])
+		return self
+
 	Func bind P1,P2
 		java_do("call",[nHandle,"bind",P1,P2])
 		return self
+
+	Func create_1 P1
+		return jFinish(java_do("scall",["com.sun.net.httpserver.HttpServer","create",P1]))
 
 	Func create
 		return jFinish(java_do("scall",["com.sun.net.httpserver.HttpServer","create"]))
@@ -863,6 +939,9 @@ Class Request from JavaObject
 	Func getRequestURI
 		return jFinish(java_do("call",[nHandle,"getRequestURI"]))
 
+	Func with_1 P1
+		return jFinish(java_do("call",[nHandle,"with",P1]))
+
 	Func with P1,P2
 		return jFinish(java_do("call",[nHandle,"with",P1,P2]))
 
@@ -890,8 +969,14 @@ Class SimpleFileServer from Object
 	Func createFileHandler P1
 		return jFinish(java_do("scall",["com.sun.net.httpserver.SimpleFileServer","createFileHandler",P1]))
 
+	Func createFileServer_1 P1
+		return jFinish(java_do("scall",["com.sun.net.httpserver.SimpleFileServer","createFileServer",P1]))
+
 	Func createFileServer P1,P2,P3
 		return jFinish(java_do("scall",["com.sun.net.httpserver.SimpleFileServer","createFileServer",P1,P2,P3]))
+
+	Func createOutputFilter_1 P1
+		return jFinish(java_do("scall",["com.sun.net.httpserver.SimpleFileServer","createOutputFilter",P1]))
 
 	Func createOutputFilter P1,P2
 		return jFinish(java_do("scall",["com.sun.net.httpserver.SimpleFileServer","createOutputFilter",P1,P2]))
@@ -921,9 +1006,6 @@ Class SimpleFileServerOutputLevel from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["com.sun.net.httpserver.SimpleFileServer$OutputLevel","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["com.sun.net.httpserver.SimpleFileServer$OutputLevel","valueOf",P1]))
 
 	Func valueOf_2 P1,P2

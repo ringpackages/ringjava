@@ -66,6 +66,9 @@ Class AbstractBorder from Object
 	Func init
 		return self
 
+	Func getBaseline_1 P1
+		return java_do("call",[nHandle,"getBaseline",P1])
+
 	Func getBaseline P1,P2,P3
 		return java_do("call",[nHandle,"getBaseline",P1,P2,P3])
 
@@ -81,6 +84,9 @@ Class AbstractBorder from Object
 	Func getBorderInsets_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"getBorderInsets",P1,P2]))
 
+	Func getInteriorRectangle_1 P1
+		return jFinish(java_do("scall",["javax.swing.border.AbstractBorder","getInteriorRectangle",P1]))
+
 	Func getInteriorRectangle P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"getInteriorRectangle",P1,P2,P3,P4,P5]))
 
@@ -92,6 +98,10 @@ Class AbstractBorder from Object
 
 	Func isBorderOpaque
 		return java_do("call",[nHandle,"isBorderOpaque"])
+
+	Func paintBorder_1 P1
+		java_do("call",[nHandle,"paintBorder",P1])
+		return self
 
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
@@ -192,6 +202,10 @@ Class Border from JavaObject
 
 	Func isBorderOpaque
 		return java_do("call",[nHandle,"isBorderOpaque"])
+
+	Func paintBorder_1 P1
+		java_do("call",[nHandle,"paintBorder",P1])
+		return self
 
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])

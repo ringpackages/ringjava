@@ -204,6 +204,10 @@ Class IIOParam from Object
 		java_do("call",[nHandle,"setSourceRegion",P1])
 		return self
 
+	Func setSourceSubsampling_1 P1
+		java_do("call",[nHandle,"setSourceSubsampling",P1])
+		return self
+
 	Func setSourceSubsampling P1,P2,P3,P4
 		java_do("call",[nHandle,"setSourceSubsampling",P1,P2,P3,P4])
 		return self
@@ -277,11 +281,17 @@ Class ImageIO from Object
 	Func getImageReadersBySuffix P1
 		return jFinish(java_do("scall",["javax.imageio.ImageIO","getImageReadersBySuffix",P1]))
 
+	Func getImageTranscoders_1 P1
+		return jFinish(java_do("scall",["javax.imageio.ImageIO","getImageTranscoders",P1]))
+
 	Func getImageTranscoders P1,P2
 		return jFinish(java_do("scall",["javax.imageio.ImageIO","getImageTranscoders",P1,P2]))
 
 	Func getImageWriter P1
 		return jFinish(java_do("scall",["javax.imageio.ImageIO","getImageWriter",P1]))
+
+	Func getImageWriters_1 P1
+		return jFinish(java_do("scall",["javax.imageio.ImageIO","getImageWriters",P1]))
 
 	Func getImageWriters P1,P2
 		return jFinish(java_do("scall",["javax.imageio.ImageIO","getImageWriters",P1,P2]))
@@ -330,6 +340,9 @@ Class ImageIO from Object
 	Func setUseCache P1
 		java_do("scall",["javax.imageio.ImageIO","setUseCache",P1])
 		return 1
+
+	Func write_1 P1
+		return java_do("scall",["javax.imageio.ImageIO","write",P1])
 
 	Func write P1,P2,P3
 		return java_do("scall",["javax.imageio.ImageIO","write",P1,P2,P3])
@@ -382,6 +395,10 @@ Class ImageReadParam from IIOParam
 
 	Func setDestinationBands P1
 		java_do("call",[nHandle,"setDestinationBands",P1])
+		return self
+
+	Func setSourceProgressivePasses_1 P1
+		java_do("call",[nHandle,"setSourceProgressivePasses",P1])
 		return self
 
 	Func setSourceProgressivePasses P1,P2
@@ -484,6 +501,9 @@ Class ImageReader from Object
 	Func getRawImageType P1
 		return jFinish(java_do("call",[nHandle,"getRawImageType",P1]))
 
+	Func getStreamMetadata_1 P1
+		return jFinish(java_do("call",[nHandle,"getStreamMetadata",P1]))
+
 	Func getStreamMetadata
 		return jFinish(java_do("call",[nHandle,"getStreamMetadata"]))
 
@@ -493,8 +513,14 @@ Class ImageReader from Object
 	Func getStreamMetadata_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"getStreamMetadata",P1,P2]))
 
+	Func getThumbnailHeight_1 P1
+		return java_do("call",[nHandle,"getThumbnailHeight",P1])
+
 	Func getThumbnailHeight P1,P2
 		return java_do("call",[nHandle,"getThumbnailHeight",P1,P2])
+
+	Func getThumbnailWidth_1 P1
+		return java_do("call",[nHandle,"getThumbnailWidth",P1])
 
 	Func getThumbnailWidth P1,P2
 		return java_do("call",[nHandle,"getThumbnailWidth",P1,P2])
@@ -547,20 +573,35 @@ Class ImageReader from Object
 	Func readAll_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"readAll",P1,P2]))
 
+	Func readAsRenderedImage_1 P1
+		return jFinish(java_do("call",[nHandle,"readAsRenderedImage",P1]))
+
 	Func readAsRenderedImage P1,P2
 		return jFinish(java_do("call",[nHandle,"readAsRenderedImage",P1,P2]))
 
 	Func readerSupportsThumbnails
 		return java_do("call",[nHandle,"readerSupportsThumbnails"])
 
+	Func readRaster_1 P1
+		return jFinish(java_do("call",[nHandle,"readRaster",P1]))
+
 	Func readRaster P1,P2
 		return jFinish(java_do("call",[nHandle,"readRaster",P1,P2]))
+
+	Func readThumbnail_1 P1
+		return jFinish(java_do("call",[nHandle,"readThumbnail",P1]))
 
 	Func readThumbnail P1,P2
 		return jFinish(java_do("call",[nHandle,"readThumbnail",P1,P2]))
 
+	Func readTile_1 P1
+		return jFinish(java_do("call",[nHandle,"readTile",P1]))
+
 	Func readTile P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"readTile",P1,P2,P3]))
+
+	Func readTileRaster_1 P1
+		return jFinish(java_do("call",[nHandle,"readTileRaster",P1]))
 
 	Func readTileRaster P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"readTileRaster",P1,P2,P3]))
@@ -634,8 +675,14 @@ Class ImageTranscoder from JavaObject
 	Func init
 		return self
 
+	Func convertImageMetadata_1 P1
+		return jFinish(java_do("call",[nHandle,"convertImageMetadata",P1]))
+
 	Func convertImageMetadata P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"convertImageMetadata",P1,P2,P3]))
+
+	Func convertStreamMetadata_1 P1
+		return jFinish(java_do("call",[nHandle,"convertStreamMetadata",P1]))
 
 	Func convertStreamMetadata P1,P2
 		return jFinish(java_do("call",[nHandle,"convertStreamMetadata",P1,P2]))
@@ -662,8 +709,14 @@ Class ImageTypeSpecifier from Object
 		jvReplace(java_do("new",["javax.imageio.ImageTypeSpecifier",P1])[2])
 		return self
 
+	Func createBanded_1 P1
+		return jFinish(java_do("scall",["javax.imageio.ImageTypeSpecifier","createBanded",P1]))
+
 	Func createBanded P1,P2,P3,P4,P5,P6
 		return jFinish(java_do("scall",["javax.imageio.ImageTypeSpecifier","createBanded",P1,P2,P3,P4,P5,P6]))
+
+	Func createBufferedImage_1 P1
+		return jFinish(java_do("call",[nHandle,"createBufferedImage",P1]))
 
 	Func createBufferedImage P1,P2
 		return jFinish(java_do("call",[nHandle,"createBufferedImage",P1,P2]))
@@ -674,6 +727,9 @@ Class ImageTypeSpecifier from Object
 	Func createFromRenderedImage P1
 		return jFinish(java_do("scall",["javax.imageio.ImageTypeSpecifier","createFromRenderedImage",P1]))
 
+	Func createGrayscale_1 P1
+		return jFinish(java_do("scall",["javax.imageio.ImageTypeSpecifier","createGrayscale",P1]))
+
 	Func createGrayscale P1,P2,P3
 		return jFinish(java_do("scall",["javax.imageio.ImageTypeSpecifier","createGrayscale",P1,P2,P3]))
 
@@ -683,11 +739,20 @@ Class ImageTypeSpecifier from Object
 	Func createGrayscale_4 P1,P2,P3,P4
 		return jFinish(java_do("scall",["javax.imageio.ImageTypeSpecifier","createGrayscale",P1,P2,P3,P4]))
 
+	Func createIndexed_1 P1
+		return jFinish(java_do("scall",["javax.imageio.ImageTypeSpecifier","createIndexed",P1]))
+
 	Func createIndexed P1,P2,P3,P4,P5,P6
 		return jFinish(java_do("scall",["javax.imageio.ImageTypeSpecifier","createIndexed",P1,P2,P3,P4,P5,P6]))
 
+	Func createInterleaved_1 P1
+		return jFinish(java_do("scall",["javax.imageio.ImageTypeSpecifier","createInterleaved",P1]))
+
 	Func createInterleaved P1,P2,P3,P4,P5
 		return jFinish(java_do("scall",["javax.imageio.ImageTypeSpecifier","createInterleaved",P1,P2,P3,P4,P5]))
+
+	Func createPacked_1 P1
+		return jFinish(java_do("scall",["javax.imageio.ImageTypeSpecifier","createPacked",P1]))
 
 	Func createPacked P1,P2,P3,P4,P5,P6,P7
 		return jFinish(java_do("scall",["javax.imageio.ImageTypeSpecifier","createPacked",P1,P2,P3,P4,P5,P6,P7]))
@@ -706,6 +771,9 @@ Class ImageTypeSpecifier from Object
 
 	Func getNumComponents
 		return java_do("call",[nHandle,"getNumComponents"])
+
+	Func getSampleModel_1 P1
+		return jFinish(java_do("call",[nHandle,"getSampleModel",P1]))
 
 	Func getSampleModel
 		return jFinish(java_do("call",[nHandle,"getSampleModel"]))
@@ -821,6 +889,10 @@ Class ImageWriteParam from IIOParam
 		java_do("call",[nHandle,"setProgressiveMode",P1])
 		return self
 
+	Func setTiling_1 P1
+		java_do("call",[nHandle,"setTiling",P1])
+		return self
+
 	Func setTiling P1,P2,P3,P4
 		java_do("call",[nHandle,"setTiling",P1,P2,P3,P4])
 		return self
@@ -909,8 +981,14 @@ Class ImageWriter from Object
 	Func canWriteSequence
 		return java_do("call",[nHandle,"canWriteSequence"])
 
+	Func convertImageMetadata_1 P1
+		return jFinish(java_do("call",[nHandle,"convertImageMetadata",P1]))
+
 	Func convertImageMetadata P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"convertImageMetadata",P1,P2,P3]))
+
+	Func convertStreamMetadata_1 P1
+		return jFinish(java_do("call",[nHandle,"convertStreamMetadata",P1]))
 
 	Func convertStreamMetadata P1,P2
 		return jFinish(java_do("call",[nHandle,"convertStreamMetadata",P1,P2]))
@@ -938,6 +1016,9 @@ Class ImageWriter from Object
 	Func getAvailableLocales
 		return jFinish(java_do("call",[nHandle,"getAvailableLocales"]))
 
+	Func getDefaultImageMetadata_1 P1
+		return jFinish(java_do("call",[nHandle,"getDefaultImageMetadata",P1]))
+
 	Func getDefaultImageMetadata P1,P2
 		return jFinish(java_do("call",[nHandle,"getDefaultImageMetadata",P1,P2]))
 
@@ -950,6 +1031,9 @@ Class ImageWriter from Object
 	Func getLocale
 		return jFinish(java_do("call",[nHandle,"getLocale"]))
 
+	Func getNumThumbnailsSupported_1 P1
+		return java_do("call",[nHandle,"getNumThumbnailsSupported",P1])
+
 	Func getNumThumbnailsSupported P1,P2,P3,P4
 		return java_do("call",[nHandle,"getNumThumbnailsSupported",P1,P2,P3,P4])
 
@@ -959,15 +1043,30 @@ Class ImageWriter from Object
 	Func getOutput
 		return jFinish(java_do("call",[nHandle,"getOutput"]))
 
+	Func getPreferredThumbnailSizes_1 P1
+		return jFinish(java_do("call",[nHandle,"getPreferredThumbnailSizes",P1]))
+
 	Func getPreferredThumbnailSizes P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getPreferredThumbnailSizes",P1,P2,P3,P4]))
+
+	Func prepareInsertEmpty_1 P1
+		java_do("call",[nHandle,"prepareInsertEmpty",P1])
+		return self
 
 	Func prepareInsertEmpty P1,P2,P3,P4,P5,P6,P7
 		java_do("call",[nHandle,"prepareInsertEmpty",P1,P2,P3,P4,P5,P6,P7])
 		return self
 
+	Func prepareReplacePixels_1 P1
+		java_do("call",[nHandle,"prepareReplacePixels",P1])
+		return self
+
 	Func prepareReplacePixels P1,P2
 		java_do("call",[nHandle,"prepareReplacePixels",P1,P2])
+		return self
+
+	Func prepareWriteEmpty_1 P1
+		java_do("call",[nHandle,"prepareWriteEmpty",P1])
 		return self
 
 	Func prepareWriteEmpty P1,P2,P3,P4,P5,P6,P7
@@ -998,8 +1097,16 @@ Class ImageWriter from Object
 		java_do("call",[nHandle,"removeImage",P1])
 		return self
 
+	Func replaceImageMetadata_1 P1
+		java_do("call",[nHandle,"replaceImageMetadata",P1])
+		return self
+
 	Func replaceImageMetadata P1,P2
 		java_do("call",[nHandle,"replaceImageMetadata",P1,P2])
+		return self
+
+	Func replacePixels_1 P1
+		java_do("call",[nHandle,"replacePixels",P1])
 		return self
 
 	Func replacePixels P1,P2
@@ -1034,8 +1141,16 @@ Class ImageWriter from Object
 		java_do("call",[nHandle,"write",P1,P2,P3])
 		return self
 
+	Func writeInsert_1 P1
+		java_do("call",[nHandle,"writeInsert",P1])
+		return self
+
 	Func writeInsert P1,P2,P3
 		java_do("call",[nHandle,"writeInsert",P1,P2,P3])
+		return self
+
+	Func writeToSequence_1 P1
+		java_do("call",[nHandle,"writeToSequence",P1])
 		return self
 
 	Func writeToSequence P1,P2

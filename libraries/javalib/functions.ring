@@ -213,10 +213,10 @@ func jFolderOf  j_cPath
 	next
 	return ""
 
-# Ring keywords as names: get -> get_
+# Names that Ring does not accept after a dot: get -> @get
 func jvName  j_cName
 	if find(aJavaKeywords,lower(j_cName)) > 0
-		return j_cName + "_"
+		return "@" + j_cName
 	ok
 	return j_cName
 
@@ -233,6 +233,10 @@ func jStatic  j_cClass, j_cMethod, j_aArgs
 # Call a method of an object: jCall(oObject,"add",["x"])
 func jCall  j_oObject, j_cMethod, j_aArgs
 	return jFinish(java_do("call",jvJoin([j_oObject.nHandle,j_cMethod],j_aArgs)))
+
+# The names of the parameters of every version of a method: jParamNames("java.util.ArrayList","add")
+func jParamNames  j_cClass, j_cMethod
+	return java_do("paramnames",[j_cClass,j_cMethod])
 
 # A static field: jGetStatic("java.lang.Math","PI")
 func jGetStatic  j_cClass, j_cField

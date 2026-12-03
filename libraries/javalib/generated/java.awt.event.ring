@@ -744,9 +744,6 @@ Class FocusEventCause from Enum
 	Func valueOf P1
 		return jFinish(java_do("scall",["java.awt.event.FocusEvent$Cause","valueOf",P1]))
 
-	Func valueOf_1 P1
-		return jFinish(java_do("scall",["java.awt.event.FocusEvent$Cause","valueOf",P1]))
-
 	Func valueOf_2 P1,P2
 		return jFinish(java_do("scall",["java.awt.event.FocusEvent$Cause","valueOf",P1,P2]))
 
@@ -2343,6 +2340,10 @@ Class EventMouseEvent from InputEvent
 
 	Func isPopupTrigger
 		return java_do("call",[nHandle,"isPopupTrigger"])
+
+	Func translatePoint_1 P1
+		java_do("call",[nHandle,"translatePoint",P1])
+		return self
 
 	Func translatePoint P1,P2
 		java_do("call",[nHandle,"translatePoint",P1,P2])

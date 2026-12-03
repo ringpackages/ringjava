@@ -117,6 +117,9 @@ Class ChronoField from Enum
 	Func init
 		return self
 
+	Func adjustInto_1 P1
+		return jFinish(java_do("call",[nHandle,"adjustInto",P1]))
+
 	Func adjustInto P1,P2
 		return jFinish(java_do("call",[nHandle,"adjustInto",P1,P2]))
 
@@ -153,13 +156,13 @@ Class ChronoField from Enum
 	Func rangeRefinedBy P1
 		return jFinish(java_do("call",[nHandle,"rangeRefinedBy",P1]))
 
+	Func resolve_1 P1
+		return jFinish(java_do("call",[nHandle,"resolve",P1]))
+
 	Func resolve P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"resolve",P1,P2,P3]))
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.time.temporal.ChronoField","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.time.temporal.ChronoField","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -295,8 +298,14 @@ Class ChronoUnit from Enum
 	Func init
 		return self
 
+	Func addTo_1 P1
+		return jFinish(java_do("call",[nHandle,"addTo",P1]))
+
 	Func addTo P1,P2
 		return jFinish(java_do("call",[nHandle,"addTo",P1,P2]))
+
+	Func between_1 P1
+		return java_do("call",[nHandle,"between",P1])
 
 	Func between P1,P2
 		return java_do("call",[nHandle,"between",P1,P2])
@@ -317,9 +326,6 @@ Class ChronoUnit from Enum
 		return java_do("call",[nHandle,"isTimeBased"])
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.time.temporal.ChronoUnit","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.time.temporal.ChronoUnit","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -475,7 +481,7 @@ Class Temporal from JavaObject
 	Func init
 		return self
 
-	Func get_ P1
+	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
 
 	Func getLong P1
@@ -507,6 +513,9 @@ Class Temporal from JavaObject
 
 	Func range P1
 		return jFinish(java_do("call",[nHandle,"range",P1]))
+
+	Func until_1 P1
+		return java_do("call",[nHandle,"until",P1])
 
 	Func until P1,P2
 		return java_do("call",[nHandle,"until",P1,P2])
@@ -541,7 +550,7 @@ Class TemporalAccessor from JavaObject
 	Func init
 		return self
 
-	Func get_ P1
+	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
 
 	Func getLong P1
@@ -601,6 +610,9 @@ Class TemporalAdjusters from Object
 	Func init
 		return self
 
+	Func dayOfWeekInMonth_1 P1
+		return jFinish(java_do("scall",["java.time.temporal.TemporalAdjusters","dayOfWeekInMonth",P1]))
+
 	Func dayOfWeekInMonth P1,P2
 		return jFinish(java_do("scall",["java.time.temporal.TemporalAdjusters","dayOfWeekInMonth",P1,P2]))
 
@@ -628,7 +640,7 @@ Class TemporalAdjusters from Object
 	Func lastInMonth P1
 		return jFinish(java_do("scall",["java.time.temporal.TemporalAdjusters","lastInMonth",P1]))
 
-	Func next_ P1
+	Func @next P1
 		return jFinish(java_do("scall",["java.time.temporal.TemporalAdjusters","next",P1]))
 
 	Func nextOrSame P1
@@ -667,7 +679,7 @@ Class TemporalAmount from JavaObject
 	Func addTo P1
 		return jFinish(java_do("call",[nHandle,"addTo",P1]))
 
-	Func get_ P1
+	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
 
 	Func getUnits
@@ -696,6 +708,9 @@ Class TemporalField from JavaObject
 
 	Func init
 		return self
+
+	Func adjustInto_1 P1
+		return jFinish(java_do("call",[nHandle,"adjustInto",P1]))
 
 	Func adjustInto P1,P2
 		return jFinish(java_do("call",[nHandle,"adjustInto",P1,P2]))
@@ -726,6 +741,9 @@ Class TemporalField from JavaObject
 
 	Func rangeRefinedBy P1
 		return jFinish(java_do("call",[nHandle,"rangeRefinedBy",P1]))
+
+	Func resolve_1 P1
+		return jFinish(java_do("call",[nHandle,"resolve",P1]))
 
 	Func resolve P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"resolve",P1,P2,P3]))
@@ -820,8 +838,14 @@ Class TemporalUnit from JavaObject
 	Func init
 		return self
 
+	Func addTo_1 P1
+		return jFinish(java_do("call",[nHandle,"addTo",P1]))
+
 	Func addTo P1,P2
 		return jFinish(java_do("call",[nHandle,"addTo",P1,P2]))
+
+	Func between_1 P1
+		return java_do("call",[nHandle,"between",P1])
 
 	Func between P1,P2
 		return java_do("call",[nHandle,"between",P1,P2])
@@ -887,8 +911,14 @@ Class ValueRange from Object
 	Func init
 		return self
 
+	Func checkValidIntValue_1 P1
+		return java_do("call",[nHandle,"checkValidIntValue",P1])
+
 	Func checkValidIntValue P1,P2
 		return java_do("call",[nHandle,"checkValidIntValue",P1,P2])
+
+	Func checkValidValue_1 P1
+		return java_do("call",[nHandle,"checkValidValue",P1])
 
 	Func checkValidValue P1,P2
 		return java_do("call",[nHandle,"checkValidValue",P1,P2])
@@ -916,6 +946,9 @@ Class ValueRange from Object
 
 	Func isValidValue P1
 		return java_do("call",[nHandle,"isValidValue",P1])
+
+	Func of_1 P1
+		return jFinish(java_do("scall",["java.time.temporal.ValueRange","of",P1]))
 
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.time.temporal.ValueRange","of",P1,P2]))

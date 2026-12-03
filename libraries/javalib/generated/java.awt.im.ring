@@ -163,6 +163,9 @@ Class InputMethodRequests from JavaObject
 	Func cancelLatestCommittedText P1
 		return jFinish(java_do("call",[nHandle,"cancelLatestCommittedText",P1]))
 
+	Func getCommittedText_1 P1
+		return jFinish(java_do("call",[nHandle,"getCommittedText",P1]))
+
 	Func getCommittedText P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getCommittedText",P1,P2,P3]))
 
@@ -171,6 +174,9 @@ Class InputMethodRequests from JavaObject
 
 	Func getInsertPositionOffset
 		return java_do("call",[nHandle,"getInsertPositionOffset"])
+
+	Func getLocationOffset_1 P1
+		return jFinish(java_do("call",[nHandle,"getLocationOffset",P1]))
 
 	Func getLocationOffset P1,P2
 		return jFinish(java_do("call",[nHandle,"getLocationOffset",P1,P2]))

@@ -170,7 +170,7 @@ Class TextAnnotation from Object
 Class AttributedCharacterIterator from JavaObject
 
 	cJavaClass = "java.text.AttributedCharacterIterator"
-	DONE_
+	DONE
 
 	if classname(self) = "attributedcharacteriterator"
 		if nJavaWrapHandle != 0
@@ -236,7 +236,7 @@ Class AttributedCharacterIterator from JavaObject
 	Func last
 		return java_do("call",[nHandle,"last"])
 
-	Func next_
+	Func @next
 		return java_do("call",[nHandle,"next"])
 
 	Func previous
@@ -245,7 +245,7 @@ Class AttributedCharacterIterator from JavaObject
 	Func setIndex P1
 		return java_do("call",[nHandle,"setIndex",P1])
 
-	Func GetDONE_
+	Func GetDONE
 		return java_do("sget",["java.text.AttributedCharacterIterator","DONE"])
 
 # java.text.AttributedCharacterIterator$Attribute (class)
@@ -303,6 +303,10 @@ Class AttributedString from Object
 		jvReplace(java_do("new",["java.text.AttributedString",P1])[2])
 		return self
 
+	Func addAttribute_1 P1
+		java_do("call",[nHandle,"addAttribute",P1])
+		return self
+
 	Func addAttribute P1,P2
 		java_do("call",[nHandle,"addAttribute",P1,P2])
 		return self
@@ -313,6 +317,10 @@ Class AttributedString from Object
 
 	Func addAttribute_4 P1,P2,P3,P4
 		java_do("call",[nHandle,"addAttribute",P1,P2,P3,P4])
+		return self
+
+	Func addAttributes_1 P1
+		java_do("call",[nHandle,"addAttributes",P1])
 		return self
 
 	Func addAttributes P1,P2,P3
@@ -360,6 +368,9 @@ Class Bidi from Object
 	Func baseIsLeftToRight
 		return java_do("call",[nHandle,"baseIsLeftToRight"])
 
+	Func createLineBidi_1 P1
+		return jFinish(java_do("call",[nHandle,"createLineBidi",P1]))
+
 	Func createLineBidi P1,P2
 		return jFinish(java_do("call",[nHandle,"createLineBidi",P1,P2]))
 
@@ -393,9 +404,16 @@ Class Bidi from Object
 	Func isRightToLeft
 		return java_do("call",[nHandle,"isRightToLeft"])
 
+	Func reorderVisually_1 P1
+		java_do("scall",["java.text.Bidi","reorderVisually",P1])
+		return 1
+
 	Func reorderVisually P1,P2,P3,P4,P5
 		java_do("scall",["java.text.Bidi","reorderVisually",P1,P2,P3,P4,P5])
 		return 1
+
+	Func requiresBidi_1 P1
+		return java_do("scall",["java.text.Bidi","requiresBidi",P1])
 
 	Func requiresBidi P1,P2,P3
 		return java_do("scall",["java.text.Bidi","requiresBidi",P1,P2,P3])
@@ -416,7 +434,7 @@ Class Bidi from Object
 Class BreakIterator from Object
 
 	cJavaClass = "java.text.BreakIterator"
-	DONE_
+	DONE
 
 	if classname(self) = "breakiterator"
 		if nJavaWrapHandle != 0
@@ -494,13 +512,13 @@ Class BreakIterator from Object
 	Func last
 		return java_do("call",[nHandle,"last"])
 
-	Func next_
+	Func @next
 		return java_do("call",[nHandle,"next"])
 
-	Func next__0
+	Func @next_0
 		return java_do("call",[nHandle,"next"])
 
-	Func next__1 P1
+	Func @next_1 P1
 		return java_do("call",[nHandle,"next",P1])
 
 	Func preceding P1
@@ -513,14 +531,14 @@ Class BreakIterator from Object
 		java_do("call",[nHandle,"setText",P1])
 		return self
 
-	Func GetDONE_
+	Func GetDONE
 		return java_do("sget",["java.text.BreakIterator","DONE"])
 
 # java.text.CharacterIterator (interface)
 Class CharacterIterator from JavaObject
 
 	cJavaClass = "java.text.CharacterIterator"
-	DONE_
+	DONE
 
 	if classname(self) = "characteriterator"
 		if nJavaWrapHandle != 0
@@ -559,7 +577,7 @@ Class CharacterIterator from JavaObject
 	Func last
 		return java_do("call",[nHandle,"last"])
 
-	Func next_
+	Func @next
 		return java_do("call",[nHandle,"next"])
 
 	Func previous
@@ -568,7 +586,7 @@ Class CharacterIterator from JavaObject
 	Func setIndex P1
 		return java_do("call",[nHandle,"setIndex",P1])
 
-	Func GetDONE_
+	Func GetDONE
 		return java_do("sget",["java.text.CharacterIterator","DONE"])
 
 # java.text.Format (abstract)
@@ -641,6 +659,9 @@ Class NumberFormat from Format
 
 	Func getAvailableLocales
 		return jFinish(java_do("scall",["java.text.NumberFormat","getAvailableLocales"]))
+
+	Func getCompactNumberInstance_1 P1
+		return jFinish(java_do("scall",["java.text.NumberFormat","getCompactNumberInstance",P1]))
 
 	Func getCompactNumberInstance
 		return jFinish(java_do("scall",["java.text.NumberFormat","getCompactNumberInstance"]))
@@ -818,6 +839,10 @@ Class ChoiceFormat from NumberFormat
 	Func previousDouble P1
 		return java_do("scall",["java.text.ChoiceFormat","previousDouble",P1])
 
+	Func setChoices_1 P1
+		java_do("call",[nHandle,"setChoices",P1])
+		return self
+
 	Func setChoices P1,P2
 		java_do("call",[nHandle,"setChoices",P1,P2])
 		return self
@@ -853,7 +878,7 @@ Class CollationElementIterator from Object
 	Func getOffset
 		return java_do("call",[nHandle,"getOffset"])
 
-	Func next_
+	Func @next
 		return java_do("call",[nHandle,"next"])
 
 	Func previous
@@ -943,6 +968,9 @@ Class Collator from Object
 
 	Func clone
 		return jFinish(java_do("call",[nHandle,"clone"]))
+
+	Func compare_1 P1
+		return java_do("call",[nHandle,"compare",P1])
 
 	Func compare P1,P2
 		return java_do("call",[nHandle,"compare",P1,P2])
@@ -1121,6 +1149,9 @@ Class DateFormat from Format
 
 	Func getDateInstance_2 P1,P2
 		return jFinish(java_do("scall",["java.text.DateFormat","getDateInstance",P1,P2]))
+
+	Func getDateTimeInstance_1 P1
+		return jFinish(java_do("scall",["java.text.DateFormat","getDateTimeInstance",P1]))
 
 	Func getDateTimeInstance
 		return jFinish(java_do("scall",["java.text.DateFormat","getDateTimeInstance"]))
@@ -1805,7 +1836,7 @@ Class ListFormatType from Enum
 
 	cJavaClass = "java.text.ListFormat$Type"
 	STANDARD
-	OR_
+	@OR
 	UNIT
 
 	if classname(self) = "listformattype"
@@ -1827,9 +1858,6 @@ Class ListFormatType from Enum
 	Func valueOf P1
 		return jFinish(java_do("scall",["java.text.ListFormat$Type","valueOf",P1]))
 
-	Func valueOf_1 P1
-		return jFinish(java_do("scall",["java.text.ListFormat$Type","valueOf",P1]))
-
 	Func valueOf_2 P1,P2
 		return jFinish(java_do("scall",["java.text.ListFormat$Type","valueOf",P1,P2]))
 
@@ -1839,7 +1867,7 @@ Class ListFormatType from Enum
 	Func GetSTANDARD
 		return jFinish(java_do("sget",["java.text.ListFormat$Type","STANDARD"]))
 
-	Func GetOR_
+	Func Get@OR
 		return jFinish(java_do("sget",["java.text.ListFormat$Type","OR"]))
 
 	Func GetUNIT
@@ -1870,9 +1898,6 @@ Class ListFormatStyle from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.text.ListFormat$Style","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.text.ListFormat$Style","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -1937,8 +1962,16 @@ Class MessageFormat from Format
 	Func parse_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"parse",P1,P2]))
 
+	Func setFormat_1 P1
+		java_do("call",[nHandle,"setFormat",P1])
+		return self
+
 	Func setFormat P1,P2
 		java_do("call",[nHandle,"setFormat",P1,P2])
+		return self
+
+	Func setFormatByArgumentIndex_1 P1
+		java_do("call",[nHandle,"setFormatByArgumentIndex",P1])
 		return self
 
 	Func setFormatByArgumentIndex P1,P2
@@ -2006,8 +2039,14 @@ Class Normalizer from Object
 	Func init
 		return self
 
+	Func isNormalized_1 P1
+		return java_do("scall",["java.text.Normalizer","isNormalized",P1])
+
 	Func isNormalized P1,P2
 		return java_do("scall",["java.text.Normalizer","isNormalized",P1,P2])
+
+	Func normalize_1 P1
+		return jFinish(java_do("scall",["java.text.Normalizer","normalize",P1]))
 
 	Func normalize P1,P2
 		return jFinish(java_do("scall",["java.text.Normalizer","normalize",P1,P2]))
@@ -2038,9 +2077,6 @@ Class NormalizerForm from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.text.Normalizer$Form","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.text.Normalizer$Form","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -2085,9 +2121,6 @@ Class NumberFormatStyle from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.text.NumberFormat$Style","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.text.NumberFormat$Style","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -2318,7 +2351,7 @@ Class SimpleDateFormat from DateFormat
 Class StringCharacterIterator from Object
 
 	cJavaClass = "java.text.StringCharacterIterator"
-	DONE_
+	DONE
 
 	if classname(self) = "stringcharacteriterator"
 		if nJavaWrapHandle != 0
@@ -2358,7 +2391,7 @@ Class StringCharacterIterator from Object
 	Func last
 		return java_do("call",[nHandle,"last"])
 
-	Func next_
+	Func @next
 		return java_do("call",[nHandle,"next"])
 
 	Func previous
@@ -2371,6 +2404,6 @@ Class StringCharacterIterator from Object
 		java_do("call",[nHandle,"setText",P1])
 		return self
 
-	Func GetDONE_
+	Func GetDONE
 		return java_do("sget",["java.text.StringCharacterIterator","DONE"])
 

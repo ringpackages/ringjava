@@ -37,4 +37,4 @@ Class ArrayList from AbstractList
 
 ## Numbers
 
-The manifest of this step makes 181 packages and about 4,100 classes (186,000 lines) from 18 modules in about two seconds. More modules (`jdk.*`) and the classes of Maven packages come with the next steps.
+The manifest of this step makes 181 packages and about 4,100 classes (262,000 lines) from 18 modules in about two seconds. More modules (`jdk.*`) and the classes of Maven packages come with the next steps.

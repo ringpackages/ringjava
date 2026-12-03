@@ -8,12 +8,14 @@ Ring has no default values and no overloading: `f(1)` for `func f a,b` is an err
 So a Ring method has one number of parameters. See [Core concepts](concepts.md#methods): the smallest arity has the plain name, and `name_N` exists for every arity,
 `callMethod("name",[args])` takes any.
 
+The way out when you do not want to count values: pass one list of key/value pairs, `oList.add_1([ :index = 0 , :element = "x" ])` (see [Named values](concepts.md#named-values-the-parameters-as-a-list-of-keyvalue-pairs)).
+
 `new StringBuilder()` (empty parentheses) is an error for a class whose `init` takes values: write `new StringBuilder` or `new StringBuilder("x")`.
 
 ## Ring keywords
 
-`get`, `put`, `next`, `end`, `new`, `load`, `class`, `import`, `call`, `step`, `to`, `from`, `exit`, `return`, `if`, `in`, `do`, `init`, `main`, `this`... cannot follow a dot. A Java method or field with
-one of these names is written with `_` at the end: `oMap.get_("k")`, `oMap.put_("k",1)`, `oIterator.next_()`. The generator's list is `aJavaKeywords` in `libraries/javalib/globals.ring`.
+`get`, `put`, `next`, `end`, `new`, `load`, `class`, `import`, `call`, `exit`, `return`, `if`, `for`, `do`, `init`... cannot follow a dot (`to`, `from`, `step`, `in`, `set` can). A Java method or field with
+one of these names starts with `@`: `oMap.@get("k")`, `oMap.@put("k",1)`, `oIterator.@next()`. The generator's list is `aJavaKeywords` in `libraries/javalib/globals.ring`.
 
 ## Ring is case insensitive
 

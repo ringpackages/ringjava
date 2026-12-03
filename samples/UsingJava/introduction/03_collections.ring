@@ -12,14 +12,14 @@ oList.add("apple")
 oList.add("fig")
 (new Collections).sort(oList)
 ? oList.toString()                          # [apple, fig, pear]
-? oList.get_(0)                             # apple: get is a word of Ring, so the method is get_
+? oList.@get(0)                             # apple: get is a word of Ring, so the method is @get
 ? oList.size()
 ? oList.toList()                            # a Ring list
 
 oMap = new HashMap
-oMap.put_("one",1)
-oMap.put_("two",2)
-? oMap.get_("two")                          # 2
+oMap.@put("one",1)
+oMap.@put("two",2)
+? oMap.@get("two")                          # 2
 ? oMap.containsKey("one")                   # 1
 for aPair in oMap.toList()                  # a list of [key, value]
 	? aPair[1] + " = " + aPair[2]

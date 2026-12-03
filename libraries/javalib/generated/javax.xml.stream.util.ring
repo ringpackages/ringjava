@@ -59,7 +59,7 @@ Class EventReaderDelegate from Object
 	Func hasNext
 		return java_do("call",[nHandle,"hasNext"])
 
-	Func next_
+	Func @next
 		return jFinish(java_do("call",[nHandle,"next"]))
 
 	Func nextEvent
@@ -204,6 +204,9 @@ Class StreamReaderDelegate from Object
 	Func getText
 		return jFinish(java_do("call",[nHandle,"getText"]))
 
+	Func getTextCharacters_1 P1
+		return java_do("call",[nHandle,"getTextCharacters",P1])
+
 	Func getTextCharacters
 		return jFinish(java_do("call",[nHandle,"getTextCharacters"]))
 
@@ -249,11 +252,15 @@ Class StreamReaderDelegate from Object
 	Func isWhiteSpace
 		return java_do("call",[nHandle,"isWhiteSpace"])
 
-	Func next_
+	Func @next
 		return java_do("call",[nHandle,"next"])
 
 	Func nextTag
 		return java_do("call",[nHandle,"nextTag"])
+
+	Func require_1 P1
+		java_do("call",[nHandle,"require",P1])
+		return self
 
 	Func require P1,P2,P3
 		java_do("call",[nHandle,"require",P1,P2,P3])

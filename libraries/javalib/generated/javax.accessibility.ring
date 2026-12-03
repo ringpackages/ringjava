@@ -450,6 +450,10 @@ Class AccessibleContext from Object
 		java_do("call",[nHandle,"addPropertyChangeListener",P1])
 		return self
 
+	Func firePropertyChange_1 P1
+		java_do("call",[nHandle,"firePropertyChange",P1])
+		return self
+
 	Func firePropertyChange P1,P2,P3
 		java_do("call",[nHandle,"firePropertyChange",P1,P2,P3])
 		return self
@@ -614,19 +618,36 @@ Class AccessibleEditableText from JavaObject
 	Func init
 		return self
 
+	Func cut_1 P1
+		java_do("call",[nHandle,"cut",P1])
+		return self
+
 	Func cut P1,P2
 		java_do("call",[nHandle,"cut",P1,P2])
+		return self
+
+	Func delete_1 P1
+		java_do("call",[nHandle,"delete",P1])
 		return self
 
 	Func delete P1,P2
 		java_do("call",[nHandle,"delete",P1,P2])
 		return self
 
+	Func getAfterIndex_1 P1
+		return jFinish(java_do("call",[nHandle,"getAfterIndex",P1]))
+
 	Func getAfterIndex P1,P2
 		return jFinish(java_do("call",[nHandle,"getAfterIndex",P1,P2]))
 
+	Func getAtIndex_1 P1
+		return jFinish(java_do("call",[nHandle,"getAtIndex",P1]))
+
 	Func getAtIndex P1,P2
 		return jFinish(java_do("call",[nHandle,"getAtIndex",P1,P2]))
+
+	Func getBeforeIndex_1 P1
+		return jFinish(java_do("call",[nHandle,"getBeforeIndex",P1]))
 
 	Func getBeforeIndex P1,P2
 		return jFinish(java_do("call",[nHandle,"getBeforeIndex",P1,P2]))
@@ -655,8 +676,15 @@ Class AccessibleEditableText from JavaObject
 	Func getSelectionStart
 		return java_do("call",[nHandle,"getSelectionStart"])
 
+	Func getTextRange_1 P1
+		return jFinish(java_do("call",[nHandle,"getTextRange",P1]))
+
 	Func getTextRange P1,P2
 		return jFinish(java_do("call",[nHandle,"getTextRange",P1,P2]))
+
+	Func insertTextAtIndex_1 P1
+		java_do("call",[nHandle,"insertTextAtIndex",P1])
+		return self
 
 	Func insertTextAtIndex P1,P2
 		java_do("call",[nHandle,"insertTextAtIndex",P1,P2])
@@ -666,12 +694,24 @@ Class AccessibleEditableText from JavaObject
 		java_do("call",[nHandle,"paste",P1])
 		return self
 
+	Func replaceText_1 P1
+		java_do("call",[nHandle,"replaceText",P1])
+		return self
+
 	Func replaceText P1,P2,P3
 		java_do("call",[nHandle,"replaceText",P1,P2,P3])
 		return self
 
+	Func selectText_1 P1
+		java_do("call",[nHandle,"selectText",P1])
+		return self
+
 	Func selectText P1,P2
 		java_do("call",[nHandle,"selectText",P1,P2])
+		return self
+
+	Func setAttributes_1 P1
+		java_do("call",[nHandle,"setAttributes",P1])
 		return self
 
 	Func setAttributes P1,P2,P3
@@ -835,6 +875,9 @@ Class AccessibleExtendedTable from JavaObject
 	Func init
 		return self
 
+	Func getAccessibleAt_1 P1
+		return jFinish(java_do("call",[nHandle,"getAccessibleAt",P1]))
+
 	Func getAccessibleAt P1,P2
 		return jFinish(java_do("call",[nHandle,"getAccessibleAt",P1,P2]))
 
@@ -850,11 +893,17 @@ Class AccessibleExtendedTable from JavaObject
 	Func getAccessibleColumnDescription P1
 		return jFinish(java_do("call",[nHandle,"getAccessibleColumnDescription",P1]))
 
+	Func getAccessibleColumnExtentAt_1 P1
+		return java_do("call",[nHandle,"getAccessibleColumnExtentAt",P1])
+
 	Func getAccessibleColumnExtentAt P1,P2
 		return java_do("call",[nHandle,"getAccessibleColumnExtentAt",P1,P2])
 
 	Func getAccessibleColumnHeader
 		return jFinish(java_do("call",[nHandle,"getAccessibleColumnHeader"]))
+
+	Func getAccessibleIndex_1 P1
+		return java_do("call",[nHandle,"getAccessibleIndex",P1])
 
 	Func getAccessibleIndex P1,P2
 		return java_do("call",[nHandle,"getAccessibleIndex",P1,P2])
@@ -867,6 +916,9 @@ Class AccessibleExtendedTable from JavaObject
 
 	Func getAccessibleRowDescription P1
 		return jFinish(java_do("call",[nHandle,"getAccessibleRowDescription",P1]))
+
+	Func getAccessibleRowExtentAt_1 P1
+		return java_do("call",[nHandle,"getAccessibleRowExtentAt",P1])
 
 	Func getAccessibleRowExtentAt P1,P2
 		return java_do("call",[nHandle,"getAccessibleRowExtentAt",P1,P2])
@@ -889,11 +941,18 @@ Class AccessibleExtendedTable from JavaObject
 	Func isAccessibleRowSelected P1
 		return java_do("call",[nHandle,"isAccessibleRowSelected",P1])
 
+	Func isAccessibleSelected_1 P1
+		return java_do("call",[nHandle,"isAccessibleSelected",P1])
+
 	Func isAccessibleSelected P1,P2
 		return java_do("call",[nHandle,"isAccessibleSelected",P1,P2])
 
 	Func setAccessibleCaption P1
 		java_do("call",[nHandle,"setAccessibleCaption",P1])
+		return self
+
+	Func setAccessibleColumnDescription_1 P1
+		java_do("call",[nHandle,"setAccessibleColumnDescription",P1])
 		return self
 
 	Func setAccessibleColumnDescription P1,P2
@@ -902,6 +961,10 @@ Class AccessibleExtendedTable from JavaObject
 
 	Func setAccessibleColumnHeader P1
 		java_do("call",[nHandle,"setAccessibleColumnHeader",P1])
+		return self
+
+	Func setAccessibleRowDescription_1 P1
+		java_do("call",[nHandle,"setAccessibleRowDescription",P1])
 		return self
 
 	Func setAccessibleRowDescription P1,P2
@@ -939,17 +1002,32 @@ Class AccessibleExtendedText from JavaObject
 	Func init
 		return self
 
+	Func getTextBounds_1 P1
+		return jFinish(java_do("call",[nHandle,"getTextBounds",P1]))
+
 	Func getTextBounds P1,P2
 		return jFinish(java_do("call",[nHandle,"getTextBounds",P1,P2]))
+
+	Func getTextRange_1 P1
+		return jFinish(java_do("call",[nHandle,"getTextRange",P1]))
 
 	Func getTextRange P1,P2
 		return jFinish(java_do("call",[nHandle,"getTextRange",P1,P2]))
 
+	Func getTextSequenceAfter_1 P1
+		return jFinish(java_do("call",[nHandle,"getTextSequenceAfter",P1]))
+
 	Func getTextSequenceAfter P1,P2
 		return jFinish(java_do("call",[nHandle,"getTextSequenceAfter",P1,P2]))
 
+	Func getTextSequenceAt_1 P1
+		return jFinish(java_do("call",[nHandle,"getTextSequenceAt",P1]))
+
 	Func getTextSequenceAt P1,P2
 		return jFinish(java_do("call",[nHandle,"getTextSequenceAt",P1,P2]))
+
+	Func getTextSequenceBefore_1 P1
+		return jFinish(java_do("call",[nHandle,"getTextSequenceBefore",P1]))
 
 	Func getTextSequenceBefore P1,P2
 		return jFinish(java_do("call",[nHandle,"getTextSequenceBefore",P1,P2]))
@@ -1049,11 +1127,20 @@ Class AccessibleHypertext from JavaObject
 	Func init
 		return self
 
+	Func getAfterIndex_1 P1
+		return jFinish(java_do("call",[nHandle,"getAfterIndex",P1]))
+
 	Func getAfterIndex P1,P2
 		return jFinish(java_do("call",[nHandle,"getAfterIndex",P1,P2]))
 
+	Func getAtIndex_1 P1
+		return jFinish(java_do("call",[nHandle,"getAtIndex",P1]))
+
 	Func getAtIndex P1,P2
 		return jFinish(java_do("call",[nHandle,"getAtIndex",P1,P2]))
+
+	Func getBeforeIndex_1 P1
+		return jFinish(java_do("call",[nHandle,"getBeforeIndex",P1]))
 
 	Func getBeforeIndex P1,P2
 		return jFinish(java_do("call",[nHandle,"getBeforeIndex",P1,P2]))
@@ -1325,7 +1412,7 @@ Class AccessibleRelationSet from Object
 	Func contains P1
 		return java_do("call",[nHandle,"contains",P1])
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func remove P1
@@ -1907,6 +1994,9 @@ Class AccessibleTable from JavaObject
 	Func init
 		return self
 
+	Func getAccessibleAt_1 P1
+		return jFinish(java_do("call",[nHandle,"getAccessibleAt",P1]))
+
 	Func getAccessibleAt P1,P2
 		return jFinish(java_do("call",[nHandle,"getAccessibleAt",P1,P2]))
 
@@ -1919,6 +2009,9 @@ Class AccessibleTable from JavaObject
 	Func getAccessibleColumnDescription P1
 		return jFinish(java_do("call",[nHandle,"getAccessibleColumnDescription",P1]))
 
+	Func getAccessibleColumnExtentAt_1 P1
+		return java_do("call",[nHandle,"getAccessibleColumnExtentAt",P1])
+
 	Func getAccessibleColumnExtentAt P1,P2
 		return java_do("call",[nHandle,"getAccessibleColumnExtentAt",P1,P2])
 
@@ -1930,6 +2023,9 @@ Class AccessibleTable from JavaObject
 
 	Func getAccessibleRowDescription P1
 		return jFinish(java_do("call",[nHandle,"getAccessibleRowDescription",P1]))
+
+	Func getAccessibleRowExtentAt_1 P1
+		return java_do("call",[nHandle,"getAccessibleRowExtentAt",P1])
 
 	Func getAccessibleRowExtentAt P1,P2
 		return java_do("call",[nHandle,"getAccessibleRowExtentAt",P1,P2])
@@ -1952,11 +2048,18 @@ Class AccessibleTable from JavaObject
 	Func isAccessibleRowSelected P1
 		return java_do("call",[nHandle,"isAccessibleRowSelected",P1])
 
+	Func isAccessibleSelected_1 P1
+		return java_do("call",[nHandle,"isAccessibleSelected",P1])
+
 	Func isAccessibleSelected P1,P2
 		return java_do("call",[nHandle,"isAccessibleSelected",P1,P2])
 
 	Func setAccessibleCaption P1
 		java_do("call",[nHandle,"setAccessibleCaption",P1])
+		return self
+
+	Func setAccessibleColumnDescription_1 P1
+		java_do("call",[nHandle,"setAccessibleColumnDescription",P1])
 		return self
 
 	Func setAccessibleColumnDescription P1,P2
@@ -1965,6 +2068,10 @@ Class AccessibleTable from JavaObject
 
 	Func setAccessibleColumnHeader P1
 		java_do("call",[nHandle,"setAccessibleColumnHeader",P1])
+		return self
+
+	Func setAccessibleRowDescription_1 P1
+		java_do("call",[nHandle,"setAccessibleRowDescription",P1])
 		return self
 
 	Func setAccessibleRowDescription P1,P2
@@ -2051,11 +2158,20 @@ Class AccessibleText from JavaObject
 	Func init
 		return self
 
+	Func getAfterIndex_1 P1
+		return jFinish(java_do("call",[nHandle,"getAfterIndex",P1]))
+
 	Func getAfterIndex P1,P2
 		return jFinish(java_do("call",[nHandle,"getAfterIndex",P1,P2]))
 
+	Func getAtIndex_1 P1
+		return jFinish(java_do("call",[nHandle,"getAtIndex",P1]))
+
 	Func getAtIndex P1,P2
 		return jFinish(java_do("call",[nHandle,"getAtIndex",P1,P2]))
+
+	Func getBeforeIndex_1 P1
+		return jFinish(java_do("call",[nHandle,"getBeforeIndex",P1]))
 
 	Func getBeforeIndex P1,P2
 		return jFinish(java_do("call",[nHandle,"getBeforeIndex",P1,P2]))

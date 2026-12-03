@@ -175,6 +175,10 @@ Class AppletInitializer from JavaObject
 		java_do("call",[nHandle,"activate",P1])
 		return self
 
+	Func initialize_1 P1
+		java_do("call",[nHandle,"initialize",P1])
+		return self
+
 	Func initialize P1,P2
 		java_do("call",[nHandle,"initialize",P1,P2])
 		return self
@@ -246,6 +250,10 @@ Class FeatureDescriptor from Object
 
 	Func setShortDescription P1
 		java_do("call",[nHandle,"setShortDescription",P1])
+		return self
+
+	Func setValue_1 P1
+		java_do("call",[nHandle,"setValue",P1])
 		return self
 
 	Func setValue P1,P2
@@ -362,8 +370,14 @@ Class Beans from Object
 	Func init
 		return self
 
+	Func getInstanceOf_1 P1
+		return jFinish(java_do("scall",["java.beans.Beans","getInstanceOf",P1]))
+
 	Func getInstanceOf P1,P2
 		return jFinish(java_do("scall",["java.beans.Beans","getInstanceOf",P1,P2]))
+
+	Func instantiate_1 P1
+		return jFinish(java_do("scall",["java.beans.Beans","instantiate",P1]))
 
 	Func instantiate P1,P2
 		return jFinish(java_do("scall",["java.beans.Beans","instantiate",P1,P2]))
@@ -382,6 +396,9 @@ Class Beans from Object
 
 	Func isGuiAvailable
 		return java_do("scall",["java.beans.Beans","isGuiAvailable"])
+
+	Func isInstanceOf_1 P1
+		return java_do("scall",["java.beans.Beans","isInstanceOf",P1])
 
 	Func isInstanceOf P1,P2
 		return java_do("scall",["java.beans.Beans","isInstanceOf",P1,P2])
@@ -446,6 +463,10 @@ Class PersistenceDelegate from Object
 	ok
 
 	Func init
+		return self
+
+	Func writeObject_1 P1
+		java_do("call",[nHandle,"writeObject",P1])
 		return self
 
 	Func writeObject P1,P2
@@ -527,7 +548,7 @@ Class Encoder from Object
 	Func init
 		return self
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func getExceptionListener
@@ -541,6 +562,10 @@ Class Encoder from Object
 
 	Func setExceptionListener P1
 		java_do("call",[nHandle,"setExceptionListener",P1])
+		return self
+
+	Func setPersistenceDelegate_1 P1
+		java_do("call",[nHandle,"setPersistenceDelegate",P1])
 		return self
 
 	Func setPersistenceDelegate P1,P2
@@ -577,6 +602,9 @@ Class EventHandler from Object
 		jvReplace(java_do("new",["java.beans.EventHandler",P1,P2,P3,P4])[2])
 		return self
 
+	Func create_1 P1
+		return jFinish(java_do("scall",["java.beans.EventHandler","create",P1]))
+
 	Func create P1,P2,P3
 		return jFinish(java_do("scall",["java.beans.EventHandler","create",P1,P2,P3]))
 
@@ -600,6 +628,9 @@ Class EventHandler from Object
 
 	Func getTarget
 		return jFinish(java_do("call",[nHandle,"getTarget"]))
+
+	Func invoke_1 P1
+		return jFinish(java_do("call",[nHandle,"invoke",P1]))
 
 	Func invoke P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"invoke",P1,P2,P3]))
@@ -1134,6 +1165,10 @@ Class PropertyChangeSupport from Object
 		java_do("call",[nHandle,"addPropertyChangeListener",P1,P2])
 		return self
 
+	Func fireIndexedPropertyChange_1 P1
+		java_do("call",[nHandle,"fireIndexedPropertyChange",P1])
+		return self
+
 	Func fireIndexedPropertyChange P1,P2,P3,P4
 		java_do("call",[nHandle,"fireIndexedPropertyChange",P1,P2,P3,P4])
 		return self
@@ -1217,6 +1252,10 @@ Class PropertyEditor from JavaObject
 	Func isPaintable
 		return java_do("call",[nHandle,"isPaintable"])
 
+	Func paintValue_1 P1
+		java_do("call",[nHandle,"paintValue",P1])
+		return self
+
 	Func paintValue P1,P2
 		java_do("call",[nHandle,"paintValue",P1,P2])
 		return self
@@ -1262,6 +1301,10 @@ Class PropertyEditorManager from Object
 
 	Func getEditorSearchPath
 		return jFinish(java_do("scall",["java.beans.PropertyEditorManager","getEditorSearchPath"]))
+
+	Func registerEditor_1 P1
+		java_do("scall",["java.beans.PropertyEditorManager","registerEditor",P1])
+		return 1
 
 	Func registerEditor P1,P2
 		java_do("scall",["java.beans.PropertyEditorManager","registerEditor",P1,P2])
@@ -1321,6 +1364,10 @@ Class PropertyEditorSupport from Object
 
 	Func isPaintable
 		return java_do("call",[nHandle,"isPaintable"])
+
+	Func paintValue_1 P1
+		java_do("call",[nHandle,"paintValue",P1])
+		return self
 
 	Func paintValue P1,P2
 		java_do("call",[nHandle,"paintValue",P1,P2])
@@ -1618,6 +1665,9 @@ Class XMLDecoder from Object
 	Func close
 		java_do("call",[nHandle,"close"])
 		return self
+
+	Func createHandler_1 P1
+		return jFinish(java_do("scall",["java.beans.XMLDecoder","createHandler",P1]))
 
 	Func createHandler P1,P2,P3
 		return jFinish(java_do("scall",["java.beans.XMLDecoder","createHandler",P1,P2,P3]))

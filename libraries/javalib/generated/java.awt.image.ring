@@ -243,6 +243,9 @@ Class AbstractMultiResolutionImage from Image
 	Func init
 		return self
 
+	Func getResolutionVariant_1 P1
+		return jFinish(java_do("call",[nHandle,"getResolutionVariant",P1]))
+
 	Func getResolutionVariant P1,P2
 		return jFinish(java_do("call",[nHandle,"getResolutionVariant",P1,P2]))
 
@@ -274,11 +277,17 @@ Class AffineTransformOp from Object
 		jvReplace(java_do("new",["java.awt.image.AffineTransformOp",P1,P2])[2])
 		return self
 
+	Func createCompatibleDestImage_1 P1
+		return jFinish(java_do("call",[nHandle,"createCompatibleDestImage",P1]))
+
 	Func createCompatibleDestImage P1,P2
 		return jFinish(java_do("call",[nHandle,"createCompatibleDestImage",P1,P2]))
 
 	Func createCompatibleDestRaster P1
 		return jFinish(java_do("call",[nHandle,"createCompatibleDestRaster",P1]))
+
+	Func filter_1 P1
+		return jFinish(java_do("call",[nHandle,"filter",P1]))
 
 	Func filter P1,P2
 		return jFinish(java_do("call",[nHandle,"filter",P1,P2]))
@@ -288,6 +297,9 @@ Class AffineTransformOp from Object
 
 	Func getInterpolationType
 		return java_do("call",[nHandle,"getInterpolationType"])
+
+	Func getPoint2D_1 P1
+		return jFinish(java_do("call",[nHandle,"getPoint2D",P1]))
 
 	Func getPoint2D P1,P2
 		return jFinish(java_do("call",[nHandle,"getPoint2D",P1,P2]))
@@ -355,12 +367,20 @@ Class ImageFilter from Object
 		java_do("call",[nHandle,"setColorModel",P1])
 		return self
 
+	Func setDimensions_1 P1
+		java_do("call",[nHandle,"setDimensions",P1])
+		return self
+
 	Func setDimensions P1,P2
 		java_do("call",[nHandle,"setDimensions",P1,P2])
 		return self
 
 	Func setHints P1
 		java_do("call",[nHandle,"setHints",P1])
+		return self
+
+	Func setPixels_1 P1
+		java_do("call",[nHandle,"setPixels",P1])
 		return self
 
 	Func setPixels P1,P2,P3,P4,P5,P6,P7,P8
@@ -467,6 +487,9 @@ Class BandCombineOp from Object
 	Func createCompatibleDestRaster P1
 		return jFinish(java_do("call",[nHandle,"createCompatibleDestRaster",P1]))
 
+	Func filter_1 P1
+		return jFinish(java_do("call",[nHandle,"filter",P1]))
+
 	Func filter P1,P2
 		return jFinish(java_do("call",[nHandle,"filter",P1,P2]))
 
@@ -475,6 +498,9 @@ Class BandCombineOp from Object
 
 	Func getMatrix
 		return jFinish(java_do("call",[nHandle,"getMatrix"]))
+
+	Func getPoint2D_1 P1
+		return jFinish(java_do("call",[nHandle,"getPoint2D",P1]))
 
 	Func getPoint2D P1,P2
 		return jFinish(java_do("call",[nHandle,"getPoint2D",P1,P2]))
@@ -503,6 +529,9 @@ Class SampleModel from Object
 	Func init
 		return self
 
+	Func createCompatibleSampleModel_1 P1
+		return jFinish(java_do("call",[nHandle,"createCompatibleSampleModel",P1]))
+
 	Func createCompatibleSampleModel P1,P2
 		return jFinish(java_do("call",[nHandle,"createCompatibleSampleModel",P1,P2]))
 
@@ -511,6 +540,9 @@ Class SampleModel from Object
 
 	Func createSubsetSampleModel P1
 		return jFinish(java_do("call",[nHandle,"createSubsetSampleModel",P1]))
+
+	Func getDataElements_1 P1
+		return jFinish(java_do("call",[nHandle,"getDataElements",P1]))
 
 	Func getDataElements P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getDataElements",P1,P2,P3,P4]))
@@ -533,20 +565,38 @@ Class SampleModel from Object
 	Func getNumDataElements
 		return java_do("call",[nHandle,"getNumDataElements"])
 
+	Func getPixel_1 P1
+		return jFinish(java_do("call",[nHandle,"getPixel",P1]))
+
 	Func getPixel P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getPixel",P1,P2,P3,P4]))
+
+	Func getPixels_1 P1
+		return jFinish(java_do("call",[nHandle,"getPixels",P1]))
 
 	Func getPixels P1,P2,P3,P4,P5,P6
 		return jFinish(java_do("call",[nHandle,"getPixels",P1,P2,P3,P4,P5,P6]))
 
+	Func getSample_1 P1
+		return java_do("call",[nHandle,"getSample",P1])
+
 	Func getSample P1,P2,P3,P4
 		return java_do("call",[nHandle,"getSample",P1,P2,P3,P4])
+
+	Func getSampleDouble_1 P1
+		return java_do("call",[nHandle,"getSampleDouble",P1])
 
 	Func getSampleDouble P1,P2,P3,P4
 		return java_do("call",[nHandle,"getSampleDouble",P1,P2,P3,P4])
 
+	Func getSampleFloat_1 P1
+		return java_do("call",[nHandle,"getSampleFloat",P1])
+
 	Func getSampleFloat P1,P2,P3,P4
 		return java_do("call",[nHandle,"getSampleFloat",P1,P2,P3,P4])
+
+	Func getSamples_1 P1
+		return jFinish(java_do("call",[nHandle,"getSamples",P1]))
 
 	Func getSamples P1,P2,P3,P4,P5,P6,P7
 		return jFinish(java_do("call",[nHandle,"getSamples",P1,P2,P3,P4,P5,P6,P7]))
@@ -566,6 +616,10 @@ Class SampleModel from Object
 	Func getWidth
 		return java_do("call",[nHandle,"getWidth"])
 
+	Func setDataElements_1 P1
+		java_do("call",[nHandle,"setDataElements",P1])
+		return self
+
 	Func setDataElements P1,P2,P3,P4
 		java_do("call",[nHandle,"setDataElements",P1,P2,P3,P4])
 		return self
@@ -578,16 +632,32 @@ Class SampleModel from Object
 		java_do("call",[nHandle,"setDataElements",P1,P2,P3,P4,P5,P6])
 		return self
 
+	Func setPixel_1 P1
+		java_do("call",[nHandle,"setPixel",P1])
+		return self
+
 	Func setPixel P1,P2,P3,P4
 		java_do("call",[nHandle,"setPixel",P1,P2,P3,P4])
+		return self
+
+	Func setPixels_1 P1
+		java_do("call",[nHandle,"setPixels",P1])
 		return self
 
 	Func setPixels P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"setPixels",P1,P2,P3,P4,P5,P6])
 		return self
 
+	Func setSample_1 P1
+		java_do("call",[nHandle,"setSample",P1])
+		return self
+
 	Func setSample P1,P2,P3,P4,P5
 		java_do("call",[nHandle,"setSample",P1,P2,P3,P4,P5])
+		return self
+
+	Func setSamples_1 P1
+		java_do("call",[nHandle,"setSamples",P1])
 		return self
 
 	Func setSamples P1,P2,P3,P4,P5,P6,P7
@@ -621,6 +691,9 @@ Class ComponentSampleModel from SampleModel
 
 	Func getBankIndices
 		return jFinish(java_do("call",[nHandle,"getBankIndices"]))
+
+	Func getOffset_1 P1
+		return java_do("call",[nHandle,"getOffset",P1])
 
 	Func getOffset P1,P2
 		return java_do("call",[nHandle,"getOffset",P1,P2])
@@ -820,9 +893,6 @@ Class BufferedImage from Image
 	Func getProperty P1
 		return jFinish(java_do("call",[nHandle,"getProperty",P1]))
 
-	Func getProperty_1 P1
-		return jFinish(java_do("call",[nHandle,"getProperty",P1]))
-
 	Func getProperty_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"getProperty",P1,P2]))
 
@@ -831,6 +901,9 @@ Class BufferedImage from Image
 
 	Func getRaster
 		return jFinish(java_do("call",[nHandle,"getRaster"]))
+
+	Func getRGB_1 P1
+		return jFinish(java_do("call",[nHandle,"getRGB",P1]))
 
 	Func getRGB P1,P2
 		return java_do("call",[nHandle,"getRGB",P1,P2])
@@ -847,8 +920,14 @@ Class BufferedImage from Image
 	Func getSources
 		return jFinish(java_do("call",[nHandle,"getSources"]))
 
+	Func getSubimage_1 P1
+		return jFinish(java_do("call",[nHandle,"getSubimage",P1]))
+
 	Func getSubimage P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getSubimage",P1,P2,P3,P4]))
+
+	Func getTile_1 P1
+		return jFinish(java_do("call",[nHandle,"getTile",P1]))
 
 	Func getTile P1,P2
 		return jFinish(java_do("call",[nHandle,"getTile",P1,P2]))
@@ -880,6 +959,9 @@ Class BufferedImage from Image
 	Func getWidth_1 P1
 		return java_do("call",[nHandle,"getWidth",P1])
 
+	Func getWritableTile_1 P1
+		return jFinish(java_do("call",[nHandle,"getWritableTile",P1]))
+
 	Func getWritableTile P1,P2
 		return jFinish(java_do("call",[nHandle,"getWritableTile",P1,P2]))
 
@@ -892,8 +974,15 @@ Class BufferedImage from Image
 	Func isAlphaPremultiplied
 		return java_do("call",[nHandle,"isAlphaPremultiplied"])
 
+	Func isTileWritable_1 P1
+		return java_do("call",[nHandle,"isTileWritable",P1])
+
 	Func isTileWritable P1,P2
 		return java_do("call",[nHandle,"isTileWritable",P1,P2])
+
+	Func releaseWritableTile_1 P1
+		java_do("call",[nHandle,"releaseWritableTile",P1])
+		return self
 
 	Func releaseWritableTile P1,P2
 		java_do("call",[nHandle,"releaseWritableTile",P1,P2])
@@ -905,6 +994,10 @@ Class BufferedImage from Image
 
 	Func setData P1
 		java_do("call",[nHandle,"setData",P1])
+		return self
+
+	Func setRGB_1 P1
+		java_do("call",[nHandle,"setRGB",P1])
 		return self
 
 	Func setRGB P1,P2,P3
@@ -1016,14 +1109,23 @@ Class BufferedImageOp from JavaObject
 	Func init
 		return self
 
+	Func createCompatibleDestImage_1 P1
+		return jFinish(java_do("call",[nHandle,"createCompatibleDestImage",P1]))
+
 	Func createCompatibleDestImage P1,P2
 		return jFinish(java_do("call",[nHandle,"createCompatibleDestImage",P1,P2]))
+
+	Func filter_1 P1
+		return jFinish(java_do("call",[nHandle,"filter",P1]))
 
 	Func filter P1,P2
 		return jFinish(java_do("call",[nHandle,"filter",P1,P2]))
 
 	Func getBounds2D P1
 		return jFinish(java_do("call",[nHandle,"getBounds2D",P1]))
+
+	Func getPoint2D_1 P1
+		return jFinish(java_do("call",[nHandle,"getPoint2D",P1]))
 
 	Func getPoint2D P1,P2
 		return jFinish(java_do("call",[nHandle,"getPoint2D",P1,P2]))
@@ -1057,6 +1159,9 @@ Class LookupTable from Object
 
 	Func getOffset
 		return java_do("call",[nHandle,"getOffset"])
+
+	Func lookupPixel_1 P1
+		return jFinish(java_do("call",[nHandle,"lookupPixel",P1]))
 
 	Func lookupPixel P1,P2
 		return jFinish(java_do("call",[nHandle,"lookupPixel",P1,P2]))
@@ -1108,11 +1213,17 @@ Class ColorConvertOp from Object
 		jvReplace(java_do("new",["java.awt.image.ColorConvertOp",P1])[2])
 		return self
 
+	Func createCompatibleDestImage_1 P1
+		return jFinish(java_do("call",[nHandle,"createCompatibleDestImage",P1]))
+
 	Func createCompatibleDestImage P1,P2
 		return jFinish(java_do("call",[nHandle,"createCompatibleDestImage",P1,P2]))
 
 	Func createCompatibleDestRaster P1
 		return jFinish(java_do("call",[nHandle,"createCompatibleDestRaster",P1]))
+
+	Func filter_1 P1
+		return jFinish(java_do("call",[nHandle,"filter",P1]))
 
 	Func filter P1,P2
 		return jFinish(java_do("call",[nHandle,"filter",P1,P2]))
@@ -1122,6 +1233,9 @@ Class ColorConvertOp from Object
 
 	Func getICC_Profiles
 		return jFinish(java_do("call",[nHandle,"getICC_Profiles"]))
+
+	Func getPoint2D_1 P1
+		return jFinish(java_do("call",[nHandle,"getPoint2D",P1]))
 
 	Func getPoint2D P1,P2
 		return jFinish(java_do("call",[nHandle,"getPoint2D",P1,P2]))
@@ -1153,11 +1267,20 @@ Class ColorModel from Object
 	Func init
 		return self
 
+	Func coerceData_1 P1
+		return jFinish(java_do("call",[nHandle,"coerceData",P1]))
+
 	Func coerceData P1,P2
 		return jFinish(java_do("call",[nHandle,"coerceData",P1,P2]))
 
+	Func createCompatibleSampleModel_1 P1
+		return jFinish(java_do("call",[nHandle,"createCompatibleSampleModel",P1]))
+
 	Func createCompatibleSampleModel P1,P2
 		return jFinish(java_do("call",[nHandle,"createCompatibleSampleModel",P1,P2]))
+
+	Func createCompatibleWritableRaster_1 P1
+		return jFinish(java_do("call",[nHandle,"createCompatibleWritableRaster",P1]))
 
 	Func createCompatibleWritableRaster P1,P2
 		return jFinish(java_do("call",[nHandle,"createCompatibleWritableRaster",P1,P2]))
@@ -1174,6 +1297,9 @@ Class ColorModel from Object
 	Func getColorSpace
 		return jFinish(java_do("call",[nHandle,"getColorSpace"]))
 
+	Func getComponents_1 P1
+		return jFinish(java_do("call",[nHandle,"getComponents",P1]))
+
 	Func getComponents P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getComponents",P1,P2,P3]))
 
@@ -1186,8 +1312,14 @@ Class ColorModel from Object
 	Func getComponentSize_1 P1
 		return java_do("call",[nHandle,"getComponentSize",P1])
 
+	Func getDataElement_1 P1
+		return java_do("call",[nHandle,"getDataElement",P1])
+
 	Func getDataElement P1,P2
 		return java_do("call",[nHandle,"getDataElement",P1,P2])
+
+	Func getDataElements_1 P1
+		return jFinish(java_do("call",[nHandle,"getDataElements",P1]))
 
 	Func getDataElements P1,P2
 		return jFinish(java_do("call",[nHandle,"getDataElements",P1,P2]))
@@ -1200,6 +1332,9 @@ Class ColorModel from Object
 
 	Func getGreen P1
 		return java_do("call",[nHandle,"getGreen",P1])
+
+	Func getNormalizedComponents_1 P1
+		return jFinish(java_do("call",[nHandle,"getNormalizedComponents",P1]))
 
 	Func getNormalizedComponents P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getNormalizedComponents",P1,P2,P3]))
@@ -1233,6 +1368,9 @@ Class ColorModel from Object
 
 	Func getTransparency
 		return java_do("call",[nHandle,"getTransparency"])
+
+	Func getUnnormalizedComponents_1 P1
+		return jFinish(java_do("call",[nHandle,"getUnnormalizedComponents",P1]))
 
 	Func getUnnormalizedComponents P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getUnnormalizedComponents",P1,P2,P3,P4]))
@@ -1304,11 +1442,17 @@ Class ConvolveOp from Object
 		jvReplace(java_do("new",["java.awt.image.ConvolveOp",P1])[2])
 		return self
 
+	Func createCompatibleDestImage_1 P1
+		return jFinish(java_do("call",[nHandle,"createCompatibleDestImage",P1]))
+
 	Func createCompatibleDestImage P1,P2
 		return jFinish(java_do("call",[nHandle,"createCompatibleDestImage",P1,P2]))
 
 	Func createCompatibleDestRaster P1
 		return jFinish(java_do("call",[nHandle,"createCompatibleDestRaster",P1]))
+
+	Func filter_1 P1
+		return jFinish(java_do("call",[nHandle,"filter",P1]))
 
 	Func filter P1,P2
 		return jFinish(java_do("call",[nHandle,"filter",P1,P2]))
@@ -1321,6 +1465,9 @@ Class ConvolveOp from Object
 
 	Func getKernel
 		return jFinish(java_do("call",[nHandle,"getKernel"]))
+
+	Func getPoint2D_1 P1
+		return jFinish(java_do("call",[nHandle,"getPoint2D",P1]))
 
 	Func getPoint2D P1,P2
 		return jFinish(java_do("call",[nHandle,"getPoint2D",P1,P2]))
@@ -1429,6 +1576,10 @@ Class DataBuffer from Object
 	Func getSize
 		return java_do("call",[nHandle,"getSize"])
 
+	Func setElem_1 P1
+		java_do("call",[nHandle,"setElem",P1])
+		return self
+
 	Func setElem P1,P2
 		java_do("call",[nHandle,"setElem",P1,P2])
 		return self
@@ -1441,6 +1592,10 @@ Class DataBuffer from Object
 		java_do("call",[nHandle,"setElem",P1,P2,P3])
 		return self
 
+	Func setElemDouble_1 P1
+		java_do("call",[nHandle,"setElemDouble",P1])
+		return self
+
 	Func setElemDouble P1,P2
 		java_do("call",[nHandle,"setElemDouble",P1,P2])
 		return self
@@ -1451,6 +1606,10 @@ Class DataBuffer from Object
 
 	Func setElemDouble_3 P1,P2,P3
 		java_do("call",[nHandle,"setElemDouble",P1,P2,P3])
+		return self
+
+	Func setElemFloat_1 P1
+		java_do("call",[nHandle,"setElemFloat",P1])
 		return self
 
 	Func setElemFloat P1,P2
@@ -1830,12 +1989,20 @@ Class ImageConsumer from JavaObject
 		java_do("call",[nHandle,"setColorModel",P1])
 		return self
 
+	Func setDimensions_1 P1
+		java_do("call",[nHandle,"setDimensions",P1])
+		return self
+
 	Func setDimensions P1,P2
 		java_do("call",[nHandle,"setDimensions",P1,P2])
 		return self
 
 	Func setHints P1
 		java_do("call",[nHandle,"setHints",P1])
+		return self
+
+	Func setPixels_1 P1
+		java_do("call",[nHandle,"setPixels",P1])
 		return self
 
 	Func setPixels P1,P2,P3,P4,P5,P6,P7,P8
@@ -1901,6 +2068,9 @@ Class ImageObserver from JavaObject
 
 	Func init
 		return self
+
+	Func imageUpdate_1 P1
+		return java_do("call",[nHandle,"imageUpdate",P1])
 
 	Func imageUpdate P1,P2,P3,P4,P5,P6
 		return java_do("call",[nHandle,"imageUpdate",P1,P2,P3,P4,P5,P6])
@@ -2013,6 +2183,9 @@ Class IndexColorModel from ColorModel
 		jvReplace(java_do("new",["java.awt.image.IndexColorModel",P1,P2,P3,P4,P5])[2])
 		return self
 
+	Func convertToIntDiscrete_1 P1
+		return jFinish(java_do("call",[nHandle,"convertToIntDiscrete",P1]))
+
 	Func convertToIntDiscrete P1,P2
 		return jFinish(java_do("call",[nHandle,"convertToIntDiscrete",P1,P2]))
 
@@ -2116,17 +2289,26 @@ Class LookupOp from Object
 		jvReplace(java_do("new",["java.awt.image.LookupOp",P1,P2])[2])
 		return self
 
+	Func createCompatibleDestImage_1 P1
+		return jFinish(java_do("call",[nHandle,"createCompatibleDestImage",P1]))
+
 	Func createCompatibleDestImage P1,P2
 		return jFinish(java_do("call",[nHandle,"createCompatibleDestImage",P1,P2]))
 
 	Func createCompatibleDestRaster P1
 		return jFinish(java_do("call",[nHandle,"createCompatibleDestRaster",P1]))
 
+	Func filter_1 P1
+		return jFinish(java_do("call",[nHandle,"filter",P1]))
+
 	Func filter P1,P2
 		return jFinish(java_do("call",[nHandle,"filter",P1,P2]))
 
 	Func getBounds2D P1
 		return jFinish(java_do("call",[nHandle,"getBounds2D",P1]))
+
+	Func getPoint2D_1 P1
+		return jFinish(java_do("call",[nHandle,"getPoint2D",P1]))
 
 	Func getPoint2D P1,P2
 		return jFinish(java_do("call",[nHandle,"getPoint2D",P1,P2]))
@@ -2165,6 +2347,10 @@ Class MemoryImageSource from Object
 
 	Func isConsumer P1
 		return java_do("call",[nHandle,"isConsumer",P1])
+
+	Func newPixels_1 P1
+		java_do("call",[nHandle,"newPixels",P1])
+		return self
 
 	Func newPixels
 		java_do("call",[nHandle,"newPixels"])
@@ -2230,6 +2416,9 @@ Class MultiPixelPackedSampleModel from SampleModel
 	Func getDataBitOffset
 		return java_do("call",[nHandle,"getDataBitOffset"])
 
+	Func getOffset_1 P1
+		return java_do("call",[nHandle,"getOffset",P1])
+
 	Func getOffset P1,P2
 		return java_do("call",[nHandle,"getOffset",P1,P2])
 
@@ -2259,6 +2448,9 @@ Class MultiResolutionImage from JavaObject
 
 	Func init
 		return self
+
+	Func getResolutionVariant_1 P1
+		return jFinish(java_do("call",[nHandle,"getResolutionVariant",P1]))
 
 	Func getResolutionVariant P1,P2
 		return jFinish(java_do("call",[nHandle,"getResolutionVariant",P1,P2]))
@@ -2333,12 +2525,20 @@ Class PixelGrabber from Object
 		java_do("call",[nHandle,"setColorModel",P1])
 		return self
 
+	Func setDimensions_1 P1
+		java_do("call",[nHandle,"setDimensions",P1])
+		return self
+
 	Func setDimensions P1,P2
 		java_do("call",[nHandle,"setDimensions",P1,P2])
 		return self
 
 	Func setHints P1
 		java_do("call",[nHandle,"setHints",P1])
+		return self
+
+	Func setPixels_1 P1
+		java_do("call",[nHandle,"setPixels",P1])
 		return self
 
 	Func setPixels P1,P2,P3,P4,P5,P6,P7,P8
@@ -2429,11 +2629,22 @@ Class RGBImageFilter from ImageFilter
 	Func filterIndexColorModel P1
 		return jFinish(java_do("call",[nHandle,"filterIndexColorModel",P1]))
 
+	Func filterRGB_1 P1
+		return java_do("call",[nHandle,"filterRGB",P1])
+
 	Func filterRGB P1,P2,P3
 		return java_do("call",[nHandle,"filterRGB",P1,P2,P3])
 
+	Func filterRGBPixels_1 P1
+		java_do("call",[nHandle,"filterRGBPixels",P1])
+		return self
+
 	Func filterRGBPixels P1,P2,P3,P4,P5,P6,P7
 		java_do("call",[nHandle,"filterRGBPixels",P1,P2,P3,P4,P5,P6,P7])
+		return self
+
+	Func substituteColorModel_1 P1
+		java_do("call",[nHandle,"substituteColorModel",P1])
 		return self
 
 	Func substituteColorModel P1,P2
@@ -2461,6 +2672,9 @@ Class Raster from Object
 	Func init
 		return self
 
+	Func createBandedRaster_1 P1
+		return jFinish(java_do("scall",["java.awt.image.Raster","createBandedRaster",P1]))
+
 	Func createBandedRaster P1,P2,P3,P4,P5
 		return jFinish(java_do("scall",["java.awt.image.Raster","createBandedRaster",P1,P2,P3,P4,P5]))
 
@@ -2469,6 +2683,9 @@ Class Raster from Object
 
 	Func createBandedRaster_7 P1,P2,P3,P4,P5,P6,P7
 		return jFinish(java_do("scall",["java.awt.image.Raster","createBandedRaster",P1,P2,P3,P4,P5,P6,P7]))
+
+	Func createChild_1 P1
+		return jFinish(java_do("call",[nHandle,"createChild",P1]))
 
 	Func createChild P1,P2,P3,P4,P5,P6,P7
 		return jFinish(java_do("call",[nHandle,"createChild",P1,P2,P3,P4,P5,P6,P7]))
@@ -2488,6 +2705,9 @@ Class Raster from Object
 	Func createCompatibleWritableRaster_4 P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"createCompatibleWritableRaster",P1,P2,P3,P4]))
 
+	Func createInterleavedRaster_1 P1
+		return jFinish(java_do("scall",["java.awt.image.Raster","createInterleavedRaster",P1]))
+
 	Func createInterleavedRaster P1,P2,P3,P4,P5
 		return jFinish(java_do("scall",["java.awt.image.Raster","createInterleavedRaster",P1,P2,P3,P4,P5]))
 
@@ -2496,6 +2716,9 @@ Class Raster from Object
 
 	Func createInterleavedRaster_7 P1,P2,P3,P4,P5,P6,P7
 		return jFinish(java_do("scall",["java.awt.image.Raster","createInterleavedRaster",P1,P2,P3,P4,P5,P6,P7]))
+
+	Func createPackedRaster_1 P1
+		return jFinish(java_do("scall",["java.awt.image.Raster","createPackedRaster",P1]))
 
 	Func createPackedRaster P1,P2,P3,P4,P5
 		return jFinish(java_do("scall",["java.awt.image.Raster","createPackedRaster",P1,P2,P3,P4,P5]))
@@ -2506,11 +2729,20 @@ Class Raster from Object
 	Func createPackedRaster_6 P1,P2,P3,P4,P5,P6
 		return jFinish(java_do("scall",["java.awt.image.Raster","createPackedRaster",P1,P2,P3,P4,P5,P6]))
 
+	Func createRaster_1 P1
+		return jFinish(java_do("scall",["java.awt.image.Raster","createRaster",P1]))
+
 	Func createRaster P1,P2,P3
 		return jFinish(java_do("scall",["java.awt.image.Raster","createRaster",P1,P2,P3]))
 
+	Func createTranslatedChild_1 P1
+		return jFinish(java_do("call",[nHandle,"createTranslatedChild",P1]))
+
 	Func createTranslatedChild P1,P2
 		return jFinish(java_do("call",[nHandle,"createTranslatedChild",P1,P2]))
+
+	Func createWritableRaster_1 P1
+		return jFinish(java_do("scall",["java.awt.image.Raster","createWritableRaster",P1]))
 
 	Func createWritableRaster P1,P2
 		return jFinish(java_do("scall",["java.awt.image.Raster","createWritableRaster",P1,P2]))
@@ -2526,6 +2758,9 @@ Class Raster from Object
 
 	Func getDataBuffer
 		return jFinish(java_do("call",[nHandle,"getDataBuffer"]))
+
+	Func getDataElements_1 P1
+		return jFinish(java_do("call",[nHandle,"getDataElements",P1]))
 
 	Func getDataElements P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getDataElements",P1,P2,P3]))
@@ -2554,17 +2789,32 @@ Class Raster from Object
 	Func getParent
 		return jFinish(java_do("call",[nHandle,"getParent"]))
 
+	Func getPixel_1 P1
+		return jFinish(java_do("call",[nHandle,"getPixel",P1]))
+
 	Func getPixel P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getPixel",P1,P2,P3]))
+
+	Func getPixels_1 P1
+		return jFinish(java_do("call",[nHandle,"getPixels",P1]))
 
 	Func getPixels P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"getPixels",P1,P2,P3,P4,P5]))
 
+	Func getSample_1 P1
+		return java_do("call",[nHandle,"getSample",P1])
+
 	Func getSample P1,P2,P3
 		return java_do("call",[nHandle,"getSample",P1,P2,P3])
 
+	Func getSampleDouble_1 P1
+		return java_do("call",[nHandle,"getSampleDouble",P1])
+
 	Func getSampleDouble P1,P2,P3
 		return java_do("call",[nHandle,"getSampleDouble",P1,P2,P3])
+
+	Func getSampleFloat_1 P1
+		return java_do("call",[nHandle,"getSampleFloat",P1])
 
 	Func getSampleFloat P1,P2,P3
 		return java_do("call",[nHandle,"getSampleFloat",P1,P2,P3])
@@ -2577,6 +2827,9 @@ Class Raster from Object
 
 	Func getSampleModelTranslateY
 		return java_do("call",[nHandle,"getSampleModelTranslateY"])
+
+	Func getSamples_1 P1
+		return jFinish(java_do("call",[nHandle,"getSamples",P1]))
 
 	Func getSamples P1,P2,P3,P4,P5,P6
 		return jFinish(java_do("call",[nHandle,"getSamples",P1,P2,P3,P4,P5,P6]))
@@ -2633,11 +2886,17 @@ Class RasterOp from JavaObject
 	Func createCompatibleDestRaster P1
 		return jFinish(java_do("call",[nHandle,"createCompatibleDestRaster",P1]))
 
+	Func filter_1 P1
+		return jFinish(java_do("call",[nHandle,"filter",P1]))
+
 	Func filter P1,P2
 		return jFinish(java_do("call",[nHandle,"filter",P1,P2]))
 
 	Func getBounds2D P1
 		return jFinish(java_do("call",[nHandle,"getBounds2D",P1]))
+
+	Func getPoint2D_1 P1
+		return jFinish(java_do("call",[nHandle,"getPoint2D",P1]))
 
 	Func getPoint2D P1,P2
 		return jFinish(java_do("call",[nHandle,"getPoint2D",P1,P2]))
@@ -2714,6 +2973,9 @@ Class RenderedImage from JavaObject
 	Func getSources
 		return jFinish(java_do("call",[nHandle,"getSources"]))
 
+	Func getTile_1 P1
+		return jFinish(java_do("call",[nHandle,"getTile",P1]))
+
 	Func getTile P1,P2
 		return jFinish(java_do("call",[nHandle,"getTile",P1,P2]))
 
@@ -2754,11 +3016,17 @@ Class RescaleOp from Object
 		jvReplace(java_do("new",["java.awt.image.RescaleOp",P1,P2,P3])[2])
 		return self
 
+	Func createCompatibleDestImage_1 P1
+		return jFinish(java_do("call",[nHandle,"createCompatibleDestImage",P1]))
+
 	Func createCompatibleDestImage P1,P2
 		return jFinish(java_do("call",[nHandle,"createCompatibleDestImage",P1,P2]))
 
 	Func createCompatibleDestRaster P1
 		return jFinish(java_do("call",[nHandle,"createCompatibleDestRaster",P1]))
+
+	Func filter_1 P1
+		return jFinish(java_do("call",[nHandle,"filter",P1]))
 
 	Func filter P1,P2
 		return jFinish(java_do("call",[nHandle,"filter",P1,P2]))
@@ -2771,6 +3039,9 @@ Class RescaleOp from Object
 
 	Func getOffsets P1
 		return jFinish(java_do("call",[nHandle,"getOffsets",P1]))
+
+	Func getPoint2D_1 P1
+		return jFinish(java_do("call",[nHandle,"getPoint2D",P1]))
 
 	Func getPoint2D P1,P2
 		return jFinish(java_do("call",[nHandle,"getPoint2D",P1,P2]))
@@ -2834,6 +3105,9 @@ Class SinglePixelPackedSampleModel from SampleModel
 	Func getBitOffsets
 		return jFinish(java_do("call",[nHandle,"getBitOffsets"]))
 
+	Func getOffset_1 P1
+		return java_do("call",[nHandle,"getOffset",P1])
+
 	Func getOffset P1,P2
 		return java_do("call",[nHandle,"getOffset",P1,P2])
 
@@ -2859,6 +3133,10 @@ Class TileObserver from JavaObject
 	ok
 
 	Func init
+		return self
+
+	Func tileUpdate_1 P1
+		java_do("call",[nHandle,"tileUpdate",P1])
 		return self
 
 	Func tileUpdate P1,P2,P3,P4
@@ -2973,14 +3251,24 @@ Class WritableRaster from Raster
 	Func init
 		return self
 
+	Func createWritableChild_1 P1
+		return jFinish(java_do("call",[nHandle,"createWritableChild",P1]))
+
 	Func createWritableChild P1,P2,P3,P4,P5,P6,P7
 		return jFinish(java_do("call",[nHandle,"createWritableChild",P1,P2,P3,P4,P5,P6,P7]))
+
+	Func createWritableTranslatedChild_1 P1
+		return jFinish(java_do("call",[nHandle,"createWritableTranslatedChild",P1]))
 
 	Func createWritableTranslatedChild P1,P2
 		return jFinish(java_do("call",[nHandle,"createWritableTranslatedChild",P1,P2]))
 
 	Func getWritableParent
 		return jFinish(java_do("call",[nHandle,"getWritableParent"]))
+
+	Func setDataElements_1 P1
+		java_do("call",[nHandle,"setDataElements",P1])
+		return self
 
 	Func setDataElements P1,P2,P3
 		java_do("call",[nHandle,"setDataElements",P1,P2,P3])
@@ -2994,8 +3282,16 @@ Class WritableRaster from Raster
 		java_do("call",[nHandle,"setDataElements",P1,P2,P3,P4,P5])
 		return self
 
+	Func setPixel_1 P1
+		java_do("call",[nHandle,"setPixel",P1])
+		return self
+
 	Func setPixel P1,P2,P3
 		java_do("call",[nHandle,"setPixel",P1,P2,P3])
+		return self
+
+	Func setPixels_1 P1
+		java_do("call",[nHandle,"setPixels",P1])
 		return self
 
 	Func setPixels P1,P2,P3,P4,P5
@@ -3014,8 +3310,16 @@ Class WritableRaster from Raster
 		java_do("call",[nHandle,"setRect",P1,P2,P3])
 		return self
 
+	Func setSample_1 P1
+		java_do("call",[nHandle,"setSample",P1])
+		return self
+
 	Func setSample P1,P2,P3,P4
 		java_do("call",[nHandle,"setSample",P1,P2,P3,P4])
+		return self
+
+	Func setSamples_1 P1
+		java_do("call",[nHandle,"setSamples",P1])
 		return self
 
 	Func setSamples P1,P2,P3,P4,P5,P6
@@ -3095,6 +3399,9 @@ Class WritableRenderedImage from JavaObject
 	Func getSources
 		return jFinish(java_do("call",[nHandle,"getSources"]))
 
+	Func getTile_1 P1
+		return jFinish(java_do("call",[nHandle,"getTile",P1]))
+
 	Func getTile P1,P2
 		return jFinish(java_do("call",[nHandle,"getTile",P1,P2]))
 
@@ -3113,6 +3420,9 @@ Class WritableRenderedImage from JavaObject
 	Func getWidth
 		return java_do("call",[nHandle,"getWidth"])
 
+	Func getWritableTile_1 P1
+		return jFinish(java_do("call",[nHandle,"getWritableTile",P1]))
+
 	Func getWritableTile P1,P2
 		return jFinish(java_do("call",[nHandle,"getWritableTile",P1,P2]))
 
@@ -3122,8 +3432,15 @@ Class WritableRenderedImage from JavaObject
 	Func hasTileWriters
 		return java_do("call",[nHandle,"hasTileWriters"])
 
+	Func isTileWritable_1 P1
+		return java_do("call",[nHandle,"isTileWritable",P1])
+
 	Func isTileWritable P1,P2
 		return java_do("call",[nHandle,"isTileWritable",P1,P2])
+
+	Func releaseWritableTile_1 P1
+		java_do("call",[nHandle,"releaseWritableTile",P1])
+		return self
 
 	Func releaseWritableTile P1,P2
 		java_do("call",[nHandle,"releaseWritableTile",P1,P2])

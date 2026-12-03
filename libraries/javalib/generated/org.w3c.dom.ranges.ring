@@ -72,6 +72,9 @@ Class Range from JavaObject
 		java_do("call",[nHandle,"collapse",P1])
 		return self
 
+	Func compareBoundaryPoints_1 P1
+		return java_do("call",[nHandle,"compareBoundaryPoints",P1])
+
 	Func compareBoundaryPoints P1,P2
 		return java_do("call",[nHandle,"compareBoundaryPoints",P1,P2])
 
@@ -116,6 +119,10 @@ Class Range from JavaObject
 		java_do("call",[nHandle,"selectNodeContents",P1])
 		return self
 
+	Func setEnd_1 P1
+		java_do("call",[nHandle,"setEnd",P1])
+		return self
+
 	Func setEnd P1,P2
 		java_do("call",[nHandle,"setEnd",P1,P2])
 		return self
@@ -126,6 +133,10 @@ Class Range from JavaObject
 
 	Func setEndBefore P1
 		java_do("call",[nHandle,"setEndBefore",P1])
+		return self
+
+	Func setStart_1 P1
+		java_do("call",[nHandle,"setStart",P1])
 		return self
 
 	Func setStart P1,P2

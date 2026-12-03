@@ -306,7 +306,7 @@ Class SQLException from Exception
 		jvReplace(java_do("new",["java.sql.SQLException",P1])[2])
 		return self
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
@@ -382,6 +382,9 @@ Class Blob from JavaObject
 		java_do("call",[nHandle,"free"])
 		return self
 
+	Func getBinaryStream_1 P1
+		return jFinish(java_do("call",[nHandle,"getBinaryStream",P1]))
+
 	Func getBinaryStream
 		return jFinish(java_do("call",[nHandle,"getBinaryStream"]))
 
@@ -391,17 +394,26 @@ Class Blob from JavaObject
 	Func getBinaryStream_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"getBinaryStream",P1,P2]))
 
+	Func getBytes_1 P1
+		return jFinish(java_do("call",[nHandle,"getBytes",P1]))
+
 	Func getBytes P1,P2
 		return jFinish(java_do("call",[nHandle,"getBytes",P1,P2]))
 
 	Func length
 		return java_do("call",[nHandle,"length"])
 
+	Func position_1 P1
+		return java_do("call",[nHandle,"position",P1])
+
 	Func position P1,P2
 		return java_do("call",[nHandle,"position",P1,P2])
 
 	Func setBinaryStream P1
 		return jFinish(java_do("call",[nHandle,"setBinaryStream",P1]))
+
+	Func setBytes_1 P1
+		return java_do("call",[nHandle,"setBytes",P1])
 
 	Func setBytes P1,P2
 		return java_do("call",[nHandle,"setBytes",P1,P2])
@@ -479,6 +491,9 @@ Class CallableStatement from JavaObject
 	Func closeOnCompletion
 		java_do("call",[nHandle,"closeOnCompletion"])
 		return self
+
+	Func enquoteIdentifier_1 P1
+		return jFinish(java_do("call",[nHandle,"enquoteIdentifier",P1]))
 
 	Func enquoteIdentifier P1,P2
 		return jFinish(java_do("call",[nHandle,"enquoteIdentifier",P1,P2]))
@@ -720,6 +735,10 @@ Class CallableStatement from JavaObject
 	Func isWrapperFor P1
 		return java_do("call",[nHandle,"isWrapperFor",P1])
 
+	Func registerOutParameter_1 P1
+		java_do("call",[nHandle,"registerOutParameter",P1])
+		return self
+
 	Func registerOutParameter P1,P2
 		java_do("call",[nHandle,"registerOutParameter",P1,P2])
 		return self
@@ -732,8 +751,16 @@ Class CallableStatement from JavaObject
 		java_do("call",[nHandle,"registerOutParameter",P1,P2,P3])
 		return self
 
+	Func setArray_1 P1
+		java_do("call",[nHandle,"setArray",P1])
+		return self
+
 	Func setArray P1,P2
 		java_do("call",[nHandle,"setArray",P1,P2])
+		return self
+
+	Func setAsciiStream_1 P1
+		java_do("call",[nHandle,"setAsciiStream",P1])
 		return self
 
 	Func setAsciiStream P1,P2
@@ -748,8 +775,16 @@ Class CallableStatement from JavaObject
 		java_do("call",[nHandle,"setAsciiStream",P1,P2,P3])
 		return self
 
+	Func setBigDecimal_1 P1
+		java_do("call",[nHandle,"setBigDecimal",P1])
+		return self
+
 	Func setBigDecimal P1,P2
 		java_do("call",[nHandle,"setBigDecimal",P1,P2])
+		return self
+
+	Func setBinaryStream_1 P1
+		java_do("call",[nHandle,"setBinaryStream",P1])
 		return self
 
 	Func setBinaryStream P1,P2
@@ -764,6 +799,10 @@ Class CallableStatement from JavaObject
 		java_do("call",[nHandle,"setBinaryStream",P1,P2,P3])
 		return self
 
+	Func setBlob_1 P1
+		java_do("call",[nHandle,"setBlob",P1])
+		return self
+
 	Func setBlob P1,P2
 		java_do("call",[nHandle,"setBlob",P1,P2])
 		return self
@@ -776,16 +815,32 @@ Class CallableStatement from JavaObject
 		java_do("call",[nHandle,"setBlob",P1,P2,P3])
 		return self
 
+	Func setBoolean_1 P1
+		java_do("call",[nHandle,"setBoolean",P1])
+		return self
+
 	Func setBoolean P1,P2
 		java_do("call",[nHandle,"setBoolean",P1,P2])
+		return self
+
+	Func setByte_1 P1
+		java_do("call",[nHandle,"setByte",P1])
 		return self
 
 	Func setByte P1,P2
 		java_do("call",[nHandle,"setByte",P1,P2])
 		return self
 
+	Func setBytes_1 P1
+		java_do("call",[nHandle,"setBytes",P1])
+		return self
+
 	Func setBytes P1,P2
 		java_do("call",[nHandle,"setBytes",P1,P2])
+		return self
+
+	Func setCharacterStream_1 P1
+		java_do("call",[nHandle,"setCharacterStream",P1])
 		return self
 
 	Func setCharacterStream P1,P2
@@ -798,6 +853,10 @@ Class CallableStatement from JavaObject
 
 	Func setCharacterStream_3 P1,P2,P3
 		java_do("call",[nHandle,"setCharacterStream",P1,P2,P3])
+		return self
+
+	Func setClob_1 P1
+		java_do("call",[nHandle,"setClob",P1])
 		return self
 
 	Func setClob P1,P2
@@ -816,6 +875,10 @@ Class CallableStatement from JavaObject
 		java_do("call",[nHandle,"setCursorName",P1])
 		return self
 
+	Func setDate_1 P1
+		java_do("call",[nHandle,"setDate",P1])
+		return self
+
 	Func setDate P1,P2
 		java_do("call",[nHandle,"setDate",P1,P2])
 		return self
@@ -826,6 +889,10 @@ Class CallableStatement from JavaObject
 
 	Func setDate_3 P1,P2,P3
 		java_do("call",[nHandle,"setDate",P1,P2,P3])
+		return self
+
+	Func setDouble_1 P1
+		java_do("call",[nHandle,"setDouble",P1])
 		return self
 
 	Func setDouble P1,P2
@@ -844,8 +911,16 @@ Class CallableStatement from JavaObject
 		java_do("call",[nHandle,"setFetchSize",P1])
 		return self
 
+	Func setFloat_1 P1
+		java_do("call",[nHandle,"setFloat",P1])
+		return self
+
 	Func setFloat P1,P2
 		java_do("call",[nHandle,"setFloat",P1,P2])
+		return self
+
+	Func setInt_1 P1
+		java_do("call",[nHandle,"setInt",P1])
 		return self
 
 	Func setInt P1,P2
@@ -854,6 +929,10 @@ Class CallableStatement from JavaObject
 
 	Func setLargeMaxRows P1
 		java_do("call",[nHandle,"setLargeMaxRows",P1])
+		return self
+
+	Func setLong_1 P1
+		java_do("call",[nHandle,"setLong",P1])
 		return self
 
 	Func setLong P1,P2
@@ -868,6 +947,10 @@ Class CallableStatement from JavaObject
 		java_do("call",[nHandle,"setMaxRows",P1])
 		return self
 
+	Func setNCharacterStream_1 P1
+		java_do("call",[nHandle,"setNCharacterStream",P1])
+		return self
+
 	Func setNCharacterStream P1,P2
 		java_do("call",[nHandle,"setNCharacterStream",P1,P2])
 		return self
@@ -878,6 +961,10 @@ Class CallableStatement from JavaObject
 
 	Func setNCharacterStream_3 P1,P2,P3
 		java_do("call",[nHandle,"setNCharacterStream",P1,P2,P3])
+		return self
+
+	Func setNClob_1 P1
+		java_do("call",[nHandle,"setNClob",P1])
 		return self
 
 	Func setNClob P1,P2
@@ -892,8 +979,16 @@ Class CallableStatement from JavaObject
 		java_do("call",[nHandle,"setNClob",P1,P2,P3])
 		return self
 
+	Func setNString_1 P1
+		java_do("call",[nHandle,"setNString",P1])
+		return self
+
 	Func setNString P1,P2
 		java_do("call",[nHandle,"setNString",P1,P2])
+		return self
+
+	Func setNull_1 P1
+		java_do("call",[nHandle,"setNull",P1])
 		return self
 
 	Func setNull P1,P2
@@ -906,6 +1001,10 @@ Class CallableStatement from JavaObject
 
 	Func setNull_3 P1,P2,P3
 		java_do("call",[nHandle,"setNull",P1,P2,P3])
+		return self
+
+	Func setObject_1 P1
+		java_do("call",[nHandle,"setObject",P1])
 		return self
 
 	Func setObject P1,P2
@@ -932,24 +1031,48 @@ Class CallableStatement from JavaObject
 		java_do("call",[nHandle,"setQueryTimeout",P1])
 		return self
 
+	Func setRef_1 P1
+		java_do("call",[nHandle,"setRef",P1])
+		return self
+
 	Func setRef P1,P2
 		java_do("call",[nHandle,"setRef",P1,P2])
+		return self
+
+	Func setRowId_1 P1
+		java_do("call",[nHandle,"setRowId",P1])
 		return self
 
 	Func setRowId P1,P2
 		java_do("call",[nHandle,"setRowId",P1,P2])
 		return self
 
+	Func setShort_1 P1
+		java_do("call",[nHandle,"setShort",P1])
+		return self
+
 	Func setShort P1,P2
 		java_do("call",[nHandle,"setShort",P1,P2])
+		return self
+
+	Func setSQLXML_1 P1
+		java_do("call",[nHandle,"setSQLXML",P1])
 		return self
 
 	Func setSQLXML P1,P2
 		java_do("call",[nHandle,"setSQLXML",P1,P2])
 		return self
 
+	Func setString_1 P1
+		java_do("call",[nHandle,"setString",P1])
+		return self
+
 	Func setString P1,P2
 		java_do("call",[nHandle,"setString",P1,P2])
+		return self
+
+	Func setTime_1 P1
+		java_do("call",[nHandle,"setTime",P1])
 		return self
 
 	Func setTime P1,P2
@@ -964,6 +1087,10 @@ Class CallableStatement from JavaObject
 		java_do("call",[nHandle,"setTime",P1,P2,P3])
 		return self
 
+	Func setTimestamp_1 P1
+		java_do("call",[nHandle,"setTimestamp",P1])
+		return self
+
 	Func setTimestamp P1,P2
 		java_do("call",[nHandle,"setTimestamp",P1,P2])
 		return self
@@ -976,8 +1103,16 @@ Class CallableStatement from JavaObject
 		java_do("call",[nHandle,"setTimestamp",P1,P2,P3])
 		return self
 
+	Func setUnicodeStream_1 P1
+		java_do("call",[nHandle,"setUnicodeStream",P1])
+		return self
+
 	Func setUnicodeStream P1,P2,P3
 		java_do("call",[nHandle,"setUnicodeStream",P1,P2,P3])
+		return self
+
+	Func setURL_1 P1
+		java_do("call",[nHandle,"setURL",P1])
 		return self
 
 	Func setURL P1,P2
@@ -1039,9 +1174,6 @@ Class ClientInfoStatus from Enum
 	Func valueOf P1
 		return jFinish(java_do("scall",["java.sql.ClientInfoStatus","valueOf",P1]))
 
-	Func valueOf_1 P1
-		return jFinish(java_do("scall",["java.sql.ClientInfoStatus","valueOf",P1]))
-
 	Func valueOf_2 P1,P2
 		return jFinish(java_do("scall",["java.sql.ClientInfoStatus","valueOf",P1,P2]))
 
@@ -1088,6 +1220,9 @@ Class Clob from JavaObject
 	Func getAsciiStream
 		return jFinish(java_do("call",[nHandle,"getAsciiStream"]))
 
+	Func getCharacterStream_1 P1
+		return jFinish(java_do("call",[nHandle,"getCharacterStream",P1]))
+
 	Func getCharacterStream
 		return jFinish(java_do("call",[nHandle,"getCharacterStream"]))
 
@@ -1097,11 +1232,17 @@ Class Clob from JavaObject
 	Func getCharacterStream_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"getCharacterStream",P1,P2]))
 
+	Func getSubString_1 P1
+		return jFinish(java_do("call",[nHandle,"getSubString",P1]))
+
 	Func getSubString P1,P2
 		return jFinish(java_do("call",[nHandle,"getSubString",P1,P2]))
 
 	Func length
 		return java_do("call",[nHandle,"length"])
+
+	Func position_1 P1
+		return java_do("call",[nHandle,"position",P1])
 
 	Func position P1,P2
 		return java_do("call",[nHandle,"position",P1,P2])
@@ -1111,6 +1252,9 @@ Class Clob from JavaObject
 
 	Func setCharacterStream P1
 		return jFinish(java_do("call",[nHandle,"setCharacterStream",P1]))
+
+	Func setString_1 P1
+		return java_do("call",[nHandle,"setString",P1])
 
 	Func setString P1,P2
 		return java_do("call",[nHandle,"setString",P1,P2])
@@ -1171,6 +1315,9 @@ Class Connection from JavaObject
 		java_do("call",[nHandle,"commit"])
 		return self
 
+	Func createArrayOf_1 P1
+		return jFinish(java_do("call",[nHandle,"createArrayOf",P1]))
+
 	Func createArrayOf P1,P2
 		return jFinish(java_do("call",[nHandle,"createArrayOf",P1,P2]))
 
@@ -1186,6 +1333,9 @@ Class Connection from JavaObject
 	Func createSQLXML
 		return jFinish(java_do("call",[nHandle,"createSQLXML"]))
 
+	Func createStatement_1 P1
+		return jFinish(java_do("call",[nHandle,"createStatement",P1]))
+
 	Func createStatement
 		return jFinish(java_do("call",[nHandle,"createStatement"]))
 
@@ -1197,6 +1347,9 @@ Class Connection from JavaObject
 
 	Func createStatement_3 P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"createStatement",P1,P2,P3]))
+
+	Func createStruct_1 P1
+		return jFinish(java_do("call",[nHandle,"createStruct",P1]))
 
 	Func createStruct P1,P2
 		return jFinish(java_do("call",[nHandle,"createStruct",P1,P2]))
@@ -1323,6 +1476,10 @@ Class Connection from JavaObject
 		java_do("call",[nHandle,"setHoldability",P1])
 		return self
 
+	Func setNetworkTimeout_1 P1
+		java_do("call",[nHandle,"setNetworkTimeout",P1])
+		return self
+
 	Func setNetworkTimeout P1,P2
 		java_do("call",[nHandle,"setNetworkTimeout",P1,P2])
 		return self
@@ -1355,6 +1512,9 @@ Class Connection from JavaObject
 	Func setShardingKey_2 P1,P2
 		java_do("call",[nHandle,"setShardingKey",P1,P2])
 		return self
+
+	Func setShardingKeyIfValid_1 P1
+		return java_do("call",[nHandle,"setShardingKeyIfValid",P1])
 
 	Func setShardingKeyIfValid P1,P2
 		return java_do("call",[nHandle,"setShardingKeyIfValid",P1,P2])
@@ -1599,8 +1759,14 @@ Class DatabaseMetaData from JavaObject
 	Func generatedKeyAlwaysReturned
 		return java_do("call",[nHandle,"generatedKeyAlwaysReturned"])
 
+	Func getAttributes_1 P1
+		return jFinish(java_do("call",[nHandle,"getAttributes",P1]))
+
 	Func getAttributes P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getAttributes",P1,P2,P3,P4]))
+
+	Func getBestRowIdentifier_1 P1
+		return jFinish(java_do("call",[nHandle,"getBestRowIdentifier",P1]))
 
 	Func getBestRowIdentifier P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"getBestRowIdentifier",P1,P2,P3,P4,P5]))
@@ -1617,14 +1783,23 @@ Class DatabaseMetaData from JavaObject
 	Func getClientInfoProperties
 		return jFinish(java_do("call",[nHandle,"getClientInfoProperties"]))
 
+	Func getColumnPrivileges_1 P1
+		return jFinish(java_do("call",[nHandle,"getColumnPrivileges",P1]))
+
 	Func getColumnPrivileges P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getColumnPrivileges",P1,P2,P3,P4]))
+
+	Func getColumns_1 P1
+		return jFinish(java_do("call",[nHandle,"getColumns",P1]))
 
 	Func getColumns P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getColumns",P1,P2,P3,P4]))
 
 	Func getConnection
 		return jFinish(java_do("call",[nHandle,"getConnection"]))
+
+	Func getCrossReference_1 P1
+		return jFinish(java_do("call",[nHandle,"getCrossReference",P1]))
 
 	Func getCrossReference P1,P2,P3,P4,P5,P6
 		return jFinish(java_do("call",[nHandle,"getCrossReference",P1,P2,P3,P4,P5,P6]))
@@ -1656,14 +1831,23 @@ Class DatabaseMetaData from JavaObject
 	Func getDriverVersion
 		return jFinish(java_do("call",[nHandle,"getDriverVersion"]))
 
+	Func getExportedKeys_1 P1
+		return jFinish(java_do("call",[nHandle,"getExportedKeys",P1]))
+
 	Func getExportedKeys P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getExportedKeys",P1,P2,P3]))
 
 	Func getExtraNameCharacters
 		return jFinish(java_do("call",[nHandle,"getExtraNameCharacters"]))
 
+	Func getFunctionColumns_1 P1
+		return jFinish(java_do("call",[nHandle,"getFunctionColumns",P1]))
+
 	Func getFunctionColumns P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getFunctionColumns",P1,P2,P3,P4]))
+
+	Func getFunctions_1 P1
+		return jFinish(java_do("call",[nHandle,"getFunctions",P1]))
 
 	Func getFunctions P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getFunctions",P1,P2,P3]))
@@ -1671,8 +1855,14 @@ Class DatabaseMetaData from JavaObject
 	Func getIdentifierQuoteString
 		return jFinish(java_do("call",[nHandle,"getIdentifierQuoteString"]))
 
+	Func getImportedKeys_1 P1
+		return jFinish(java_do("call",[nHandle,"getImportedKeys",P1]))
+
 	Func getImportedKeys P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getImportedKeys",P1,P2,P3]))
+
+	Func getIndexInfo_1 P1
+		return jFinish(java_do("call",[nHandle,"getIndexInfo",P1]))
 
 	Func getIndexInfo P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"getIndexInfo",P1,P2,P3,P4,P5]))
@@ -1749,17 +1939,29 @@ Class DatabaseMetaData from JavaObject
 	Func getNumericFunctions
 		return jFinish(java_do("call",[nHandle,"getNumericFunctions"]))
 
+	Func getPrimaryKeys_1 P1
+		return jFinish(java_do("call",[nHandle,"getPrimaryKeys",P1]))
+
 	Func getPrimaryKeys P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getPrimaryKeys",P1,P2,P3]))
 
+	Func getProcedureColumns_1 P1
+		return jFinish(java_do("call",[nHandle,"getProcedureColumns",P1]))
+
 	Func getProcedureColumns P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getProcedureColumns",P1,P2,P3,P4]))
+
+	Func getProcedures_1 P1
+		return jFinish(java_do("call",[nHandle,"getProcedures",P1]))
 
 	Func getProcedures P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getProcedures",P1,P2,P3]))
 
 	Func getProcedureTerm
 		return jFinish(java_do("call",[nHandle,"getProcedureTerm"]))
+
+	Func getPseudoColumns_1 P1
+		return jFinish(java_do("call",[nHandle,"getPseudoColumns",P1]))
 
 	Func getPseudoColumns P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getPseudoColumns",P1,P2,P3,P4]))
@@ -1769,6 +1971,9 @@ Class DatabaseMetaData from JavaObject
 
 	Func getRowIdLifetime
 		return jFinish(java_do("call",[nHandle,"getRowIdLifetime"]))
+
+	Func getSchemas_1 P1
+		return jFinish(java_do("call",[nHandle,"getSchemas",P1]))
 
 	Func getSchemas
 		return jFinish(java_do("call",[nHandle,"getSchemas"]))
@@ -1794,8 +1999,14 @@ Class DatabaseMetaData from JavaObject
 	Func getStringFunctions
 		return jFinish(java_do("call",[nHandle,"getStringFunctions"]))
 
+	Func getSuperTables_1 P1
+		return jFinish(java_do("call",[nHandle,"getSuperTables",P1]))
+
 	Func getSuperTables P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getSuperTables",P1,P2,P3]))
+
+	Func getSuperTypes_1 P1
+		return jFinish(java_do("call",[nHandle,"getSuperTypes",P1]))
 
 	Func getSuperTypes P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getSuperTypes",P1,P2,P3]))
@@ -1803,8 +2014,14 @@ Class DatabaseMetaData from JavaObject
 	Func getSystemFunctions
 		return jFinish(java_do("call",[nHandle,"getSystemFunctions"]))
 
+	Func getTablePrivileges_1 P1
+		return jFinish(java_do("call",[nHandle,"getTablePrivileges",P1]))
+
 	Func getTablePrivileges P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getTablePrivileges",P1,P2,P3]))
+
+	Func getTables_1 P1
+		return jFinish(java_do("call",[nHandle,"getTables",P1]))
 
 	Func getTables P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getTables",P1,P2,P3,P4]))
@@ -1818,6 +2035,9 @@ Class DatabaseMetaData from JavaObject
 	Func getTypeInfo
 		return jFinish(java_do("call",[nHandle,"getTypeInfo"]))
 
+	Func getUDTs_1 P1
+		return jFinish(java_do("call",[nHandle,"getUDTs",P1]))
+
 	Func getUDTs P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getUDTs",P1,P2,P3,P4]))
 
@@ -1826,6 +2046,9 @@ Class DatabaseMetaData from JavaObject
 
 	Func getUserName
 		return jFinish(java_do("call",[nHandle,"getUserName"]))
+
+	Func getVersionColumns_1 P1
+		return jFinish(java_do("call",[nHandle,"getVersionColumns",P1]))
 
 	Func getVersionColumns P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getVersionColumns",P1,P2,P3]))
@@ -1932,6 +2155,9 @@ Class DatabaseMetaData from JavaObject
 	Func supportsColumnAliasing
 		return java_do("call",[nHandle,"supportsColumnAliasing"])
 
+	Func supportsConvert_1 P1
+		return java_do("call",[nHandle,"supportsConvert",P1])
+
 	Func supportsConvert
 		return java_do("call",[nHandle,"supportsConvert"])
 
@@ -2036,6 +2262,9 @@ Class DatabaseMetaData from JavaObject
 
 	Func supportsRefCursors
 		return java_do("call",[nHandle,"supportsRefCursors"])
+
+	Func supportsResultSetConcurrency_1 P1
+		return java_do("call",[nHandle,"supportsResultSetConcurrency",P1])
 
 	Func supportsResultSetConcurrency P1,P2
 		return java_do("call",[nHandle,"supportsResultSetConcurrency",P1,P2])
@@ -2353,6 +2582,9 @@ Class Driver from JavaObject
 	Func acceptsURL P1
 		return java_do("call",[nHandle,"acceptsURL",P1])
 
+	Func connect_1 P1
+		return jFinish(java_do("call",[nHandle,"connect",P1]))
+
 	Func connect P1,P2
 		return jFinish(java_do("call",[nHandle,"connect",P1,P2]))
 
@@ -2364,6 +2596,9 @@ Class Driver from JavaObject
 
 	Func getParentLogger
 		return jFinish(java_do("call",[nHandle,"getParentLogger"]))
+
+	Func getPropertyInfo_1 P1
+		return jFinish(java_do("call",[nHandle,"getPropertyInfo",P1]))
 
 	Func getPropertyInfo P1,P2
 		return jFinish(java_do("call",[nHandle,"getPropertyInfo",P1,P2]))
@@ -2560,7 +2795,7 @@ Class JDBCType from Enum
 	VARBINARY
 	LONGVARBINARY
 	NULL
-	OTHER_
+	OTHER
 	JAVA_OBJECT
 	DISTINCT
 	STRUCT
@@ -2606,9 +2841,6 @@ Class JDBCType from Enum
 		return jFinish(java_do("call",[nHandle,"getVendorTypeNumber"]))
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.sql.JDBCType","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.sql.JDBCType","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -2677,7 +2909,7 @@ Class JDBCType from Enum
 	Func GetNULL
 		return jFinish(java_do("sget",["java.sql.JDBCType","NULL"]))
 
-	Func GetOTHER_
+	Func GetOTHER
 		return jFinish(java_do("sget",["java.sql.JDBCType","OTHER"]))
 
 	Func GetJAVA_OBJECT
@@ -2762,6 +2994,9 @@ Class NClob from JavaObject
 	Func getAsciiStream
 		return jFinish(java_do("call",[nHandle,"getAsciiStream"]))
 
+	Func getCharacterStream_1 P1
+		return jFinish(java_do("call",[nHandle,"getCharacterStream",P1]))
+
 	Func getCharacterStream
 		return jFinish(java_do("call",[nHandle,"getCharacterStream"]))
 
@@ -2771,11 +3006,17 @@ Class NClob from JavaObject
 	Func getCharacterStream_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"getCharacterStream",P1,P2]))
 
+	Func getSubString_1 P1
+		return jFinish(java_do("call",[nHandle,"getSubString",P1]))
+
 	Func getSubString P1,P2
 		return jFinish(java_do("call",[nHandle,"getSubString",P1,P2]))
 
 	Func length
 		return java_do("call",[nHandle,"length"])
+
+	Func position_1 P1
+		return java_do("call",[nHandle,"position",P1])
 
 	Func position P1,P2
 		return java_do("call",[nHandle,"position",P1,P2])
@@ -2785,6 +3026,9 @@ Class NClob from JavaObject
 
 	Func setCharacterStream P1
 		return jFinish(java_do("call",[nHandle,"setCharacterStream",P1]))
+
+	Func setString_1 P1
+		return java_do("call",[nHandle,"setString",P1])
 
 	Func setString P1,P2
 		return java_do("call",[nHandle,"setString",P1,P2])
@@ -2945,6 +3189,9 @@ Class PreparedStatement from JavaObject
 		java_do("call",[nHandle,"closeOnCompletion"])
 		return self
 
+	Func enquoteIdentifier_1 P1
+		return jFinish(java_do("call",[nHandle,"enquoteIdentifier",P1]))
+
 	Func enquoteIdentifier P1,P2
 		return jFinish(java_do("call",[nHandle,"enquoteIdentifier",P1,P2]))
 
@@ -3080,8 +3327,16 @@ Class PreparedStatement from JavaObject
 	Func isWrapperFor P1
 		return java_do("call",[nHandle,"isWrapperFor",P1])
 
+	Func setArray_1 P1
+		java_do("call",[nHandle,"setArray",P1])
+		return self
+
 	Func setArray P1,P2
 		java_do("call",[nHandle,"setArray",P1,P2])
+		return self
+
+	Func setAsciiStream_1 P1
+		java_do("call",[nHandle,"setAsciiStream",P1])
 		return self
 
 	Func setAsciiStream P1,P2
@@ -3096,8 +3351,16 @@ Class PreparedStatement from JavaObject
 		java_do("call",[nHandle,"setAsciiStream",P1,P2,P3])
 		return self
 
+	Func setBigDecimal_1 P1
+		java_do("call",[nHandle,"setBigDecimal",P1])
+		return self
+
 	Func setBigDecimal P1,P2
 		java_do("call",[nHandle,"setBigDecimal",P1,P2])
+		return self
+
+	Func setBinaryStream_1 P1
+		java_do("call",[nHandle,"setBinaryStream",P1])
 		return self
 
 	Func setBinaryStream P1,P2
@@ -3112,6 +3375,10 @@ Class PreparedStatement from JavaObject
 		java_do("call",[nHandle,"setBinaryStream",P1,P2,P3])
 		return self
 
+	Func setBlob_1 P1
+		java_do("call",[nHandle,"setBlob",P1])
+		return self
+
 	Func setBlob P1,P2
 		java_do("call",[nHandle,"setBlob",P1,P2])
 		return self
@@ -3124,16 +3391,32 @@ Class PreparedStatement from JavaObject
 		java_do("call",[nHandle,"setBlob",P1,P2,P3])
 		return self
 
+	Func setBoolean_1 P1
+		java_do("call",[nHandle,"setBoolean",P1])
+		return self
+
 	Func setBoolean P1,P2
 		java_do("call",[nHandle,"setBoolean",P1,P2])
+		return self
+
+	Func setByte_1 P1
+		java_do("call",[nHandle,"setByte",P1])
 		return self
 
 	Func setByte P1,P2
 		java_do("call",[nHandle,"setByte",P1,P2])
 		return self
 
+	Func setBytes_1 P1
+		java_do("call",[nHandle,"setBytes",P1])
+		return self
+
 	Func setBytes P1,P2
 		java_do("call",[nHandle,"setBytes",P1,P2])
+		return self
+
+	Func setCharacterStream_1 P1
+		java_do("call",[nHandle,"setCharacterStream",P1])
 		return self
 
 	Func setCharacterStream P1,P2
@@ -3146,6 +3429,10 @@ Class PreparedStatement from JavaObject
 
 	Func setCharacterStream_3 P1,P2,P3
 		java_do("call",[nHandle,"setCharacterStream",P1,P2,P3])
+		return self
+
+	Func setClob_1 P1
+		java_do("call",[nHandle,"setClob",P1])
 		return self
 
 	Func setClob P1,P2
@@ -3164,6 +3451,10 @@ Class PreparedStatement from JavaObject
 		java_do("call",[nHandle,"setCursorName",P1])
 		return self
 
+	Func setDate_1 P1
+		java_do("call",[nHandle,"setDate",P1])
+		return self
+
 	Func setDate P1,P2
 		java_do("call",[nHandle,"setDate",P1,P2])
 		return self
@@ -3174,6 +3465,10 @@ Class PreparedStatement from JavaObject
 
 	Func setDate_3 P1,P2,P3
 		java_do("call",[nHandle,"setDate",P1,P2,P3])
+		return self
+
+	Func setDouble_1 P1
+		java_do("call",[nHandle,"setDouble",P1])
 		return self
 
 	Func setDouble P1,P2
@@ -3192,8 +3487,16 @@ Class PreparedStatement from JavaObject
 		java_do("call",[nHandle,"setFetchSize",P1])
 		return self
 
+	Func setFloat_1 P1
+		java_do("call",[nHandle,"setFloat",P1])
+		return self
+
 	Func setFloat P1,P2
 		java_do("call",[nHandle,"setFloat",P1,P2])
+		return self
+
+	Func setInt_1 P1
+		java_do("call",[nHandle,"setInt",P1])
 		return self
 
 	Func setInt P1,P2
@@ -3202,6 +3505,10 @@ Class PreparedStatement from JavaObject
 
 	Func setLargeMaxRows P1
 		java_do("call",[nHandle,"setLargeMaxRows",P1])
+		return self
+
+	Func setLong_1 P1
+		java_do("call",[nHandle,"setLong",P1])
 		return self
 
 	Func setLong P1,P2
@@ -3216,6 +3523,10 @@ Class PreparedStatement from JavaObject
 		java_do("call",[nHandle,"setMaxRows",P1])
 		return self
 
+	Func setNCharacterStream_1 P1
+		java_do("call",[nHandle,"setNCharacterStream",P1])
+		return self
+
 	Func setNCharacterStream P1,P2
 		java_do("call",[nHandle,"setNCharacterStream",P1,P2])
 		return self
@@ -3226,6 +3537,10 @@ Class PreparedStatement from JavaObject
 
 	Func setNCharacterStream_3 P1,P2,P3
 		java_do("call",[nHandle,"setNCharacterStream",P1,P2,P3])
+		return self
+
+	Func setNClob_1 P1
+		java_do("call",[nHandle,"setNClob",P1])
 		return self
 
 	Func setNClob P1,P2
@@ -3240,8 +3555,16 @@ Class PreparedStatement from JavaObject
 		java_do("call",[nHandle,"setNClob",P1,P2,P3])
 		return self
 
+	Func setNString_1 P1
+		java_do("call",[nHandle,"setNString",P1])
+		return self
+
 	Func setNString P1,P2
 		java_do("call",[nHandle,"setNString",P1,P2])
+		return self
+
+	Func setNull_1 P1
+		java_do("call",[nHandle,"setNull",P1])
 		return self
 
 	Func setNull P1,P2
@@ -3254,6 +3577,10 @@ Class PreparedStatement from JavaObject
 
 	Func setNull_3 P1,P2,P3
 		java_do("call",[nHandle,"setNull",P1,P2,P3])
+		return self
+
+	Func setObject_1 P1
+		java_do("call",[nHandle,"setObject",P1])
 		return self
 
 	Func setObject P1,P2
@@ -3280,24 +3607,48 @@ Class PreparedStatement from JavaObject
 		java_do("call",[nHandle,"setQueryTimeout",P1])
 		return self
 
+	Func setRef_1 P1
+		java_do("call",[nHandle,"setRef",P1])
+		return self
+
 	Func setRef P1,P2
 		java_do("call",[nHandle,"setRef",P1,P2])
+		return self
+
+	Func setRowId_1 P1
+		java_do("call",[nHandle,"setRowId",P1])
 		return self
 
 	Func setRowId P1,P2
 		java_do("call",[nHandle,"setRowId",P1,P2])
 		return self
 
+	Func setShort_1 P1
+		java_do("call",[nHandle,"setShort",P1])
+		return self
+
 	Func setShort P1,P2
 		java_do("call",[nHandle,"setShort",P1,P2])
+		return self
+
+	Func setSQLXML_1 P1
+		java_do("call",[nHandle,"setSQLXML",P1])
 		return self
 
 	Func setSQLXML P1,P2
 		java_do("call",[nHandle,"setSQLXML",P1,P2])
 		return self
 
+	Func setString_1 P1
+		java_do("call",[nHandle,"setString",P1])
+		return self
+
 	Func setString P1,P2
 		java_do("call",[nHandle,"setString",P1,P2])
+		return self
+
+	Func setTime_1 P1
+		java_do("call",[nHandle,"setTime",P1])
 		return self
 
 	Func setTime P1,P2
@@ -3312,6 +3663,10 @@ Class PreparedStatement from JavaObject
 		java_do("call",[nHandle,"setTime",P1,P2,P3])
 		return self
 
+	Func setTimestamp_1 P1
+		java_do("call",[nHandle,"setTimestamp",P1])
+		return self
+
 	Func setTimestamp P1,P2
 		java_do("call",[nHandle,"setTimestamp",P1,P2])
 		return self
@@ -3324,8 +3679,16 @@ Class PreparedStatement from JavaObject
 		java_do("call",[nHandle,"setTimestamp",P1,P2,P3])
 		return self
 
+	Func setUnicodeStream_1 P1
+		java_do("call",[nHandle,"setUnicodeStream",P1])
+		return self
+
 	Func setUnicodeStream P1,P2,P3
 		java_do("call",[nHandle,"setUnicodeStream",P1,P2,P3])
+		return self
+
+	Func setURL_1 P1
+		java_do("call",[nHandle,"setURL",P1])
 		return self
 
 	Func setURL P1,P2
@@ -3382,9 +3745,6 @@ Class PseudoColumnUsage from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.sql.PseudoColumnUsage","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.sql.PseudoColumnUsage","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -3683,7 +4043,7 @@ Class ResultSet from JavaObject
 		java_do("call",[nHandle,"moveToInsertRow"])
 		return self
 
-	Func next_
+	Func @next
 		return java_do("call",[nHandle,"next"])
 
 	Func previous
@@ -3716,8 +4076,16 @@ Class ResultSet from JavaObject
 	Func unwrap P1
 		return jFinish(java_do("call",[nHandle,"unwrap",P1]))
 
+	Func updateArray_1 P1
+		java_do("call",[nHandle,"updateArray",P1])
+		return self
+
 	Func updateArray P1,P2
 		java_do("call",[nHandle,"updateArray",P1,P2])
+		return self
+
+	Func updateAsciiStream_1 P1
+		java_do("call",[nHandle,"updateAsciiStream",P1])
 		return self
 
 	Func updateAsciiStream P1,P2
@@ -3732,8 +4100,16 @@ Class ResultSet from JavaObject
 		java_do("call",[nHandle,"updateAsciiStream",P1,P2,P3])
 		return self
 
+	Func updateBigDecimal_1 P1
+		java_do("call",[nHandle,"updateBigDecimal",P1])
+		return self
+
 	Func updateBigDecimal P1,P2
 		java_do("call",[nHandle,"updateBigDecimal",P1,P2])
+		return self
+
+	Func updateBinaryStream_1 P1
+		java_do("call",[nHandle,"updateBinaryStream",P1])
 		return self
 
 	Func updateBinaryStream P1,P2
@@ -3748,6 +4124,10 @@ Class ResultSet from JavaObject
 		java_do("call",[nHandle,"updateBinaryStream",P1,P2,P3])
 		return self
 
+	Func updateBlob_1 P1
+		java_do("call",[nHandle,"updateBlob",P1])
+		return self
+
 	Func updateBlob P1,P2
 		java_do("call",[nHandle,"updateBlob",P1,P2])
 		return self
@@ -3760,16 +4140,32 @@ Class ResultSet from JavaObject
 		java_do("call",[nHandle,"updateBlob",P1,P2,P3])
 		return self
 
+	Func updateBoolean_1 P1
+		java_do("call",[nHandle,"updateBoolean",P1])
+		return self
+
 	Func updateBoolean P1,P2
 		java_do("call",[nHandle,"updateBoolean",P1,P2])
+		return self
+
+	Func updateByte_1 P1
+		java_do("call",[nHandle,"updateByte",P1])
 		return self
 
 	Func updateByte P1,P2
 		java_do("call",[nHandle,"updateByte",P1,P2])
 		return self
 
+	Func updateBytes_1 P1
+		java_do("call",[nHandle,"updateBytes",P1])
+		return self
+
 	Func updateBytes P1,P2
 		java_do("call",[nHandle,"updateBytes",P1,P2])
+		return self
+
+	Func updateCharacterStream_1 P1
+		java_do("call",[nHandle,"updateCharacterStream",P1])
 		return self
 
 	Func updateCharacterStream P1,P2
@@ -3784,6 +4180,10 @@ Class ResultSet from JavaObject
 		java_do("call",[nHandle,"updateCharacterStream",P1,P2,P3])
 		return self
 
+	Func updateClob_1 P1
+		java_do("call",[nHandle,"updateClob",P1])
+		return self
+
 	Func updateClob P1,P2
 		java_do("call",[nHandle,"updateClob",P1,P2])
 		return self
@@ -3796,24 +4196,48 @@ Class ResultSet from JavaObject
 		java_do("call",[nHandle,"updateClob",P1,P2,P3])
 		return self
 
+	Func updateDate_1 P1
+		java_do("call",[nHandle,"updateDate",P1])
+		return self
+
 	Func updateDate P1,P2
 		java_do("call",[nHandle,"updateDate",P1,P2])
+		return self
+
+	Func updateDouble_1 P1
+		java_do("call",[nHandle,"updateDouble",P1])
 		return self
 
 	Func updateDouble P1,P2
 		java_do("call",[nHandle,"updateDouble",P1,P2])
 		return self
 
+	Func updateFloat_1 P1
+		java_do("call",[nHandle,"updateFloat",P1])
+		return self
+
 	Func updateFloat P1,P2
 		java_do("call",[nHandle,"updateFloat",P1,P2])
+		return self
+
+	Func updateInt_1 P1
+		java_do("call",[nHandle,"updateInt",P1])
 		return self
 
 	Func updateInt P1,P2
 		java_do("call",[nHandle,"updateInt",P1,P2])
 		return self
 
+	Func updateLong_1 P1
+		java_do("call",[nHandle,"updateLong",P1])
+		return self
+
 	Func updateLong P1,P2
 		java_do("call",[nHandle,"updateLong",P1,P2])
+		return self
+
+	Func updateNCharacterStream_1 P1
+		java_do("call",[nHandle,"updateNCharacterStream",P1])
 		return self
 
 	Func updateNCharacterStream P1,P2
@@ -3828,6 +4252,10 @@ Class ResultSet from JavaObject
 		java_do("call",[nHandle,"updateNCharacterStream",P1,P2,P3])
 		return self
 
+	Func updateNClob_1 P1
+		java_do("call",[nHandle,"updateNClob",P1])
+		return self
+
 	Func updateNClob P1,P2
 		java_do("call",[nHandle,"updateNClob",P1,P2])
 		return self
@@ -3840,12 +4268,20 @@ Class ResultSet from JavaObject
 		java_do("call",[nHandle,"updateNClob",P1,P2,P3])
 		return self
 
+	Func updateNString_1 P1
+		java_do("call",[nHandle,"updateNString",P1])
+		return self
+
 	Func updateNString P1,P2
 		java_do("call",[nHandle,"updateNString",P1,P2])
 		return self
 
 	Func updateNull P1
 		java_do("call",[nHandle,"updateNull",P1])
+		return self
+
+	Func updateObject_1 P1
+		java_do("call",[nHandle,"updateObject",P1])
 		return self
 
 	Func updateObject P1,P2
@@ -3864,6 +4300,10 @@ Class ResultSet from JavaObject
 		java_do("call",[nHandle,"updateObject",P1,P2,P3,P4])
 		return self
 
+	Func updateRef_1 P1
+		java_do("call",[nHandle,"updateRef",P1])
+		return self
+
 	Func updateRef P1,P2
 		java_do("call",[nHandle,"updateRef",P1,P2])
 		return self
@@ -3872,24 +4312,48 @@ Class ResultSet from JavaObject
 		java_do("call",[nHandle,"updateRow"])
 		return self
 
+	Func updateRowId_1 P1
+		java_do("call",[nHandle,"updateRowId",P1])
+		return self
+
 	Func updateRowId P1,P2
 		java_do("call",[nHandle,"updateRowId",P1,P2])
+		return self
+
+	Func updateShort_1 P1
+		java_do("call",[nHandle,"updateShort",P1])
 		return self
 
 	Func updateShort P1,P2
 		java_do("call",[nHandle,"updateShort",P1,P2])
 		return self
 
+	Func updateSQLXML_1 P1
+		java_do("call",[nHandle,"updateSQLXML",P1])
+		return self
+
 	Func updateSQLXML P1,P2
 		java_do("call",[nHandle,"updateSQLXML",P1,P2])
+		return self
+
+	Func updateString_1 P1
+		java_do("call",[nHandle,"updateString",P1])
 		return self
 
 	Func updateString P1,P2
 		java_do("call",[nHandle,"updateString",P1,P2])
 		return self
 
+	Func updateTime_1 P1
+		java_do("call",[nHandle,"updateTime",P1])
+		return self
+
 	Func updateTime P1,P2
 		java_do("call",[nHandle,"updateTime",P1,P2])
+		return self
+
+	Func updateTimestamp_1 P1
+		java_do("call",[nHandle,"updateTimestamp",P1])
 		return self
 
 	Func updateTimestamp P1,P2
@@ -4093,9 +4557,6 @@ Class RowIdLifetime from Enum
 	Func valueOf P1
 		return jFinish(java_do("scall",["java.sql.RowIdLifetime","valueOf",P1]))
 
-	Func valueOf_1 P1
-		return jFinish(java_do("scall",["java.sql.RowIdLifetime","valueOf",P1]))
-
 	Func valueOf_2 P1,P2
 		return jFinish(java_do("scall",["java.sql.RowIdLifetime","valueOf",P1,P2]))
 
@@ -4165,6 +4626,10 @@ Class SQLData from JavaObject
 
 	Func getSQLTypeName
 		return jFinish(java_do("call",[nHandle,"getSQLTypeName"]))
+
+	Func readSQL_1 P1
+		java_do("call",[nHandle,"readSQL",P1])
+		return self
 
 	Func readSQL P1,P2
 		java_do("call",[nHandle,"readSQL",P1,P2])
@@ -4857,6 +5322,9 @@ Class ShardingKeyBuilder from JavaObject
 	Func build
 		return jFinish(java_do("call",[nHandle,"build"]))
 
+	Func subkey_1 P1
+		return jFinish(java_do("call",[nHandle,"subkey",P1]))
+
 	Func subkey P1,P2
 		return jFinish(java_do("call",[nHandle,"subkey",P1,P2]))
 
@@ -4911,6 +5379,9 @@ Class Statement from JavaObject
 	Func closeOnCompletion
 		java_do("call",[nHandle,"closeOnCompletion"])
 		return self
+
+	Func enquoteIdentifier_1 P1
+		return jFinish(java_do("call",[nHandle,"enquoteIdentifier",P1]))
 
 	Func enquoteIdentifier P1,P2
 		return jFinish(java_do("call",[nHandle,"enquoteIdentifier",P1,P2]))
@@ -5206,7 +5677,7 @@ Class Types from Object
 	VARBINARY
 	LONGVARBINARY
 	NULL
-	OTHER_
+	OTHER
 	JAVA_OBJECT
 	DISTINCT
 	STRUCT
@@ -5302,7 +5773,7 @@ Class Types from Object
 	Func GetNULL
 		return java_do("sget",["java.sql.Types","NULL"])
 
-	Func GetOTHER_
+	Func GetOTHER
 		return java_do("sget",["java.sql.Types","OTHER"])
 
 	Func GetJAVA_OBJECT

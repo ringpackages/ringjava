@@ -745,6 +745,10 @@ Class AbstractAction from Object
 	Func isEnabled
 		return java_do("call",[nHandle,"isEnabled"])
 
+	Func putValue_1 P1
+		java_do("call",[nHandle,"putValue",P1])
+		return self
+
 	Func putValue P1,P2
 		java_do("call",[nHandle,"putValue",P1,P2])
 		return self
@@ -961,8 +965,16 @@ Class JComponent from Container
 		java_do("call",[nHandle,"paintImmediately",P1,P2,P3,P4])
 		return self
 
+	Func putClientProperty_1 P1
+		java_do("call",[nHandle,"putClientProperty",P1])
+		return self
+
 	Func putClientProperty P1,P2
 		java_do("call",[nHandle,"putClientProperty",P1,P2])
+		return self
+
+	Func registerKeyboardAction_1 P1
+		java_do("call",[nHandle,"registerKeyboardAction",P1])
 		return self
 
 	Func registerKeyboardAction P1,P2,P3
@@ -1034,6 +1046,10 @@ Class JComponent from Container
 
 	Func setInheritsPopupMenu P1
 		java_do("call",[nHandle,"setInheritsPopupMenu",P1])
+		return self
+
+	Func setInputMap_1 P1
+		java_do("call",[nHandle,"setInputMap",P1])
 		return self
 
 	Func setInputMap P1,P2
@@ -1131,7 +1147,7 @@ Class AbstractButton from JComponent
 	VERTICAL
 	LEADING
 	TRAILING
-	NEXT_
+	@NEXT
 	PREVIOUS
 
 	if classname(self) = "abstractbutton"
@@ -1499,7 +1515,7 @@ Class AbstractButton from JComponent
 	Func GetTRAILING
 		return java_do("sget",["javax.swing.AbstractButton","TRAILING"])
 
-	Func GetNEXT_
+	Func Get@NEXT
 		return java_do("sget",["javax.swing.AbstractButton","NEXT"])
 
 	Func GetPREVIOUS
@@ -1691,6 +1707,10 @@ Class Action from JavaObject
 	Func isEnabled
 		return java_do("call",[nHandle,"isEnabled"])
 
+	Func putValue_1 P1
+		java_do("call",[nHandle,"putValue",P1])
+		return self
+
 	Func putValue P1,P2
 		java_do("call",[nHandle,"putValue",P1,P2])
 		return self
@@ -1764,7 +1784,7 @@ Class ActionMap from Object
 		java_do("call",[nHandle,"clear"])
 		return self
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func getParent
@@ -1773,7 +1793,11 @@ Class ActionMap from Object
 	Func keys
 		return jFinish(java_do("call",[nHandle,"keys"]))
 
-	Func put_ P1,P2
+	Func @put_1 P1
+		java_do("call",[nHandle,"put",P1])
+		return self
+
+	Func @put P1,P2
 		java_do("call",[nHandle,"put",P1,P2])
 		return self
 
@@ -1821,6 +1845,9 @@ Class BorderFactory from Object
 	Func createBevelBorder_5 P1,P2,P3,P4,P5
 		return jFinish(java_do("scall",["javax.swing.BorderFactory","createBevelBorder",P1,P2,P3,P4,P5]))
 
+	Func createCompoundBorder_1 P1
+		return jFinish(java_do("scall",["javax.swing.BorderFactory","createCompoundBorder",P1]))
+
 	Func createCompoundBorder
 		return jFinish(java_do("scall",["javax.swing.BorderFactory","createCompoundBorder"]))
 
@@ -1841,6 +1868,9 @@ Class BorderFactory from Object
 
 	Func createDashedBorder_5 P1,P2,P3,P4,P5
 		return jFinish(java_do("scall",["javax.swing.BorderFactory","createDashedBorder",P1,P2,P3,P4,P5]))
+
+	Func createEmptyBorder_1 P1
+		return jFinish(java_do("scall",["javax.swing.BorderFactory","createEmptyBorder",P1]))
 
 	Func createEmptyBorder
 		return jFinish(java_do("scall",["javax.swing.BorderFactory","createEmptyBorder"]))
@@ -1883,6 +1913,9 @@ Class BorderFactory from Object
 
 	Func createLoweredSoftBevelBorder
 		return jFinish(java_do("scall",["javax.swing.BorderFactory","createLoweredSoftBevelBorder"]))
+
+	Func createMatteBorder_1 P1
+		return jFinish(java_do("scall",["javax.swing.BorderFactory","createMatteBorder",P1]))
 
 	Func createMatteBorder P1,P2,P3,P4,P5
 		return jFinish(java_do("scall",["javax.swing.BorderFactory","createMatteBorder",P1,P2,P3,P4,P5]))
@@ -1988,6 +2021,10 @@ Class BoundedRangeModel from JavaObject
 		java_do("call",[nHandle,"setMinimum",P1])
 		return self
 
+	Func setRangeProperties_1 P1
+		java_do("call",[nHandle,"setRangeProperties",P1])
+		return self
+
 	Func setRangeProperties P1,P2,P3,P4,P5
 		java_do("call",[nHandle,"setRangeProperties",P1,P2,P3,P4,P5])
 		return self
@@ -2068,6 +2105,10 @@ Class BoxFiller from JComponent
 		jvReplace(java_do("new",["javax.swing.Box$Filler",P1,P2,P3])[2])
 		return self
 
+	Func changeShape_1 P1
+		java_do("call",[nHandle,"changeShape",P1])
+		return self
+
 	Func changeShape P1,P2,P3
 		java_do("call",[nHandle,"changeShape",P1,P2,P3])
 		return self
@@ -2096,6 +2137,10 @@ Class BoxLayout from Object
 
 	Func init P1,P2
 		jvReplace(java_do("new",["javax.swing.BoxLayout",P1,P2])[2])
+		return self
+
+	Func addLayoutComponent_1 P1
+		java_do("call",[nHandle,"addLayoutComponent",P1])
 		return self
 
 	Func addLayoutComponent P1,P2
@@ -2190,6 +2235,10 @@ Class ButtonGroup from Object
 
 	Func remove P1
 		java_do("call",[nHandle,"remove",P1])
+		return self
+
+	Func setSelected_1 P1
+		java_do("call",[nHandle,"setSelected",P1])
 		return self
 
 	Func setSelected P1,P2
@@ -2366,6 +2415,10 @@ Class CellRendererPane from Container
 	Func init
 		return self
 
+	Func paintComponent_1 P1
+		java_do("call",[nHandle,"paintComponent",P1])
+		return self
+
 	Func paintComponent P1,P2,P3,P4
 		java_do("call",[nHandle,"paintComponent",P1,P2,P3,P4])
 		return self
@@ -2495,7 +2548,7 @@ Class InputMap from Object
 		java_do("call",[nHandle,"clear"])
 		return self
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func getParent
@@ -2504,7 +2557,11 @@ Class InputMap from Object
 	Func keys
 		return jFinish(java_do("call",[nHandle,"keys"]))
 
-	Func put_ P1,P2
+	Func @put_1 P1
+		java_do("call",[nHandle,"put",P1])
+		return self
+
+	Func @put P1,P2
 		java_do("call",[nHandle,"put",P1,P2])
 		return self
 
@@ -2683,6 +2740,10 @@ Class DefaultBoundedRangeModel from Object
 		java_do("call",[nHandle,"setMinimum",P1])
 		return self
 
+	Func setRangeProperties_1 P1
+		java_do("call",[nHandle,"setRangeProperties",P1])
+		return self
+
 	Func setRangeProperties P1,P2,P3,P4,P5
 		java_do("call",[nHandle,"setRangeProperties",P1,P2,P3,P4,P5])
 		return self
@@ -2859,8 +2920,14 @@ Class DefaultCellEditor from AbstractCellEditor
 	Func getComponent
 		return jFinish(java_do("call",[nHandle,"getComponent"]))
 
+	Func getTableCellEditorComponent_1 P1
+		return jFinish(java_do("call",[nHandle,"getTableCellEditorComponent",P1]))
+
 	Func getTableCellEditorComponent P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"getTableCellEditorComponent",P1,P2,P3,P4,P5]))
+
+	Func getTreeCellEditorComponent_1 P1
+		return jFinish(java_do("call",[nHandle,"getTreeCellEditorComponent",P1]))
 
 	Func getTreeCellEditorComponent P1,P2,P3,P4,P5,P6
 		return jFinish(java_do("call",[nHandle,"getTreeCellEditorComponent",P1,P2,P3,P4,P5,P6]))
@@ -2913,6 +2980,10 @@ Class DefaultComboBoxModel from AbstractListModel
 	Func getSelectedItem
 		return jFinish(java_do("call",[nHandle,"getSelectedItem"]))
 
+	Func insertElementAt_1 P1
+		java_do("call",[nHandle,"insertElementAt",P1])
+		return self
+
 	Func insertElementAt P1,P2
 		java_do("call",[nHandle,"insertElementAt",P1,P2])
 		return self
@@ -2962,6 +3033,10 @@ Class DefaultDesktopManager from Object
 		java_do("call",[nHandle,"beginDraggingFrame",P1])
 		return self
 
+	Func beginResizingFrame_1 P1
+		java_do("call",[nHandle,"beginResizingFrame",P1])
+		return self
+
 	Func beginResizingFrame P1,P2
 		java_do("call",[nHandle,"beginResizingFrame",P1,P2])
 		return self
@@ -2976,6 +3051,10 @@ Class DefaultDesktopManager from Object
 
 	Func deiconifyFrame P1
 		java_do("call",[nHandle,"deiconifyFrame",P1])
+		return self
+
+	Func dragFrame_1 P1
+		java_do("call",[nHandle,"dragFrame",P1])
 		return self
 
 	Func dragFrame P1,P2,P3
@@ -3006,8 +3085,16 @@ Class DefaultDesktopManager from Object
 		java_do("call",[nHandle,"openFrame",P1])
 		return self
 
+	Func resizeFrame_1 P1
+		java_do("call",[nHandle,"resizeFrame",P1])
+		return self
+
 	Func resizeFrame P1,P2,P3,P4,P5
 		java_do("call",[nHandle,"resizeFrame",P1,P2,P3,P4,P5])
+		return self
+
+	Func setBoundsForFrame_1 P1
+		java_do("call",[nHandle,"setBoundsForFrame",P1])
 		return self
 
 	Func setBoundsForFrame P1,P2,P3,P4,P5
@@ -3074,11 +3161,20 @@ Class DefaultFocusManager from FocusManager
 	Func init
 		return self
 
+	Func compareTabOrder_1 P1
+		return java_do("call",[nHandle,"compareTabOrder",P1])
+
 	Func compareTabOrder P1,P2
 		return java_do("call",[nHandle,"compareTabOrder",P1,P2])
 
+	Func getComponentAfter_1 P1
+		return jFinish(java_do("call",[nHandle,"getComponentAfter",P1]))
+
 	Func getComponentAfter P1,P2
 		return jFinish(java_do("call",[nHandle,"getComponentAfter",P1,P2]))
+
+	Func getComponentBefore_1 P1
+		return jFinish(java_do("call",[nHandle,"getComponentBefore",P1]))
 
 	Func getComponentBefore P1,P2
 		return jFinish(java_do("call",[nHandle,"getComponentBefore",P1,P2]))
@@ -3110,7 +3206,7 @@ Class JLabel from JComponent
 	VERTICAL
 	LEADING
 	TRAILING
-	NEXT_
+	@NEXT
 	PREVIOUS
 
 	if classname(self) = "jlabel"
@@ -3262,7 +3358,7 @@ Class JLabel from JComponent
 	Func GetTRAILING
 		return java_do("sget",["javax.swing.JLabel","TRAILING"])
 
-	Func GetNEXT_
+	Func Get@NEXT
 		return java_do("sget",["javax.swing.JLabel","NEXT"])
 
 	Func GetPREVIOUS
@@ -3288,6 +3384,9 @@ Class DefaultListCellRenderer from JLabel
 
 	Func init
 		return self
+
+	Func getListCellRendererComponent_1 P1
+		return jFinish(java_do("call",[nHandle,"getListCellRendererComponent",P1]))
 
 	Func getListCellRendererComponent P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"getListCellRendererComponent",P1,P2,P3,P4,P5]))
@@ -3332,6 +3431,10 @@ Class DefaultListModel from AbstractListModel
 	ok
 
 	Func init
+		return self
+
+	Func add_1 P1
+		java_do("call",[nHandle,"add",P1])
 		return self
 
 	Func add P1,P2
@@ -3381,7 +3484,7 @@ Class DefaultListModel from AbstractListModel
 	Func firstElement
 		return jFinish(java_do("call",[nHandle,"firstElement"]))
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func indexOf P1
@@ -3392,6 +3495,10 @@ Class DefaultListModel from AbstractListModel
 
 	Func indexOf_2 P1,P2
 		return java_do("call",[nHandle,"indexOf",P1,P2])
+
+	Func insertElementAt_1 P1
+		java_do("call",[nHandle,"insertElementAt",P1])
+		return self
 
 	Func insertElementAt P1,P2
 		java_do("call",[nHandle,"insertElementAt",P1,P2])
@@ -3426,12 +3533,23 @@ Class DefaultListModel from AbstractListModel
 		java_do("call",[nHandle,"removeElementAt",P1])
 		return self
 
+	Func removeRange_1 P1
+		java_do("call",[nHandle,"removeRange",P1])
+		return self
+
 	Func removeRange P1,P2
 		java_do("call",[nHandle,"removeRange",P1,P2])
 		return self
 
+	Func set_1 P1
+		return jFinish(java_do("call",[nHandle,"set",P1]))
+
 	Func set P1,P2
 		return jFinish(java_do("call",[nHandle,"set",P1,P2]))
+
+	Func setElementAt_1 P1
+		java_do("call",[nHandle,"setElementAt",P1])
+		return self
 
 	Func setElementAt P1,P2
 		java_do("call",[nHandle,"setElementAt",P1,P2])
@@ -3479,6 +3597,10 @@ Class DefaultListSelectionModel from Object
 		java_do("call",[nHandle,"addListSelectionListener",P1])
 		return self
 
+	Func addSelectionInterval_1 P1
+		java_do("call",[nHandle,"addSelectionInterval",P1])
+		return self
+
 	Func addSelectionInterval P1,P2
 		java_do("call",[nHandle,"addSelectionInterval",P1,P2])
 		return self
@@ -3520,6 +3642,10 @@ Class DefaultListSelectionModel from Object
 	Func getValueIsAdjusting
 		return java_do("call",[nHandle,"getValueIsAdjusting"])
 
+	Func insertIndexInterval_1 P1
+		java_do("call",[nHandle,"insertIndexInterval",P1])
+		return self
+
 	Func insertIndexInterval P1,P2,P3
 		java_do("call",[nHandle,"insertIndexInterval",P1,P2,P3])
 		return self
@@ -3537,12 +3663,20 @@ Class DefaultListSelectionModel from Object
 		java_do("call",[nHandle,"moveLeadSelectionIndex",P1])
 		return self
 
+	Func removeIndexInterval_1 P1
+		java_do("call",[nHandle,"removeIndexInterval",P1])
+		return self
+
 	Func removeIndexInterval P1,P2
 		java_do("call",[nHandle,"removeIndexInterval",P1,P2])
 		return self
 
 	Func removeListSelectionListener P1
 		java_do("call",[nHandle,"removeListSelectionListener",P1])
+		return self
+
+	Func removeSelectionInterval_1 P1
+		java_do("call",[nHandle,"removeSelectionInterval",P1])
 		return self
 
 	Func removeSelectionInterval P1,P2
@@ -3559,6 +3693,10 @@ Class DefaultListSelectionModel from Object
 
 	Func setLeadSelectionIndex P1
 		java_do("call",[nHandle,"setLeadSelectionIndex",P1])
+		return self
+
+	Func setSelectionInterval_1 P1
+		java_do("call",[nHandle,"setSelectionInterval",P1])
 		return self
 
 	Func setSelectionInterval P1,P2
@@ -3637,12 +3775,24 @@ Class RowSorter from Object
 		java_do("call",[nHandle,"removeRowSorterListener",P1])
 		return self
 
+	Func rowsDeleted_1 P1
+		java_do("call",[nHandle,"rowsDeleted",P1])
+		return self
+
 	Func rowsDeleted P1,P2
 		java_do("call",[nHandle,"rowsDeleted",P1,P2])
 		return self
 
+	Func rowsInserted_1 P1
+		java_do("call",[nHandle,"rowsInserted",P1])
+		return self
+
 	Func rowsInserted P1,P2
 		java_do("call",[nHandle,"rowsInserted",P1,P2])
+		return self
+
+	Func rowsUpdated_1 P1
+		java_do("call",[nHandle,"rowsUpdated",P1])
 		return self
 
 	Func rowsUpdated P1,P2
@@ -3701,6 +3851,10 @@ Class DefaultRowSorter from RowSorter
 	Func isSortable P1
 		return java_do("call",[nHandle,"isSortable",P1])
 
+	Func setComparator_1 P1
+		java_do("call",[nHandle,"setComparator",P1])
+		return self
+
 	Func setComparator P1,P2
 		java_do("call",[nHandle,"setComparator",P1,P2])
 		return self
@@ -3711,6 +3865,10 @@ Class DefaultRowSorter from RowSorter
 
 	Func setRowFilter P1
 		java_do("call",[nHandle,"setRowFilter",P1])
+		return self
+
+	Func setSortable_1 P1
+		java_do("call",[nHandle,"setSortable",P1])
 		return self
 
 	Func setSortable P1,P2
@@ -3803,6 +3961,10 @@ Class DesktopManager from JavaObject
 		java_do("call",[nHandle,"beginDraggingFrame",P1])
 		return self
 
+	Func beginResizingFrame_1 P1
+		java_do("call",[nHandle,"beginResizingFrame",P1])
+		return self
+
 	Func beginResizingFrame P1,P2
 		java_do("call",[nHandle,"beginResizingFrame",P1,P2])
 		return self
@@ -3817,6 +3979,10 @@ Class DesktopManager from JavaObject
 
 	Func deiconifyFrame P1
 		java_do("call",[nHandle,"deiconifyFrame",P1])
+		return self
+
+	Func dragFrame_1 P1
+		java_do("call",[nHandle,"dragFrame",P1])
 		return self
 
 	Func dragFrame P1,P2,P3
@@ -3847,8 +4013,16 @@ Class DesktopManager from JavaObject
 		java_do("call",[nHandle,"openFrame",P1])
 		return self
 
+	Func resizeFrame_1 P1
+		java_do("call",[nHandle,"resizeFrame",P1])
+		return self
+
 	Func resizeFrame P1,P2,P3,P4,P5
 		java_do("call",[nHandle,"resizeFrame",P1,P2,P3,P4,P5])
+		return self
+
+	Func setBoundsForFrame_1 P1
+		java_do("call",[nHandle,"setBoundsForFrame",P1])
 		return self
 
 	Func setBoundsForFrame P1,P2,P3,P4,P5
@@ -3860,7 +4034,7 @@ Class DropMode from Enum
 
 	cJavaClass = "javax.swing.DropMode"
 	USE_SELECTION
-	ON_
+	ON
 	INSERT
 	INSERT_ROWS
 	INSERT_COLS
@@ -3887,9 +4061,6 @@ Class DropMode from Enum
 	Func valueOf P1
 		return jFinish(java_do("scall",["javax.swing.DropMode","valueOf",P1]))
 
-	Func valueOf_1 P1
-		return jFinish(java_do("scall",["javax.swing.DropMode","valueOf",P1]))
-
 	Func valueOf_2 P1,P2
 		return jFinish(java_do("scall",["javax.swing.DropMode","valueOf",P1,P2]))
 
@@ -3899,7 +4070,7 @@ Class DropMode from Enum
 	Func GetUSE_SELECTION
 		return jFinish(java_do("sget",["javax.swing.DropMode","USE_SELECTION"]))
 
-	Func GetON_
+	Func GetON
 		return jFinish(java_do("sget",["javax.swing.DropMode","ON"]))
 
 	Func GetINSERT
@@ -3969,9 +4140,16 @@ Class SwingGroupLayout from Object
 		jvReplace(java_do("new",["javax.swing.GroupLayout",P1])[2])
 		return self
 
+	Func addLayoutComponent_1 P1
+		java_do("call",[nHandle,"addLayoutComponent",P1])
+		return self
+
 	Func addLayoutComponent P1,P2
 		java_do("call",[nHandle,"addLayoutComponent",P1,P2])
 		return self
+
+	Func createBaselineGroup_1 P1
+		return jFinish(java_do("call",[nHandle,"createBaselineGroup",P1]))
 
 	Func createBaselineGroup P1,P2
 		return jFinish(java_do("call",[nHandle,"createBaselineGroup",P1,P2]))
@@ -4042,6 +4220,10 @@ Class SwingGroupLayout from Object
 		java_do("call",[nHandle,"removeLayoutComponent",P1])
 		return self
 
+	Func replace_1 P1
+		java_do("call",[nHandle,"replace",P1])
+		return self
+
 	Func replace P1,P2
 		java_do("call",[nHandle,"replace",P1,P2])
 		return self
@@ -4110,9 +4292,6 @@ Class GroupLayoutAlignment from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["javax.swing.GroupLayout$Alignment","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["javax.swing.GroupLayout$Alignment","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -4235,6 +4414,9 @@ Class GroupLayoutSequentialGroup from GroupLayoutGroup
 	Func addComponent_5 P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"addComponent",P1,P2,P3,P4,P5]))
 
+	Func addContainerGap_1 P1
+		return jFinish(java_do("call",[nHandle,"addContainerGap",P1]))
+
 	Func addContainerGap
 		return jFinish(java_do("call",[nHandle,"addContainerGap"]))
 
@@ -4289,6 +4471,10 @@ Class Icon from JavaObject
 	Func getIconWidth
 		return java_do("call",[nHandle,"getIconWidth"])
 
+	Func paintIcon_1 P1
+		java_do("call",[nHandle,"paintIcon",P1])
+		return self
+
 	Func paintIcon P1,P2,P3,P4
 		java_do("call",[nHandle,"paintIcon",P1,P2,P3,P4])
 		return self
@@ -4335,6 +4521,10 @@ Class ImageIcon from Object
 
 	Func getImageObserver
 		return jFinish(java_do("call",[nHandle,"getImageObserver"]))
+
+	Func paintIcon_1 P1
+		java_do("call",[nHandle,"paintIcon",P1])
+		return self
 
 	Func paintIcon P1,P2,P3,P4
 		java_do("call",[nHandle,"paintIcon",P1,P2,P3,P4])
@@ -4613,6 +4803,10 @@ Class JMenuItem from AbstractButton
 		java_do("call",[nHandle,"menuSelectionChanged",P1])
 		return self
 
+	Func processKeyEvent_1 P1
+		java_do("call",[nHandle,"processKeyEvent",P1])
+		return self
+
 	Func processKeyEvent P1,P2,P3
 		java_do("call",[nHandle,"processKeyEvent",P1,P2,P3])
 		return self
@@ -4623,6 +4817,10 @@ Class JMenuItem from AbstractButton
 
 	Func processMenuKeyEvent P1
 		java_do("call",[nHandle,"processMenuKeyEvent",P1])
+		return self
+
+	Func processMouseEvent_1 P1
+		java_do("call",[nHandle,"processMouseEvent",P1])
 		return self
 
 	Func processMouseEvent P1,P2,P3
@@ -4703,6 +4901,9 @@ Class JColorChooser from JComponent
 		java_do("call",[nHandle,"addChooserPanel",P1])
 		return self
 
+	Func createDialog_1 P1
+		return jFinish(java_do("scall",["javax.swing.JColorChooser","createDialog",P1]))
+
 	Func createDialog P1,P2,P3,P4,P5,P6
 		return jFinish(java_do("scall",["javax.swing.JColorChooser","createDialog",P1,P2,P3,P4,P5,P6]))
 
@@ -4755,6 +4956,9 @@ Class JColorChooser from JComponent
 	Func setUI P1
 		java_do("call",[nHandle,"setUI",P1])
 		return self
+
+	Func showDialog_1 P1
+		return jFinish(java_do("scall",["javax.swing.JColorChooser","showDialog",P1]))
 
 	Func showDialog P1,P2,P3
 		return jFinish(java_do("scall",["javax.swing.JColorChooser","showDialog",P1,P2,P3]))
@@ -4814,6 +5018,10 @@ Class JComboBox from JComponent
 
 	Func addPopupMenuListener P1
 		java_do("call",[nHandle,"addPopupMenuListener",P1])
+		return self
+
+	Func configureEditor_1 P1
+		java_do("call",[nHandle,"configureEditor",P1])
 		return self
 
 	Func configureEditor P1,P2
@@ -4886,6 +5094,10 @@ Class JComboBox from JComponent
 
 	Func hidePopup
 		java_do("call",[nHandle,"hidePopup"])
+		return self
+
+	Func insertItemAt_1 P1
+		java_do("call",[nHandle,"insertItemAt",P1])
 		return self
 
 	Func insertItemAt P1,P2
@@ -5020,6 +5232,9 @@ Class JComboBoxKeySelectionManager from JavaObject
 
 	Func init
 		return self
+
+	Func selectionForKey_1 P1
+		return java_do("call",[nHandle,"selectionForKey",P1])
 
 	Func selectionForKey P1,P2
 		return java_do("call",[nHandle,"selectionForKey",P1,P2])
@@ -5210,9 +5425,17 @@ Class JLayeredPane from JComponent
 		java_do("call",[nHandle,"moveToFront",P1])
 		return self
 
+	Func putLayer_1 P1
+		java_do("scall",["javax.swing.JLayeredPane","putLayer",P1])
+		return 1
+
 	Func putLayer P1,P2
 		java_do("scall",["javax.swing.JLayeredPane","putLayer",P1,P2])
 		return 1
+
+	Func setLayer_1 P1
+		java_do("call",[nHandle,"setLayer",P1])
+		return self
 
 	Func setLayer P1,P2
 		java_do("call",[nHandle,"setLayer",P1,P2])
@@ -5224,6 +5447,10 @@ Class JLayeredPane from JComponent
 
 	Func setLayer_3 P1,P2,P3
 		java_do("call",[nHandle,"setLayer",P1,P2,P3])
+		return self
+
+	Func setPosition_1 P1
+		java_do("call",[nHandle,"setPosition",P1])
 		return self
 
 	Func setPosition P1,P2
@@ -5457,6 +5684,10 @@ Class JEditorPane from JTextComponent
 	Func getPage
 		return jFinish(java_do("call",[nHandle,"getPage"]))
 
+	Func registerEditorKitForContentType_1 P1
+		java_do("scall",["javax.swing.JEditorPane","registerEditorKitForContentType",P1])
+		return 1
+
 	Func registerEditorKitForContentType P1,P2
 		java_do("scall",["javax.swing.JEditorPane","registerEditorKitForContentType",P1,P2])
 		return 1
@@ -5483,6 +5714,10 @@ Class JEditorPane from JTextComponent
 
 	Func setEditorKit P1
 		java_do("call",[nHandle,"setEditorKit",P1])
+		return self
+
+	Func setEditorKitForContentType_1 P1
+		java_do("call",[nHandle,"setEditorKitForContentType",P1])
 		return self
 
 	Func setEditorKitForContentType P1,P2
@@ -5751,6 +5986,9 @@ Class JFileChooser from JComponent
 		java_do("call",[nHandle,"setSelectedFiles",P1])
 		return self
 
+	Func showDialog_1 P1
+		return java_do("call",[nHandle,"showDialog",P1])
+
 	Func showDialog P1,P2
 		return java_do("call",[nHandle,"showDialog",P1,P2])
 
@@ -5869,7 +6107,7 @@ Class JTextField from JTextComponent
 	VERTICAL
 	LEADING
 	TRAILING
-	NEXT_
+	@NEXT
 	PREVIOUS
 
 	if classname(self) = "jtextfield"
@@ -5993,7 +6231,7 @@ Class JTextField from JTextComponent
 	Func GetTRAILING
 		return java_do("sget",["javax.swing.JTextField","TRAILING"])
 
-	Func GetNEXT_
+	Func Get@NEXT
 		return java_do("sget",["javax.swing.JTextField","NEXT"])
 
 	Func GetPREVIOUS
@@ -6564,6 +6802,9 @@ Class JLayer from JComponent
 	Func getPreferredScrollableViewportSize
 		return jFinish(java_do("call",[nHandle,"getPreferredScrollableViewportSize"]))
 
+	Func getScrollableBlockIncrement_1 P1
+		return java_do("call",[nHandle,"getScrollableBlockIncrement",P1])
+
 	Func getScrollableBlockIncrement P1,P2,P3
 		return java_do("call",[nHandle,"getScrollableBlockIncrement",P1,P2,P3])
 
@@ -6572,6 +6813,9 @@ Class JLayer from JComponent
 
 	Func getScrollableTracksViewportWidth
 		return java_do("call",[nHandle,"getScrollableTracksViewportWidth"])
+
+	Func getScrollableUnitIncrement_1 P1
+		return java_do("call",[nHandle,"getScrollableUnitIncrement",P1])
 
 	Func getScrollableUnitIncrement P1,P2,P3
 		return java_do("call",[nHandle,"getScrollableUnitIncrement",P1,P2,P3])
@@ -6628,6 +6872,10 @@ Class JList from JComponent
 		java_do("call",[nHandle,"addListSelectionListener",P1])
 		return self
 
+	Func addSelectionInterval_1 P1
+		java_do("call",[nHandle,"addSelectionInterval",P1])
+		return self
+
 	Func addSelectionInterval P1,P2
 		java_do("call",[nHandle,"addSelectionInterval",P1,P2])
 		return self
@@ -6642,6 +6890,9 @@ Class JList from JComponent
 
 	Func getAnchorSelectionIndex
 		return java_do("call",[nHandle,"getAnchorSelectionIndex"])
+
+	Func getCellBounds_1 P1
+		return jFinish(java_do("call",[nHandle,"getCellBounds",P1]))
 
 	Func getCellBounds P1,P2
 		return jFinish(java_do("call",[nHandle,"getCellBounds",P1,P2]))
@@ -6688,6 +6939,9 @@ Class JList from JComponent
 	Func getModel
 		return jFinish(java_do("call",[nHandle,"getModel"]))
 
+	Func getNextMatch_1 P1
+		return java_do("call",[nHandle,"getNextMatch",P1])
+
 	Func getNextMatch P1,P2,P3
 		return java_do("call",[nHandle,"getNextMatch",P1,P2,P3])
 
@@ -6697,6 +6951,9 @@ Class JList from JComponent
 	Func getPrototypeCellValue
 		return jFinish(java_do("call",[nHandle,"getPrototypeCellValue"]))
 
+	Func getScrollableBlockIncrement_1 P1
+		return java_do("call",[nHandle,"getScrollableBlockIncrement",P1])
+
 	Func getScrollableBlockIncrement P1,P2,P3
 		return java_do("call",[nHandle,"getScrollableBlockIncrement",P1,P2,P3])
 
@@ -6705,6 +6962,9 @@ Class JList from JComponent
 
 	Func getScrollableTracksViewportWidth
 		return java_do("call",[nHandle,"getScrollableTracksViewportWidth"])
+
+	Func getScrollableUnitIncrement_1 P1
+		return java_do("call",[nHandle,"getScrollableUnitIncrement",P1])
 
 	Func getScrollableUnitIncrement P1,P2,P3
 		return java_do("call",[nHandle,"getScrollableUnitIncrement",P1,P2,P3])
@@ -6758,6 +7018,10 @@ Class JList from JComponent
 		java_do("call",[nHandle,"removeListSelectionListener",P1])
 		return self
 
+	Func removeSelectionInterval_1 P1
+		java_do("call",[nHandle,"removeSelectionInterval",P1])
+		return self
+
 	Func removeSelectionInterval P1,P2
 		java_do("call",[nHandle,"removeSelectionInterval",P1,P2])
 		return self
@@ -6806,6 +7070,10 @@ Class JList from JComponent
 		java_do("call",[nHandle,"setSelectedIndices",P1])
 		return self
 
+	Func setSelectedValue_1 P1
+		java_do("call",[nHandle,"setSelectedValue",P1])
+		return self
+
 	Func setSelectedValue P1,P2
 		java_do("call",[nHandle,"setSelectedValue",P1,P2])
 		return self
@@ -6816,6 +7084,10 @@ Class JList from JComponent
 
 	Func setSelectionForeground P1
 		java_do("call",[nHandle,"setSelectionForeground",P1])
+		return self
+
+	Func setSelectionInterval_1 P1
+		java_do("call",[nHandle,"setSelectionInterval",P1])
 		return self
 
 	Func setSelectionInterval P1,P2
@@ -6956,6 +7228,9 @@ Class JMenu from JMenuItem
 	Func getPopupMenu
 		return jFinish(java_do("call",[nHandle,"getPopupMenu"]))
 
+	Func insert_1 P1
+		return jFinish(java_do("call",[nHandle,"insert",P1]))
+
 	Func insert P1,P2
 		return jFinish(java_do("call",[nHandle,"insert",P1,P2]))
 
@@ -6981,6 +7256,10 @@ Class JMenu from JMenuItem
 
 	Func setDelay P1
 		java_do("call",[nHandle,"setDelay",P1])
+		return self
+
+	Func setMenuLocation_1 P1
+		java_do("call",[nHandle,"setMenuLocation",P1])
 		return self
 
 	Func setMenuLocation P1,P2
@@ -7055,8 +7334,16 @@ Class JMenuBar from JComponent
 		java_do("call",[nHandle,"menuSelectionChanged",P1])
 		return self
 
+	Func processKeyEvent_1 P1
+		java_do("call",[nHandle,"processKeyEvent",P1])
+		return self
+
 	Func processKeyEvent P1,P2,P3
 		java_do("call",[nHandle,"processKeyEvent",P1,P2,P3])
+		return self
+
+	Func processMouseEvent_1 P1
+		java_do("call",[nHandle,"processMouseEvent",P1])
 		return self
 
 	Func processMouseEvent P1,P2,P3
@@ -7143,6 +7430,9 @@ Class JOptionPane from JComponent
 
 	Func createDialog_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"createDialog",P1,P2]))
+
+	Func createInternalFrame_1 P1
+		return jFinish(java_do("call",[nHandle,"createInternalFrame",P1]))
 
 	Func createInternalFrame P1,P2
 		return jFinish(java_do("call",[nHandle,"createInternalFrame",P1,P2]))
@@ -7248,6 +7538,9 @@ Class JOptionPane from JComponent
 		java_do("call",[nHandle,"setWantsInput",P1])
 		return self
 
+	Func showConfirmDialog_1 P1
+		return java_do("scall",["javax.swing.JOptionPane","showConfirmDialog",P1])
+
 	Func showConfirmDialog P1,P2
 		return java_do("scall",["javax.swing.JOptionPane","showConfirmDialog",P1,P2])
 
@@ -7281,6 +7574,9 @@ Class JOptionPane from JComponent
 	Func showInputDialog_7 P1,P2,P3,P4,P5,P6,P7
 		return jFinish(java_do("scall",["javax.swing.JOptionPane","showInputDialog",P1,P2,P3,P4,P5,P6,P7]))
 
+	Func showInternalConfirmDialog_1 P1
+		return java_do("scall",["javax.swing.JOptionPane","showInternalConfirmDialog",P1])
+
 	Func showInternalConfirmDialog P1,P2
 		return java_do("scall",["javax.swing.JOptionPane","showInternalConfirmDialog",P1,P2])
 
@@ -7296,6 +7592,9 @@ Class JOptionPane from JComponent
 	Func showInternalConfirmDialog_6 P1,P2,P3,P4,P5,P6
 		return java_do("scall",["javax.swing.JOptionPane","showInternalConfirmDialog",P1,P2,P3,P4,P5,P6])
 
+	Func showInternalInputDialog_1 P1
+		return jFinish(java_do("scall",["javax.swing.JOptionPane","showInternalInputDialog",P1]))
+
 	Func showInternalInputDialog P1,P2
 		return jFinish(java_do("scall",["javax.swing.JOptionPane","showInternalInputDialog",P1,P2]))
 
@@ -7307,6 +7606,10 @@ Class JOptionPane from JComponent
 
 	Func showInternalInputDialog_7 P1,P2,P3,P4,P5,P6,P7
 		return jFinish(java_do("scall",["javax.swing.JOptionPane","showInternalInputDialog",P1,P2,P3,P4,P5,P6,P7]))
+
+	Func showInternalMessageDialog_1 P1
+		java_do("scall",["javax.swing.JOptionPane","showInternalMessageDialog",P1])
+		return 1
 
 	Func showInternalMessageDialog P1,P2
 		java_do("scall",["javax.swing.JOptionPane","showInternalMessageDialog",P1,P2])
@@ -7324,8 +7627,15 @@ Class JOptionPane from JComponent
 		java_do("scall",["javax.swing.JOptionPane","showInternalMessageDialog",P1,P2,P3,P4,P5])
 		return 1
 
+	Func showInternalOptionDialog_1 P1
+		return java_do("scall",["javax.swing.JOptionPane","showInternalOptionDialog",P1])
+
 	Func showInternalOptionDialog P1,P2,P3,P4,P5,P6,P7,P8
 		return java_do("scall",["javax.swing.JOptionPane","showInternalOptionDialog",P1,P2,P3,P4,P5,P6,P7,P8])
+
+	Func showMessageDialog_1 P1
+		java_do("scall",["javax.swing.JOptionPane","showMessageDialog",P1])
+		return 1
 
 	Func showMessageDialog P1,P2
 		java_do("scall",["javax.swing.JOptionPane","showMessageDialog",P1,P2])
@@ -7342,6 +7652,9 @@ Class JOptionPane from JComponent
 	Func showMessageDialog_5 P1,P2,P3,P4,P5
 		java_do("scall",["javax.swing.JOptionPane","showMessageDialog",P1,P2,P3,P4,P5])
 		return 1
+
+	Func showOptionDialog_1 P1
+		return java_do("scall",["javax.swing.JOptionPane","showOptionDialog",P1])
 
 	Func showOptionDialog P1,P2,P3,P4,P5,P6,P7,P8
 		return java_do("scall",["javax.swing.JOptionPane","showOptionDialog",P1,P2,P3,P4,P5,P6,P7,P8])
@@ -7558,6 +7871,10 @@ Class JPopupMenu from JComponent
 	Func getSubElements
 		return jFinish(java_do("call",[nHandle,"getSubElements"]))
 
+	Func insert_1 P1
+		java_do("call",[nHandle,"insert",P1])
+		return self
+
 	Func insert P1,P2
 		java_do("call",[nHandle,"insert",P1,P2])
 		return self
@@ -7579,8 +7896,16 @@ Class JPopupMenu from JComponent
 		java_do("call",[nHandle,"pack"])
 		return self
 
+	Func processKeyEvent_1 P1
+		java_do("call",[nHandle,"processKeyEvent",P1])
+		return self
+
 	Func processKeyEvent P1,P2,P3
 		java_do("call",[nHandle,"processKeyEvent",P1,P2,P3])
+		return self
+
+	Func processMouseEvent_1 P1
+		java_do("call",[nHandle,"processMouseEvent",P1])
 		return self
 
 	Func processMouseEvent P1,P2,P3
@@ -7664,7 +7989,7 @@ Class JSeparator from JComponent
 	VERTICAL
 	LEADING
 	TRAILING
-	NEXT_
+	@NEXT
 	PREVIOUS
 
 	if classname(self) = "jseparator"
@@ -7746,7 +8071,7 @@ Class JSeparator from JComponent
 	Func GetTRAILING
 		return java_do("sget",["javax.swing.JSeparator","TRAILING"])
 
-	Func GetNEXT_
+	Func Get@NEXT
 		return java_do("sget",["javax.swing.JSeparator","NEXT"])
 
 	Func GetPREVIOUS
@@ -7794,7 +8119,7 @@ Class JProgressBar from JComponent
 	VERTICAL
 	LEADING
 	TRAILING
-	NEXT_
+	@NEXT
 	PREVIOUS
 
 	if classname(self) = "jprogressbar"
@@ -7946,7 +8271,7 @@ Class JProgressBar from JComponent
 	Func GetTRAILING
 		return java_do("sget",["javax.swing.JProgressBar","TRAILING"])
 
-	Func GetNEXT_
+	Func Get@NEXT
 		return java_do("sget",["javax.swing.JProgressBar","NEXT"])
 
 	Func GetPREVIOUS
@@ -8217,6 +8542,10 @@ Class JScrollBar from JComponent
 		java_do("call",[nHandle,"setValueIsAdjusting",P1])
 		return self
 
+	Func setValues_1 P1
+		java_do("call",[nHandle,"setValues",P1])
+		return self
+
 	Func setValues P1,P2,P3,P4
 		java_do("call",[nHandle,"setValues",P1,P2,P3,P4])
 		return self
@@ -8321,6 +8650,10 @@ Class JScrollPane from JComponent
 
 	Func setColumnHeaderView P1
 		java_do("call",[nHandle,"setColumnHeaderView",P1])
+		return self
+
+	Func setCorner_1 P1
+		java_do("call",[nHandle,"setCorner",P1])
 		return self
 
 	Func setCorner P1,P2
@@ -8452,7 +8785,7 @@ Class JSlider from JComponent
 	VERTICAL
 	LEADING
 	TRAILING
-	NEXT_
+	@NEXT
 	PREVIOUS
 
 	if classname(self) = "jslider"
@@ -8652,7 +8985,7 @@ Class JSlider from JComponent
 	Func GetTRAILING
 		return java_do("sget",["javax.swing.JSlider","TRAILING"])
 
-	Func GetNEXT_
+	Func Get@NEXT
 		return java_do("sget",["javax.swing.JSlider","NEXT"])
 
 	Func GetPREVIOUS
@@ -8746,6 +9079,10 @@ Class JSpinnerDefaultEditor from JPanel
 
 	Func init P1
 		jvReplace(java_do("new",["javax.swing.JSpinner$DefaultEditor",P1])[2])
+		return self
+
+	Func addLayoutComponent_1 P1
+		java_do("call",[nHandle,"addLayoutComponent",P1])
 		return self
 
 	Func addLayoutComponent P1,P2
@@ -9061,7 +9398,7 @@ Class JTabbedPane from JComponent
 	VERTICAL
 	LEADING
 	TRAILING
-	NEXT_
+	@NEXT
 	PREVIOUS
 
 	if classname(self) = "jtabbedpane"
@@ -9083,6 +9420,10 @@ Class JTabbedPane from JComponent
 
 	Func addChangeListener P1
 		java_do("call",[nHandle,"addChangeListener",P1])
+		return self
+
+	Func addTab_1 P1
+		java_do("call",[nHandle,"addTab",P1])
 		return self
 
 	Func addTab P1,P2
@@ -9155,6 +9496,9 @@ Class JTabbedPane from JComponent
 	Func getToolTipTextAt P1
 		return jFinish(java_do("call",[nHandle,"getToolTipTextAt",P1]))
 
+	Func indexAtLocation_1 P1
+		return java_do("call",[nHandle,"indexAtLocation",P1])
+
 	Func indexAtLocation P1,P2
 		return java_do("call",[nHandle,"indexAtLocation",P1,P2])
 
@@ -9166,6 +9510,10 @@ Class JTabbedPane from JComponent
 
 	Func indexOfTabComponent P1
 		return java_do("call",[nHandle,"indexOfTabComponent",P1])
+
+	Func insertTab_1 P1
+		java_do("call",[nHandle,"insertTab",P1])
+		return self
 
 	Func insertTab P1,P2,P3,P4,P5
 		java_do("call",[nHandle,"insertTab",P1,P2,P3,P4,P5])
@@ -9182,32 +9530,64 @@ Class JTabbedPane from JComponent
 		java_do("call",[nHandle,"removeTabAt",P1])
 		return self
 
+	Func setBackgroundAt_1 P1
+		java_do("call",[nHandle,"setBackgroundAt",P1])
+		return self
+
 	Func setBackgroundAt P1,P2
 		java_do("call",[nHandle,"setBackgroundAt",P1,P2])
+		return self
+
+	Func setComponentAt_1 P1
+		java_do("call",[nHandle,"setComponentAt",P1])
 		return self
 
 	Func setComponentAt P1,P2
 		java_do("call",[nHandle,"setComponentAt",P1,P2])
 		return self
 
+	Func setDisabledIconAt_1 P1
+		java_do("call",[nHandle,"setDisabledIconAt",P1])
+		return self
+
 	Func setDisabledIconAt P1,P2
 		java_do("call",[nHandle,"setDisabledIconAt",P1,P2])
+		return self
+
+	Func setDisplayedMnemonicIndexAt_1 P1
+		java_do("call",[nHandle,"setDisplayedMnemonicIndexAt",P1])
 		return self
 
 	Func setDisplayedMnemonicIndexAt P1,P2
 		java_do("call",[nHandle,"setDisplayedMnemonicIndexAt",P1,P2])
 		return self
 
+	Func setEnabledAt_1 P1
+		java_do("call",[nHandle,"setEnabledAt",P1])
+		return self
+
 	Func setEnabledAt P1,P2
 		java_do("call",[nHandle,"setEnabledAt",P1,P2])
+		return self
+
+	Func setForegroundAt_1 P1
+		java_do("call",[nHandle,"setForegroundAt",P1])
 		return self
 
 	Func setForegroundAt P1,P2
 		java_do("call",[nHandle,"setForegroundAt",P1,P2])
 		return self
 
+	Func setIconAt_1 P1
+		java_do("call",[nHandle,"setIconAt",P1])
+		return self
+
 	Func setIconAt P1,P2
 		java_do("call",[nHandle,"setIconAt",P1,P2])
+		return self
+
+	Func setMnemonicAt_1 P1
+		java_do("call",[nHandle,"setMnemonicAt",P1])
 		return self
 
 	Func setMnemonicAt P1,P2
@@ -9226,6 +9606,10 @@ Class JTabbedPane from JComponent
 		java_do("call",[nHandle,"setSelectedIndex",P1])
 		return self
 
+	Func setTabComponentAt_1 P1
+		java_do("call",[nHandle,"setTabComponentAt",P1])
+		return self
+
 	Func setTabComponentAt P1,P2
 		java_do("call",[nHandle,"setTabComponentAt",P1,P2])
 		return self
@@ -9238,8 +9622,16 @@ Class JTabbedPane from JComponent
 		java_do("call",[nHandle,"setTabPlacement",P1])
 		return self
 
+	Func setTitleAt_1 P1
+		java_do("call",[nHandle,"setTitleAt",P1])
+		return self
+
 	Func setTitleAt P1,P2
 		java_do("call",[nHandle,"setTitleAt",P1,P2])
+		return self
+
+	Func setToolTipTextAt_1 P1
+		java_do("call",[nHandle,"setToolTipTextAt",P1])
 		return self
 
 	Func setToolTipTextAt P1,P2
@@ -9307,7 +9699,7 @@ Class JTabbedPane from JComponent
 	Func GetTRAILING
 		return java_do("sget",["javax.swing.JTabbedPane","TRAILING"])
 
-	Func GetNEXT_
+	Func Get@NEXT
 		return java_do("sget",["javax.swing.JTabbedPane","NEXT"])
 
 	Func GetPREVIOUS
@@ -9344,12 +9736,24 @@ Class JTable from JComponent
 		java_do("call",[nHandle,"addColumn",P1])
 		return self
 
+	Func addColumnSelectionInterval_1 P1
+		java_do("call",[nHandle,"addColumnSelectionInterval",P1])
+		return self
+
 	Func addColumnSelectionInterval P1,P2
 		java_do("call",[nHandle,"addColumnSelectionInterval",P1,P2])
 		return self
 
+	Func addRowSelectionInterval_1 P1
+		java_do("call",[nHandle,"addRowSelectionInterval",P1])
+		return self
+
 	Func addRowSelectionInterval P1,P2
 		java_do("call",[nHandle,"addRowSelectionInterval",P1,P2])
+		return self
+
+	Func changeSelection_1 P1
+		java_do("call",[nHandle,"changeSelection",P1])
 		return self
 
 	Func changeSelection P1,P2,P3,P4
@@ -9402,6 +9806,9 @@ Class JTable from JComponent
 	Func createScrollPaneForTable P1
 		return jFinish(java_do("scall",["javax.swing.JTable","createScrollPaneForTable",P1]))
 
+	Func editCellAt_1 P1
+		return java_do("call",[nHandle,"editCellAt",P1])
+
 	Func editCellAt P1,P2
 		return java_do("call",[nHandle,"editCellAt",P1,P2])
 
@@ -9428,6 +9835,9 @@ Class JTable from JComponent
 	Func getAutoResizeMode
 		return java_do("call",[nHandle,"getAutoResizeMode"])
 
+	Func getCellEditor_1 P1
+		return jFinish(java_do("call",[nHandle,"getCellEditor",P1]))
+
 	Func getCellEditor
 		return jFinish(java_do("call",[nHandle,"getCellEditor"]))
 
@@ -9437,8 +9847,14 @@ Class JTable from JComponent
 	Func getCellEditor_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"getCellEditor",P1,P2]))
 
+	Func getCellRect_1 P1
+		return jFinish(java_do("call",[nHandle,"getCellRect",P1]))
+
 	Func getCellRect P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getCellRect",P1,P2,P3]))
+
+	Func getCellRenderer_1 P1
+		return jFinish(java_do("call",[nHandle,"getCellRenderer",P1]))
 
 	Func getCellRenderer P1,P2
 		return jFinish(java_do("call",[nHandle,"getCellRenderer",P1,P2]))
@@ -9503,6 +9919,9 @@ Class JTable from JComponent
 	Func getPreferredScrollableViewportSize
 		return jFinish(java_do("call",[nHandle,"getPreferredScrollableViewportSize"]))
 
+	Func getPrintable_1 P1
+		return jFinish(java_do("call",[nHandle,"getPrintable",P1]))
+
 	Func getPrintable P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getPrintable",P1,P2,P3]))
 
@@ -9527,6 +9946,9 @@ Class JTable from JComponent
 	Func getRowSorter
 		return jFinish(java_do("call",[nHandle,"getRowSorter"]))
 
+	Func getScrollableBlockIncrement_1 P1
+		return java_do("call",[nHandle,"getScrollableBlockIncrement",P1])
+
 	Func getScrollableBlockIncrement P1,P2,P3
 		return java_do("call",[nHandle,"getScrollableBlockIncrement",P1,P2,P3])
 
@@ -9535,6 +9957,9 @@ Class JTable from JComponent
 
 	Func getScrollableTracksViewportWidth
 		return java_do("call",[nHandle,"getScrollableTracksViewportWidth"])
+
+	Func getScrollableUnitIncrement_1 P1
+		return java_do("call",[nHandle,"getScrollableUnitIncrement",P1])
 
 	Func getScrollableUnitIncrement P1,P2,P3
 		return java_do("call",[nHandle,"getScrollableUnitIncrement",P1,P2,P3])
@@ -9581,11 +10006,20 @@ Class JTable from JComponent
 	Func getUpdateSelectionOnSort
 		return java_do("call",[nHandle,"getUpdateSelectionOnSort"])
 
+	Func getValueAt_1 P1
+		return jFinish(java_do("call",[nHandle,"getValueAt",P1]))
+
 	Func getValueAt P1,P2
 		return jFinish(java_do("call",[nHandle,"getValueAt",P1,P2]))
 
+	Func isCellEditable_1 P1
+		return java_do("call",[nHandle,"isCellEditable",P1])
+
 	Func isCellEditable P1,P2
 		return java_do("call",[nHandle,"isCellEditable",P1,P2])
+
+	Func isCellSelected_1 P1
+		return java_do("call",[nHandle,"isCellSelected",P1])
 
 	Func isCellSelected P1,P2
 		return java_do("call",[nHandle,"isCellSelected",P1,P2])
@@ -9599,12 +10033,22 @@ Class JTable from JComponent
 	Func isRowSelected P1
 		return java_do("call",[nHandle,"isRowSelected",P1])
 
+	Func moveColumn_1 P1
+		java_do("call",[nHandle,"moveColumn",P1])
+		return self
+
 	Func moveColumn P1,P2
 		java_do("call",[nHandle,"moveColumn",P1,P2])
 		return self
 
+	Func prepareEditor_1 P1
+		return jFinish(java_do("call",[nHandle,"prepareEditor",P1]))
+
 	Func prepareEditor P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"prepareEditor",P1,P2,P3]))
+
+	Func prepareRenderer_1 P1
+		return jFinish(java_do("call",[nHandle,"prepareRenderer",P1]))
 
 	Func prepareRenderer P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"prepareRenderer",P1,P2,P3]))
@@ -9628,12 +10072,20 @@ Class JTable from JComponent
 		java_do("call",[nHandle,"removeColumn",P1])
 		return self
 
+	Func removeColumnSelectionInterval_1 P1
+		java_do("call",[nHandle,"removeColumnSelectionInterval",P1])
+		return self
+
 	Func removeColumnSelectionInterval P1,P2
 		java_do("call",[nHandle,"removeColumnSelectionInterval",P1,P2])
 		return self
 
 	Func removeEditor
 		java_do("call",[nHandle,"removeEditor"])
+		return self
+
+	Func removeRowSelectionInterval_1 P1
+		java_do("call",[nHandle,"removeRowSelectionInterval",P1])
 		return self
 
 	Func removeRowSelectionInterval P1,P2
@@ -9675,12 +10127,24 @@ Class JTable from JComponent
 		java_do("call",[nHandle,"setColumnSelectionAllowed",P1])
 		return self
 
+	Func setColumnSelectionInterval_1 P1
+		java_do("call",[nHandle,"setColumnSelectionInterval",P1])
+		return self
+
 	Func setColumnSelectionInterval P1,P2
 		java_do("call",[nHandle,"setColumnSelectionInterval",P1,P2])
 		return self
 
+	Func setDefaultEditor_1 P1
+		java_do("call",[nHandle,"setDefaultEditor",P1])
+		return self
+
 	Func setDefaultEditor P1,P2
 		java_do("call",[nHandle,"setDefaultEditor",P1,P2])
+		return self
+
+	Func setDefaultRenderer_1 P1
+		java_do("call",[nHandle,"setDefaultRenderer",P1])
 		return self
 
 	Func setDefaultRenderer P1,P2
@@ -9743,6 +10207,10 @@ Class JTable from JComponent
 		java_do("call",[nHandle,"setRowSelectionAllowed",P1])
 		return self
 
+	Func setRowSelectionInterval_1 P1
+		java_do("call",[nHandle,"setRowSelectionInterval",P1])
+		return self
+
 	Func setRowSelectionInterval P1,P2
 		java_do("call",[nHandle,"setRowSelectionInterval",P1,P2])
 		return self
@@ -9793,6 +10261,10 @@ Class JTable from JComponent
 
 	Func setUpdateSelectionOnSort P1
 		java_do("call",[nHandle,"setUpdateSelectionOnSort",P1])
+		return self
+
+	Func setValueAt_1 P1
+		java_do("call",[nHandle,"setValueAt",P1])
 		return self
 
 	Func setValueAt P1,P2,P3
@@ -9889,9 +10361,6 @@ Class JTablePrintMode from Enum
 	Func valueOf P1
 		return jFinish(java_do("scall",["javax.swing.JTable$PrintMode","valueOf",P1]))
 
-	Func valueOf_1 P1
-		return jFinish(java_do("scall",["javax.swing.JTable$PrintMode","valueOf",P1]))
-
 	Func valueOf_2 P1,P2
 		return jFinish(java_do("scall",["javax.swing.JTable$PrintMode","valueOf",P1,P2]))
 
@@ -9957,8 +10426,16 @@ Class JTextArea from JTextComponent
 	Func getWrapStyleWord
 		return java_do("call",[nHandle,"getWrapStyleWord"])
 
+	Func insert_1 P1
+		java_do("call",[nHandle,"insert",P1])
+		return self
+
 	Func insert P1,P2
 		java_do("call",[nHandle,"insert",P1,P2])
+		return self
+
+	Func replaceRange_1 P1
+		java_do("call",[nHandle,"replaceRange",P1])
 		return self
 
 	Func replaceRange P1,P2,P3
@@ -10007,6 +10484,9 @@ Class JTextPane from JEditorPane
 		jvReplace(java_do("new",["javax.swing.JTextPane",P1])[2])
 		return self
 
+	Func addStyle_1 P1
+		return jFinish(java_do("call",[nHandle,"addStyle",P1]))
+
 	Func addStyle P1,P2
 		return jFinish(java_do("call",[nHandle,"addStyle",P1,P2]))
 
@@ -10040,12 +10520,20 @@ Class JTextPane from JEditorPane
 		java_do("call",[nHandle,"removeStyle",P1])
 		return self
 
+	Func setCharacterAttributes_1 P1
+		java_do("call",[nHandle,"setCharacterAttributes",P1])
+		return self
+
 	Func setCharacterAttributes P1,P2
 		java_do("call",[nHandle,"setCharacterAttributes",P1,P2])
 		return self
 
 	Func setLogicalStyle P1
 		java_do("call",[nHandle,"setLogicalStyle",P1])
+		return self
+
+	Func setParagraphAttributes_1 P1
+		java_do("call",[nHandle,"setParagraphAttributes",P1])
 		return self
 
 	Func setParagraphAttributes P1,P2
@@ -10098,7 +10586,7 @@ Class JToolBar from JComponent
 	VERTICAL
 	LEADING
 	TRAILING
-	NEXT_
+	@NEXT
 	PREVIOUS
 
 	if classname(self) = "jtoolbar"
@@ -10226,7 +10714,7 @@ Class JToolBar from JComponent
 	Func GetTRAILING
 		return java_do("sget",["javax.swing.JToolBar","TRAILING"])
 
-	Func GetNEXT_
+	Func Get@NEXT
 		return java_do("sget",["javax.swing.JToolBar","NEXT"])
 
 	Func GetPREVIOUS
@@ -10340,6 +10828,10 @@ Class JTree from JComponent
 		jvReplace(java_do("new",["javax.swing.JTree",P1])[2])
 		return self
 
+	Func addSelectionInterval_1 P1
+		java_do("call",[nHandle,"addSelectionInterval",P1])
+		return self
+
 	Func addSelectionInterval P1,P2
 		java_do("call",[nHandle,"addSelectionInterval",P1,P2])
 		return self
@@ -10388,6 +10880,9 @@ Class JTree from JComponent
 		java_do("call",[nHandle,"collapseRow",P1])
 		return self
 
+	Func convertValueToText_1 P1
+		return jFinish(java_do("call",[nHandle,"convertValueToText",P1]))
+
 	Func convertValueToText P1,P2,P3,P4,P5,P6
 		return jFinish(java_do("call",[nHandle,"convertValueToText",P1,P2,P3,P4,P5,P6]))
 
@@ -10424,8 +10919,14 @@ Class JTree from JComponent
 	Func getCellRenderer
 		return jFinish(java_do("call",[nHandle,"getCellRenderer"]))
 
+	Func getClosestPathForLocation_1 P1
+		return jFinish(java_do("call",[nHandle,"getClosestPathForLocation",P1]))
+
 	Func getClosestPathForLocation P1,P2
 		return jFinish(java_do("call",[nHandle,"getClosestPathForLocation",P1,P2]))
+
+	Func getClosestRowForLocation_1 P1
+		return java_do("call",[nHandle,"getClosestRowForLocation",P1])
 
 	Func getClosestRowForLocation P1,P2
 		return java_do("call",[nHandle,"getClosestRowForLocation",P1,P2])
@@ -10469,11 +10970,17 @@ Class JTree from JComponent
 	Func getModel
 		return jFinish(java_do("call",[nHandle,"getModel"]))
 
+	Func getNextMatch_1 P1
+		return jFinish(java_do("call",[nHandle,"getNextMatch",P1]))
+
 	Func getNextMatch P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getNextMatch",P1,P2,P3]))
 
 	Func getPathBounds P1
 		return jFinish(java_do("call",[nHandle,"getPathBounds",P1]))
+
+	Func getPathForLocation_1 P1
+		return jFinish(java_do("call",[nHandle,"getPathForLocation",P1]))
 
 	Func getPathForLocation P1,P2
 		return jFinish(java_do("call",[nHandle,"getPathForLocation",P1,P2]))
@@ -10490,6 +10997,9 @@ Class JTree from JComponent
 	Func getRowCount
 		return java_do("call",[nHandle,"getRowCount"])
 
+	Func getRowForLocation_1 P1
+		return java_do("call",[nHandle,"getRowForLocation",P1])
+
 	Func getRowForLocation P1,P2
 		return java_do("call",[nHandle,"getRowForLocation",P1,P2])
 
@@ -10499,6 +11009,9 @@ Class JTree from JComponent
 	Func getRowHeight
 		return java_do("call",[nHandle,"getRowHeight"])
 
+	Func getScrollableBlockIncrement_1 P1
+		return java_do("call",[nHandle,"getScrollableBlockIncrement",P1])
+
 	Func getScrollableBlockIncrement P1,P2,P3
 		return java_do("call",[nHandle,"getScrollableBlockIncrement",P1,P2,P3])
 
@@ -10507,6 +11020,9 @@ Class JTree from JComponent
 
 	Func getScrollableTracksViewportWidth
 		return java_do("call",[nHandle,"getScrollableTracksViewportWidth"])
+
+	Func getScrollableUnitIncrement_1 P1
+		return java_do("call",[nHandle,"getScrollableUnitIncrement",P1])
 
 	Func getScrollableUnitIncrement P1,P2,P3
 		return java_do("call",[nHandle,"getScrollableUnitIncrement",P1,P2,P3])
@@ -10591,6 +11107,10 @@ Class JTree from JComponent
 
 	Func makeVisible P1
 		java_do("call",[nHandle,"makeVisible",P1])
+		return self
+
+	Func removeSelectionInterval_1 P1
+		java_do("call",[nHandle,"removeSelectionInterval",P1])
 		return self
 
 	Func removeSelectionInterval P1,P2
@@ -10687,6 +11207,10 @@ Class JTree from JComponent
 
 	Func setScrollsOnExpand P1
 		java_do("call",[nHandle,"setScrollsOnExpand",P1])
+		return self
+
+	Func setSelectionInterval_1 P1
+		java_do("call",[nHandle,"setSelectionInterval",P1])
 		return self
 
 	Func setSelectionInterval P1,P2
@@ -10809,6 +11333,10 @@ Class JTreeDynamicUtilTreeNode from DefaultMutableTreeNode
 	Func init P1,P2
 		jvReplace(java_do("new",["javax.swing.JTree$DynamicUtilTreeNode",P1,P2])[2])
 		return self
+
+	Func createChildren_1 P1
+		java_do("scall",["javax.swing.JTree$DynamicUtilTreeNode","createChildren",P1])
+		return 1
 
 	Func createChildren P1,P2
 		java_do("scall",["javax.swing.JTree$DynamicUtilTreeNode","createChildren",P1,P2])
@@ -11097,11 +11625,17 @@ Class LayoutStyle from Object
 	Func init
 		return self
 
+	Func getContainerGap_1 P1
+		return java_do("call",[nHandle,"getContainerGap",P1])
+
 	Func getContainerGap P1,P2,P3
 		return java_do("call",[nHandle,"getContainerGap",P1,P2,P3])
 
 	Func getInstance
 		return jFinish(java_do("scall",["javax.swing.LayoutStyle","getInstance"]))
+
+	Func getPreferredGap_1 P1
+		return java_do("call",[nHandle,"getPreferredGap",P1])
 
 	Func getPreferredGap P1,P2,P3,P4,P5
 		return java_do("call",[nHandle,"getPreferredGap",P1,P2,P3,P4,P5])
@@ -11135,9 +11669,6 @@ Class LayoutStyleComponentPlacement from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["javax.swing.LayoutStyle$ComponentPlacement","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["javax.swing.LayoutStyle$ComponentPlacement","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -11175,6 +11706,9 @@ Class ListCellRenderer from JavaObject
 
 	Func init
 		return self
+
+	Func getListCellRendererComponent_1 P1
+		return jFinish(java_do("call",[nHandle,"getListCellRendererComponent",P1]))
 
 	Func getListCellRendererComponent P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"getListCellRendererComponent",P1,P2,P3,P4,P5]))
@@ -11242,6 +11776,10 @@ Class ListSelectionModel from JavaObject
 		java_do("call",[nHandle,"addListSelectionListener",P1])
 		return self
 
+	Func addSelectionInterval_1 P1
+		java_do("call",[nHandle,"addSelectionInterval",P1])
+		return self
+
 	Func addSelectionInterval P1,P2
 		java_do("call",[nHandle,"addSelectionInterval",P1,P2])
 		return self
@@ -11274,6 +11812,10 @@ Class ListSelectionModel from JavaObject
 	Func getValueIsAdjusting
 		return java_do("call",[nHandle,"getValueIsAdjusting"])
 
+	Func insertIndexInterval_1 P1
+		java_do("call",[nHandle,"insertIndexInterval",P1])
+		return self
+
 	Func insertIndexInterval P1,P2,P3
 		java_do("call",[nHandle,"insertIndexInterval",P1,P2,P3])
 		return self
@@ -11284,12 +11826,20 @@ Class ListSelectionModel from JavaObject
 	Func isSelectionEmpty
 		return java_do("call",[nHandle,"isSelectionEmpty"])
 
+	Func removeIndexInterval_1 P1
+		java_do("call",[nHandle,"removeIndexInterval",P1])
+		return self
+
 	Func removeIndexInterval P1,P2
 		java_do("call",[nHandle,"removeIndexInterval",P1,P2])
 		return self
 
 	Func removeListSelectionListener P1
 		java_do("call",[nHandle,"removeListSelectionListener",P1])
+		return self
+
+	Func removeSelectionInterval_1 P1
+		java_do("call",[nHandle,"removeSelectionInterval",P1])
 		return self
 
 	Func removeSelectionInterval P1,P2
@@ -11302,6 +11852,10 @@ Class ListSelectionModel from JavaObject
 
 	Func setLeadSelectionIndex P1
 		java_do("call",[nHandle,"setLeadSelectionIndex",P1])
+		return self
+
+	Func setSelectionInterval_1 P1
+		java_do("call",[nHandle,"setSelectionInterval",P1])
 		return self
 
 	Func setSelectionInterval P1,P2
@@ -11352,11 +11906,20 @@ Class LookAndFeel from Object
 	Func getDescription
 		return jFinish(java_do("call",[nHandle,"getDescription"]))
 
+	Func getDesktopPropertyValue_1 P1
+		return jFinish(java_do("scall",["javax.swing.LookAndFeel","getDesktopPropertyValue",P1]))
+
 	Func getDesktopPropertyValue P1,P2
 		return jFinish(java_do("scall",["javax.swing.LookAndFeel","getDesktopPropertyValue",P1,P2]))
 
+	Func getDisabledIcon_1 P1
+		return jFinish(java_do("call",[nHandle,"getDisabledIcon",P1]))
+
 	Func getDisabledIcon P1,P2
 		return jFinish(java_do("call",[nHandle,"getDisabledIcon",P1,P2]))
+
+	Func getDisabledSelectedIcon_1 P1
+		return jFinish(java_do("call",[nHandle,"getDisabledSelectedIcon",P1]))
 
 	Func getDisabledSelectedIcon P1,P2
 		return jFinish(java_do("call",[nHandle,"getDisabledSelectedIcon",P1,P2]))
@@ -11377,16 +11940,32 @@ Class LookAndFeel from Object
 		java_do("call",[nHandle,"initialize"])
 		return self
 
+	Func installBorder_1 P1
+		java_do("scall",["javax.swing.LookAndFeel","installBorder",P1])
+		return 1
+
 	Func installBorder P1,P2
 		java_do("scall",["javax.swing.LookAndFeel","installBorder",P1,P2])
+		return 1
+
+	Func installColors_1 P1
+		java_do("scall",["javax.swing.LookAndFeel","installColors",P1])
 		return 1
 
 	Func installColors P1,P2,P3
 		java_do("scall",["javax.swing.LookAndFeel","installColors",P1,P2,P3])
 		return 1
 
+	Func installColorsAndFont_1 P1
+		java_do("scall",["javax.swing.LookAndFeel","installColorsAndFont",P1])
+		return 1
+
 	Func installColorsAndFont P1,P2,P3,P4
 		java_do("scall",["javax.swing.LookAndFeel","installColorsAndFont",P1,P2,P3,P4])
+		return 1
+
+	Func installProperty_1 P1
+		java_do("scall",["javax.swing.LookAndFeel","installProperty",P1])
 		return 1
 
 	Func installProperty P1,P2,P3
@@ -11399,12 +11978,22 @@ Class LookAndFeel from Object
 	Func isSupportedLookAndFeel
 		return java_do("call",[nHandle,"isSupportedLookAndFeel"])
 
+	Func loadKeyBindings_1 P1
+		java_do("scall",["javax.swing.LookAndFeel","loadKeyBindings",P1])
+		return 1
+
 	Func loadKeyBindings P1,P2
 		java_do("scall",["javax.swing.LookAndFeel","loadKeyBindings",P1,P2])
 		return 1
 
+	Func makeComponentInputMap_1 P1
+		return jFinish(java_do("scall",["javax.swing.LookAndFeel","makeComponentInputMap",P1]))
+
 	Func makeComponentInputMap P1,P2
 		return jFinish(java_do("scall",["javax.swing.LookAndFeel","makeComponentInputMap",P1,P2]))
+
+	Func makeIcon_1 P1
+		return jFinish(java_do("scall",["javax.swing.LookAndFeel","makeIcon",P1]))
 
 	Func makeIcon P1,P2
 		return jFinish(java_do("scall",["javax.swing.LookAndFeel","makeIcon",P1,P2]))
@@ -11458,8 +12047,16 @@ Class MenuElement from JavaObject
 		java_do("call",[nHandle,"menuSelectionChanged",P1])
 		return self
 
+	Func processKeyEvent_1 P1
+		java_do("call",[nHandle,"processKeyEvent",P1])
+		return self
+
 	Func processKeyEvent P1,P2,P3
 		java_do("call",[nHandle,"processKeyEvent",P1,P2,P3])
+		return self
+
+	Func processMouseEvent_1 P1
+		java_do("call",[nHandle,"processMouseEvent",P1])
 		return self
 
 	Func processMouseEvent P1,P2,P3
@@ -11494,6 +12091,9 @@ Class MenuSelectionManager from Object
 	Func clearSelectedPath
 		java_do("call",[nHandle,"clearSelectedPath"])
 		return self
+
+	Func componentForPoint_1 P1
+		return jFinish(java_do("call",[nHandle,"componentForPoint",P1]))
 
 	Func componentForPoint P1,P2
 		return jFinish(java_do("call",[nHandle,"componentForPoint",P1,P2]))
@@ -11564,6 +12164,10 @@ Class MutableComboBoxModel from JavaObject
 	Func getSize
 		return java_do("call",[nHandle,"getSize"])
 
+	Func insertElementAt_1 P1
+		java_do("call",[nHandle,"insertElementAt",P1])
+		return self
+
 	Func insertElementAt P1,P2
 		java_do("call",[nHandle,"insertElementAt",P1,P2])
 		return self
@@ -11604,6 +12208,10 @@ Class OverlayLayout from Object
 
 	Func init P1
 		jvReplace(java_do("new",["javax.swing.OverlayLayout",P1])[2])
+		return self
+
+	Func addLayoutComponent_1 P1
+		java_do("call",[nHandle,"addLayoutComponent",P1])
 		return self
 
 	Func addLayoutComponent P1,P2
@@ -11661,6 +12269,10 @@ Class Painter from JavaObject
 	Func init
 		return self
 
+	Func paint_1 P1
+		java_do("call",[nHandle,"paint",P1])
+		return self
+
 	Func paint P1,P2,P3,P4
 		java_do("call",[nHandle,"paint",P1,P2,P3,P4])
 		return self
@@ -11714,6 +12326,9 @@ Class PopupFactory from Object
 
 	Func init
 		return self
+
+	Func getPopup_1 P1
+		return jFinish(java_do("call",[nHandle,"getPopup",P1]))
 
 	Func getPopup P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getPopup",P1,P2,P3,P4]))
@@ -11845,6 +12460,10 @@ Class Renderer from JavaObject
 	Func getComponent
 		return jFinish(java_do("call",[nHandle,"getComponent"]))
 
+	Func setValue_1 P1
+		java_do("call",[nHandle,"setValue",P1])
+		return self
+
 	Func setValue P1,P2
 		java_do("call",[nHandle,"setValue",P1,P2])
 		return self
@@ -11870,6 +12489,10 @@ Class RepaintManager from Object
 	Func init
 		return self
 
+	Func addDirtyRegion_1 P1
+		java_do("call",[nHandle,"addDirtyRegion",P1])
+		return self
+
 	Func addDirtyRegion P1,P2,P3,P4,P5
 		java_do("call",[nHandle,"addDirtyRegion",P1,P2,P3,P4,P5])
 		return self
@@ -11887,8 +12510,14 @@ Class RepaintManager from Object
 	Func getDoubleBufferMaximumSize
 		return jFinish(java_do("call",[nHandle,"getDoubleBufferMaximumSize"]))
 
+	Func getOffscreenBuffer_1 P1
+		return jFinish(java_do("call",[nHandle,"getOffscreenBuffer",P1]))
+
 	Func getOffscreenBuffer P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getOffscreenBuffer",P1,P2,P3]))
+
+	Func getVolatileOffscreenBuffer_1 P1
+		return jFinish(java_do("call",[nHandle,"getVolatileOffscreenBuffer",P1]))
 
 	Func getVolatileOffscreenBuffer P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getVolatileOffscreenBuffer",P1,P2,P3]))
@@ -12000,6 +12629,9 @@ Class RowFilter from Object
 	Func andFilter P1
 		return jFinish(java_do("scall",["javax.swing.RowFilter","andFilter",P1]))
 
+	Func dateFilter_1 P1
+		return jFinish(java_do("scall",["javax.swing.RowFilter","dateFilter",P1]))
+
 	Func dateFilter P1,P2,P3
 		return jFinish(java_do("scall",["javax.swing.RowFilter","dateFilter",P1,P2,P3]))
 
@@ -12009,11 +12641,17 @@ Class RowFilter from Object
 	Func notFilter P1
 		return jFinish(java_do("scall",["javax.swing.RowFilter","notFilter",P1]))
 
+	Func numberFilter_1 P1
+		return jFinish(java_do("scall",["javax.swing.RowFilter","numberFilter",P1]))
+
 	Func numberFilter P1,P2,P3
 		return jFinish(java_do("scall",["javax.swing.RowFilter","numberFilter",P1,P2,P3]))
 
 	Func orFilter P1
 		return jFinish(java_do("scall",["javax.swing.RowFilter","orFilter",P1]))
+
+	Func regexFilter_1 P1
+		return jFinish(java_do("scall",["javax.swing.RowFilter","regexFilter",P1]))
 
 	Func regexFilter P1,P2
 		return jFinish(java_do("scall",["javax.swing.RowFilter","regexFilter",P1,P2]))
@@ -12044,9 +12682,6 @@ Class RowFilterComparisonType from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["javax.swing.RowFilter$ComparisonType","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["javax.swing.RowFilter$ComparisonType","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -12277,6 +12912,10 @@ Class ScrollPaneLayout from Object
 	Func init
 		return self
 
+	Func addLayoutComponent_1 P1
+		java_do("call",[nHandle,"addLayoutComponent",P1])
+		return self
+
 	Func addLayoutComponent P1,P2
 		java_do("call",[nHandle,"addLayoutComponent",P1,P2])
 		return self
@@ -12439,6 +13078,9 @@ Class Scrollable from JavaObject
 	Func getPreferredScrollableViewportSize
 		return jFinish(java_do("call",[nHandle,"getPreferredScrollableViewportSize"]))
 
+	Func getScrollableBlockIncrement_1 P1
+		return java_do("call",[nHandle,"getScrollableBlockIncrement",P1])
+
 	Func getScrollableBlockIncrement P1,P2,P3
 		return java_do("call",[nHandle,"getScrollableBlockIncrement",P1,P2,P3])
 
@@ -12447,6 +13089,9 @@ Class Scrollable from JavaObject
 
 	Func getScrollableTracksViewportWidth
 		return java_do("call",[nHandle,"getScrollableTracksViewportWidth"])
+
+	Func getScrollableUnitIncrement_1 P1
+		return java_do("call",[nHandle,"getScrollableUnitIncrement",P1])
 
 	Func getScrollableUnitIncrement P1,P2,P3
 		return java_do("call",[nHandle,"getScrollableUnitIncrement",P1,P2,P3])
@@ -12520,8 +13165,15 @@ Class SizeRequirements from Object
 		jvReplace(java_do("new",["javax.swing.SizeRequirements",P1,P2,P3,P4])[2])
 		return self
 
+	Func adjustSizes_1 P1
+		return jFinish(java_do("scall",["javax.swing.SizeRequirements","adjustSizes",P1]))
+
 	Func adjustSizes P1,P2
 		return jFinish(java_do("scall",["javax.swing.SizeRequirements","adjustSizes",P1,P2]))
+
+	Func calculateAlignedPositions_1 P1
+		java_do("scall",["javax.swing.SizeRequirements","calculateAlignedPositions",P1])
+		return 1
 
 	Func calculateAlignedPositions P1,P2,P3,P4,P5
 		java_do("scall",["javax.swing.SizeRequirements","calculateAlignedPositions",P1,P2,P3,P4,P5])
@@ -12533,6 +13185,10 @@ Class SizeRequirements from Object
 
 	Func calculateAlignedPositions_6 P1,P2,P3,P4,P5,P6
 		java_do("scall",["javax.swing.SizeRequirements","calculateAlignedPositions",P1,P2,P3,P4,P5,P6])
+		return 1
+
+	Func calculateTiledPositions_1 P1
+		java_do("scall",["javax.swing.SizeRequirements","calculateTiledPositions",P1])
 		return 1
 
 	Func calculateTiledPositions P1,P2,P3,P4,P5
@@ -12611,12 +13267,24 @@ Class SizeSequence from Object
 	Func getSizes
 		return jFinish(java_do("call",[nHandle,"getSizes"]))
 
+	Func insertEntries_1 P1
+		java_do("call",[nHandle,"insertEntries",P1])
+		return self
+
 	Func insertEntries P1,P2,P3
 		java_do("call",[nHandle,"insertEntries",P1,P2,P3])
 		return self
 
+	Func removeEntries_1 P1
+		java_do("call",[nHandle,"removeEntries",P1])
+		return self
+
 	Func removeEntries P1,P2
 		java_do("call",[nHandle,"removeEntries",P1,P2])
+		return self
+
+	Func setSize_1 P1
+		java_do("call",[nHandle,"setSize",P1])
 		return self
 
 	Func setSize P1,P2
@@ -12652,9 +13320,6 @@ Class SortOrder from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["javax.swing.SortOrder","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["javax.swing.SortOrder","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -12881,11 +13546,17 @@ Class Spring from Object
 	Func height P1
 		return jFinish(java_do("scall",["javax.swing.Spring","height",P1]))
 
+	Func max_1 P1
+		return jFinish(java_do("scall",["javax.swing.Spring","max",P1]))
+
 	Func max P1,P2
 		return jFinish(java_do("scall",["javax.swing.Spring","max",P1,P2]))
 
 	Func minus P1
 		return jFinish(java_do("scall",["javax.swing.Spring","minus",P1]))
+
+	Func scale_1 P1
+		return jFinish(java_do("scall",["javax.swing.Spring","scale",P1]))
 
 	Func scale P1,P2
 		return jFinish(java_do("scall",["javax.swing.Spring","scale",P1,P2]))
@@ -12893,6 +13564,9 @@ Class Spring from Object
 	Func setValue P1
 		java_do("call",[nHandle,"setValue",P1])
 		return self
+
+	Func sum_1 P1
+		return jFinish(java_do("scall",["javax.swing.Spring","sum",P1]))
 
 	Func sum P1,P2
 		return jFinish(java_do("scall",["javax.swing.Spring","sum",P1,P2]))
@@ -12933,9 +13607,16 @@ Class SpringLayout from Object
 	Func init
 		return self
 
+	Func addLayoutComponent_1 P1
+		java_do("call",[nHandle,"addLayoutComponent",P1])
+		return self
+
 	Func addLayoutComponent P1,P2
 		java_do("call",[nHandle,"addLayoutComponent",P1,P2])
 		return self
+
+	Func getConstraint_1 P1
+		return jFinish(java_do("call",[nHandle,"getConstraint",P1]))
 
 	Func getConstraint P1,P2
 		return jFinish(java_do("call",[nHandle,"getConstraint",P1,P2]))
@@ -12965,6 +13646,10 @@ Class SpringLayout from Object
 
 	Func preferredLayoutSize P1
 		return jFinish(java_do("call",[nHandle,"preferredLayoutSize",P1]))
+
+	Func putConstraint_1 P1
+		java_do("call",[nHandle,"putConstraint",P1])
+		return self
 
 	Func putConstraint P1,P2,P3,P4,P5
 		java_do("call",[nHandle,"putConstraint",P1,P2,P3,P4,P5])
@@ -13038,6 +13723,10 @@ Class SpringLayoutConstraints from Object
 	Func getY
 		return jFinish(java_do("call",[nHandle,"getY"]))
 
+	Func setConstraint_1 P1
+		java_do("call",[nHandle,"setConstraint",P1])
+		return self
+
 	Func setConstraint P1,P2
 		java_do("call",[nHandle,"setConstraint",P1,P2])
 		return self
@@ -13079,7 +13768,7 @@ Class SwingConstants from JavaObject
 	VERTICAL
 	LEADING
 	TRAILING
-	NEXT_
+	@NEXT
 	PREVIOUS
 
 	if classname(self) = "swingconstants"
@@ -13149,7 +13838,7 @@ Class SwingConstants from JavaObject
 	Func GetTRAILING
 		return java_do("sget",["javax.swing.SwingConstants","TRAILING"])
 
-	Func GetNEXT_
+	Func Get@NEXT
 		return java_do("sget",["javax.swing.SwingConstants","NEXT"])
 
 	Func GetPREVIOUS
@@ -13176,7 +13865,7 @@ Class SwingUtilities from Object
 	VERTICAL
 	LEADING
 	TRAILING
-	NEXT_
+	@NEXT
 	PREVIOUS
 
 	if classname(self) = "swingutilities"
@@ -13195,23 +13884,44 @@ Class SwingUtilities from Object
 	Func init
 		return self
 
+	Func calculateInnerArea_1 P1
+		return jFinish(java_do("scall",["javax.swing.SwingUtilities","calculateInnerArea",P1]))
+
 	Func calculateInnerArea P1,P2
 		return jFinish(java_do("scall",["javax.swing.SwingUtilities","calculateInnerArea",P1,P2]))
+
+	Func computeDifference_1 P1
+		return jFinish(java_do("scall",["javax.swing.SwingUtilities","computeDifference",P1]))
 
 	Func computeDifference P1,P2
 		return jFinish(java_do("scall",["javax.swing.SwingUtilities","computeDifference",P1,P2]))
 
+	Func computeIntersection_1 P1
+		return jFinish(java_do("scall",["javax.swing.SwingUtilities","computeIntersection",P1]))
+
 	Func computeIntersection P1,P2,P3,P4,P5
 		return jFinish(java_do("scall",["javax.swing.SwingUtilities","computeIntersection",P1,P2,P3,P4,P5]))
+
+	Func computeStringWidth_1 P1
+		return java_do("scall",["javax.swing.SwingUtilities","computeStringWidth",P1])
 
 	Func computeStringWidth P1,P2
 		return java_do("scall",["javax.swing.SwingUtilities","computeStringWidth",P1,P2])
 
+	Func computeUnion_1 P1
+		return jFinish(java_do("scall",["javax.swing.SwingUtilities","computeUnion",P1]))
+
 	Func computeUnion P1,P2,P3,P4,P5
 		return jFinish(java_do("scall",["javax.swing.SwingUtilities","computeUnion",P1,P2,P3,P4,P5]))
 
+	Func convertMouseEvent_1 P1
+		return jFinish(java_do("scall",["javax.swing.SwingUtilities","convertMouseEvent",P1]))
+
 	Func convertMouseEvent P1,P2,P3
 		return jFinish(java_do("scall",["javax.swing.SwingUtilities","convertMouseEvent",P1,P2,P3]))
+
+	Func convertPoint_1 P1
+		return jFinish(java_do("scall",["javax.swing.SwingUtilities","convertPoint",P1]))
 
 	Func convertPoint P1,P2,P3
 		return jFinish(java_do("scall",["javax.swing.SwingUtilities","convertPoint",P1,P2,P3]))
@@ -13222,13 +13932,24 @@ Class SwingUtilities from Object
 	Func convertPoint_4 P1,P2,P3,P4
 		return jFinish(java_do("scall",["javax.swing.SwingUtilities","convertPoint",P1,P2,P3,P4]))
 
+	Func convertPointFromScreen_1 P1
+		java_do("scall",["javax.swing.SwingUtilities","convertPointFromScreen",P1])
+		return 1
+
 	Func convertPointFromScreen P1,P2
 		java_do("scall",["javax.swing.SwingUtilities","convertPointFromScreen",P1,P2])
+		return 1
+
+	Func convertPointToScreen_1 P1
+		java_do("scall",["javax.swing.SwingUtilities","convertPointToScreen",P1])
 		return 1
 
 	Func convertPointToScreen P1,P2
 		java_do("scall",["javax.swing.SwingUtilities","convertPointToScreen",P1,P2])
 		return 1
+
+	Func convertRectangle_1 P1
+		return jFinish(java_do("scall",["javax.swing.SwingUtilities","convertRectangle",P1]))
 
 	Func convertRectangle P1,P2,P3
 		return jFinish(java_do("scall",["javax.swing.SwingUtilities","convertRectangle",P1,P2,P3]))
@@ -13236,8 +13957,14 @@ Class SwingUtilities from Object
 	Func findFocusOwner P1
 		return jFinish(java_do("scall",["javax.swing.SwingUtilities","findFocusOwner",P1]))
 
+	Func getAccessibleAt_1 P1
+		return jFinish(java_do("scall",["javax.swing.SwingUtilities","getAccessibleAt",P1]))
+
 	Func getAccessibleAt P1,P2
 		return jFinish(java_do("scall",["javax.swing.SwingUtilities","getAccessibleAt",P1,P2]))
+
+	Func getAccessibleChild_1 P1
+		return jFinish(java_do("scall",["javax.swing.SwingUtilities","getAccessibleChild",P1]))
 
 	Func getAccessibleChild P1,P2
 		return jFinish(java_do("scall",["javax.swing.SwingUtilities","getAccessibleChild",P1,P2]))
@@ -13251,11 +13978,20 @@ Class SwingUtilities from Object
 	Func getAccessibleStateSet P1
 		return jFinish(java_do("scall",["javax.swing.SwingUtilities","getAccessibleStateSet",P1]))
 
+	Func getAncestorNamed_1 P1
+		return jFinish(java_do("scall",["javax.swing.SwingUtilities","getAncestorNamed",P1]))
+
 	Func getAncestorNamed P1,P2
 		return jFinish(java_do("scall",["javax.swing.SwingUtilities","getAncestorNamed",P1,P2]))
 
+	Func getAncestorOfClass_1 P1
+		return jFinish(java_do("scall",["javax.swing.SwingUtilities","getAncestorOfClass",P1]))
+
 	Func getAncestorOfClass P1,P2
 		return jFinish(java_do("scall",["javax.swing.SwingUtilities","getAncestorOfClass",P1,P2]))
+
+	Func getDeepestComponentAt_1 P1
+		return jFinish(java_do("scall",["javax.swing.SwingUtilities","getDeepestComponentAt",P1]))
 
 	Func getDeepestComponentAt P1,P2,P3
 		return jFinish(java_do("scall",["javax.swing.SwingUtilities","getDeepestComponentAt",P1,P2,P3]))
@@ -13271,6 +14007,9 @@ Class SwingUtilities from Object
 
 	Func getUIActionMap P1
 		return jFinish(java_do("scall",["javax.swing.SwingUtilities","getUIActionMap",P1]))
+
+	Func getUIInputMap_1 P1
+		return jFinish(java_do("scall",["javax.swing.SwingUtilities","getUIInputMap",P1]))
 
 	Func getUIInputMap P1,P2
 		return jFinish(java_do("scall",["javax.swing.SwingUtilities","getUIInputMap",P1,P2]))
@@ -13292,6 +14031,9 @@ Class SwingUtilities from Object
 		java_do("scall",["javax.swing.SwingUtilities","invokeLater",P1])
 		return 1
 
+	Func isDescendingFrom_1 P1
+		return java_do("scall",["javax.swing.SwingUtilities","isDescendingFrom",P1])
+
 	Func isDescendingFrom P1,P2
 		return java_do("scall",["javax.swing.SwingUtilities","isDescendingFrom",P1,P2])
 
@@ -13304,11 +14046,17 @@ Class SwingUtilities from Object
 	Func isMiddleMouseButton P1
 		return java_do("scall",["javax.swing.SwingUtilities","isMiddleMouseButton",P1])
 
+	Func isRectangleContainingRectangle_1 P1
+		return java_do("scall",["javax.swing.SwingUtilities","isRectangleContainingRectangle",P1])
+
 	Func isRectangleContainingRectangle P1,P2
 		return java_do("scall",["javax.swing.SwingUtilities","isRectangleContainingRectangle",P1,P2])
 
 	Func isRightMouseButton P1
 		return java_do("scall",["javax.swing.SwingUtilities","isRightMouseButton",P1])
+
+	Func layoutCompoundLabel_1 P1
+		return jFinish(java_do("scall",["javax.swing.SwingUtilities","layoutCompoundLabel",P1]))
 
 	Func layoutCompoundLabel P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11
 		return jFinish(java_do("scall",["javax.swing.SwingUtilities","layoutCompoundLabel",P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11]))
@@ -13319,8 +14067,15 @@ Class SwingUtilities from Object
 	Func layoutCompoundLabel_12 P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11,P12
 		return jFinish(java_do("scall",["javax.swing.SwingUtilities","layoutCompoundLabel",P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11,P12]))
 
+	Func notifyAction_1 P1
+		return java_do("scall",["javax.swing.SwingUtilities","notifyAction",P1])
+
 	Func notifyAction P1,P2,P3,P4,P5
 		return java_do("scall",["javax.swing.SwingUtilities","notifyAction",P1,P2,P3,P4,P5])
+
+	Func paintComponent_1 P1
+		java_do("scall",["javax.swing.SwingUtilities","paintComponent",P1])
+		return 1
 
 	Func paintComponent P1,P2,P3,P4
 		java_do("scall",["javax.swing.SwingUtilities","paintComponent",P1,P2,P3,P4])
@@ -13337,8 +14092,16 @@ Class SwingUtilities from Object
 	Func processKeyBindings P1
 		return java_do("scall",["javax.swing.SwingUtilities","processKeyBindings",P1])
 
+	Func replaceUIActionMap_1 P1
+		java_do("scall",["javax.swing.SwingUtilities","replaceUIActionMap",P1])
+		return 1
+
 	Func replaceUIActionMap P1,P2
 		java_do("scall",["javax.swing.SwingUtilities","replaceUIActionMap",P1,P2])
+		return 1
+
+	Func replaceUIInputMap_1 P1
+		java_do("scall",["javax.swing.SwingUtilities","replaceUIInputMap",P1])
 		return 1
 
 	Func replaceUIInputMap P1,P2,P3
@@ -13403,7 +14166,7 @@ Class SwingUtilities from Object
 	Func GetTRAILING
 		return java_do("sget",["javax.swing.SwingUtilities","TRAILING"])
 
-	Func GetNEXT_
+	Func Get@NEXT
 		return java_do("sget",["javax.swing.SwingUtilities","NEXT"])
 
 	Func GetPREVIOUS
@@ -13444,17 +14207,24 @@ Class SwingWorker from Object
 		java_do("call",[nHandle,"execute"])
 		return self
 
+	Func firePropertyChange_1 P1
+		java_do("call",[nHandle,"firePropertyChange",P1])
+		return self
+
 	Func firePropertyChange P1,P2,P3
 		java_do("call",[nHandle,"firePropertyChange",P1,P2,P3])
 		return self
 
-	Func get_
+	Func @get_1 P1
+		return jFinish(java_do("call",[nHandle,"get",P1]))
+
+	Func @get
 		return jFinish(java_do("call",[nHandle,"get"]))
 
-	Func get__0
+	Func @get_0
 		return jFinish(java_do("call",[nHandle,"get"]))
 
-	Func get__2 P1,P2
+	Func @get_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"get",P1,P2]))
 
 	Func getProgress
@@ -13492,7 +14262,7 @@ Class SwingWorkerStateValue from Enum
 	cJavaClass = "javax.swing.SwingWorker$StateValue"
 	PENDING
 	STARTED
-	DONE_
+	DONE
 
 	if classname(self) = "swingworkerstatevalue"
 		if nJavaWrapHandle != 0
@@ -13513,9 +14283,6 @@ Class SwingWorkerStateValue from Enum
 	Func valueOf P1
 		return jFinish(java_do("scall",["javax.swing.SwingWorker$StateValue","valueOf",P1]))
 
-	Func valueOf_1 P1
-		return jFinish(java_do("scall",["javax.swing.SwingWorker$StateValue","valueOf",P1]))
-
 	Func valueOf_2 P1,P2
 		return jFinish(java_do("scall",["javax.swing.SwingWorker$StateValue","valueOf",P1,P2]))
 
@@ -13528,7 +14295,7 @@ Class SwingWorkerStateValue from Enum
 	Func GetSTARTED
 		return jFinish(java_do("sget",["javax.swing.SwingWorker$StateValue","STARTED"]))
 
-	Func GetDONE_
+	Func GetDONE
 		return jFinish(java_do("sget",["javax.swing.SwingWorker$StateValue","DONE"]))
 
 # javax.swing.Timer (class)
@@ -13727,8 +14494,16 @@ Class TransferHandler from Object
 	Func canImport_2 P1,P2
 		return java_do("call",[nHandle,"canImport",P1,P2])
 
+	Func exportAsDrag_1 P1
+		java_do("call",[nHandle,"exportAsDrag",P1])
+		return self
+
 	Func exportAsDrag P1,P2,P3
 		java_do("call",[nHandle,"exportAsDrag",P1,P2,P3])
+		return self
+
+	Func exportToClipboard_1 P1
+		java_do("call",[nHandle,"exportToClipboard",P1])
 		return self
 
 	Func exportToClipboard P1,P2,P3
@@ -13896,10 +14671,10 @@ Class UIDefaults from Hashtable
 		java_do("call",[nHandle,"addResourceBundle",P1])
 		return self
 
-	Func get__1 P1
+	Func @get_1 P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
-	Func get__2 P1,P2
+	Func @get_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"get",P1,P2]))
 
 	Func getBoolean P1
@@ -14147,13 +14922,13 @@ Class UIManager from Object
 	Func createLookAndFeel P1
 		return jFinish(java_do("scall",["javax.swing.UIManager","createLookAndFeel",P1]))
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("scall",["javax.swing.UIManager","get",P1]))
 
-	Func get__1 P1
+	Func @get_1 P1
 		return jFinish(java_do("scall",["javax.swing.UIManager","get",P1]))
 
-	Func get__2 P1,P2
+	Func @get_2 P1,P2
 		return jFinish(java_do("scall",["javax.swing.UIManager","get",P1,P2]))
 
 	Func getAuxiliaryLookAndFeels
@@ -14276,7 +15051,10 @@ Class UIManager from Object
 		java_do("scall",["javax.swing.UIManager","installLookAndFeel",P1,P2])
 		return 1
 
-	Func put_ P1,P2
+	Func @put_1 P1
+		return jFinish(java_do("scall",["javax.swing.UIManager","put",P1]))
+
+	Func @put P1,P2
 		return jFinish(java_do("scall",["javax.swing.UIManager","put",P1,P2]))
 
 	Func removeAuxiliaryLookAndFeel P1
@@ -14363,6 +15141,10 @@ Class ViewportLayout from Object
 	ok
 
 	Func init
+		return self
+
+	Func addLayoutComponent_1 P1
+		java_do("call",[nHandle,"addLayoutComponent",P1])
 		return self
 
 	Func addLayoutComponent P1,P2

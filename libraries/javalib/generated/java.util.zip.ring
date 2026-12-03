@@ -370,7 +370,7 @@ Class Deflater from Object
 	Func deflate_4 P1,P2,P3,P4
 		return java_do("call",[nHandle,"deflate",P1,P2,P3,P4])
 
-	Func end_
+	Func @end
 		java_do("call",[nHandle,"end"])
 		return self
 
@@ -612,7 +612,7 @@ Class Inflater from Object
 		java_do("call",[nHandle,"close"])
 		return self
 
-	Func end_
+	Func @end
 		java_do("call",[nHandle,"end"])
 		return self
 

@@ -174,6 +174,9 @@ Class Attr from JavaObject
 	Func getChildNodes
 		return jFinish(java_do("call",[nHandle,"getChildNodes"]))
 
+	Func getFeature_1 P1
+		return jFinish(java_do("call",[nHandle,"getFeature",P1]))
+
 	Func getFeature P1,P2
 		return jFinish(java_do("call",[nHandle,"getFeature",P1,P2]))
 
@@ -240,6 +243,9 @@ Class Attr from JavaObject
 	Func hasChildNodes
 		return java_do("call",[nHandle,"hasChildNodes"])
 
+	Func insertBefore_1 P1
+		return jFinish(java_do("call",[nHandle,"insertBefore",P1]))
+
 	Func insertBefore P1,P2
 		return jFinish(java_do("call",[nHandle,"insertBefore",P1,P2]))
 
@@ -254,6 +260,9 @@ Class Attr from JavaObject
 
 	Func isSameNode P1
 		return java_do("call",[nHandle,"isSameNode",P1])
+
+	Func isSupported_1 P1
+		return java_do("call",[nHandle,"isSupported",P1])
 
 	Func isSupported P1,P2
 		return java_do("call",[nHandle,"isSupported",P1,P2])
@@ -271,6 +280,9 @@ Class Attr from JavaObject
 	Func removeChild P1
 		return jFinish(java_do("call",[nHandle,"removeChild",P1]))
 
+	Func replaceChild_1 P1
+		return jFinish(java_do("call",[nHandle,"replaceChild",P1]))
+
 	Func replaceChild P1,P2
 		return jFinish(java_do("call",[nHandle,"replaceChild",P1,P2]))
 
@@ -285,6 +297,9 @@ Class Attr from JavaObject
 	Func setTextContent P1
 		java_do("call",[nHandle,"setTextContent",P1])
 		return self
+
+	Func setUserData_1 P1
+		return jFinish(java_do("call",[nHandle,"setUserData",P1]))
 
 	Func setUserData P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"setUserData",P1,P2,P3]))
@@ -399,6 +414,10 @@ Class CDATASection from JavaObject
 	Func compareDocumentPosition P1
 		return java_do("call",[nHandle,"compareDocumentPosition",P1])
 
+	Func deleteData_1 P1
+		java_do("call",[nHandle,"deleteData",P1])
+		return self
+
 	Func deleteData P1,P2
 		java_do("call",[nHandle,"deleteData",P1,P2])
 		return self
@@ -414,6 +433,9 @@ Class CDATASection from JavaObject
 
 	Func getData
 		return jFinish(java_do("call",[nHandle,"getData"]))
+
+	Func getFeature_1 P1
+		return jFinish(java_do("call",[nHandle,"getFeature",P1]))
 
 	Func getFeature P1,P2
 		return jFinish(java_do("call",[nHandle,"getFeature",P1,P2]))
@@ -472,8 +494,15 @@ Class CDATASection from JavaObject
 	Func hasChildNodes
 		return java_do("call",[nHandle,"hasChildNodes"])
 
+	Func insertBefore_1 P1
+		return jFinish(java_do("call",[nHandle,"insertBefore",P1]))
+
 	Func insertBefore P1,P2
 		return jFinish(java_do("call",[nHandle,"insertBefore",P1,P2]))
+
+	Func insertData_1 P1
+		java_do("call",[nHandle,"insertData",P1])
+		return self
 
 	Func insertData P1,P2
 		java_do("call",[nHandle,"insertData",P1,P2])
@@ -491,6 +520,9 @@ Class CDATASection from JavaObject
 	Func isSameNode P1
 		return java_do("call",[nHandle,"isSameNode",P1])
 
+	Func isSupported_1 P1
+		return java_do("call",[nHandle,"isSupported",P1])
+
 	Func isSupported P1,P2
 		return java_do("call",[nHandle,"isSupported",P1,P2])
 
@@ -507,8 +539,15 @@ Class CDATASection from JavaObject
 	Func removeChild P1
 		return jFinish(java_do("call",[nHandle,"removeChild",P1]))
 
+	Func replaceChild_1 P1
+		return jFinish(java_do("call",[nHandle,"replaceChild",P1]))
+
 	Func replaceChild P1,P2
 		return jFinish(java_do("call",[nHandle,"replaceChild",P1,P2]))
+
+	Func replaceData_1 P1
+		java_do("call",[nHandle,"replaceData",P1])
+		return self
 
 	Func replaceData P1,P2,P3
 		java_do("call",[nHandle,"replaceData",P1,P2,P3])
@@ -533,11 +572,17 @@ Class CDATASection from JavaObject
 		java_do("call",[nHandle,"setTextContent",P1])
 		return self
 
+	Func setUserData_1 P1
+		return jFinish(java_do("call",[nHandle,"setUserData",P1]))
+
 	Func setUserData P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"setUserData",P1,P2,P3]))
 
 	Func splitText P1
 		return jFinish(java_do("call",[nHandle,"splitText",P1]))
+
+	Func substringData_1 P1
+		return jFinish(java_do("call",[nHandle,"substringData",P1]))
 
 	Func substringData P1,P2
 		return jFinish(java_do("call",[nHandle,"substringData",P1,P2]))
@@ -648,6 +693,10 @@ Class CharacterData from JavaObject
 	Func compareDocumentPosition P1
 		return java_do("call",[nHandle,"compareDocumentPosition",P1])
 
+	Func deleteData_1 P1
+		java_do("call",[nHandle,"deleteData",P1])
+		return self
+
 	Func deleteData P1,P2
 		java_do("call",[nHandle,"deleteData",P1,P2])
 		return self
@@ -663,6 +712,9 @@ Class CharacterData from JavaObject
 
 	Func getData
 		return jFinish(java_do("call",[nHandle,"getData"]))
+
+	Func getFeature_1 P1
+		return jFinish(java_do("call",[nHandle,"getFeature",P1]))
 
 	Func getFeature P1,P2
 		return jFinish(java_do("call",[nHandle,"getFeature",P1,P2]))
@@ -718,8 +770,15 @@ Class CharacterData from JavaObject
 	Func hasChildNodes
 		return java_do("call",[nHandle,"hasChildNodes"])
 
+	Func insertBefore_1 P1
+		return jFinish(java_do("call",[nHandle,"insertBefore",P1]))
+
 	Func insertBefore P1,P2
 		return jFinish(java_do("call",[nHandle,"insertBefore",P1,P2]))
+
+	Func insertData_1 P1
+		java_do("call",[nHandle,"insertData",P1])
+		return self
 
 	Func insertData P1,P2
 		java_do("call",[nHandle,"insertData",P1,P2])
@@ -733,6 +792,9 @@ Class CharacterData from JavaObject
 
 	Func isSameNode P1
 		return java_do("call",[nHandle,"isSameNode",P1])
+
+	Func isSupported_1 P1
+		return java_do("call",[nHandle,"isSupported",P1])
 
 	Func isSupported P1,P2
 		return java_do("call",[nHandle,"isSupported",P1,P2])
@@ -750,8 +812,15 @@ Class CharacterData from JavaObject
 	Func removeChild P1
 		return jFinish(java_do("call",[nHandle,"removeChild",P1]))
 
+	Func replaceChild_1 P1
+		return jFinish(java_do("call",[nHandle,"replaceChild",P1]))
+
 	Func replaceChild P1,P2
 		return jFinish(java_do("call",[nHandle,"replaceChild",P1,P2]))
+
+	Func replaceData_1 P1
+		java_do("call",[nHandle,"replaceData",P1])
+		return self
 
 	Func replaceData P1,P2,P3
 		java_do("call",[nHandle,"replaceData",P1,P2,P3])
@@ -773,8 +842,14 @@ Class CharacterData from JavaObject
 		java_do("call",[nHandle,"setTextContent",P1])
 		return self
 
+	Func setUserData_1 P1
+		return jFinish(java_do("call",[nHandle,"setUserData",P1]))
+
 	Func setUserData P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"setUserData",P1,P2,P3]))
+
+	Func substringData_1 P1
+		return jFinish(java_do("call",[nHandle,"substringData",P1]))
 
 	Func substringData P1,P2
 		return jFinish(java_do("call",[nHandle,"substringData",P1,P2]))
@@ -885,6 +960,10 @@ Class DomComment from JavaObject
 	Func compareDocumentPosition P1
 		return java_do("call",[nHandle,"compareDocumentPosition",P1])
 
+	Func deleteData_1 P1
+		java_do("call",[nHandle,"deleteData",P1])
+		return self
+
 	Func deleteData P1,P2
 		java_do("call",[nHandle,"deleteData",P1,P2])
 		return self
@@ -900,6 +979,9 @@ Class DomComment from JavaObject
 
 	Func getData
 		return jFinish(java_do("call",[nHandle,"getData"]))
+
+	Func getFeature_1 P1
+		return jFinish(java_do("call",[nHandle,"getFeature",P1]))
 
 	Func getFeature P1,P2
 		return jFinish(java_do("call",[nHandle,"getFeature",P1,P2]))
@@ -955,8 +1037,15 @@ Class DomComment from JavaObject
 	Func hasChildNodes
 		return java_do("call",[nHandle,"hasChildNodes"])
 
+	Func insertBefore_1 P1
+		return jFinish(java_do("call",[nHandle,"insertBefore",P1]))
+
 	Func insertBefore P1,P2
 		return jFinish(java_do("call",[nHandle,"insertBefore",P1,P2]))
+
+	Func insertData_1 P1
+		java_do("call",[nHandle,"insertData",P1])
+		return self
 
 	Func insertData P1,P2
 		java_do("call",[nHandle,"insertData",P1,P2])
@@ -970,6 +1059,9 @@ Class DomComment from JavaObject
 
 	Func isSameNode P1
 		return java_do("call",[nHandle,"isSameNode",P1])
+
+	Func isSupported_1 P1
+		return java_do("call",[nHandle,"isSupported",P1])
 
 	Func isSupported P1,P2
 		return java_do("call",[nHandle,"isSupported",P1,P2])
@@ -987,8 +1079,15 @@ Class DomComment from JavaObject
 	Func removeChild P1
 		return jFinish(java_do("call",[nHandle,"removeChild",P1]))
 
+	Func replaceChild_1 P1
+		return jFinish(java_do("call",[nHandle,"replaceChild",P1]))
+
 	Func replaceChild P1,P2
 		return jFinish(java_do("call",[nHandle,"replaceChild",P1,P2]))
+
+	Func replaceData_1 P1
+		java_do("call",[nHandle,"replaceData",P1])
+		return self
 
 	Func replaceData P1,P2,P3
 		java_do("call",[nHandle,"replaceData",P1,P2,P3])
@@ -1010,8 +1109,14 @@ Class DomComment from JavaObject
 		java_do("call",[nHandle,"setTextContent",P1])
 		return self
 
+	Func setUserData_1 P1
+		return jFinish(java_do("call",[nHandle,"setUserData",P1]))
+
 	Func setUserData P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"setUserData",P1,P2,P3]))
+
+	Func substringData_1 P1
+		return jFinish(java_do("call",[nHandle,"substringData",P1]))
 
 	Func substringData P1,P2
 		return jFinish(java_do("call",[nHandle,"substringData",P1,P2]))
@@ -1091,6 +1196,9 @@ Class DOMConfiguration from JavaObject
 	Func init
 		return self
 
+	Func canSetParameter_1 P1
+		return java_do("call",[nHandle,"canSetParameter",P1])
+
 	Func canSetParameter P1,P2
 		return java_do("call",[nHandle,"canSetParameter",P1,P2])
 
@@ -1099,6 +1207,10 @@ Class DOMConfiguration from JavaObject
 
 	Func getParameterNames
 		return jFinish(java_do("call",[nHandle,"getParameterNames"]))
+
+	Func setParameter_1 P1
+		java_do("call",[nHandle,"setParameter",P1])
+		return self
 
 	Func setParameter P1,P2
 		java_do("call",[nHandle,"setParameter",P1,P2])
@@ -1297,14 +1409,26 @@ Class DOMImplementation from JavaObject
 	Func init
 		return self
 
+	Func createDocument_1 P1
+		return jFinish(java_do("call",[nHandle,"createDocument",P1]))
+
 	Func createDocument P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"createDocument",P1,P2,P3]))
+
+	Func createDocumentType_1 P1
+		return jFinish(java_do("call",[nHandle,"createDocumentType",P1]))
 
 	Func createDocumentType P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"createDocumentType",P1,P2,P3]))
 
+	Func getFeature_1 P1
+		return jFinish(java_do("call",[nHandle,"getFeature",P1]))
+
 	Func getFeature P1,P2
 		return jFinish(java_do("call",[nHandle,"getFeature",P1,P2]))
+
+	Func hasFeature_1 P1
+		return java_do("call",[nHandle,"hasFeature",P1])
 
 	Func hasFeature P1,P2
 		return java_do("call",[nHandle,"hasFeature",P1,P2])
@@ -1486,6 +1610,9 @@ Class Document from JavaObject
 	Func createAttribute P1
 		return jFinish(java_do("call",[nHandle,"createAttribute",P1]))
 
+	Func createAttributeNS_1 P1
+		return jFinish(java_do("call",[nHandle,"createAttributeNS",P1]))
+
 	Func createAttributeNS P1,P2
 		return jFinish(java_do("call",[nHandle,"createAttributeNS",P1,P2]))
 
@@ -1501,11 +1628,17 @@ Class Document from JavaObject
 	Func createElement P1
 		return jFinish(java_do("call",[nHandle,"createElement",P1]))
 
+	Func createElementNS_1 P1
+		return jFinish(java_do("call",[nHandle,"createElementNS",P1]))
+
 	Func createElementNS P1,P2
 		return jFinish(java_do("call",[nHandle,"createElementNS",P1,P2]))
 
 	Func createEntityReference P1
 		return jFinish(java_do("call",[nHandle,"createEntityReference",P1]))
+
+	Func createProcessingInstruction_1 P1
+		return jFinish(java_do("call",[nHandle,"createProcessingInstruction",P1]))
 
 	Func createProcessingInstruction P1,P2
 		return jFinish(java_do("call",[nHandle,"createProcessingInstruction",P1,P2]))
@@ -1540,8 +1673,14 @@ Class Document from JavaObject
 	Func getElementsByTagName P1
 		return jFinish(java_do("call",[nHandle,"getElementsByTagName",P1]))
 
+	Func getElementsByTagNameNS_1 P1
+		return jFinish(java_do("call",[nHandle,"getElementsByTagNameNS",P1]))
+
 	Func getElementsByTagNameNS P1,P2
 		return jFinish(java_do("call",[nHandle,"getElementsByTagNameNS",P1,P2]))
+
+	Func getFeature_1 P1
+		return jFinish(java_do("call",[nHandle,"getFeature",P1]))
 
 	Func getFeature P1,P2
 		return jFinish(java_do("call",[nHandle,"getFeature",P1,P2]))
@@ -1612,8 +1751,14 @@ Class Document from JavaObject
 	Func hasChildNodes
 		return java_do("call",[nHandle,"hasChildNodes"])
 
+	Func importNode_1 P1
+		return jFinish(java_do("call",[nHandle,"importNode",P1]))
+
 	Func importNode P1,P2
 		return jFinish(java_do("call",[nHandle,"importNode",P1,P2]))
+
+	Func insertBefore_1 P1
+		return jFinish(java_do("call",[nHandle,"insertBefore",P1]))
 
 	Func insertBefore P1,P2
 		return jFinish(java_do("call",[nHandle,"insertBefore",P1,P2]))
@@ -1626,6 +1771,9 @@ Class Document from JavaObject
 
 	Func isSameNode P1
 		return java_do("call",[nHandle,"isSameNode",P1])
+
+	Func isSupported_1 P1
+		return java_do("call",[nHandle,"isSupported",P1])
 
 	Func isSupported P1,P2
 		return java_do("call",[nHandle,"isSupported",P1,P2])
@@ -1647,8 +1795,14 @@ Class Document from JavaObject
 	Func removeChild P1
 		return jFinish(java_do("call",[nHandle,"removeChild",P1]))
 
+	Func renameNode_1 P1
+		return jFinish(java_do("call",[nHandle,"renameNode",P1]))
+
 	Func renameNode P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"renameNode",P1,P2,P3]))
+
+	Func replaceChild_1 P1
+		return jFinish(java_do("call",[nHandle,"replaceChild",P1]))
 
 	Func replaceChild P1,P2
 		return jFinish(java_do("call",[nHandle,"replaceChild",P1,P2]))
@@ -1672,6 +1826,9 @@ Class Document from JavaObject
 	Func setTextContent P1
 		java_do("call",[nHandle,"setTextContent",P1])
 		return self
+
+	Func setUserData_1 P1
+		return jFinish(java_do("call",[nHandle,"setUserData",P1]))
 
 	Func setUserData P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"setUserData",P1,P2,P3]))
@@ -1795,6 +1952,9 @@ Class DocumentFragment from JavaObject
 	Func getChildNodes
 		return jFinish(java_do("call",[nHandle,"getChildNodes"]))
 
+	Func getFeature_1 P1
+		return jFinish(java_do("call",[nHandle,"getFeature",P1]))
+
 	Func getFeature P1,P2
 		return jFinish(java_do("call",[nHandle,"getFeature",P1,P2]))
 
@@ -1846,6 +2006,9 @@ Class DocumentFragment from JavaObject
 	Func hasChildNodes
 		return java_do("call",[nHandle,"hasChildNodes"])
 
+	Func insertBefore_1 P1
+		return jFinish(java_do("call",[nHandle,"insertBefore",P1]))
+
 	Func insertBefore P1,P2
 		return jFinish(java_do("call",[nHandle,"insertBefore",P1,P2]))
 
@@ -1857,6 +2020,9 @@ Class DocumentFragment from JavaObject
 
 	Func isSameNode P1
 		return java_do("call",[nHandle,"isSameNode",P1])
+
+	Func isSupported_1 P1
+		return java_do("call",[nHandle,"isSupported",P1])
 
 	Func isSupported P1,P2
 		return java_do("call",[nHandle,"isSupported",P1,P2])
@@ -1874,6 +2040,9 @@ Class DocumentFragment from JavaObject
 	Func removeChild P1
 		return jFinish(java_do("call",[nHandle,"removeChild",P1]))
 
+	Func replaceChild_1 P1
+		return jFinish(java_do("call",[nHandle,"replaceChild",P1]))
+
 	Func replaceChild P1,P2
 		return jFinish(java_do("call",[nHandle,"replaceChild",P1,P2]))
 
@@ -1888,6 +2057,9 @@ Class DocumentFragment from JavaObject
 	Func setTextContent P1
 		java_do("call",[nHandle,"setTextContent",P1])
 		return self
+
+	Func setUserData_1 P1
+		return jFinish(java_do("call",[nHandle,"setUserData",P1]))
 
 	Func setUserData P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"setUserData",P1,P2,P3]))
@@ -2006,6 +2178,9 @@ Class DocumentType from JavaObject
 	Func getEntities
 		return jFinish(java_do("call",[nHandle,"getEntities"]))
 
+	Func getFeature_1 P1
+		return jFinish(java_do("call",[nHandle,"getFeature",P1]))
+
 	Func getFeature P1,P2
 		return jFinish(java_do("call",[nHandle,"getFeature",P1,P2]))
 
@@ -2072,6 +2247,9 @@ Class DocumentType from JavaObject
 	Func hasChildNodes
 		return java_do("call",[nHandle,"hasChildNodes"])
 
+	Func insertBefore_1 P1
+		return jFinish(java_do("call",[nHandle,"insertBefore",P1]))
+
 	Func insertBefore P1,P2
 		return jFinish(java_do("call",[nHandle,"insertBefore",P1,P2]))
 
@@ -2083,6 +2261,9 @@ Class DocumentType from JavaObject
 
 	Func isSameNode P1
 		return java_do("call",[nHandle,"isSameNode",P1])
+
+	Func isSupported_1 P1
+		return java_do("call",[nHandle,"isSupported",P1])
 
 	Func isSupported P1,P2
 		return java_do("call",[nHandle,"isSupported",P1,P2])
@@ -2100,6 +2281,9 @@ Class DocumentType from JavaObject
 	Func removeChild P1
 		return jFinish(java_do("call",[nHandle,"removeChild",P1]))
 
+	Func replaceChild_1 P1
+		return jFinish(java_do("call",[nHandle,"replaceChild",P1]))
+
 	Func replaceChild P1,P2
 		return jFinish(java_do("call",[nHandle,"replaceChild",P1,P2]))
 
@@ -2114,6 +2298,9 @@ Class DocumentType from JavaObject
 	Func setTextContent P1
 		java_do("call",[nHandle,"setTextContent",P1])
 		return self
+
+	Func setUserData_1 P1
+		return jFinish(java_do("call",[nHandle,"setUserData",P1]))
 
 	Func setUserData P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"setUserData",P1,P2,P3]))
@@ -2226,8 +2413,14 @@ Class Element from JavaObject
 	Func getAttributeNode P1
 		return jFinish(java_do("call",[nHandle,"getAttributeNode",P1]))
 
+	Func getAttributeNodeNS_1 P1
+		return jFinish(java_do("call",[nHandle,"getAttributeNodeNS",P1]))
+
 	Func getAttributeNodeNS P1,P2
 		return jFinish(java_do("call",[nHandle,"getAttributeNodeNS",P1,P2]))
+
+	Func getAttributeNS_1 P1
+		return jFinish(java_do("call",[nHandle,"getAttributeNS",P1]))
 
 	Func getAttributeNS P1,P2
 		return jFinish(java_do("call",[nHandle,"getAttributeNS",P1,P2]))
@@ -2244,8 +2437,14 @@ Class Element from JavaObject
 	Func getElementsByTagName P1
 		return jFinish(java_do("call",[nHandle,"getElementsByTagName",P1]))
 
+	Func getElementsByTagNameNS_1 P1
+		return jFinish(java_do("call",[nHandle,"getElementsByTagNameNS",P1]))
+
 	Func getElementsByTagNameNS P1,P2
 		return jFinish(java_do("call",[nHandle,"getElementsByTagNameNS",P1,P2]))
+
+	Func getFeature_1 P1
+		return jFinish(java_do("call",[nHandle,"getFeature",P1]))
 
 	Func getFeature P1,P2
 		return jFinish(java_do("call",[nHandle,"getFeature",P1,P2]))
@@ -2301,6 +2500,9 @@ Class Element from JavaObject
 	Func hasAttribute P1
 		return java_do("call",[nHandle,"hasAttribute",P1])
 
+	Func hasAttributeNS_1 P1
+		return java_do("call",[nHandle,"hasAttributeNS",P1])
+
 	Func hasAttributeNS P1,P2
 		return java_do("call",[nHandle,"hasAttributeNS",P1,P2])
 
@@ -2309,6 +2511,9 @@ Class Element from JavaObject
 
 	Func hasChildNodes
 		return java_do("call",[nHandle,"hasChildNodes"])
+
+	Func insertBefore_1 P1
+		return jFinish(java_do("call",[nHandle,"insertBefore",P1]))
 
 	Func insertBefore P1,P2
 		return jFinish(java_do("call",[nHandle,"insertBefore",P1,P2]))
@@ -2321,6 +2526,9 @@ Class Element from JavaObject
 
 	Func isSameNode P1
 		return java_do("call",[nHandle,"isSameNode",P1])
+
+	Func isSupported_1 P1
+		return java_do("call",[nHandle,"isSupported",P1])
 
 	Func isSupported P1,P2
 		return java_do("call",[nHandle,"isSupported",P1,P2])
@@ -2342,6 +2550,10 @@ Class Element from JavaObject
 	Func removeAttributeNode P1
 		return jFinish(java_do("call",[nHandle,"removeAttributeNode",P1]))
 
+	Func removeAttributeNS_1 P1
+		java_do("call",[nHandle,"removeAttributeNS",P1])
+		return self
+
 	Func removeAttributeNS P1,P2
 		java_do("call",[nHandle,"removeAttributeNS",P1,P2])
 		return self
@@ -2349,8 +2561,15 @@ Class Element from JavaObject
 	Func removeChild P1
 		return jFinish(java_do("call",[nHandle,"removeChild",P1]))
 
+	Func replaceChild_1 P1
+		return jFinish(java_do("call",[nHandle,"replaceChild",P1]))
+
 	Func replaceChild P1,P2
 		return jFinish(java_do("call",[nHandle,"replaceChild",P1,P2]))
+
+	Func setAttribute_1 P1
+		java_do("call",[nHandle,"setAttribute",P1])
+		return self
 
 	Func setAttribute P1,P2
 		java_do("call",[nHandle,"setAttribute",P1,P2])
@@ -2362,16 +2581,32 @@ Class Element from JavaObject
 	Func setAttributeNodeNS P1
 		return jFinish(java_do("call",[nHandle,"setAttributeNodeNS",P1]))
 
+	Func setAttributeNS_1 P1
+		java_do("call",[nHandle,"setAttributeNS",P1])
+		return self
+
 	Func setAttributeNS P1,P2,P3
 		java_do("call",[nHandle,"setAttributeNS",P1,P2,P3])
+		return self
+
+	Func setIdAttribute_1 P1
+		java_do("call",[nHandle,"setIdAttribute",P1])
 		return self
 
 	Func setIdAttribute P1,P2
 		java_do("call",[nHandle,"setIdAttribute",P1,P2])
 		return self
 
+	Func setIdAttributeNode_1 P1
+		java_do("call",[nHandle,"setIdAttributeNode",P1])
+		return self
+
 	Func setIdAttributeNode P1,P2
 		java_do("call",[nHandle,"setIdAttributeNode",P1,P2])
+		return self
+
+	Func setIdAttributeNS_1 P1
+		java_do("call",[nHandle,"setIdAttributeNS",P1])
 		return self
 
 	Func setIdAttributeNS P1,P2,P3
@@ -2389,6 +2624,9 @@ Class Element from JavaObject
 	Func setTextContent P1
 		java_do("call",[nHandle,"setTextContent",P1])
 		return self
+
+	Func setUserData_1 P1
+		return jFinish(java_do("call",[nHandle,"setUserData",P1]))
 
 	Func setUserData P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"setUserData",P1,P2,P3]))
@@ -2540,6 +2778,9 @@ Class Entity from JavaObject
 	Func getChildNodes
 		return jFinish(java_do("call",[nHandle,"getChildNodes"]))
 
+	Func getFeature_1 P1
+		return jFinish(java_do("call",[nHandle,"getFeature",P1]))
+
 	Func getFeature P1,P2
 		return jFinish(java_do("call",[nHandle,"getFeature",P1,P2]))
 
@@ -2609,6 +2850,9 @@ Class Entity from JavaObject
 	Func hasChildNodes
 		return java_do("call",[nHandle,"hasChildNodes"])
 
+	Func insertBefore_1 P1
+		return jFinish(java_do("call",[nHandle,"insertBefore",P1]))
+
 	Func insertBefore P1,P2
 		return jFinish(java_do("call",[nHandle,"insertBefore",P1,P2]))
 
@@ -2620,6 +2864,9 @@ Class Entity from JavaObject
 
 	Func isSameNode P1
 		return java_do("call",[nHandle,"isSameNode",P1])
+
+	Func isSupported_1 P1
+		return java_do("call",[nHandle,"isSupported",P1])
 
 	Func isSupported P1,P2
 		return java_do("call",[nHandle,"isSupported",P1,P2])
@@ -2637,6 +2884,9 @@ Class Entity from JavaObject
 	Func removeChild P1
 		return jFinish(java_do("call",[nHandle,"removeChild",P1]))
 
+	Func replaceChild_1 P1
+		return jFinish(java_do("call",[nHandle,"replaceChild",P1]))
+
 	Func replaceChild P1,P2
 		return jFinish(java_do("call",[nHandle,"replaceChild",P1,P2]))
 
@@ -2651,6 +2901,9 @@ Class Entity from JavaObject
 	Func setTextContent P1
 		java_do("call",[nHandle,"setTextContent",P1])
 		return self
+
+	Func setUserData_1 P1
+		return jFinish(java_do("call",[nHandle,"setUserData",P1]))
 
 	Func setUserData P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"setUserData",P1,P2,P3]))
@@ -2766,6 +3019,9 @@ Class DomEntityReference from JavaObject
 	Func getChildNodes
 		return jFinish(java_do("call",[nHandle,"getChildNodes"]))
 
+	Func getFeature_1 P1
+		return jFinish(java_do("call",[nHandle,"getFeature",P1]))
+
 	Func getFeature P1,P2
 		return jFinish(java_do("call",[nHandle,"getFeature",P1,P2]))
 
@@ -2817,6 +3073,9 @@ Class DomEntityReference from JavaObject
 	Func hasChildNodes
 		return java_do("call",[nHandle,"hasChildNodes"])
 
+	Func insertBefore_1 P1
+		return jFinish(java_do("call",[nHandle,"insertBefore",P1]))
+
 	Func insertBefore P1,P2
 		return jFinish(java_do("call",[nHandle,"insertBefore",P1,P2]))
 
@@ -2828,6 +3087,9 @@ Class DomEntityReference from JavaObject
 
 	Func isSameNode P1
 		return java_do("call",[nHandle,"isSameNode",P1])
+
+	Func isSupported_1 P1
+		return java_do("call",[nHandle,"isSupported",P1])
 
 	Func isSupported P1,P2
 		return java_do("call",[nHandle,"isSupported",P1,P2])
@@ -2845,6 +3107,9 @@ Class DomEntityReference from JavaObject
 	Func removeChild P1
 		return jFinish(java_do("call",[nHandle,"removeChild",P1]))
 
+	Func replaceChild_1 P1
+		return jFinish(java_do("call",[nHandle,"replaceChild",P1]))
+
 	Func replaceChild P1,P2
 		return jFinish(java_do("call",[nHandle,"replaceChild",P1,P2]))
 
@@ -2859,6 +3124,9 @@ Class DomEntityReference from JavaObject
 	Func setTextContent P1
 		java_do("call",[nHandle,"setTextContent",P1])
 		return self
+
+	Func setUserData_1 P1
+		return jFinish(java_do("call",[nHandle,"setUserData",P1]))
 
 	Func setUserData P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"setUserData",P1,P2,P3]))
@@ -2941,6 +3209,9 @@ Class NameList from JavaObject
 	Func contains P1
 		return java_do("call",[nHandle,"contains",P1])
 
+	Func containsNS_1 P1
+		return java_do("call",[nHandle,"containsNS",P1])
+
 	Func containsNS P1,P2
 		return java_do("call",[nHandle,"containsNS",P1,P2])
 
@@ -2980,6 +3251,9 @@ Class NamedNodeMap from JavaObject
 	Func getNamedItem P1
 		return jFinish(java_do("call",[nHandle,"getNamedItem",P1]))
 
+	Func getNamedItemNS_1 P1
+		return jFinish(java_do("call",[nHandle,"getNamedItemNS",P1]))
+
 	Func getNamedItemNS P1,P2
 		return jFinish(java_do("call",[nHandle,"getNamedItemNS",P1,P2]))
 
@@ -2988,6 +3262,9 @@ Class NamedNodeMap from JavaObject
 
 	Func removeNamedItem P1
 		return jFinish(java_do("call",[nHandle,"removeNamedItem",P1]))
+
+	Func removeNamedItemNS_1 P1
+		return jFinish(java_do("call",[nHandle,"removeNamedItemNS",P1]))
 
 	Func removeNamedItemNS P1,P2
 		return jFinish(java_do("call",[nHandle,"removeNamedItemNS",P1,P2]))
@@ -3055,6 +3332,9 @@ Class Node from JavaObject
 	Func getChildNodes
 		return jFinish(java_do("call",[nHandle,"getChildNodes"]))
 
+	Func getFeature_1 P1
+		return jFinish(java_do("call",[nHandle,"getFeature",P1]))
+
 	Func getFeature P1,P2
 		return jFinish(java_do("call",[nHandle,"getFeature",P1,P2]))
 
@@ -3106,6 +3386,9 @@ Class Node from JavaObject
 	Func hasChildNodes
 		return java_do("call",[nHandle,"hasChildNodes"])
 
+	Func insertBefore_1 P1
+		return jFinish(java_do("call",[nHandle,"insertBefore",P1]))
+
 	Func insertBefore P1,P2
 		return jFinish(java_do("call",[nHandle,"insertBefore",P1,P2]))
 
@@ -3117,6 +3400,9 @@ Class Node from JavaObject
 
 	Func isSameNode P1
 		return java_do("call",[nHandle,"isSameNode",P1])
+
+	Func isSupported_1 P1
+		return java_do("call",[nHandle,"isSupported",P1])
 
 	Func isSupported P1,P2
 		return java_do("call",[nHandle,"isSupported",P1,P2])
@@ -3134,6 +3420,9 @@ Class Node from JavaObject
 	Func removeChild P1
 		return jFinish(java_do("call",[nHandle,"removeChild",P1]))
 
+	Func replaceChild_1 P1
+		return jFinish(java_do("call",[nHandle,"replaceChild",P1]))
+
 	Func replaceChild P1,P2
 		return jFinish(java_do("call",[nHandle,"replaceChild",P1,P2]))
 
@@ -3148,6 +3437,9 @@ Class Node from JavaObject
 	Func setTextContent P1
 		java_do("call",[nHandle,"setTextContent",P1])
 		return self
+
+	Func setUserData_1 P1
+		return jFinish(java_do("call",[nHandle,"setUserData",P1]))
 
 	Func setUserData P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"setUserData",P1,P2,P3]))
@@ -3290,6 +3582,9 @@ Class Notation from JavaObject
 	Func getChildNodes
 		return jFinish(java_do("call",[nHandle,"getChildNodes"]))
 
+	Func getFeature_1 P1
+		return jFinish(java_do("call",[nHandle,"getFeature",P1]))
+
 	Func getFeature P1,P2
 		return jFinish(java_do("call",[nHandle,"getFeature",P1,P2]))
 
@@ -3347,6 +3642,9 @@ Class Notation from JavaObject
 	Func hasChildNodes
 		return java_do("call",[nHandle,"hasChildNodes"])
 
+	Func insertBefore_1 P1
+		return jFinish(java_do("call",[nHandle,"insertBefore",P1]))
+
 	Func insertBefore P1,P2
 		return jFinish(java_do("call",[nHandle,"insertBefore",P1,P2]))
 
@@ -3358,6 +3656,9 @@ Class Notation from JavaObject
 
 	Func isSameNode P1
 		return java_do("call",[nHandle,"isSameNode",P1])
+
+	Func isSupported_1 P1
+		return java_do("call",[nHandle,"isSupported",P1])
 
 	Func isSupported P1,P2
 		return java_do("call",[nHandle,"isSupported",P1,P2])
@@ -3375,6 +3676,9 @@ Class Notation from JavaObject
 	Func removeChild P1
 		return jFinish(java_do("call",[nHandle,"removeChild",P1]))
 
+	Func replaceChild_1 P1
+		return jFinish(java_do("call",[nHandle,"replaceChild",P1]))
+
 	Func replaceChild P1,P2
 		return jFinish(java_do("call",[nHandle,"replaceChild",P1,P2]))
 
@@ -3389,6 +3693,9 @@ Class Notation from JavaObject
 	Func setTextContent P1
 		java_do("call",[nHandle,"setTextContent",P1])
 		return self
+
+	Func setUserData_1 P1
+		return jFinish(java_do("call",[nHandle,"setUserData",P1]))
 
 	Func setUserData P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"setUserData",P1,P2,P3]))
@@ -3507,6 +3814,9 @@ Class DomProcessingInstruction from JavaObject
 	Func getData
 		return jFinish(java_do("call",[nHandle,"getData"]))
 
+	Func getFeature_1 P1
+		return jFinish(java_do("call",[nHandle,"getFeature",P1]))
+
 	Func getFeature P1,P2
 		return jFinish(java_do("call",[nHandle,"getFeature",P1,P2]))
 
@@ -3561,6 +3871,9 @@ Class DomProcessingInstruction from JavaObject
 	Func hasChildNodes
 		return java_do("call",[nHandle,"hasChildNodes"])
 
+	Func insertBefore_1 P1
+		return jFinish(java_do("call",[nHandle,"insertBefore",P1]))
+
 	Func insertBefore P1,P2
 		return jFinish(java_do("call",[nHandle,"insertBefore",P1,P2]))
 
@@ -3572,6 +3885,9 @@ Class DomProcessingInstruction from JavaObject
 
 	Func isSameNode P1
 		return java_do("call",[nHandle,"isSameNode",P1])
+
+	Func isSupported_1 P1
+		return java_do("call",[nHandle,"isSupported",P1])
 
 	Func isSupported P1,P2
 		return java_do("call",[nHandle,"isSupported",P1,P2])
@@ -3588,6 +3904,9 @@ Class DomProcessingInstruction from JavaObject
 
 	Func removeChild P1
 		return jFinish(java_do("call",[nHandle,"removeChild",P1]))
+
+	Func replaceChild_1 P1
+		return jFinish(java_do("call",[nHandle,"replaceChild",P1]))
 
 	Func replaceChild P1,P2
 		return jFinish(java_do("call",[nHandle,"replaceChild",P1,P2]))
@@ -3607,6 +3926,9 @@ Class DomProcessingInstruction from JavaObject
 	Func setTextContent P1
 		java_do("call",[nHandle,"setTextContent",P1])
 		return self
+
+	Func setUserData_1 P1
+		return jFinish(java_do("call",[nHandle,"setUserData",P1]))
 
 	Func setUserData P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"setUserData",P1,P2,P3]))
@@ -3717,6 +4039,10 @@ Class Text from JavaObject
 	Func compareDocumentPosition P1
 		return java_do("call",[nHandle,"compareDocumentPosition",P1])
 
+	Func deleteData_1 P1
+		java_do("call",[nHandle,"deleteData",P1])
+		return self
+
 	Func deleteData P1,P2
 		java_do("call",[nHandle,"deleteData",P1,P2])
 		return self
@@ -3732,6 +4058,9 @@ Class Text from JavaObject
 
 	Func getData
 		return jFinish(java_do("call",[nHandle,"getData"]))
+
+	Func getFeature_1 P1
+		return jFinish(java_do("call",[nHandle,"getFeature",P1]))
 
 	Func getFeature P1,P2
 		return jFinish(java_do("call",[nHandle,"getFeature",P1,P2]))
@@ -3790,8 +4119,15 @@ Class Text from JavaObject
 	Func hasChildNodes
 		return java_do("call",[nHandle,"hasChildNodes"])
 
+	Func insertBefore_1 P1
+		return jFinish(java_do("call",[nHandle,"insertBefore",P1]))
+
 	Func insertBefore P1,P2
 		return jFinish(java_do("call",[nHandle,"insertBefore",P1,P2]))
+
+	Func insertData_1 P1
+		java_do("call",[nHandle,"insertData",P1])
+		return self
 
 	Func insertData P1,P2
 		java_do("call",[nHandle,"insertData",P1,P2])
@@ -3809,6 +4145,9 @@ Class Text from JavaObject
 	Func isSameNode P1
 		return java_do("call",[nHandle,"isSameNode",P1])
 
+	Func isSupported_1 P1
+		return java_do("call",[nHandle,"isSupported",P1])
+
 	Func isSupported P1,P2
 		return java_do("call",[nHandle,"isSupported",P1,P2])
 
@@ -3825,8 +4164,15 @@ Class Text from JavaObject
 	Func removeChild P1
 		return jFinish(java_do("call",[nHandle,"removeChild",P1]))
 
+	Func replaceChild_1 P1
+		return jFinish(java_do("call",[nHandle,"replaceChild",P1]))
+
 	Func replaceChild P1,P2
 		return jFinish(java_do("call",[nHandle,"replaceChild",P1,P2]))
+
+	Func replaceData_1 P1
+		java_do("call",[nHandle,"replaceData",P1])
+		return self
 
 	Func replaceData P1,P2,P3
 		java_do("call",[nHandle,"replaceData",P1,P2,P3])
@@ -3851,11 +4197,17 @@ Class Text from JavaObject
 		java_do("call",[nHandle,"setTextContent",P1])
 		return self
 
+	Func setUserData_1 P1
+		return jFinish(java_do("call",[nHandle,"setUserData",P1]))
+
 	Func setUserData P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"setUserData",P1,P2,P3]))
 
 	Func splitText P1
 		return jFinish(java_do("call",[nHandle,"splitText",P1]))
+
+	Func substringData_1 P1
+		return jFinish(java_do("call",[nHandle,"substringData",P1]))
 
 	Func substringData P1,P2
 		return jFinish(java_do("call",[nHandle,"substringData",P1,P2]))
@@ -3945,6 +4297,9 @@ Class TypeInfo from JavaObject
 	Func getTypeNamespace
 		return jFinish(java_do("call",[nHandle,"getTypeNamespace"]))
 
+	Func isDerivedFrom_1 P1
+		return java_do("call",[nHandle,"isDerivedFrom",P1])
+
 	Func isDerivedFrom P1,P2,P3
 		return java_do("call",[nHandle,"isDerivedFrom",P1,P2,P3])
 
@@ -3984,6 +4339,10 @@ Class UserDataHandler from JavaObject
 	ok
 
 	Func init
+		return self
+
+	Func handle_1 P1
+		java_do("call",[nHandle,"handle",P1])
 		return self
 
 	Func handle P1,P2,P3,P4,P5

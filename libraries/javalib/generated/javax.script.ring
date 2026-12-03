@@ -89,7 +89,7 @@ Class AbstractScriptEngine from Object
 	Func eval_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"eval",P1,P2]))
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func getBindings P1
@@ -101,8 +101,16 @@ Class AbstractScriptEngine from Object
 	Func getFactory
 		return jFinish(java_do("call",[nHandle,"getFactory"]))
 
-	Func put_ P1,P2
+	Func @put_1 P1
+		java_do("call",[nHandle,"put",P1])
+		return self
+
+	Func @put P1,P2
 		java_do("call",[nHandle,"put",P1,P2])
+		return self
+
+	Func setBindings_1 P1
+		java_do("call",[nHandle,"setBindings",P1])
 		return self
 
 	Func setBindings P1,P2
@@ -159,11 +167,20 @@ Class Bindings from JavaObject
 		java_do("call",[nHandle,"clear"])
 		return self
 
+	Func compute_1 P1
+		return jFinish(java_do("call",[nHandle,"compute",P1]))
+
 	Func compute P1,P2
 		return jFinish(java_do("call",[nHandle,"compute",P1,P2]))
 
+	Func computeIfAbsent_1 P1
+		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1]))
+
 	Func computeIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1,P2]))
+
+	Func computeIfPresent_1 P1
+		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1]))
 
 	Func computeIfPresent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1,P2]))
@@ -180,12 +197,15 @@ Class Bindings from JavaObject
 	Func equals P1
 		return java_do("call",[nHandle,"equals",P1])
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
+
+	Func getOrDefault_1 P1
+		return jFinish(java_do("call",[nHandle,"getOrDefault",P1]))
 
 	Func getOrDefault P1,P2
 		return jFinish(java_do("call",[nHandle,"getOrDefault",P1,P2]))
@@ -199,15 +219,24 @@ Class Bindings from JavaObject
 	Func keySet
 		return jFinish(java_do("call",[nHandle,"keySet"]))
 
+	Func merge_1 P1
+		return jFinish(java_do("call",[nHandle,"merge",P1]))
+
 	Func merge P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"merge",P1,P2,P3]))
 
-	Func put_ P1,P2
+	Func @put_1 P1
+		return jFinish(java_do("call",[nHandle,"put",P1]))
+
+	Func @put P1,P2
 		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
 
 	Func putAll P1
 		java_do("call",[nHandle,"putAll",P1])
 		return self
+
+	Func putIfAbsent_1 P1
+		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1]))
 
 	Func putIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1,P2]))
@@ -220,6 +249,9 @@ Class Bindings from JavaObject
 
 	Func remove_2 P1,P2
 		return java_do("call",[nHandle,"remove",P1,P2])
+
+	Func replace_1 P1
+		return java_do("call",[nHandle,"replace",P1])
 
 	Func replace P1,P2
 		return jFinish(java_do("call",[nHandle,"replace",P1,P2]))
@@ -327,8 +359,14 @@ Class Invocable from JavaObject
 	Func getInterface_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"getInterface",P1,P2]))
 
+	Func invokeFunction_1 P1
+		return jFinish(java_do("call",[nHandle,"invokeFunction",P1]))
+
 	Func invokeFunction P1,P2
 		return jFinish(java_do("call",[nHandle,"invokeFunction",P1,P2]))
+
+	Func invokeMethod_1 P1
+		return jFinish(java_do("call",[nHandle,"invokeMethod",P1]))
 
 	Func invokeMethod P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"invokeMethod",P1,P2,P3]))
@@ -383,11 +421,22 @@ Class ScriptContext from JavaObject
 	Func getWriter
 		return jFinish(java_do("call",[nHandle,"getWriter"]))
 
+	Func removeAttribute_1 P1
+		return jFinish(java_do("call",[nHandle,"removeAttribute",P1]))
+
 	Func removeAttribute P1,P2
 		return jFinish(java_do("call",[nHandle,"removeAttribute",P1,P2]))
 
+	Func setAttribute_1 P1
+		java_do("call",[nHandle,"setAttribute",P1])
+		return self
+
 	Func setAttribute P1,P2,P3
 		java_do("call",[nHandle,"setAttribute",P1,P2,P3])
+		return self
+
+	Func setBindings_1 P1
+		java_do("call",[nHandle,"setBindings",P1])
 		return self
 
 	Func setBindings P1,P2
@@ -452,7 +501,7 @@ Class ScriptEngine from JavaObject
 	Func eval_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"eval",P1,P2]))
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func getBindings P1
@@ -464,8 +513,16 @@ Class ScriptEngine from JavaObject
 	Func getFactory
 		return jFinish(java_do("call",[nHandle,"getFactory"]))
 
-	Func put_ P1,P2
+	Func @put_1 P1
+		java_do("call",[nHandle,"put",P1])
+		return self
+
+	Func @put P1,P2
 		java_do("call",[nHandle,"put",P1,P2])
+		return self
+
+	Func setBindings_1 P1
+		java_do("call",[nHandle,"setBindings",P1])
 		return self
 
 	Func setBindings P1,P2
@@ -533,6 +590,9 @@ Class ScriptEngineFactory from JavaObject
 	Func getLanguageVersion
 		return jFinish(java_do("call",[nHandle,"getLanguageVersion"]))
 
+	Func getMethodCallSyntax_1 P1
+		return jFinish(java_do("call",[nHandle,"getMethodCallSyntax",P1]))
+
 	Func getMethodCallSyntax P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getMethodCallSyntax",P1,P2,P3]))
 
@@ -576,7 +636,7 @@ Class ScriptEngineManager from Object
 		jvReplace(java_do("new",["javax.script.ScriptEngineManager",P1])[2])
 		return self
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func getBindings
@@ -594,16 +654,32 @@ Class ScriptEngineManager from Object
 	Func getEngineFactories
 		return jFinish(java_do("call",[nHandle,"getEngineFactories"]))
 
-	Func put_ P1,P2
+	Func @put_1 P1
+		java_do("call",[nHandle,"put",P1])
+		return self
+
+	Func @put P1,P2
 		java_do("call",[nHandle,"put",P1,P2])
+		return self
+
+	Func registerEngineExtension_1 P1
+		java_do("call",[nHandle,"registerEngineExtension",P1])
 		return self
 
 	Func registerEngineExtension P1,P2
 		java_do("call",[nHandle,"registerEngineExtension",P1,P2])
 		return self
 
+	Func registerEngineMimeType_1 P1
+		java_do("call",[nHandle,"registerEngineMimeType",P1])
+		return self
+
 	Func registerEngineMimeType P1,P2
 		java_do("call",[nHandle,"registerEngineMimeType",P1,P2])
+		return self
+
+	Func registerEngineName_1 P1
+		java_do("call",[nHandle,"registerEngineName",P1])
 		return self
 
 	Func registerEngineName P1,P2
@@ -671,11 +747,20 @@ Class SimpleBindings from Object
 		java_do("call",[nHandle,"clear"])
 		return self
 
+	Func compute_1 P1
+		return jFinish(java_do("call",[nHandle,"compute",P1]))
+
 	Func compute P1,P2
 		return jFinish(java_do("call",[nHandle,"compute",P1,P2]))
 
+	Func computeIfAbsent_1 P1
+		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1]))
+
 	Func computeIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1,P2]))
+
+	Func computeIfPresent_1 P1
+		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1]))
 
 	Func computeIfPresent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1,P2]))
@@ -689,12 +774,15 @@ Class SimpleBindings from Object
 	Func entrySet
 		return jFinish(java_do("call",[nHandle,"entrySet"]))
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
+
+	Func getOrDefault_1 P1
+		return jFinish(java_do("call",[nHandle,"getOrDefault",P1]))
 
 	Func getOrDefault P1,P2
 		return jFinish(java_do("call",[nHandle,"getOrDefault",P1,P2]))
@@ -705,15 +793,24 @@ Class SimpleBindings from Object
 	Func keySet
 		return jFinish(java_do("call",[nHandle,"keySet"]))
 
+	Func merge_1 P1
+		return jFinish(java_do("call",[nHandle,"merge",P1]))
+
 	Func merge P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"merge",P1,P2,P3]))
 
-	Func put_ P1,P2
+	Func @put_1 P1
+		return jFinish(java_do("call",[nHandle,"put",P1]))
+
+	Func @put P1,P2
 		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
 
 	Func putAll P1
 		java_do("call",[nHandle,"putAll",P1])
 		return self
+
+	Func putIfAbsent_1 P1
+		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1]))
 
 	Func putIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1,P2]))
@@ -726,6 +823,9 @@ Class SimpleBindings from Object
 
 	Func remove_2 P1,P2
 		return java_do("call",[nHandle,"remove",P1,P2])
+
+	Func replace_1 P1
+		return java_do("call",[nHandle,"replace",P1])
 
 	Func replace P1,P2
 		return jFinish(java_do("call",[nHandle,"replace",P1,P2]))
@@ -796,11 +896,22 @@ Class SimpleScriptContext from Object
 	Func getWriter
 		return jFinish(java_do("call",[nHandle,"getWriter"]))
 
+	Func removeAttribute_1 P1
+		return jFinish(java_do("call",[nHandle,"removeAttribute",P1]))
+
 	Func removeAttribute P1,P2
 		return jFinish(java_do("call",[nHandle,"removeAttribute",P1,P2]))
 
+	Func setAttribute_1 P1
+		java_do("call",[nHandle,"setAttribute",P1])
+		return self
+
 	Func setAttribute P1,P2,P3
 		java_do("call",[nHandle,"setAttribute",P1,P2,P3])
+		return self
+
+	Func setBindings_1 P1
+		java_do("call",[nHandle,"setBindings",P1])
 		return self
 
 	Func setBindings P1,P2

@@ -107,8 +107,16 @@ Class BeanContext from JavaObject
 		java_do("call",[nHandle,"addBeanContextMembershipListener",P1])
 		return self
 
+	Func addPropertyChangeListener_1 P1
+		java_do("call",[nHandle,"addPropertyChangeListener",P1])
+		return self
+
 	Func addPropertyChangeListener P1,P2
 		java_do("call",[nHandle,"addPropertyChangeListener",P1,P2])
+		return self
+
+	Func addVetoableChangeListener_1 P1
+		java_do("call",[nHandle,"addVetoableChangeListener",P1])
 		return self
 
 	Func addVetoableChangeListener P1,P2
@@ -135,15 +143,21 @@ Class BeanContext from JavaObject
 	Func equals P1
 		return java_do("call",[nHandle,"equals",P1])
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
 	Func getBeanContext
 		return jFinish(java_do("call",[nHandle,"getBeanContext"]))
 
+	Func getResource_1 P1
+		return jFinish(java_do("call",[nHandle,"getResource",P1]))
+
 	Func getResource P1,P2
 		return jFinish(java_do("call",[nHandle,"getResource",P1,P2]))
+
+	Func getResourceAsStream_1 P1
+		return jFinish(java_do("call",[nHandle,"getResourceAsStream",P1]))
 
 	Func getResourceAsStream P1,P2
 		return jFinish(java_do("call",[nHandle,"getResourceAsStream",P1,P2]))
@@ -186,8 +200,16 @@ Class BeanContext from JavaObject
 	Func removeIf P1
 		return java_do("call",[nHandle,"removeIf",P1])
 
+	Func removePropertyChangeListener_1 P1
+		java_do("call",[nHandle,"removePropertyChangeListener",P1])
+		return self
+
 	Func removePropertyChangeListener P1,P2
 		java_do("call",[nHandle,"removePropertyChangeListener",P1,P2])
+		return self
+
+	Func removeVetoableChangeListener_1 P1
+		java_do("call",[nHandle,"removeVetoableChangeListener",P1])
 		return self
 
 	Func removeVetoableChangeListener P1,P2
@@ -250,8 +272,16 @@ Class BeanContextChild from JavaObject
 	Func init
 		return self
 
+	Func addPropertyChangeListener_1 P1
+		java_do("call",[nHandle,"addPropertyChangeListener",P1])
+		return self
+
 	Func addPropertyChangeListener P1,P2
 		java_do("call",[nHandle,"addPropertyChangeListener",P1,P2])
+		return self
+
+	Func addVetoableChangeListener_1 P1
+		java_do("call",[nHandle,"addVetoableChangeListener",P1])
 		return self
 
 	Func addVetoableChangeListener P1,P2
@@ -261,8 +291,16 @@ Class BeanContextChild from JavaObject
 	Func getBeanContext
 		return jFinish(java_do("call",[nHandle,"getBeanContext"]))
 
+	Func removePropertyChangeListener_1 P1
+		java_do("call",[nHandle,"removePropertyChangeListener",P1])
+		return self
+
 	Func removePropertyChangeListener P1,P2
 		java_do("call",[nHandle,"removePropertyChangeListener",P1,P2])
+		return self
+
+	Func removeVetoableChangeListener_1 P1
+		java_do("call",[nHandle,"removeVetoableChangeListener",P1])
 		return self
 
 	Func removeVetoableChangeListener P1,P2
@@ -319,16 +357,32 @@ Class BeanContextChildSupport from Object
 		jvReplace(java_do("new",["java.beans.beancontext.BeanContextChildSupport",P1])[2])
 		return self
 
+	Func addPropertyChangeListener_1 P1
+		java_do("call",[nHandle,"addPropertyChangeListener",P1])
+		return self
+
 	Func addPropertyChangeListener P1,P2
 		java_do("call",[nHandle,"addPropertyChangeListener",P1,P2])
+		return self
+
+	Func addVetoableChangeListener_1 P1
+		java_do("call",[nHandle,"addVetoableChangeListener",P1])
 		return self
 
 	Func addVetoableChangeListener P1,P2
 		java_do("call",[nHandle,"addVetoableChangeListener",P1,P2])
 		return self
 
+	Func firePropertyChange_1 P1
+		java_do("call",[nHandle,"firePropertyChange",P1])
+		return self
+
 	Func firePropertyChange P1,P2,P3
 		java_do("call",[nHandle,"firePropertyChange",P1,P2,P3])
+		return self
+
+	Func fireVetoableChange_1 P1
+		java_do("call",[nHandle,"fireVetoableChange",P1])
 		return self
 
 	Func fireVetoableChange P1,P2,P3
@@ -344,8 +398,16 @@ Class BeanContextChildSupport from Object
 	Func isDelegated
 		return java_do("call",[nHandle,"isDelegated"])
 
+	Func removePropertyChangeListener_1 P1
+		java_do("call",[nHandle,"removePropertyChangeListener",P1])
+		return self
+
 	Func removePropertyChangeListener P1,P2
 		java_do("call",[nHandle,"removePropertyChangeListener",P1,P2])
+		return self
+
+	Func removeVetoableChangeListener_1 P1
+		java_do("call",[nHandle,"removeVetoableChangeListener",P1])
 		return self
 
 	Func removeVetoableChangeListener P1,P2
@@ -564,11 +626,21 @@ Class BeanContextServiceProvider from JavaObject
 	Func init
 		return self
 
+	Func getCurrentServiceSelectors_1 P1
+		return jFinish(java_do("call",[nHandle,"getCurrentServiceSelectors",P1]))
+
 	Func getCurrentServiceSelectors P1,P2
 		return jFinish(java_do("call",[nHandle,"getCurrentServiceSelectors",P1,P2]))
 
+	Func getService_1 P1
+		return jFinish(java_do("call",[nHandle,"getService",P1]))
+
 	Func getService P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getService",P1,P2,P3,P4]))
+
+	Func releaseService_1 P1
+		java_do("call",[nHandle,"releaseService",P1])
+		return self
 
 	Func releaseService P1,P2,P3
 		java_do("call",[nHandle,"releaseService",P1,P2,P3])
@@ -734,12 +806,23 @@ Class BeanContextServices from JavaObject
 		java_do("call",[nHandle,"addBeanContextServicesListener",P1])
 		return self
 
+	Func addPropertyChangeListener_1 P1
+		java_do("call",[nHandle,"addPropertyChangeListener",P1])
+		return self
+
 	Func addPropertyChangeListener P1,P2
 		java_do("call",[nHandle,"addPropertyChangeListener",P1,P2])
 		return self
 
+	Func addService_1 P1
+		return java_do("call",[nHandle,"addService",P1])
+
 	Func addService P1,P2
 		return java_do("call",[nHandle,"addService",P1,P2])
+
+	Func addVetoableChangeListener_1 P1
+		java_do("call",[nHandle,"addVetoableChangeListener",P1])
+		return self
 
 	Func addVetoableChangeListener P1,P2
 		java_do("call",[nHandle,"addVetoableChangeListener",P1,P2])
@@ -765,7 +848,7 @@ Class BeanContextServices from JavaObject
 	Func equals P1
 		return java_do("call",[nHandle,"equals",P1])
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
@@ -778,11 +861,20 @@ Class BeanContextServices from JavaObject
 	Func getCurrentServiceSelectors P1
 		return jFinish(java_do("call",[nHandle,"getCurrentServiceSelectors",P1]))
 
+	Func getResource_1 P1
+		return jFinish(java_do("call",[nHandle,"getResource",P1]))
+
 	Func getResource P1,P2
 		return jFinish(java_do("call",[nHandle,"getResource",P1,P2]))
 
+	Func getResourceAsStream_1 P1
+		return jFinish(java_do("call",[nHandle,"getResourceAsStream",P1]))
+
 	Func getResourceAsStream P1,P2
 		return jFinish(java_do("call",[nHandle,"getResourceAsStream",P1,P2]))
+
+	Func getService_1 P1
+		return jFinish(java_do("call",[nHandle,"getService",P1]))
 
 	Func getService P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"getService",P1,P2,P3,P4,P5]))
@@ -815,6 +907,10 @@ Class BeanContextServices from JavaObject
 	Func parallelStream
 		return jFinish(java_do("call",[nHandle,"parallelStream"]))
 
+	Func releaseService_1 P1
+		java_do("call",[nHandle,"releaseService",P1])
+		return self
+
 	Func releaseService P1,P2,P3
 		java_do("call",[nHandle,"releaseService",P1,P2,P3])
 		return self
@@ -836,8 +932,16 @@ Class BeanContextServices from JavaObject
 	Func removeIf P1
 		return java_do("call",[nHandle,"removeIf",P1])
 
+	Func removePropertyChangeListener_1 P1
+		java_do("call",[nHandle,"removePropertyChangeListener",P1])
+		return self
+
 	Func removePropertyChangeListener P1,P2
 		java_do("call",[nHandle,"removePropertyChangeListener",P1,P2])
+		return self
+
+	Func removeVetoableChangeListener_1 P1
+		java_do("call",[nHandle,"removeVetoableChangeListener",P1])
 		return self
 
 	Func removeVetoableChangeListener P1,P2
@@ -846,6 +950,10 @@ Class BeanContextServices from JavaObject
 
 	Func retainAll P1
 		return java_do("call",[nHandle,"retainAll",P1])
+
+	Func revokeService_1 P1
+		java_do("call",[nHandle,"revokeService",P1])
+		return self
 
 	Func revokeService P1,P2,P3
 		java_do("call",[nHandle,"revokeService",P1,P2,P3])
@@ -974,7 +1082,7 @@ Class BeanContextSupport from BeanContextChildSupport
 		java_do("call",[nHandle,"dontUseGui"])
 		return self
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
@@ -984,8 +1092,14 @@ Class BeanContextSupport from BeanContextChildSupport
 	Func getLocale
 		return jFinish(java_do("call",[nHandle,"getLocale"]))
 
+	Func getResource_1 P1
+		return jFinish(java_do("call",[nHandle,"getResource",P1]))
+
 	Func getResource P1,P2
 		return jFinish(java_do("call",[nHandle,"getResource",P1,P2]))
+
+	Func getResourceAsStream_1 P1
+		return jFinish(java_do("call",[nHandle,"getResourceAsStream",P1]))
 
 	Func getResourceAsStream P1,P2
 		return jFinish(java_do("call",[nHandle,"getResourceAsStream",P1,P2]))
@@ -1105,6 +1219,9 @@ Class BeanContextServicesSupport from BeanContextSupport
 		java_do("call",[nHandle,"addBeanContextServicesListener",P1])
 		return self
 
+	Func addService_1 P1
+		return java_do("call",[nHandle,"addService",P1])
+
 	Func addService P1,P2
 		return java_do("call",[nHandle,"addService",P1,P2])
 
@@ -1117,6 +1234,9 @@ Class BeanContextServicesSupport from BeanContextSupport
 	Func getCurrentServiceSelectors P1
 		return jFinish(java_do("call",[nHandle,"getCurrentServiceSelectors",P1]))
 
+	Func getService_1 P1
+		return jFinish(java_do("call",[nHandle,"getService",P1]))
+
 	Func getService P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"getService",P1,P2,P3,P4,P5]))
 
@@ -1127,12 +1247,20 @@ Class BeanContextServicesSupport from BeanContextSupport
 		java_do("call",[nHandle,"initialize"])
 		return self
 
+	Func releaseService_1 P1
+		java_do("call",[nHandle,"releaseService",P1])
+		return self
+
 	Func releaseService P1,P2,P3
 		java_do("call",[nHandle,"releaseService",P1,P2,P3])
 		return self
 
 	Func removeBeanContextServicesListener P1
 		java_do("call",[nHandle,"removeBeanContextServicesListener",P1])
+		return self
+
+	Func revokeService_1 P1
+		java_do("call",[nHandle,"revokeService",P1])
 		return self
 
 	Func revokeService P1,P2,P3

@@ -67,12 +67,23 @@ Class EventContext from JavaObject
 	Func init
 		return self
 
+	Func addNamingListener_1 P1
+		java_do("call",[nHandle,"addNamingListener",P1])
+		return self
+
 	Func addNamingListener P1,P2,P3
 		java_do("call",[nHandle,"addNamingListener",P1,P2,P3])
 		return self
 
+	Func addToEnvironment_1 P1
+		return jFinish(java_do("call",[nHandle,"addToEnvironment",P1]))
+
 	Func addToEnvironment P1,P2
 		return jFinish(java_do("call",[nHandle,"addToEnvironment",P1,P2]))
+
+	Func bind_1 P1
+		java_do("call",[nHandle,"bind",P1])
+		return self
 
 	Func bind P1,P2
 		java_do("call",[nHandle,"bind",P1,P2])
@@ -81,6 +92,9 @@ Class EventContext from JavaObject
 	Func close
 		java_do("call",[nHandle,"close"])
 		return self
+
+	Func composeName_1 P1
+		return jFinish(java_do("call",[nHandle,"composeName",P1]))
 
 	Func composeName P1,P2
 		return jFinish(java_do("call",[nHandle,"composeName",P1,P2]))
@@ -113,6 +127,10 @@ Class EventContext from JavaObject
 	Func lookupLink P1
 		return jFinish(java_do("call",[nHandle,"lookupLink",P1]))
 
+	Func rebind_1 P1
+		java_do("call",[nHandle,"rebind",P1])
+		return self
+
 	Func rebind P1,P2
 		java_do("call",[nHandle,"rebind",P1,P2])
 		return self
@@ -122,6 +140,10 @@ Class EventContext from JavaObject
 
 	Func removeNamingListener P1
 		java_do("call",[nHandle,"removeNamingListener",P1])
+		return self
+
+	Func rename_1 P1
+		java_do("call",[nHandle,"rename",P1])
 		return self
 
 	Func rename P1,P2
@@ -227,6 +249,10 @@ Class EventDirContext from JavaObject
 	Func init
 		return self
 
+	Func addNamingListener_1 P1
+		java_do("call",[nHandle,"addNamingListener",P1])
+		return self
+
 	Func addNamingListener P1,P2,P3
 		java_do("call",[nHandle,"addNamingListener",P1,P2,P3])
 		return self
@@ -243,8 +269,15 @@ Class EventDirContext from JavaObject
 		java_do("call",[nHandle,"addNamingListener",P1,P2,P3,P4,P5])
 		return self
 
+	Func addToEnvironment_1 P1
+		return jFinish(java_do("call",[nHandle,"addToEnvironment",P1]))
+
 	Func addToEnvironment P1,P2
 		return jFinish(java_do("call",[nHandle,"addToEnvironment",P1,P2]))
+
+	Func bind_1 P1
+		java_do("call",[nHandle,"bind",P1])
+		return self
 
 	Func bind P1,P2
 		java_do("call",[nHandle,"bind",P1,P2])
@@ -261,6 +294,9 @@ Class EventDirContext from JavaObject
 	Func close
 		java_do("call",[nHandle,"close"])
 		return self
+
+	Func composeName_1 P1
+		return jFinish(java_do("call",[nHandle,"composeName",P1]))
 
 	Func composeName P1,P2
 		return jFinish(java_do("call",[nHandle,"composeName",P1,P2]))
@@ -314,6 +350,10 @@ Class EventDirContext from JavaObject
 	Func lookupLink P1
 		return jFinish(java_do("call",[nHandle,"lookupLink",P1]))
 
+	Func modifyAttributes_1 P1
+		java_do("call",[nHandle,"modifyAttributes",P1])
+		return self
+
 	Func modifyAttributes P1,P2
 		java_do("call",[nHandle,"modifyAttributes",P1,P2])
 		return self
@@ -324,6 +364,10 @@ Class EventDirContext from JavaObject
 
 	Func modifyAttributes_3 P1,P2,P3
 		java_do("call",[nHandle,"modifyAttributes",P1,P2,P3])
+		return self
+
+	Func rebind_1 P1
+		java_do("call",[nHandle,"rebind",P1])
 		return self
 
 	Func rebind P1,P2
@@ -345,9 +389,16 @@ Class EventDirContext from JavaObject
 		java_do("call",[nHandle,"removeNamingListener",P1])
 		return self
 
+	Func rename_1 P1
+		java_do("call",[nHandle,"rename",P1])
+		return self
+
 	Func rename P1,P2
 		java_do("call",[nHandle,"rename",P1,P2])
 		return self
+
+	Func search_1 P1
+		return jFinish(java_do("call",[nHandle,"search",P1]))
 
 	Func search P1,P2
 		return jFinish(java_do("call",[nHandle,"search",P1,P2]))

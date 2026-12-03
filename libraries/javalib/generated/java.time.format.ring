@@ -73,6 +73,10 @@ Class DateTimeFormatter from Object
 	Func format P1
 		return jFinish(java_do("call",[nHandle,"format",P1]))
 
+	Func formatTo_1 P1
+		java_do("call",[nHandle,"formatTo",P1])
+		return self
+
 	Func formatTo P1,P2
 		java_do("call",[nHandle,"formatTo",P1,P2])
 		return self
@@ -134,6 +138,9 @@ Class DateTimeFormatter from Object
 	Func parse_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"parse",P1,P2]))
 
+	Func parseBest_1 P1
+		return jFinish(java_do("call",[nHandle,"parseBest",P1]))
+
 	Func parseBest P1,P2
 		return jFinish(java_do("call",[nHandle,"parseBest",P1,P2]))
 
@@ -142,6 +149,9 @@ Class DateTimeFormatter from Object
 
 	Func parsedLeapSecond
 		return jFinish(java_do("scall",["java.time.format.DateTimeFormatter","parsedLeapSecond"]))
+
+	Func parseUnresolved_1 P1
+		return jFinish(java_do("call",[nHandle,"parseUnresolved",P1]))
 
 	Func parseUnresolved P1,P2
 		return jFinish(java_do("call",[nHandle,"parseUnresolved",P1,P2]))
@@ -251,6 +261,9 @@ Class DateTimeFormatterBuilder from Object
 	Func appendDayPeriodText P1
 		return jFinish(java_do("call",[nHandle,"appendDayPeriodText",P1]))
 
+	Func appendFraction_1 P1
+		return jFinish(java_do("call",[nHandle,"appendFraction",P1]))
+
 	Func appendFraction P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"appendFraction",P1,P2,P3,P4]))
 
@@ -287,6 +300,9 @@ Class DateTimeFormatterBuilder from Object
 	Func appendLocalizedOffset P1
 		return jFinish(java_do("call",[nHandle,"appendLocalizedOffset",P1]))
 
+	Func appendOffset_1 P1
+		return jFinish(java_do("call",[nHandle,"appendOffset",P1]))
+
 	Func appendOffset P1,P2
 		return jFinish(java_do("call",[nHandle,"appendOffset",P1,P2]))
 
@@ -320,6 +336,9 @@ Class DateTimeFormatterBuilder from Object
 	Func appendValue_4 P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"appendValue",P1,P2,P3,P4]))
 
+	Func appendValueReduced_1 P1
+		return jFinish(java_do("call",[nHandle,"appendValueReduced",P1]))
+
 	Func appendValueReduced P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"appendValueReduced",P1,P2,P3,P4]))
 
@@ -340,6 +359,9 @@ Class DateTimeFormatterBuilder from Object
 
 	Func appendZoneText_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"appendZoneText",P1,P2]))
+
+	Func getLocalizedDateTimePattern_1 P1
+		return jFinish(java_do("scall",["java.time.format.DateTimeFormatterBuilder","getLocalizedDateTimePattern",P1]))
 
 	Func getLocalizedDateTimePattern P1,P2,P3
 		return jFinish(java_do("scall",["java.time.format.DateTimeFormatterBuilder","getLocalizedDateTimePattern",P1,P2,P3]))
@@ -370,6 +392,9 @@ Class DateTimeFormatterBuilder from Object
 
 	Func parseCaseSensitive
 		return jFinish(java_do("call",[nHandle,"parseCaseSensitive"]))
+
+	Func parseDefaulting_1 P1
+		return jFinish(java_do("call",[nHandle,"parseDefaulting",P1]))
 
 	Func parseDefaulting P1,P2
 		return jFinish(java_do("call",[nHandle,"parseDefaulting",P1,P2]))
@@ -503,9 +528,6 @@ Class FormatStyle from Enum
 	Func valueOf P1
 		return jFinish(java_do("scall",["java.time.format.FormatStyle","valueOf",P1]))
 
-	Func valueOf_1 P1
-		return jFinish(java_do("scall",["java.time.format.FormatStyle","valueOf",P1]))
-
 	Func valueOf_2 P1,P2
 		return jFinish(java_do("scall",["java.time.format.FormatStyle","valueOf",P1,P2]))
 
@@ -551,9 +573,6 @@ Class ResolverStyle from Enum
 	Func valueOf P1
 		return jFinish(java_do("scall",["java.time.format.ResolverStyle","valueOf",P1]))
 
-	Func valueOf_1 P1
-		return jFinish(java_do("scall",["java.time.format.ResolverStyle","valueOf",P1]))
-
 	Func valueOf_2 P1,P2
 		return jFinish(java_do("scall",["java.time.format.ResolverStyle","valueOf",P1,P2]))
 
@@ -596,9 +615,6 @@ Class SignStyle from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.time.format.SignStyle","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.time.format.SignStyle","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -659,9 +675,6 @@ Class TextStyle from Enum
 		return java_do("call",[nHandle,"isStandalone"])
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.time.format.TextStyle","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.time.format.TextStyle","valueOf",P1]))
 
 	Func valueOf_2 P1,P2

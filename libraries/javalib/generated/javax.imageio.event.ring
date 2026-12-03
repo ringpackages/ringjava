@@ -45,8 +45,16 @@ Class IIOReadProgressListener from JavaObject
 		java_do("call",[nHandle,"imageComplete",P1])
 		return self
 
+	Func imageProgress_1 P1
+		java_do("call",[nHandle,"imageProgress",P1])
+		return self
+
 	Func imageProgress P1,P2
 		java_do("call",[nHandle,"imageProgress",P1,P2])
+		return self
+
+	Func imageStarted_1 P1
+		java_do("call",[nHandle,"imageStarted",P1])
 		return self
 
 	Func imageStarted P1,P2
@@ -61,6 +69,10 @@ Class IIOReadProgressListener from JavaObject
 		java_do("call",[nHandle,"sequenceComplete",P1])
 		return self
 
+	Func sequenceStarted_1 P1
+		java_do("call",[nHandle,"sequenceStarted",P1])
+		return self
+
 	Func sequenceStarted P1,P2
 		java_do("call",[nHandle,"sequenceStarted",P1,P2])
 		return self
@@ -69,8 +81,16 @@ Class IIOReadProgressListener from JavaObject
 		java_do("call",[nHandle,"thumbnailComplete",P1])
 		return self
 
+	Func thumbnailProgress_1 P1
+		java_do("call",[nHandle,"thumbnailProgress",P1])
+		return self
+
 	Func thumbnailProgress P1,P2
 		java_do("call",[nHandle,"thumbnailProgress",P1,P2])
+		return self
+
+	Func thumbnailStarted_1 P1
+		java_do("call",[nHandle,"thumbnailStarted",P1])
 		return self
 
 	Func thumbnailStarted P1,P2,P3
@@ -98,24 +118,48 @@ Class IIOReadUpdateListener from JavaObject
 	Func init
 		return self
 
+	Func imageUpdate_1 P1
+		java_do("call",[nHandle,"imageUpdate",P1])
+		return self
+
 	Func imageUpdate P1,P2,P3,P4,P5,P6,P7,P8,P9
 		java_do("call",[nHandle,"imageUpdate",P1,P2,P3,P4,P5,P6,P7,P8,P9])
+		return self
+
+	Func passComplete_1 P1
+		java_do("call",[nHandle,"passComplete",P1])
 		return self
 
 	Func passComplete P1,P2
 		java_do("call",[nHandle,"passComplete",P1,P2])
 		return self
 
+	Func passStarted_1 P1
+		java_do("call",[nHandle,"passStarted",P1])
+		return self
+
 	Func passStarted P1,P2,P3,P4,P5,P6,P7,P8,P9,P10
 		java_do("call",[nHandle,"passStarted",P1,P2,P3,P4,P5,P6,P7,P8,P9,P10])
+		return self
+
+	Func thumbnailPassComplete_1 P1
+		java_do("call",[nHandle,"thumbnailPassComplete",P1])
 		return self
 
 	Func thumbnailPassComplete P1,P2
 		java_do("call",[nHandle,"thumbnailPassComplete",P1,P2])
 		return self
 
+	Func thumbnailPassStarted_1 P1
+		java_do("call",[nHandle,"thumbnailPassStarted",P1])
+		return self
+
 	Func thumbnailPassStarted P1,P2,P3,P4,P5,P6,P7,P8,P9,P10
 		java_do("call",[nHandle,"thumbnailPassStarted",P1,P2,P3,P4,P5,P6,P7,P8,P9,P10])
+		return self
+
+	Func thumbnailUpdate_1 P1
+		java_do("call",[nHandle,"thumbnailUpdate",P1])
 		return self
 
 	Func thumbnailUpdate P1,P2,P3,P4,P5,P6,P7,P8,P9
@@ -141,6 +185,10 @@ Class IIOReadWarningListener from JavaObject
 	ok
 
 	Func init
+		return self
+
+	Func warningOccurred_1 P1
+		java_do("call",[nHandle,"warningOccurred",P1])
 		return self
 
 	Func warningOccurred P1,P2
@@ -172,8 +220,16 @@ Class IIOWriteProgressListener from JavaObject
 		java_do("call",[nHandle,"imageComplete",P1])
 		return self
 
+	Func imageProgress_1 P1
+		java_do("call",[nHandle,"imageProgress",P1])
+		return self
+
 	Func imageProgress P1,P2
 		java_do("call",[nHandle,"imageProgress",P1,P2])
+		return self
+
+	Func imageStarted_1 P1
+		java_do("call",[nHandle,"imageStarted",P1])
 		return self
 
 	Func imageStarted P1,P2
@@ -184,8 +240,16 @@ Class IIOWriteProgressListener from JavaObject
 		java_do("call",[nHandle,"thumbnailComplete",P1])
 		return self
 
+	Func thumbnailProgress_1 P1
+		java_do("call",[nHandle,"thumbnailProgress",P1])
+		return self
+
 	Func thumbnailProgress P1,P2
 		java_do("call",[nHandle,"thumbnailProgress",P1,P2])
+		return self
+
+	Func thumbnailStarted_1 P1
+		java_do("call",[nHandle,"thumbnailStarted",P1])
 		return self
 
 	Func thumbnailStarted P1,P2,P3
@@ -215,6 +279,10 @@ Class IIOWriteWarningListener from JavaObject
 	ok
 
 	Func init
+		return self
+
+	Func warningOccurred_1 P1
+		java_do("call",[nHandle,"warningOccurred",P1])
 		return self
 
 	Func warningOccurred P1,P2,P3

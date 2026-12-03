@@ -102,6 +102,9 @@ Class FileSystemView from Object
 	Func createNewFolder P1
 		return jFinish(java_do("call",[nHandle,"createNewFolder",P1]))
 
+	Func getChild_1 P1
+		return jFinish(java_do("call",[nHandle,"getChild",P1]))
+
 	Func getChild P1,P2
 		return jFinish(java_do("call",[nHandle,"getChild",P1,P2]))
 
@@ -113,6 +116,9 @@ Class FileSystemView from Object
 
 	Func getDefaultDirectory
 		return jFinish(java_do("call",[nHandle,"getDefaultDirectory"]))
+
+	Func getFiles_1 P1
+		return jFinish(java_do("call",[nHandle,"getFiles",P1]))
 
 	Func getFiles P1,P2
 		return jFinish(java_do("call",[nHandle,"getFiles",P1,P2]))
@@ -167,6 +173,9 @@ Class FileSystemView from Object
 
 	Func isLink P1
 		return java_do("call",[nHandle,"isLink",P1])
+
+	Func isParent_1 P1
+		return java_do("call",[nHandle,"isParent",P1])
 
 	Func isParent P1,P2
 		return java_do("call",[nHandle,"isParent",P1,P2])

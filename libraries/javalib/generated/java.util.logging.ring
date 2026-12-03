@@ -211,6 +211,10 @@ Class ErrorManager from Object
 	Func init
 		return self
 
+	Func error_1 P1
+		java_do("call",[nHandle,"error",P1])
+		return self
+
 	Func error P1,P2,P3
 		java_do("call",[nHandle,"error",P1,P2,P3])
 		return self
@@ -316,7 +320,7 @@ Class LoggingFormatter from Object
 Class Level from Object
 
 	cJavaClass = "java.util.logging.Level"
-	OFF_
+	OFF
 	SEVERE
 	WARNING
 	INFO
@@ -357,7 +361,7 @@ Class Level from Object
 	Func parse P1
 		return jFinish(java_do("scall",["java.util.logging.Level","parse",P1]))
 
-	Func GetOFF_
+	Func GetOFF
 		return jFinish(java_do("sget",["java.util.logging.Level","OFF"]))
 
 	Func GetSEVERE
@@ -615,6 +619,10 @@ Class Logger from Object
 		java_do("call",[nHandle,"config",P1])
 		return self
 
+	Func entering_1 P1
+		java_do("call",[nHandle,"entering",P1])
+		return self
+
 	Func entering P1,P2
 		java_do("call",[nHandle,"entering",P1,P2])
 		return self
@@ -625,6 +633,10 @@ Class Logger from Object
 
 	Func entering_3 P1,P2,P3
 		java_do("call",[nHandle,"entering",P1,P2,P3])
+		return self
+
+	Func exiting_1 P1
+		java_do("call",[nHandle,"exiting",P1])
 		return self
 
 	Func exiting P1,P2
@@ -719,6 +731,10 @@ Class Logger from Object
 		java_do("call",[nHandle,"log",P1,P2,P3])
 		return self
 
+	Func logp_1 P1
+		java_do("call",[nHandle,"logp",P1])
+		return self
+
 	Func logp P1,P2,P3,P4
 		java_do("call",[nHandle,"logp",P1,P2,P3,P4])
 		return self
@@ -729,6 +745,10 @@ Class Logger from Object
 
 	Func logp_5 P1,P2,P3,P4,P5
 		java_do("call",[nHandle,"logp",P1,P2,P3,P4,P5])
+		return self
+
+	Func logrb_1 P1
+		java_do("call",[nHandle,"logrb",P1])
 		return self
 
 	Func logrb P1,P2,P3,P4
@@ -775,6 +795,10 @@ Class Logger from Object
 		java_do("call",[nHandle,"severe",P1])
 		return self
 
+	Func throwing_1 P1
+		java_do("call",[nHandle,"throwing",P1])
+		return self
+
 	Func throwing P1,P2,P3
 		java_do("call",[nHandle,"throwing",P1,P2,P3])
 		return self
@@ -815,6 +839,10 @@ Class LoggingMXBean from JavaObject
 
 	Func getParentLoggerName P1
 		return jFinish(java_do("call",[nHandle,"getParentLoggerName",P1]))
+
+	Func setLoggerLevel_1 P1
+		java_do("call",[nHandle,"setLoggerLevel",P1])
+		return self
 
 	Func setLoggerLevel P1,P2
 		java_do("call",[nHandle,"setLoggerLevel",P1,P2])

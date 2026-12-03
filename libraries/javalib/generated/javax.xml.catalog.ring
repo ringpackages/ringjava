@@ -115,7 +115,7 @@ Class CatalogFeatures from Object
 	Func defaults
 		return jFinish(java_do("scall",["javax.xml.catalog.CatalogFeatures","defaults"]))
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 # javax.xml.catalog.CatalogFeatures$Builder (class)
@@ -141,6 +141,9 @@ Class CatalogFeaturesBuilder from Object
 
 	Func build
 		return jFinish(java_do("call",[nHandle,"build"]))
+
+	Func with_1 P1
+		return jFinish(java_do("call",[nHandle,"with",P1]))
 
 	Func with P1,P2
 		return jFinish(java_do("call",[nHandle,"with",P1,P2]))
@@ -177,9 +180,6 @@ Class CatalogFeaturesFeature from Enum
 		return jFinish(java_do("call",[nHandle,"getPropertyName"]))
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["javax.xml.catalog.CatalogFeatures$Feature","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["javax.xml.catalog.CatalogFeatures$Feature","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -221,6 +221,9 @@ Class CatalogManager from Object
 	Func init
 		return self
 
+	Func catalog_1 P1
+		return jFinish(java_do("scall",["javax.xml.catalog.CatalogManager","catalog",P1]))
+
 	Func catalog P1,P2
 		return jFinish(java_do("scall",["javax.xml.catalog.CatalogManager","catalog",P1,P2]))
 
@@ -254,8 +257,14 @@ Class CatalogResolver from JavaObject
 	Func init
 		return self
 
+	Func resolve_1 P1
+		return jFinish(java_do("call",[nHandle,"resolve",P1]))
+
 	Func resolve P1,P2
 		return jFinish(java_do("call",[nHandle,"resolve",P1,P2]))
+
+	Func resolveEntity_1 P1
+		return jFinish(java_do("call",[nHandle,"resolveEntity",P1]))
 
 	Func resolveEntity P1,P2
 		return jFinish(java_do("call",[nHandle,"resolveEntity",P1,P2]))
@@ -266,6 +275,9 @@ Class CatalogResolver from JavaObject
 	Func resolveEntity_4 P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"resolveEntity",P1,P2,P3,P4]))
 
+	Func resolveResource_1 P1
+		return jFinish(java_do("call",[nHandle,"resolveResource",P1]))
+
 	Func resolveResource P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"resolveResource",P1,P2,P3,P4,P5]))
 
@@ -273,7 +285,7 @@ Class CatalogResolver from JavaObject
 Class CatalogResolverNotFoundAction from Enum
 
 	cJavaClass = "javax.xml.catalog.CatalogResolver$NotFoundAction"
-	CONTINUE_
+	@CONTINUE
 	IGNORE
 	STRICT
 
@@ -299,16 +311,13 @@ Class CatalogResolverNotFoundAction from Enum
 	Func valueOf P1
 		return jFinish(java_do("scall",["javax.xml.catalog.CatalogResolver$NotFoundAction","valueOf",P1]))
 
-	Func valueOf_1 P1
-		return jFinish(java_do("scall",["javax.xml.catalog.CatalogResolver$NotFoundAction","valueOf",P1]))
-
 	Func valueOf_2 P1,P2
 		return jFinish(java_do("scall",["javax.xml.catalog.CatalogResolver$NotFoundAction","valueOf",P1,P2]))
 
 	Func values
 		return jFinish(java_do("scall",["javax.xml.catalog.CatalogResolver$NotFoundAction","values"]))
 
-	Func GetCONTINUE_
+	Func Get@CONTINUE
 		return jFinish(java_do("sget",["javax.xml.catalog.CatalogResolver$NotFoundAction","CONTINUE"]))
 
 	Func GetIGNORE

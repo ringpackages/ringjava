@@ -193,6 +193,10 @@ Class BiConsumer from JavaObject
 	Func init
 		return self
 
+	Func accept_1 P1
+		java_do("call",[nHandle,"accept",P1])
+		return self
+
 	Func accept P1,P2
 		java_do("call",[nHandle,"accept",P1,P2])
 		return self
@@ -224,6 +228,9 @@ Class BiFunction from JavaObject
 	Func andThen P1
 		return jFinish(java_do("call",[nHandle,"andThen",P1]))
 
+	Func apply_1 P1
+		return jFinish(java_do("call",[nHandle,"apply",P1]))
+
 	Func apply P1,P2
 		return jFinish(java_do("call",[nHandle,"apply",P1,P2]))
 
@@ -248,14 +255,17 @@ Class BiPredicate from JavaObject
 	Func init
 		return self
 
-	Func and_ P1
+	Func @and P1
 		return jFinish(java_do("call",[nHandle,"and",P1]))
 
 	Func negate
 		return jFinish(java_do("call",[nHandle,"negate"]))
 
-	Func or_ P1
+	Func @or P1
 		return jFinish(java_do("call",[nHandle,"or",P1]))
+
+	Func test_1 P1
+		return java_do("call",[nHandle,"test",P1])
 
 	Func test P1,P2
 		return java_do("call",[nHandle,"test",P1,P2])
@@ -283,6 +293,9 @@ Class BinaryOperator from JavaObject
 
 	Func andThen P1
 		return jFinish(java_do("call",[nHandle,"andThen",P1]))
+
+	Func apply_1 P1
+		return jFinish(java_do("call",[nHandle,"apply",P1]))
 
 	Func apply P1,P2
 		return jFinish(java_do("call",[nHandle,"apply",P1,P2]))
@@ -366,6 +379,9 @@ Class DoubleBinaryOperator from JavaObject
 	Func init
 		return self
 
+	Func applyAsDouble_1 P1
+		return java_do("call",[nHandle,"applyAsDouble",P1])
+
 	Func applyAsDouble P1,P2
 		return java_do("call",[nHandle,"applyAsDouble",P1,P2])
 
@@ -442,13 +458,13 @@ Class DoublePredicate from JavaObject
 	Func init
 		return self
 
-	Func and_ P1
+	Func @and P1
 		return jFinish(java_do("call",[nHandle,"and",P1]))
 
 	Func negate
 		return jFinish(java_do("call",[nHandle,"negate"]))
 
-	Func or_ P1
+	Func @or P1
 		return jFinish(java_do("call",[nHandle,"or",P1]))
 
 	Func test P1
@@ -613,6 +629,9 @@ Class IntBinaryOperator from JavaObject
 	Func init
 		return self
 
+	Func applyAsInt_1 P1
+		return java_do("call",[nHandle,"applyAsInt",P1])
+
 	Func applyAsInt P1,P2
 		return java_do("call",[nHandle,"applyAsInt",P1,P2])
 
@@ -689,13 +708,13 @@ Class IntPredicate from JavaObject
 	Func init
 		return self
 
-	Func and_ P1
+	Func @and P1
 		return jFinish(java_do("call",[nHandle,"and",P1]))
 
 	Func negate
 		return jFinish(java_do("call",[nHandle,"negate"]))
 
-	Func or_ P1
+	Func @or P1
 		return jFinish(java_do("call",[nHandle,"or",P1]))
 
 	Func test P1
@@ -827,6 +846,9 @@ Class LongBinaryOperator from JavaObject
 	Func init
 		return self
 
+	Func applyAsLong_1 P1
+		return java_do("call",[nHandle,"applyAsLong",P1])
+
 	Func applyAsLong P1,P2
 		return java_do("call",[nHandle,"applyAsLong",P1,P2])
 
@@ -903,13 +925,13 @@ Class LongPredicate from JavaObject
 	Func init
 		return self
 
-	Func and_ P1
+	Func @and P1
 		return jFinish(java_do("call",[nHandle,"and",P1]))
 
 	Func negate
 		return jFinish(java_do("call",[nHandle,"negate"]))
 
-	Func or_ P1
+	Func @or P1
 		return jFinish(java_do("call",[nHandle,"or",P1]))
 
 	Func test P1
@@ -1041,6 +1063,10 @@ Class ObjDoubleConsumer from JavaObject
 	Func init
 		return self
 
+	Func accept_1 P1
+		java_do("call",[nHandle,"accept",P1])
+		return self
+
 	Func accept P1,P2
 		java_do("call",[nHandle,"accept",P1,P2])
 		return self
@@ -1064,6 +1090,10 @@ Class ObjIntConsumer from JavaObject
 	ok
 
 	Func init
+		return self
+
+	Func accept_1 P1
+		java_do("call",[nHandle,"accept",P1])
 		return self
 
 	Func accept P1,P2
@@ -1091,6 +1121,10 @@ Class ObjLongConsumer from JavaObject
 	Func init
 		return self
 
+	Func accept_1 P1
+		java_do("call",[nHandle,"accept",P1])
+		return self
+
 	Func accept P1,P2
 		java_do("call",[nHandle,"accept",P1,P2])
 		return self
@@ -1116,7 +1150,7 @@ Class Predicate from JavaObject
 	Func init
 		return self
 
-	Func and_ P1
+	Func @and P1
 		return jFinish(java_do("call",[nHandle,"and",P1]))
 
 	Func isEqual P1
@@ -1125,10 +1159,10 @@ Class Predicate from JavaObject
 	Func negate
 		return jFinish(java_do("call",[nHandle,"negate"]))
 
-	Func not_ P1
+	Func @not P1
 		return jFinish(java_do("scall",["java.util.function.Predicate","not",P1]))
 
-	Func or_ P1
+	Func @or P1
 		return jFinish(java_do("call",[nHandle,"or",P1]))
 
 	Func test P1
@@ -1155,7 +1189,7 @@ Class Supplier from JavaObject
 	Func init
 		return self
 
-	Func get_
+	Func @get
 		return jFinish(java_do("call",[nHandle,"get"]))
 
 # java.util.function.ToDoubleBiFunction (interface)
@@ -1178,6 +1212,9 @@ Class ToDoubleBiFunction from JavaObject
 
 	Func init
 		return self
+
+	Func applyAsDouble_1 P1
+		return java_do("call",[nHandle,"applyAsDouble",P1])
 
 	Func applyAsDouble P1,P2
 		return java_do("call",[nHandle,"applyAsDouble",P1,P2])
@@ -1227,6 +1264,9 @@ Class ToIntBiFunction from JavaObject
 	Func init
 		return self
 
+	Func applyAsInt_1 P1
+		return java_do("call",[nHandle,"applyAsInt",P1])
+
 	Func applyAsInt P1,P2
 		return java_do("call",[nHandle,"applyAsInt",P1,P2])
 
@@ -1274,6 +1314,9 @@ Class ToLongBiFunction from JavaObject
 
 	Func init
 		return self
+
+	Func applyAsLong_1 P1
+		return java_do("call",[nHandle,"applyAsLong",P1])
 
 	Func applyAsLong P1,P2
 		return java_do("call",[nHandle,"applyAsLong",P1,P2])

@@ -13,6 +13,7 @@ import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Collections;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -43,6 +44,12 @@ public class GenRing {
 		"endpackage", "endif", "endfor", "endwhile", "endswitch", "endtry", "function", "endfunction", "break", "continue", "this", "self", "super",
 		"main", "init", "operator", "bracestart", "braceexpreval", "braceerror", "bracenewline", "braceend", "changeringkeyword", "changeringoperator",
 		"loadsyntax", "enablehashcomments", "disablehashcomments"));
+
+	/** the words that Ring does not accept after a dot (and init, the constructor): a method or field with such a name starts with @ (@get, @put) */
+	static final Set<String> AFTER_DOT = new HashSet<>(Arrays.asList("if", "or", "and", "not", "for", "foreach", "new", "func", "next", "load", "see",
+		"while", "class", "return", "end", "give", "bye", "exit", "try", "switch", "loop", "package", "import", "private", "do", "call", "elseif", "put",
+		"get", "def", "endfunc", "endclass", "endpackage", "endif", "endfor", "endwhile", "endswitch", "endtry", "function", "endfunction", "break",
+		"continue", "self", "changeringkeyword", "changeringoperator", "loadsyntax", "enablehashcomments", "disablehashcomments", "init"));
 
 	/** names of the base class JavaObject (a generated method must not take their place) */
 	static final Set<String> RESERVED = new HashSet<>(Arrays.asList("nhandle", "ojavaguard", "cjavaclass", "jvreplace", "javarelease", "construct",
@@ -183,7 +190,7 @@ public class GenRing {
 
 	static String ringMember(String name) {
 		String n = clean(name);
-		return KEYWORDS.contains(n.toLowerCase()) ? n + "_" : n;
+		return AFTER_DOT.contains(n.toLowerCase()) ? "@" + n : n;
 	}
 
 	static String q(String s) { return "\"" + s.replace("\\", "\\\\").replace("\"", "\\\"") + "\""; }
@@ -214,6 +221,13 @@ public class GenRing {
 			String ring = ringMember(e.getValue().values().iterator().next().javaName);
 			if (RESERVED.contains(ring.toLowerCase())) continue;
 			int main = mainArity(c, e.getKey(), e.getValue().keySet());
+			// a name without a version with one parameter also gets name_1: the one parameter is a list of key/value pairs (named values)
+			if (!e.getValue().containsKey(1) && Collections.max(e.getValue().keySet()) >= 2) {
+				Group big = e.getValue().get(Collections.max(e.getValue().keySet()));
+				Group h = copy(big);
+				h.arity = 1;
+				out.put((ring + "_1").toLowerCase() + "/1", withName(h, ring + "_1"));
+			}
 			for (Group g : e.getValue().values()) {
 				if (g.arity == main) out.put(ring.toLowerCase() + "/" + g.arity, withName(g, ring));
 				if (e.getValue().size() > 1) {

@@ -117,8 +117,16 @@ Class SchemaFactory from Object
 		java_do("call",[nHandle,"setErrorHandler",P1])
 		return self
 
+	Func setFeature_1 P1
+		java_do("call",[nHandle,"setFeature",P1])
+		return self
+
 	Func setFeature P1,P2
 		java_do("call",[nHandle,"setFeature",P1,P2])
+		return self
+
+	Func setProperty_1 P1
+		java_do("call",[nHandle,"setProperty",P1])
 		return self
 
 	Func setProperty P1,P2
@@ -249,8 +257,16 @@ Class Validator from Object
 		java_do("call",[nHandle,"setErrorHandler",P1])
 		return self
 
+	Func setFeature_1 P1
+		java_do("call",[nHandle,"setFeature",P1])
+		return self
+
 	Func setFeature P1,P2
 		java_do("call",[nHandle,"setFeature",P1,P2])
+		return self
+
+	Func setProperty_1 P1
+		java_do("call",[nHandle,"setProperty",P1])
 		return self
 
 	Func setProperty P1,P2
@@ -294,8 +310,16 @@ Class ValidatorHandler from Object
 	Func init
 		return self
 
+	Func characters_1 P1
+		java_do("call",[nHandle,"characters",P1])
+		return self
+
 	Func characters P1,P2,P3
 		java_do("call",[nHandle,"characters",P1,P2,P3])
+		return self
+
+	Func declaration_1 P1
+		java_do("call",[nHandle,"declaration",P1])
 		return self
 
 	Func declaration P1,P2,P3
@@ -304,6 +328,10 @@ Class ValidatorHandler from Object
 
 	Func endDocument
 		java_do("call",[nHandle,"endDocument"])
+		return self
+
+	Func endElement_1 P1
+		java_do("call",[nHandle,"endElement",P1])
 		return self
 
 	Func endElement P1,P2,P3
@@ -332,8 +360,16 @@ Class ValidatorHandler from Object
 	Func getTypeInfoProvider
 		return jFinish(java_do("call",[nHandle,"getTypeInfoProvider"]))
 
+	Func ignorableWhitespace_1 P1
+		java_do("call",[nHandle,"ignorableWhitespace",P1])
+		return self
+
 	Func ignorableWhitespace P1,P2,P3
 		java_do("call",[nHandle,"ignorableWhitespace",P1,P2,P3])
+		return self
+
+	Func processingInstruction_1 P1
+		java_do("call",[nHandle,"processingInstruction",P1])
 		return self
 
 	Func processingInstruction P1,P2
@@ -352,8 +388,16 @@ Class ValidatorHandler from Object
 		java_do("call",[nHandle,"setErrorHandler",P1])
 		return self
 
+	Func setFeature_1 P1
+		java_do("call",[nHandle,"setFeature",P1])
+		return self
+
 	Func setFeature P1,P2
 		java_do("call",[nHandle,"setFeature",P1,P2])
+		return self
+
+	Func setProperty_1 P1
+		java_do("call",[nHandle,"setProperty",P1])
 		return self
 
 	Func setProperty P1,P2
@@ -372,8 +416,16 @@ Class ValidatorHandler from Object
 		java_do("call",[nHandle,"startDocument"])
 		return self
 
+	Func startElement_1 P1
+		java_do("call",[nHandle,"startElement",P1])
+		return self
+
 	Func startElement P1,P2,P3,P4
 		java_do("call",[nHandle,"startElement",P1,P2,P3,P4])
+		return self
+
+	Func startPrefixMapping_1 P1
+		java_do("call",[nHandle,"startPrefixMapping",P1])
 		return self
 
 	Func startPrefixMapping P1,P2

@@ -102,6 +102,10 @@ Class Event from JavaObject
 	Func getType
 		return jFinish(java_do("call",[nHandle,"getType"]))
 
+	Func initEvent_1 P1
+		java_do("call",[nHandle,"initEvent",P1])
+		return self
+
 	Func initEvent P1,P2,P3
 		java_do("call",[nHandle,"initEvent",P1,P2,P3])
 		return self
@@ -202,12 +206,20 @@ Class EventTarget from JavaObject
 	Func init
 		return self
 
+	Func addEventListener_1 P1
+		java_do("call",[nHandle,"addEventListener",P1])
+		return self
+
 	Func addEventListener P1,P2,P3
 		java_do("call",[nHandle,"addEventListener",P1,P2,P3])
 		return self
 
 	Func dispatchEvent P1
 		return java_do("call",[nHandle,"dispatchEvent",P1])
+
+	Func removeEventListener_1 P1
+		java_do("call",[nHandle,"removeEventListener",P1])
+		return self
 
 	Func removeEventListener P1,P2,P3
 		java_do("call",[nHandle,"removeEventListener",P1,P2,P3])
@@ -294,12 +306,24 @@ Class MouseEvent from JavaObject
 	Func getView
 		return jFinish(java_do("call",[nHandle,"getView"]))
 
+	Func initEvent_1 P1
+		java_do("call",[nHandle,"initEvent",P1])
+		return self
+
 	Func initEvent P1,P2,P3
 		java_do("call",[nHandle,"initEvent",P1,P2,P3])
 		return self
 
+	Func initMouseEvent_1 P1
+		java_do("call",[nHandle,"initMouseEvent",P1])
+		return self
+
 	Func initMouseEvent P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11,P12,P13,P14,P15
 		java_do("call",[nHandle,"initMouseEvent",P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11,P12,P13,P14,P15])
+		return self
+
+	Func initUIEvent_1 P1
+		java_do("call",[nHandle,"initUIEvent",P1])
 		return self
 
 	Func initUIEvent P1,P2,P3,P4,P5
@@ -386,8 +410,16 @@ Class MutationEvent from JavaObject
 	Func getType
 		return jFinish(java_do("call",[nHandle,"getType"]))
 
+	Func initEvent_1 P1
+		java_do("call",[nHandle,"initEvent",P1])
+		return self
+
 	Func initEvent P1,P2,P3
 		java_do("call",[nHandle,"initEvent",P1,P2,P3])
+		return self
+
+	Func initMutationEvent_1 P1
+		java_do("call",[nHandle,"initMutationEvent",P1])
 		return self
 
 	Func initMutationEvent P1,P2,P3,P4,P5,P6,P7,P8
@@ -471,8 +503,16 @@ Class UIEvent from JavaObject
 	Func getView
 		return jFinish(java_do("call",[nHandle,"getView"]))
 
+	Func initEvent_1 P1
+		java_do("call",[nHandle,"initEvent",P1])
+		return self
+
 	Func initEvent P1,P2,P3
 		java_do("call",[nHandle,"initEvent",P1,P2,P3])
+		return self
+
+	Func initUIEvent_1 P1
+		java_do("call",[nHandle,"initUIEvent",P1])
 		return self
 
 	Func initUIEvent P1,P2,P3,P4,P5

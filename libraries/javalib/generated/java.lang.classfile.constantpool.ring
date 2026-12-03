@@ -492,7 +492,7 @@ Class ConstantPool from JavaObject
 	Func entryByIndex_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"entryByIndex",P1,P2]))
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
@@ -532,6 +532,9 @@ Class ConstantPoolBuilder from JavaObject
 	Func bootstrapMethodEntry P1
 		return jFinish(java_do("call",[nHandle,"bootstrapMethodEntry",P1]))
 
+	Func bsmEntry_1 P1
+		return jFinish(java_do("call",[nHandle,"bsmEntry",P1]))
+
 	Func bsmEntry P1,P2
 		return jFinish(java_do("call",[nHandle,"bsmEntry",P1,P2]))
 
@@ -565,6 +568,9 @@ Class ConstantPoolBuilder from JavaObject
 	Func entryByIndex_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"entryByIndex",P1,P2]))
 
+	Func fieldRefEntry_1 P1
+		return jFinish(java_do("call",[nHandle,"fieldRefEntry",P1]))
+
 	Func fieldRefEntry P1,P2
 		return jFinish(java_do("call",[nHandle,"fieldRefEntry",P1,P2]))
 
@@ -577,12 +583,15 @@ Class ConstantPoolBuilder from JavaObject
 	Func floatEntry P1
 		return jFinish(java_do("call",[nHandle,"floatEntry",P1]))
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
 	Func intEntry P1
 		return jFinish(java_do("call",[nHandle,"intEntry",P1]))
+
+	Func interfaceMethodRefEntry_1 P1
+		return jFinish(java_do("call",[nHandle,"interfaceMethodRefEntry",P1]))
 
 	Func interfaceMethodRefEntry P1,P2
 		return jFinish(java_do("call",[nHandle,"interfaceMethodRefEntry",P1,P2]))
@@ -620,6 +629,9 @@ Class ConstantPoolBuilder from JavaObject
 	Func methodHandleEntry_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"methodHandleEntry",P1,P2]))
 
+	Func methodRefEntry_1 P1
+		return jFinish(java_do("call",[nHandle,"methodRefEntry",P1]))
+
 	Func methodRefEntry P1,P2
 		return jFinish(java_do("call",[nHandle,"methodRefEntry",P1,P2]))
 
@@ -634,6 +646,9 @@ Class ConstantPoolBuilder from JavaObject
 
 	Func moduleEntry P1
 		return jFinish(java_do("call",[nHandle,"moduleEntry",P1]))
+
+	Func nameAndTypeEntry_1 P1
+		return jFinish(java_do("call",[nHandle,"nameAndTypeEntry",P1]))
 
 	Func nameAndTypeEntry P1,P2
 		return jFinish(java_do("call",[nHandle,"nameAndTypeEntry",P1,P2]))
@@ -2869,6 +2884,10 @@ Class Utf8Entry from JavaObject
 	Func equalsString P1
 		return java_do("call",[nHandle,"equalsString",P1])
 
+	Func getChars_1 P1
+		java_do("call",[nHandle,"getChars",P1])
+		return self
+
 	Func getChars P1,P2,P3,P4
 		java_do("call",[nHandle,"getChars",P1,P2,P3,P4])
 		return self
@@ -2890,6 +2909,9 @@ Class Utf8Entry from JavaObject
 
 	Func stringValue
 		return jFinish(java_do("call",[nHandle,"stringValue"]))
+
+	Func subSequence_1 P1
+		return jFinish(java_do("call",[nHandle,"subSequence",P1]))
 
 	Func subSequence P1,P2
 		return jFinish(java_do("call",[nHandle,"subSequence",P1,P2]))

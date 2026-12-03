@@ -80,6 +80,10 @@ Class Registry from JavaObject
 	Func init
 		return self
 
+	Func bind_1 P1
+		java_do("call",[nHandle,"bind",P1])
+		return self
+
 	Func bind P1,P2
 		java_do("call",[nHandle,"bind",P1,P2])
 		return self
@@ -89,6 +93,10 @@ Class Registry from JavaObject
 
 	Func lookup P1
 		return jFinish(java_do("call",[nHandle,"lookup",P1]))
+
+	Func rebind_1 P1
+		java_do("call",[nHandle,"rebind",P1])
+		return self
 
 	Func rebind P1,P2
 		java_do("call",[nHandle,"rebind",P1,P2])
@@ -124,6 +132,9 @@ Class RegistryHandler from JavaObject
 
 	Func registryImpl P1
 		return jFinish(java_do("call",[nHandle,"registryImpl",P1]))
+
+	Func registryStub_1 P1
+		return jFinish(java_do("call",[nHandle,"registryStub",P1]))
 
 	Func registryStub P1,P2
 		return jFinish(java_do("call",[nHandle,"registryStub",P1,P2]))

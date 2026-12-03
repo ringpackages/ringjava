@@ -130,6 +130,10 @@ Class ImageInputStreamImpl from Object
 	Func readByte
 		return java_do("call",[nHandle,"readByte"])
 
+	Func readBytes_1 P1
+		java_do("call",[nHandle,"readBytes",P1])
+		return self
+
 	Func readBytes P1,P2
 		java_do("call",[nHandle,"readBytes",P1,P2])
 		return self
@@ -257,6 +261,10 @@ Class ImageOutputStreamImpl from ImageInputStreamImpl
 		java_do("call",[nHandle,"writeBit",P1])
 		return self
 
+	Func writeBits_1 P1
+		java_do("call",[nHandle,"writeBits",P1])
+		return self
+
 	Func writeBits P1,P2
 		java_do("call",[nHandle,"writeBits",P1,P2])
 		return self
@@ -293,12 +301,20 @@ Class ImageOutputStreamImpl from ImageInputStreamImpl
 		java_do("call",[nHandle,"writeDouble",P1])
 		return self
 
+	Func writeDoubles_1 P1
+		java_do("call",[nHandle,"writeDoubles",P1])
+		return self
+
 	Func writeDoubles P1,P2,P3
 		java_do("call",[nHandle,"writeDoubles",P1,P2,P3])
 		return self
 
 	Func writeFloat P1
 		java_do("call",[nHandle,"writeFloat",P1])
+		return self
+
+	Func writeFloats_1 P1
+		java_do("call",[nHandle,"writeFloats",P1])
 		return self
 
 	Func writeFloats P1,P2,P3
@@ -309,6 +325,10 @@ Class ImageOutputStreamImpl from ImageInputStreamImpl
 		java_do("call",[nHandle,"writeInt",P1])
 		return self
 
+	Func writeInts_1 P1
+		java_do("call",[nHandle,"writeInts",P1])
+		return self
+
 	Func writeInts P1,P2,P3
 		java_do("call",[nHandle,"writeInts",P1,P2,P3])
 		return self
@@ -317,12 +337,20 @@ Class ImageOutputStreamImpl from ImageInputStreamImpl
 		java_do("call",[nHandle,"writeLong",P1])
 		return self
 
+	Func writeLongs_1 P1
+		java_do("call",[nHandle,"writeLongs",P1])
+		return self
+
 	Func writeLongs P1,P2,P3
 		java_do("call",[nHandle,"writeLongs",P1,P2,P3])
 		return self
 
 	Func writeShort P1
 		java_do("call",[nHandle,"writeShort",P1])
+		return self
+
+	Func writeShorts_1 P1
+		java_do("call",[nHandle,"writeShorts",P1])
 		return self
 
 	Func writeShorts P1,P2,P3
@@ -527,6 +555,10 @@ Class ImageInputStream from JavaObject
 	Func readByte
 		return java_do("call",[nHandle,"readByte"])
 
+	Func readBytes_1 P1
+		java_do("call",[nHandle,"readBytes",P1])
+		return self
+
 	Func readBytes P1,P2
 		java_do("call",[nHandle,"readBytes",P1,P2])
 		return self
@@ -680,6 +712,10 @@ Class ImageOutputStream from JavaObject
 	Func readByte
 		return java_do("call",[nHandle,"readByte"])
 
+	Func readBytes_1 P1
+		java_do("call",[nHandle,"readBytes",P1])
+		return self
+
 	Func readBytes P1,P2
 		java_do("call",[nHandle,"readBytes",P1,P2])
 		return self
@@ -764,6 +800,10 @@ Class ImageOutputStream from JavaObject
 		java_do("call",[nHandle,"writeBit",P1])
 		return self
 
+	Func writeBits_1 P1
+		java_do("call",[nHandle,"writeBits",P1])
+		return self
+
 	Func writeBits P1,P2
 		java_do("call",[nHandle,"writeBits",P1,P2])
 		return self
@@ -800,12 +840,20 @@ Class ImageOutputStream from JavaObject
 		java_do("call",[nHandle,"writeDouble",P1])
 		return self
 
+	Func writeDoubles_1 P1
+		java_do("call",[nHandle,"writeDoubles",P1])
+		return self
+
 	Func writeDoubles P1,P2,P3
 		java_do("call",[nHandle,"writeDoubles",P1,P2,P3])
 		return self
 
 	Func writeFloat P1
 		java_do("call",[nHandle,"writeFloat",P1])
+		return self
+
+	Func writeFloats_1 P1
+		java_do("call",[nHandle,"writeFloats",P1])
 		return self
 
 	Func writeFloats P1,P2,P3
@@ -816,6 +864,10 @@ Class ImageOutputStream from JavaObject
 		java_do("call",[nHandle,"writeInt",P1])
 		return self
 
+	Func writeInts_1 P1
+		java_do("call",[nHandle,"writeInts",P1])
+		return self
+
 	Func writeInts P1,P2,P3
 		java_do("call",[nHandle,"writeInts",P1,P2,P3])
 		return self
@@ -824,12 +876,20 @@ Class ImageOutputStream from JavaObject
 		java_do("call",[nHandle,"writeLong",P1])
 		return self
 
+	Func writeLongs_1 P1
+		java_do("call",[nHandle,"writeLongs",P1])
+		return self
+
 	Func writeLongs P1,P2,P3
 		java_do("call",[nHandle,"writeLongs",P1,P2,P3])
 		return self
 
 	Func writeShort P1
 		java_do("call",[nHandle,"writeShort",P1])
+		return self
+
+	Func writeShorts_1 P1
+		java_do("call",[nHandle,"writeShorts",P1])
 		return self
 
 	Func writeShorts P1,P2,P3

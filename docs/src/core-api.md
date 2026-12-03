@@ -27,11 +27,14 @@ Everything below is in `libraries/javalib/functions.ring` and `classes.ring`.
 
 ## Calling Java without generated classes
 
+In every call the one item of `aArgs` can be a list of key/value pairs: `jStatic("java.lang.Math","max",[ [ :a = 3 , :b = 9 ] ])`.
+
 | Function | Meaning |
 | --- | --- |
 | `jNew(cClass,aArgs)` | make an object |
 | `jStatic(cClass,cMethod,aArgs)` | call a static method |
 | `jCall(oObject,cMethod,aArgs)` | call a method (same as `oObject.callMethod(cMethod,aArgs)`) |
+| `jParamNames(cClass,cMethod)` | the names of the parameters of every version of a method, as lines `a,b` |
 | `jGetStatic(cClass,cField)`, `jSetStatic(cClass,cField,xValue)` | static fields |
 
 ## Values

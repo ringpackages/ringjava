@@ -118,6 +118,9 @@ Class ObjectMethods from Object
 	Func init
 		return self
 
+	Func bootstrap_1 P1
+		return jFinish(java_do("scall",["java.lang.runtime.ObjectMethods","bootstrap",P1]))
+
 	Func bootstrap P1,P2,P3,P4,P5,P6
 		return jFinish(java_do("scall",["java.lang.runtime.ObjectMethods","bootstrap",P1,P2,P3,P4,P5,P6]))
 
@@ -142,8 +145,14 @@ Class SwitchBootstraps from Object
 	Func init
 		return self
 
+	Func enumSwitch_1 P1
+		return jFinish(java_do("scall",["java.lang.runtime.SwitchBootstraps","enumSwitch",P1]))
+
 	Func enumSwitch P1,P2,P3,P4
 		return jFinish(java_do("scall",["java.lang.runtime.SwitchBootstraps","enumSwitch",P1,P2,P3,P4]))
+
+	Func typeSwitch_1 P1
+		return jFinish(java_do("scall",["java.lang.runtime.SwitchBootstraps","typeSwitch",P1]))
 
 	Func typeSwitch P1,P2,P3,P4
 		return jFinish(java_do("scall",["java.lang.runtime.SwitchBootstraps","typeSwitch",P1,P2,P3,P4]))

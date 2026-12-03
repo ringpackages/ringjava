@@ -44,8 +44,8 @@ oNull = jNull()
 jtCheck("null",jIsNull(oNull),true)
 jtCheck("null toString",oNull.toString(),"null")
 oMap = new HashMap
-jtCheck("null result",jIsNull(oMap.get_("none")),true)
-oMap.put_("k",oNull)
+jtCheck("null result",jIsNull(oMap.@get("none")),true)
+oMap.@put("k",oNull)
 jtCheck("null stored",oMap.containsKey("k"),1)
 
 # instance checks

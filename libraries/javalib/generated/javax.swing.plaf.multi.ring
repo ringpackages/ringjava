@@ -363,6 +363,9 @@ Class MultiLookAndFeel from LookAndFeel
 	Func init
 		return self
 
+	Func createUIs_1 P1
+		return jFinish(java_do("scall",["javax.swing.plaf.multi.MultiLookAndFeel","createUIs",P1]))
+
 	Func createUIs P1,P2,P3
 		return jFinish(java_do("scall",["javax.swing.plaf.multi.MultiLookAndFeel","createUIs",P1,P2,P3]))
 

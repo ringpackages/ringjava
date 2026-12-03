@@ -621,7 +621,7 @@ Class MetalBordersToolBarBorder from AbstractBorder
 	VERTICAL
 	LEADING
 	TRAILING
-	NEXT_
+	@NEXT
 	PREVIOUS
 
 	if classname(self) = "metalborderstoolbarborder"
@@ -691,7 +691,7 @@ Class MetalBordersToolBarBorder from AbstractBorder
 	Func GetTRAILING
 		return java_do("sget",["javax.swing.plaf.metal.MetalBorders$ToolBarBorder","TRAILING"])
 
-	Func GetNEXT_
+	Func Get@NEXT
 		return java_do("sget",["javax.swing.plaf.metal.MetalBorders$ToolBarBorder","NEXT"])
 
 	Func GetPREVIOUS
@@ -879,6 +879,10 @@ Class MetalCheckBoxIcon from Object
 	Func getIconWidth
 		return java_do("call",[nHandle,"getIconWidth"])
 
+	Func paintIcon_1 P1
+		java_do("call",[nHandle,"paintIcon",P1])
+		return self
+
 	Func paintIcon P1,P2,P3,P4
 		java_do("call",[nHandle,"paintIcon",P1,P2,P3,P4])
 		return self
@@ -1048,6 +1052,10 @@ Class MetalComboBoxIcon from Object
 	Func getIconWidth
 		return java_do("call",[nHandle,"getIconWidth"])
 
+	Func paintIcon_1 P1
+		java_do("call",[nHandle,"paintIcon",P1])
+		return self
+
 	Func paintIcon P1,P2,P3,P4
 		java_do("call",[nHandle,"paintIcon",P1,P2,P3,P4])
 		return self
@@ -1079,6 +1087,10 @@ Class MetalComboBoxUI from BasicComboBoxUI
 
 	Func createPropertyChangeListener
 		return jFinish(java_do("call",[nHandle,"createPropertyChangeListener"]))
+
+	Func layoutComboBox_1 P1
+		java_do("call",[nHandle,"layoutComboBox",P1])
+		return self
 
 	Func layoutComboBox P1,P2
 		java_do("call",[nHandle,"layoutComboBox",P1,P2])
@@ -1368,6 +1380,10 @@ Class MetalIconFactoryFolderIcon16 from Object
 	Func getShift
 		return java_do("call",[nHandle,"getShift"])
 
+	Func paintIcon_1 P1
+		java_do("call",[nHandle,"paintIcon",P1])
+		return self
+
 	Func paintIcon P1,P2,P3,P4
 		java_do("call",[nHandle,"paintIcon",P1,P2,P3,P4])
 		return self
@@ -1426,6 +1442,10 @@ Class MetalIconFactoryFileIcon16 from Object
 	Func getShift
 		return java_do("call",[nHandle,"getShift"])
 
+	Func paintIcon_1 P1
+		java_do("call",[nHandle,"paintIcon",P1])
+		return self
+
 	Func paintIcon P1,P2,P3,P4
 		java_do("call",[nHandle,"paintIcon",P1,P2,P3,P4])
 		return self
@@ -1479,8 +1499,16 @@ Class MetalIconFactoryTreeControlIcon from Object
 	Func getIconWidth
 		return java_do("call",[nHandle,"getIconWidth"])
 
+	Func paintIcon_1 P1
+		java_do("call",[nHandle,"paintIcon",P1])
+		return self
+
 	Func paintIcon P1,P2,P3,P4
 		java_do("call",[nHandle,"paintIcon",P1,P2,P3,P4])
+		return self
+
+	Func paintMe_1 P1
+		java_do("call",[nHandle,"paintMe",P1])
 		return self
 
 	Func paintMe P1,P2,P3,P4
@@ -1513,6 +1541,10 @@ Class MetalIconFactoryPaletteCloseIcon from Object
 
 	Func getIconWidth
 		return java_do("call",[nHandle,"getIconWidth"])
+
+	Func paintIcon_1 P1
+		java_do("call",[nHandle,"paintIcon",P1])
+		return self
 
 	Func paintIcon P1,P2,P3,P4
 		java_do("call",[nHandle,"paintIcon",P1,P2,P3,P4])
@@ -1833,8 +1865,16 @@ Class MetalProgressBarUI from BasicProgressBarUI
 	Func init
 		return self
 
+	Func paintDeterminate_1 P1
+		java_do("call",[nHandle,"paintDeterminate",P1])
+		return self
+
 	Func paintDeterminate P1,P2
 		java_do("call",[nHandle,"paintDeterminate",P1,P2])
+		return self
+
+	Func paintIndeterminate_1 P1
+		java_do("call",[nHandle,"paintIndeterminate",P1])
 		return self
 
 	Func paintIndeterminate P1,P2

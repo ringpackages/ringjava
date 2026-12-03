@@ -74,6 +74,9 @@ Class DOMImplementationLS from JavaObject
 	Func createLSOutput
 		return jFinish(java_do("call",[nHandle,"createLSOutput"]))
 
+	Func createLSParser_1 P1
+		return jFinish(java_do("call",[nHandle,"createLSParser",P1]))
+
 	Func createLSParser P1,P2
 		return jFinish(java_do("call",[nHandle,"createLSParser",P1,P2]))
 
@@ -251,6 +254,10 @@ Class LSLoadEvent from JavaObject
 	Func getType
 		return jFinish(java_do("call",[nHandle,"getType"]))
 
+	Func initEvent_1 P1
+		java_do("call",[nHandle,"initEvent",P1])
+		return self
+
 	Func initEvent P1,P2,P3
 		java_do("call",[nHandle,"initEvent",P1,P2,P3])
 		return self
@@ -368,6 +375,9 @@ Class LSParser from JavaObject
 
 	Func parseURI P1
 		return jFinish(java_do("call",[nHandle,"parseURI",P1]))
+
+	Func parseWithContext_1 P1
+		return jFinish(java_do("call",[nHandle,"parseWithContext",P1]))
 
 	Func parseWithContext P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"parseWithContext",P1,P2,P3]))
@@ -491,6 +501,10 @@ Class LSProgressEvent from JavaObject
 	Func getType
 		return jFinish(java_do("call",[nHandle,"getType"]))
 
+	Func initEvent_1 P1
+		java_do("call",[nHandle,"initEvent",P1])
+		return self
+
 	Func initEvent P1,P2,P3
 		java_do("call",[nHandle,"initEvent",P1,P2,P3])
 		return self
@@ -533,6 +547,9 @@ Class LSResourceResolver from JavaObject
 	Func init
 		return self
 
+	Func resolveResource_1 P1
+		return jFinish(java_do("call",[nHandle,"resolveResource",P1]))
+
 	Func resolveResource P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"resolveResource",P1,P2,P3,P4,P5]))
 
@@ -574,11 +591,17 @@ Class LSSerializer from JavaObject
 		java_do("call",[nHandle,"setNewLine",P1])
 		return self
 
+	Func write_1 P1
+		return java_do("call",[nHandle,"write",P1])
+
 	Func write P1,P2
 		return java_do("call",[nHandle,"write",P1,P2])
 
 	Func writeToString P1
 		return jFinish(java_do("call",[nHandle,"writeToString",P1]))
+
+	Func writeToURI_1 P1
+		return java_do("call",[nHandle,"writeToURI",P1])
 
 	Func writeToURI P1,P2
 		return java_do("call",[nHandle,"writeToURI",P1,P2])

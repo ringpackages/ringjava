@@ -383,6 +383,9 @@ Class SerialBlob from Object
 		java_do("call",[nHandle,"free"])
 		return self
 
+	Func getBinaryStream_1 P1
+		return jFinish(java_do("call",[nHandle,"getBinaryStream",P1]))
+
 	Func getBinaryStream
 		return jFinish(java_do("call",[nHandle,"getBinaryStream"]))
 
@@ -392,17 +395,26 @@ Class SerialBlob from Object
 	Func getBinaryStream_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"getBinaryStream",P1,P2]))
 
+	Func getBytes_1 P1
+		return jFinish(java_do("call",[nHandle,"getBytes",P1]))
+
 	Func getBytes P1,P2
 		return jFinish(java_do("call",[nHandle,"getBytes",P1,P2]))
 
 	Func length
 		return java_do("call",[nHandle,"length"])
 
+	Func position_1 P1
+		return java_do("call",[nHandle,"position",P1])
+
 	Func position P1,P2
 		return java_do("call",[nHandle,"position",P1,P2])
 
 	Func setBinaryStream P1
 		return jFinish(java_do("call",[nHandle,"setBinaryStream",P1]))
+
+	Func setBytes_1 P1
+		return java_do("call",[nHandle,"setBytes",P1])
 
 	Func setBytes P1,P2
 		return java_do("call",[nHandle,"setBytes",P1,P2])
@@ -449,6 +461,9 @@ Class SerialClob from Object
 	Func getAsciiStream
 		return jFinish(java_do("call",[nHandle,"getAsciiStream"]))
 
+	Func getCharacterStream_1 P1
+		return jFinish(java_do("call",[nHandle,"getCharacterStream",P1]))
+
 	Func getCharacterStream
 		return jFinish(java_do("call",[nHandle,"getCharacterStream"]))
 
@@ -458,11 +473,17 @@ Class SerialClob from Object
 	Func getCharacterStream_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"getCharacterStream",P1,P2]))
 
+	Func getSubString_1 P1
+		return jFinish(java_do("call",[nHandle,"getSubString",P1]))
+
 	Func getSubString P1,P2
 		return jFinish(java_do("call",[nHandle,"getSubString",P1,P2]))
 
 	Func length
 		return java_do("call",[nHandle,"length"])
+
+	Func position_1 P1
+		return java_do("call",[nHandle,"position",P1])
 
 	Func position P1,P2
 		return java_do("call",[nHandle,"position",P1,P2])
@@ -472,6 +493,9 @@ Class SerialClob from Object
 
 	Func setCharacterStream P1
 		return jFinish(java_do("call",[nHandle,"setCharacterStream",P1]))
+
+	Func setString_1 P1
+		return java_do("call",[nHandle,"setString",P1])
 
 	Func setString P1,P2
 		return java_do("call",[nHandle,"setString",P1,P2])

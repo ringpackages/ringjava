@@ -31,6 +31,10 @@ Class LoginModule from JavaObject
 	Func commit
 		return java_do("call",[nHandle,"commit"])
 
+	Func initialize_1 P1
+		java_do("call",[nHandle,"initialize",P1])
+		return self
+
 	Func initialize P1,P2,P3,P4
 		java_do("call",[nHandle,"initialize",P1,P2,P3,P4])
 		return self

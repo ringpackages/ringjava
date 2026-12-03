@@ -116,13 +116,13 @@ Class DirectoryAttribute from JavaObject
 	Func contains P1
 		return java_do("call",[nHandle,"contains",P1])
 
-	Func get_
+	Func @get
 		return jFinish(java_do("call",[nHandle,"get"]))
 
-	Func get__0
+	Func @get_0
 		return jFinish(java_do("call",[nHandle,"get"]))
 
-	Func get__1 P1
+	Func @get_1 P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func getAll
@@ -142,6 +142,9 @@ Class DirectoryAttribute from JavaObject
 
 	Func remove P1
 		return jFinish(java_do("call",[nHandle,"remove",P1]))
+
+	Func set_1 P1
+		return jFinish(java_do("call",[nHandle,"set",P1]))
 
 	Func set P1,P2
 		return jFinish(java_do("call",[nHandle,"set",P1,P2]))
@@ -227,7 +230,7 @@ Class DirectoryAttributes from JavaObject
 	Func clone
 		return jFinish(java_do("call",[nHandle,"clone"]))
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func getAll
@@ -239,13 +242,13 @@ Class DirectoryAttributes from JavaObject
 	Func isCaseIgnored
 		return java_do("call",[nHandle,"isCaseIgnored"])
 
-	Func put_ P1
+	Func @put P1
 		return jFinish(java_do("call",[nHandle,"put",P1]))
 
-	Func put__1 P1
+	Func @put_1 P1
 		return jFinish(java_do("call",[nHandle,"put",P1]))
 
-	Func put__2 P1,P2
+	Func @put_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
 
 	Func remove P1
@@ -297,13 +300,13 @@ Class BasicAttribute from Object
 	Func contains P1
 		return java_do("call",[nHandle,"contains",P1])
 
-	Func get_
+	Func @get
 		return jFinish(java_do("call",[nHandle,"get"]))
 
-	Func get__0
+	Func @get_0
 		return jFinish(java_do("call",[nHandle,"get"]))
 
-	Func get__1 P1
+	Func @get_1 P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func getAll
@@ -323,6 +326,9 @@ Class BasicAttribute from Object
 
 	Func remove P1
 		return jFinish(java_do("call",[nHandle,"remove",P1]))
+
+	Func set_1 P1
+		return jFinish(java_do("call",[nHandle,"set",P1]))
 
 	Func set P1,P2
 		return jFinish(java_do("call",[nHandle,"set",P1,P2]))
@@ -358,7 +364,7 @@ Class BasicAttributes from Object
 	Func clone
 		return jFinish(java_do("call",[nHandle,"clone"]))
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func getAll
@@ -370,13 +376,13 @@ Class BasicAttributes from Object
 	Func isCaseIgnored
 		return java_do("call",[nHandle,"isCaseIgnored"])
 
-	Func put_ P1
+	Func @put P1
 		return jFinish(java_do("call",[nHandle,"put",P1]))
 
-	Func put__1 P1
+	Func @put_1 P1
 		return jFinish(java_do("call",[nHandle,"put",P1]))
 
-	Func put__2 P1,P2
+	Func @put_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
 
 	Func remove P1
@@ -423,8 +429,15 @@ Class DirContext from JavaObject
 	Func init
 		return self
 
+	Func addToEnvironment_1 P1
+		return jFinish(java_do("call",[nHandle,"addToEnvironment",P1]))
+
 	Func addToEnvironment P1,P2
 		return jFinish(java_do("call",[nHandle,"addToEnvironment",P1,P2]))
+
+	Func bind_1 P1
+		java_do("call",[nHandle,"bind",P1])
+		return self
 
 	Func bind P1,P2
 		java_do("call",[nHandle,"bind",P1,P2])
@@ -441,6 +454,9 @@ Class DirContext from JavaObject
 	Func close
 		java_do("call",[nHandle,"close"])
 		return self
+
+	Func composeName_1 P1
+		return jFinish(java_do("call",[nHandle,"composeName",P1]))
 
 	Func composeName P1,P2
 		return jFinish(java_do("call",[nHandle,"composeName",P1,P2]))
@@ -494,6 +510,10 @@ Class DirContext from JavaObject
 	Func lookupLink P1
 		return jFinish(java_do("call",[nHandle,"lookupLink",P1]))
 
+	Func modifyAttributes_1 P1
+		java_do("call",[nHandle,"modifyAttributes",P1])
+		return self
+
 	Func modifyAttributes P1,P2
 		java_do("call",[nHandle,"modifyAttributes",P1,P2])
 		return self
@@ -504,6 +524,10 @@ Class DirContext from JavaObject
 
 	Func modifyAttributes_3 P1,P2,P3
 		java_do("call",[nHandle,"modifyAttributes",P1,P2,P3])
+		return self
+
+	Func rebind_1 P1
+		java_do("call",[nHandle,"rebind",P1])
 		return self
 
 	Func rebind P1,P2
@@ -521,9 +545,16 @@ Class DirContext from JavaObject
 	Func removeFromEnvironment P1
 		return jFinish(java_do("call",[nHandle,"removeFromEnvironment",P1]))
 
+	Func rename_1 P1
+		java_do("call",[nHandle,"rename",P1])
+		return self
+
 	Func rename P1,P2
 		java_do("call",[nHandle,"rename",P1,P2])
 		return self
+
+	Func search_1 P1
+		return jFinish(java_do("call",[nHandle,"search",P1]))
 
 	Func search P1,P2
 		return jFinish(java_do("call",[nHandle,"search",P1,P2]))
@@ -646,6 +677,10 @@ Class InitialDirContext from InitialContext
 	Func getSchemaClassDefinition P1
 		return jFinish(java_do("call",[nHandle,"getSchemaClassDefinition",P1]))
 
+	Func modifyAttributes_1 P1
+		java_do("call",[nHandle,"modifyAttributes",P1])
+		return self
+
 	Func modifyAttributes P1,P2
 		java_do("call",[nHandle,"modifyAttributes",P1,P2])
 		return self
@@ -665,6 +700,9 @@ Class InitialDirContext from InitialContext
 	Func rebind_3 P1,P2,P3
 		java_do("call",[nHandle,"rebind",P1,P2,P3])
 		return self
+
+	Func search_1 P1
+		return jFinish(java_do("call",[nHandle,"search",P1]))
 
 	Func search P1,P2
 		return jFinish(java_do("call",[nHandle,"search",P1,P2]))

@@ -98,6 +98,9 @@ Class Clock from Object
 	Func init
 		return self
 
+	Func fixed_1 P1
+		return jFinish(java_do("scall",["java.time.Clock","fixed",P1]))
+
 	Func fixed P1,P2
 		return jFinish(java_do("scall",["java.time.Clock","fixed",P1,P2]))
 
@@ -110,6 +113,9 @@ Class Clock from Object
 	Func millis
 		return java_do("call",[nHandle,"millis"])
 
+	Func offset_1 P1
+		return jFinish(java_do("scall",["java.time.Clock","offset",P1]))
+
 	Func offset P1,P2
 		return jFinish(java_do("scall",["java.time.Clock","offset",P1,P2]))
 
@@ -121,6 +127,9 @@ Class Clock from Object
 
 	Func systemUTC
 		return jFinish(java_do("scall",["java.time.Clock","systemUTC"]))
+
+	Func tick_1 P1
+		return jFinish(java_do("scall",["java.time.Clock","tick",P1]))
 
 	Func tick P1,P2
 		return jFinish(java_do("scall",["java.time.Clock","tick",P1,P2]))
@@ -190,11 +199,14 @@ Class DayOfWeek from Enum
 	Func adjustInto P1
 		return jFinish(java_do("call",[nHandle,"adjustInto",P1]))
 
-	Func from_ P1
+	Func from P1
 		return jFinish(java_do("scall",["java.time.DayOfWeek","from",P1]))
 
-	Func get_ P1
+	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
+
+	Func getDisplayName_1 P1
+		return jFinish(java_do("call",[nHandle,"getDisplayName",P1]))
 
 	Func getDisplayName P1,P2
 		return jFinish(java_do("call",[nHandle,"getDisplayName",P1,P2]))
@@ -224,9 +236,6 @@ Class DayOfWeek from Enum
 		return jFinish(java_do("call",[nHandle,"range",P1]))
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.time.DayOfWeek","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.time.DayOfWeek","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -284,6 +293,9 @@ Class Duration from Object
 	Func addTo P1
 		return jFinish(java_do("call",[nHandle,"addTo",P1]))
 
+	Func between_1 P1
+		return jFinish(java_do("scall",["java.time.Duration","between",P1]))
+
 	Func between P1,P2
 		return jFinish(java_do("scall",["java.time.Duration","between",P1,P2]))
 
@@ -293,10 +305,10 @@ Class Duration from Object
 	Func dividedBy P1
 		return jFinish(java_do("call",[nHandle,"dividedBy",P1]))
 
-	Func from_ P1
+	Func from P1
 		return jFinish(java_do("scall",["java.time.Duration","from",P1]))
 
-	Func get_ P1
+	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
 
 	Func getNano
@@ -349,6 +361,9 @@ Class Duration from Object
 
 	Func negated
 		return jFinish(java_do("call",[nHandle,"negated"]))
+
+	Func of_1 P1
+		return jFinish(java_do("scall",["java.time.Duration","of",P1]))
 
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.time.Duration","of",P1,P2]))
@@ -494,10 +509,10 @@ Class Instant from Object
 	Func compareTo P1
 		return java_do("call",[nHandle,"compareTo",P1])
 
-	Func from_ P1
+	Func from P1
 		return jFinish(java_do("scall",["java.time.Instant","from",P1]))
 
-	Func get_ P1
+	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
 
 	Func getEpochSecond
@@ -647,11 +662,17 @@ Class InstantSource from JavaObject
 	Func millis
 		return java_do("call",[nHandle,"millis"])
 
+	Func offset_1 P1
+		return jFinish(java_do("scall",["java.time.InstantSource","offset",P1]))
+
 	Func offset P1,P2
 		return jFinish(java_do("scall",["java.time.InstantSource","offset",P1,P2]))
 
 	Func system
 		return jFinish(java_do("scall",["java.time.InstantSource","system"]))
+
+	Func tick_1 P1
+		return jFinish(java_do("scall",["java.time.InstantSource","tick",P1]))
 
 	Func tick P1,P2
 		return jFinish(java_do("scall",["java.time.InstantSource","tick",P1,P2]))
@@ -725,10 +746,10 @@ Class LocalDate from Object
 	Func format P1
 		return jFinish(java_do("call",[nHandle,"format",P1]))
 
-	Func from_ P1
+	Func from P1
 		return jFinish(java_do("scall",["java.time.LocalDate","from",P1]))
 
-	Func get_ P1
+	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
 
 	Func getChronology
@@ -809,14 +830,23 @@ Class LocalDate from Object
 	Func now_1 P1
 		return jFinish(java_do("scall",["java.time.LocalDate","now",P1]))
 
+	Func of_1 P1
+		return jFinish(java_do("scall",["java.time.LocalDate","of",P1]))
+
 	Func of P1,P2,P3
 		return jFinish(java_do("scall",["java.time.LocalDate","of",P1,P2,P3]))
 
 	Func ofEpochDay P1
 		return jFinish(java_do("scall",["java.time.LocalDate","ofEpochDay",P1]))
 
+	Func ofInstant_1 P1
+		return jFinish(java_do("scall",["java.time.LocalDate","ofInstant",P1]))
+
 	Func ofInstant P1,P2
 		return jFinish(java_do("scall",["java.time.LocalDate","ofInstant",P1,P2]))
+
+	Func ofYearDay_1 P1
+		return jFinish(java_do("scall",["java.time.LocalDate","ofYearDay",P1]))
 
 	Func ofYearDay P1,P2
 		return jFinish(java_do("scall",["java.time.LocalDate","ofYearDay",P1,P2]))
@@ -859,6 +889,9 @@ Class LocalDate from Object
 
 	Func toEpochDay
 		return java_do("call",[nHandle,"toEpochDay"])
+
+	Func toEpochSecond_1 P1
+		return java_do("call",[nHandle,"toEpochSecond",P1])
 
 	Func toEpochSecond P1,P2
 		return java_do("call",[nHandle,"toEpochSecond",P1,P2])
@@ -940,10 +973,10 @@ Class LocalDateTime from Object
 	Func format P1
 		return jFinish(java_do("call",[nHandle,"format",P1]))
 
-	Func from_ P1
+	Func from P1
 		return jFinish(java_do("scall",["java.time.LocalDateTime","from",P1]))
 
-	Func get_ P1
+	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
 
 	Func getChronology
@@ -1036,6 +1069,9 @@ Class LocalDateTime from Object
 	Func now_1 P1
 		return jFinish(java_do("scall",["java.time.LocalDateTime","now",P1]))
 
+	Func of_1 P1
+		return jFinish(java_do("scall",["java.time.LocalDateTime","of",P1]))
+
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.time.LocalDateTime","of",P1,P2]))
 
@@ -1051,8 +1087,14 @@ Class LocalDateTime from Object
 	Func of_7 P1,P2,P3,P4,P5,P6,P7
 		return jFinish(java_do("scall",["java.time.LocalDateTime","of",P1,P2,P3,P4,P5,P6,P7]))
 
+	Func ofEpochSecond_1 P1
+		return jFinish(java_do("scall",["java.time.LocalDateTime","ofEpochSecond",P1]))
+
 	Func ofEpochSecond P1,P2,P3
 		return jFinish(java_do("scall",["java.time.LocalDateTime","ofEpochSecond",P1,P2,P3]))
+
+	Func ofInstant_1 P1
+		return jFinish(java_do("scall",["java.time.LocalDateTime","ofInstant",P1]))
 
 	Func ofInstant P1,P2
 		return jFinish(java_do("scall",["java.time.LocalDateTime","ofInstant",P1,P2]))
@@ -1119,6 +1161,9 @@ Class LocalDateTime from Object
 
 	Func truncatedTo P1
 		return jFinish(java_do("call",[nHandle,"truncatedTo",P1]))
+
+	Func until_1 P1
+		return java_do("call",[nHandle,"until",P1])
 
 	Func until P1,P2
 		return java_do("call",[nHandle,"until",P1,P2])
@@ -1202,10 +1247,10 @@ Class LocalTime from Object
 	Func format P1
 		return jFinish(java_do("call",[nHandle,"format",P1]))
 
-	Func from_ P1
+	Func from P1
 		return jFinish(java_do("scall",["java.time.LocalTime","from",P1]))
 
-	Func get_ P1
+	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
 
 	Func getHour
@@ -1262,6 +1307,9 @@ Class LocalTime from Object
 	Func now_1 P1
 		return jFinish(java_do("scall",["java.time.LocalTime","now",P1]))
 
+	Func of_1 P1
+		return jFinish(java_do("scall",["java.time.LocalTime","of",P1]))
+
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.time.LocalTime","of",P1,P2]))
 
@@ -1273,6 +1321,9 @@ Class LocalTime from Object
 
 	Func of_4 P1,P2,P3,P4
 		return jFinish(java_do("scall",["java.time.LocalTime","of",P1,P2,P3,P4]))
+
+	Func ofInstant_1 P1
+		return jFinish(java_do("scall",["java.time.LocalTime","ofInstant",P1]))
 
 	Func ofInstant P1,P2
 		return jFinish(java_do("scall",["java.time.LocalTime","ofInstant",P1,P2]))
@@ -1319,6 +1370,9 @@ Class LocalTime from Object
 	Func range P1
 		return jFinish(java_do("call",[nHandle,"range",P1]))
 
+	Func toEpochSecond_1 P1
+		return java_do("call",[nHandle,"toEpochSecond",P1])
+
 	Func toEpochSecond P1,P2
 		return java_do("call",[nHandle,"toEpochSecond",P1,P2])
 
@@ -1330,6 +1384,9 @@ Class LocalTime from Object
 
 	Func truncatedTo P1
 		return jFinish(java_do("call",[nHandle,"truncatedTo",P1]))
+
+	Func until_1 P1
+		return java_do("call",[nHandle,"until",P1])
 
 	Func until P1,P2
 		return java_do("call",[nHandle,"until",P1,P2])
@@ -1409,11 +1466,14 @@ Class Month from Enum
 	Func firstMonthOfQuarter
 		return jFinish(java_do("call",[nHandle,"firstMonthOfQuarter"]))
 
-	Func from_ P1
+	Func from P1
 		return jFinish(java_do("scall",["java.time.Month","from",P1]))
 
-	Func get_ P1
+	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
+
+	Func getDisplayName_1 P1
+		return jFinish(java_do("call",[nHandle,"getDisplayName",P1]))
 
 	Func getDisplayName P1,P2
 		return jFinish(java_do("call",[nHandle,"getDisplayName",P1,P2]))
@@ -1452,9 +1512,6 @@ Class Month from Enum
 		return jFinish(java_do("call",[nHandle,"range",P1]))
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.time.Month","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.time.Month","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -1532,10 +1589,10 @@ Class MonthDay from Object
 	Func format P1
 		return jFinish(java_do("call",[nHandle,"format",P1]))
 
-	Func from_ P1
+	Func from P1
 		return jFinish(java_do("scall",["java.time.MonthDay","from",P1]))
 
-	Func get_ P1
+	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
 
 	Func getDayOfMonth
@@ -1570,6 +1627,9 @@ Class MonthDay from Object
 
 	Func now_1 P1
 		return jFinish(java_do("scall",["java.time.MonthDay","now",P1]))
+
+	Func of_1 P1
+		return jFinish(java_do("scall",["java.time.MonthDay","of",P1]))
 
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.time.MonthDay","of",P1,P2]))
@@ -1636,10 +1696,10 @@ Class OffsetDateTime from Object
 	Func format P1
 		return jFinish(java_do("call",[nHandle,"format",P1]))
 
-	Func from_ P1
+	Func from P1
 		return jFinish(java_do("scall",["java.time.OffsetDateTime","from",P1]))
 
-	Func get_ P1
+	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
 
 	Func getDayOfMonth
@@ -1732,6 +1792,9 @@ Class OffsetDateTime from Object
 	Func now_1 P1
 		return jFinish(java_do("scall",["java.time.OffsetDateTime","now",P1]))
 
+	Func of_1 P1
+		return jFinish(java_do("scall",["java.time.OffsetDateTime","of",P1]))
+
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.time.OffsetDateTime","of",P1,P2]))
 
@@ -1743,6 +1806,9 @@ Class OffsetDateTime from Object
 
 	Func of_8 P1,P2,P3,P4,P5,P6,P7,P8
 		return jFinish(java_do("scall",["java.time.OffsetDateTime","of",P1,P2,P3,P4,P5,P6,P7,P8]))
+
+	Func ofInstant_1 P1
+		return jFinish(java_do("scall",["java.time.OffsetDateTime","ofInstant",P1]))
 
 	Func ofInstant P1,P2
 		return jFinish(java_do("scall",["java.time.OffsetDateTime","ofInstant",P1,P2]))
@@ -1821,6 +1887,9 @@ Class OffsetDateTime from Object
 
 	Func truncatedTo P1
 		return jFinish(java_do("call",[nHandle,"truncatedTo",P1]))
+
+	Func until_1 P1
+		return java_do("call",[nHandle,"until",P1])
 
 	Func until P1,P2
 		return java_do("call",[nHandle,"until",P1,P2])
@@ -1905,10 +1974,10 @@ Class OffsetTime from Object
 	Func format P1
 		return jFinish(java_do("call",[nHandle,"format",P1]))
 
-	Func from_ P1
+	Func from P1
 		return jFinish(java_do("scall",["java.time.OffsetTime","from",P1]))
 
-	Func get_ P1
+	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
 
 	Func getHour
@@ -1971,6 +2040,9 @@ Class OffsetTime from Object
 	Func now_1 P1
 		return jFinish(java_do("scall",["java.time.OffsetTime","now",P1]))
 
+	Func of_1 P1
+		return jFinish(java_do("scall",["java.time.OffsetTime","of",P1]))
+
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.time.OffsetTime","of",P1,P2]))
 
@@ -1979,6 +2051,9 @@ Class OffsetTime from Object
 
 	Func of_5 P1,P2,P3,P4,P5
 		return jFinish(java_do("scall",["java.time.OffsetTime","of",P1,P2,P3,P4,P5]))
+
+	Func ofInstant_1 P1
+		return jFinish(java_do("scall",["java.time.OffsetTime","ofInstant",P1]))
 
 	Func ofInstant P1,P2
 		return jFinish(java_do("scall",["java.time.OffsetTime","ofInstant",P1,P2]))
@@ -2027,6 +2102,9 @@ Class OffsetTime from Object
 
 	Func truncatedTo P1
 		return jFinish(java_do("call",[nHandle,"truncatedTo",P1]))
+
+	Func until_1 P1
+		return java_do("call",[nHandle,"until",P1])
 
 	Func until P1,P2
 		return java_do("call",[nHandle,"until",P1,P2])
@@ -2089,13 +2167,16 @@ Class Period from Object
 	Func addTo P1
 		return jFinish(java_do("call",[nHandle,"addTo",P1]))
 
+	Func between_1 P1
+		return jFinish(java_do("scall",["java.time.Period","between",P1]))
+
 	Func between P1,P2
 		return jFinish(java_do("scall",["java.time.Period","between",P1,P2]))
 
-	Func from_ P1
+	Func from P1
 		return jFinish(java_do("scall",["java.time.Period","from",P1]))
 
-	Func get_ P1
+	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
 
 	Func getChronology
@@ -2139,6 +2220,9 @@ Class Period from Object
 
 	Func normalized
 		return jFinish(java_do("call",[nHandle,"normalized"]))
+
+	Func of_1 P1
+		return jFinish(java_do("scall",["java.time.Period","of",P1]))
 
 	Func of P1,P2,P3
 		return jFinish(java_do("scall",["java.time.Period","of",P1,P2,P3]))
@@ -2229,10 +2313,10 @@ Class Year from Object
 	Func format P1
 		return jFinish(java_do("call",[nHandle,"format",P1]))
 
-	Func from_ P1
+	Func from P1
 		return jFinish(java_do("scall",["java.time.Year","from",P1]))
 
-	Func get_ P1
+	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
 
 	Func getLong P1
@@ -2316,6 +2400,9 @@ Class Year from Object
 	Func range P1
 		return jFinish(java_do("call",[nHandle,"range",P1]))
 
+	Func until_1 P1
+		return java_do("call",[nHandle,"until",P1])
+
 	Func until P1,P2
 		return java_do("call",[nHandle,"until",P1,P2])
 
@@ -2370,10 +2457,10 @@ Class YearMonth from Object
 	Func format P1
 		return jFinish(java_do("call",[nHandle,"format",P1]))
 
-	Func from_ P1
+	Func from P1
 		return jFinish(java_do("scall",["java.time.YearMonth","from",P1]))
 
-	Func get_ P1
+	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
 
 	Func getLong P1
@@ -2433,6 +2520,9 @@ Class YearMonth from Object
 	Func now_1 P1
 		return jFinish(java_do("scall",["java.time.YearMonth","now",P1]))
 
+	Func of_1 P1
+		return jFinish(java_do("scall",["java.time.YearMonth","of",P1]))
+
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.time.YearMonth","of",P1,P2]))
 
@@ -2465,6 +2555,9 @@ Class YearMonth from Object
 
 	Func range P1
 		return jFinish(java_do("call",[nHandle,"range",P1]))
+
+	Func until_1 P1
+		return java_do("call",[nHandle,"until",P1])
 
 	Func until P1,P2
 		return java_do("call",[nHandle,"until",P1,P2])
@@ -2506,11 +2599,14 @@ Class ZoneId from Object
 	Func init
 		return self
 
-	Func from_ P1
+	Func from P1
 		return jFinish(java_do("scall",["java.time.ZoneId","from",P1]))
 
 	Func getAvailableZoneIds
 		return jFinish(java_do("scall",["java.time.ZoneId","getAvailableZoneIds"]))
+
+	Func getDisplayName_1 P1
+		return jFinish(java_do("call",[nHandle,"getDisplayName",P1]))
 
 	Func getDisplayName P1,P2
 		return jFinish(java_do("call",[nHandle,"getDisplayName",P1,P2]))
@@ -2532,6 +2628,9 @@ Class ZoneId from Object
 
 	Func of_2 P1,P2
 		return jFinish(java_do("scall",["java.time.ZoneId","of",P1,P2]))
+
+	Func ofOffset_1 P1
+		return jFinish(java_do("scall",["java.time.ZoneId","ofOffset",P1]))
 
 	Func ofOffset P1,P2
 		return jFinish(java_do("scall",["java.time.ZoneId","ofOffset",P1,P2]))
@@ -2572,7 +2671,7 @@ Class ZoneOffset from ZoneId
 	Func compareTo P1
 		return java_do("call",[nHandle,"compareTo",P1])
 
-	Func get_ P1
+	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
 
 	Func getLong P1
@@ -2587,8 +2686,14 @@ Class ZoneOffset from ZoneId
 	Func ofHours P1
 		return jFinish(java_do("scall",["java.time.ZoneOffset","ofHours",P1]))
 
+	Func ofHoursMinutes_1 P1
+		return jFinish(java_do("scall",["java.time.ZoneOffset","ofHoursMinutes",P1]))
+
 	Func ofHoursMinutes P1,P2
 		return jFinish(java_do("scall",["java.time.ZoneOffset","ofHoursMinutes",P1,P2]))
+
+	Func ofHoursMinutesSeconds_1 P1
+		return jFinish(java_do("scall",["java.time.ZoneOffset","ofHoursMinutesSeconds",P1]))
 
 	Func ofHoursMinutesSeconds P1,P2,P3
 		return jFinish(java_do("scall",["java.time.ZoneOffset","ofHoursMinutesSeconds",P1,P2,P3]))
@@ -2638,10 +2743,10 @@ Class ZonedDateTime from Object
 	Func format P1
 		return jFinish(java_do("call",[nHandle,"format",P1]))
 
-	Func from_ P1
+	Func from P1
 		return jFinish(java_do("scall",["java.time.ZonedDateTime","from",P1]))
 
-	Func get_ P1
+	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
 
 	Func getChronology
@@ -2740,6 +2845,9 @@ Class ZonedDateTime from Object
 	Func now_1 P1
 		return jFinish(java_do("scall",["java.time.ZonedDateTime","now",P1]))
 
+	Func of_1 P1
+		return jFinish(java_do("scall",["java.time.ZonedDateTime","of",P1]))
+
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.time.ZonedDateTime","of",P1,P2]))
 
@@ -2752,6 +2860,9 @@ Class ZonedDateTime from Object
 	Func of_8 P1,P2,P3,P4,P5,P6,P7,P8
 		return jFinish(java_do("scall",["java.time.ZonedDateTime","of",P1,P2,P3,P4,P5,P6,P7,P8]))
 
+	Func ofInstant_1 P1
+		return jFinish(java_do("scall",["java.time.ZonedDateTime","ofInstant",P1]))
+
 	Func ofInstant P1,P2
 		return jFinish(java_do("scall",["java.time.ZonedDateTime","ofInstant",P1,P2]))
 
@@ -2761,8 +2872,14 @@ Class ZonedDateTime from Object
 	Func ofInstant_3 P1,P2,P3
 		return jFinish(java_do("scall",["java.time.ZonedDateTime","ofInstant",P1,P2,P3]))
 
+	Func ofLocal_1 P1
+		return jFinish(java_do("scall",["java.time.ZonedDateTime","ofLocal",P1]))
+
 	Func ofLocal P1,P2,P3
 		return jFinish(java_do("scall",["java.time.ZonedDateTime","ofLocal",P1,P2,P3]))
+
+	Func ofStrict_1 P1
+		return jFinish(java_do("scall",["java.time.ZonedDateTime","ofStrict",P1]))
 
 	Func ofStrict P1,P2,P3
 		return jFinish(java_do("scall",["java.time.ZonedDateTime","ofStrict",P1,P2,P3]))
@@ -2835,6 +2952,9 @@ Class ZonedDateTime from Object
 
 	Func truncatedTo P1
 		return jFinish(java_do("call",[nHandle,"truncatedTo",P1]))
+
+	Func until_1 P1
+		return java_do("call",[nHandle,"until",P1])
 
 	Func until P1,P2
 		return java_do("call",[nHandle,"until",P1,P2])

@@ -942,6 +942,9 @@ Class Boolean from Object
 	Func booleanValue
 		return java_do("call",[nHandle,"booleanValue"])
 
+	Func compare_1 P1
+		return java_do("scall",["java.lang.Boolean","compare",P1])
+
 	Func compare P1,P2
 		return java_do("scall",["java.lang.Boolean","compare",P1,P2])
 
@@ -960,11 +963,20 @@ Class Boolean from Object
 	Func hashCode_1 P1
 		return java_do("scall",["java.lang.Boolean","hashCode",P1])
 
+	Func logicalAnd_1 P1
+		return java_do("scall",["java.lang.Boolean","logicalAnd",P1])
+
 	Func logicalAnd P1,P2
 		return java_do("scall",["java.lang.Boolean","logicalAnd",P1,P2])
 
+	Func logicalOr_1 P1
+		return java_do("scall",["java.lang.Boolean","logicalOr",P1])
+
 	Func logicalOr P1,P2
 		return java_do("scall",["java.lang.Boolean","logicalOr",P1,P2])
+
+	Func logicalXor_1 P1
+		return java_do("scall",["java.lang.Boolean","logicalXor",P1])
 
 	Func logicalXor P1,P2
 		return java_do("scall",["java.lang.Boolean","logicalXor",P1,P2])
@@ -1077,11 +1089,17 @@ Class Byte from Number
 	Func init
 		return self
 
+	Func compare_1 P1
+		return java_do("scall",["java.lang.Byte","compare",P1])
+
 	Func compare P1,P2
 		return java_do("scall",["java.lang.Byte","compare",P1,P2])
 
 	Func compareTo P1
 		return java_do("call",[nHandle,"compareTo",P1])
+
+	Func compareUnsigned_1 P1
+		return java_do("scall",["java.lang.Byte","compareUnsigned",P1])
 
 	Func compareUnsigned P1,P2
 		return java_do("scall",["java.lang.Byte","compareUnsigned",P1,P2])
@@ -1173,8 +1191,15 @@ Class CharSequence from JavaObject
 	Func codePoints
 		return jFinish(java_do("call",[nHandle,"codePoints"]))
 
+	Func compare_1 P1
+		return java_do("scall",["java.lang.CharSequence","compare",P1])
+
 	Func compare P1,P2
 		return java_do("scall",["java.lang.CharSequence","compare",P1,P2])
+
+	Func getChars_1 P1
+		java_do("call",[nHandle,"getChars",P1])
+		return self
 
 	Func getChars P1,P2,P3,P4
 		java_do("call",[nHandle,"getChars",P1,P2,P3,P4])
@@ -1185,6 +1210,9 @@ Class CharSequence from JavaObject
 
 	Func length
 		return java_do("call",[nHandle,"length"])
+
+	Func subSequence_1 P1
+		return jFinish(java_do("call",[nHandle,"subSequence",P1]))
 
 	Func subSequence P1,P2
 		return jFinish(java_do("call",[nHandle,"subSequence",P1,P2]))
@@ -1288,6 +1316,9 @@ Class Character from Object
 	Func charValue
 		return java_do("call",[nHandle,"charValue"])
 
+	Func codePointAt_1 P1
+		return java_do("scall",["java.lang.Character","codePointAt",P1])
+
 	Func codePointAt P1,P2
 		return java_do("scall",["java.lang.Character","codePointAt",P1,P2])
 
@@ -1296,6 +1327,9 @@ Class Character from Object
 
 	Func codePointAt_3 P1,P2,P3
 		return java_do("scall",["java.lang.Character","codePointAt",P1,P2,P3])
+
+	Func codePointBefore_1 P1
+		return java_do("scall",["java.lang.Character","codePointBefore",P1])
 
 	Func codePointBefore P1,P2
 		return java_do("scall",["java.lang.Character","codePointBefore",P1,P2])
@@ -1306,11 +1340,17 @@ Class Character from Object
 	Func codePointBefore_3 P1,P2,P3
 		return java_do("scall",["java.lang.Character","codePointBefore",P1,P2,P3])
 
+	Func codePointCount_1 P1
+		return java_do("scall",["java.lang.Character","codePointCount",P1])
+
 	Func codePointCount P1,P2,P3
 		return java_do("scall",["java.lang.Character","codePointCount",P1,P2,P3])
 
 	Func codePointOf P1
 		return java_do("scall",["java.lang.Character","codePointOf",P1])
+
+	Func compare_1 P1
+		return java_do("scall",["java.lang.Character","compare",P1])
 
 	Func compare P1,P2
 		return java_do("scall",["java.lang.Character","compare",P1,P2])
@@ -1321,8 +1361,14 @@ Class Character from Object
 	Func describeConstable
 		return jFinish(java_do("call",[nHandle,"describeConstable"]))
 
+	Func digit_1 P1
+		return java_do("scall",["java.lang.Character","digit",P1])
+
 	Func digit P1,P2
 		return java_do("scall",["java.lang.Character","digit",P1,P2])
+
+	Func forDigit_1 P1
+		return java_do("scall",["java.lang.Character","forDigit",P1])
 
 	Func forDigit P1,P2
 		return java_do("scall",["java.lang.Character","forDigit",P1,P2])
@@ -1429,6 +1475,9 @@ Class Character from Object
 	Func isSurrogate P1
 		return java_do("scall",["java.lang.Character","isSurrogate",P1])
 
+	Func isSurrogatePair_1 P1
+		return java_do("scall",["java.lang.Character","isSurrogatePair",P1])
+
 	Func isSurrogatePair P1,P2
 		return java_do("scall",["java.lang.Character","isSurrogatePair",P1,P2])
 
@@ -1453,6 +1502,9 @@ Class Character from Object
 	Func lowSurrogate P1
 		return java_do("scall",["java.lang.Character","lowSurrogate",P1])
 
+	Func offsetByCodePoints_1 P1
+		return java_do("scall",["java.lang.Character","offsetByCodePoints",P1])
+
 	Func offsetByCodePoints P1,P2,P3
 		return java_do("scall",["java.lang.Character","offsetByCodePoints",P1,P2,P3])
 
@@ -1473,6 +1525,9 @@ Class Character from Object
 
 	Func toChars_3 P1,P2,P3
 		return java_do("scall",["java.lang.Character","toChars",P1,P2,P3])
+
+	Func toCodePoint_1 P1
+		return java_do("scall",["java.lang.Character","toCodePoint",P1])
 
 	Func toCodePoint P1,P2
 		return java_do("scall",["java.lang.Character","toCodePoint",P1,P2])
@@ -3142,6 +3197,9 @@ Class Enum from Object
 	Func ordinal
 		return java_do("call",[nHandle,"ordinal"])
 
+	Func valueOf_1 P1
+		return jFinish(java_do("scall",["java.lang.Enum","valueOf",P1]))
+
 	Func valueOf P1,P2
 		return jFinish(java_do("scall",["java.lang.Enum","valueOf",P1,P2]))
 
@@ -3344,9 +3402,6 @@ Class CharacterUnicodeScript from Enum
 		return jFinish(java_do("scall",["java.lang.Character$UnicodeScript","of",P1]))
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.Character$UnicodeScript","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.lang.Character$UnicodeScript","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -3985,6 +4040,9 @@ Class Class_ from Object
 	Func getDeclaredFields
 		return jFinish(java_do("call",[nHandle,"getDeclaredFields"]))
 
+	Func getDeclaredMethod_1 P1
+		return jFinish(java_do("call",[nHandle,"getDeclaredMethod",P1]))
+
 	Func getDeclaredMethod P1,P2
 		return jFinish(java_do("call",[nHandle,"getDeclaredMethod",P1,P2]))
 
@@ -4017,6 +4075,9 @@ Class Class_ from Object
 
 	Func getInterfaces
 		return jFinish(java_do("call",[nHandle,"getInterfaces"]))
+
+	Func getMethod_1 P1
+		return jFinish(java_do("call",[nHandle,"getMethod",P1]))
 
 	Func getMethod P1,P2
 		return jFinish(java_do("call",[nHandle,"getMethod",P1,P2]))
@@ -4268,12 +4329,20 @@ Class ClassLoader from Object
 	Func resources P1
 		return jFinish(java_do("call",[nHandle,"resources",P1]))
 
+	Func setClassAssertionStatus_1 P1
+		java_do("call",[nHandle,"setClassAssertionStatus",P1])
+		return self
+
 	Func setClassAssertionStatus P1,P2
 		java_do("call",[nHandle,"setClassAssertionStatus",P1,P2])
 		return self
 
 	Func setDefaultAssertionStatus P1
 		java_do("call",[nHandle,"setDefaultAssertionStatus",P1])
+		return self
+
+	Func setPackageAssertionStatus_1 P1
+		java_do("call",[nHandle,"setPackageAssertionStatus",P1])
 		return self
 
 	Func setPackageAssertionStatus P1,P2
@@ -4348,7 +4417,7 @@ Class ClassValue from Object
 	Func init
 		return self
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func remove P1
@@ -4455,6 +4524,9 @@ Class Double from Number
 	Func init
 		return self
 
+	Func compare_1 P1
+		return java_do("scall",["java.lang.Double","compare",P1])
+
 	Func compare P1,P2
 		return java_do("scall",["java.lang.Double","compare",P1,P2])
 
@@ -4500,8 +4572,14 @@ Class Double from Number
 	Func longBitsToDouble P1
 		return java_do("scall",["java.lang.Double","longBitsToDouble",P1])
 
+	Func max_1 P1
+		return java_do("scall",["java.lang.Double","max",P1])
+
 	Func max P1,P2
 		return java_do("scall",["java.lang.Double","max",P1,P2])
+
+	Func min_1 P1
+		return java_do("scall",["java.lang.Double","min",P1])
 
 	Func min P1,P2
 		return java_do("scall",["java.lang.Double","min",P1,P2])
@@ -4511,6 +4589,9 @@ Class Double from Number
 
 	Func resolveConstantDesc P1
 		return jFinish(java_do("call",[nHandle,"resolveConstantDesc",P1]))
+
+	Func sum_1 P1
+		return java_do("scall",["java.lang.Double","sum",P1])
 
 	Func sum P1,P2
 		return java_do("scall",["java.lang.Double","sum",P1,P2])
@@ -4670,6 +4751,9 @@ Class Float from Number
 	Func init
 		return self
 
+	Func compare_1 P1
+		return java_do("scall",["java.lang.Float","compare",P1])
+
 	Func compare P1,P2
 		return java_do("scall",["java.lang.Float","compare",P1,P2])
 
@@ -4721,8 +4805,14 @@ Class Float from Number
 	Func isNaN_1 P1
 		return java_do("scall",["java.lang.Float","isNaN",P1])
 
+	Func max_1 P1
+		return java_do("scall",["java.lang.Float","max",P1])
+
 	Func max P1,P2
 		return java_do("scall",["java.lang.Float","max",P1,P2])
+
+	Func min_1 P1
+		return java_do("scall",["java.lang.Float","min",P1])
 
 	Func min P1,P2
 		return java_do("scall",["java.lang.Float","min",P1,P2])
@@ -4732,6 +4822,9 @@ Class Float from Number
 
 	Func resolveConstantDesc P1
 		return jFinish(java_do("call",[nHandle,"resolveConstantDesc",P1]))
+
+	Func sum_1 P1
+		return java_do("scall",["java.lang.Float","sum",P1])
 
 	Func sum P1,P2
 		return java_do("scall",["java.lang.Float","sum",P1,P2])
@@ -5005,7 +5098,7 @@ Class ThreadLocal from Object
 	Func init
 		return self
 
-	Func get_
+	Func @get
 		return jFinish(java_do("call",[nHandle,"get"]))
 
 	Func remove
@@ -5113,14 +5206,23 @@ Class Integer from Number
 	Func bitCount P1
 		return java_do("scall",["java.lang.Integer","bitCount",P1])
 
+	Func compare_1 P1
+		return java_do("scall",["java.lang.Integer","compare",P1])
+
 	Func compare P1,P2
 		return java_do("scall",["java.lang.Integer","compare",P1,P2])
 
 	Func compareTo P1
 		return java_do("call",[nHandle,"compareTo",P1])
 
+	Func compareUnsigned_1 P1
+		return java_do("scall",["java.lang.Integer","compareUnsigned",P1])
+
 	Func compareUnsigned P1,P2
 		return java_do("scall",["java.lang.Integer","compareUnsigned",P1,P2])
+
+	Func compress_1 P1
+		return java_do("scall",["java.lang.Integer","compress",P1])
 
 	Func compress P1,P2
 		return java_do("scall",["java.lang.Integer","compress",P1,P2])
@@ -5131,8 +5233,14 @@ Class Integer from Number
 	Func describeConstable
 		return jFinish(java_do("call",[nHandle,"describeConstable"]))
 
+	Func divideUnsigned_1 P1
+		return java_do("scall",["java.lang.Integer","divideUnsigned",P1])
+
 	Func divideUnsigned P1,P2
 		return java_do("scall",["java.lang.Integer","divideUnsigned",P1,P2])
+
+	Func expand_1 P1
+		return java_do("scall",["java.lang.Integer","expand",P1])
 
 	Func expand P1,P2
 		return java_do("scall",["java.lang.Integer","expand",P1,P2])
@@ -5158,8 +5266,14 @@ Class Integer from Number
 	Func lowestOneBit P1
 		return java_do("scall",["java.lang.Integer","lowestOneBit",P1])
 
+	Func max_1 P1
+		return java_do("scall",["java.lang.Integer","max",P1])
+
 	Func max P1,P2
 		return java_do("scall",["java.lang.Integer","max",P1,P2])
+
+	Func min_1 P1
+		return java_do("scall",["java.lang.Integer","min",P1])
 
 	Func min P1,P2
 		return java_do("scall",["java.lang.Integer","min",P1,P2])
@@ -5194,6 +5308,9 @@ Class Integer from Number
 	Func parseUnsignedInt_4 P1,P2,P3,P4
 		return java_do("scall",["java.lang.Integer","parseUnsignedInt",P1,P2,P3,P4])
 
+	Func remainderUnsigned_1 P1
+		return java_do("scall",["java.lang.Integer","remainderUnsigned",P1])
+
 	Func remainderUnsigned P1,P2
 		return java_do("scall",["java.lang.Integer","remainderUnsigned",P1,P2])
 
@@ -5206,14 +5323,23 @@ Class Integer from Number
 	Func reverseBytes P1
 		return java_do("scall",["java.lang.Integer","reverseBytes",P1])
 
+	Func rotateLeft_1 P1
+		return java_do("scall",["java.lang.Integer","rotateLeft",P1])
+
 	Func rotateLeft P1,P2
 		return java_do("scall",["java.lang.Integer","rotateLeft",P1,P2])
+
+	Func rotateRight_1 P1
+		return java_do("scall",["java.lang.Integer","rotateRight",P1])
 
 	Func rotateRight P1,P2
 		return java_do("scall",["java.lang.Integer","rotateRight",P1,P2])
 
 	Func signum P1
 		return java_do("scall",["java.lang.Integer","signum",P1])
+
+	Func sum_1 P1
+		return java_do("scall",["java.lang.Integer","sum",P1])
 
 	Func sum P1,P2
 		return java_do("scall",["java.lang.Integer","sum",P1,P2])
@@ -5358,7 +5484,7 @@ Class Iterable from JavaObject
 	Func init
 		return self
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
@@ -5419,14 +5545,23 @@ Class Long from Number
 	Func bitCount P1
 		return java_do("scall",["java.lang.Long","bitCount",P1])
 
+	Func compare_1 P1
+		return java_do("scall",["java.lang.Long","compare",P1])
+
 	Func compare P1,P2
 		return java_do("scall",["java.lang.Long","compare",P1,P2])
 
 	Func compareTo P1
 		return java_do("call",[nHandle,"compareTo",P1])
 
+	Func compareUnsigned_1 P1
+		return java_do("scall",["java.lang.Long","compareUnsigned",P1])
+
 	Func compareUnsigned P1,P2
 		return java_do("scall",["java.lang.Long","compareUnsigned",P1,P2])
+
+	Func compress_1 P1
+		return java_do("scall",["java.lang.Long","compress",P1])
 
 	Func compress P1,P2
 		return java_do("scall",["java.lang.Long","compress",P1,P2])
@@ -5437,8 +5572,14 @@ Class Long from Number
 	Func describeConstable
 		return jFinish(java_do("call",[nHandle,"describeConstable"]))
 
+	Func divideUnsigned_1 P1
+		return java_do("scall",["java.lang.Long","divideUnsigned",P1])
+
 	Func divideUnsigned P1,P2
 		return java_do("scall",["java.lang.Long","divideUnsigned",P1,P2])
+
+	Func expand_1 P1
+		return java_do("scall",["java.lang.Long","expand",P1])
 
 	Func expand P1,P2
 		return java_do("scall",["java.lang.Long","expand",P1,P2])
@@ -5464,8 +5605,14 @@ Class Long from Number
 	Func lowestOneBit P1
 		return java_do("scall",["java.lang.Long","lowestOneBit",P1])
 
+	Func max_1 P1
+		return java_do("scall",["java.lang.Long","max",P1])
+
 	Func max P1,P2
 		return java_do("scall",["java.lang.Long","max",P1,P2])
+
+	Func min_1 P1
+		return java_do("scall",["java.lang.Long","min",P1])
 
 	Func min P1,P2
 		return java_do("scall",["java.lang.Long","min",P1,P2])
@@ -5500,6 +5647,9 @@ Class Long from Number
 	Func parseUnsignedLong_4 P1,P2,P3,P4
 		return java_do("scall",["java.lang.Long","parseUnsignedLong",P1,P2,P3,P4])
 
+	Func remainderUnsigned_1 P1
+		return java_do("scall",["java.lang.Long","remainderUnsigned",P1])
+
 	Func remainderUnsigned P1,P2
 		return java_do("scall",["java.lang.Long","remainderUnsigned",P1,P2])
 
@@ -5512,14 +5662,23 @@ Class Long from Number
 	Func reverseBytes P1
 		return java_do("scall",["java.lang.Long","reverseBytes",P1])
 
+	Func rotateLeft_1 P1
+		return java_do("scall",["java.lang.Long","rotateLeft",P1])
+
 	Func rotateLeft P1,P2
 		return java_do("scall",["java.lang.Long","rotateLeft",P1,P2])
+
+	Func rotateRight_1 P1
+		return java_do("scall",["java.lang.Long","rotateRight",P1])
 
 	Func rotateRight P1,P2
 		return java_do("scall",["java.lang.Long","rotateRight",P1,P2])
 
 	Func signum P1
 		return java_do("scall",["java.lang.Long","signum",P1])
+
+	Func sum_1 P1
+		return java_do("scall",["java.lang.Long","sum",P1])
 
 	Func sum P1,P2
 		return java_do("scall",["java.lang.Long","sum",P1,P2])
@@ -5630,6 +5789,9 @@ Class Math from Object
 	Func acos P1
 		return java_do("scall",["java.lang.Math","acos",P1])
 
+	Func addExact_1 P1
+		return java_do("scall",["java.lang.Math","addExact",P1])
+
 	Func addExact P1,P2
 		return java_do("scall",["java.lang.Math","addExact",P1,P2])
 
@@ -5638,6 +5800,9 @@ Class Math from Object
 
 	Func atan P1
 		return java_do("scall",["java.lang.Math","atan",P1])
+
+	Func atan2_1 P1
+		return java_do("scall",["java.lang.Math","atan2",P1])
 
 	Func atan2 P1,P2
 		return java_do("scall",["java.lang.Math","atan2",P1,P2])
@@ -5648,17 +5813,32 @@ Class Math from Object
 	Func ceil P1
 		return java_do("scall",["java.lang.Math","ceil",P1])
 
+	Func ceilDiv_1 P1
+		return java_do("scall",["java.lang.Math","ceilDiv",P1])
+
 	Func ceilDiv P1,P2
 		return java_do("scall",["java.lang.Math","ceilDiv",P1,P2])
+
+	Func ceilDivExact_1 P1
+		return java_do("scall",["java.lang.Math","ceilDivExact",P1])
 
 	Func ceilDivExact P1,P2
 		return java_do("scall",["java.lang.Math","ceilDivExact",P1,P2])
 
+	Func ceilMod_1 P1
+		return java_do("scall",["java.lang.Math","ceilMod",P1])
+
 	Func ceilMod P1,P2
 		return java_do("scall",["java.lang.Math","ceilMod",P1,P2])
 
+	Func clamp_1 P1
+		return java_do("scall",["java.lang.Math","clamp",P1])
+
 	Func clamp P1,P2,P3
 		return java_do("scall",["java.lang.Math","clamp",P1,P2,P3])
+
+	Func copySign_1 P1
+		return java_do("scall",["java.lang.Math","copySign",P1])
 
 	Func copySign P1,P2
 		return java_do("scall",["java.lang.Math","copySign",P1,P2])
@@ -5672,6 +5852,9 @@ Class Math from Object
 	Func decrementExact P1
 		return java_do("scall",["java.lang.Math","decrementExact",P1])
 
+	Func divideExact_1 P1
+		return java_do("scall",["java.lang.Math","divideExact",P1])
+
 	Func divideExact P1,P2
 		return java_do("scall",["java.lang.Math","divideExact",P1,P2])
 
@@ -5684,14 +5867,26 @@ Class Math from Object
 	Func floor P1
 		return java_do("scall",["java.lang.Math","floor",P1])
 
+	Func floorDiv_1 P1
+		return java_do("scall",["java.lang.Math","floorDiv",P1])
+
 	Func floorDiv P1,P2
 		return java_do("scall",["java.lang.Math","floorDiv",P1,P2])
+
+	Func floorDivExact_1 P1
+		return java_do("scall",["java.lang.Math","floorDivExact",P1])
 
 	Func floorDivExact P1,P2
 		return java_do("scall",["java.lang.Math","floorDivExact",P1,P2])
 
+	Func floorMod_1 P1
+		return java_do("scall",["java.lang.Math","floorMod",P1])
+
 	Func floorMod P1,P2
 		return java_do("scall",["java.lang.Math","floorMod",P1,P2])
+
+	Func fma_1 P1
+		return java_do("scall",["java.lang.Math","fma",P1])
 
 	Func fma P1,P2,P3
 		return java_do("scall",["java.lang.Math","fma",P1,P2,P3])
@@ -5699,8 +5894,14 @@ Class Math from Object
 	Func getExponent P1
 		return java_do("scall",["java.lang.Math","getExponent",P1])
 
+	Func hypot_1 P1
+		return java_do("scall",["java.lang.Math","hypot",P1])
+
 	Func hypot P1,P2
 		return java_do("scall",["java.lang.Math","hypot",P1,P2])
+
+	Func IEEEremainder_1 P1
+		return java_do("scall",["java.lang.Math","IEEEremainder",P1])
 
 	Func IEEEremainder P1,P2
 		return java_do("scall",["java.lang.Math","IEEEremainder",P1,P2])
@@ -5717,23 +5918,41 @@ Class Math from Object
 	Func log1p P1
 		return java_do("scall",["java.lang.Math","log1p",P1])
 
+	Func max_1 P1
+		return java_do("scall",["java.lang.Math","max",P1])
+
 	Func max P1,P2
 		return java_do("scall",["java.lang.Math","max",P1,P2])
+
+	Func min_1 P1
+		return java_do("scall",["java.lang.Math","min",P1])
 
 	Func min P1,P2
 		return java_do("scall",["java.lang.Math","min",P1,P2])
 
+	Func multiplyExact_1 P1
+		return java_do("scall",["java.lang.Math","multiplyExact",P1])
+
 	Func multiplyExact P1,P2
 		return java_do("scall",["java.lang.Math","multiplyExact",P1,P2])
 
+	Func multiplyFull_1 P1
+		return java_do("scall",["java.lang.Math","multiplyFull",P1])
+
 	Func multiplyFull P1,P2
 		return java_do("scall",["java.lang.Math","multiplyFull",P1,P2])
+
+	Func multiplyHigh_1 P1
+		return java_do("scall",["java.lang.Math","multiplyHigh",P1])
 
 	Func multiplyHigh P1,P2
 		return java_do("scall",["java.lang.Math","multiplyHigh",P1,P2])
 
 	Func negateExact P1
 		return java_do("scall",["java.lang.Math","negateExact",P1])
+
+	Func nextAfter_1 P1
+		return java_do("scall",["java.lang.Math","nextAfter",P1])
 
 	Func nextAfter P1,P2
 		return java_do("scall",["java.lang.Math","nextAfter",P1,P2])
@@ -5744,8 +5963,14 @@ Class Math from Object
 	Func nextUp P1
 		return java_do("scall",["java.lang.Math","nextUp",P1])
 
+	Func pow_1 P1
+		return java_do("scall",["java.lang.Math","pow",P1])
+
 	Func pow P1,P2
 		return java_do("scall",["java.lang.Math","pow",P1,P2])
+
+	Func powExact_1 P1
+		return java_do("scall",["java.lang.Math","powExact",P1])
 
 	Func powExact P1,P2
 		return java_do("scall",["java.lang.Math","powExact",P1,P2])
@@ -5758,6 +5983,9 @@ Class Math from Object
 
 	Func round P1
 		return java_do("scall",["java.lang.Math","round",P1])
+
+	Func scalb_1 P1
+		return java_do("scall",["java.lang.Math","scalb",P1])
 
 	Func scalb P1,P2
 		return java_do("scall",["java.lang.Math","scalb",P1,P2])
@@ -5773,6 +6001,9 @@ Class Math from Object
 
 	Func sqrt P1
 		return java_do("scall",["java.lang.Math","sqrt",P1])
+
+	Func subtractExact_1 P1
+		return java_do("scall",["java.lang.Math","subtractExact",P1])
 
 	Func subtractExact P1,P2
 		return java_do("scall",["java.lang.Math","subtractExact",P1,P2])
@@ -5795,11 +6026,20 @@ Class Math from Object
 	Func ulp P1
 		return java_do("scall",["java.lang.Math","ulp",P1])
 
+	Func unsignedMultiplyExact_1 P1
+		return java_do("scall",["java.lang.Math","unsignedMultiplyExact",P1])
+
 	Func unsignedMultiplyExact P1,P2
 		return java_do("scall",["java.lang.Math","unsignedMultiplyExact",P1,P2])
 
+	Func unsignedMultiplyHigh_1 P1
+		return java_do("scall",["java.lang.Math","unsignedMultiplyHigh",P1])
+
 	Func unsignedMultiplyHigh P1,P2
 		return java_do("scall",["java.lang.Math","unsignedMultiplyHigh",P1,P2])
+
+	Func unsignedPowExact_1 P1
+		return java_do("scall",["java.lang.Math","unsignedPowExact",P1])
 
 	Func unsignedPowExact P1,P2
 		return java_do("scall",["java.lang.Math","unsignedPowExact",P1,P2])
@@ -5834,8 +6074,14 @@ Class Module from Object
 	Func init
 		return self
 
+	Func addExports_1 P1
+		return jFinish(java_do("call",[nHandle,"addExports",P1]))
+
 	Func addExports P1,P2
 		return jFinish(java_do("call",[nHandle,"addExports",P1,P2]))
+
+	Func addOpens_1 P1
+		return jFinish(java_do("call",[nHandle,"addOpens",P1]))
 
 	Func addOpens P1,P2
 		return jFinish(java_do("call",[nHandle,"addOpens",P1,P2]))
@@ -5942,6 +6188,9 @@ Class ModuleLayer from Object
 	Func configuration
 		return jFinish(java_do("call",[nHandle,"configuration"]))
 
+	Func defineModules_1 P1
+		return jFinish(java_do("scall",["java.lang.ModuleLayer","defineModules",P1]))
+
 	Func defineModules P1,P2
 		return jFinish(java_do("call",[nHandle,"defineModules",P1,P2]))
 
@@ -5951,6 +6200,9 @@ Class ModuleLayer from Object
 	Func defineModules_3 P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.ModuleLayer","defineModules",P1,P2,P3]))
 
+	Func defineModulesWithManyLoaders_1 P1
+		return jFinish(java_do("scall",["java.lang.ModuleLayer","defineModulesWithManyLoaders",P1]))
+
 	Func defineModulesWithManyLoaders P1,P2
 		return jFinish(java_do("call",[nHandle,"defineModulesWithManyLoaders",P1,P2]))
 
@@ -5959,6 +6211,9 @@ Class ModuleLayer from Object
 
 	Func defineModulesWithManyLoaders_3 P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.ModuleLayer","defineModulesWithManyLoaders",P1,P2,P3]))
+
+	Func defineModulesWithOneLoader_1 P1
+		return jFinish(java_do("scall",["java.lang.ModuleLayer","defineModulesWithOneLoader",P1]))
 
 	Func defineModulesWithOneLoader P1,P2
 		return jFinish(java_do("call",[nHandle,"defineModulesWithOneLoader",P1,P2]))
@@ -6005,11 +6260,20 @@ Class ModuleLayerController from Object
 	Func init
 		return self
 
+	Func addExports_1 P1
+		return jFinish(java_do("call",[nHandle,"addExports",P1]))
+
 	Func addExports P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"addExports",P1,P2,P3]))
 
+	Func addOpens_1 P1
+		return jFinish(java_do("call",[nHandle,"addOpens",P1]))
+
 	Func addOpens P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"addOpens",P1,P2,P3]))
+
+	Func addReads_1 P1
+		return jFinish(java_do("call",[nHandle,"addReads",P1]))
 
 	Func addReads P1,P2
 		return jFinish(java_do("call",[nHandle,"addReads",P1,P2]))
@@ -6520,10 +6784,10 @@ Class ProcessBuilderRedirect from Object
 	Func file
 		return jFinish(java_do("call",[nHandle,"file"]))
 
-	Func from_ P1
+	Func from P1
 		return jFinish(java_do("scall",["java.lang.ProcessBuilder$Redirect","from",P1]))
 
-	Func to_ P1
+	Func to P1
 		return jFinish(java_do("scall",["java.lang.ProcessBuilder$Redirect","to",P1]))
 
 	Func type
@@ -6565,9 +6829,6 @@ Class ProcessBuilderRedirectType from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.ProcessBuilder$Redirect$Type","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.lang.ProcessBuilder$Redirect$Type","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -6809,7 +7070,7 @@ Class Runtime from Object
 	Func exec_3 P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"exec",P1,P2,P3]))
 
-	Func exit_ P1
+	Func @exit P1
 		java_do("call",[nHandle,"exit",P1])
 		return self
 
@@ -6827,7 +7088,7 @@ Class Runtime from Object
 		java_do("call",[nHandle,"halt",P1])
 		return self
 
-	Func load_ P1
+	Func @load P1
 		java_do("call",[nHandle,"load",P1])
 		return self
 
@@ -6960,7 +7221,7 @@ Class ScopedValue from Object
 	Func init
 		return self
 
-	Func get_
+	Func @get
 		return jFinish(java_do("call",[nHandle,"get"]))
 
 	Func isBound
@@ -6974,6 +7235,9 @@ Class ScopedValue from Object
 
 	Func orElseThrow P1
 		return jFinish(java_do("call",[nHandle,"orElseThrow",P1]))
+
+	Func where_1 P1
+		return jFinish(java_do("scall",["java.lang.ScopedValue","where",P1]))
 
 	Func where P1,P2
 		return jFinish(java_do("scall",["java.lang.ScopedValue","where",P1,P2]))
@@ -6999,15 +7263,18 @@ Class ScopedValueCarrier from Object
 	Func init
 		return self
 
-	Func call_ P1
+	Func @call P1
 		return jFinish(java_do("call",[nHandle,"call",P1]))
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func run P1
 		java_do("call",[nHandle,"run",P1])
 		return self
+
+	Func where_1 P1
+		return jFinish(java_do("call",[nHandle,"where",P1]))
 
 	Func where P1,P2
 		return jFinish(java_do("call",[nHandle,"where",P1,P2]))
@@ -7033,7 +7300,7 @@ Class ScopedValueCallableOp from JavaObject
 	Func init
 		return self
 
-	Func call_
+	Func @call
 		return jFinish(java_do("call",[nHandle,"call"]))
 
 # java.lang.SecurityException (class)
@@ -7079,12 +7346,20 @@ Class SecurityManager from Object
 	Func init
 		return self
 
+	Func checkAccept_1 P1
+		java_do("call",[nHandle,"checkAccept",P1])
+		return self
+
 	Func checkAccept P1,P2
 		java_do("call",[nHandle,"checkAccept",P1,P2])
 		return self
 
 	Func checkAccess P1
 		java_do("call",[nHandle,"checkAccess",P1])
+		return self
+
+	Func checkConnect_1 P1
+		java_do("call",[nHandle,"checkConnect",P1])
 		return self
 
 	Func checkConnect P1,P2
@@ -7223,11 +7498,17 @@ Class Short from Number
 	Func init
 		return self
 
+	Func compare_1 P1
+		return java_do("scall",["java.lang.Short","compare",P1])
+
 	Func compare P1,P2
 		return java_do("scall",["java.lang.Short","compare",P1,P2])
 
 	Func compareTo P1
 		return java_do("call",[nHandle,"compareTo",P1])
+
+	Func compareUnsigned_1 P1
+		return java_do("scall",["java.lang.Short","compareUnsigned",P1])
 
 	Func compareUnsigned P1,P2
 		return java_do("scall",["java.lang.Short","compareUnsigned",P1,P2])
@@ -7316,11 +7597,17 @@ Class StableValue from JavaObject
 	Func equals P1
 		return java_do("call",[nHandle,"equals",P1])
 
-	Func function_ P1,P2
+	Func @function_1 P1
+		return jFinish(java_do("scall",["java.lang.StableValue","function",P1]))
+
+	Func @function P1,P2
 		return jFinish(java_do("scall",["java.lang.StableValue","function",P1,P2]))
 
 	Func hashCode
 		return java_do("call",[nHandle,"hashCode"])
+
+	Func intFunction_1 P1
+		return jFinish(java_do("scall",["java.lang.StableValue","intFunction",P1]))
 
 	Func intFunction P1,P2
 		return jFinish(java_do("scall",["java.lang.StableValue","intFunction",P1,P2]))
@@ -7328,8 +7615,14 @@ Class StableValue from JavaObject
 	Func isSet
 		return java_do("call",[nHandle,"isSet"])
 
+	Func list_1 P1
+		return jFinish(java_do("scall",["java.lang.StableValue","list",P1]))
+
 	Func list P1,P2
 		return jFinish(java_do("scall",["java.lang.StableValue","list",P1,P2]))
+
+	Func map_1 P1
+		return jFinish(java_do("scall",["java.lang.StableValue","map",P1]))
 
 	Func map P1,P2
 		return jFinish(java_do("scall",["java.lang.StableValue","map",P1,P2]))
@@ -7451,7 +7744,7 @@ Class StackWalker from Object
 	Func init
 		return self
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
@@ -7499,9 +7792,6 @@ Class StackWalkerOption from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.StackWalker$Option","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.lang.StackWalker$Option","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -7606,6 +7896,9 @@ Class StrictMath from Object
 	Func acos P1
 		return java_do("scall",["java.lang.StrictMath","acos",P1])
 
+	Func addExact_1 P1
+		return java_do("scall",["java.lang.StrictMath","addExact",P1])
+
 	Func addExact P1,P2
 		return java_do("scall",["java.lang.StrictMath","addExact",P1,P2])
 
@@ -7614,6 +7907,9 @@ Class StrictMath from Object
 
 	Func atan P1
 		return java_do("scall",["java.lang.StrictMath","atan",P1])
+
+	Func atan2_1 P1
+		return java_do("scall",["java.lang.StrictMath","atan2",P1])
 
 	Func atan2 P1,P2
 		return java_do("scall",["java.lang.StrictMath","atan2",P1,P2])
@@ -7624,17 +7920,32 @@ Class StrictMath from Object
 	Func ceil P1
 		return java_do("scall",["java.lang.StrictMath","ceil",P1])
 
+	Func ceilDiv_1 P1
+		return java_do("scall",["java.lang.StrictMath","ceilDiv",P1])
+
 	Func ceilDiv P1,P2
 		return java_do("scall",["java.lang.StrictMath","ceilDiv",P1,P2])
+
+	Func ceilDivExact_1 P1
+		return java_do("scall",["java.lang.StrictMath","ceilDivExact",P1])
 
 	Func ceilDivExact P1,P2
 		return java_do("scall",["java.lang.StrictMath","ceilDivExact",P1,P2])
 
+	Func ceilMod_1 P1
+		return java_do("scall",["java.lang.StrictMath","ceilMod",P1])
+
 	Func ceilMod P1,P2
 		return java_do("scall",["java.lang.StrictMath","ceilMod",P1,P2])
 
+	Func clamp_1 P1
+		return java_do("scall",["java.lang.StrictMath","clamp",P1])
+
 	Func clamp P1,P2,P3
 		return java_do("scall",["java.lang.StrictMath","clamp",P1,P2,P3])
+
+	Func copySign_1 P1
+		return java_do("scall",["java.lang.StrictMath","copySign",P1])
 
 	Func copySign P1,P2
 		return java_do("scall",["java.lang.StrictMath","copySign",P1,P2])
@@ -7648,6 +7959,9 @@ Class StrictMath from Object
 	Func decrementExact P1
 		return java_do("scall",["java.lang.StrictMath","decrementExact",P1])
 
+	Func divideExact_1 P1
+		return java_do("scall",["java.lang.StrictMath","divideExact",P1])
+
 	Func divideExact P1,P2
 		return java_do("scall",["java.lang.StrictMath","divideExact",P1,P2])
 
@@ -7660,14 +7974,26 @@ Class StrictMath from Object
 	Func floor P1
 		return java_do("scall",["java.lang.StrictMath","floor",P1])
 
+	Func floorDiv_1 P1
+		return java_do("scall",["java.lang.StrictMath","floorDiv",P1])
+
 	Func floorDiv P1,P2
 		return java_do("scall",["java.lang.StrictMath","floorDiv",P1,P2])
+
+	Func floorDivExact_1 P1
+		return java_do("scall",["java.lang.StrictMath","floorDivExact",P1])
 
 	Func floorDivExact P1,P2
 		return java_do("scall",["java.lang.StrictMath","floorDivExact",P1,P2])
 
+	Func floorMod_1 P1
+		return java_do("scall",["java.lang.StrictMath","floorMod",P1])
+
 	Func floorMod P1,P2
 		return java_do("scall",["java.lang.StrictMath","floorMod",P1,P2])
+
+	Func fma_1 P1
+		return java_do("scall",["java.lang.StrictMath","fma",P1])
 
 	Func fma P1,P2,P3
 		return java_do("scall",["java.lang.StrictMath","fma",P1,P2,P3])
@@ -7675,8 +8001,14 @@ Class StrictMath from Object
 	Func getExponent P1
 		return java_do("scall",["java.lang.StrictMath","getExponent",P1])
 
+	Func hypot_1 P1
+		return java_do("scall",["java.lang.StrictMath","hypot",P1])
+
 	Func hypot P1,P2
 		return java_do("scall",["java.lang.StrictMath","hypot",P1,P2])
+
+	Func IEEEremainder_1 P1
+		return java_do("scall",["java.lang.StrictMath","IEEEremainder",P1])
 
 	Func IEEEremainder P1,P2
 		return java_do("scall",["java.lang.StrictMath","IEEEremainder",P1,P2])
@@ -7693,23 +8025,41 @@ Class StrictMath from Object
 	Func log1p P1
 		return java_do("scall",["java.lang.StrictMath","log1p",P1])
 
+	Func max_1 P1
+		return java_do("scall",["java.lang.StrictMath","max",P1])
+
 	Func max P1,P2
 		return java_do("scall",["java.lang.StrictMath","max",P1,P2])
+
+	Func min_1 P1
+		return java_do("scall",["java.lang.StrictMath","min",P1])
 
 	Func min P1,P2
 		return java_do("scall",["java.lang.StrictMath","min",P1,P2])
 
+	Func multiplyExact_1 P1
+		return java_do("scall",["java.lang.StrictMath","multiplyExact",P1])
+
 	Func multiplyExact P1,P2
 		return java_do("scall",["java.lang.StrictMath","multiplyExact",P1,P2])
 
+	Func multiplyFull_1 P1
+		return java_do("scall",["java.lang.StrictMath","multiplyFull",P1])
+
 	Func multiplyFull P1,P2
 		return java_do("scall",["java.lang.StrictMath","multiplyFull",P1,P2])
+
+	Func multiplyHigh_1 P1
+		return java_do("scall",["java.lang.StrictMath","multiplyHigh",P1])
 
 	Func multiplyHigh P1,P2
 		return java_do("scall",["java.lang.StrictMath","multiplyHigh",P1,P2])
 
 	Func negateExact P1
 		return java_do("scall",["java.lang.StrictMath","negateExact",P1])
+
+	Func nextAfter_1 P1
+		return java_do("scall",["java.lang.StrictMath","nextAfter",P1])
 
 	Func nextAfter P1,P2
 		return java_do("scall",["java.lang.StrictMath","nextAfter",P1,P2])
@@ -7720,8 +8070,14 @@ Class StrictMath from Object
 	Func nextUp P1
 		return java_do("scall",["java.lang.StrictMath","nextUp",P1])
 
+	Func pow_1 P1
+		return java_do("scall",["java.lang.StrictMath","pow",P1])
+
 	Func pow P1,P2
 		return java_do("scall",["java.lang.StrictMath","pow",P1,P2])
+
+	Func powExact_1 P1
+		return java_do("scall",["java.lang.StrictMath","powExact",P1])
 
 	Func powExact P1,P2
 		return java_do("scall",["java.lang.StrictMath","powExact",P1,P2])
@@ -7734,6 +8090,9 @@ Class StrictMath from Object
 
 	Func round P1
 		return java_do("scall",["java.lang.StrictMath","round",P1])
+
+	Func scalb_1 P1
+		return java_do("scall",["java.lang.StrictMath","scalb",P1])
 
 	Func scalb P1,P2
 		return java_do("scall",["java.lang.StrictMath","scalb",P1,P2])
@@ -7749,6 +8108,9 @@ Class StrictMath from Object
 
 	Func sqrt P1
 		return java_do("scall",["java.lang.StrictMath","sqrt",P1])
+
+	Func subtractExact_1 P1
+		return java_do("scall",["java.lang.StrictMath","subtractExact",P1])
 
 	Func subtractExact P1,P2
 		return java_do("scall",["java.lang.StrictMath","subtractExact",P1,P2])
@@ -7771,11 +8133,20 @@ Class StrictMath from Object
 	Func ulp P1
 		return java_do("scall",["java.lang.StrictMath","ulp",P1])
 
+	Func unsignedMultiplyExact_1 P1
+		return java_do("scall",["java.lang.StrictMath","unsignedMultiplyExact",P1])
+
 	Func unsignedMultiplyExact P1,P2
 		return java_do("scall",["java.lang.StrictMath","unsignedMultiplyExact",P1,P2])
 
+	Func unsignedMultiplyHigh_1 P1
+		return java_do("scall",["java.lang.StrictMath","unsignedMultiplyHigh",P1])
+
 	Func unsignedMultiplyHigh P1,P2
 		return java_do("scall",["java.lang.StrictMath","unsignedMultiplyHigh",P1,P2])
+
+	Func unsignedPowExact_1 P1
+		return java_do("scall",["java.lang.StrictMath","unsignedPowExact",P1])
 
 	Func unsignedPowExact P1,P2
 		return java_do("scall",["java.lang.StrictMath","unsignedPowExact",P1,P2])
@@ -7824,6 +8195,9 @@ Class String from Object
 	Func codePointBefore P1
 		return java_do("call",[nHandle,"codePointBefore",P1])
 
+	Func codePointCount_1 P1
+		return java_do("call",[nHandle,"codePointCount",P1])
+
 	Func codePointCount P1,P2
 		return java_do("call",[nHandle,"codePointCount",P1,P2])
 
@@ -7863,6 +8237,9 @@ Class String from Object
 	Func equalsIgnoreCase P1
 		return java_do("call",[nHandle,"equalsIgnoreCase",P1])
 
+	Func format_1 P1
+		return jFinish(java_do("scall",["java.lang.String","format",P1]))
+
 	Func format P1,P2
 		return jFinish(java_do("scall",["java.lang.String","format",P1,P2]))
 
@@ -7886,6 +8263,10 @@ Class String from Object
 
 	Func getBytes_4 P1,P2,P3,P4
 		java_do("call",[nHandle,"getBytes",P1,P2,P3,P4])
+		return self
+
+	Func getChars_1 P1
+		java_do("call",[nHandle,"getChars",P1])
 		return self
 
 	Func getChars P1,P2,P3,P4
@@ -7916,6 +8297,9 @@ Class String from Object
 	Func isEmpty
 		return java_do("call",[nHandle,"isEmpty"])
 
+	Func join_1 P1
+		return jFinish(java_do("scall",["java.lang.String","join",P1]))
+
 	Func join P1,P2
 		return jFinish(java_do("scall",["java.lang.String","join",P1,P2]))
 
@@ -7937,8 +8321,14 @@ Class String from Object
 	Func matches P1
 		return java_do("call",[nHandle,"matches",P1])
 
+	Func offsetByCodePoints_1 P1
+		return java_do("call",[nHandle,"offsetByCodePoints",P1])
+
 	Func offsetByCodePoints P1,P2
 		return java_do("call",[nHandle,"offsetByCodePoints",P1,P2])
+
+	Func regionMatches_1 P1
+		return java_do("call",[nHandle,"regionMatches",P1])
 
 	Func regionMatches P1,P2,P3,P4
 		return java_do("call",[nHandle,"regionMatches",P1,P2,P3,P4])
@@ -7952,11 +8342,20 @@ Class String from Object
 	Func repeat P1
 		return jFinish(java_do("call",[nHandle,"repeat",P1]))
 
+	Func replace_1 P1
+		return jFinish(java_do("call",[nHandle,"replace",P1]))
+
 	Func replace P1,P2
 		return jFinish(java_do("call",[nHandle,"replace",P1,P2]))
 
+	Func replaceAll_1 P1
+		return jFinish(java_do("call",[nHandle,"replaceAll",P1]))
+
 	Func replaceAll P1,P2
 		return jFinish(java_do("call",[nHandle,"replaceAll",P1,P2]))
+
+	Func replaceFirst_1 P1
+		return jFinish(java_do("call",[nHandle,"replaceFirst",P1]))
 
 	Func replaceFirst P1,P2
 		return jFinish(java_do("call",[nHandle,"replaceFirst",P1,P2]))
@@ -7972,6 +8371,9 @@ Class String from Object
 
 	Func split_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"split",P1,P2]))
+
+	Func splitWithDelimiters_1 P1
+		return jFinish(java_do("call",[nHandle,"splitWithDelimiters",P1]))
 
 	Func splitWithDelimiters P1,P2
 		return jFinish(java_do("call",[nHandle,"splitWithDelimiters",P1,P2]))
@@ -7996,6 +8398,9 @@ Class String from Object
 
 	Func stripTrailing
 		return jFinish(java_do("call",[nHandle,"stripTrailing"]))
+
+	Func subSequence_1 P1
+		return jFinish(java_do("call",[nHandle,"subSequence",P1]))
 
 	Func subSequence P1,P2
 		return jFinish(java_do("call",[nHandle,"subSequence",P1,P2]))
@@ -8100,6 +8505,9 @@ Class StringBuffer from Object
 	Func codePointBefore P1
 		return java_do("call",[nHandle,"codePointBefore",P1])
 
+	Func codePointCount_1 P1
+		return java_do("call",[nHandle,"codePointCount",P1])
+
 	Func codePointCount P1,P2
 		return java_do("call",[nHandle,"codePointCount",P1,P2])
 
@@ -8109,6 +8517,9 @@ Class StringBuffer from Object
 	Func compareTo P1
 		return java_do("call",[nHandle,"compareTo",P1])
 
+	Func delete_1 P1
+		return jFinish(java_do("call",[nHandle,"delete",P1]))
+
 	Func delete P1,P2
 		return jFinish(java_do("call",[nHandle,"delete",P1,P2]))
 
@@ -8117,6 +8528,10 @@ Class StringBuffer from Object
 
 	Func ensureCapacity P1
 		java_do("call",[nHandle,"ensureCapacity",P1])
+		return self
+
+	Func getChars_1 P1
+		java_do("call",[nHandle,"getChars",P1])
 		return self
 
 	Func getChars P1,P2,P3,P4
@@ -8131,6 +8546,9 @@ Class StringBuffer from Object
 
 	Func indexOf_2 P1,P2
 		return java_do("call",[nHandle,"indexOf",P1,P2])
+
+	Func insert_1 P1
+		return jFinish(java_do("call",[nHandle,"insert",P1]))
 
 	Func insert P1,P2
 		return jFinish(java_do("call",[nHandle,"insert",P1,P2]))
@@ -8156,17 +8574,30 @@ Class StringBuffer from Object
 	Func length
 		return java_do("call",[nHandle,"length"])
 
+	Func offsetByCodePoints_1 P1
+		return java_do("call",[nHandle,"offsetByCodePoints",P1])
+
 	Func offsetByCodePoints P1,P2
 		return java_do("call",[nHandle,"offsetByCodePoints",P1,P2])
 
+	Func repeat_1 P1
+		return jFinish(java_do("call",[nHandle,"repeat",P1]))
+
 	Func repeat P1,P2
 		return jFinish(java_do("call",[nHandle,"repeat",P1,P2]))
+
+	Func replace_1 P1
+		return jFinish(java_do("call",[nHandle,"replace",P1]))
 
 	Func replace P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"replace",P1,P2,P3]))
 
 	Func reverse
 		return jFinish(java_do("call",[nHandle,"reverse"]))
+
+	Func setCharAt_1 P1
+		java_do("call",[nHandle,"setCharAt",P1])
+		return self
 
 	Func setCharAt P1,P2
 		java_do("call",[nHandle,"setCharAt",P1,P2])
@@ -8175,6 +8606,9 @@ Class StringBuffer from Object
 	Func setLength P1
 		java_do("call",[nHandle,"setLength",P1])
 		return self
+
+	Func subSequence_1 P1
+		return jFinish(java_do("call",[nHandle,"subSequence",P1]))
 
 	Func subSequence P1,P2
 		return jFinish(java_do("call",[nHandle,"subSequence",P1,P2]))
@@ -8241,6 +8675,9 @@ Class StringBuilder from Object
 	Func codePointBefore P1
 		return java_do("call",[nHandle,"codePointBefore",P1])
 
+	Func codePointCount_1 P1
+		return java_do("call",[nHandle,"codePointCount",P1])
+
 	Func codePointCount P1,P2
 		return java_do("call",[nHandle,"codePointCount",P1,P2])
 
@@ -8250,6 +8687,9 @@ Class StringBuilder from Object
 	Func compareTo P1
 		return java_do("call",[nHandle,"compareTo",P1])
 
+	Func delete_1 P1
+		return jFinish(java_do("call",[nHandle,"delete",P1]))
+
 	Func delete P1,P2
 		return jFinish(java_do("call",[nHandle,"delete",P1,P2]))
 
@@ -8258,6 +8698,10 @@ Class StringBuilder from Object
 
 	Func ensureCapacity P1
 		java_do("call",[nHandle,"ensureCapacity",P1])
+		return self
+
+	Func getChars_1 P1
+		java_do("call",[nHandle,"getChars",P1])
 		return self
 
 	Func getChars P1,P2,P3,P4
@@ -8272,6 +8716,9 @@ Class StringBuilder from Object
 
 	Func indexOf_2 P1,P2
 		return java_do("call",[nHandle,"indexOf",P1,P2])
+
+	Func insert_1 P1
+		return jFinish(java_do("call",[nHandle,"insert",P1]))
 
 	Func insert P1,P2
 		return jFinish(java_do("call",[nHandle,"insert",P1,P2]))
@@ -8297,17 +8744,30 @@ Class StringBuilder from Object
 	Func length
 		return java_do("call",[nHandle,"length"])
 
+	Func offsetByCodePoints_1 P1
+		return java_do("call",[nHandle,"offsetByCodePoints",P1])
+
 	Func offsetByCodePoints P1,P2
 		return java_do("call",[nHandle,"offsetByCodePoints",P1,P2])
 
+	Func repeat_1 P1
+		return jFinish(java_do("call",[nHandle,"repeat",P1]))
+
 	Func repeat P1,P2
 		return jFinish(java_do("call",[nHandle,"repeat",P1,P2]))
+
+	Func replace_1 P1
+		return jFinish(java_do("call",[nHandle,"replace",P1]))
 
 	Func replace P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"replace",P1,P2,P3]))
 
 	Func reverse
 		return jFinish(java_do("call",[nHandle,"reverse"]))
+
+	Func setCharAt_1 P1
+		java_do("call",[nHandle,"setCharAt",P1])
+		return self
 
 	Func setCharAt P1,P2
 		java_do("call",[nHandle,"setCharAt",P1,P2])
@@ -8316,6 +8776,9 @@ Class StringBuilder from Object
 	Func setLength P1
 		java_do("call",[nHandle,"setLength",P1])
 		return self
+
+	Func subSequence_1 P1
+		return jFinish(java_do("call",[nHandle,"subSequence",P1]))
 
 	Func subSequence P1,P2
 		return jFinish(java_do("call",[nHandle,"subSequence",P1,P2]))
@@ -8359,7 +8822,7 @@ Class StringIndexOutOfBoundsException from IndexOutOfBoundsException
 Class System from Object
 
 	cJavaClass = "java.lang.System"
-	in_
+	in
 	out
 	err
 
@@ -8379,6 +8842,10 @@ Class System from Object
 	Func init
 		return self
 
+	Func arraycopy_1 P1
+		java_do("scall",["java.lang.System","arraycopy",P1])
+		return 1
+
 	Func arraycopy P1,P2,P3,P4,P5
 		java_do("scall",["java.lang.System","arraycopy",P1,P2,P3,P4,P5])
 		return 1
@@ -8392,7 +8859,7 @@ Class System from Object
 	Func currentTimeMillis
 		return java_do("scall",["java.lang.System","currentTimeMillis"])
 
-	Func exit_ P1
+	Func @exit P1
 		java_do("scall",["java.lang.System","exit",P1])
 		return 1
 
@@ -8442,7 +8909,7 @@ Class System from Object
 	Func lineSeparator
 		return jFinish(java_do("scall",["java.lang.System","lineSeparator"]))
 
-	Func load_ P1
+	Func @load P1
 		java_do("scall",["java.lang.System","load",P1])
 		return 1
 
@@ -8476,6 +8943,9 @@ Class System from Object
 		java_do("scall",["java.lang.System","setProperties",P1])
 		return 1
 
+	Func setProperty_1 P1
+		return jFinish(java_do("scall",["java.lang.System","setProperty",P1]))
+
 	Func setProperty P1,P2
 		return jFinish(java_do("scall",["java.lang.System","setProperty",P1,P2]))
 
@@ -8483,7 +8953,7 @@ Class System from Object
 		java_do("scall",["java.lang.System","setSecurityManager",P1])
 		return 1
 
-	Func Getin_
+	Func Getin
 		return jFinish(java_do("sget",["java.lang.System","in"]))
 
 	Func Getout
@@ -8519,6 +8989,10 @@ Class SystemLogger from JavaObject
 	Func isLoggable P1
 		return java_do("call",[nHandle,"isLoggable",P1])
 
+	Func log_1 P1
+		java_do("call",[nHandle,"log",P1])
+		return self
+
 	Func log P1,P2
 		java_do("call",[nHandle,"log",P1,P2])
 		return self
@@ -8545,7 +9019,7 @@ Class SystemLoggerLevel from Enum
 	INFO
 	WARNING
 	ERROR
-	OFF_
+	OFF
 
 	if classname(self) = "systemloggerlevel"
 		if nJavaWrapHandle != 0
@@ -8572,9 +9046,6 @@ Class SystemLoggerLevel from Enum
 	Func valueOf P1
 		return jFinish(java_do("scall",["java.lang.System$Logger$Level","valueOf",P1]))
 
-	Func valueOf_1 P1
-		return jFinish(java_do("scall",["java.lang.System$Logger$Level","valueOf",P1]))
-
 	Func valueOf_2 P1,P2
 		return jFinish(java_do("scall",["java.lang.System$Logger$Level","valueOf",P1,P2]))
 
@@ -8599,7 +9070,7 @@ Class SystemLoggerLevel from Enum
 	Func GetERROR
 		return jFinish(java_do("sget",["java.lang.System$Logger$Level","ERROR"]))
 
-	Func GetOFF_
+	Func GetOFF
 		return jFinish(java_do("sget",["java.lang.System$Logger$Level","OFF"]))
 
 # java.lang.System$LoggerFinder (abstract)
@@ -8623,8 +9094,14 @@ Class SystemLoggerFinder from Object
 	Func init
 		return self
 
+	Func getLocalizedLogger_1 P1
+		return jFinish(java_do("call",[nHandle,"getLocalizedLogger",P1]))
+
 	Func getLocalizedLogger P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getLocalizedLogger",P1,P2,P3]))
+
+	Func getLogger_1 P1
+		return jFinish(java_do("call",[nHandle,"getLogger",P1]))
 
 	Func getLogger P1,P2
 		return jFinish(java_do("call",[nHandle,"getLogger",P1,P2]))
@@ -8839,6 +9316,10 @@ Class ThreadUncaughtExceptionHandler from JavaObject
 	Func init
 		return self
 
+	Func uncaughtException_1 P1
+		java_do("call",[nHandle,"uncaughtException",P1])
+		return self
+
 	Func uncaughtException P1,P2
 		java_do("call",[nHandle,"uncaughtException",P1,P2])
 		return self
@@ -8847,7 +9328,7 @@ Class ThreadUncaughtExceptionHandler from JavaObject
 Class ThreadState from Enum
 
 	cJavaClass = "java.lang.Thread$State"
-	NEW_
+	@NEW
 	RUNNABLE
 	BLOCKED
 	WAITING
@@ -8873,16 +9354,13 @@ Class ThreadState from Enum
 	Func valueOf P1
 		return jFinish(java_do("scall",["java.lang.Thread$State","valueOf",P1]))
 
-	Func valueOf_1 P1
-		return jFinish(java_do("scall",["java.lang.Thread$State","valueOf",P1]))
-
 	Func valueOf_2 P1,P2
 		return jFinish(java_do("scall",["java.lang.Thread$State","valueOf",P1,P2]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.Thread$State","values"]))
 
-	Func GetNEW_
+	Func Get@NEW
 		return jFinish(java_do("sget",["java.lang.Thread$State","NEW"]))
 
 	Func GetRUNNABLE
@@ -9151,6 +9629,10 @@ Class ThreadGroup from Object
 
 	Func setMaxPriority P1
 		java_do("call",[nHandle,"setMaxPriority",P1])
+		return self
+
+	Func uncaughtException_1 P1
+		java_do("call",[nHandle,"uncaughtException",P1])
 		return self
 
 	Func uncaughtException P1,P2

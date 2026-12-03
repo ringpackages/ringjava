@@ -95,6 +95,9 @@ Class TypeArrayType from JavaObject
 	Func init
 		return self
 
+	Func accept_1 P1
+		return jFinish(java_do("call",[nHandle,"accept",P1]))
+
 	Func accept P1,P2
 		return jFinish(java_do("call",[nHandle,"accept",P1,P2]))
 
@@ -142,6 +145,9 @@ Class DeclaredType from JavaObject
 
 	Func init
 		return self
+
+	Func accept_1 P1
+		return jFinish(java_do("call",[nHandle,"accept",P1]))
 
 	Func accept P1,P2
 		return jFinish(java_do("call",[nHandle,"accept",P1,P2]))
@@ -197,6 +203,9 @@ Class ErrorType from JavaObject
 	Func init
 		return self
 
+	Func accept_1 P1
+		return jFinish(java_do("call",[nHandle,"accept",P1]))
+
 	Func accept P1,P2
 		return jFinish(java_do("call",[nHandle,"accept",P1,P2]))
 
@@ -250,6 +259,9 @@ Class ExecutableType from JavaObject
 
 	Func init
 		return self
+
+	Func accept_1 P1
+		return jFinish(java_do("call",[nHandle,"accept",P1]))
 
 	Func accept P1,P2
 		return jFinish(java_do("call",[nHandle,"accept",P1,P2]))
@@ -310,6 +322,9 @@ Class IntersectionType from JavaObject
 
 	Func init
 		return self
+
+	Func accept_1 P1
+		return jFinish(java_do("call",[nHandle,"accept",P1]))
 
 	Func accept P1,P2
 		return jFinish(java_do("call",[nHandle,"accept",P1,P2]))
@@ -409,6 +424,9 @@ Class NoType from JavaObject
 	Func init
 		return self
 
+	Func accept_1 P1
+		return jFinish(java_do("call",[nHandle,"accept",P1]))
+
 	Func accept P1,P2
 		return jFinish(java_do("call",[nHandle,"accept",P1,P2]))
 
@@ -453,6 +471,9 @@ Class NullType from JavaObject
 
 	Func init
 		return self
+
+	Func accept_1 P1
+		return jFinish(java_do("call",[nHandle,"accept",P1]))
 
 	Func accept P1,P2
 		return jFinish(java_do("call",[nHandle,"accept",P1,P2]))
@@ -499,6 +520,9 @@ Class PrimitiveType from JavaObject
 	Func init
 		return self
 
+	Func accept_1 P1
+		return jFinish(java_do("call",[nHandle,"accept",P1]))
+
 	Func accept P1,P2
 		return jFinish(java_do("call",[nHandle,"accept",P1,P2]))
 
@@ -544,6 +568,9 @@ Class ReferenceType from JavaObject
 	Func init
 		return self
 
+	Func accept_1 P1
+		return jFinish(java_do("call",[nHandle,"accept",P1]))
+
 	Func accept P1,P2
 		return jFinish(java_do("call",[nHandle,"accept",P1,P2]))
 
@@ -588,9 +615,9 @@ Class TypeTypeKind from Enum
 	ERROR
 	TYPEVAR
 	WILDCARD
-	PACKAGE_
+	@PACKAGE
 	EXECUTABLE
-	OTHER_
+	OTHER
 	UNION
 	INTERSECTION
 	MODULE
@@ -615,9 +642,6 @@ Class TypeTypeKind from Enum
 		return java_do("call",[nHandle,"isPrimitive"])
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["javax.lang.model.type.TypeKind","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["javax.lang.model.type.TypeKind","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -674,13 +698,13 @@ Class TypeTypeKind from Enum
 	Func GetWILDCARD
 		return jFinish(java_do("sget",["javax.lang.model.type.TypeKind","WILDCARD"]))
 
-	Func GetPACKAGE_
+	Func Get@PACKAGE
 		return jFinish(java_do("sget",["javax.lang.model.type.TypeKind","PACKAGE"]))
 
 	Func GetEXECUTABLE
 		return jFinish(java_do("sget",["javax.lang.model.type.TypeKind","EXECUTABLE"]))
 
-	Func GetOTHER_
+	Func GetOTHER
 		return jFinish(java_do("sget",["javax.lang.model.type.TypeKind","OTHER"]))
 
 	Func GetUNION
@@ -712,6 +736,9 @@ Class TypeMirror from JavaObject
 
 	Func init
 		return self
+
+	Func accept_1 P1
+		return jFinish(java_do("call",[nHandle,"accept",P1]))
 
 	Func accept P1,P2
 		return jFinish(java_do("call",[nHandle,"accept",P1,P2]))
@@ -757,6 +784,9 @@ Class TypeTypeVariable from JavaObject
 
 	Func init
 		return self
+
+	Func accept_1 P1
+		return jFinish(java_do("call",[nHandle,"accept",P1]))
 
 	Func accept P1,P2
 		return jFinish(java_do("call",[nHandle,"accept",P1,P2]))
@@ -821,38 +851,74 @@ Class TypeVisitor from JavaObject
 	Func visit_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"visit",P1,P2]))
 
+	Func visitArray_1 P1
+		return jFinish(java_do("call",[nHandle,"visitArray",P1]))
+
 	Func visitArray P1,P2
 		return jFinish(java_do("call",[nHandle,"visitArray",P1,P2]))
+
+	Func visitDeclared_1 P1
+		return jFinish(java_do("call",[nHandle,"visitDeclared",P1]))
 
 	Func visitDeclared P1,P2
 		return jFinish(java_do("call",[nHandle,"visitDeclared",P1,P2]))
 
+	Func visitError_1 P1
+		return jFinish(java_do("call",[nHandle,"visitError",P1]))
+
 	Func visitError P1,P2
 		return jFinish(java_do("call",[nHandle,"visitError",P1,P2]))
+
+	Func visitExecutable_1 P1
+		return jFinish(java_do("call",[nHandle,"visitExecutable",P1]))
 
 	Func visitExecutable P1,P2
 		return jFinish(java_do("call",[nHandle,"visitExecutable",P1,P2]))
 
+	Func visitIntersection_1 P1
+		return jFinish(java_do("call",[nHandle,"visitIntersection",P1]))
+
 	Func visitIntersection P1,P2
 		return jFinish(java_do("call",[nHandle,"visitIntersection",P1,P2]))
+
+	Func visitNoType_1 P1
+		return jFinish(java_do("call",[nHandle,"visitNoType",P1]))
 
 	Func visitNoType P1,P2
 		return jFinish(java_do("call",[nHandle,"visitNoType",P1,P2]))
 
+	Func visitNull_1 P1
+		return jFinish(java_do("call",[nHandle,"visitNull",P1]))
+
 	Func visitNull P1,P2
 		return jFinish(java_do("call",[nHandle,"visitNull",P1,P2]))
+
+	Func visitPrimitive_1 P1
+		return jFinish(java_do("call",[nHandle,"visitPrimitive",P1]))
 
 	Func visitPrimitive P1,P2
 		return jFinish(java_do("call",[nHandle,"visitPrimitive",P1,P2]))
 
+	Func visitTypeVariable_1 P1
+		return jFinish(java_do("call",[nHandle,"visitTypeVariable",P1]))
+
 	Func visitTypeVariable P1,P2
 		return jFinish(java_do("call",[nHandle,"visitTypeVariable",P1,P2]))
+
+	Func visitUnion_1 P1
+		return jFinish(java_do("call",[nHandle,"visitUnion",P1]))
 
 	Func visitUnion P1,P2
 		return jFinish(java_do("call",[nHandle,"visitUnion",P1,P2]))
 
+	Func visitUnknown_1 P1
+		return jFinish(java_do("call",[nHandle,"visitUnknown",P1]))
+
 	Func visitUnknown P1,P2
 		return jFinish(java_do("call",[nHandle,"visitUnknown",P1,P2]))
+
+	Func visitWildcard_1 P1
+		return jFinish(java_do("call",[nHandle,"visitWildcard",P1]))
 
 	Func visitWildcard P1,P2
 		return jFinish(java_do("call",[nHandle,"visitWildcard",P1,P2]))
@@ -877,6 +943,9 @@ Class UnionType from JavaObject
 
 	Func init
 		return self
+
+	Func accept_1 P1
+		return jFinish(java_do("call",[nHandle,"accept",P1]))
 
 	Func accept P1,P2
 		return jFinish(java_do("call",[nHandle,"accept",P1,P2]))
@@ -953,6 +1022,9 @@ Class TypeWildcardType from JavaObject
 
 	Func init
 		return self
+
+	Func accept_1 P1
+		return jFinish(java_do("call",[nHandle,"accept",P1]))
 
 	Func accept P1,P2
 		return jFinish(java_do("call",[nHandle,"accept",P1,P2]))

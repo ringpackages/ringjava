@@ -143,7 +143,7 @@ Class ConfirmationCallback from Object
 	YES
 	NO
 	CANCEL
-	OK_
+	OK
 	INFORMATION
 	WARNING
 	ERROR
@@ -208,7 +208,7 @@ Class ConfirmationCallback from Object
 	Func GetCANCEL
 		return java_do("sget",["javax.security.auth.callback.ConfirmationCallback","CANCEL"])
 
-	Func GetOK_
+	Func GetOK
 		return java_do("sget",["javax.security.auth.callback.ConfirmationCallback","OK"])
 
 	Func GetINFORMATION

@@ -35,7 +35,7 @@ Class SoundClip from Object
 	Func isPlaying
 		return java_do("call",[nHandle,"isPlaying"])
 
-	Func loop_
+	Func @loop
 		java_do("call",[nHandle,"loop"])
 		return self
 

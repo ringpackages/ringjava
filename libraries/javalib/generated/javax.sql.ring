@@ -208,6 +208,9 @@ Class ConnectionPoolDataSource from JavaObject
 	Func getParentLogger
 		return jFinish(java_do("call",[nHandle,"getParentLogger"]))
 
+	Func getPooledConnection_1 P1
+		return jFinish(java_do("call",[nHandle,"getPooledConnection",P1]))
+
 	Func getPooledConnection
 		return jFinish(java_do("call",[nHandle,"getPooledConnection"]))
 
@@ -251,6 +254,9 @@ Class DataSource from JavaObject
 
 	Func createShardingKeyBuilder
 		return jFinish(java_do("call",[nHandle,"createShardingKeyBuilder"]))
+
+	Func getConnection_1 P1
+		return jFinish(java_do("call",[nHandle,"getConnection",P1]))
 
 	Func getConnection
 		return jFinish(java_do("call",[nHandle,"getConnection"]))
@@ -656,7 +662,7 @@ Class RowSet from JavaObject
 		java_do("call",[nHandle,"moveToInsertRow"])
 		return self
 
-	Func next_
+	Func @next
 		return java_do("call",[nHandle,"next"])
 
 	Func previous
@@ -682,8 +688,16 @@ Class RowSet from JavaObject
 	Func rowUpdated
 		return java_do("call",[nHandle,"rowUpdated"])
 
+	Func setArray_1 P1
+		java_do("call",[nHandle,"setArray",P1])
+		return self
+
 	Func setArray P1,P2
 		java_do("call",[nHandle,"setArray",P1,P2])
+		return self
+
+	Func setAsciiStream_1 P1
+		java_do("call",[nHandle,"setAsciiStream",P1])
 		return self
 
 	Func setAsciiStream P1,P2
@@ -698,8 +712,16 @@ Class RowSet from JavaObject
 		java_do("call",[nHandle,"setAsciiStream",P1,P2,P3])
 		return self
 
+	Func setBigDecimal_1 P1
+		java_do("call",[nHandle,"setBigDecimal",P1])
+		return self
+
 	Func setBigDecimal P1,P2
 		java_do("call",[nHandle,"setBigDecimal",P1,P2])
+		return self
+
+	Func setBinaryStream_1 P1
+		java_do("call",[nHandle,"setBinaryStream",P1])
 		return self
 
 	Func setBinaryStream P1,P2
@@ -714,6 +736,10 @@ Class RowSet from JavaObject
 		java_do("call",[nHandle,"setBinaryStream",P1,P2,P3])
 		return self
 
+	Func setBlob_1 P1
+		java_do("call",[nHandle,"setBlob",P1])
+		return self
+
 	Func setBlob P1,P2
 		java_do("call",[nHandle,"setBlob",P1,P2])
 		return self
@@ -726,16 +752,32 @@ Class RowSet from JavaObject
 		java_do("call",[nHandle,"setBlob",P1,P2,P3])
 		return self
 
+	Func setBoolean_1 P1
+		java_do("call",[nHandle,"setBoolean",P1])
+		return self
+
 	Func setBoolean P1,P2
 		java_do("call",[nHandle,"setBoolean",P1,P2])
+		return self
+
+	Func setByte_1 P1
+		java_do("call",[nHandle,"setByte",P1])
 		return self
 
 	Func setByte P1,P2
 		java_do("call",[nHandle,"setByte",P1,P2])
 		return self
 
+	Func setBytes_1 P1
+		java_do("call",[nHandle,"setBytes",P1])
+		return self
+
 	Func setBytes P1,P2
 		java_do("call",[nHandle,"setBytes",P1,P2])
+		return self
+
+	Func setCharacterStream_1 P1
+		java_do("call",[nHandle,"setCharacterStream",P1])
 		return self
 
 	Func setCharacterStream P1,P2
@@ -748,6 +790,10 @@ Class RowSet from JavaObject
 
 	Func setCharacterStream_3 P1,P2,P3
 		java_do("call",[nHandle,"setCharacterStream",P1,P2,P3])
+		return self
+
+	Func setClob_1 P1
+		java_do("call",[nHandle,"setClob",P1])
 		return self
 
 	Func setClob P1,P2
@@ -774,6 +820,10 @@ Class RowSet from JavaObject
 		java_do("call",[nHandle,"setDataSourceName",P1])
 		return self
 
+	Func setDate_1 P1
+		java_do("call",[nHandle,"setDate",P1])
+		return self
+
 	Func setDate P1,P2
 		java_do("call",[nHandle,"setDate",P1,P2])
 		return self
@@ -784,6 +834,10 @@ Class RowSet from JavaObject
 
 	Func setDate_3 P1,P2,P3
 		java_do("call",[nHandle,"setDate",P1,P2,P3])
+		return self
+
+	Func setDouble_1 P1
+		java_do("call",[nHandle,"setDouble",P1])
 		return self
 
 	Func setDouble P1,P2
@@ -802,12 +856,24 @@ Class RowSet from JavaObject
 		java_do("call",[nHandle,"setFetchSize",P1])
 		return self
 
+	Func setFloat_1 P1
+		java_do("call",[nHandle,"setFloat",P1])
+		return self
+
 	Func setFloat P1,P2
 		java_do("call",[nHandle,"setFloat",P1,P2])
 		return self
 
+	Func setInt_1 P1
+		java_do("call",[nHandle,"setInt",P1])
+		return self
+
 	Func setInt P1,P2
 		java_do("call",[nHandle,"setInt",P1,P2])
+		return self
+
+	Func setLong_1 P1
+		java_do("call",[nHandle,"setLong",P1])
 		return self
 
 	Func setLong P1,P2
@@ -822,6 +888,10 @@ Class RowSet from JavaObject
 		java_do("call",[nHandle,"setMaxRows",P1])
 		return self
 
+	Func setNCharacterStream_1 P1
+		java_do("call",[nHandle,"setNCharacterStream",P1])
+		return self
+
 	Func setNCharacterStream P1,P2
 		java_do("call",[nHandle,"setNCharacterStream",P1,P2])
 		return self
@@ -832,6 +902,10 @@ Class RowSet from JavaObject
 
 	Func setNCharacterStream_3 P1,P2,P3
 		java_do("call",[nHandle,"setNCharacterStream",P1,P2,P3])
+		return self
+
+	Func setNClob_1 P1
+		java_do("call",[nHandle,"setNClob",P1])
 		return self
 
 	Func setNClob P1,P2
@@ -846,8 +920,16 @@ Class RowSet from JavaObject
 		java_do("call",[nHandle,"setNClob",P1,P2,P3])
 		return self
 
+	Func setNString_1 P1
+		java_do("call",[nHandle,"setNString",P1])
+		return self
+
 	Func setNString P1,P2
 		java_do("call",[nHandle,"setNString",P1,P2])
+		return self
+
+	Func setNull_1 P1
+		java_do("call",[nHandle,"setNull",P1])
 		return self
 
 	Func setNull P1,P2
@@ -860,6 +942,10 @@ Class RowSet from JavaObject
 
 	Func setNull_3 P1,P2,P3
 		java_do("call",[nHandle,"setNull",P1,P2,P3])
+		return self
+
+	Func setObject_1 P1
+		java_do("call",[nHandle,"setObject",P1])
 		return self
 
 	Func setObject P1,P2
@@ -890,24 +976,48 @@ Class RowSet from JavaObject
 		java_do("call",[nHandle,"setReadOnly",P1])
 		return self
 
+	Func setRef_1 P1
+		java_do("call",[nHandle,"setRef",P1])
+		return self
+
 	Func setRef P1,P2
 		java_do("call",[nHandle,"setRef",P1,P2])
+		return self
+
+	Func setRowId_1 P1
+		java_do("call",[nHandle,"setRowId",P1])
 		return self
 
 	Func setRowId P1,P2
 		java_do("call",[nHandle,"setRowId",P1,P2])
 		return self
 
+	Func setShort_1 P1
+		java_do("call",[nHandle,"setShort",P1])
+		return self
+
 	Func setShort P1,P2
 		java_do("call",[nHandle,"setShort",P1,P2])
+		return self
+
+	Func setSQLXML_1 P1
+		java_do("call",[nHandle,"setSQLXML",P1])
 		return self
 
 	Func setSQLXML P1,P2
 		java_do("call",[nHandle,"setSQLXML",P1,P2])
 		return self
 
+	Func setString_1 P1
+		java_do("call",[nHandle,"setString",P1])
+		return self
+
 	Func setString P1,P2
 		java_do("call",[nHandle,"setString",P1,P2])
+		return self
+
+	Func setTime_1 P1
+		java_do("call",[nHandle,"setTime",P1])
 		return self
 
 	Func setTime P1,P2
@@ -920,6 +1030,10 @@ Class RowSet from JavaObject
 
 	Func setTime_3 P1,P2,P3
 		java_do("call",[nHandle,"setTime",P1,P2,P3])
+		return self
+
+	Func setTimestamp_1 P1
+		java_do("call",[nHandle,"setTimestamp",P1])
 		return self
 
 	Func setTimestamp P1,P2
@@ -965,8 +1079,16 @@ Class RowSet from JavaObject
 	Func unwrap P1
 		return jFinish(java_do("call",[nHandle,"unwrap",P1]))
 
+	Func updateArray_1 P1
+		java_do("call",[nHandle,"updateArray",P1])
+		return self
+
 	Func updateArray P1,P2
 		java_do("call",[nHandle,"updateArray",P1,P2])
+		return self
+
+	Func updateAsciiStream_1 P1
+		java_do("call",[nHandle,"updateAsciiStream",P1])
 		return self
 
 	Func updateAsciiStream P1,P2
@@ -981,8 +1103,16 @@ Class RowSet from JavaObject
 		java_do("call",[nHandle,"updateAsciiStream",P1,P2,P3])
 		return self
 
+	Func updateBigDecimal_1 P1
+		java_do("call",[nHandle,"updateBigDecimal",P1])
+		return self
+
 	Func updateBigDecimal P1,P2
 		java_do("call",[nHandle,"updateBigDecimal",P1,P2])
+		return self
+
+	Func updateBinaryStream_1 P1
+		java_do("call",[nHandle,"updateBinaryStream",P1])
 		return self
 
 	Func updateBinaryStream P1,P2
@@ -997,6 +1127,10 @@ Class RowSet from JavaObject
 		java_do("call",[nHandle,"updateBinaryStream",P1,P2,P3])
 		return self
 
+	Func updateBlob_1 P1
+		java_do("call",[nHandle,"updateBlob",P1])
+		return self
+
 	Func updateBlob P1,P2
 		java_do("call",[nHandle,"updateBlob",P1,P2])
 		return self
@@ -1009,16 +1143,32 @@ Class RowSet from JavaObject
 		java_do("call",[nHandle,"updateBlob",P1,P2,P3])
 		return self
 
+	Func updateBoolean_1 P1
+		java_do("call",[nHandle,"updateBoolean",P1])
+		return self
+
 	Func updateBoolean P1,P2
 		java_do("call",[nHandle,"updateBoolean",P1,P2])
+		return self
+
+	Func updateByte_1 P1
+		java_do("call",[nHandle,"updateByte",P1])
 		return self
 
 	Func updateByte P1,P2
 		java_do("call",[nHandle,"updateByte",P1,P2])
 		return self
 
+	Func updateBytes_1 P1
+		java_do("call",[nHandle,"updateBytes",P1])
+		return self
+
 	Func updateBytes P1,P2
 		java_do("call",[nHandle,"updateBytes",P1,P2])
+		return self
+
+	Func updateCharacterStream_1 P1
+		java_do("call",[nHandle,"updateCharacterStream",P1])
 		return self
 
 	Func updateCharacterStream P1,P2
@@ -1033,6 +1183,10 @@ Class RowSet from JavaObject
 		java_do("call",[nHandle,"updateCharacterStream",P1,P2,P3])
 		return self
 
+	Func updateClob_1 P1
+		java_do("call",[nHandle,"updateClob",P1])
+		return self
+
 	Func updateClob P1,P2
 		java_do("call",[nHandle,"updateClob",P1,P2])
 		return self
@@ -1045,24 +1199,48 @@ Class RowSet from JavaObject
 		java_do("call",[nHandle,"updateClob",P1,P2,P3])
 		return self
 
+	Func updateDate_1 P1
+		java_do("call",[nHandle,"updateDate",P1])
+		return self
+
 	Func updateDate P1,P2
 		java_do("call",[nHandle,"updateDate",P1,P2])
+		return self
+
+	Func updateDouble_1 P1
+		java_do("call",[nHandle,"updateDouble",P1])
 		return self
 
 	Func updateDouble P1,P2
 		java_do("call",[nHandle,"updateDouble",P1,P2])
 		return self
 
+	Func updateFloat_1 P1
+		java_do("call",[nHandle,"updateFloat",P1])
+		return self
+
 	Func updateFloat P1,P2
 		java_do("call",[nHandle,"updateFloat",P1,P2])
+		return self
+
+	Func updateInt_1 P1
+		java_do("call",[nHandle,"updateInt",P1])
 		return self
 
 	Func updateInt P1,P2
 		java_do("call",[nHandle,"updateInt",P1,P2])
 		return self
 
+	Func updateLong_1 P1
+		java_do("call",[nHandle,"updateLong",P1])
+		return self
+
 	Func updateLong P1,P2
 		java_do("call",[nHandle,"updateLong",P1,P2])
+		return self
+
+	Func updateNCharacterStream_1 P1
+		java_do("call",[nHandle,"updateNCharacterStream",P1])
 		return self
 
 	Func updateNCharacterStream P1,P2
@@ -1077,6 +1255,10 @@ Class RowSet from JavaObject
 		java_do("call",[nHandle,"updateNCharacterStream",P1,P2,P3])
 		return self
 
+	Func updateNClob_1 P1
+		java_do("call",[nHandle,"updateNClob",P1])
+		return self
+
 	Func updateNClob P1,P2
 		java_do("call",[nHandle,"updateNClob",P1,P2])
 		return self
@@ -1089,12 +1271,20 @@ Class RowSet from JavaObject
 		java_do("call",[nHandle,"updateNClob",P1,P2,P3])
 		return self
 
+	Func updateNString_1 P1
+		java_do("call",[nHandle,"updateNString",P1])
+		return self
+
 	Func updateNString P1,P2
 		java_do("call",[nHandle,"updateNString",P1,P2])
 		return self
 
 	Func updateNull P1
 		java_do("call",[nHandle,"updateNull",P1])
+		return self
+
+	Func updateObject_1 P1
+		java_do("call",[nHandle,"updateObject",P1])
 		return self
 
 	Func updateObject P1,P2
@@ -1113,6 +1303,10 @@ Class RowSet from JavaObject
 		java_do("call",[nHandle,"updateObject",P1,P2,P3,P4])
 		return self
 
+	Func updateRef_1 P1
+		java_do("call",[nHandle,"updateRef",P1])
+		return self
+
 	Func updateRef P1,P2
 		java_do("call",[nHandle,"updateRef",P1,P2])
 		return self
@@ -1121,24 +1315,48 @@ Class RowSet from JavaObject
 		java_do("call",[nHandle,"updateRow"])
 		return self
 
+	Func updateRowId_1 P1
+		java_do("call",[nHandle,"updateRowId",P1])
+		return self
+
 	Func updateRowId P1,P2
 		java_do("call",[nHandle,"updateRowId",P1,P2])
+		return self
+
+	Func updateShort_1 P1
+		java_do("call",[nHandle,"updateShort",P1])
 		return self
 
 	Func updateShort P1,P2
 		java_do("call",[nHandle,"updateShort",P1,P2])
 		return self
 
+	Func updateSQLXML_1 P1
+		java_do("call",[nHandle,"updateSQLXML",P1])
+		return self
+
 	Func updateSQLXML P1,P2
 		java_do("call",[nHandle,"updateSQLXML",P1,P2])
+		return self
+
+	Func updateString_1 P1
+		java_do("call",[nHandle,"updateString",P1])
 		return self
 
 	Func updateString P1,P2
 		java_do("call",[nHandle,"updateString",P1,P2])
 		return self
 
+	Func updateTime_1 P1
+		java_do("call",[nHandle,"updateTime",P1])
+		return self
+
 	Func updateTime P1,P2
 		java_do("call",[nHandle,"updateTime",P1,P2])
+		return self
+
+	Func updateTimestamp_1 P1
+		java_do("call",[nHandle,"updateTimestamp",P1])
 		return self
 
 	Func updateTimestamp P1,P2
@@ -1360,12 +1578,24 @@ Class RowSetMetaData from JavaObject
 	Func isWritable P1
 		return java_do("call",[nHandle,"isWritable",P1])
 
+	Func setAutoIncrement_1 P1
+		java_do("call",[nHandle,"setAutoIncrement",P1])
+		return self
+
 	Func setAutoIncrement P1,P2
 		java_do("call",[nHandle,"setAutoIncrement",P1,P2])
 		return self
 
+	Func setCaseSensitive_1 P1
+		java_do("call",[nHandle,"setCaseSensitive",P1])
+		return self
+
 	Func setCaseSensitive P1,P2
 		java_do("call",[nHandle,"setCaseSensitive",P1,P2])
+		return self
+
+	Func setCatalogName_1 P1
+		java_do("call",[nHandle,"setCatalogName",P1])
 		return self
 
 	Func setCatalogName P1,P2
@@ -1376,52 +1606,104 @@ Class RowSetMetaData from JavaObject
 		java_do("call",[nHandle,"setColumnCount",P1])
 		return self
 
+	Func setColumnDisplaySize_1 P1
+		java_do("call",[nHandle,"setColumnDisplaySize",P1])
+		return self
+
 	Func setColumnDisplaySize P1,P2
 		java_do("call",[nHandle,"setColumnDisplaySize",P1,P2])
+		return self
+
+	Func setColumnLabel_1 P1
+		java_do("call",[nHandle,"setColumnLabel",P1])
 		return self
 
 	Func setColumnLabel P1,P2
 		java_do("call",[nHandle,"setColumnLabel",P1,P2])
 		return self
 
+	Func setColumnName_1 P1
+		java_do("call",[nHandle,"setColumnName",P1])
+		return self
+
 	Func setColumnName P1,P2
 		java_do("call",[nHandle,"setColumnName",P1,P2])
+		return self
+
+	Func setColumnType_1 P1
+		java_do("call",[nHandle,"setColumnType",P1])
 		return self
 
 	Func setColumnType P1,P2
 		java_do("call",[nHandle,"setColumnType",P1,P2])
 		return self
 
+	Func setColumnTypeName_1 P1
+		java_do("call",[nHandle,"setColumnTypeName",P1])
+		return self
+
 	Func setColumnTypeName P1,P2
 		java_do("call",[nHandle,"setColumnTypeName",P1,P2])
+		return self
+
+	Func setCurrency_1 P1
+		java_do("call",[nHandle,"setCurrency",P1])
 		return self
 
 	Func setCurrency P1,P2
 		java_do("call",[nHandle,"setCurrency",P1,P2])
 		return self
 
+	Func setNullable_1 P1
+		java_do("call",[nHandle,"setNullable",P1])
+		return self
+
 	Func setNullable P1,P2
 		java_do("call",[nHandle,"setNullable",P1,P2])
+		return self
+
+	Func setPrecision_1 P1
+		java_do("call",[nHandle,"setPrecision",P1])
 		return self
 
 	Func setPrecision P1,P2
 		java_do("call",[nHandle,"setPrecision",P1,P2])
 		return self
 
+	Func setScale_1 P1
+		java_do("call",[nHandle,"setScale",P1])
+		return self
+
 	Func setScale P1,P2
 		java_do("call",[nHandle,"setScale",P1,P2])
+		return self
+
+	Func setSchemaName_1 P1
+		java_do("call",[nHandle,"setSchemaName",P1])
 		return self
 
 	Func setSchemaName P1,P2
 		java_do("call",[nHandle,"setSchemaName",P1,P2])
 		return self
 
+	Func setSearchable_1 P1
+		java_do("call",[nHandle,"setSearchable",P1])
+		return self
+
 	Func setSearchable P1,P2
 		java_do("call",[nHandle,"setSearchable",P1,P2])
 		return self
 
+	Func setSigned_1 P1
+		java_do("call",[nHandle,"setSigned",P1])
+		return self
+
 	Func setSigned P1,P2
 		java_do("call",[nHandle,"setSigned",P1,P2])
+		return self
+
+	Func setTableName_1 P1
+		java_do("call",[nHandle,"setTableName",P1])
 		return self
 
 	Func setTableName P1,P2
@@ -1664,6 +1946,9 @@ Class XADataSource from JavaObject
 
 	Func getParentLogger
 		return jFinish(java_do("call",[nHandle,"getParentLogger"]))
+
+	Func getXAConnection_1 P1
+		return jFinish(java_do("call",[nHandle,"getXAConnection",P1]))
 
 	Func getXAConnection
 		return jFinish(java_do("call",[nHandle,"getXAConnection"]))

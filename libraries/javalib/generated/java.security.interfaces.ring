@@ -121,6 +121,10 @@ Class DSAKeyPairGenerator from JavaObject
 	Func init
 		return self
 
+	Func initialize_1 P1
+		java_do("call",[nHandle,"initialize",P1])
+		return self
+
 	Func initialize P1,P2
 		java_do("call",[nHandle,"initialize",P1,P2])
 		return self

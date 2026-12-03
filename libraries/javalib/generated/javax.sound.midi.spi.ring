@@ -113,6 +113,9 @@ Class MidiFileWriter from Object
 	Func isFileTypeSupported_2 P1,P2
 		return java_do("call",[nHandle,"isFileTypeSupported",P1,P2])
 
+	Func write_1 P1
+		return java_do("call",[nHandle,"write",P1])
+
 	Func write P1,P2,P3
 		return java_do("call",[nHandle,"write",P1,P2,P3])
 

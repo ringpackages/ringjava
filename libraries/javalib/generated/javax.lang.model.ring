@@ -123,9 +123,6 @@ Class SourceVersion from Enum
 	Func valueOf P1
 		return jFinish(java_do("scall",["javax.lang.model.SourceVersion","valueOf",P1]))
 
-	Func valueOf_1 P1
-		return jFinish(java_do("scall",["javax.lang.model.SourceVersion","valueOf",P1]))
-
 	Func valueOf_2 P1,P2
 		return jFinish(java_do("scall",["javax.lang.model.SourceVersion","valueOf",P1,P2]))
 

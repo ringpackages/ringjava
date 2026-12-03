@@ -206,6 +206,10 @@ Class DragGestureEvent from EventObject
 	Func iterator
 		return jFinish(java_do("call",[nHandle,"iterator"]))
 
+	Func startDrag_1 P1
+		java_do("call",[nHandle,"startDrag",P1])
+		return self
+
 	Func startDrag P1,P2
 		java_do("call",[nHandle,"startDrag",P1,P2])
 		return self
@@ -344,8 +348,14 @@ Class DragSource from Object
 		java_do("call",[nHandle,"addDragSourceMotionListener",P1])
 		return self
 
+	Func createDefaultDragGestureRecognizer_1 P1
+		return jFinish(java_do("call",[nHandle,"createDefaultDragGestureRecognizer",P1]))
+
 	Func createDefaultDragGestureRecognizer P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"createDefaultDragGestureRecognizer",P1,P2,P3]))
+
+	Func createDragGestureRecognizer_1 P1
+		return jFinish(java_do("call",[nHandle,"createDragGestureRecognizer",P1]))
 
 	Func createDragGestureRecognizer P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"createDragGestureRecognizer",P1,P2,P3,P4]))
@@ -377,6 +387,10 @@ Class DragSource from Object
 
 	Func removeDragSourceMotionListener P1
 		java_do("call",[nHandle,"removeDragSourceMotionListener",P1])
+		return self
+
+	Func startDrag_1 P1
+		java_do("call",[nHandle,"startDrag",P1])
 		return self
 
 	Func startDrag P1,P2,P3,P4

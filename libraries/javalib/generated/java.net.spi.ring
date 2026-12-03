@@ -45,6 +45,9 @@ Class InetAddressResolver from JavaObject
 	Func lookupByAddress P1
 		return jFinish(java_do("call",[nHandle,"lookupByAddress",P1]))
 
+	Func lookupByName_1 P1
+		return jFinish(java_do("call",[nHandle,"lookupByName",P1]))
+
 	Func lookupByName P1,P2
 		return jFinish(java_do("call",[nHandle,"lookupByName",P1,P2]))
 
@@ -112,7 +115,7 @@ Class InetAddressResolverProvider from Object
 	Func init
 		return self
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
 	Func name

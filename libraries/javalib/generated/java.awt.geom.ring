@@ -190,6 +190,10 @@ Class AffineTransform from Object
 	Func createTransformedShape P1
 		return jFinish(java_do("call",[nHandle,"createTransformedShape",P1]))
 
+	Func deltaTransform_1 P1
+		java_do("call",[nHandle,"deltaTransform",P1])
+		return self
+
 	Func deltaTransform P1,P2
 		return jFinish(java_do("call",[nHandle,"deltaTransform",P1,P2]))
 
@@ -231,6 +235,9 @@ Class AffineTransform from Object
 	Func getRotateInstance_4 P1,P2,P3,P4
 		return jFinish(java_do("scall",["java.awt.geom.AffineTransform","getRotateInstance",P1,P2,P3,P4]))
 
+	Func getScaleInstance_1 P1
+		return jFinish(java_do("scall",["java.awt.geom.AffineTransform","getScaleInstance",P1]))
+
 	Func getScaleInstance P1,P2
 		return jFinish(java_do("scall",["java.awt.geom.AffineTransform","getScaleInstance",P1,P2]))
 
@@ -240,6 +247,9 @@ Class AffineTransform from Object
 	Func getScaleY
 		return java_do("call",[nHandle,"getScaleY"])
 
+	Func getShearInstance_1 P1
+		return jFinish(java_do("scall",["java.awt.geom.AffineTransform","getShearInstance",P1]))
+
 	Func getShearInstance P1,P2
 		return jFinish(java_do("scall",["java.awt.geom.AffineTransform","getShearInstance",P1,P2]))
 
@@ -248,6 +258,9 @@ Class AffineTransform from Object
 
 	Func getShearY
 		return java_do("call",[nHandle,"getShearY"])
+
+	Func getTranslateInstance_1 P1
+		return jFinish(java_do("scall",["java.awt.geom.AffineTransform","getTranslateInstance",P1]))
 
 	Func getTranslateInstance P1,P2
 		return jFinish(java_do("scall",["java.awt.geom.AffineTransform","getTranslateInstance",P1,P2]))
@@ -260,6 +273,10 @@ Class AffineTransform from Object
 
 	Func getType
 		return java_do("call",[nHandle,"getType"])
+
+	Func inverseTransform_1 P1
+		java_do("call",[nHandle,"inverseTransform",P1])
+		return self
 
 	Func inverseTransform P1,P2
 		return jFinish(java_do("call",[nHandle,"inverseTransform",P1,P2]))
@@ -314,6 +331,10 @@ Class AffineTransform from Object
 		java_do("call",[nHandle,"rotate",P1,P2,P3,P4])
 		return self
 
+	Func scale_1 P1
+		java_do("call",[nHandle,"scale",P1])
+		return self
+
 	Func scale P1,P2
 		java_do("call",[nHandle,"scale",P1,P2])
 		return self
@@ -354,12 +375,24 @@ Class AffineTransform from Object
 		java_do("call",[nHandle,"setToRotation",P1,P2,P3,P4])
 		return self
 
+	Func setToScale_1 P1
+		java_do("call",[nHandle,"setToScale",P1])
+		return self
+
 	Func setToScale P1,P2
 		java_do("call",[nHandle,"setToScale",P1,P2])
 		return self
 
+	Func setToShear_1 P1
+		java_do("call",[nHandle,"setToShear",P1])
+		return self
+
 	Func setToShear P1,P2
 		java_do("call",[nHandle,"setToShear",P1,P2])
+		return self
+
+	Func setToTranslation_1 P1
+		java_do("call",[nHandle,"setToTranslation",P1])
 		return self
 
 	Func setToTranslation P1,P2
@@ -378,8 +411,16 @@ Class AffineTransform from Object
 		java_do("call",[nHandle,"setTransform",P1,P2,P3,P4,P5,P6])
 		return self
 
+	Func shear_1 P1
+		java_do("call",[nHandle,"shear",P1])
+		return self
+
 	Func shear P1,P2
 		java_do("call",[nHandle,"shear",P1,P2])
+		return self
+
+	Func transform_1 P1
+		java_do("call",[nHandle,"transform",P1])
 		return self
 
 	Func transform P1,P2
@@ -390,6 +431,10 @@ Class AffineTransform from Object
 
 	Func transform_5 P1,P2,P3,P4,P5
 		java_do("call",[nHandle,"transform",P1,P2,P3,P4,P5])
+		return self
+
+	Func translate_1 P1
+		java_do("call",[nHandle,"translate",P1])
 		return self
 
 	Func translate P1,P2
@@ -538,6 +583,10 @@ Class RectangularShape from Object
 		java_do("call",[nHandle,"setFrame",P1,P2,P3,P4])
 		return self
 
+	Func setFrameFromCenter_1 P1
+		java_do("call",[nHandle,"setFrameFromCenter",P1])
+		return self
+
 	Func setFrameFromCenter P1,P2
 		java_do("call",[nHandle,"setFrameFromCenter",P1,P2])
 		return self
@@ -548,6 +597,10 @@ Class RectangularShape from Object
 
 	Func setFrameFromCenter_4 P1,P2,P3,P4
 		java_do("call",[nHandle,"setFrameFromCenter",P1,P2,P3,P4])
+		return self
+
+	Func setFrameFromDiagonal_1 P1
+		java_do("call",[nHandle,"setFrameFromDiagonal",P1])
 		return self
 
 	Func setFrameFromDiagonal P1,P2
@@ -608,6 +661,10 @@ Class Arc2D from RectangularShape
 		java_do("call",[nHandle,"setAngleExtent",P1])
 		return self
 
+	Func setAngles_1 P1
+		java_do("call",[nHandle,"setAngles",P1])
+		return self
+
 	Func setAngles P1,P2
 		java_do("call",[nHandle,"setAngles",P1,P2])
 		return self
@@ -644,8 +701,16 @@ Class Arc2D from RectangularShape
 		java_do("call",[nHandle,"setArc",P1,P2,P3,P4,P5,P6,P7])
 		return self
 
+	Func setArcByCenter_1 P1
+		java_do("call",[nHandle,"setArcByCenter",P1])
+		return self
+
 	Func setArcByCenter P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"setArcByCenter",P1,P2,P3,P4,P5,P6])
+		return self
+
+	Func setArcByTangent_1 P1
+		java_do("call",[nHandle,"setArcByTangent",P1])
 		return self
 
 	Func setArcByTangent P1,P2,P3,P4
@@ -897,6 +962,9 @@ Class CubicCurve2D from Object
 	Func getCtrlY2
 		return java_do("call",[nHandle,"getCtrlY2"])
 
+	Func getFlatness_1 P1
+		return java_do("scall",["java.awt.geom.CubicCurve2D","getFlatness",P1])
+
 	Func getFlatness
 		return java_do("call",[nHandle,"getFlatness"])
 
@@ -908,6 +976,9 @@ Class CubicCurve2D from Object
 
 	Func getFlatness_8 P1,P2,P3,P4,P5,P6,P7,P8
 		return java_do("scall",["java.awt.geom.CubicCurve2D","getFlatness",P1,P2,P3,P4,P5,P6,P7,P8])
+
+	Func getFlatnessSq_1 P1
+		return java_do("scall",["java.awt.geom.CubicCurve2D","getFlatnessSq",P1])
 
 	Func getFlatnessSq
 		return java_do("call",[nHandle,"getFlatnessSq"])
@@ -985,6 +1056,10 @@ Class CubicCurve2D from Object
 
 	Func solveCubic_2 P1,P2
 		return java_do("scall",["java.awt.geom.CubicCurve2D","solveCubic",P1,P2])
+
+	Func subdivide_1 P1
+		java_do("scall",["java.awt.geom.CubicCurve2D","subdivide",P1])
+		return 1
 
 	Func subdivide P1,P2
 		java_do("call",[nHandle,"subdivide",P1,P2])
@@ -1197,7 +1272,7 @@ Class FlatteningPathIterator from Object
 	Func isDone
 		return java_do("call",[nHandle,"isDone"])
 
-	Func next_
+	Func @next
 		java_do("call",[nHandle,"next"])
 		return self
 
@@ -1245,6 +1320,10 @@ Class Path2D from Object
 	Func init
 		return self
 
+	Func append_1 P1
+		java_do("call",[nHandle,"append",P1])
+		return self
+
 	Func append P1,P2
 		java_do("call",[nHandle,"append",P1,P2])
 		return self
@@ -1279,6 +1358,10 @@ Class Path2D from Object
 
 	Func createTransformedShape P1
 		return jFinish(java_do("call",[nHandle,"createTransformedShape",P1]))
+
+	Func curveTo_1 P1
+		java_do("call",[nHandle,"curveTo",P1])
+		return self
 
 	Func curveTo P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"curveTo",P1,P2,P3,P4,P5,P6])
@@ -1320,12 +1403,24 @@ Class Path2D from Object
 	Func intersects_5 P1,P2,P3,P4,P5
 		return java_do("scall",["java.awt.geom.Path2D","intersects",P1,P2,P3,P4,P5])
 
+	Func lineTo_1 P1
+		java_do("call",[nHandle,"lineTo",P1])
+		return self
+
 	Func lineTo P1,P2
 		java_do("call",[nHandle,"lineTo",P1,P2])
 		return self
 
+	Func moveTo_1 P1
+		java_do("call",[nHandle,"moveTo",P1])
+		return self
+
 	Func moveTo P1,P2
 		java_do("call",[nHandle,"moveTo",P1,P2])
+		return self
+
+	Func quadTo_1 P1
+		java_do("call",[nHandle,"quadTo",P1])
 		return self
 
 	Func quadTo P1,P2,P3,P4
@@ -1506,6 +1601,9 @@ Class Line2D from Object
 
 	Func intersectsLine_4 P1,P2,P3,P4
 		return java_do("call",[nHandle,"intersectsLine",P1,P2,P3,P4])
+
+	Func linesIntersect_1 P1
+		return java_do("scall",["java.awt.geom.Line2D","linesIntersect",P1])
 
 	Func linesIntersect P1,P2,P3,P4,P5,P6,P7,P8
 		return java_do("scall",["java.awt.geom.Line2D","linesIntersect",P1,P2,P3,P4,P5,P6,P7,P8])
@@ -1711,7 +1809,7 @@ Class PathIterator from JavaObject
 	Func isDone
 		return java_do("call",[nHandle,"isDone"])
 
-	Func next_
+	Func @next
 		java_do("call",[nHandle,"next"])
 		return self
 
@@ -1897,6 +1995,9 @@ Class QuadCurve2D from Object
 	Func getCtrlY
 		return java_do("call",[nHandle,"getCtrlY"])
 
+	Func getFlatness_1 P1
+		return java_do("scall",["java.awt.geom.QuadCurve2D","getFlatness",P1])
+
 	Func getFlatness
 		return java_do("call",[nHandle,"getFlatness"])
 
@@ -1908,6 +2009,9 @@ Class QuadCurve2D from Object
 
 	Func getFlatness_6 P1,P2,P3,P4,P5,P6
 		return java_do("scall",["java.awt.geom.QuadCurve2D","getFlatness",P1,P2,P3,P4,P5,P6])
+
+	Func getFlatnessSq_1 P1
+		return java_do("scall",["java.awt.geom.QuadCurve2D","getFlatnessSq",P1])
 
 	Func getFlatnessSq
 		return java_do("call",[nHandle,"getFlatnessSq"])
@@ -1985,6 +2089,10 @@ Class QuadCurve2D from Object
 
 	Func solveQuadratic_2 P1,P2
 		return java_do("scall",["java.awt.geom.QuadCurve2D","solveQuadratic",P1,P2])
+
+	Func subdivide_1 P1
+		java_do("scall",["java.awt.geom.QuadCurve2D","subdivide",P1])
+		return 1
 
 	Func subdivide P1,P2
 		java_do("call",[nHandle,"subdivide",P1,P2])
@@ -2089,6 +2197,10 @@ Class Rectangle2D from RectangularShape
 	Func createUnion P1
 		return jFinish(java_do("call",[nHandle,"createUnion",P1]))
 
+	Func intersect_1 P1
+		java_do("scall",["java.awt.geom.Rectangle2D","intersect",P1])
+		return 1
+
 	Func intersect P1,P2,P3
 		java_do("scall",["java.awt.geom.Rectangle2D","intersect",P1,P2,P3])
 		return 1
@@ -2122,6 +2234,10 @@ Class Rectangle2D from RectangularShape
 	Func setRect_4 P1,P2,P3,P4
 		java_do("call",[nHandle,"setRect",P1,P2,P3,P4])
 		return self
+
+	Func union_1 P1
+		java_do("scall",["java.awt.geom.Rectangle2D","union",P1])
+		return 1
 
 	Func union P1,P2,P3
 		java_do("scall",["java.awt.geom.Rectangle2D","union",P1,P2,P3])

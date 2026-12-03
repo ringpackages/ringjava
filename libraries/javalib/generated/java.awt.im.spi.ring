@@ -117,19 +117,36 @@ Class InputMethodContext from JavaObject
 	Func cancelLatestCommittedText P1
 		return jFinish(java_do("call",[nHandle,"cancelLatestCommittedText",P1]))
 
+	Func createInputMethodJFrame_1 P1
+		return jFinish(java_do("call",[nHandle,"createInputMethodJFrame",P1]))
+
 	Func createInputMethodJFrame P1,P2
 		return jFinish(java_do("call",[nHandle,"createInputMethodJFrame",P1,P2]))
 
+	Func createInputMethodWindow_1 P1
+		return jFinish(java_do("call",[nHandle,"createInputMethodWindow",P1]))
+
 	Func createInputMethodWindow P1,P2
 		return jFinish(java_do("call",[nHandle,"createInputMethodWindow",P1,P2]))
+
+	Func dispatchInputMethodEvent_1 P1
+		java_do("call",[nHandle,"dispatchInputMethodEvent",P1])
+		return self
 
 	Func dispatchInputMethodEvent P1,P2,P3,P4,P5
 		java_do("call",[nHandle,"dispatchInputMethodEvent",P1,P2,P3,P4,P5])
 		return self
 
+	Func enableClientWindowNotification_1 P1
+		java_do("call",[nHandle,"enableClientWindowNotification",P1])
+		return self
+
 	Func enableClientWindowNotification P1,P2
 		java_do("call",[nHandle,"enableClientWindowNotification",P1,P2])
 		return self
+
+	Func getCommittedText_1 P1
+		return jFinish(java_do("call",[nHandle,"getCommittedText",P1]))
 
 	Func getCommittedText P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getCommittedText",P1,P2,P3]))
@@ -139,6 +156,9 @@ Class InputMethodContext from JavaObject
 
 	Func getInsertPositionOffset
 		return java_do("call",[nHandle,"getInsertPositionOffset"])
+
+	Func getLocationOffset_1 P1
+		return jFinish(java_do("call",[nHandle,"getLocationOffset",P1]))
 
 	Func getLocationOffset P1,P2
 		return jFinish(java_do("call",[nHandle,"getLocationOffset",P1,P2]))
@@ -175,6 +195,9 @@ Class InputMethodDescriptor from JavaObject
 
 	Func getAvailableLocales
 		return jFinish(java_do("call",[nHandle,"getAvailableLocales"]))
+
+	Func getInputMethodDisplayName_1 P1
+		return jFinish(java_do("call",[nHandle,"getInputMethodDisplayName",P1]))
 
 	Func getInputMethodDisplayName P1,P2
 		return jFinish(java_do("call",[nHandle,"getInputMethodDisplayName",P1,P2]))

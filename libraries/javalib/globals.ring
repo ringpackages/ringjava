@@ -25,13 +25,11 @@ aJavaArgs = []
 cJavaMethod = ""
 xJavaResult = ""
 
-# Names that Ring reserves: a Java method or field with one of these names is written with a _ at the end (get -> get_)
-aJavaKeywords = ["if","to","or","and","not","for","foreach","new","func","from","next","load","else","see","while","ok","class",
-	"return","but","end","give","bye","exit","try","catch","done","switch","on","other","off","in","loop","package","import",
-	"private","step","do","again","call","elseif","put","get","case","def","endfunc","endclass","endpackage","endif","endfor",
-	"endwhile","endswitch","endtry","function","endfunction","break","continue","this","self","super","main","init","operator",
-	"bracestart","braceexpreval","braceerror","bracenewline","braceend","changeringkeyword","changeringoperator","loadsyntax",
-	"enablehashcomments","disablehashcomments"]
+# Names that Ring does not accept after a dot: a Java method or field with one of these names starts with @ (get -> @get)
+aJavaKeywords = ["if","or","and","not","for","foreach","new","func","next","load","see","while","class","return","end","give","bye","exit",
+	"try","switch","loop","package","import","private","do","call","elseif","put","get","def","endfunc","endclass","endpackage","endif",
+	"endfor","endwhile","endswitch","endtry","function","endfunction","break","continue","self","changeringkeyword","changeringoperator",
+	"loadsyntax","enablehashcomments","disablehashcomments","init"]
 
 # The JDK folder and the options of the JVM (see jUseJDK and jOptions)
 cJavaHome = ""

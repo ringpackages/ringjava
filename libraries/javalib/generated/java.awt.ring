@@ -690,6 +690,9 @@ Class AWTEventMulticaster from Object
 		java_do("call",[nHandle,"actionPerformed",P1])
 		return self
 
+	Func add_1 P1
+		return jFinish(java_do("scall",["java.awt.AWTEventMulticaster","add",P1]))
+
 	Func add P1,P2
 		return jFinish(java_do("scall",["java.awt.AWTEventMulticaster","add",P1,P2]))
 
@@ -740,6 +743,9 @@ Class AWTEventMulticaster from Object
 	Func focusLost P1
 		java_do("call",[nHandle,"focusLost",P1])
 		return self
+
+	Func getListeners_1 P1
+		return jFinish(java_do("scall",["java.awt.AWTEventMulticaster","getListeners",P1]))
 
 	Func getListeners P1,P2
 		return jFinish(java_do("scall",["java.awt.AWTEventMulticaster","getListeners",P1,P2]))
@@ -799,6 +805,9 @@ Class AWTEventMulticaster from Object
 	Func mouseWheelMoved P1
 		java_do("call",[nHandle,"mouseWheelMoved",P1])
 		return self
+
+	Func remove_1 P1
+		return jFinish(java_do("scall",["java.awt.AWTEventMulticaster","remove",P1]))
 
 	Func remove P1,P2
 		return jFinish(java_do("scall",["java.awt.AWTEventMulticaster","remove",P1,P2]))
@@ -1094,6 +1103,9 @@ Class AlphaComposite from Object
 	Func init
 		return self
 
+	Func createContext_1 P1
+		return jFinish(java_do("call",[nHandle,"createContext",P1]))
+
 	Func createContext P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"createContext",P1,P2,P3]))
 
@@ -1275,6 +1287,10 @@ Class BorderLayout from Object
 
 	Func init P1,P2
 		jvReplace(java_do("new",["java.awt.BorderLayout",P1,P2])[2])
+		return self
+
+	Func addLayoutComponent_1 P1
+		java_do("call",[nHandle,"addLayoutComponent",P1])
 		return self
 
 	Func addLayoutComponent P1,P2
@@ -1485,6 +1501,9 @@ Class Component from Object
 	Func init
 		return self
 
+	Func action_1 P1
+		return java_do("call",[nHandle,"action",P1])
+
 	Func action P1,P2
 		return java_do("call",[nHandle,"action",P1,P2])
 
@@ -1554,6 +1573,9 @@ Class Component from Object
 	Func bounds
 		return jFinish(java_do("call",[nHandle,"bounds"]))
 
+	Func checkImage_1 P1
+		return java_do("call",[nHandle,"checkImage",P1])
+
 	Func checkImage P1,P2
 		return java_do("call",[nHandle,"checkImage",P1,P2])
 
@@ -1580,6 +1602,9 @@ Class Component from Object
 
 	Func createImage_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"createImage",P1,P2]))
+
+	Func createVolatileImage_1 P1
+		return jFinish(java_do("call",[nHandle,"createVolatileImage",P1]))
 
 	Func createVolatileImage P1,P2
 		return jFinish(java_do("call",[nHandle,"createVolatileImage",P1,P2]))
@@ -1622,6 +1647,10 @@ Class Component from Object
 		java_do("call",[nHandle,"enableInputMethods",P1])
 		return self
 
+	Func firePropertyChange_1 P1
+		java_do("call",[nHandle,"firePropertyChange",P1])
+		return self
+
 	Func firePropertyChange P1,P2,P3
 		java_do("call",[nHandle,"firePropertyChange",P1,P2,P3])
 		return self
@@ -1637,6 +1666,9 @@ Class Component from Object
 
 	Func getBackground
 		return jFinish(java_do("call",[nHandle,"getBackground"]))
+
+	Func getBaseline_1 P1
+		return java_do("call",[nHandle,"getBaseline",P1])
 
 	Func getBaseline P1,P2
 		return java_do("call",[nHandle,"getBaseline",P1,P2])
@@ -1806,6 +1838,9 @@ Class Component from Object
 	Func getY
 		return java_do("call",[nHandle,"getY"])
 
+	Func gotFocus_1 P1
+		return java_do("call",[nHandle,"gotFocus",P1])
+
 	Func gotFocus P1,P2
 		return java_do("call",[nHandle,"gotFocus",P1,P2])
 
@@ -1819,8 +1854,14 @@ Class Component from Object
 		java_do("call",[nHandle,"hide"])
 		return self
 
+	Func imageUpdate_1 P1
+		return java_do("call",[nHandle,"imageUpdate",P1])
+
 	Func imageUpdate P1,P2,P3,P4,P5,P6
 		return java_do("call",[nHandle,"imageUpdate",P1,P2,P3,P4,P5,P6])
+
+	Func inside_1 P1
+		return java_do("call",[nHandle,"inside",P1])
 
 	Func inside P1,P2
 		return java_do("call",[nHandle,"inside",P1,P2])
@@ -1886,8 +1927,14 @@ Class Component from Object
 	Func isVisible
 		return java_do("call",[nHandle,"isVisible"])
 
+	Func keyDown_1 P1
+		return java_do("call",[nHandle,"keyDown",P1])
+
 	Func keyDown P1,P2
 		return java_do("call",[nHandle,"keyDown",P1,P2])
+
+	Func keyUp_1 P1
+		return java_do("call",[nHandle,"keyUp",P1])
 
 	Func keyUp P1,P2
 		return java_do("call",[nHandle,"keyUp",P1,P2])
@@ -1912,11 +1959,17 @@ Class Component from Object
 		java_do("call",[nHandle,"list",P1,P2])
 		return self
 
+	Func locate_1 P1
+		return jFinish(java_do("call",[nHandle,"locate",P1]))
+
 	Func locate P1,P2
 		return jFinish(java_do("call",[nHandle,"locate",P1,P2]))
 
 	Func location
 		return jFinish(java_do("call",[nHandle,"location"]))
+
+	Func lostFocus_1 P1
+		return java_do("call",[nHandle,"lostFocus",P1])
 
 	Func lostFocus P1,P2
 		return java_do("call",[nHandle,"lostFocus",P1,P2])
@@ -1924,23 +1977,45 @@ Class Component from Object
 	Func minimumSize
 		return jFinish(java_do("call",[nHandle,"minimumSize"]))
 
+	Func mouseDown_1 P1
+		return java_do("call",[nHandle,"mouseDown",P1])
+
 	Func mouseDown P1,P2,P3
 		return java_do("call",[nHandle,"mouseDown",P1,P2,P3])
+
+	Func mouseDrag_1 P1
+		return java_do("call",[nHandle,"mouseDrag",P1])
 
 	Func mouseDrag P1,P2,P3
 		return java_do("call",[nHandle,"mouseDrag",P1,P2,P3])
 
+	Func mouseEnter_1 P1
+		return java_do("call",[nHandle,"mouseEnter",P1])
+
 	Func mouseEnter P1,P2,P3
 		return java_do("call",[nHandle,"mouseEnter",P1,P2,P3])
+
+	Func mouseExit_1 P1
+		return java_do("call",[nHandle,"mouseExit",P1])
 
 	Func mouseExit P1,P2,P3
 		return java_do("call",[nHandle,"mouseExit",P1,P2,P3])
 
+	Func mouseMove_1 P1
+		return java_do("call",[nHandle,"mouseMove",P1])
+
 	Func mouseMove P1,P2,P3
 		return java_do("call",[nHandle,"mouseMove",P1,P2,P3])
 
+	Func mouseUp_1 P1
+		return java_do("call",[nHandle,"mouseUp",P1])
+
 	Func mouseUp P1,P2,P3
 		return java_do("call",[nHandle,"mouseUp",P1,P2,P3])
+
+	Func move_1 P1
+		java_do("call",[nHandle,"move",P1])
+		return self
 
 	Func move P1,P2
 		java_do("call",[nHandle,"move",P1,P2])
@@ -1963,6 +2038,9 @@ Class Component from Object
 
 	Func preferredSize
 		return jFinish(java_do("call",[nHandle,"preferredSize"]))
+
+	Func prepareImage_1 P1
+		return java_do("call",[nHandle,"prepareImage",P1])
 
 	Func prepareImage P1,P2
 		return java_do("call",[nHandle,"prepareImage",P1,P2])
@@ -2078,6 +2156,10 @@ Class Component from Object
 	Func requestFocusInWindow_1 P1
 		return java_do("call",[nHandle,"requestFocusInWindow",P1])
 
+	Func reshape_1 P1
+		java_do("call",[nHandle,"reshape",P1])
+		return self
+
 	Func reshape P1,P2,P3,P4
 		java_do("call",[nHandle,"reshape",P1,P2,P3,P4])
 		return self
@@ -2132,6 +2214,10 @@ Class Component from Object
 
 	Func setFocusable P1
 		java_do("call",[nHandle,"setFocusable",P1])
+		return self
+
+	Func setFocusTraversalKeys_1 P1
+		java_do("call",[nHandle,"setFocusTraversalKeys",P1])
 		return self
 
 	Func setFocusTraversalKeys P1,P2
@@ -2380,6 +2466,10 @@ Class CardLayout from Object
 		jvReplace(java_do("new",["java.awt.CardLayout",P1,P2])[2])
 		return self
 
+	Func addLayoutComponent_1 P1
+		java_do("call",[nHandle,"addLayoutComponent",P1])
+		return self
+
 	Func addLayoutComponent P1,P2
 		java_do("call",[nHandle,"addLayoutComponent",P1,P2])
 		return self
@@ -2418,7 +2508,7 @@ Class CardLayout from Object
 	Func minimumLayoutSize P1
 		return jFinish(java_do("call",[nHandle,"minimumLayoutSize",P1]))
 
-	Func next_ P1
+	Func @next P1
 		java_do("call",[nHandle,"next",P1])
 		return self
 
@@ -2439,6 +2529,10 @@ Class CardLayout from Object
 
 	Func setVgap P1
 		java_do("call",[nHandle,"setVgap",P1])
+		return self
+
+	Func show_1 P1
+		java_do("call",[nHandle,"show",P1])
 		return self
 
 	Func show P1,P2
@@ -2773,6 +2867,10 @@ Class Choice from Component
 	Func getSelectedObjects
 		return jFinish(java_do("call",[nHandle,"getSelectedObjects"]))
 
+	Func insert_1 P1
+		java_do("call",[nHandle,"insert",P1])
+		return self
+
 	Func insert P1,P2
 		java_do("call",[nHandle,"insert",P1,P2])
 		return self
@@ -2829,6 +2927,9 @@ Class Color from Object
 	Func brighter
 		return jFinish(java_do("call",[nHandle,"brighter"]))
 
+	Func createContext_1 P1
+		return jFinish(java_do("call",[nHandle,"createContext",P1]))
+
 	Func createContext P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"createContext",P1,P2,P3,P4,P5]))
 
@@ -2877,6 +2978,9 @@ Class Color from Object
 	Func getGreen
 		return java_do("call",[nHandle,"getGreen"])
 
+	Func getHSBColor_1 P1
+		return jFinish(java_do("scall",["java.awt.Color","getHSBColor",P1]))
+
 	Func getHSBColor P1,P2,P3
 		return jFinish(java_do("scall",["java.awt.Color","getHSBColor",P1,P2,P3]))
 
@@ -2895,8 +2999,14 @@ Class Color from Object
 	Func getTransparency
 		return java_do("call",[nHandle,"getTransparency"])
 
+	Func HSBtoRGB_1 P1
+		return java_do("scall",["java.awt.Color","HSBtoRGB",P1])
+
 	Func HSBtoRGB P1,P2,P3
 		return java_do("scall",["java.awt.Color","HSBtoRGB",P1,P2,P3])
+
+	Func RGBtoHSB_1 P1
+		return jFinish(java_do("scall",["java.awt.Color","RGBtoHSB",P1]))
 
 	Func RGBtoHSB P1,P2,P3,P4
 		return jFinish(java_do("scall",["java.awt.Color","RGBtoHSB",P1,P2,P3,P4]))
@@ -2953,7 +3063,7 @@ Class ComponentBaselineResizeBehavior from Enum
 	CONSTANT_ASCENT
 	CONSTANT_DESCENT
 	CENTER_OFFSET
-	OTHER_
+	OTHER
 
 	if classname(self) = "componentbaselineresizebehavior"
 		if nJavaWrapHandle != 0
@@ -2974,9 +3084,6 @@ Class ComponentBaselineResizeBehavior from Enum
 	Func valueOf P1
 		return jFinish(java_do("scall",["java.awt.Component$BaselineResizeBehavior","valueOf",P1]))
 
-	Func valueOf_1 P1
-		return jFinish(java_do("scall",["java.awt.Component$BaselineResizeBehavior","valueOf",P1]))
-
 	Func valueOf_2 P1,P2
 		return jFinish(java_do("scall",["java.awt.Component$BaselineResizeBehavior","valueOf",P1,P2]))
 
@@ -2992,7 +3099,7 @@ Class ComponentBaselineResizeBehavior from Enum
 	Func GetCENTER_OFFSET
 		return jFinish(java_do("sget",["java.awt.Component$BaselineResizeBehavior","CENTER_OFFSET"]))
 
-	Func GetOTHER_
+	Func GetOTHER
 		return jFinish(java_do("sget",["java.awt.Component$BaselineResizeBehavior","OTHER"]))
 
 # java.awt.ComponentOrientation (class)
@@ -3058,6 +3165,9 @@ Class Composite from JavaObject
 	Func init
 		return self
 
+	Func createContext_1 P1
+		return jFinish(java_do("call",[nHandle,"createContext",P1]))
+
 	Func createContext P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"createContext",P1,P2,P3]))
 
@@ -3080,6 +3190,10 @@ Class CompositeContext from JavaObject
 	ok
 
 	Func init
+		return self
+
+	Func compose_1 P1
+		java_do("call",[nHandle,"compose",P1])
 		return self
 
 	Func compose P1,P2,P3
@@ -3207,6 +3321,10 @@ Class Container from Component
 		java_do("call",[nHandle,"removeContainerListener",P1])
 		return self
 
+	Func setComponentZOrder_1 P1
+		java_do("call",[nHandle,"setComponentZOrder",P1])
+		return self
+
 	Func setComponentZOrder P1,P2
 		java_do("call",[nHandle,"setComponentZOrder",P1,P2])
 		return self
@@ -3252,8 +3370,14 @@ Class FocusTraversalPolicy from Object
 	Func init
 		return self
 
+	Func getComponentAfter_1 P1
+		return jFinish(java_do("call",[nHandle,"getComponentAfter",P1]))
+
 	Func getComponentAfter P1,P2
 		return jFinish(java_do("call",[nHandle,"getComponentAfter",P1,P2]))
+
+	Func getComponentBefore_1 P1
+		return jFinish(java_do("call",[nHandle,"getComponentBefore",P1]))
 
 	Func getComponentBefore P1,P2
 		return jFinish(java_do("call",[nHandle,"getComponentBefore",P1,P2]))
@@ -3568,8 +3692,16 @@ Class KeyboardFocusManager from Object
 	Func postProcessKeyEvent P1
 		return java_do("call",[nHandle,"postProcessKeyEvent",P1])
 
+	Func processKeyEvent_1 P1
+		java_do("call",[nHandle,"processKeyEvent",P1])
+		return self
+
 	Func processKeyEvent P1,P2
 		java_do("call",[nHandle,"processKeyEvent",P1,P2])
+		return self
+
+	Func redispatchEvent_1 P1
+		java_do("call",[nHandle,"redispatchEvent",P1])
 		return self
 
 	Func redispatchEvent P1,P2
@@ -3611,6 +3743,10 @@ Class KeyboardFocusManager from Object
 	Func setCurrentKeyboardFocusManager P1
 		java_do("scall",["java.awt.KeyboardFocusManager","setCurrentKeyboardFocusManager",P1])
 		return 1
+
+	Func setDefaultFocusTraversalKeys_1 P1
+		java_do("call",[nHandle,"setDefaultFocusTraversalKeys",P1])
+		return self
 
 	Func setDefaultFocusTraversalKeys P1,P2
 		java_do("call",[nHandle,"setDefaultFocusTraversalKeys",P1,P2])
@@ -3836,9 +3972,6 @@ Class DesktopAction from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.awt.Desktop$Action","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.awt.Desktop$Action","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -4202,9 +4335,6 @@ Class DialogModalityType from Enum
 	Func valueOf P1
 		return jFinish(java_do("scall",["java.awt.Dialog$ModalityType","valueOf",P1]))
 
-	Func valueOf_1 P1
-		return jFinish(java_do("scall",["java.awt.Dialog$ModalityType","valueOf",P1]))
-
 	Func valueOf_2 P1,P2
 		return jFinish(java_do("scall",["java.awt.Dialog$ModalityType","valueOf",P1,P2]))
 
@@ -4248,9 +4378,6 @@ Class DialogModalExclusionType from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.awt.Dialog$ModalExclusionType","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.awt.Dialog$ModalExclusionType","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -4344,7 +4471,7 @@ Class AwtEvent2 from Object
 	META_MASK
 	ALT_MASK
 	HOME
-	END_
+	@END
 	PGUP
 	PGDN
 	UP
@@ -4440,6 +4567,10 @@ Class AwtEvent2 from Object
 	Func shiftDown
 		return java_do("call",[nHandle,"shiftDown"])
 
+	Func translate_1 P1
+		java_do("call",[nHandle,"translate",P1])
+		return self
+
 	Func translate P1,P2
 		java_do("call",[nHandle,"translate",P1,P2])
 		return self
@@ -4459,7 +4590,7 @@ Class AwtEvent2 from Object
 	Func GetHOME
 		return java_do("sget",["java.awt.Event","HOME"])
 
-	Func GetEND_
+	Func Get@END
 		return java_do("sget",["java.awt.Event","END"])
 
 	Func GetPGUP
@@ -4761,7 +4892,7 @@ Class EventQueue from Object
 Class FileDialog from Dialog
 
 	cJavaClass = "java.awt.FileDialog"
-	LOAD_
+	@LOAD
 	SAVE
 
 	if classname(self) = "filedialog"
@@ -4819,7 +4950,7 @@ Class FileDialog from Dialog
 		java_do("call",[nHandle,"setMultipleMode",P1])
 		return self
 
-	Func GetLOAD_
+	Func Get@LOAD
 		return java_do("sget",["java.awt.FileDialog","LOAD"])
 
 	Func GetSAVE
@@ -4850,6 +4981,10 @@ Class FlowLayout from Object
 
 	Func init P1
 		jvReplace(java_do("new",["java.awt.FlowLayout",P1])[2])
+		return self
+
+	Func addLayoutComponent_1 P1
+		java_do("call",[nHandle,"addLayoutComponent",P1])
 		return self
 
 	Func addLayoutComponent P1,P2
@@ -4964,11 +5099,17 @@ Class Font from Object
 	Func canDisplayUpTo_3 P1,P2,P3
 		return java_do("call",[nHandle,"canDisplayUpTo",P1,P2,P3])
 
+	Func createFont_1 P1
+		return jFinish(java_do("scall",["java.awt.Font","createFont",P1]))
+
 	Func createFont P1,P2
 		return jFinish(java_do("scall",["java.awt.Font","createFont",P1,P2]))
 
 	Func createFonts P1
 		return jFinish(java_do("scall",["java.awt.Font","createFonts",P1]))
+
+	Func createGlyphVector_1 P1
+		return jFinish(java_do("call",[nHandle,"createGlyphVector",P1]))
 
 	Func createGlyphVector P1,P2
 		return jFinish(java_do("call",[nHandle,"createGlyphVector",P1,P2]))
@@ -5024,6 +5165,9 @@ Class Font from Object
 	Func getItalicAngle
 		return java_do("call",[nHandle,"getItalicAngle"])
 
+	Func getLineMetrics_1 P1
+		return jFinish(java_do("call",[nHandle,"getLineMetrics",P1]))
+
 	Func getLineMetrics P1,P2
 		return jFinish(java_do("call",[nHandle,"getLineMetrics",P1,P2]))
 
@@ -5053,6 +5197,9 @@ Class Font from Object
 
 	Func getSize2D
 		return java_do("call",[nHandle,"getSize2D"])
+
+	Func getStringBounds_1 P1
+		return jFinish(java_do("call",[nHandle,"getStringBounds",P1]))
 
 	Func getStringBounds P1,P2
 		return jFinish(java_do("call",[nHandle,"getStringBounds",P1,P2]))
@@ -5087,8 +5234,14 @@ Class Font from Object
 	Func isTransformed
 		return java_do("call",[nHandle,"isTransformed"])
 
+	Func layoutGlyphVector_1 P1
+		return jFinish(java_do("call",[nHandle,"layoutGlyphVector",P1]))
+
 	Func layoutGlyphVector P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"layoutGlyphVector",P1,P2,P3,P4,P5]))
+
+	Func textRequiresLayout_1 P1
+		return java_do("scall",["java.awt.Font","textRequiresLayout",P1])
 
 	Func textRequiresLayout P1,P2,P3
 		return java_do("scall",["java.awt.Font","textRequiresLayout",P1,P2,P3])
@@ -5187,8 +5340,14 @@ Class FontMetrics from Object
 	Func init
 		return self
 
+	Func bytesWidth_1 P1
+		return java_do("call",[nHandle,"bytesWidth",P1])
+
 	Func bytesWidth P1,P2,P3
 		return java_do("call",[nHandle,"bytesWidth",P1,P2,P3])
+
+	Func charsWidth_1 P1
+		return java_do("call",[nHandle,"charsWidth",P1])
 
 	Func charsWidth P1,P2,P3
 		return java_do("call",[nHandle,"charsWidth",P1,P2,P3])
@@ -5214,6 +5373,9 @@ Class FontMetrics from Object
 	Func getLeading
 		return java_do("call",[nHandle,"getLeading"])
 
+	Func getLineMetrics_1 P1
+		return jFinish(java_do("call",[nHandle,"getLineMetrics",P1]))
+
 	Func getLineMetrics P1,P2
 		return jFinish(java_do("call",[nHandle,"getLineMetrics",P1,P2]))
 
@@ -5237,6 +5399,9 @@ Class FontMetrics from Object
 
 	Func getMaxDescent
 		return java_do("call",[nHandle,"getMaxDescent"])
+
+	Func getStringBounds_1 P1
+		return jFinish(java_do("call",[nHandle,"getStringBounds",P1]))
 
 	Func getStringBounds P1,P2
 		return jFinish(java_do("call",[nHandle,"getStringBounds",P1,P2]))
@@ -5437,6 +5602,9 @@ Class GradientPaint from Object
 		jvReplace(java_do("new",["java.awt.GradientPaint",P1,P2,P3,P4])[2])
 		return self
 
+	Func createContext_1 P1
+		return jFinish(java_do("call",[nHandle,"createContext",P1]))
+
 	Func createContext P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"createContext",P1,P2,P3,P4,P5]))
 
@@ -5488,17 +5656,32 @@ Class Graphics from Object
 	Func init
 		return self
 
+	Func clearRect_1 P1
+		java_do("call",[nHandle,"clearRect",P1])
+		return self
+
 	Func clearRect P1,P2,P3,P4
 		java_do("call",[nHandle,"clearRect",P1,P2,P3,P4])
+		return self
+
+	Func clipRect_1 P1
+		java_do("call",[nHandle,"clipRect",P1])
 		return self
 
 	Func clipRect P1,P2,P3,P4
 		java_do("call",[nHandle,"clipRect",P1,P2,P3,P4])
 		return self
 
+	Func copyArea_1 P1
+		java_do("call",[nHandle,"copyArea",P1])
+		return self
+
 	Func copyArea P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"copyArea",P1,P2,P3,P4,P5,P6])
 		return self
+
+	Func create_1 P1
+		return jFinish(java_do("call",[nHandle,"create",P1]))
 
 	Func create
 		return jFinish(java_do("call",[nHandle,"create"]))
@@ -5513,21 +5696,40 @@ Class Graphics from Object
 		java_do("call",[nHandle,"dispose"])
 		return self
 
+	Func draw3DRect_1 P1
+		java_do("call",[nHandle,"draw3DRect",P1])
+		return self
+
 	Func draw3DRect P1,P2,P3,P4,P5
 		java_do("call",[nHandle,"draw3DRect",P1,P2,P3,P4,P5])
+		return self
+
+	Func drawArc_1 P1
+		java_do("call",[nHandle,"drawArc",P1])
 		return self
 
 	Func drawArc P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"drawArc",P1,P2,P3,P4,P5,P6])
 		return self
 
+	Func drawBytes_1 P1
+		java_do("call",[nHandle,"drawBytes",P1])
+		return self
+
 	Func drawBytes P1,P2,P3,P4,P5
 		java_do("call",[nHandle,"drawBytes",P1,P2,P3,P4,P5])
+		return self
+
+	Func drawChars_1 P1
+		java_do("call",[nHandle,"drawChars",P1])
 		return self
 
 	Func drawChars P1,P2,P3,P4,P5
 		java_do("call",[nHandle,"drawChars",P1,P2,P3,P4,P5])
 		return self
+
+	Func drawImage_1 P1
+		return java_do("call",[nHandle,"drawImage",P1])
 
 	Func drawImage P1,P2,P3,P4
 		return java_do("call",[nHandle,"drawImage",P1,P2,P3,P4])
@@ -5550,8 +5752,16 @@ Class Graphics from Object
 	Func drawImage_11 P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11
 		return java_do("call",[nHandle,"drawImage",P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11])
 
+	Func drawLine_1 P1
+		java_do("call",[nHandle,"drawLine",P1])
+		return self
+
 	Func drawLine P1,P2,P3,P4
 		java_do("call",[nHandle,"drawLine",P1,P2,P3,P4])
+		return self
+
+	Func drawOval_1 P1
+		java_do("call",[nHandle,"drawOval",P1])
 		return self
 
 	Func drawOval P1,P2,P3,P4
@@ -5570,28 +5780,56 @@ Class Graphics from Object
 		java_do("call",[nHandle,"drawPolygon",P1,P2,P3])
 		return self
 
+	Func drawPolyline_1 P1
+		java_do("call",[nHandle,"drawPolyline",P1])
+		return self
+
 	Func drawPolyline P1,P2,P3
 		java_do("call",[nHandle,"drawPolyline",P1,P2,P3])
+		return self
+
+	Func drawRect_1 P1
+		java_do("call",[nHandle,"drawRect",P1])
 		return self
 
 	Func drawRect P1,P2,P3,P4
 		java_do("call",[nHandle,"drawRect",P1,P2,P3,P4])
 		return self
 
+	Func drawRoundRect_1 P1
+		java_do("call",[nHandle,"drawRoundRect",P1])
+		return self
+
 	Func drawRoundRect P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"drawRoundRect",P1,P2,P3,P4,P5,P6])
+		return self
+
+	Func drawString_1 P1
+		java_do("call",[nHandle,"drawString",P1])
 		return self
 
 	Func drawString P1,P2,P3
 		java_do("call",[nHandle,"drawString",P1,P2,P3])
 		return self
 
+	Func fill3DRect_1 P1
+		java_do("call",[nHandle,"fill3DRect",P1])
+		return self
+
 	Func fill3DRect P1,P2,P3,P4,P5
 		java_do("call",[nHandle,"fill3DRect",P1,P2,P3,P4,P5])
 		return self
 
+	Func fillArc_1 P1
+		java_do("call",[nHandle,"fillArc",P1])
+		return self
+
 	Func fillArc P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"fillArc",P1,P2,P3,P4,P5,P6])
+		return self
+
+	Func fillOval_1 P1
+		java_do("call",[nHandle,"fillOval",P1])
 		return self
 
 	Func fillOval P1,P2,P3,P4
@@ -5610,8 +5848,16 @@ Class Graphics from Object
 		java_do("call",[nHandle,"fillPolygon",P1,P2,P3])
 		return self
 
+	Func fillRect_1 P1
+		java_do("call",[nHandle,"fillRect",P1])
+		return self
+
 	Func fillRect P1,P2,P3,P4
 		java_do("call",[nHandle,"fillRect",P1,P2,P3,P4])
+		return self
+
+	Func fillRoundRect_1 P1
+		java_do("call",[nHandle,"fillRoundRect",P1])
 		return self
 
 	Func fillRoundRect P1,P2,P3,P4,P5,P6
@@ -5652,6 +5898,9 @@ Class Graphics from Object
 	Func getFontMetrics_1 P1
 		return jFinish(java_do("call",[nHandle,"getFontMetrics",P1]))
 
+	Func hitClip_1 P1
+		return java_do("call",[nHandle,"hitClip",P1])
+
 	Func hitClip P1,P2,P3,P4
 		return java_do("call",[nHandle,"hitClip",P1,P2,P3,P4])
 
@@ -5681,6 +5930,10 @@ Class Graphics from Object
 
 	Func setXORMode P1
 		java_do("call",[nHandle,"setXORMode",P1])
+		return self
+
+	Func translate_1 P1
+		java_do("call",[nHandle,"translate",P1])
 		return self
 
 	Func translate P1,P2
@@ -5720,6 +5973,10 @@ Class Graphics2D from Graphics
 		java_do("call",[nHandle,"draw",P1])
 		return self
 
+	Func drawGlyphVector_1 P1
+		java_do("call",[nHandle,"drawGlyphVector",P1])
+		return self
+
 	Func drawGlyphVector P1,P2,P3
 		java_do("call",[nHandle,"drawGlyphVector",P1,P2,P3])
 		return self
@@ -5730,8 +5987,16 @@ Class Graphics2D from Graphics
 	Func drawImage_3 P1,P2,P3
 		return java_do("call",[nHandle,"drawImage",P1,P2,P3])
 
+	Func drawRenderableImage_1 P1
+		java_do("call",[nHandle,"drawRenderableImage",P1])
+		return self
+
 	Func drawRenderableImage P1,P2
 		java_do("call",[nHandle,"drawRenderableImage",P1,P2])
+		return self
+
+	Func drawRenderedImage_1 P1
+		java_do("call",[nHandle,"drawRenderedImage",P1])
 		return self
 
 	Func drawRenderedImage P1,P2
@@ -5769,6 +6034,9 @@ Class Graphics2D from Graphics
 	Func getTransform
 		return jFinish(java_do("call",[nHandle,"getTransform"]))
 
+	Func hit_1 P1
+		return java_do("call",[nHandle,"hit",P1])
+
 	Func hit P1,P2,P3
 		return java_do("call",[nHandle,"hit",P1,P2,P3])
 
@@ -5782,6 +6050,10 @@ Class Graphics2D from Graphics
 
 	Func rotate_3 P1,P2,P3
 		java_do("call",[nHandle,"rotate",P1,P2,P3])
+		return self
+
+	Func scale_1 P1
+		java_do("call",[nHandle,"scale",P1])
 		return self
 
 	Func scale P1,P2
@@ -5800,6 +6072,10 @@ Class Graphics2D from Graphics
 		java_do("call",[nHandle,"setPaint",P1])
 		return self
 
+	Func setRenderingHint_1 P1
+		java_do("call",[nHandle,"setRenderingHint",P1])
+		return self
+
 	Func setRenderingHint P1,P2
 		java_do("call",[nHandle,"setRenderingHint",P1,P2])
 		return self
@@ -5814,6 +6090,10 @@ Class Graphics2D from Graphics
 
 	Func setTransform P1
 		java_do("call",[nHandle,"setTransform",P1])
+		return self
+
+	Func shear_1 P1
+		java_do("call",[nHandle,"shear",P1])
 		return self
 
 	Func shear P1,P2
@@ -5884,6 +6164,9 @@ Class GraphicsConfiguration from Object
 	Func init
 		return self
 
+	Func createCompatibleImage_1 P1
+		return jFinish(java_do("call",[nHandle,"createCompatibleImage",P1]))
+
 	Func createCompatibleImage P1,P2
 		return jFinish(java_do("call",[nHandle,"createCompatibleImage",P1,P2]))
 
@@ -5892,6 +6175,9 @@ Class GraphicsConfiguration from Object
 
 	Func createCompatibleImage_3 P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"createCompatibleImage",P1,P2,P3]))
+
+	Func createCompatibleVolatileImage_1 P1
+		return jFinish(java_do("call",[nHandle,"createCompatibleVolatileImage",P1]))
 
 	Func createCompatibleVolatileImage P1,P2
 		return jFinish(java_do("call",[nHandle,"createCompatibleVolatileImage",P1,P2]))
@@ -6037,9 +6323,6 @@ Class GraphicsDeviceWindowTranslucency from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.awt.GraphicsDevice$WindowTranslucency","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.awt.GraphicsDevice$WindowTranslucency","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -6380,6 +6663,10 @@ Class GridBagLayout from Object
 	Func init
 		return self
 
+	Func addLayoutComponent_1 P1
+		java_do("call",[nHandle,"addLayoutComponent",P1])
+		return self
+
 	Func addLayoutComponent P1,P2
 		java_do("call",[nHandle,"addLayoutComponent",P1,P2])
 		return self
@@ -6410,6 +6697,9 @@ Class GridBagLayout from Object
 		java_do("call",[nHandle,"layoutContainer",P1])
 		return self
 
+	Func location_1 P1
+		return jFinish(java_do("call",[nHandle,"location",P1]))
+
 	Func location P1,P2
 		return jFinish(java_do("call",[nHandle,"location",P1,P2]))
 
@@ -6424,6 +6714,10 @@ Class GridBagLayout from Object
 
 	Func removeLayoutComponent P1
 		java_do("call",[nHandle,"removeLayoutComponent",P1])
+		return self
+
+	Func setConstraints_1 P1
+		java_do("call",[nHandle,"setConstraints",P1])
 		return self
 
 	Func setConstraints P1,P2
@@ -6495,6 +6789,10 @@ Class GridLayout from Object
 
 	Func init P1,P2
 		jvReplace(java_do("new",["java.awt.GridLayout",P1,P2])[2])
+		return self
+
+	Func addLayoutComponent_1 P1
+		java_do("call",[nHandle,"addLayoutComponent",P1])
 		return self
 
 	Func addLayoutComponent P1,P2
@@ -6630,8 +6928,14 @@ Class Image from Object
 	Func getHeight P1
 		return java_do("call",[nHandle,"getHeight",P1])
 
+	Func getProperty_1 P1
+		return jFinish(java_do("call",[nHandle,"getProperty",P1]))
+
 	Func getProperty P1,P2
 		return jFinish(java_do("call",[nHandle,"getProperty",P1,P2]))
+
+	Func getScaledInstance_1 P1
+		return jFinish(java_do("call",[nHandle,"getScaledInstance",P1]))
 
 	Func getScaledInstance P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getScaledInstance",P1,P2,P3]))
@@ -6723,6 +7027,10 @@ Class Insets from Object
 
 	Func clone
 		return jFinish(java_do("call",[nHandle,"clone"]))
+
+	Func set_1 P1
+		java_do("call",[nHandle,"set",P1])
+		return self
 
 	Func set P1,P2,P3,P4
 		java_do("call",[nHandle,"set",P1,P2,P3,P4])
@@ -7190,6 +7498,10 @@ Class LayoutManager from JavaObject
 	Func init
 		return self
 
+	Func addLayoutComponent_1 P1
+		java_do("call",[nHandle,"addLayoutComponent",P1])
+		return self
+
 	Func addLayoutComponent P1,P2
 		java_do("call",[nHandle,"addLayoutComponent",P1,P2])
 		return self
@@ -7227,6 +7539,10 @@ Class LayoutManager2 from JavaObject
 	ok
 
 	Func init
+		return self
+
+	Func addLayoutComponent_1 P1
+		java_do("call",[nHandle,"addLayoutComponent",P1])
 		return self
 
 	Func addLayoutComponent P1,P2
@@ -7283,6 +7599,9 @@ Class MultipleGradientPaint from Object
 
 	Func init
 		return self
+
+	Func createContext_1 P1
+		return jFinish(java_do("call",[nHandle,"createContext",P1]))
 
 	Func createContext P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"createContext",P1,P2,P3,P4,P5]))
@@ -7406,6 +7725,10 @@ Class AwtList from Component
 		java_do("call",[nHandle,"delItem",P1])
 		return self
 
+	Func delItems_1 P1
+		java_do("call",[nHandle,"delItems",P1])
+		return self
+
 	Func delItems P1,P2
 		java_do("call",[nHandle,"delItems",P1,P2])
 		return self
@@ -7499,6 +7822,10 @@ Class AwtList from Component
 		java_do("call",[nHandle,"removeItemListener",P1])
 		return self
 
+	Func replaceItem_1 P1
+		java_do("call",[nHandle,"replaceItem",P1])
+		return self
+
 	Func replaceItem P1,P2
 		java_do("call",[nHandle,"replaceItem",P1,P2])
 		return self
@@ -7539,6 +7866,10 @@ Class MediaTracker from Object
 
 	Func init P1
 		jvReplace(java_do("new",["java.awt.MediaTracker",P1])[2])
+		return self
+
+	Func addImage_1 P1
+		java_do("call",[nHandle,"addImage",P1])
 		return self
 
 	Func addImage P1,P2
@@ -7601,6 +7932,9 @@ Class MediaTracker from Object
 
 	Func statusAll P1
 		return java_do("call",[nHandle,"statusAll",P1])
+
+	Func statusID_1 P1
+		return java_do("call",[nHandle,"statusID",P1])
 
 	Func statusID P1,P2
 		return java_do("call",[nHandle,"statusID",P1,P2])
@@ -7676,6 +8010,10 @@ Class Menu from MenuItem
 
 	Func getItemCount
 		return java_do("call",[nHandle,"getItemCount"])
+
+	Func insert_1 P1
+		java_do("call",[nHandle,"insert",P1])
+		return self
 
 	Func insert P1,P2
 		java_do("call",[nHandle,"insert",P1,P2])
@@ -7866,9 +8204,6 @@ Class MultipleGradientPaintColorSpaceType from Enum
 	Func valueOf P1
 		return jFinish(java_do("scall",["java.awt.MultipleGradientPaint$ColorSpaceType","valueOf",P1]))
 
-	Func valueOf_1 P1
-		return jFinish(java_do("scall",["java.awt.MultipleGradientPaint$ColorSpaceType","valueOf",P1]))
-
 	Func valueOf_2 P1,P2
 		return jFinish(java_do("scall",["java.awt.MultipleGradientPaint$ColorSpaceType","valueOf",P1,P2]))
 
@@ -7906,9 +8241,6 @@ Class MultipleGradientPaintCycleMethod from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.awt.MultipleGradientPaint$CycleMethod","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.awt.MultipleGradientPaint$CycleMethod","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -8766,6 +9098,9 @@ Class Paint from JavaObject
 	Func init
 		return self
 
+	Func createContext_1 P1
+		return jFinish(java_do("call",[nHandle,"createContext",P1]))
+
 	Func createContext P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"createContext",P1,P2,P3,P4,P5]))
 
@@ -8808,6 +9143,9 @@ Class PaintContext from JavaObject
 
 	Func getColorModel
 		return jFinish(java_do("call",[nHandle,"getColorModel"]))
+
+	Func getRaster_1 P1
+		return jFinish(java_do("call",[nHandle,"getRaster",P1]))
 
 	Func getRaster P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getRaster",P1,P2,P3,P4]))
@@ -8859,8 +9197,16 @@ Class Point from Point2D
 	Func getLocation
 		return jFinish(java_do("call",[nHandle,"getLocation"]))
 
+	Func move_1 P1
+		java_do("call",[nHandle,"move",P1])
+		return self
+
 	Func move P1,P2
 		java_do("call",[nHandle,"move",P1,P2])
+		return self
+
+	Func translate_1 P1
+		java_do("call",[nHandle,"translate",P1])
 		return self
 
 	Func translate P1,P2
@@ -8919,6 +9265,10 @@ Class Polygon from Object
 		jvReplace(java_do("new",["java.awt.Polygon",P1,P2,P3])[2])
 		return self
 
+	Func addPoint_1 P1
+		java_do("call",[nHandle,"addPoint",P1])
+		return self
+
 	Func addPoint P1,P2
 		java_do("call",[nHandle,"addPoint",P1,P2])
 		return self
@@ -8953,6 +9303,9 @@ Class Polygon from Object
 	Func getPathIterator_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"getPathIterator",P1,P2]))
 
+	Func inside_1 P1
+		return java_do("call",[nHandle,"inside",P1])
+
 	Func inside P1,P2
 		return java_do("call",[nHandle,"inside",P1,P2])
 
@@ -8971,6 +9324,10 @@ Class Polygon from Object
 
 	Func reset
 		java_do("call",[nHandle,"reset"])
+		return self
+
+	Func translate_1 P1
+		java_do("call",[nHandle,"translate",P1])
 		return self
 
 	Func translate P1,P2
@@ -9015,6 +9372,10 @@ Class PopupMenu from Menu
 
 	Func init P1
 		jvReplace(java_do("new",["java.awt.PopupMenu",P1])[2])
+		return self
+
+	Func show_1 P1
+		java_do("call",[nHandle,"show",P1])
 		return self
 
 	Func show P1,P2,P3
@@ -9066,7 +9427,7 @@ Class PrintJob from Object
 	Func init
 		return self
 
-	Func end_
+	Func @end
 		java_do("call",[nHandle,"end"])
 		return self
 
@@ -9145,9 +9506,16 @@ Class Rectangle from Rectangle2D
 	Func getSize
 		return jFinish(java_do("call",[nHandle,"getSize"]))
 
+	Func grow_1 P1
+		java_do("call",[nHandle,"grow",P1])
+		return self
+
 	Func grow P1,P2
 		java_do("call",[nHandle,"grow",P1,P2])
 		return self
+
+	Func inside_1 P1
+		return java_do("call",[nHandle,"inside",P1])
 
 	Func inside P1,P2
 		return java_do("call",[nHandle,"inside",P1,P2])
@@ -9155,12 +9523,24 @@ Class Rectangle from Rectangle2D
 	Func intersection P1
 		return jFinish(java_do("call",[nHandle,"intersection",P1]))
 
+	Func move_1 P1
+		java_do("call",[nHandle,"move",P1])
+		return self
+
 	Func move P1,P2
 		java_do("call",[nHandle,"move",P1,P2])
 		return self
 
+	Func reshape_1 P1
+		java_do("call",[nHandle,"reshape",P1])
+		return self
+
 	Func reshape P1,P2,P3,P4
 		java_do("call",[nHandle,"reshape",P1,P2,P3,P4])
+		return self
+
+	Func resize_1 P1
+		java_do("call",[nHandle,"resize",P1])
 		return self
 
 	Func resize P1,P2
@@ -9203,14 +9583,15 @@ Class Rectangle from Rectangle2D
 		java_do("call",[nHandle,"setSize",P1,P2])
 		return self
 
+	Func translate_1 P1
+		java_do("call",[nHandle,"translate",P1])
+		return self
+
 	Func translate P1,P2
 		java_do("call",[nHandle,"translate",P1,P2])
 		return self
 
 	Func union P1
-		return jFinish(java_do("call",[nHandle,"union",P1]))
-
-	Func union_1 P1
 		return jFinish(java_do("call",[nHandle,"union",P1]))
 
 	Func union_3 P1,P2,P3
@@ -9297,11 +9678,20 @@ Class RenderingHints from Object
 	Func clone
 		return jFinish(java_do("call",[nHandle,"clone"]))
 
+	Func compute_1 P1
+		return jFinish(java_do("call",[nHandle,"compute",P1]))
+
 	Func compute P1,P2
 		return jFinish(java_do("call",[nHandle,"compute",P1,P2]))
 
+	Func computeIfAbsent_1 P1
+		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1]))
+
 	Func computeIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1,P2]))
+
+	Func computeIfPresent_1 P1
+		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1]))
 
 	Func computeIfPresent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1,P2]))
@@ -9315,12 +9705,15 @@ Class RenderingHints from Object
 	Func entrySet
 		return jFinish(java_do("call",[nHandle,"entrySet"]))
 
-	Func forEach_ P1
+	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
 		return self
 
-	Func get_ P1
+	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
+
+	Func getOrDefault_1 P1
+		return jFinish(java_do("call",[nHandle,"getOrDefault",P1]))
 
 	Func getOrDefault P1,P2
 		return jFinish(java_do("call",[nHandle,"getOrDefault",P1,P2]))
@@ -9331,15 +9724,24 @@ Class RenderingHints from Object
 	Func keySet
 		return jFinish(java_do("call",[nHandle,"keySet"]))
 
+	Func merge_1 P1
+		return jFinish(java_do("call",[nHandle,"merge",P1]))
+
 	Func merge P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"merge",P1,P2,P3]))
 
-	Func put_ P1,P2
+	Func @put_1 P1
+		return jFinish(java_do("call",[nHandle,"put",P1]))
+
+	Func @put P1,P2
 		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
 
 	Func putAll P1
 		java_do("call",[nHandle,"putAll",P1])
 		return self
+
+	Func putIfAbsent_1 P1
+		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1]))
 
 	Func putIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1,P2]))
@@ -9352,6 +9754,9 @@ Class RenderingHints from Object
 
 	Func remove_2 P1,P2
 		return java_do("call",[nHandle,"remove",P1,P2])
+
+	Func replace_1 P1
+		return java_do("call",[nHandle,"replace",P1])
 
 	Func replace P1,P2
 		return jFinish(java_do("call",[nHandle,"replace",P1,P2]))
@@ -9572,6 +9977,9 @@ Class Robot from Object
 	Func getAutoDelay
 		return java_do("call",[nHandle,"getAutoDelay"])
 
+	Func getPixelColor_1 P1
+		return jFinish(java_do("call",[nHandle,"getPixelColor",P1]))
+
 	Func getPixelColor P1,P2
 		return jFinish(java_do("call",[nHandle,"getPixelColor",P1,P2]))
 
@@ -9584,6 +9992,10 @@ Class Robot from Object
 
 	Func keyRelease P1
 		java_do("call",[nHandle,"keyRelease",P1])
+		return self
+
+	Func mouseMove_1 P1
+		java_do("call",[nHandle,"mouseMove",P1])
 		return self
 
 	Func mouseMove P1,P2
@@ -9895,6 +10307,10 @@ Class Scrollbar from Component
 		java_do("call",[nHandle,"setValueIsAdjusting",P1])
 		return self
 
+	Func setValues_1 P1
+		java_do("call",[nHandle,"setValues",P1])
+		return self
+
 	Func setValues P1,P2,P3,P4
 		java_do("call",[nHandle,"setValues",P1,P2,P3,P4])
 		return self
@@ -9936,7 +10352,7 @@ Class SecondaryLoop from JavaObject
 	Func enter
 		return java_do("call",[nHandle,"enter"])
 
-	Func exit_
+	Func @exit
 		return java_do("call",[nHandle,"exit"])
 
 # java.awt.Shape (interface)
@@ -10301,6 +10717,10 @@ Class SystemTray from Object
 		java_do("call",[nHandle,"add",P1])
 		return self
 
+	Func addPropertyChangeListener_1 P1
+		java_do("call",[nHandle,"addPropertyChangeListener",P1])
+		return self
+
 	Func addPropertyChangeListener P1,P2
 		java_do("call",[nHandle,"addPropertyChangeListener",P1,P2])
 		return self
@@ -10322,6 +10742,10 @@ Class SystemTray from Object
 
 	Func remove P1
 		java_do("call",[nHandle,"remove",P1])
+		return self
+
+	Func removePropertyChangeListener_1 P1
+		java_do("call",[nHandle,"removePropertyChangeListener",P1])
 		return self
 
 	Func removePropertyChangeListener P1,P2
@@ -10364,6 +10788,10 @@ Class Taskbar from Object
 	Func isTaskbarSupported
 		return java_do("scall",["java.awt.Taskbar","isTaskbarSupported"])
 
+	Func requestUserAttention_1 P1
+		java_do("call",[nHandle,"requestUserAttention",P1])
+		return self
+
 	Func requestUserAttention P1,P2
 		java_do("call",[nHandle,"requestUserAttention",P1,P2])
 		return self
@@ -10388,12 +10816,24 @@ Class Taskbar from Object
 		java_do("call",[nHandle,"setProgressValue",P1])
 		return self
 
+	Func setWindowIconBadge_1 P1
+		java_do("call",[nHandle,"setWindowIconBadge",P1])
+		return self
+
 	Func setWindowIconBadge P1,P2
 		java_do("call",[nHandle,"setWindowIconBadge",P1,P2])
 		return self
 
+	Func setWindowProgressState_1 P1
+		java_do("call",[nHandle,"setWindowProgressState",P1])
+		return self
+
 	Func setWindowProgressState P1,P2
 		java_do("call",[nHandle,"setWindowProgressState",P1,P2])
+		return self
+
+	Func setWindowProgressValue_1 P1
+		java_do("call",[nHandle,"setWindowProgressValue",P1])
 		return self
 
 	Func setWindowProgressValue P1,P2
@@ -10432,9 +10872,6 @@ Class TaskbarFeature from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.awt.Taskbar$Feature","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.awt.Taskbar$Feature","valueOf",P1]))
 
 	Func valueOf_2 P1,P2
@@ -10477,7 +10914,7 @@ Class TaskbarFeature from Enum
 Class TaskbarState from Enum
 
 	cJavaClass = "java.awt.Taskbar$State"
-	OFF_
+	OFF
 	NORMAL
 	PAUSED
 	INDETERMINATE
@@ -10502,16 +10939,13 @@ Class TaskbarState from Enum
 	Func valueOf P1
 		return jFinish(java_do("scall",["java.awt.Taskbar$State","valueOf",P1]))
 
-	Func valueOf_1 P1
-		return jFinish(java_do("scall",["java.awt.Taskbar$State","valueOf",P1]))
-
 	Func valueOf_2 P1,P2
 		return jFinish(java_do("scall",["java.awt.Taskbar$State","valueOf",P1,P2]))
 
 	Func values
 		return jFinish(java_do("scall",["java.awt.Taskbar$State","values"]))
 
-	Func GetOFF_
+	Func GetOFF
 		return jFinish(java_do("sget",["java.awt.Taskbar$State","OFF"]))
 
 	Func GetNORMAL
@@ -10574,6 +11008,10 @@ Class TextComponent from Component
 
 	Func removeTextListener P1
 		java_do("call",[nHandle,"removeTextListener",P1])
+		return self
+
+	Func select_1 P1
+		java_do("call",[nHandle,"select",P1])
 		return self
 
 	Func select P1,P2
@@ -10641,11 +11079,17 @@ Class TextArea from TextComponent
 	Func getColumns
 		return java_do("call",[nHandle,"getColumns"])
 
+	Func getMinimumSize_1 P1
+		return jFinish(java_do("call",[nHandle,"getMinimumSize",P1]))
+
 	Func getMinimumSize_0
 		return jFinish(java_do("call",[nHandle,"getMinimumSize"]))
 
 	Func getMinimumSize_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"getMinimumSize",P1,P2]))
+
+	Func getPreferredSize_1 P1
+		return jFinish(java_do("call",[nHandle,"getPreferredSize",P1]))
 
 	Func getPreferredSize_0
 		return jFinish(java_do("call",[nHandle,"getPreferredSize"]))
@@ -10659,13 +11103,24 @@ Class TextArea from TextComponent
 	Func getScrollbarVisibility
 		return java_do("call",[nHandle,"getScrollbarVisibility"])
 
+	Func insert_1 P1
+		java_do("call",[nHandle,"insert",P1])
+		return self
+
 	Func insert P1,P2
 		java_do("call",[nHandle,"insert",P1,P2])
+		return self
+
+	Func insertText_1 P1
+		java_do("call",[nHandle,"insertText",P1])
 		return self
 
 	Func insertText P1,P2
 		java_do("call",[nHandle,"insertText",P1,P2])
 		return self
+
+	Func minimumSize_1 P1
+		return jFinish(java_do("call",[nHandle,"minimumSize",P1]))
 
 	Func minimumSize_0
 		return jFinish(java_do("call",[nHandle,"minimumSize"]))
@@ -10673,14 +11128,25 @@ Class TextArea from TextComponent
 	Func minimumSize_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"minimumSize",P1,P2]))
 
+	Func preferredSize_1 P1
+		return jFinish(java_do("call",[nHandle,"preferredSize",P1]))
+
 	Func preferredSize_0
 		return jFinish(java_do("call",[nHandle,"preferredSize"]))
 
 	Func preferredSize_2 P1,P2
 		return jFinish(java_do("call",[nHandle,"preferredSize",P1,P2]))
 
+	Func replaceRange_1 P1
+		java_do("call",[nHandle,"replaceRange",P1])
+		return self
+
 	Func replaceRange P1,P2,P3
 		java_do("call",[nHandle,"replaceRange",P1,P2,P3])
+		return self
+
+	Func replaceText_1 P1
+		java_do("call",[nHandle,"replaceText",P1])
 		return self
 
 	Func replaceText P1,P2,P3
@@ -10810,6 +11276,9 @@ Class TexturePaint from Object
 		jvReplace(java_do("new",["java.awt.TexturePaint",P1,P2])[2])
 		return self
 
+	Func createContext_1 P1
+		return jFinish(java_do("call",[nHandle,"createContext",P1]))
+
 	Func createContext P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"createContext",P1,P2,P3,P4,P5]))
 
@@ -10852,8 +11321,16 @@ Class Toolkit from Object
 	Func init
 		return self
 
+	Func addAWTEventListener_1 P1
+		java_do("call",[nHandle,"addAWTEventListener",P1])
+		return self
+
 	Func addAWTEventListener P1,P2
 		java_do("call",[nHandle,"addAWTEventListener",P1,P2])
+		return self
+
+	Func addPropertyChangeListener_1 P1
+		java_do("call",[nHandle,"addPropertyChangeListener",P1])
 		return self
 
 	Func addPropertyChangeListener P1,P2
@@ -10867,11 +11344,20 @@ Class Toolkit from Object
 		java_do("call",[nHandle,"beep"])
 		return self
 
+	Func checkImage_1 P1
+		return java_do("call",[nHandle,"checkImage",P1])
+
 	Func checkImage P1,P2,P3,P4
 		return java_do("call",[nHandle,"checkImage",P1,P2,P3,P4])
 
+	Func createCustomCursor_1 P1
+		return jFinish(java_do("call",[nHandle,"createCustomCursor",P1]))
+
 	Func createCustomCursor P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"createCustomCursor",P1,P2,P3]))
+
+	Func createDragGestureRecognizer_1 P1
+		return jFinish(java_do("call",[nHandle,"createDragGestureRecognizer",P1]))
 
 	Func createDragGestureRecognizer P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"createDragGestureRecognizer",P1,P2,P3,P4,P5]))
@@ -10893,6 +11379,9 @@ Class Toolkit from Object
 
 	Func getAWTEventListeners_1 P1
 		return jFinish(java_do("call",[nHandle,"getAWTEventListeners",P1]))
+
+	Func getBestCursorSize_1 P1
+		return jFinish(java_do("call",[nHandle,"getBestCursorSize",P1]))
 
 	Func getBestCursorSize P1,P2
 		return jFinish(java_do("call",[nHandle,"getBestCursorSize",P1,P2]))
@@ -10927,6 +11416,9 @@ Class Toolkit from Object
 	Func getMenuShortcutKeyMaskEx
 		return java_do("call",[nHandle,"getMenuShortcutKeyMaskEx"])
 
+	Func getPrintJob_1 P1
+		return jFinish(java_do("call",[nHandle,"getPrintJob",P1]))
+
 	Func getPrintJob P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getPrintJob",P1,P2,P3]))
 
@@ -10935,6 +11427,9 @@ Class Toolkit from Object
 
 	Func getPrintJob_4 P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getPrintJob",P1,P2,P3,P4]))
+
+	Func getProperty_1 P1
+		return jFinish(java_do("scall",["java.awt.Toolkit","getProperty",P1]))
 
 	Func getProperty P1,P2
 		return jFinish(java_do("scall",["java.awt.Toolkit","getProperty",P1,P2]))
@@ -10984,11 +11479,18 @@ Class Toolkit from Object
 	Func mapInputMethodHighlight P1
 		return jFinish(java_do("call",[nHandle,"mapInputMethodHighlight",P1]))
 
+	Func prepareImage_1 P1
+		return java_do("call",[nHandle,"prepareImage",P1])
+
 	Func prepareImage P1,P2,P3,P4
 		return java_do("call",[nHandle,"prepareImage",P1,P2,P3,P4])
 
 	Func removeAWTEventListener P1
 		java_do("call",[nHandle,"removeAWTEventListener",P1])
+		return self
+
+	Func removePropertyChangeListener_1 P1
+		java_do("call",[nHandle,"removePropertyChangeListener",P1])
 		return self
 
 	Func removePropertyChangeListener P1,P2
@@ -10997,6 +11499,10 @@ Class Toolkit from Object
 
 	Func setDynamicLayout P1
 		java_do("call",[nHandle,"setDynamicLayout",P1])
+		return self
+
+	Func setLockingKeyState_1 P1
+		java_do("call",[nHandle,"setLockingKeyState",P1])
 		return self
 
 	Func setLockingKeyState P1,P2
@@ -11075,6 +11581,10 @@ Class TrayIcon from Object
 
 	Func addMouseMotionListener P1
 		java_do("call",[nHandle,"addMouseMotionListener",P1])
+		return self
+
+	Func displayMessage_1 P1
+		java_do("call",[nHandle,"displayMessage",P1])
 		return self
 
 	Func displayMessage P1,P2,P3
@@ -11168,9 +11678,6 @@ Class TrayIconMessageType from Enum
 	Func valueOf P1
 		return jFinish(java_do("scall",["java.awt.TrayIcon$MessageType","valueOf",P1]))
 
-	Func valueOf_1 P1
-		return jFinish(java_do("scall",["java.awt.TrayIcon$MessageType","valueOf",P1]))
-
 	Func valueOf_2 P1,P2
 		return jFinish(java_do("scall",["java.awt.TrayIcon$MessageType","valueOf",P1,P2]))
 
@@ -11214,9 +11721,6 @@ Class WindowType from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.awt.Window$Type","valueOf",P1]))
-
-	Func valueOf_1 P1
 		return jFinish(java_do("scall",["java.awt.Window$Type","valueOf",P1]))
 
 	Func valueOf_2 P1,P2

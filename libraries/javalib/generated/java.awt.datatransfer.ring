@@ -98,6 +98,10 @@ Class Clipboard from Object
 		java_do("call",[nHandle,"removeFlavorListener",P1])
 		return self
 
+	Func setContents_1 P1
+		java_do("call",[nHandle,"setContents",P1])
+		return self
+
 	Func setContents P1,P2
 		java_do("call",[nHandle,"setContents",P1,P2])
 		return self
@@ -121,6 +125,10 @@ Class ClipboardOwner from JavaObject
 	ok
 
 	Func init
+		return self
+
+	Func lostOwnership_1 P1
+		java_do("call",[nHandle,"lostOwnership",P1])
 		return self
 
 	Func lostOwnership P1,P2
@@ -436,6 +444,10 @@ Class StringSelection from Object
 	Func isDataFlavorSupported P1
 		return java_do("call",[nHandle,"isDataFlavorSupported",P1])
 
+	Func lostOwnership_1 P1
+		java_do("call",[nHandle,"lostOwnership",P1])
+		return self
+
 	Func lostOwnership P1,P2
 		java_do("call",[nHandle,"lostOwnership",P1,P2])
 		return self
@@ -461,8 +473,16 @@ Class SystemFlavorMap from Object
 	Func init
 		return self
 
+	Func addFlavorForUnencodedNative_1 P1
+		java_do("call",[nHandle,"addFlavorForUnencodedNative",P1])
+		return self
+
 	Func addFlavorForUnencodedNative P1,P2
 		java_do("call",[nHandle,"addFlavorForUnencodedNative",P1,P2])
+		return self
+
+	Func addUnencodedNativeForFlavor_1 P1
+		java_do("call",[nHandle,"addUnencodedNativeForFlavor",P1])
 		return self
 
 	Func addUnencodedNativeForFlavor P1,P2
@@ -499,8 +519,16 @@ Class SystemFlavorMap from Object
 	Func isJavaMIMEType P1
 		return java_do("scall",["java.awt.datatransfer.SystemFlavorMap","isJavaMIMEType",P1])
 
+	Func setFlavorsForNative_1 P1
+		java_do("call",[nHandle,"setFlavorsForNative",P1])
+		return self
+
 	Func setFlavorsForNative P1,P2
 		java_do("call",[nHandle,"setFlavorsForNative",P1,P2])
+		return self
+
+	Func setNativesForFlavor_1 P1
+		java_do("call",[nHandle,"setNativesForFlavor",P1])
 		return self
 
 	Func setNativesForFlavor P1,P2

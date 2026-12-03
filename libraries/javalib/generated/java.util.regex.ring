@@ -38,13 +38,13 @@ Class MatchResult from JavaObject
 	Func init
 		return self
 
-	Func end_
+	Func @end
 		return java_do("call",[nHandle,"end"])
 
-	Func end__0
+	Func @end_0
 		return java_do("call",[nHandle,"end"])
 
-	Func end__1 P1
+	Func @end_1 P1
 		return java_do("call",[nHandle,"end",P1])
 
 	Func group
@@ -95,19 +95,22 @@ Class Matcher from Object
 	Func init
 		return self
 
+	Func appendReplacement_1 P1
+		return jFinish(java_do("call",[nHandle,"appendReplacement",P1]))
+
 	Func appendReplacement P1,P2
 		return jFinish(java_do("call",[nHandle,"appendReplacement",P1,P2]))
 
 	Func appendTail P1
 		return jFinish(java_do("call",[nHandle,"appendTail",P1]))
 
-	Func end_
+	Func @end
 		return java_do("call",[nHandle,"end"])
 
-	Func end__0
+	Func @end_0
 		return java_do("call",[nHandle,"end"])
 
-	Func end__1 P1
+	Func @end_1 P1
 		return java_do("call",[nHandle,"end",P1])
 
 	Func find
@@ -157,6 +160,9 @@ Class Matcher from Object
 
 	Func quoteReplacement P1
 		return jFinish(java_do("scall",["java.util.regex.Matcher","quoteReplacement",P1]))
+
+	Func region_1 P1
+		return jFinish(java_do("call",[nHandle,"region",P1]))
 
 	Func region P1,P2
 		return jFinish(java_do("call",[nHandle,"region",P1,P2]))
@@ -260,6 +266,9 @@ Class Pattern from Object
 	Func matcher P1
 		return jFinish(java_do("call",[nHandle,"matcher",P1]))
 
+	Func matches_1 P1
+		return java_do("scall",["java.util.regex.Pattern","matches",P1])
+
 	Func matches P1,P2
 		return java_do("scall",["java.util.regex.Pattern","matches",P1,P2])
 
@@ -283,6 +292,9 @@ Class Pattern from Object
 
 	Func splitAsStream P1
 		return jFinish(java_do("call",[nHandle,"splitAsStream",P1]))
+
+	Func splitWithDelimiters_1 P1
+		return jFinish(java_do("call",[nHandle,"splitWithDelimiters",P1]))
 
 	Func splitWithDelimiters P1,P2
 		return jFinish(java_do("call",[nHandle,"splitWithDelimiters",P1,P2]))

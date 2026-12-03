@@ -96,6 +96,9 @@ Class Monitor from NotificationBroadcasterSupport
 		java_do("call",[nHandle,"preDeregister"])
 		return self
 
+	Func preRegister_1 P1
+		return jFinish(java_do("call",[nHandle,"preRegister",P1]))
+
 	Func preRegister P1,P2
 		return jFinish(java_do("call",[nHandle,"preRegister",P1,P2]))
 
@@ -409,6 +412,10 @@ Class GaugeMonitor from Monitor
 		java_do("call",[nHandle,"setNotifyLow",P1])
 		return self
 
+	Func setThresholds_1 P1
+		java_do("call",[nHandle,"setThresholds",P1])
+		return self
+
 	Func setThresholds P1,P2
 		java_do("call",[nHandle,"setThresholds",P1,P2])
 		return self
@@ -515,6 +522,10 @@ Class GaugeMonitorMBean from JavaObject
 
 	Func setObservedObject P1
 		java_do("call",[nHandle,"setObservedObject",P1])
+		return self
+
+	Func setThresholds_1 P1
+		java_do("call",[nHandle,"setThresholds",P1])
 		return self
 
 	Func setThresholds P1,P2

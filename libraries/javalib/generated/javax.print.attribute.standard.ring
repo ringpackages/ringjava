@@ -1614,6 +1614,9 @@ Class MediaPrintableArea from Object
 	Func getY P1
 		return java_do("call",[nHandle,"getY",P1])
 
+	Func toString_1 P1
+		return jFinish(java_do("call",[nHandle,"toString",P1]))
+
 	Func toString_0
 		return jFinish(java_do("call",[nHandle,"toString"]))
 
@@ -1647,6 +1650,9 @@ Class MediaSize from Size2DSyntax
 	Func init P1,P2,P3
 		jvReplace(java_do("new",["javax.print.attribute.standard.MediaSize",P1,P2,P3])[2])
 		return self
+
+	Func findMedia_1 P1
+		return jFinish(java_do("scall",["javax.print.attribute.standard.MediaSize","findMedia",P1]))
 
 	Func findMedia P1,P2,P3
 		return jFinish(java_do("scall",["javax.print.attribute.standard.MediaSize","findMedia",P1,P2,P3]))
@@ -2467,7 +2473,7 @@ Class MediaTray from Media
 	ENVELOPE
 	MANUAL
 	LARGE_CAPACITY
-	MAIN_
+	MAIN
 	SIDE
 
 	if classname(self) = "mediatray"
@@ -2504,7 +2510,7 @@ Class MediaTray from Media
 	Func GetLARGE_CAPACITY
 		return jFinish(java_do("sget",["javax.print.attribute.standard.MediaTray","LARGE_CAPACITY"]))
 
-	Func GetMAIN_
+	Func GetMAIN
 		return jFinish(java_do("sget",["javax.print.attribute.standard.MediaTray","MAIN"]))
 
 	Func GetSIDE
@@ -3330,7 +3336,7 @@ Class PrinterState from EnumSyntax
 Class PrinterStateReason from EnumSyntax
 
 	cJavaClass = "javax.print.attribute.standard.PrinterStateReason"
-	OTHER_
+	OTHER
 	MEDIA_NEEDED
 	MEDIA_JAM
 	MOVING_TO_PAUSED
@@ -3386,7 +3392,7 @@ Class PrinterStateReason from EnumSyntax
 	Func getName
 		return jFinish(java_do("call",[nHandle,"getName"]))
 
-	Func GetOTHER_
+	Func GetOTHER
 		return jFinish(java_do("sget",["javax.print.attribute.standard.PrinterStateReason","OTHER"]))
 
 	Func GetMEDIA_NEEDED

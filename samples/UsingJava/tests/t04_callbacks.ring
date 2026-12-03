@@ -51,7 +51,7 @@ oPool = (new Executors).newFixedThreadPool(2)
 oFuture = oPool.submit(jCallback("compute"))
 nWait = 0
 jWaitUntil("futureDone",5000)
-jtCheck("future value",oFuture.get_(),42)
+jtCheck("future value",oFuture.@get(),42)
 oPool.shutdown()
 
 jtSummary()
