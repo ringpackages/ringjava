@@ -124,13 +124,7 @@ Class SaxAttributes from JavaObject
 		return self
 
 	Func getIndex P1
-		return java_do("call",[nHandle,"getIndex",P1])
-
-	Func getIndex_1 P1
-		return java_do("call",[nHandle,"getIndex",P1])
-
-	Func getIndex_2 P1,P2
-		return java_do("call",[nHandle,"getIndex",P1,P2])
+		return java_do("callone",[nHandle,"getIndex",P1])
 
 	Func getLength
 		return java_do("call",[nHandle,"getLength"])
@@ -142,25 +136,13 @@ Class SaxAttributes from JavaObject
 		return jFinish(java_do("call",[nHandle,"getQName",P1]))
 
 	Func getType P1
-		return jFinish(java_do("call",[nHandle,"getType",P1]))
-
-	Func getType_1 P1
-		return jFinish(java_do("call",[nHandle,"getType",P1]))
-
-	Func getType_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getType",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"getType",P1]))
 
 	Func getURI P1
 		return jFinish(java_do("call",[nHandle,"getURI",P1]))
 
 	Func getValue P1
-		return jFinish(java_do("call",[nHandle,"getValue",P1]))
-
-	Func getValue_1 P1
-		return jFinish(java_do("call",[nHandle,"getValue",P1]))
-
-	Func getValue_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getValue",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"getValue",P1]))
 
 # org.xml.sax.ContentHandler (interface)
 Class SaxContentHandler from JavaObject
@@ -183,16 +165,8 @@ Class SaxContentHandler from JavaObject
 	Func init
 		return self
 
-	Func characters_1 P1
-		java_do("call",[nHandle,"characters",P1])
-		return self
-
 	Func characters P1,P2,P3
 		java_do("call",[nHandle,"characters",P1,P2,P3])
-		return self
-
-	Func declaration_1 P1
-		java_do("call",[nHandle,"declaration",P1])
 		return self
 
 	Func declaration P1,P2,P3
@@ -203,10 +177,6 @@ Class SaxContentHandler from JavaObject
 		java_do("call",[nHandle,"endDocument"])
 		return self
 
-	Func endElement_1 P1
-		java_do("call",[nHandle,"endElement",P1])
-		return self
-
 	Func endElement P1,P2,P3
 		java_do("call",[nHandle,"endElement",P1,P2,P3])
 		return self
@@ -215,16 +185,8 @@ Class SaxContentHandler from JavaObject
 		java_do("call",[nHandle,"endPrefixMapping",P1])
 		return self
 
-	Func ignorableWhitespace_1 P1
-		java_do("call",[nHandle,"ignorableWhitespace",P1])
-		return self
-
 	Func ignorableWhitespace P1,P2,P3
 		java_do("call",[nHandle,"ignorableWhitespace",P1,P2,P3])
-		return self
-
-	Func processingInstruction_1 P1
-		java_do("call",[nHandle,"processingInstruction",P1])
 		return self
 
 	Func processingInstruction P1,P2
@@ -243,16 +205,8 @@ Class SaxContentHandler from JavaObject
 		java_do("call",[nHandle,"startDocument"])
 		return self
 
-	Func startElement_1 P1
-		java_do("call",[nHandle,"startElement",P1])
-		return self
-
 	Func startElement P1,P2,P3,P4
 		java_do("call",[nHandle,"startElement",P1,P2,P3,P4])
-		return self
-
-	Func startPrefixMapping_1 P1
-		java_do("call",[nHandle,"startPrefixMapping",P1])
 		return self
 
 	Func startPrefixMapping P1,P2
@@ -280,16 +234,8 @@ Class DTDHandler from JavaObject
 	Func init
 		return self
 
-	Func notationDecl_1 P1
-		java_do("call",[nHandle,"notationDecl",P1])
-		return self
-
 	Func notationDecl P1,P2,P3
 		java_do("call",[nHandle,"notationDecl",P1,P2,P3])
-		return self
-
-	Func unparsedEntityDecl_1 P1
-		java_do("call",[nHandle,"unparsedEntityDecl",P1])
 		return self
 
 	Func unparsedEntityDecl P1,P2,P3,P4
@@ -317,10 +263,6 @@ Class DocumentHandler from JavaObject
 	Func init
 		return self
 
-	Func characters_1 P1
-		java_do("call",[nHandle,"characters",P1])
-		return self
-
 	Func characters P1,P2,P3
 		java_do("call",[nHandle,"characters",P1,P2,P3])
 		return self
@@ -333,16 +275,8 @@ Class DocumentHandler from JavaObject
 		java_do("call",[nHandle,"endElement",P1])
 		return self
 
-	Func ignorableWhitespace_1 P1
-		java_do("call",[nHandle,"ignorableWhitespace",P1])
-		return self
-
 	Func ignorableWhitespace P1,P2,P3
 		java_do("call",[nHandle,"ignorableWhitespace",P1,P2,P3])
-		return self
-
-	Func processingInstruction_1 P1
-		java_do("call",[nHandle,"processingInstruction",P1])
 		return self
 
 	Func processingInstruction P1,P2
@@ -355,10 +289,6 @@ Class DocumentHandler from JavaObject
 
 	Func startDocument
 		java_do("call",[nHandle,"startDocument"])
-		return self
-
-	Func startElement_1 P1
-		java_do("call",[nHandle,"startElement",P1])
 		return self
 
 	Func startElement P1,P2
@@ -385,9 +315,6 @@ Class EntityResolver from JavaObject
 
 	Func init
 		return self
-
-	Func resolveEntity_1 P1
-		return jFinish(java_do("call",[nHandle,"resolveEntity",P1]))
 
 	Func resolveEntity P1,P2
 		return jFinish(java_do("call",[nHandle,"resolveEntity",P1,P2]))
@@ -446,10 +373,6 @@ Class HandlerBase from Object
 	Func init
 		return self
 
-	Func characters_1 P1
-		java_do("call",[nHandle,"characters",P1])
-		return self
-
 	Func characters P1,P2,P3
 		java_do("call",[nHandle,"characters",P1,P2,P3])
 		return self
@@ -470,32 +393,17 @@ Class HandlerBase from Object
 		java_do("call",[nHandle,"fatalError",P1])
 		return self
 
-	Func ignorableWhitespace_1 P1
-		java_do("call",[nHandle,"ignorableWhitespace",P1])
-		return self
-
 	Func ignorableWhitespace P1,P2,P3
 		java_do("call",[nHandle,"ignorableWhitespace",P1,P2,P3])
-		return self
-
-	Func notationDecl_1 P1
-		java_do("call",[nHandle,"notationDecl",P1])
 		return self
 
 	Func notationDecl P1,P2,P3
 		java_do("call",[nHandle,"notationDecl",P1,P2,P3])
 		return self
 
-	Func processingInstruction_1 P1
-		java_do("call",[nHandle,"processingInstruction",P1])
-		return self
-
 	Func processingInstruction P1,P2
 		java_do("call",[nHandle,"processingInstruction",P1,P2])
 		return self
-
-	Func resolveEntity_1 P1
-		return jFinish(java_do("call",[nHandle,"resolveEntity",P1]))
 
 	Func resolveEntity P1,P2
 		return jFinish(java_do("call",[nHandle,"resolveEntity",P1,P2]))
@@ -508,16 +416,8 @@ Class HandlerBase from Object
 		java_do("call",[nHandle,"startDocument"])
 		return self
 
-	Func startElement_1 P1
-		java_do("call",[nHandle,"startElement",P1])
-		return self
-
 	Func startElement P1,P2
 		java_do("call",[nHandle,"startElement",P1,P2])
-		return self
-
-	Func unparsedEntityDecl_1 P1
-		java_do("call",[nHandle,"unparsedEntityDecl",P1])
 		return self
 
 	Func unparsedEntityDecl P1,P2,P3,P4
@@ -831,20 +731,12 @@ Class XMLFilter from JavaObject
 		java_do("call",[nHandle,"setErrorHandler",P1])
 		return self
 
-	Func setFeature_1 P1
-		java_do("call",[nHandle,"setFeature",P1])
-		return self
-
 	Func setFeature P1,P2
 		java_do("call",[nHandle,"setFeature",P1,P2])
 		return self
 
 	Func setParent P1
 		java_do("call",[nHandle,"setParent",P1])
-		return self
-
-	Func setProperty_1 P1
-		java_do("call",[nHandle,"setProperty",P1])
 		return self
 
 	Func setProperty P1,P2
@@ -910,16 +802,8 @@ Class SaxXMLReader from JavaObject
 		java_do("call",[nHandle,"setErrorHandler",P1])
 		return self
 
-	Func setFeature_1 P1
-		java_do("call",[nHandle,"setFeature",P1])
-		return self
-
 	Func setFeature P1,P2
 		java_do("call",[nHandle,"setFeature",P1,P2])
-		return self
-
-	Func setProperty_1 P1
-		java_do("call",[nHandle,"setProperty",P1])
 		return self
 
 	Func setProperty P1,P2

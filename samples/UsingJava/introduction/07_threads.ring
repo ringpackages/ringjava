@@ -25,7 +25,7 @@ next
 oPool = (new Executors).newFixedThreadPool(2)
 oFuture = oPool.submit(jCallback("compute"))
 jWaitUntil("futureDone",5000)
-? "future = " + oFuture.@get()
+? "future = " + oFuture.@get(NULL)
 oPool.shutdown()
 
 func work aArgs

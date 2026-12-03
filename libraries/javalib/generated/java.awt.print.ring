@@ -63,20 +63,8 @@ Class Book from Object
 	Func init
 		return self
 
-	Func append_1 P1
-		java_do("call",[nHandle,"append",P1])
-		return self
-
-	Func append P1,P2
-		java_do("call",[nHandle,"append",P1,P2])
-		return self
-
-	Func append_2 P1,P2
-		java_do("call",[nHandle,"append",P1,P2])
-		return self
-
-	Func append_3 P1,P2,P3
-		java_do("call",[nHandle,"append",P1,P2,P3])
+	Func append P1
+		java_do("callone",[nHandle,"append",P1])
 		return self
 
 	Func getNumberOfPages
@@ -87,10 +75,6 @@ Class Book from Object
 
 	Func getPrintable P1
 		return jFinish(java_do("call",[nHandle,"getPrintable",P1]))
-
-	Func setPage_1 P1
-		java_do("call",[nHandle,"setPage",P1])
-		return self
 
 	Func setPage P1,P2,P3
 		java_do("call",[nHandle,"setPage",P1,P2,P3])
@@ -246,16 +230,8 @@ Class Paper from Object
 	Func getWidth
 		return java_do("call",[nHandle,"getWidth"])
 
-	Func setImageableArea_1 P1
-		java_do("call",[nHandle,"setImageableArea",P1])
-		return self
-
 	Func setImageableArea P1,P2,P3,P4
 		java_do("call",[nHandle,"setImageableArea",P1,P2,P3,P4])
-		return self
-
-	Func setSize_1 P1
-		java_do("call",[nHandle,"setSize",P1])
 		return self
 
 	Func setSize P1,P2
@@ -284,9 +260,6 @@ Class Printable from JavaObject
 
 	Func init
 		return self
-
-	Func print_1 P1
-		return java_do("call",[nHandle,"print",P1])
 
 	Func print P1,P2,P3
 		return java_do("call",[nHandle,"print",P1,P2,P3])
@@ -415,14 +388,8 @@ Class PrinterJob from Object
 		java_do("call",[nHandle,"cancel"])
 		return self
 
-	Func defaultPage
-		return jFinish(java_do("call",[nHandle,"defaultPage"]))
-
-	Func defaultPage_0
-		return jFinish(java_do("call",[nHandle,"defaultPage"]))
-
-	Func defaultPage_1 P1
-		return jFinish(java_do("call",[nHandle,"defaultPage",P1]))
+	Func defaultPage P1
+		return jFinish(java_do("callone",[nHandle,"defaultPage",P1]))
 
 	Func getCopies
 		return java_do("call",[nHandle,"getCopies"])
@@ -454,26 +421,12 @@ Class PrinterJob from Object
 	Func pageDialog P1
 		return jFinish(java_do("call",[nHandle,"pageDialog",P1]))
 
-	Func print_0
-		java_do("call",[nHandle,"print"])
-		return self
-
 	Func print P1
-		java_do("call",[nHandle,"print",P1])
+		java_do("callone",[nHandle,"print",P1])
 		return self
 
-	Func print_1 P1
-		java_do("call",[nHandle,"print",P1])
-		return self
-
-	Func printDialog
-		return java_do("call",[nHandle,"printDialog"])
-
-	Func printDialog_0
-		return java_do("call",[nHandle,"printDialog"])
-
-	Func printDialog_1 P1
-		return java_do("call",[nHandle,"printDialog",P1])
+	Func printDialog P1
+		return java_do("callone",[nHandle,"printDialog",P1])
 
 	Func setCopies P1
 		java_do("call",[nHandle,"setCopies",P1])
@@ -488,15 +441,7 @@ Class PrinterJob from Object
 		return self
 
 	Func setPrintable P1
-		java_do("call",[nHandle,"setPrintable",P1])
-		return self
-
-	Func setPrintable_1 P1
-		java_do("call",[nHandle,"setPrintable",P1])
-		return self
-
-	Func setPrintable_2 P1,P2
-		java_do("call",[nHandle,"setPrintable",P1,P2])
+		java_do("callone",[nHandle,"setPrintable",P1])
 		return self
 
 	Func setPrintService P1

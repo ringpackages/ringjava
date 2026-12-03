@@ -691,6 +691,36 @@ public final class Bridge {
 		throw new NoSuchFieldException("Java field not found: " + c.getName() + "." + name);
 	}
 
+	/**
+	 * The call of a Ring method that stands for all the versions of a Java method (one parameter, as in RingDotNet):
+	 * NULL (an empty text) = no parameters; a list of [name, value] pairs = the version with these parameter names;
+	 * a value = the version with one parameter; a list = the values in order when no version takes the list as its one parameter.
+	 */
+	private static Object callOne(Class<?> cls, Object target, boolean isStatic, String name, Object p) throws Exception {
+		if (p instanceof Str && ((Str) p).b.length == 0) {
+			try { return invokeMethod(cls, target, isStatic, name, new ArrayList<>()); } catch (NoSuchMethodException e) { /* a text without characters is a value */ }
+		}
+		List<Object> one = new ArrayList<>();
+		one.add(p);
+		NoNamedMatch named = null;
+		if (namedShape(p)) {
+			try {
+				List<String> names = new ArrayList<>();
+				List<Object> vals = new ArrayList<>();
+				splitNamed(p, names, vals);
+				return invokeMethod(cls, target, isStatic, name, vals, names);
+			} catch (NoNamedMatch e) { named = e; }
+		}
+		try {
+			return invokeMethod(cls, target, isStatic, name, one);
+		} catch (NoSuchMethodException e) {
+			if (p instanceof RList) {
+				try { return invokeMethod(cls, target, isStatic, name, new ArrayList<>(((RList) p).items)); } catch (NoSuchMethodException e2) { /* report the first error */ }
+			}
+			throw named != null ? named : e;
+		}
+	}
+
 	/** thrown when no overload has the parameter names: the list is then a usual value */
 	static final class NoNamedMatch extends NoSuchMethodException { NoNamedMatch(String m) { super(m); } }
 
@@ -802,6 +832,13 @@ public final class Bridge {
 					} catch (NoNamedMatch e) { named = e; }
 				}
 				try { return invokeMethod(c, null, true, s(a.get(1)), rest(a, 2)); } catch (NoSuchMethodException e) { throw named != null ? named : e; }
+			}
+			case "callone": {
+				Object t = target(a.get(0));
+				return callOne(t.getClass(), t, false, s(a.get(1)), a.get(2));
+			}
+			case "scallone": {
+				return callOne(findClass(s(a.get(0))), null, true, s(a.get(1)), a.get(2));
 			}
 			case "newnamed": {
 				Class<?> c = findClass(s(a.get(0)));

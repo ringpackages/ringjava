@@ -59,9 +59,6 @@ Class AbstractProcessor from Object
 	Func init
 		return self
 
-	Func getCompletions_1 P1
-		return jFinish(java_do("call",[nHandle,"getCompletions",P1]))
-
 	Func getCompletions P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getCompletions",P1,P2,P3,P4]))
 
@@ -77,9 +74,6 @@ Class AbstractProcessor from Object
 	Func @init P1
 		java_do("call",[nHandle,"init",P1])
 		return self
-
-	Func process_1 P1
-		return java_do("call",[nHandle,"process",P1])
 
 	Func process P1,P2
 		return java_do("call",[nHandle,"process",P1,P2])
@@ -133,13 +127,7 @@ Class Completions from Object
 		return self
 
 	Func of P1
-		return jFinish(java_do("scall",["javax.annotation.processing.Completions","of",P1]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["javax.annotation.processing.Completions","of",P1]))
-
-	Func of_2 P1,P2
-		return jFinish(java_do("scall",["javax.annotation.processing.Completions","of",P1,P2]))
+		return jFinish(java_do("scallone",["javax.annotation.processing.Completions","of",P1]))
 
 # javax.annotation.processing.Filer (interface)
 Class Filer from JavaObject
@@ -162,26 +150,14 @@ Class Filer from JavaObject
 	Func init
 		return self
 
-	Func createClassFile_1 P1
-		return jFinish(java_do("call",[nHandle,"createClassFile",P1]))
-
 	Func createClassFile P1,P2
 		return jFinish(java_do("call",[nHandle,"createClassFile",P1,P2]))
-
-	Func createResource_1 P1
-		return jFinish(java_do("call",[nHandle,"createResource",P1]))
 
 	Func createResource P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"createResource",P1,P2,P3,P4]))
 
-	Func createSourceFile_1 P1
-		return jFinish(java_do("call",[nHandle,"createSourceFile",P1]))
-
 	Func createSourceFile P1,P2
 		return jFinish(java_do("call",[nHandle,"createSourceFile",P1,P2]))
-
-	Func getResource_1 P1
-		return jFinish(java_do("call",[nHandle,"getResource",P1]))
 
 	Func getResource P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getResource",P1,P2,P3]))
@@ -230,63 +206,19 @@ Class Messager from JavaObject
 		return self
 
 	Func printError P1
-		java_do("call",[nHandle,"printError",P1])
+		java_do("callone",[nHandle,"printError",P1])
 		return self
 
-	Func printError_1 P1
-		java_do("call",[nHandle,"printError",P1])
-		return self
-
-	Func printError_2 P1,P2
-		java_do("call",[nHandle,"printError",P1,P2])
-		return self
-
-	Func printMessage_1 P1
-		java_do("call",[nHandle,"printMessage",P1])
-		return self
-
-	Func printMessage P1,P2
-		java_do("call",[nHandle,"printMessage",P1,P2])
-		return self
-
-	Func printMessage_2 P1,P2
-		java_do("call",[nHandle,"printMessage",P1,P2])
-		return self
-
-	Func printMessage_3 P1,P2,P3
-		java_do("call",[nHandle,"printMessage",P1,P2,P3])
-		return self
-
-	Func printMessage_4 P1,P2,P3,P4
-		java_do("call",[nHandle,"printMessage",P1,P2,P3,P4])
-		return self
-
-	Func printMessage_5 P1,P2,P3,P4,P5
-		java_do("call",[nHandle,"printMessage",P1,P2,P3,P4,P5])
+	Func printMessage P1
+		java_do("callone",[nHandle,"printMessage",P1])
 		return self
 
 	Func printNote P1
-		java_do("call",[nHandle,"printNote",P1])
-		return self
-
-	Func printNote_1 P1
-		java_do("call",[nHandle,"printNote",P1])
-		return self
-
-	Func printNote_2 P1,P2
-		java_do("call",[nHandle,"printNote",P1,P2])
+		java_do("callone",[nHandle,"printNote",P1])
 		return self
 
 	Func printWarning P1
-		java_do("call",[nHandle,"printWarning",P1])
-		return self
-
-	Func printWarning_1 P1
-		java_do("call",[nHandle,"printWarning",P1])
-		return self
-
-	Func printWarning_2 P1,P2
-		java_do("call",[nHandle,"printWarning",P1,P2])
+		java_do("callone",[nHandle,"printWarning",P1])
 		return self
 
 # javax.annotation.processing.ProcessingEnvironment (interface)
@@ -355,9 +287,6 @@ Class Processor from JavaObject
 	Func init
 		return self
 
-	Func getCompletions_1 P1
-		return jFinish(java_do("call",[nHandle,"getCompletions",P1]))
-
 	Func getCompletions P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getCompletions",P1,P2,P3,P4]))
 
@@ -373,9 +302,6 @@ Class Processor from JavaObject
 	Func @init P1
 		java_do("call",[nHandle,"init",P1])
 		return self
-
-	Func process_1 P1
-		return java_do("call",[nHandle,"process",P1])
 
 	Func process P1,P2
 		return java_do("call",[nHandle,"process",P1,P2])

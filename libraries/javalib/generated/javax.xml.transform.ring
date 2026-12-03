@@ -322,16 +322,8 @@ Class Transformer from Object
 		java_do("call",[nHandle,"setOutputProperties",P1])
 		return self
 
-	Func setOutputProperty_1 P1
-		java_do("call",[nHandle,"setOutputProperty",P1])
-		return self
-
 	Func setOutputProperty P1,P2
 		java_do("call",[nHandle,"setOutputProperty",P1,P2])
-		return self
-
-	Func setParameter_1 P1
-		java_do("call",[nHandle,"setParameter",P1])
 		return self
 
 	Func setParameter P1,P2
@@ -340,10 +332,6 @@ Class Transformer from Object
 
 	Func setURIResolver P1
 		java_do("call",[nHandle,"setURIResolver",P1])
-		return self
-
-	Func transform_1 P1
-		java_do("call",[nHandle,"transform",P1])
 		return self
 
 	Func transform P1,P2
@@ -431,9 +419,6 @@ Class TransformerFactory from Object
 	Func init
 		return self
 
-	Func getAssociatedStylesheet_1 P1
-		return jFinish(java_do("call",[nHandle,"getAssociatedStylesheet",P1]))
-
 	Func getAssociatedStylesheet P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getAssociatedStylesheet",P1,P2,P3,P4]))
 
@@ -452,33 +437,14 @@ Class TransformerFactory from Object
 	Func newDefaultInstance
 		return jFinish(java_do("scall",["javax.xml.transform.TransformerFactory","newDefaultInstance"]))
 
-	Func newInstance_1 P1
-		return jFinish(java_do("scall",["javax.xml.transform.TransformerFactory","newInstance",P1]))
-
-	Func newInstance
-		return jFinish(java_do("scall",["javax.xml.transform.TransformerFactory","newInstance"]))
-
-	Func newInstance_0
-		return jFinish(java_do("scall",["javax.xml.transform.TransformerFactory","newInstance"]))
-
-	Func newInstance_2 P1,P2
-		return jFinish(java_do("scall",["javax.xml.transform.TransformerFactory","newInstance",P1,P2]))
+	Func newInstance P1
+		return jFinish(java_do("scallone",["javax.xml.transform.TransformerFactory","newInstance",P1]))
 
 	Func newTemplates P1
 		return jFinish(java_do("call",[nHandle,"newTemplates",P1]))
 
-	Func newTransformer
-		return jFinish(java_do("call",[nHandle,"newTransformer"]))
-
-	Func newTransformer_0
-		return jFinish(java_do("call",[nHandle,"newTransformer"]))
-
-	Func newTransformer_1 P1
-		return jFinish(java_do("call",[nHandle,"newTransformer",P1]))
-
-	Func setAttribute_1 P1
-		java_do("call",[nHandle,"setAttribute",P1])
-		return self
+	Func newTransformer P1
+		return jFinish(java_do("callone",[nHandle,"newTransformer",P1]))
 
 	Func setAttribute P1,P2
 		java_do("call",[nHandle,"setAttribute",P1,P2])
@@ -486,10 +452,6 @@ Class TransformerFactory from Object
 
 	Func setErrorListener P1
 		java_do("call",[nHandle,"setErrorListener",P1])
-		return self
-
-	Func setFeature_1 P1
-		java_do("call",[nHandle,"setFeature",P1])
 		return self
 
 	Func setFeature P1,P2
@@ -545,9 +507,6 @@ Class URIResolver from JavaObject
 
 	Func init
 		return self
-
-	Func resolve_1 P1
-		return jFinish(java_do("call",[nHandle,"resolve",P1]))
 
 	Func resolve P1,P2
 		return jFinish(java_do("call",[nHandle,"resolve",P1,P2]))

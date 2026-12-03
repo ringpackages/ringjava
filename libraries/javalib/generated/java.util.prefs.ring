@@ -92,44 +92,23 @@ Class Preferences from Object
 		java_do("call",[nHandle,"flush"])
 		return self
 
-	Func @get_1 P1
-		return jFinish(java_do("call",[nHandle,"get",P1]))
-
 	Func @get P1,P2
 		return jFinish(java_do("call",[nHandle,"get",P1,P2]))
-
-	Func getBoolean_1 P1
-		return java_do("call",[nHandle,"getBoolean",P1])
 
 	Func getBoolean P1,P2
 		return java_do("call",[nHandle,"getBoolean",P1,P2])
 
-	Func getByteArray_1 P1
-		return jFinish(java_do("call",[nHandle,"getByteArray",P1]))
-
 	Func getByteArray P1,P2
 		return jFinish(java_do("call",[nHandle,"getByteArray",P1,P2]))
-
-	Func getDouble_1 P1
-		return java_do("call",[nHandle,"getDouble",P1])
 
 	Func getDouble P1,P2
 		return java_do("call",[nHandle,"getDouble",P1,P2])
 
-	Func getFloat_1 P1
-		return java_do("call",[nHandle,"getFloat",P1])
-
 	Func getFloat P1,P2
 		return java_do("call",[nHandle,"getFloat",P1,P2])
 
-	Func getInt_1 P1
-		return java_do("call",[nHandle,"getInt",P1])
-
 	Func getInt P1,P2
 		return java_do("call",[nHandle,"getInt",P1,P2])
-
-	Func getLong_1 P1
-		return java_do("call",[nHandle,"getLong",P1])
 
 	Func getLong P1,P2
 		return java_do("call",[nHandle,"getLong",P1,P2])
@@ -156,56 +135,28 @@ Class Preferences from Object
 	Func parent
 		return jFinish(java_do("call",[nHandle,"parent"]))
 
-	Func @put_1 P1
-		java_do("call",[nHandle,"put",P1])
-		return self
-
 	Func @put P1,P2
 		java_do("call",[nHandle,"put",P1,P2])
-		return self
-
-	Func putBoolean_1 P1
-		java_do("call",[nHandle,"putBoolean",P1])
 		return self
 
 	Func putBoolean P1,P2
 		java_do("call",[nHandle,"putBoolean",P1,P2])
 		return self
 
-	Func putByteArray_1 P1
-		java_do("call",[nHandle,"putByteArray",P1])
-		return self
-
 	Func putByteArray P1,P2
 		java_do("call",[nHandle,"putByteArray",P1,P2])
-		return self
-
-	Func putDouble_1 P1
-		java_do("call",[nHandle,"putDouble",P1])
 		return self
 
 	Func putDouble P1,P2
 		java_do("call",[nHandle,"putDouble",P1,P2])
 		return self
 
-	Func putFloat_1 P1
-		java_do("call",[nHandle,"putFloat",P1])
-		return self
-
 	Func putFloat P1,P2
 		java_do("call",[nHandle,"putFloat",P1,P2])
 		return self
 
-	Func putInt_1 P1
-		java_do("call",[nHandle,"putInt",P1])
-		return self
-
 	Func putInt P1,P2
 		java_do("call",[nHandle,"putInt",P1,P2])
-		return self
-
-	Func putLong_1 P1
-		java_do("call",[nHandle,"putLong",P1])
 		return self
 
 	Func putLong P1,P2

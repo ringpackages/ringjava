@@ -110,52 +110,19 @@ Class AbstractChronology from Object
 		return java_do("call",[nHandle,"compareTo",P1])
 
 	Func date P1
-		return jFinish(java_do("call",[nHandle,"date",P1]))
-
-	Func date_1 P1
-		return jFinish(java_do("call",[nHandle,"date",P1]))
-
-	Func date_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"date",P1,P2,P3]))
-
-	Func date_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"date",P1,P2,P3,P4]))
+		return jFinish(java_do("callone",[nHandle,"date",P1]))
 
 	Func dateEpochDay P1
 		return jFinish(java_do("call",[nHandle,"dateEpochDay",P1]))
 
-	Func dateNow
-		return jFinish(java_do("call",[nHandle,"dateNow"]))
+	Func dateNow P1
+		return jFinish(java_do("callone",[nHandle,"dateNow",P1]))
 
-	Func dateNow_0
-		return jFinish(java_do("call",[nHandle,"dateNow"]))
+	Func dateYearDay P1
+		return jFinish(java_do("callone",[nHandle,"dateYearDay",P1]))
 
-	Func dateNow_1 P1
-		return jFinish(java_do("call",[nHandle,"dateNow",P1]))
-
-	Func dateYearDay_1 P1
-		return jFinish(java_do("call",[nHandle,"dateYearDay",P1]))
-
-	Func dateYearDay P1,P2
-		return jFinish(java_do("call",[nHandle,"dateYearDay",P1,P2]))
-
-	Func dateYearDay_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"dateYearDay",P1,P2]))
-
-	Func dateYearDay_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"dateYearDay",P1,P2,P3]))
-
-	Func epochSecond_1 P1
-		return java_do("call",[nHandle,"epochSecond",P1])
-
-	Func epochSecond P1,P2,P3,P4,P5,P6,P7
-		return java_do("call",[nHandle,"epochSecond",P1,P2,P3,P4,P5,P6,P7])
-
-	Func epochSecond_7 P1,P2,P3,P4,P5,P6,P7
-		return java_do("call",[nHandle,"epochSecond",P1,P2,P3,P4,P5,P6,P7])
-
-	Func epochSecond_8 P1,P2,P3,P4,P5,P6,P7,P8
-		return java_do("call",[nHandle,"epochSecond",P1,P2,P3,P4,P5,P6,P7,P8])
+	Func epochSecond P1
+		return java_do("callone",[nHandle,"epochSecond",P1])
 
 	Func eraOf P1
 		return jFinish(java_do("call",[nHandle,"eraOf",P1]))
@@ -165,9 +132,6 @@ Class AbstractChronology from Object
 
 	Func getCalendarType
 		return jFinish(java_do("call",[nHandle,"getCalendarType"]))
-
-	Func getDisplayName_1 P1
-		return jFinish(java_do("call",[nHandle,"getDisplayName",P1]))
 
 	Func getDisplayName P1,P2
 		return jFinish(java_do("call",[nHandle,"getDisplayName",P1,P2]))
@@ -184,14 +148,8 @@ Class AbstractChronology from Object
 	Func localDateTime P1
 		return jFinish(java_do("call",[nHandle,"localDateTime",P1]))
 
-	Func period_1 P1
-		return jFinish(java_do("call",[nHandle,"period",P1]))
-
 	Func period P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"period",P1,P2,P3]))
-
-	Func prolepticYear_1 P1
-		return java_do("call",[nHandle,"prolepticYear",P1])
 
 	Func prolepticYear P1,P2
 		return java_do("call",[nHandle,"prolepticYear",P1,P2])
@@ -199,20 +157,11 @@ Class AbstractChronology from Object
 	Func range P1
 		return jFinish(java_do("call",[nHandle,"range",P1]))
 
-	Func resolveDate_1 P1
-		return jFinish(java_do("call",[nHandle,"resolveDate",P1]))
-
 	Func resolveDate P1,P2
 		return jFinish(java_do("call",[nHandle,"resolveDate",P1,P2]))
 
 	Func zonedDateTime P1
-		return jFinish(java_do("call",[nHandle,"zonedDateTime",P1]))
-
-	Func zonedDateTime_1 P1
-		return jFinish(java_do("call",[nHandle,"zonedDateTime",P1]))
-
-	Func zonedDateTime_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"zonedDateTime",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"zonedDateTime",P1]))
 
 # java.time.chrono.ChronoLocalDate (interface)
 Class ChronoLocalDate from JavaObject
@@ -290,22 +239,10 @@ Class ChronoLocalDate from JavaObject
 		return java_do("call",[nHandle,"lengthOfYear"])
 
 	Func minus P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_1 P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"minus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"minus",P1]))
 
 	Func plus P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_1 P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"plus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"plus",P1]))
 
 	Func query P1
 		return jFinish(java_do("call",[nHandle,"query",P1]))
@@ -319,26 +256,11 @@ Class ChronoLocalDate from JavaObject
 	Func toEpochDay
 		return java_do("call",[nHandle,"toEpochDay"])
 
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
 	Func until P1
-		return jFinish(java_do("call",[nHandle,"until",P1]))
-
-	Func until_1 P1
-		return jFinish(java_do("call",[nHandle,"until",P1]))
-
-	Func until_2 P1,P2
-		return java_do("call",[nHandle,"until",P1,P2])
+		return jFinish(java_do("callone",[nHandle,"until",P1]))
 
 	Func with P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_1 P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"with",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"with",P1]))
 
 # java.time.chrono.ChronoLocalDateTime (interface)
 Class ChronoLocalDateTime from JavaObject
@@ -404,22 +326,10 @@ Class ChronoLocalDateTime from JavaObject
 		return java_do("call",[nHandle,"isSupported",P1])
 
 	Func minus P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_1 P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"minus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"minus",P1]))
 
 	Func plus P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_1 P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"plus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"plus",P1]))
 
 	Func query P1
 		return jFinish(java_do("call",[nHandle,"query",P1]))
@@ -442,23 +352,11 @@ Class ChronoLocalDateTime from JavaObject
 	Func toLocalTime
 		return jFinish(java_do("call",[nHandle,"toLocalTime"]))
 
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
-	Func until_1 P1
-		return java_do("call",[nHandle,"until",P1])
-
 	Func until P1,P2
 		return java_do("call",[nHandle,"until",P1,P2])
 
 	Func with P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_1 P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"with",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"with",P1]))
 
 # java.time.chrono.ChronoPeriod (interface)
 Class ChronoPeriod from JavaObject
@@ -483,9 +381,6 @@ Class ChronoPeriod from JavaObject
 
 	Func addTo P1
 		return jFinish(java_do("call",[nHandle,"addTo",P1]))
-
-	Func between_1 P1
-		return jFinish(java_do("scall",["java.time.chrono.ChronoPeriod","between",P1]))
 
 	Func between P1,P2
 		return jFinish(java_do("scall",["java.time.chrono.ChronoPeriod","between",P1,P2]))
@@ -528,9 +423,6 @@ Class ChronoPeriod from JavaObject
 
 	Func subtractFrom P1
 		return jFinish(java_do("call",[nHandle,"subtractFrom",P1]))
-
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
 
 # java.time.chrono.ChronoZonedDateTime (interface)
 Class ChronoZonedDateTime from JavaObject
@@ -596,22 +488,10 @@ Class ChronoZonedDateTime from JavaObject
 		return java_do("call",[nHandle,"isSupported",P1])
 
 	Func minus P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_1 P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"minus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"minus",P1]))
 
 	Func plus P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_1 P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"plus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"plus",P1]))
 
 	Func query P1
 		return jFinish(java_do("call",[nHandle,"query",P1]))
@@ -637,23 +517,11 @@ Class ChronoZonedDateTime from JavaObject
 	Func toLocalTime
 		return jFinish(java_do("call",[nHandle,"toLocalTime"]))
 
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
-	Func until_1 P1
-		return java_do("call",[nHandle,"until",P1])
-
 	Func until P1,P2
 		return java_do("call",[nHandle,"until",P1,P2])
 
 	Func with P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_1 P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"with",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"with",P1]))
 
 	Func withEarlierOffsetAtOverlap
 		return jFinish(java_do("call",[nHandle,"withEarlierOffsetAtOverlap"]))
@@ -692,52 +560,19 @@ Class Chronology from JavaObject
 		return java_do("call",[nHandle,"compareTo",P1])
 
 	Func date P1
-		return jFinish(java_do("call",[nHandle,"date",P1]))
-
-	Func date_1 P1
-		return jFinish(java_do("call",[nHandle,"date",P1]))
-
-	Func date_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"date",P1,P2,P3]))
-
-	Func date_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"date",P1,P2,P3,P4]))
+		return jFinish(java_do("callone",[nHandle,"date",P1]))
 
 	Func dateEpochDay P1
 		return jFinish(java_do("call",[nHandle,"dateEpochDay",P1]))
 
-	Func dateNow
-		return jFinish(java_do("call",[nHandle,"dateNow"]))
+	Func dateNow P1
+		return jFinish(java_do("callone",[nHandle,"dateNow",P1]))
 
-	Func dateNow_0
-		return jFinish(java_do("call",[nHandle,"dateNow"]))
+	Func dateYearDay P1
+		return jFinish(java_do("callone",[nHandle,"dateYearDay",P1]))
 
-	Func dateNow_1 P1
-		return jFinish(java_do("call",[nHandle,"dateNow",P1]))
-
-	Func dateYearDay_1 P1
-		return jFinish(java_do("call",[nHandle,"dateYearDay",P1]))
-
-	Func dateYearDay P1,P2
-		return jFinish(java_do("call",[nHandle,"dateYearDay",P1,P2]))
-
-	Func dateYearDay_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"dateYearDay",P1,P2]))
-
-	Func dateYearDay_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"dateYearDay",P1,P2,P3]))
-
-	Func epochSecond_1 P1
-		return java_do("call",[nHandle,"epochSecond",P1])
-
-	Func epochSecond P1,P2,P3,P4,P5,P6,P7
-		return java_do("call",[nHandle,"epochSecond",P1,P2,P3,P4,P5,P6,P7])
-
-	Func epochSecond_7 P1,P2,P3,P4,P5,P6,P7
-		return java_do("call",[nHandle,"epochSecond",P1,P2,P3,P4,P5,P6,P7])
-
-	Func epochSecond_8 P1,P2,P3,P4,P5,P6,P7,P8
-		return java_do("call",[nHandle,"epochSecond",P1,P2,P3,P4,P5,P6,P7,P8])
+	Func epochSecond P1
+		return java_do("callone",[nHandle,"epochSecond",P1])
 
 	Func equals P1
 		return java_do("call",[nHandle,"equals",P1])
@@ -756,9 +591,6 @@ Class Chronology from JavaObject
 
 	Func getCalendarType
 		return jFinish(java_do("call",[nHandle,"getCalendarType"]))
-
-	Func getDisplayName_1 P1
-		return jFinish(java_do("call",[nHandle,"getDisplayName",P1]))
 
 	Func getDisplayName P1,P2
 		return jFinish(java_do("call",[nHandle,"getDisplayName",P1,P2]))
@@ -784,14 +616,8 @@ Class Chronology from JavaObject
 	Func ofLocale P1
 		return jFinish(java_do("scall",["java.time.chrono.Chronology","ofLocale",P1]))
 
-	Func period_1 P1
-		return jFinish(java_do("call",[nHandle,"period",P1]))
-
 	Func period P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"period",P1,P2,P3]))
-
-	Func prolepticYear_1 P1
-		return java_do("call",[nHandle,"prolepticYear",P1])
 
 	Func prolepticYear P1,P2
 		return java_do("call",[nHandle,"prolepticYear",P1,P2])
@@ -799,23 +625,11 @@ Class Chronology from JavaObject
 	Func range P1
 		return jFinish(java_do("call",[nHandle,"range",P1]))
 
-	Func resolveDate_1 P1
-		return jFinish(java_do("call",[nHandle,"resolveDate",P1]))
-
 	Func resolveDate P1,P2
 		return jFinish(java_do("call",[nHandle,"resolveDate",P1,P2]))
 
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
 	Func zonedDateTime P1
-		return jFinish(java_do("call",[nHandle,"zonedDateTime",P1]))
-
-	Func zonedDateTime_1 P1
-		return jFinish(java_do("call",[nHandle,"zonedDateTime",P1]))
-
-	Func zonedDateTime_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"zonedDateTime",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"zonedDateTime",P1]))
 
 # java.time.chrono.Era (interface)
 Class Era from JavaObject
@@ -843,9 +657,6 @@ Class Era from JavaObject
 
 	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
-
-	Func getDisplayName_1 P1
-		return jFinish(java_do("call",[nHandle,"getDisplayName",P1]))
 
 	Func getDisplayName P1,P2
 		return jFinish(java_do("call",[nHandle,"getDisplayName",P1,P2]))
@@ -960,37 +771,16 @@ Class HijrahDate from Object
 		return java_do("call",[nHandle,"lengthOfYear"])
 
 	Func minus P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
+		return jFinish(java_do("callone",[nHandle,"minus",P1]))
 
-	Func minus_1 P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"minus",P1,P2]))
-
-	Func now
-		return jFinish(java_do("scall",["java.time.chrono.HijrahDate","now"]))
-
-	Func now_0
-		return jFinish(java_do("scall",["java.time.chrono.HijrahDate","now"]))
-
-	Func now_1 P1
-		return jFinish(java_do("scall",["java.time.chrono.HijrahDate","now",P1]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.time.chrono.HijrahDate","of",P1]))
+	Func now P1
+		return jFinish(java_do("scallone",["java.time.chrono.HijrahDate","now",P1]))
 
 	Func of P1,P2,P3
 		return jFinish(java_do("scall",["java.time.chrono.HijrahDate","of",P1,P2,P3]))
 
 	Func plus P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_1 P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"plus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"plus",P1]))
 
 	Func query P1
 		return jFinish(java_do("call",[nHandle,"query",P1]))
@@ -1002,22 +792,10 @@ Class HijrahDate from Object
 		return java_do("call",[nHandle,"toEpochDay"])
 
 	Func until P1
-		return jFinish(java_do("call",[nHandle,"until",P1]))
-
-	Func until_1 P1
-		return jFinish(java_do("call",[nHandle,"until",P1]))
-
-	Func until_2 P1,P2
-		return java_do("call",[nHandle,"until",P1,P2])
+		return jFinish(java_do("callone",[nHandle,"until",P1]))
 
 	Func with P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_1 P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"with",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"with",P1]))
 
 	Func withVariant P1
 		return jFinish(java_do("call",[nHandle,"withVariant",P1]))
@@ -1050,9 +828,6 @@ Class HijrahEra from Enum
 	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
 
-	Func getDisplayName_1 P1
-		return jFinish(java_do("call",[nHandle,"getDisplayName",P1]))
-
 	Func getDisplayName P1,P2
 		return jFinish(java_do("call",[nHandle,"getDisplayName",P1,P2]))
 
@@ -1075,10 +850,7 @@ Class HijrahEra from Enum
 		return jFinish(java_do("call",[nHandle,"range",P1]))
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.time.chrono.HijrahEra","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.time.chrono.HijrahEra","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.time.chrono.HijrahEra","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.time.chrono.HijrahEra","values"]))
@@ -1140,9 +912,6 @@ Class IsoEra from Enum
 	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
 
-	Func getDisplayName_1 P1
-		return jFinish(java_do("call",[nHandle,"getDisplayName",P1]))
-
 	Func getDisplayName P1,P2
 		return jFinish(java_do("call",[nHandle,"getDisplayName",P1,P2]))
 
@@ -1165,10 +934,7 @@ Class IsoEra from Enum
 		return jFinish(java_do("call",[nHandle,"range",P1]))
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.time.chrono.IsoEra","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.time.chrono.IsoEra","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.time.chrono.IsoEra","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.time.chrono.IsoEra","values"]))
@@ -1274,43 +1040,16 @@ Class JapaneseDate from Object
 		return java_do("call",[nHandle,"lengthOfYear"])
 
 	Func minus P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
+		return jFinish(java_do("callone",[nHandle,"minus",P1]))
 
-	Func minus_1 P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
+	Func now P1
+		return jFinish(java_do("scallone",["java.time.chrono.JapaneseDate","now",P1]))
 
-	Func minus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"minus",P1,P2]))
-
-	Func now
-		return jFinish(java_do("scall",["java.time.chrono.JapaneseDate","now"]))
-
-	Func now_0
-		return jFinish(java_do("scall",["java.time.chrono.JapaneseDate","now"]))
-
-	Func now_1 P1
-		return jFinish(java_do("scall",["java.time.chrono.JapaneseDate","now",P1]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.time.chrono.JapaneseDate","of",P1]))
-
-	Func of P1,P2,P3
-		return jFinish(java_do("scall",["java.time.chrono.JapaneseDate","of",P1,P2,P3]))
-
-	Func of_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.time.chrono.JapaneseDate","of",P1,P2,P3]))
-
-	Func of_4 P1,P2,P3,P4
-		return jFinish(java_do("scall",["java.time.chrono.JapaneseDate","of",P1,P2,P3,P4]))
+	Func of P1
+		return jFinish(java_do("scallone",["java.time.chrono.JapaneseDate","of",P1]))
 
 	Func plus P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_1 P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"plus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"plus",P1]))
 
 	Func query P1
 		return jFinish(java_do("call",[nHandle,"query",P1]))
@@ -1322,22 +1061,10 @@ Class JapaneseDate from Object
 		return java_do("call",[nHandle,"toEpochDay"])
 
 	Func until P1
-		return jFinish(java_do("call",[nHandle,"until",P1]))
-
-	Func until_1 P1
-		return jFinish(java_do("call",[nHandle,"until",P1]))
-
-	Func until_2 P1,P2
-		return java_do("call",[nHandle,"until",P1,P2])
+		return jFinish(java_do("callone",[nHandle,"until",P1]))
 
 	Func with P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_1 P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"with",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"with",P1]))
 
 # java.time.chrono.JapaneseEra (class)
 Class JapaneseEra from Object
@@ -1370,9 +1097,6 @@ Class JapaneseEra from Object
 
 	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
-
-	Func getDisplayName_1 P1
-		return jFinish(java_do("call",[nHandle,"getDisplayName",P1]))
 
 	Func getDisplayName P1,P2
 		return jFinish(java_do("call",[nHandle,"getDisplayName",P1,P2]))
@@ -1511,37 +1235,16 @@ Class MinguoDate from Object
 		return java_do("call",[nHandle,"lengthOfYear"])
 
 	Func minus P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
+		return jFinish(java_do("callone",[nHandle,"minus",P1]))
 
-	Func minus_1 P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"minus",P1,P2]))
-
-	Func now
-		return jFinish(java_do("scall",["java.time.chrono.MinguoDate","now"]))
-
-	Func now_0
-		return jFinish(java_do("scall",["java.time.chrono.MinguoDate","now"]))
-
-	Func now_1 P1
-		return jFinish(java_do("scall",["java.time.chrono.MinguoDate","now",P1]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.time.chrono.MinguoDate","of",P1]))
+	Func now P1
+		return jFinish(java_do("scallone",["java.time.chrono.MinguoDate","now",P1]))
 
 	Func of P1,P2,P3
 		return jFinish(java_do("scall",["java.time.chrono.MinguoDate","of",P1,P2,P3]))
 
 	Func plus P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_1 P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"plus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"plus",P1]))
 
 	Func query P1
 		return jFinish(java_do("call",[nHandle,"query",P1]))
@@ -1553,22 +1256,10 @@ Class MinguoDate from Object
 		return java_do("call",[nHandle,"toEpochDay"])
 
 	Func until P1
-		return jFinish(java_do("call",[nHandle,"until",P1]))
-
-	Func until_1 P1
-		return jFinish(java_do("call",[nHandle,"until",P1]))
-
-	Func until_2 P1,P2
-		return java_do("call",[nHandle,"until",P1,P2])
+		return jFinish(java_do("callone",[nHandle,"until",P1]))
 
 	Func with P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_1 P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"with",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"with",P1]))
 
 # java.time.chrono.MinguoEra (enum)
 Class MinguoEra from Enum
@@ -1599,9 +1290,6 @@ Class MinguoEra from Enum
 	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
 
-	Func getDisplayName_1 P1
-		return jFinish(java_do("call",[nHandle,"getDisplayName",P1]))
-
 	Func getDisplayName P1,P2
 		return jFinish(java_do("call",[nHandle,"getDisplayName",P1,P2]))
 
@@ -1624,10 +1312,7 @@ Class MinguoEra from Enum
 		return jFinish(java_do("call",[nHandle,"range",P1]))
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.time.chrono.MinguoEra","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.time.chrono.MinguoEra","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.time.chrono.MinguoEra","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.time.chrono.MinguoEra","values"]))
@@ -1733,37 +1418,16 @@ Class ThaiBuddhistDate from Object
 		return java_do("call",[nHandle,"lengthOfYear"])
 
 	Func minus P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
+		return jFinish(java_do("callone",[nHandle,"minus",P1]))
 
-	Func minus_1 P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"minus",P1,P2]))
-
-	Func now
-		return jFinish(java_do("scall",["java.time.chrono.ThaiBuddhistDate","now"]))
-
-	Func now_0
-		return jFinish(java_do("scall",["java.time.chrono.ThaiBuddhistDate","now"]))
-
-	Func now_1 P1
-		return jFinish(java_do("scall",["java.time.chrono.ThaiBuddhistDate","now",P1]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.time.chrono.ThaiBuddhistDate","of",P1]))
+	Func now P1
+		return jFinish(java_do("scallone",["java.time.chrono.ThaiBuddhistDate","now",P1]))
 
 	Func of P1,P2,P3
 		return jFinish(java_do("scall",["java.time.chrono.ThaiBuddhistDate","of",P1,P2,P3]))
 
 	Func plus P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_1 P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"plus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"plus",P1]))
 
 	Func query P1
 		return jFinish(java_do("call",[nHandle,"query",P1]))
@@ -1775,22 +1439,10 @@ Class ThaiBuddhistDate from Object
 		return java_do("call",[nHandle,"toEpochDay"])
 
 	Func until P1
-		return jFinish(java_do("call",[nHandle,"until",P1]))
-
-	Func until_1 P1
-		return jFinish(java_do("call",[nHandle,"until",P1]))
-
-	Func until_2 P1,P2
-		return java_do("call",[nHandle,"until",P1,P2])
+		return jFinish(java_do("callone",[nHandle,"until",P1]))
 
 	Func with P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_1 P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"with",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"with",P1]))
 
 # java.time.chrono.ThaiBuddhistEra (enum)
 Class ThaiBuddhistEra from Enum
@@ -1821,9 +1473,6 @@ Class ThaiBuddhistEra from Enum
 	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
 
-	Func getDisplayName_1 P1
-		return jFinish(java_do("call",[nHandle,"getDisplayName",P1]))
-
 	Func getDisplayName P1,P2
 		return jFinish(java_do("call",[nHandle,"getDisplayName",P1,P2]))
 
@@ -1846,10 +1495,7 @@ Class ThaiBuddhistEra from Enum
 		return jFinish(java_do("call",[nHandle,"range",P1]))
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.time.chrono.ThaiBuddhistEra","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.time.chrono.ThaiBuddhistEra","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.time.chrono.ThaiBuddhistEra","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.time.chrono.ThaiBuddhistEra","values"]))

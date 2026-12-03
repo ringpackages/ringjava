@@ -104,9 +104,6 @@ Class AbstractLayoutCache from Object
 	Func init
 		return self
 
-	Func getBounds_1 P1
-		return jFinish(java_do("call",[nHandle,"getBounds",P1]))
-
 	Func getBounds P1,P2
 		return jFinish(java_do("call",[nHandle,"getBounds",P1,P2]))
 
@@ -118,9 +115,6 @@ Class AbstractLayoutCache from Object
 
 	Func getNodeDimensions
 		return jFinish(java_do("call",[nHandle,"getNodeDimensions"]))
-
-	Func getPathClosestTo_1 P1
-		return jFinish(java_do("call",[nHandle,"getPathClosestTo",P1]))
 
 	Func getPathClosestTo P1,P2
 		return jFinish(java_do("call",[nHandle,"getPathClosestTo",P1,P2]))
@@ -168,10 +162,6 @@ Class AbstractLayoutCache from Object
 
 	Func isRootVisible
 		return java_do("call",[nHandle,"isRootVisible"])
-
-	Func setExpandedState_1 P1
-		java_do("call",[nHandle,"setExpandedState",P1])
-		return self
 
 	Func setExpandedState P1,P2
 		java_do("call",[nHandle,"setExpandedState",P1,P2])
@@ -233,9 +223,6 @@ Class AbstractLayoutCacheNodeDimensions from Object
 
 	Func init
 		return self
-
-	Func getNodeDimensions_1 P1
-		return jFinish(java_do("call",[nHandle,"getNodeDimensions",P1]))
 
 	Func getNodeDimensions P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"getNodeDimensions",P1,P2,P3,P4,P5]))
@@ -357,10 +344,6 @@ Class DefaultMutableTreeNode from Object
 	Func getUserObjectPath
 		return jFinish(java_do("call",[nHandle,"getUserObjectPath"]))
 
-	Func insert_1 P1
-		java_do("call",[nHandle,"insert",P1])
-		return self
-
 	Func insert P1,P2
 		java_do("call",[nHandle,"insert",P1,P2])
 		return self
@@ -467,9 +450,6 @@ Class DefaultTreeCellEditor from Object
 
 	Func getFont
 		return jFinish(java_do("call",[nHandle,"getFont"]))
-
-	Func getTreeCellEditorComponent_1 P1
-		return jFinish(java_do("call",[nHandle,"getTreeCellEditorComponent",P1]))
 
 	Func getTreeCellEditorComponent P1,P2,P3,P4,P5,P6
 		return jFinish(java_do("call",[nHandle,"getTreeCellEditorComponent",P1,P2,P3,P4,P5,P6]))
@@ -601,9 +581,6 @@ Class DefaultTreeCellRenderer from JLabel
 	Func getTextSelectionColor
 		return jFinish(java_do("call",[nHandle,"getTextSelectionColor"]))
 
-	Func getTreeCellRendererComponent_1 P1
-		return jFinish(java_do("call",[nHandle,"getTreeCellRendererComponent",P1]))
-
 	Func getTreeCellRendererComponent P1,P2,P3,P4,P5,P6,P7
 		return jFinish(java_do("call",[nHandle,"getTreeCellRendererComponent",P1,P2,P3,P4,P5,P6,P7]))
 
@@ -668,17 +645,11 @@ Class DefaultTreeModel from Object
 	Func asksAllowsChildren
 		return java_do("call",[nHandle,"asksAllowsChildren"])
 
-	Func getChild_1 P1
-		return jFinish(java_do("call",[nHandle,"getChild",P1]))
-
 	Func getChild P1,P2
 		return jFinish(java_do("call",[nHandle,"getChild",P1,P2]))
 
 	Func getChildCount P1
 		return java_do("call",[nHandle,"getChildCount",P1])
-
-	Func getIndexOfChild_1 P1
-		return java_do("call",[nHandle,"getIndexOfChild",P1])
 
 	Func getIndexOfChild P1,P2
 		return java_do("call",[nHandle,"getIndexOfChild",P1,P2])
@@ -695,10 +666,6 @@ Class DefaultTreeModel from Object
 	Func getTreeModelListeners
 		return jFinish(java_do("call",[nHandle,"getTreeModelListeners"]))
 
-	Func insertNodeInto_1 P1
-		java_do("call",[nHandle,"insertNodeInto",P1])
-		return self
-
 	Func insertNodeInto P1,P2,P3
 		java_do("call",[nHandle,"insertNodeInto",P1,P2,P3])
 		return self
@@ -710,10 +677,6 @@ Class DefaultTreeModel from Object
 		java_do("call",[nHandle,"nodeChanged",P1])
 		return self
 
-	Func nodesChanged_1 P1
-		java_do("call",[nHandle,"nodesChanged",P1])
-		return self
-
 	Func nodesChanged P1,P2
 		java_do("call",[nHandle,"nodesChanged",P1,P2])
 		return self
@@ -722,32 +685,16 @@ Class DefaultTreeModel from Object
 		java_do("call",[nHandle,"nodeStructureChanged",P1])
 		return self
 
-	Func nodesWereInserted_1 P1
-		java_do("call",[nHandle,"nodesWereInserted",P1])
-		return self
-
 	Func nodesWereInserted P1,P2
 		java_do("call",[nHandle,"nodesWereInserted",P1,P2])
-		return self
-
-	Func nodesWereRemoved_1 P1
-		java_do("call",[nHandle,"nodesWereRemoved",P1])
 		return self
 
 	Func nodesWereRemoved P1,P2,P3
 		java_do("call",[nHandle,"nodesWereRemoved",P1,P2,P3])
 		return self
 
-	Func reload
-		java_do("call",[nHandle,"reload"])
-		return self
-
-	Func reload_0
-		java_do("call",[nHandle,"reload"])
-		return self
-
-	Func reload_1 P1
-		java_do("call",[nHandle,"reload",P1])
+	Func reload P1
+		java_do("callone",[nHandle,"reload",P1])
 		return self
 
 	Func removeNodeFromParent P1
@@ -764,10 +711,6 @@ Class DefaultTreeModel from Object
 
 	Func setRoot P1
 		java_do("call",[nHandle,"setRoot",P1])
-		return self
-
-	Func valueForPathChanged_1 P1
-		java_do("call",[nHandle,"valueForPathChanged",P1])
 		return self
 
 	Func valueForPathChanged P1,P2
@@ -1000,10 +943,6 @@ Class MutableTreeNode from JavaObject
 	Func getParent
 		return jFinish(java_do("call",[nHandle,"getParent"]))
 
-	Func insert_1 P1
-		java_do("call",[nHandle,"insert",P1])
-		return self
-
 	Func insert P1,P2
 		java_do("call",[nHandle,"insert",P1,P2])
 		return self
@@ -1083,9 +1022,6 @@ Class TreeCellEditor from JavaObject
 	Func getCellEditorValue
 		return jFinish(java_do("call",[nHandle,"getCellEditorValue"]))
 
-	Func getTreeCellEditorComponent_1 P1
-		return jFinish(java_do("call",[nHandle,"getTreeCellEditorComponent",P1]))
-
 	Func getTreeCellEditorComponent P1,P2,P3,P4,P5,P6
 		return jFinish(java_do("call",[nHandle,"getTreeCellEditorComponent",P1,P2,P3,P4,P5,P6]))
 
@@ -1123,9 +1059,6 @@ Class TreeCellRenderer from JavaObject
 	Func init
 		return self
 
-	Func getTreeCellRendererComponent_1 P1
-		return jFinish(java_do("call",[nHandle,"getTreeCellRendererComponent",P1]))
-
 	Func getTreeCellRendererComponent P1,P2,P3,P4,P5,P6,P7
 		return jFinish(java_do("call",[nHandle,"getTreeCellRendererComponent",P1,P2,P3,P4,P5,P6,P7]))
 
@@ -1154,17 +1087,11 @@ Class TreeModel from JavaObject
 		java_do("call",[nHandle,"addTreeModelListener",P1])
 		return self
 
-	Func getChild_1 P1
-		return jFinish(java_do("call",[nHandle,"getChild",P1]))
-
 	Func getChild P1,P2
 		return jFinish(java_do("call",[nHandle,"getChild",P1,P2]))
 
 	Func getChildCount P1
 		return java_do("call",[nHandle,"getChildCount",P1])
-
-	Func getIndexOfChild_1 P1
-		return java_do("call",[nHandle,"getIndexOfChild",P1])
 
 	Func getIndexOfChild P1,P2
 		return java_do("call",[nHandle,"getIndexOfChild",P1,P2])
@@ -1177,10 +1104,6 @@ Class TreeModel from JavaObject
 
 	Func removeTreeModelListener P1
 		java_do("call",[nHandle,"removeTreeModelListener",P1])
-		return self
-
-	Func valueForPathChanged_1 P1
-		java_do("call",[nHandle,"valueForPathChanged",P1])
 		return self
 
 	Func valueForPathChanged P1,P2

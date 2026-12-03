@@ -217,21 +217,11 @@ Class AttributeSetUtilities from Object
 	Func unmodifiableView P1
 		return jFinish(java_do("scall",["javax.print.attribute.AttributeSetUtilities","unmodifiableView",P1]))
 
-	Func verifyAttributeCategory_1 P1
-		return jFinish(java_do("scall",["javax.print.attribute.AttributeSetUtilities","verifyAttributeCategory",P1]))
-
 	Func verifyAttributeCategory P1,P2
 		return jFinish(java_do("scall",["javax.print.attribute.AttributeSetUtilities","verifyAttributeCategory",P1,P2]))
 
-	Func verifyAttributeValue_1 P1
-		return jFinish(java_do("scall",["javax.print.attribute.AttributeSetUtilities","verifyAttributeValue",P1]))
-
 	Func verifyAttributeValue P1,P2
 		return jFinish(java_do("scall",["javax.print.attribute.AttributeSetUtilities","verifyAttributeValue",P1,P2]))
-
-	Func verifyCategoryForValue_1 P1
-		java_do("scall",["javax.print.attribute.AttributeSetUtilities","verifyCategoryForValue",P1])
-		return 1
 
 	Func verifyCategoryForValue P1,P2
 		java_do("scall",["javax.print.attribute.AttributeSetUtilities","verifyCategoryForValue",P1,P2])
@@ -828,13 +818,7 @@ Class ResolutionSyntax from Object
 	Func lessThanOrEquals P1
 		return java_do("call",[nHandle,"lessThanOrEquals",P1])
 
-	Func toString_1 P1
-		return jFinish(java_do("call",[nHandle,"toString",P1]))
-
-	Func toString_0
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
-	Func toString_2 P1,P2
+	Func @toString P1,P2
 		return jFinish(java_do("call",[nHandle,"toString",P1,P2]))
 
 	Func GetDPI
@@ -905,13 +889,7 @@ Class Size2DSyntax from Object
 	Func getY P1
 		return java_do("call",[nHandle,"getY",P1])
 
-	Func toString_1 P1
-		return jFinish(java_do("call",[nHandle,"toString",P1]))
-
-	Func toString_0
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
-	Func toString_2 P1,P2
+	Func @toString P1,P2
 		return jFinish(java_do("call",[nHandle,"toString",P1,P2]))
 
 	Func GetINCH

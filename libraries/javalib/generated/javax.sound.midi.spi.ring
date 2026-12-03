@@ -95,26 +95,11 @@ Class MidiFileWriter from Object
 	Func init
 		return self
 
-	Func getMidiFileTypes
-		return jFinish(java_do("call",[nHandle,"getMidiFileTypes"]))
-
-	Func getMidiFileTypes_0
-		return jFinish(java_do("call",[nHandle,"getMidiFileTypes"]))
-
-	Func getMidiFileTypes_1 P1
-		return jFinish(java_do("call",[nHandle,"getMidiFileTypes",P1]))
+	Func getMidiFileTypes P1
+		return jFinish(java_do("callone",[nHandle,"getMidiFileTypes",P1]))
 
 	Func isFileTypeSupported P1
-		return java_do("call",[nHandle,"isFileTypeSupported",P1])
-
-	Func isFileTypeSupported_1 P1
-		return java_do("call",[nHandle,"isFileTypeSupported",P1])
-
-	Func isFileTypeSupported_2 P1,P2
-		return java_do("call",[nHandle,"isFileTypeSupported",P1,P2])
-
-	Func write_1 P1
-		return java_do("call",[nHandle,"write",P1])
+		return java_do("callone",[nHandle,"isFileTypeSupported",P1])
 
 	Func write P1,P2,P3
 		return java_do("call",[nHandle,"write",P1,P2,P3])

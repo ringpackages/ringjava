@@ -65,13 +65,7 @@ Class DocumentBuilder from Object
 		return jFinish(java_do("call",[nHandle,"newDocument"]))
 
 	Func parse P1
-		return jFinish(java_do("call",[nHandle,"parse",P1]))
-
-	Func parse_1 P1
-		return jFinish(java_do("call",[nHandle,"parse",P1]))
-
-	Func parse_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"parse",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"parse",P1]))
 
 	Func reset
 		java_do("call",[nHandle,"reset"])
@@ -145,33 +139,11 @@ Class DocumentBuilderFactory from Object
 	Func newDocumentBuilder
 		return jFinish(java_do("call",[nHandle,"newDocumentBuilder"]))
 
-	Func newInstance_1 P1
-		return jFinish(java_do("scall",["javax.xml.parsers.DocumentBuilderFactory","newInstance",P1]))
+	Func newInstance P1
+		return jFinish(java_do("scallone",["javax.xml.parsers.DocumentBuilderFactory","newInstance",P1]))
 
-	Func newInstance
-		return jFinish(java_do("scall",["javax.xml.parsers.DocumentBuilderFactory","newInstance"]))
-
-	Func newInstance_0
-		return jFinish(java_do("scall",["javax.xml.parsers.DocumentBuilderFactory","newInstance"]))
-
-	Func newInstance_2 P1,P2
-		return jFinish(java_do("scall",["javax.xml.parsers.DocumentBuilderFactory","newInstance",P1,P2]))
-
-	Func newNSInstance_1 P1
-		return jFinish(java_do("scall",["javax.xml.parsers.DocumentBuilderFactory","newNSInstance",P1]))
-
-	Func newNSInstance
-		return jFinish(java_do("scall",["javax.xml.parsers.DocumentBuilderFactory","newNSInstance"]))
-
-	Func newNSInstance_0
-		return jFinish(java_do("scall",["javax.xml.parsers.DocumentBuilderFactory","newNSInstance"]))
-
-	Func newNSInstance_2 P1,P2
-		return jFinish(java_do("scall",["javax.xml.parsers.DocumentBuilderFactory","newNSInstance",P1,P2]))
-
-	Func setAttribute_1 P1
-		java_do("call",[nHandle,"setAttribute",P1])
-		return self
+	Func newNSInstance P1
+		return jFinish(java_do("scallone",["javax.xml.parsers.DocumentBuilderFactory","newNSInstance",P1]))
 
 	Func setAttribute P1,P2
 		java_do("call",[nHandle,"setAttribute",P1,P2])
@@ -183,10 +155,6 @@ Class DocumentBuilderFactory from Object
 
 	Func setExpandEntityReferences P1
 		java_do("call",[nHandle,"setExpandEntityReferences",P1])
-		return self
-
-	Func setFeature_1 P1
-		java_do("call",[nHandle,"setFeature",P1])
 		return self
 
 	Func setFeature P1,P2
@@ -306,28 +274,12 @@ Class SAXParser from Object
 	Func isXIncludeAware
 		return java_do("call",[nHandle,"isXIncludeAware"])
 
-	Func parse_1 P1
-		java_do("call",[nHandle,"parse",P1])
-		return self
-
-	Func parse P1,P2
-		java_do("call",[nHandle,"parse",P1,P2])
-		return self
-
-	Func parse_2 P1,P2
-		java_do("call",[nHandle,"parse",P1,P2])
-		return self
-
-	Func parse_3 P1,P2,P3
-		java_do("call",[nHandle,"parse",P1,P2,P3])
+	Func parse P1
+		java_do("callone",[nHandle,"parse",P1])
 		return self
 
 	Func reset
 		java_do("call",[nHandle,"reset"])
-		return self
-
-	Func setProperty_1 P1
-		java_do("call",[nHandle,"setProperty",P1])
 		return self
 
 	Func setProperty P1,P2
@@ -376,36 +328,14 @@ Class SAXParserFactory from Object
 	Func newDefaultNSInstance
 		return jFinish(java_do("scall",["javax.xml.parsers.SAXParserFactory","newDefaultNSInstance"]))
 
-	Func newInstance_1 P1
-		return jFinish(java_do("scall",["javax.xml.parsers.SAXParserFactory","newInstance",P1]))
+	Func newInstance P1
+		return jFinish(java_do("scallone",["javax.xml.parsers.SAXParserFactory","newInstance",P1]))
 
-	Func newInstance
-		return jFinish(java_do("scall",["javax.xml.parsers.SAXParserFactory","newInstance"]))
-
-	Func newInstance_0
-		return jFinish(java_do("scall",["javax.xml.parsers.SAXParserFactory","newInstance"]))
-
-	Func newInstance_2 P1,P2
-		return jFinish(java_do("scall",["javax.xml.parsers.SAXParserFactory","newInstance",P1,P2]))
-
-	Func newNSInstance_1 P1
-		return jFinish(java_do("scall",["javax.xml.parsers.SAXParserFactory","newNSInstance",P1]))
-
-	Func newNSInstance
-		return jFinish(java_do("scall",["javax.xml.parsers.SAXParserFactory","newNSInstance"]))
-
-	Func newNSInstance_0
-		return jFinish(java_do("scall",["javax.xml.parsers.SAXParserFactory","newNSInstance"]))
-
-	Func newNSInstance_2 P1,P2
-		return jFinish(java_do("scall",["javax.xml.parsers.SAXParserFactory","newNSInstance",P1,P2]))
+	Func newNSInstance P1
+		return jFinish(java_do("scallone",["javax.xml.parsers.SAXParserFactory","newNSInstance",P1]))
 
 	Func newSAXParser
 		return jFinish(java_do("call",[nHandle,"newSAXParser"]))
-
-	Func setFeature_1 P1
-		java_do("call",[nHandle,"setFeature",P1])
-		return self
 
 	Func setFeature P1,P2
 		java_do("call",[nHandle,"setFeature",P1,P2])

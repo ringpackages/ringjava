@@ -35,28 +35,10 @@ Class LocateRegistry from Object
 		return self
 
 	Func createRegistry P1
-		return jFinish(java_do("scall",["java.rmi.registry.LocateRegistry","createRegistry",P1]))
+		return jFinish(java_do("scallone",["java.rmi.registry.LocateRegistry","createRegistry",P1]))
 
-	Func createRegistry_1 P1
-		return jFinish(java_do("scall",["java.rmi.registry.LocateRegistry","createRegistry",P1]))
-
-	Func createRegistry_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.rmi.registry.LocateRegistry","createRegistry",P1,P2,P3]))
-
-	Func getRegistry
-		return jFinish(java_do("scall",["java.rmi.registry.LocateRegistry","getRegistry"]))
-
-	Func getRegistry_0
-		return jFinish(java_do("scall",["java.rmi.registry.LocateRegistry","getRegistry"]))
-
-	Func getRegistry_1 P1
-		return jFinish(java_do("scall",["java.rmi.registry.LocateRegistry","getRegistry",P1]))
-
-	Func getRegistry_2 P1,P2
-		return jFinish(java_do("scall",["java.rmi.registry.LocateRegistry","getRegistry",P1,P2]))
-
-	Func getRegistry_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.rmi.registry.LocateRegistry","getRegistry",P1,P2,P3]))
+	Func getRegistry P1
+		return jFinish(java_do("scallone",["java.rmi.registry.LocateRegistry","getRegistry",P1]))
 
 # java.rmi.registry.Registry (interface)
 Class Registry from JavaObject
@@ -80,10 +62,6 @@ Class Registry from JavaObject
 	Func init
 		return self
 
-	Func bind_1 P1
-		java_do("call",[nHandle,"bind",P1])
-		return self
-
 	Func bind P1,P2
 		java_do("call",[nHandle,"bind",P1,P2])
 		return self
@@ -93,10 +71,6 @@ Class Registry from JavaObject
 
 	Func lookup P1
 		return jFinish(java_do("call",[nHandle,"lookup",P1]))
-
-	Func rebind_1 P1
-		java_do("call",[nHandle,"rebind",P1])
-		return self
 
 	Func rebind P1,P2
 		java_do("call",[nHandle,"rebind",P1,P2])
@@ -132,9 +106,6 @@ Class RegistryHandler from JavaObject
 
 	Func registryImpl P1
 		return jFinish(java_do("call",[nHandle,"registryImpl",P1]))
-
-	Func registryStub_1 P1
-		return jFinish(java_do("call",[nHandle,"registryStub",P1]))
 
 	Func registryStub P1,P2
 		return jFinish(java_do("call",[nHandle,"registryStub",P1,P2]))

@@ -63,10 +63,6 @@ Class AttributeListImpl from Object
 		jvReplace(java_do("new",["org.xml.sax.helpers.AttributeListImpl",P1])[2])
 		return self
 
-	Func addAttribute_1 P1
-		java_do("call",[nHandle,"addAttribute",P1])
-		return self
-
 	Func addAttribute P1,P2,P3
 		java_do("call",[nHandle,"addAttribute",P1,P2,P3])
 		return self
@@ -117,10 +113,6 @@ Class AttributesImpl from Object
 		jvReplace(java_do("new",["org.xml.sax.helpers.AttributesImpl",P1])[2])
 		return self
 
-	Func addAttribute_1 P1
-		java_do("call",[nHandle,"addAttribute",P1])
-		return self
-
 	Func addAttribute P1,P2,P3,P4,P5
 		java_do("call",[nHandle,"addAttribute",P1,P2,P3,P4,P5])
 		return self
@@ -130,13 +122,7 @@ Class AttributesImpl from Object
 		return self
 
 	Func getIndex P1
-		return java_do("call",[nHandle,"getIndex",P1])
-
-	Func getIndex_1 P1
-		return java_do("call",[nHandle,"getIndex",P1])
-
-	Func getIndex_2 P1,P2
-		return java_do("call",[nHandle,"getIndex",P1,P2])
+		return java_do("callone",[nHandle,"getIndex",P1])
 
 	Func getLength
 		return java_do("call",[nHandle,"getLength"])
@@ -148,32 +134,16 @@ Class AttributesImpl from Object
 		return jFinish(java_do("call",[nHandle,"getQName",P1]))
 
 	Func getType P1
-		return jFinish(java_do("call",[nHandle,"getType",P1]))
-
-	Func getType_1 P1
-		return jFinish(java_do("call",[nHandle,"getType",P1]))
-
-	Func getType_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getType",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"getType",P1]))
 
 	Func getURI P1
 		return jFinish(java_do("call",[nHandle,"getURI",P1]))
 
 	Func getValue P1
-		return jFinish(java_do("call",[nHandle,"getValue",P1]))
-
-	Func getValue_1 P1
-		return jFinish(java_do("call",[nHandle,"getValue",P1]))
-
-	Func getValue_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getValue",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"getValue",P1]))
 
 	Func removeAttribute P1
 		java_do("call",[nHandle,"removeAttribute",P1])
-		return self
-
-	Func setAttribute_1 P1
-		java_do("call",[nHandle,"setAttribute",P1])
 		return self
 
 	Func setAttribute P1,P2,P3,P4,P5,P6
@@ -184,40 +154,20 @@ Class AttributesImpl from Object
 		java_do("call",[nHandle,"setAttributes",P1])
 		return self
 
-	Func setLocalName_1 P1
-		java_do("call",[nHandle,"setLocalName",P1])
-		return self
-
 	Func setLocalName P1,P2
 		java_do("call",[nHandle,"setLocalName",P1,P2])
-		return self
-
-	Func setQName_1 P1
-		java_do("call",[nHandle,"setQName",P1])
 		return self
 
 	Func setQName P1,P2
 		java_do("call",[nHandle,"setQName",P1,P2])
 		return self
 
-	Func setType_1 P1
-		java_do("call",[nHandle,"setType",P1])
-		return self
-
 	Func setType P1,P2
 		java_do("call",[nHandle,"setType",P1,P2])
 		return self
 
-	Func setURI_1 P1
-		java_do("call",[nHandle,"setURI",P1])
-		return self
-
 	Func setURI P1,P2
 		java_do("call",[nHandle,"setURI",P1,P2])
-		return self
-
-	Func setValue_1 P1
-		java_do("call",[nHandle,"setValue",P1])
 		return self
 
 	Func setValue P1,P2
@@ -245,16 +195,8 @@ Class DefaultHandler from Object
 	Func init
 		return self
 
-	Func characters_1 P1
-		java_do("call",[nHandle,"characters",P1])
-		return self
-
 	Func characters P1,P2,P3
 		java_do("call",[nHandle,"characters",P1,P2,P3])
-		return self
-
-	Func declaration_1 P1
-		java_do("call",[nHandle,"declaration",P1])
 		return self
 
 	Func declaration P1,P2,P3
@@ -263,10 +205,6 @@ Class DefaultHandler from Object
 
 	Func endDocument
 		java_do("call",[nHandle,"endDocument"])
-		return self
-
-	Func endElement_1 P1
-		java_do("call",[nHandle,"endElement",P1])
 		return self
 
 	Func endElement P1,P2,P3
@@ -285,32 +223,17 @@ Class DefaultHandler from Object
 		java_do("call",[nHandle,"fatalError",P1])
 		return self
 
-	Func ignorableWhitespace_1 P1
-		java_do("call",[nHandle,"ignorableWhitespace",P1])
-		return self
-
 	Func ignorableWhitespace P1,P2,P3
 		java_do("call",[nHandle,"ignorableWhitespace",P1,P2,P3])
-		return self
-
-	Func notationDecl_1 P1
-		java_do("call",[nHandle,"notationDecl",P1])
 		return self
 
 	Func notationDecl P1,P2,P3
 		java_do("call",[nHandle,"notationDecl",P1,P2,P3])
 		return self
 
-	Func processingInstruction_1 P1
-		java_do("call",[nHandle,"processingInstruction",P1])
-		return self
-
 	Func processingInstruction P1,P2
 		java_do("call",[nHandle,"processingInstruction",P1,P2])
 		return self
-
-	Func resolveEntity_1 P1
-		return jFinish(java_do("call",[nHandle,"resolveEntity",P1]))
 
 	Func resolveEntity P1,P2
 		return jFinish(java_do("call",[nHandle,"resolveEntity",P1,P2]))
@@ -327,24 +250,12 @@ Class DefaultHandler from Object
 		java_do("call",[nHandle,"startDocument"])
 		return self
 
-	Func startElement_1 P1
-		java_do("call",[nHandle,"startElement",P1])
-		return self
-
 	Func startElement P1,P2,P3,P4
 		java_do("call",[nHandle,"startElement",P1,P2,P3,P4])
 		return self
 
-	Func startPrefixMapping_1 P1
-		java_do("call",[nHandle,"startPrefixMapping",P1])
-		return self
-
 	Func startPrefixMapping P1,P2
 		java_do("call",[nHandle,"startPrefixMapping",P1,P2])
-		return self
-
-	Func unparsedEntityDecl_1 P1
-		java_do("call",[nHandle,"unparsedEntityDecl",P1])
 		return self
 
 	Func unparsedEntityDecl P1,P2,P3,P4
@@ -428,9 +339,6 @@ Class NamespaceSupport from Object
 	Func init
 		return self
 
-	Func declarePrefix_1 P1
-		return java_do("call",[nHandle,"declarePrefix",P1])
-
 	Func declarePrefix P1,P2
 		return java_do("call",[nHandle,"declarePrefix",P1,P2])
 
@@ -440,14 +348,8 @@ Class NamespaceSupport from Object
 	Func getPrefix P1
 		return jFinish(java_do("call",[nHandle,"getPrefix",P1]))
 
-	Func getPrefixes
-		return jFinish(java_do("call",[nHandle,"getPrefixes"]))
-
-	Func getPrefixes_0
-		return jFinish(java_do("call",[nHandle,"getPrefixes"]))
-
-	Func getPrefixes_1 P1
-		return jFinish(java_do("call",[nHandle,"getPrefixes",P1]))
+	Func getPrefixes P1
+		return jFinish(java_do("callone",[nHandle,"getPrefixes",P1]))
 
 	Func getURI P1
 		return jFinish(java_do("call",[nHandle,"getURI",P1]))
@@ -458,9 +360,6 @@ Class NamespaceSupport from Object
 	Func popContext
 		java_do("call",[nHandle,"popContext"])
 		return self
-
-	Func processName_1 P1
-		return jFinish(java_do("call",[nHandle,"processName",P1]))
 
 	Func processName P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"processName",P1,P2,P3]))
@@ -505,10 +404,6 @@ Class ParserAdapter from Object
 		jvReplace(java_do("new",["org.xml.sax.helpers.ParserAdapter",P1])[2])
 		return self
 
-	Func characters_1 P1
-		java_do("call",[nHandle,"characters",P1])
-		return self
-
 	Func characters P1,P2,P3
 		java_do("call",[nHandle,"characters",P1,P2,P3])
 		return self
@@ -539,20 +434,12 @@ Class ParserAdapter from Object
 	Func getProperty P1
 		return jFinish(java_do("call",[nHandle,"getProperty",P1]))
 
-	Func ignorableWhitespace_1 P1
-		java_do("call",[nHandle,"ignorableWhitespace",P1])
-		return self
-
 	Func ignorableWhitespace P1,P2,P3
 		java_do("call",[nHandle,"ignorableWhitespace",P1,P2,P3])
 		return self
 
 	Func parse P1
 		java_do("call",[nHandle,"parse",P1])
-		return self
-
-	Func processingInstruction_1 P1
-		java_do("call",[nHandle,"processingInstruction",P1])
 		return self
 
 	Func processingInstruction P1,P2
@@ -579,16 +466,8 @@ Class ParserAdapter from Object
 		java_do("call",[nHandle,"setErrorHandler",P1])
 		return self
 
-	Func setFeature_1 P1
-		java_do("call",[nHandle,"setFeature",P1])
-		return self
-
 	Func setFeature P1,P2
 		java_do("call",[nHandle,"setFeature",P1,P2])
-		return self
-
-	Func setProperty_1 P1
-		java_do("call",[nHandle,"setProperty",P1])
 		return self
 
 	Func setProperty P1,P2
@@ -597,10 +476,6 @@ Class ParserAdapter from Object
 
 	Func startDocument
 		java_do("call",[nHandle,"startDocument"])
-		return self
-
-	Func startElement_1 P1
-		java_do("call",[nHandle,"startElement",P1])
 		return self
 
 	Func startElement P1,P2
@@ -628,14 +503,8 @@ Class ParserFactory from Object
 	Func init
 		return self
 
-	Func makeParser
-		return jFinish(java_do("scall",["org.xml.sax.helpers.ParserFactory","makeParser"]))
-
-	Func makeParser_0
-		return jFinish(java_do("scall",["org.xml.sax.helpers.ParserFactory","makeParser"]))
-
-	Func makeParser_1 P1
-		return jFinish(java_do("scall",["org.xml.sax.helpers.ParserFactory","makeParser",P1]))
+	Func makeParser P1
+		return jFinish(java_do("scallone",["org.xml.sax.helpers.ParserFactory","makeParser",P1]))
 
 # org.xml.sax.helpers.XMLFilterImpl (class)
 Class XMLFilterImpl from Object
@@ -659,16 +528,8 @@ Class XMLFilterImpl from Object
 		jvReplace(java_do("new",["org.xml.sax.helpers.XMLFilterImpl",P1])[2])
 		return self
 
-	Func characters_1 P1
-		java_do("call",[nHandle,"characters",P1])
-		return self
-
 	Func characters P1,P2,P3
 		java_do("call",[nHandle,"characters",P1,P2,P3])
-		return self
-
-	Func declaration_1 P1
-		java_do("call",[nHandle,"declaration",P1])
 		return self
 
 	Func declaration P1,P2,P3
@@ -677,10 +538,6 @@ Class XMLFilterImpl from Object
 
 	Func endDocument
 		java_do("call",[nHandle,"endDocument"])
-		return self
-
-	Func endElement_1 P1
-		java_do("call",[nHandle,"endElement",P1])
 		return self
 
 	Func endElement P1,P2,P3
@@ -720,16 +577,8 @@ Class XMLFilterImpl from Object
 	Func getProperty P1
 		return jFinish(java_do("call",[nHandle,"getProperty",P1]))
 
-	Func ignorableWhitespace_1 P1
-		java_do("call",[nHandle,"ignorableWhitespace",P1])
-		return self
-
 	Func ignorableWhitespace P1,P2,P3
 		java_do("call",[nHandle,"ignorableWhitespace",P1,P2,P3])
-		return self
-
-	Func notationDecl_1 P1
-		java_do("call",[nHandle,"notationDecl",P1])
 		return self
 
 	Func notationDecl P1,P2,P3
@@ -740,16 +589,9 @@ Class XMLFilterImpl from Object
 		java_do("call",[nHandle,"parse",P1])
 		return self
 
-	Func processingInstruction_1 P1
-		java_do("call",[nHandle,"processingInstruction",P1])
-		return self
-
 	Func processingInstruction P1,P2
 		java_do("call",[nHandle,"processingInstruction",P1,P2])
 		return self
-
-	Func resolveEntity_1 P1
-		return jFinish(java_do("call",[nHandle,"resolveEntity",P1]))
 
 	Func resolveEntity P1,P2
 		return jFinish(java_do("call",[nHandle,"resolveEntity",P1,P2]))
@@ -774,20 +616,12 @@ Class XMLFilterImpl from Object
 		java_do("call",[nHandle,"setErrorHandler",P1])
 		return self
 
-	Func setFeature_1 P1
-		java_do("call",[nHandle,"setFeature",P1])
-		return self
-
 	Func setFeature P1,P2
 		java_do("call",[nHandle,"setFeature",P1,P2])
 		return self
 
 	Func setParent P1
 		java_do("call",[nHandle,"setParent",P1])
-		return self
-
-	Func setProperty_1 P1
-		java_do("call",[nHandle,"setProperty",P1])
 		return self
 
 	Func setProperty P1,P2
@@ -802,24 +636,12 @@ Class XMLFilterImpl from Object
 		java_do("call",[nHandle,"startDocument"])
 		return self
 
-	Func startElement_1 P1
-		java_do("call",[nHandle,"startElement",P1])
-		return self
-
 	Func startElement P1,P2,P3,P4
 		java_do("call",[nHandle,"startElement",P1,P2,P3,P4])
 		return self
 
-	Func startPrefixMapping_1 P1
-		java_do("call",[nHandle,"startPrefixMapping",P1])
-		return self
-
 	Func startPrefixMapping P1,P2
 		java_do("call",[nHandle,"startPrefixMapping",P1,P2])
-		return self
-
-	Func unparsedEntityDecl_1 P1
-		java_do("call",[nHandle,"unparsedEntityDecl",P1])
 		return self
 
 	Func unparsedEntityDecl P1,P2,P3,P4
@@ -852,16 +674,8 @@ Class XMLReaderAdapter from Object
 		jvReplace(java_do("new",["org.xml.sax.helpers.XMLReaderAdapter",P1])[2])
 		return self
 
-	Func characters_1 P1
-		java_do("call",[nHandle,"characters",P1])
-		return self
-
 	Func characters P1,P2,P3
 		java_do("call",[nHandle,"characters",P1,P2,P3])
-		return self
-
-	Func declaration_1 P1
-		java_do("call",[nHandle,"declaration",P1])
 		return self
 
 	Func declaration P1,P2,P3
@@ -872,10 +686,6 @@ Class XMLReaderAdapter from Object
 		java_do("call",[nHandle,"endDocument"])
 		return self
 
-	Func endElement_1 P1
-		java_do("call",[nHandle,"endElement",P1])
-		return self
-
 	Func endElement P1,P2,P3
 		java_do("call",[nHandle,"endElement",P1,P2,P3])
 		return self
@@ -884,20 +694,12 @@ Class XMLReaderAdapter from Object
 		java_do("call",[nHandle,"endPrefixMapping",P1])
 		return self
 
-	Func ignorableWhitespace_1 P1
-		java_do("call",[nHandle,"ignorableWhitespace",P1])
-		return self
-
 	Func ignorableWhitespace P1,P2,P3
 		java_do("call",[nHandle,"ignorableWhitespace",P1,P2,P3])
 		return self
 
 	Func parse P1
 		java_do("call",[nHandle,"parse",P1])
-		return self
-
-	Func processingInstruction_1 P1
-		java_do("call",[nHandle,"processingInstruction",P1])
 		return self
 
 	Func processingInstruction P1,P2
@@ -936,16 +738,8 @@ Class XMLReaderAdapter from Object
 		java_do("call",[nHandle,"startDocument"])
 		return self
 
-	Func startElement_1 P1
-		java_do("call",[nHandle,"startElement",P1])
-		return self
-
 	Func startElement P1,P2,P3,P4
 		java_do("call",[nHandle,"startElement",P1,P2,P3,P4])
-		return self
-
-	Func startPrefixMapping_1 P1
-		java_do("call",[nHandle,"startPrefixMapping",P1])
 		return self
 
 	Func startPrefixMapping P1,P2
@@ -973,12 +767,6 @@ Class XMLReaderFactory from Object
 	Func init
 		return self
 
-	Func createXMLReader
-		return jFinish(java_do("scall",["org.xml.sax.helpers.XMLReaderFactory","createXMLReader"]))
-
-	Func createXMLReader_0
-		return jFinish(java_do("scall",["org.xml.sax.helpers.XMLReaderFactory","createXMLReader"]))
-
-	Func createXMLReader_1 P1
-		return jFinish(java_do("scall",["org.xml.sax.helpers.XMLReaderFactory","createXMLReader",P1]))
+	Func createXMLReader P1
+		return jFinish(java_do("scallone",["org.xml.sax.helpers.XMLReaderFactory","createXMLReader",P1]))
 

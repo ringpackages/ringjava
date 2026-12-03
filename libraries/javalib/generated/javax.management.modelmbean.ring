@@ -94,10 +94,6 @@ Class DescriptorSupport from Object
 		java_do("call",[nHandle,"removeField",P1])
 		return self
 
-	Func setFields_1 P1
-		java_do("call",[nHandle,"setFields",P1])
-		return self
-
 	Func setFields P1,P2
 		java_do("call",[nHandle,"setFields",P1,P2])
 		return self
@@ -148,16 +144,8 @@ Class ModelMBean from JavaObject
 	Func init
 		return self
 
-	Func addAttributeChangeNotificationListener_1 P1
-		java_do("call",[nHandle,"addAttributeChangeNotificationListener",P1])
-		return self
-
 	Func addAttributeChangeNotificationListener P1,P2,P3
 		java_do("call",[nHandle,"addAttributeChangeNotificationListener",P1,P2,P3])
-		return self
-
-	Func addNotificationListener_1 P1
-		java_do("call",[nHandle,"addNotificationListener",P1])
 		return self
 
 	Func addNotificationListener P1,P2,P3
@@ -176,18 +164,11 @@ Class ModelMBean from JavaObject
 	Func getNotificationInfo
 		return jFinish(java_do("call",[nHandle,"getNotificationInfo"]))
 
-	Func invoke_1 P1
-		return jFinish(java_do("call",[nHandle,"invoke",P1]))
-
 	Func invoke P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"invoke",P1,P2,P3]))
 
 	Func @load
 		java_do("call",[nHandle,"load"])
-		return self
-
-	Func removeAttributeChangeNotificationListener_1 P1
-		java_do("call",[nHandle,"removeAttributeChangeNotificationListener",P1])
 		return self
 
 	Func removeAttributeChangeNotificationListener P1,P2
@@ -199,15 +180,7 @@ Class ModelMBean from JavaObject
 		return self
 
 	Func sendAttributeChangeNotification P1
-		java_do("call",[nHandle,"sendAttributeChangeNotification",P1])
-		return self
-
-	Func sendAttributeChangeNotification_1 P1
-		java_do("call",[nHandle,"sendAttributeChangeNotification",P1])
-		return self
-
-	Func sendAttributeChangeNotification_2 P1,P2
-		java_do("call",[nHandle,"sendAttributeChangeNotification",P1,P2])
+		java_do("callone",[nHandle,"sendAttributeChangeNotification",P1])
 		return self
 
 	Func sendNotification P1
@@ -220,10 +193,6 @@ Class ModelMBean from JavaObject
 
 	Func setAttributes P1
 		return jFinish(java_do("call",[nHandle,"setAttributes",P1]))
-
-	Func setManagedResource_1 P1
-		java_do("call",[nHandle,"setManagedResource",P1])
-		return self
 
 	Func setManagedResource P1,P2
 		java_do("call",[nHandle,"setManagedResource",P1,P2])
@@ -328,9 +297,6 @@ Class ModelMBeanInfo from JavaObject
 	Func getDescription
 		return jFinish(java_do("call",[nHandle,"getDescription"]))
 
-	Func getDescriptor_1 P1
-		return jFinish(java_do("call",[nHandle,"getDescriptor",P1]))
-
 	Func getDescriptor P1,P2
 		return jFinish(java_do("call",[nHandle,"getDescriptor",P1,P2]))
 
@@ -351,10 +317,6 @@ Class ModelMBeanInfo from JavaObject
 
 	Func getOperations
 		return jFinish(java_do("call",[nHandle,"getOperations"]))
-
-	Func setDescriptor_1 P1
-		java_do("call",[nHandle,"setDescriptor",P1])
-		return self
 
 	Func setDescriptor P1,P2
 		java_do("call",[nHandle,"setDescriptor",P1,P2])
@@ -396,14 +358,8 @@ Class ModelMBeanInfoSupport from MBeanInfo
 	Func getConstructor P1
 		return jFinish(java_do("call",[nHandle,"getConstructor",P1]))
 
-	Func getDescriptor_0
-		return jFinish(java_do("call",[nHandle,"getDescriptor"]))
-
-	Func getDescriptor_1 P1
-		return jFinish(java_do("call",[nHandle,"getDescriptor",P1]))
-
-	Func getDescriptor_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getDescriptor",P1,P2]))
+	Func getDescriptor P1
+		return jFinish(java_do("callone",[nHandle,"getDescriptor",P1]))
 
 	Func getDescriptors P1
 		return jFinish(java_do("call",[nHandle,"getDescriptors",P1]))
@@ -416,10 +372,6 @@ Class ModelMBeanInfoSupport from MBeanInfo
 
 	Func getOperation P1
 		return jFinish(java_do("call",[nHandle,"getOperation",P1]))
-
-	Func setDescriptor_1 P1
-		java_do("call",[nHandle,"setDescriptor",P1])
-		return self
 
 	Func setDescriptor P1,P2
 		java_do("call",[nHandle,"setDescriptor",P1,P2])
@@ -454,16 +406,8 @@ Class ModelMBeanNotificationBroadcaster from JavaObject
 	Func init
 		return self
 
-	Func addAttributeChangeNotificationListener_1 P1
-		java_do("call",[nHandle,"addAttributeChangeNotificationListener",P1])
-		return self
-
 	Func addAttributeChangeNotificationListener P1,P2,P3
 		java_do("call",[nHandle,"addAttributeChangeNotificationListener",P1,P2,P3])
-		return self
-
-	Func addNotificationListener_1 P1
-		java_do("call",[nHandle,"addNotificationListener",P1])
 		return self
 
 	Func addNotificationListener P1,P2,P3
@@ -472,10 +416,6 @@ Class ModelMBeanNotificationBroadcaster from JavaObject
 
 	Func getNotificationInfo
 		return jFinish(java_do("call",[nHandle,"getNotificationInfo"]))
-
-	Func removeAttributeChangeNotificationListener_1 P1
-		java_do("call",[nHandle,"removeAttributeChangeNotificationListener",P1])
-		return self
 
 	Func removeAttributeChangeNotificationListener P1,P2
 		java_do("call",[nHandle,"removeAttributeChangeNotificationListener",P1,P2])
@@ -486,15 +426,7 @@ Class ModelMBeanNotificationBroadcaster from JavaObject
 		return self
 
 	Func sendAttributeChangeNotification P1
-		java_do("call",[nHandle,"sendAttributeChangeNotification",P1])
-		return self
-
-	Func sendAttributeChangeNotification_1 P1
-		java_do("call",[nHandle,"sendAttributeChangeNotification",P1])
-		return self
-
-	Func sendAttributeChangeNotification_2 P1,P2
-		java_do("call",[nHandle,"sendAttributeChangeNotification",P1,P2])
+		java_do("callone",[nHandle,"sendAttributeChangeNotification",P1])
 		return self
 
 	Func sendNotification P1
@@ -575,16 +507,8 @@ Class RequiredModelMBean from Object
 		jvReplace(java_do("new",["javax.management.modelmbean.RequiredModelMBean",P1])[2])
 		return self
 
-	Func addAttributeChangeNotificationListener_1 P1
-		java_do("call",[nHandle,"addAttributeChangeNotificationListener",P1])
-		return self
-
 	Func addAttributeChangeNotificationListener P1,P2,P3
 		java_do("call",[nHandle,"addAttributeChangeNotificationListener",P1,P2,P3])
-		return self
-
-	Func addNotificationListener_1 P1
-		java_do("call",[nHandle,"addNotificationListener",P1])
 		return self
 
 	Func addNotificationListener P1,P2,P3
@@ -602,9 +526,6 @@ Class RequiredModelMBean from Object
 
 	Func getNotificationInfo
 		return jFinish(java_do("call",[nHandle,"getNotificationInfo"]))
-
-	Func invoke_1 P1
-		return jFinish(java_do("call",[nHandle,"invoke",P1]))
 
 	Func invoke P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"invoke",P1,P2,P3]))
@@ -625,42 +546,19 @@ Class RequiredModelMBean from Object
 		java_do("call",[nHandle,"preDeregister"])
 		return self
 
-	Func preRegister_1 P1
-		return jFinish(java_do("call",[nHandle,"preRegister",P1]))
-
 	Func preRegister P1,P2
 		return jFinish(java_do("call",[nHandle,"preRegister",P1,P2]))
-
-	Func removeAttributeChangeNotificationListener_1 P1
-		java_do("call",[nHandle,"removeAttributeChangeNotificationListener",P1])
-		return self
 
 	Func removeAttributeChangeNotificationListener P1,P2
 		java_do("call",[nHandle,"removeAttributeChangeNotificationListener",P1,P2])
 		return self
 
 	Func removeNotificationListener P1
-		java_do("call",[nHandle,"removeNotificationListener",P1])
-		return self
-
-	Func removeNotificationListener_1 P1
-		java_do("call",[nHandle,"removeNotificationListener",P1])
-		return self
-
-	Func removeNotificationListener_3 P1,P2,P3
-		java_do("call",[nHandle,"removeNotificationListener",P1,P2,P3])
+		java_do("callone",[nHandle,"removeNotificationListener",P1])
 		return self
 
 	Func sendAttributeChangeNotification P1
-		java_do("call",[nHandle,"sendAttributeChangeNotification",P1])
-		return self
-
-	Func sendAttributeChangeNotification_1 P1
-		java_do("call",[nHandle,"sendAttributeChangeNotification",P1])
-		return self
-
-	Func sendAttributeChangeNotification_2 P1,P2
-		java_do("call",[nHandle,"sendAttributeChangeNotification",P1,P2])
+		java_do("callone",[nHandle,"sendAttributeChangeNotification",P1])
 		return self
 
 	Func sendNotification P1
@@ -673,10 +571,6 @@ Class RequiredModelMBean from Object
 
 	Func setAttributes P1
 		return jFinish(java_do("call",[nHandle,"setAttributes",P1]))
-
-	Func setManagedResource_1 P1
-		java_do("call",[nHandle,"setManagedResource",P1])
-		return self
 
 	Func setManagedResource P1,P2
 		java_do("call",[nHandle,"setManagedResource",P1,P2])

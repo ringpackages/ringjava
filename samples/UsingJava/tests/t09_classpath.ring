@@ -17,7 +17,7 @@ jtCheck("interface of the jar",oGreeter.callMethod("fire",[jCallback("onEvent")]
 # the Ring classes that GenRing.java made for the jar (data/gen/demo.ring)
 jImportFrom("data/gen/","demo")
 oG2 = new Greeter("Classes")
-jtCheck("generated class",oG2.greet_0(),"Hello, Classes!")
+jtCheck("generated class",oG2.greet(NULL),"Hello, Classes!")
 jtCheck("generated field",oG2.count,1)
 jtCheck("generated static",(new Greeter).twice(5),10)
 oG2.count = 10

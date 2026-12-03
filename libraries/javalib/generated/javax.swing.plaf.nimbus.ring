@@ -39,10 +39,6 @@ Class AbstractRegionPainter from Object
 	Func init
 		return self
 
-	Func paint_1 P1
-		java_do("call",[nHandle,"paint",P1])
-		return self
-
 	Func paint P1,P2,P3,P4
 		java_do("call",[nHandle,"paint",P1,P2,P3,P4])
 		return self
@@ -68,15 +64,8 @@ Class NimbusLookAndFeel from SynthLookAndFeel
 	Func init
 		return self
 
-	Func getDerivedColor_1 P1
-		return jFinish(java_do("call",[nHandle,"getDerivedColor",P1]))
-
 	Func getDerivedColor P1,P2,P3,P4,P5,P6
 		return jFinish(java_do("call",[nHandle,"getDerivedColor",P1,P2,P3,P4,P5,P6]))
-
-	Func register_1 P1
-		java_do("call",[nHandle,"register",P1])
-		return self
 
 	Func register P1,P2
 		java_do("call",[nHandle,"register",P1,P2])

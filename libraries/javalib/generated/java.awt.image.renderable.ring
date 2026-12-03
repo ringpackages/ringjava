@@ -50,17 +50,11 @@ Class ContextualRenderedImageFactory from JavaObject
 	Func init
 		return self
 
-	Func create_1 P1
-		return jFinish(java_do("call",[nHandle,"create",P1]))
-
 	Func create P1,P2
 		return jFinish(java_do("call",[nHandle,"create",P1,P2]))
 
 	Func getBounds2D P1
 		return jFinish(java_do("call",[nHandle,"getBounds2D",P1]))
-
-	Func getProperty_1 P1
-		return jFinish(java_do("call",[nHandle,"getProperty",P1]))
 
 	Func getProperty P1,P2
 		return jFinish(java_do("call",[nHandle,"getProperty",P1,P2]))
@@ -70,9 +64,6 @@ Class ContextualRenderedImageFactory from JavaObject
 
 	Func isDynamic
 		return java_do("call",[nHandle,"isDynamic"])
-
-	Func mapRenderContext_1 P1
-		return jFinish(java_do("call",[nHandle,"mapRenderContext",P1]))
 
 	Func mapRenderContext P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"mapRenderContext",P1,P2,P3,P4]))
@@ -164,18 +155,12 @@ Class ParameterBlock from Object
 		java_do("call",[nHandle,"removeSources"])
 		return self
 
-	Func set_1 P1
-		return jFinish(java_do("call",[nHandle,"set",P1]))
-
 	Func set P1,P2
 		return jFinish(java_do("call",[nHandle,"set",P1,P2]))
 
 	Func setParameters P1
 		java_do("call",[nHandle,"setParameters",P1])
 		return self
-
-	Func setSource_1 P1
-		return jFinish(java_do("call",[nHandle,"setSource",P1]))
 
 	Func setSource P1,P2
 		return jFinish(java_do("call",[nHandle,"setSource",P1,P2]))
@@ -277,9 +262,6 @@ Class RenderableImage from JavaObject
 	Func createRendering P1
 		return jFinish(java_do("call",[nHandle,"createRendering",P1]))
 
-	Func createScaledRendering_1 P1
-		return jFinish(java_do("call",[nHandle,"createScaledRendering",P1]))
-
 	Func createScaledRendering P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"createScaledRendering",P1,P2,P3]))
 
@@ -338,9 +320,6 @@ Class RenderableImageOp from Object
 
 	Func createRendering P1
 		return jFinish(java_do("call",[nHandle,"createRendering",P1]))
-
-	Func createScaledRendering_1 P1
-		return jFinish(java_do("call",[nHandle,"createScaledRendering",P1]))
 
 	Func createScaledRendering P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"createScaledRendering",P1,P2,P3]))
@@ -447,9 +426,6 @@ Class RenderedImageFactory from JavaObject
 
 	Func init
 		return self
-
-	Func create_1 P1
-		return jFinish(java_do("call",[nHandle,"create",P1]))
 
 	Func create P1,P2
 		return jFinish(java_do("call",[nHandle,"create",P1,P2]))

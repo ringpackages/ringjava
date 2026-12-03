@@ -657,9 +657,6 @@ Class DefaultLoaderRepository from Object
 	Func loadClass P1
 		return jFinish(java_do("scall",["javax.management.DefaultLoaderRepository","loadClass",P1]))
 
-	Func loadClassWithout_1 P1
-		return jFinish(java_do("scall",["javax.management.DefaultLoaderRepository","loadClassWithout",P1]))
-
 	Func loadClassWithout P1,P2
 		return jFinish(java_do("scall",["javax.management.DefaultLoaderRepository","loadClassWithout",P1,P2]))
 
@@ -710,10 +707,6 @@ Class Descriptor from JavaObject
 
 	Func removeField P1
 		java_do("call",[nHandle,"removeField",P1])
-		return self
-
-	Func setFields_1 P1
-		java_do("call",[nHandle,"setFields",P1])
 		return self
 
 	Func setFields P1,P2
@@ -802,9 +795,6 @@ Class DynamicMBean from JavaObject
 	Func getMBeanInfo
 		return jFinish(java_do("call",[nHandle,"getMBeanInfo"]))
 
-	Func invoke_1 P1
-		return jFinish(java_do("call",[nHandle,"invoke",P1]))
-
 	Func invoke P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"invoke",P1,P2,P3]))
 
@@ -858,10 +848,6 @@ Class ImmutableDescriptor from Object
 
 	Func removeField P1
 		java_do("call",[nHandle,"removeField",P1])
-		return self
-
-	Func setFields_1 P1
-		java_do("call",[nHandle,"setFields",P1])
 		return self
 
 	Func setFields P1,P2
@@ -1039,29 +1025,11 @@ Class JMX from Object
 	Func isMXBeanInterface P1
 		return java_do("scall",["javax.management.JMX","isMXBeanInterface",P1])
 
-	Func newMBeanProxy_1 P1
-		return jFinish(java_do("scall",["javax.management.JMX","newMBeanProxy",P1]))
+	Func newMBeanProxy P1
+		return jFinish(java_do("scallone",["javax.management.JMX","newMBeanProxy",P1]))
 
-	Func newMBeanProxy P1,P2,P3
-		return jFinish(java_do("scall",["javax.management.JMX","newMBeanProxy",P1,P2,P3]))
-
-	Func newMBeanProxy_3 P1,P2,P3
-		return jFinish(java_do("scall",["javax.management.JMX","newMBeanProxy",P1,P2,P3]))
-
-	Func newMBeanProxy_4 P1,P2,P3,P4
-		return jFinish(java_do("scall",["javax.management.JMX","newMBeanProxy",P1,P2,P3,P4]))
-
-	Func newMXBeanProxy_1 P1
-		return jFinish(java_do("scall",["javax.management.JMX","newMXBeanProxy",P1]))
-
-	Func newMXBeanProxy P1,P2,P3
-		return jFinish(java_do("scall",["javax.management.JMX","newMXBeanProxy",P1,P2,P3]))
-
-	Func newMXBeanProxy_3 P1,P2,P3
-		return jFinish(java_do("scall",["javax.management.JMX","newMXBeanProxy",P1,P2,P3]))
-
-	Func newMXBeanProxy_4 P1,P2,P3,P4
-		return jFinish(java_do("scall",["javax.management.JMX","newMXBeanProxy",P1,P2,P3,P4]))
+	Func newMXBeanProxy P1
+		return jFinish(java_do("scallone",["javax.management.JMX","newMXBeanProxy",P1]))
 
 	Func GetDEFAULT_VALUE_FIELD
 		return jFinish(java_do("sget",["javax.management.JMX","DEFAULT_VALUE_FIELD"]))
@@ -1440,9 +1408,6 @@ Class MBeanRegistration from JavaObject
 		java_do("call",[nHandle,"preDeregister"])
 		return self
 
-	Func preRegister_1 P1
-		return jFinish(java_do("call",[nHandle,"preRegister",P1]))
-
 	Func preRegister P1,P2
 		return jFinish(java_do("call",[nHandle,"preRegister",P1,P2]))
 
@@ -1489,52 +1454,18 @@ Class MBeanServer from JavaObject
 	Func init
 		return self
 
-	Func addNotificationListener_1 P1
-		java_do("call",[nHandle,"addNotificationListener",P1])
-		return self
-
 	Func addNotificationListener P1,P2,P3,P4
 		java_do("call",[nHandle,"addNotificationListener",P1,P2,P3,P4])
 		return self
 
-	Func createMBean_1 P1
-		return jFinish(java_do("call",[nHandle,"createMBean",P1]))
+	Func createMBean P1
+		return jFinish(java_do("callone",[nHandle,"createMBean",P1]))
 
-	Func createMBean P1,P2
-		return jFinish(java_do("call",[nHandle,"createMBean",P1,P2]))
-
-	Func createMBean_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"createMBean",P1,P2]))
-
-	Func createMBean_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"createMBean",P1,P2,P3]))
-
-	Func createMBean_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"createMBean",P1,P2,P3,P4]))
-
-	Func createMBean_5 P1,P2,P3,P4,P5
-		return jFinish(java_do("call",[nHandle,"createMBean",P1,P2,P3,P4,P5]))
-
-	Func deserialize_1 P1
-		return jFinish(java_do("call",[nHandle,"deserialize",P1]))
-
-	Func deserialize P1,P2
-		return jFinish(java_do("call",[nHandle,"deserialize",P1,P2]))
-
-	Func deserialize_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"deserialize",P1,P2]))
-
-	Func deserialize_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"deserialize",P1,P2,P3]))
-
-	Func getAttribute_1 P1
-		return jFinish(java_do("call",[nHandle,"getAttribute",P1]))
+	Func deserialize P1
+		return jFinish(java_do("callone",[nHandle,"deserialize",P1]))
 
 	Func getAttribute P1,P2
 		return jFinish(java_do("call",[nHandle,"getAttribute",P1,P2]))
-
-	Func getAttributes_1 P1
-		return jFinish(java_do("call",[nHandle,"getAttributes",P1]))
 
 	Func getAttributes P1,P2
 		return jFinish(java_do("call",[nHandle,"getAttributes",P1,P2]))
@@ -1564,28 +1495,10 @@ Class MBeanServer from JavaObject
 		return jFinish(java_do("call",[nHandle,"getObjectInstance",P1]))
 
 	Func instantiate P1
-		return jFinish(java_do("call",[nHandle,"instantiate",P1]))
-
-	Func instantiate_1 P1
-		return jFinish(java_do("call",[nHandle,"instantiate",P1]))
-
-	Func instantiate_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"instantiate",P1,P2]))
-
-	Func instantiate_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"instantiate",P1,P2,P3]))
-
-	Func instantiate_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"instantiate",P1,P2,P3,P4]))
-
-	Func invoke_1 P1
-		return jFinish(java_do("call",[nHandle,"invoke",P1]))
+		return jFinish(java_do("callone",[nHandle,"instantiate",P1]))
 
 	Func invoke P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"invoke",P1,P2,P3,P4]))
-
-	Func isInstanceOf_1 P1
-		return java_do("call",[nHandle,"isInstanceOf",P1])
 
 	Func isInstanceOf P1,P2
 		return java_do("call",[nHandle,"isInstanceOf",P1,P2])
@@ -1593,50 +1506,22 @@ Class MBeanServer from JavaObject
 	Func isRegistered P1
 		return java_do("call",[nHandle,"isRegistered",P1])
 
-	Func queryMBeans_1 P1
-		return jFinish(java_do("call",[nHandle,"queryMBeans",P1]))
-
 	Func queryMBeans P1,P2
 		return jFinish(java_do("call",[nHandle,"queryMBeans",P1,P2]))
-
-	Func queryNames_1 P1
-		return jFinish(java_do("call",[nHandle,"queryNames",P1]))
 
 	Func queryNames P1,P2
 		return jFinish(java_do("call",[nHandle,"queryNames",P1,P2]))
 
-	Func registerMBean_1 P1
-		return jFinish(java_do("call",[nHandle,"registerMBean",P1]))
-
 	Func registerMBean P1,P2
 		return jFinish(java_do("call",[nHandle,"registerMBean",P1,P2]))
 
-	Func removeNotificationListener_1 P1
-		java_do("call",[nHandle,"removeNotificationListener",P1])
-		return self
-
-	Func removeNotificationListener P1,P2
-		java_do("call",[nHandle,"removeNotificationListener",P1,P2])
-		return self
-
-	Func removeNotificationListener_2 P1,P2
-		java_do("call",[nHandle,"removeNotificationListener",P1,P2])
-		return self
-
-	Func removeNotificationListener_4 P1,P2,P3,P4
-		java_do("call",[nHandle,"removeNotificationListener",P1,P2,P3,P4])
-		return self
-
-	Func setAttribute_1 P1
-		java_do("call",[nHandle,"setAttribute",P1])
+	Func removeNotificationListener P1
+		java_do("callone",[nHandle,"removeNotificationListener",P1])
 		return self
 
 	Func setAttribute P1,P2
 		java_do("call",[nHandle,"setAttribute",P1,P2])
 		return self
-
-	Func setAttributes_1 P1
-		return jFinish(java_do("call",[nHandle,"setAttributes",P1]))
 
 	Func setAttributes P1,P2
 		return jFinish(java_do("call",[nHandle,"setAttributes",P1,P2]))
@@ -1666,9 +1551,6 @@ Class MBeanServerBuilder from Object
 	Func init
 		return self
 
-	Func newMBeanServer_1 P1
-		return jFinish(java_do("call",[nHandle,"newMBeanServer",P1]))
-
 	Func newMBeanServer P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"newMBeanServer",P1,P2,P3]))
 
@@ -1696,40 +1578,15 @@ Class MBeanServerConnection from JavaObject
 	Func init
 		return self
 
-	Func addNotificationListener_1 P1
-		java_do("call",[nHandle,"addNotificationListener",P1])
-		return self
-
 	Func addNotificationListener P1,P2,P3,P4
 		java_do("call",[nHandle,"addNotificationListener",P1,P2,P3,P4])
 		return self
 
-	Func createMBean_1 P1
-		return jFinish(java_do("call",[nHandle,"createMBean",P1]))
-
-	Func createMBean P1,P2
-		return jFinish(java_do("call",[nHandle,"createMBean",P1,P2]))
-
-	Func createMBean_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"createMBean",P1,P2]))
-
-	Func createMBean_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"createMBean",P1,P2,P3]))
-
-	Func createMBean_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"createMBean",P1,P2,P3,P4]))
-
-	Func createMBean_5 P1,P2,P3,P4,P5
-		return jFinish(java_do("call",[nHandle,"createMBean",P1,P2,P3,P4,P5]))
-
-	Func getAttribute_1 P1
-		return jFinish(java_do("call",[nHandle,"getAttribute",P1]))
+	Func createMBean P1
+		return jFinish(java_do("callone",[nHandle,"createMBean",P1]))
 
 	Func getAttribute P1,P2
 		return jFinish(java_do("call",[nHandle,"getAttribute",P1,P2]))
-
-	Func getAttributes_1 P1
-		return jFinish(java_do("call",[nHandle,"getAttributes",P1]))
 
 	Func getAttributes P1,P2
 		return jFinish(java_do("call",[nHandle,"getAttributes",P1,P2]))
@@ -1749,14 +1606,8 @@ Class MBeanServerConnection from JavaObject
 	Func getObjectInstance P1
 		return jFinish(java_do("call",[nHandle,"getObjectInstance",P1]))
 
-	Func invoke_1 P1
-		return jFinish(java_do("call",[nHandle,"invoke",P1]))
-
 	Func invoke P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"invoke",P1,P2,P3,P4]))
-
-	Func isInstanceOf_1 P1
-		return java_do("call",[nHandle,"isInstanceOf",P1])
 
 	Func isInstanceOf P1,P2
 		return java_do("call",[nHandle,"isInstanceOf",P1,P2])
@@ -1764,44 +1615,19 @@ Class MBeanServerConnection from JavaObject
 	Func isRegistered P1
 		return java_do("call",[nHandle,"isRegistered",P1])
 
-	Func queryMBeans_1 P1
-		return jFinish(java_do("call",[nHandle,"queryMBeans",P1]))
-
 	Func queryMBeans P1,P2
 		return jFinish(java_do("call",[nHandle,"queryMBeans",P1,P2]))
-
-	Func queryNames_1 P1
-		return jFinish(java_do("call",[nHandle,"queryNames",P1]))
 
 	Func queryNames P1,P2
 		return jFinish(java_do("call",[nHandle,"queryNames",P1,P2]))
 
-	Func removeNotificationListener_1 P1
-		java_do("call",[nHandle,"removeNotificationListener",P1])
-		return self
-
-	Func removeNotificationListener P1,P2
-		java_do("call",[nHandle,"removeNotificationListener",P1,P2])
-		return self
-
-	Func removeNotificationListener_2 P1,P2
-		java_do("call",[nHandle,"removeNotificationListener",P1,P2])
-		return self
-
-	Func removeNotificationListener_4 P1,P2,P3,P4
-		java_do("call",[nHandle,"removeNotificationListener",P1,P2,P3,P4])
-		return self
-
-	Func setAttribute_1 P1
-		java_do("call",[nHandle,"setAttribute",P1])
+	Func removeNotificationListener P1
+		java_do("callone",[nHandle,"removeNotificationListener",P1])
 		return self
 
 	Func setAttribute P1,P2
 		java_do("call",[nHandle,"setAttribute",P1,P2])
 		return self
-
-	Func setAttributes_1 P1
-		return jFinish(java_do("call",[nHandle,"setAttributes",P1]))
 
 	Func setAttributes P1,P2
 		return jFinish(java_do("call",[nHandle,"setAttributes",P1,P2]))
@@ -1830,10 +1656,6 @@ Class MBeanServerDelegate from Object
 	ok
 
 	Func init
-		return self
-
-	Func addNotificationListener_1 P1
-		java_do("call",[nHandle,"addNotificationListener",P1])
 		return self
 
 	Func addNotificationListener P1,P2,P3
@@ -1865,15 +1687,7 @@ Class MBeanServerDelegate from Object
 		return jFinish(java_do("call",[nHandle,"getSpecificationVersion"]))
 
 	Func removeNotificationListener P1
-		java_do("call",[nHandle,"removeNotificationListener",P1])
-		return self
-
-	Func removeNotificationListener_1 P1
-		java_do("call",[nHandle,"removeNotificationListener",P1])
-		return self
-
-	Func removeNotificationListener_3 P1,P2,P3
-		java_do("call",[nHandle,"removeNotificationListener",P1,P2,P3])
+		java_do("callone",[nHandle,"removeNotificationListener",P1])
 		return self
 
 	Func sendNotification P1
@@ -1946,14 +1760,8 @@ Class MBeanServerFactory from Object
 	Func init
 		return self
 
-	Func createMBeanServer
-		return jFinish(java_do("scall",["javax.management.MBeanServerFactory","createMBeanServer"]))
-
-	Func createMBeanServer_0
-		return jFinish(java_do("scall",["javax.management.MBeanServerFactory","createMBeanServer"]))
-
-	Func createMBeanServer_1 P1
-		return jFinish(java_do("scall",["javax.management.MBeanServerFactory","createMBeanServer",P1]))
+	Func createMBeanServer P1
+		return jFinish(java_do("scallone",["javax.management.MBeanServerFactory","createMBeanServer",P1]))
 
 	Func findMBeanServer P1
 		return jFinish(java_do("scall",["javax.management.MBeanServerFactory","findMBeanServer",P1]))
@@ -1961,14 +1769,8 @@ Class MBeanServerFactory from Object
 	Func getClassLoaderRepository P1
 		return jFinish(java_do("scall",["javax.management.MBeanServerFactory","getClassLoaderRepository",P1]))
 
-	Func newMBeanServer
-		return jFinish(java_do("scall",["javax.management.MBeanServerFactory","newMBeanServer"]))
-
-	Func newMBeanServer_0
-		return jFinish(java_do("scall",["javax.management.MBeanServerFactory","newMBeanServer"]))
-
-	Func newMBeanServer_1 P1
-		return jFinish(java_do("scall",["javax.management.MBeanServerFactory","newMBeanServer",P1]))
+	Func newMBeanServer P1
+		return jFinish(java_do("scallone",["javax.management.MBeanServerFactory","newMBeanServer",P1]))
 
 	Func releaseMBeanServer P1
 		java_do("scall",["javax.management.MBeanServerFactory","releaseMBeanServer",P1])
@@ -2002,17 +1804,11 @@ Class MBeanServerInvocationHandler from Object
 	Func getObjectName
 		return jFinish(java_do("call",[nHandle,"getObjectName"]))
 
-	Func invoke_1 P1
-		return jFinish(java_do("call",[nHandle,"invoke",P1]))
-
 	Func invoke P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"invoke",P1,P2,P3]))
 
 	Func isMXBean
 		return java_do("call",[nHandle,"isMXBean"])
-
-	Func newProxyInstance_1 P1
-		return jFinish(java_do("scall",["javax.management.MBeanServerInvocationHandler","newProxyInstance",P1]))
 
 	Func newProxyInstance P1,P2,P3,P4
 		return jFinish(java_do("scall",["javax.management.MBeanServerInvocationHandler","newProxyInstance",P1,P2,P3,P4]))
@@ -2159,10 +1955,6 @@ Class NotificationBroadcaster from JavaObject
 	Func init
 		return self
 
-	Func addNotificationListener_1 P1
-		java_do("call",[nHandle,"addNotificationListener",P1])
-		return self
-
 	Func addNotificationListener P1,P2,P3
 		java_do("call",[nHandle,"addNotificationListener",P1,P2,P3])
 		return self
@@ -2196,10 +1988,6 @@ Class NotificationBroadcasterSupport from Object
 		jvReplace(java_do("new",["javax.management.NotificationBroadcasterSupport",P1])[2])
 		return self
 
-	Func addNotificationListener_1 P1
-		java_do("call",[nHandle,"addNotificationListener",P1])
-		return self
-
 	Func addNotificationListener P1,P2,P3
 		java_do("call",[nHandle,"addNotificationListener",P1,P2,P3])
 		return self
@@ -2208,15 +1996,7 @@ Class NotificationBroadcasterSupport from Object
 		return jFinish(java_do("call",[nHandle,"getNotificationInfo"]))
 
 	Func removeNotificationListener P1
-		java_do("call",[nHandle,"removeNotificationListener",P1])
-		return self
-
-	Func removeNotificationListener_1 P1
-		java_do("call",[nHandle,"removeNotificationListener",P1])
-		return self
-
-	Func removeNotificationListener_3 P1,P2,P3
-		java_do("call",[nHandle,"removeNotificationListener",P1,P2,P3])
+		java_do("callone",[nHandle,"removeNotificationListener",P1])
 		return self
 
 	Func sendNotification P1
@@ -2244,10 +2024,6 @@ Class NotificationEmitter from JavaObject
 	Func init
 		return self
 
-	Func addNotificationListener_1 P1
-		java_do("call",[nHandle,"addNotificationListener",P1])
-		return self
-
 	Func addNotificationListener P1,P2,P3
 		java_do("call",[nHandle,"addNotificationListener",P1,P2,P3])
 		return self
@@ -2256,15 +2032,7 @@ Class NotificationEmitter from JavaObject
 		return jFinish(java_do("call",[nHandle,"getNotificationInfo"]))
 
 	Func removeNotificationListener P1
-		java_do("call",[nHandle,"removeNotificationListener",P1])
-		return self
-
-	Func removeNotificationListener_1 P1
-		java_do("call",[nHandle,"removeNotificationListener",P1])
-		return self
-
-	Func removeNotificationListener_3 P1,P2,P3
-		java_do("call",[nHandle,"removeNotificationListener",P1,P2,P3])
+		java_do("callone",[nHandle,"removeNotificationListener",P1])
 		return self
 
 # javax.management.NotificationFilter (interface)
@@ -2351,10 +2119,6 @@ Class NotificationListener from JavaObject
 	Func init
 		return self
 
-	Func handleNotification_1 P1
-		java_do("call",[nHandle,"handleNotification",P1])
-		return self
-
 	Func handleNotification P1,P2
 		java_do("call",[nHandle,"handleNotification",P1,P2])
 		return self
@@ -2426,16 +2190,7 @@ Class ObjectName from Object
 		return jFinish(java_do("call",[nHandle,"getDomain"]))
 
 	Func getInstance P1
-		return jFinish(java_do("scall",["javax.management.ObjectName","getInstance",P1]))
-
-	Func getInstance_1 P1
-		return jFinish(java_do("scall",["javax.management.ObjectName","getInstance",P1]))
-
-	Func getInstance_2 P1,P2
-		return jFinish(java_do("scall",["javax.management.ObjectName","getInstance",P1,P2]))
-
-	Func getInstance_3 P1,P2,P3
-		return jFinish(java_do("scall",["javax.management.ObjectName","getInstance",P1,P2,P3]))
+		return jFinish(java_do("scallone",["javax.management.ObjectName","getInstance",P1]))
 
 	Func getKeyProperty P1
 		return jFinish(java_do("call",[nHandle,"getKeyProperty",P1]))
@@ -2458,14 +2213,8 @@ Class ObjectName from Object
 	Func isPropertyPattern
 		return java_do("call",[nHandle,"isPropertyPattern"])
 
-	Func isPropertyValuePattern
-		return java_do("call",[nHandle,"isPropertyValuePattern"])
-
-	Func isPropertyValuePattern_0
-		return java_do("call",[nHandle,"isPropertyValuePattern"])
-
-	Func isPropertyValuePattern_1 P1
-		return java_do("call",[nHandle,"isPropertyValuePattern",P1])
+	Func isPropertyValuePattern P1
+		return java_do("callone",[nHandle,"isPropertyValuePattern",P1])
 
 	Func quote P1
 		return jFinish(java_do("scall",["javax.management.ObjectName","quote",P1]))
@@ -2532,29 +2281,14 @@ Class Query from Object
 	Func init
 		return self
 
-	Func @and_1 P1
-		return jFinish(java_do("scall",["javax.management.Query","and",P1]))
-
 	Func @and P1,P2
 		return jFinish(java_do("scall",["javax.management.Query","and",P1,P2]))
-
-	Func anySubString_1 P1
-		return jFinish(java_do("scall",["javax.management.Query","anySubString",P1]))
 
 	Func anySubString P1,P2
 		return jFinish(java_do("scall",["javax.management.Query","anySubString",P1,P2]))
 
 	Func attr P1
-		return jFinish(java_do("scall",["javax.management.Query","attr",P1]))
-
-	Func attr_1 P1
-		return jFinish(java_do("scall",["javax.management.Query","attr",P1]))
-
-	Func attr_2 P1,P2
-		return jFinish(java_do("scall",["javax.management.Query","attr",P1,P2]))
-
-	Func between_1 P1
-		return jFinish(java_do("scall",["javax.management.Query","between",P1]))
+		return jFinish(java_do("scallone",["javax.management.Query","attr",P1]))
 
 	Func between P1,P2,P3
 		return jFinish(java_do("scall",["javax.management.Query","between",P1,P2,P3]))
@@ -2562,44 +2296,23 @@ Class Query from Object
 	Func classattr
 		return jFinish(java_do("scall",["javax.management.Query","classattr"]))
 
-	Func div_1 P1
-		return jFinish(java_do("scall",["javax.management.Query","div",P1]))
-
 	Func div P1,P2
 		return jFinish(java_do("scall",["javax.management.Query","div",P1,P2]))
-
-	Func eq_1 P1
-		return jFinish(java_do("scall",["javax.management.Query","eq",P1]))
 
 	Func eq P1,P2
 		return jFinish(java_do("scall",["javax.management.Query","eq",P1,P2]))
 
-	Func finalSubString_1 P1
-		return jFinish(java_do("scall",["javax.management.Query","finalSubString",P1]))
-
 	Func finalSubString P1,P2
 		return jFinish(java_do("scall",["javax.management.Query","finalSubString",P1,P2]))
-
-	Func geq_1 P1
-		return jFinish(java_do("scall",["javax.management.Query","geq",P1]))
 
 	Func geq P1,P2
 		return jFinish(java_do("scall",["javax.management.Query","geq",P1,P2]))
 
-	Func gt_1 P1
-		return jFinish(java_do("scall",["javax.management.Query","gt",P1]))
-
 	Func gt P1,P2
 		return jFinish(java_do("scall",["javax.management.Query","gt",P1,P2]))
 
-	Func in_1 P1
-		return jFinish(java_do("scall",["javax.management.Query","in",P1]))
-
 	Func in P1,P2
 		return jFinish(java_do("scall",["javax.management.Query","in",P1,P2]))
-
-	Func initialSubString_1 P1
-		return jFinish(java_do("scall",["javax.management.Query","initialSubString",P1]))
 
 	Func initialSubString P1,P2
 		return jFinish(java_do("scall",["javax.management.Query","initialSubString",P1,P2]))
@@ -2607,26 +2320,14 @@ Class Query from Object
 	Func isInstanceOf P1
 		return jFinish(java_do("scall",["javax.management.Query","isInstanceOf",P1]))
 
-	Func leq_1 P1
-		return jFinish(java_do("scall",["javax.management.Query","leq",P1]))
-
 	Func leq P1,P2
 		return jFinish(java_do("scall",["javax.management.Query","leq",P1,P2]))
-
-	Func lt_1 P1
-		return jFinish(java_do("scall",["javax.management.Query","lt",P1]))
 
 	Func lt P1,P2
 		return jFinish(java_do("scall",["javax.management.Query","lt",P1,P2]))
 
-	Func match_1 P1
-		return jFinish(java_do("scall",["javax.management.Query","match",P1]))
-
 	Func match P1,P2
 		return jFinish(java_do("scall",["javax.management.Query","match",P1,P2]))
-
-	Func minus_1 P1
-		return jFinish(java_do("scall",["javax.management.Query","minus",P1]))
 
 	Func minus P1,P2
 		return jFinish(java_do("scall",["javax.management.Query","minus",P1,P2]))
@@ -2634,20 +2335,11 @@ Class Query from Object
 	Func @not P1
 		return jFinish(java_do("scall",["javax.management.Query","not",P1]))
 
-	Func @or_1 P1
-		return jFinish(java_do("scall",["javax.management.Query","or",P1]))
-
 	Func @or P1,P2
 		return jFinish(java_do("scall",["javax.management.Query","or",P1,P2]))
 
-	Func plus_1 P1
-		return jFinish(java_do("scall",["javax.management.Query","plus",P1]))
-
 	Func plus P1,P2
 		return jFinish(java_do("scall",["javax.management.Query","plus",P1,P2]))
-
-	Func times_1 P1
-		return jFinish(java_do("scall",["javax.management.Query","times",P1]))
 
 	Func times P1,P2
 		return jFinish(java_do("scall",["javax.management.Query","times",P1,P2]))
@@ -2879,9 +2571,6 @@ Class StandardMBean from Object
 	Func getMBeanInterface
 		return jFinish(java_do("call",[nHandle,"getMBeanInterface"]))
 
-	Func invoke_1 P1
-		return jFinish(java_do("call",[nHandle,"invoke",P1]))
-
 	Func invoke P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"invoke",P1,P2,P3]))
 
@@ -2896,9 +2585,6 @@ Class StandardMBean from Object
 	Func preDeregister
 		java_do("call",[nHandle,"preDeregister"])
 		return self
-
-	Func preRegister_1 P1
-		return jFinish(java_do("call",[nHandle,"preRegister",P1]))
 
 	Func preRegister P1,P2
 		return jFinish(java_do("call",[nHandle,"preRegister",P1,P2]))
@@ -2936,10 +2622,6 @@ Class StandardEmitterMBean from StandardMBean
 		jvReplace(java_do("new",["javax.management.StandardEmitterMBean",P1,P2,P3])[2])
 		return self
 
-	Func addNotificationListener_1 P1
-		java_do("call",[nHandle,"addNotificationListener",P1])
-		return self
-
 	Func addNotificationListener P1,P2,P3
 		java_do("call",[nHandle,"addNotificationListener",P1,P2,P3])
 		return self
@@ -2948,15 +2630,7 @@ Class StandardEmitterMBean from StandardMBean
 		return jFinish(java_do("call",[nHandle,"getNotificationInfo"]))
 
 	Func removeNotificationListener P1
-		java_do("call",[nHandle,"removeNotificationListener",P1])
-		return self
-
-	Func removeNotificationListener_1 P1
-		java_do("call",[nHandle,"removeNotificationListener",P1])
-		return self
-
-	Func removeNotificationListener_3 P1,P2,P3
-		java_do("call",[nHandle,"removeNotificationListener",P1,P2,P3])
+		java_do("callone",[nHandle,"removeNotificationListener",P1])
 		return self
 
 	Func sendNotification P1

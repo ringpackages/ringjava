@@ -5,10 +5,8 @@ Ring is a small dynamic language and Java is a large static one. These are the r
 ## Ring needs the exact number of values
 
 Ring has no default values and no overloading: `f(1)` for `func f a,b` is an error ("less number of parameters"), and so is `f(1,2,3)`.
-So a Ring method has one number of parameters. See [Core concepts](concepts.md#methods): the smallest arity has the plain name, and `name_N` exists for every arity,
-`callMethod("name",[args])` takes any.
-
-The way out when you do not want to count values: pass one list of key/value pairs, `oList.add_1([ :index = 0 , :element = "x" ])` (see [Named values](concepts.md#named-values-the-parameters-as-a-list-of-keyvalue-pairs)).
+So a Ring method has one number of parameters. See [Core concepts](concepts.md#methods): a Java name with several numbers of parameters is one Ring method with one parameter
+(`NULL`, a list of `:name = value` pairs, a value or a list of values), and `callMethod("name",[args])` takes any.
 
 `new StringBuilder()` (empty parentheses) is an error for a class whose `init` takes values: write `new StringBuilder` or `new StringBuilder("x")`.
 

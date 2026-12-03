@@ -225,9 +225,6 @@ Class CompositeData from JavaObject
 	Func hashCode
 		return java_do("call",[nHandle,"hashCode"])
 
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
 	Func values
 		return jFinish(java_do("call",[nHandle,"values"]))
 
@@ -255,9 +252,6 @@ Class CompositeDataInvocationHandler from Object
 
 	Func getCompositeData
 		return jFinish(java_do("call",[nHandle,"getCompositeData"]))
-
-	Func invoke_1 P1
-		return jFinish(java_do("call",[nHandle,"invoke",P1]))
 
 	Func invoke P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"invoke",P1,P2,P3]))
@@ -351,11 +345,8 @@ Class CompositeType from OpenmbeanOpenType
 	Func containsKey P1
 		return java_do("call",[nHandle,"containsKey",P1])
 
-	Func getDescription_0
-		return jFinish(java_do("call",[nHandle,"getDescription"]))
-
-	Func getDescription_1 P1
-		return jFinish(java_do("call",[nHandle,"getDescription",P1]))
+	Func getDescription P1
+		return jFinish(java_do("callone",[nHandle,"getDescription",P1]))
 
 	Func getType P1
 		return jFinish(java_do("call",[nHandle,"getType",P1]))
@@ -523,9 +514,6 @@ Class OpenMBeanAttributeInfo from JavaObject
 	Func isWritable
 		return java_do("call",[nHandle,"isWritable"])
 
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
 # javax.management.openmbean.OpenMBeanAttributeInfoSupport (class)
 Class OpenMBeanAttributeInfoSupport from MBeanAttributeInfo
 
@@ -614,9 +602,6 @@ Class OpenMBeanConstructorInfo from JavaObject
 	Func hashCode
 		return java_do("call",[nHandle,"hashCode"])
 
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
 # javax.management.openmbean.OpenMBeanConstructorInfoSupport (class)
 Class OpenMBeanConstructorInfoSupport from MBeanConstructorInfo
 
@@ -684,9 +669,6 @@ Class OpenMBeanInfo from JavaObject
 	Func hashCode
 		return java_do("call",[nHandle,"hashCode"])
 
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
 # javax.management.openmbean.OpenMBeanInfoSupport (class)
 Class OpenMBeanInfoSupport from MBeanInfo
 
@@ -753,9 +735,6 @@ Class OpenMBeanOperationInfo from JavaObject
 
 	Func hashCode
 		return java_do("call",[nHandle,"hashCode"])
-
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
 
 # javax.management.openmbean.OpenMBeanOperationInfoSupport (class)
 Class OpenMBeanOperationInfoSupport from MBeanOperationInfo
@@ -844,9 +823,6 @@ Class OpenMBeanParameterInfo from JavaObject
 
 	Func isValue P1
 		return java_do("call",[nHandle,"isValue",P1])
-
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
 
 # javax.management.openmbean.OpenMBeanParameterInfoSupport (class)
 Class OpenMBeanParameterInfoSupport from MBeanParameterInfo
@@ -1046,9 +1022,6 @@ Class TabularData from JavaObject
 	Func size
 		return java_do("call",[nHandle,"size"])
 
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
 	Func values
 		return jFinish(java_do("call",[nHandle,"values"]))
 
@@ -1084,20 +1057,11 @@ Class TabularDataSupport from Object
 	Func clone
 		return jFinish(java_do("call",[nHandle,"clone"]))
 
-	Func compute_1 P1
-		return jFinish(java_do("call",[nHandle,"compute",P1]))
-
 	Func compute P1,P2
 		return jFinish(java_do("call",[nHandle,"compute",P1,P2]))
 
-	Func computeIfAbsent_1 P1
-		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1]))
-
 	Func computeIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1,P2]))
-
-	Func computeIfPresent_1 P1
-		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1]))
 
 	Func computeIfPresent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1,P2]))
@@ -1118,9 +1082,6 @@ Class TabularDataSupport from Object
 	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
-	Func getOrDefault_1 P1
-		return jFinish(java_do("call",[nHandle,"getOrDefault",P1]))
-
 	Func getOrDefault P1,P2
 		return jFinish(java_do("call",[nHandle,"getOrDefault",P1,P2]))
 
@@ -1133,53 +1094,24 @@ Class TabularDataSupport from Object
 	Func keySet
 		return jFinish(java_do("call",[nHandle,"keySet"]))
 
-	Func merge_1 P1
-		return jFinish(java_do("call",[nHandle,"merge",P1]))
-
 	Func merge P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"merge",P1,P2,P3]))
 
 	Func @put P1
-		java_do("call",[nHandle,"put",P1])
-		return self
-
-	Func @put_1 P1
-		java_do("call",[nHandle,"put",P1])
-		return self
-
-	Func @put_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"put",P1]))
 
 	Func putAll P1
 		java_do("call",[nHandle,"putAll",P1])
 		return self
 
-	Func putIfAbsent_1 P1
-		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1]))
-
 	Func putIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1,P2]))
 
 	Func remove P1
-		return jFinish(java_do("call",[nHandle,"remove",P1]))
+		return jFinish(java_do("callone",[nHandle,"remove",P1]))
 
-	Func remove_1 P1
-		return jFinish(java_do("call",[nHandle,"remove",P1]))
-
-	Func remove_2 P1,P2
-		return java_do("call",[nHandle,"remove",P1,P2])
-
-	Func replace_1 P1
-		return java_do("call",[nHandle,"replace",P1])
-
-	Func replace P1,P2
-		return jFinish(java_do("call",[nHandle,"replace",P1,P2]))
-
-	Func replace_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"replace",P1,P2]))
-
-	Func replace_3 P1,P2,P3
-		return java_do("call",[nHandle,"replace",P1,P2,P3])
+	Func replace P1
+		return jFinish(java_do("callone",[nHandle,"replace",P1]))
 
 	Func replaceAll P1
 		java_do("call",[nHandle,"replaceAll",P1])

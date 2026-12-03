@@ -115,15 +115,7 @@ Class Adler32 from Object
 		return self
 
 	Func update P1
-		java_do("call",[nHandle,"update",P1])
-		return self
-
-	Func update_1 P1
-		java_do("call",[nHandle,"update",P1])
-		return self
-
-	Func update_3 P1,P2,P3
-		java_do("call",[nHandle,"update",P1,P2,P3])
+		java_do("callone",[nHandle,"update",P1])
 		return self
 
 # java.util.zip.CRC32 (class)
@@ -155,15 +147,7 @@ Class CRC32 from Object
 		return self
 
 	Func update P1
-		java_do("call",[nHandle,"update",P1])
-		return self
-
-	Func update_1 P1
-		java_do("call",[nHandle,"update",P1])
-		return self
-
-	Func update_3 P1,P2,P3
-		java_do("call",[nHandle,"update",P1,P2,P3])
+		java_do("callone",[nHandle,"update",P1])
 		return self
 
 # java.util.zip.CRC32C (class)
@@ -195,15 +179,7 @@ Class CRC32C from Object
 		return self
 
 	Func update P1
-		java_do("call",[nHandle,"update",P1])
-		return self
-
-	Func update_1 P1
-		java_do("call",[nHandle,"update",P1])
-		return self
-
-	Func update_3 P1,P2,P3
-		java_do("call",[nHandle,"update",P1,P2,P3])
+		java_do("callone",[nHandle,"update",P1])
 		return self
 
 # java.util.zip.CheckedInputStream (class)
@@ -285,15 +261,7 @@ Class Checksum from JavaObject
 		return self
 
 	Func update P1
-		java_do("call",[nHandle,"update",P1])
-		return self
-
-	Func update_1 P1
-		java_do("call",[nHandle,"update",P1])
-		return self
-
-	Func update_3 P1,P2,P3
-		java_do("call",[nHandle,"update",P1,P2,P3])
+		java_do("callone",[nHandle,"update",P1])
 		return self
 
 # java.util.zip.DataFormatException (class)
@@ -356,19 +324,7 @@ Class Deflater from Object
 		return self
 
 	Func deflate P1
-		return java_do("call",[nHandle,"deflate",P1])
-
-	Func deflate_1 P1
-		return java_do("call",[nHandle,"deflate",P1])
-
-	Func deflate_2 P1,P2
-		return java_do("call",[nHandle,"deflate",P1,P2])
-
-	Func deflate_3 P1,P2,P3
-		return java_do("call",[nHandle,"deflate",P1,P2,P3])
-
-	Func deflate_4 P1,P2,P3,P4
-		return java_do("call",[nHandle,"deflate",P1,P2,P3,P4])
+		return java_do("callone",[nHandle,"deflate",P1])
 
 	Func @end
 		java_do("call",[nHandle,"end"])
@@ -404,27 +360,11 @@ Class Deflater from Object
 		return self
 
 	Func setDictionary P1
-		java_do("call",[nHandle,"setDictionary",P1])
-		return self
-
-	Func setDictionary_1 P1
-		java_do("call",[nHandle,"setDictionary",P1])
-		return self
-
-	Func setDictionary_3 P1,P2,P3
-		java_do("call",[nHandle,"setDictionary",P1,P2,P3])
+		java_do("callone",[nHandle,"setDictionary",P1])
 		return self
 
 	Func setInput P1
-		java_do("call",[nHandle,"setInput",P1])
-		return self
-
-	Func setInput_1 P1
-		java_do("call",[nHandle,"setInput",P1])
-		return self
-
-	Func setInput_3 P1,P2,P3
-		java_do("call",[nHandle,"setInput",P1,P2,P3])
+		java_do("callone",[nHandle,"setInput",P1])
 		return self
 
 	Func setLevel P1
@@ -638,13 +578,7 @@ Class Inflater from Object
 		return java_do("call",[nHandle,"getTotalOut"])
 
 	Func inflate P1
-		return java_do("call",[nHandle,"inflate",P1])
-
-	Func inflate_1 P1
-		return java_do("call",[nHandle,"inflate",P1])
-
-	Func inflate_3 P1,P2,P3
-		return java_do("call",[nHandle,"inflate",P1,P2,P3])
+		return java_do("callone",[nHandle,"inflate",P1])
 
 	Func needsDictionary
 		return java_do("call",[nHandle,"needsDictionary"])
@@ -657,27 +591,11 @@ Class Inflater from Object
 		return self
 
 	Func setDictionary P1
-		java_do("call",[nHandle,"setDictionary",P1])
-		return self
-
-	Func setDictionary_1 P1
-		java_do("call",[nHandle,"setDictionary",P1])
-		return self
-
-	Func setDictionary_3 P1,P2,P3
-		java_do("call",[nHandle,"setDictionary",P1,P2,P3])
+		java_do("callone",[nHandle,"setDictionary",P1])
 		return self
 
 	Func setInput P1
-		java_do("call",[nHandle,"setInput",P1])
-		return self
-
-	Func setInput_1 P1
-		java_do("call",[nHandle,"setInput",P1])
-		return self
-
-	Func setInput_3 P1,P2,P3
-		java_do("call",[nHandle,"setInput",P1,P2,P3])
+		java_do("callone",[nHandle,"setInput",P1])
 		return self
 
 # java.util.zip.InflaterOutputStream (class)

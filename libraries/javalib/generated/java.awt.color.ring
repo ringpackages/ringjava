@@ -393,14 +393,8 @@ Class ICC_Profile from Object
 	Func getColorSpaceType
 		return java_do("call",[nHandle,"getColorSpaceType"])
 
-	Func getData
-		return jFinish(java_do("call",[nHandle,"getData"]))
-
-	Func getData_0
-		return jFinish(java_do("call",[nHandle,"getData"]))
-
-	Func getData_1 P1
-		return jFinish(java_do("call",[nHandle,"getData",P1]))
+	Func getData P1
+		return jFinish(java_do("callone",[nHandle,"getData",P1]))
 
 	Func getInstance P1
 		return jFinish(java_do("scall",["java.awt.color.ICC_Profile","getInstance",P1]))
@@ -419,10 +413,6 @@ Class ICC_Profile from Object
 
 	Func getProfileClass
 		return java_do("call",[nHandle,"getProfileClass"])
-
-	Func setData_1 P1
-		java_do("call",[nHandle,"setData",P1])
-		return self
 
 	Func setData P1,P2
 		java_do("call",[nHandle,"setData",P1,P2])

@@ -77,9 +77,6 @@ Class ZoneOffsetTransition from Object
 	Func isValidOffset P1
 		return java_do("call",[nHandle,"isValidOffset",P1])
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.time.zone.ZoneOffsetTransition","of",P1]))
-
 	Func of P1,P2,P3
 		return jFinish(java_do("scall",["java.time.zone.ZoneOffsetTransition","of",P1,P2,P3]))
 
@@ -137,9 +134,6 @@ Class ZoneOffsetTransitionRule from Object
 	Func isMidnightEndOfDay
 		return java_do("call",[nHandle,"isMidnightEndOfDay"])
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.time.zone.ZoneOffsetTransitionRule","of",P1]))
-
 	Func of P1,P2,P3,P4,P5,P6,P7,P8,P9
 		return jFinish(java_do("scall",["java.time.zone.ZoneOffsetTransitionRule","of",P1,P2,P3,P4,P5,P6,P7,P8,P9]))
 
@@ -167,17 +161,11 @@ Class ZoneOffsetTransitionRuleTimeDefinition from Enum
 	Func init
 		return self
 
-	Func createDateTime_1 P1
-		return jFinish(java_do("call",[nHandle,"createDateTime",P1]))
-
 	Func createDateTime P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"createDateTime",P1,P2,P3]))
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.time.zone.ZoneOffsetTransitionRule$TimeDefinition","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.time.zone.ZoneOffsetTransitionRule$TimeDefinition","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.time.zone.ZoneOffsetTransitionRule$TimeDefinition","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.time.zone.ZoneOffsetTransitionRule$TimeDefinition","values"]))
@@ -239,9 +227,6 @@ Class ZoneRules from Object
 	Func isFixedOffset
 		return java_do("call",[nHandle,"isFixedOffset"])
 
-	Func isValidOffset_1 P1
-		return java_do("call",[nHandle,"isValidOffset",P1])
-
 	Func isValidOffset P1,P2
 		return java_do("call",[nHandle,"isValidOffset",P1,P2])
 
@@ -249,13 +234,7 @@ Class ZoneRules from Object
 		return jFinish(java_do("call",[nHandle,"nextTransition",P1]))
 
 	Func of P1
-		return jFinish(java_do("scall",["java.time.zone.ZoneRules","of",P1]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.time.zone.ZoneRules","of",P1]))
-
-	Func of_5 P1,P2,P3,P4,P5
-		return jFinish(java_do("scall",["java.time.zone.ZoneRules","of",P1,P2,P3,P4,P5]))
+		return jFinish(java_do("scallone",["java.time.zone.ZoneRules","of",P1]))
 
 	Func previousTransition P1
 		return jFinish(java_do("call",[nHandle,"previousTransition",P1]))
@@ -305,9 +284,6 @@ Class ZoneRulesProvider from Object
 
 	Func getAvailableZoneIds
 		return jFinish(java_do("scall",["java.time.zone.ZoneRulesProvider","getAvailableZoneIds"]))
-
-	Func getRules_1 P1
-		return jFinish(java_do("scall",["java.time.zone.ZoneRulesProvider","getRules",P1]))
 
 	Func getRules P1,P2
 		return jFinish(java_do("scall",["java.time.zone.ZoneRulesProvider","getRules",P1,P2]))

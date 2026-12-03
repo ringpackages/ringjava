@@ -7,7 +7,7 @@ RingJava is built in steps. Each step ends with tests and a manual that match.
 - The C extension that hosts the JVM, and the Java bridge (reflection, overload matching, conversion of values, callbacks with `Proxy`, handles, exceptions).
 - The Ring library `javalib`: classes, the dynamic API, `using`, typed values, arrays, callbacks, `jPump` / `jJoin` / `jWaitUntil` for other threads.
 - The generator and the generated Ring classes of 181 packages (18 JDK modules: `java.base`, `java.sql`, `java.xml`, `java.desktop` ...).
-- 190 automated checks, eight introduction samples, the Markdown manual.
+- 198 automated checks, eight introduction samples, the Markdown manual.
 
 ## Step 2: GUI and events
 

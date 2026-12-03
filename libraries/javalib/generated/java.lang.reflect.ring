@@ -182,38 +182,20 @@ Class AccessFlag from Enum
 	Func init
 		return self
 
-	Func locations
-		return jFinish(java_do("call",[nHandle,"locations"]))
-
-	Func locations_0
-		return jFinish(java_do("call",[nHandle,"locations"]))
-
-	Func locations_1 P1
-		return jFinish(java_do("call",[nHandle,"locations",P1]))
+	Func locations P1
+		return jFinish(java_do("callone",[nHandle,"locations",P1]))
 
 	Func mask
 		return java_do("call",[nHandle,"mask"])
 
-	Func maskToAccessFlags_1 P1
-		return jFinish(java_do("scall",["java.lang.reflect.AccessFlag","maskToAccessFlags",P1]))
-
-	Func maskToAccessFlags P1,P2
-		return jFinish(java_do("scall",["java.lang.reflect.AccessFlag","maskToAccessFlags",P1,P2]))
-
-	Func maskToAccessFlags_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.reflect.AccessFlag","maskToAccessFlags",P1,P2]))
-
-	Func maskToAccessFlags_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.lang.reflect.AccessFlag","maskToAccessFlags",P1,P2,P3]))
+	Func maskToAccessFlags P1
+		return jFinish(java_do("scallone",["java.lang.reflect.AccessFlag","maskToAccessFlags",P1]))
 
 	Func sourceModifier
 		return java_do("call",[nHandle,"sourceModifier"])
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.reflect.AccessFlag","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.reflect.AccessFlag","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.reflect.AccessFlag","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.reflect.AccessFlag","values"]))
@@ -317,29 +299,14 @@ Class AccessFlagLocation from Enum
 	Func init
 		return self
 
-	Func flags
-		return jFinish(java_do("call",[nHandle,"flags"]))
+	Func flags P1
+		return jFinish(java_do("callone",[nHandle,"flags",P1]))
 
-	Func flags_0
-		return jFinish(java_do("call",[nHandle,"flags"]))
-
-	Func flags_1 P1
-		return jFinish(java_do("call",[nHandle,"flags",P1]))
-
-	Func flagsMask
-		return java_do("call",[nHandle,"flagsMask"])
-
-	Func flagsMask_0
-		return java_do("call",[nHandle,"flagsMask"])
-
-	Func flagsMask_1 P1
-		return java_do("call",[nHandle,"flagsMask",P1])
+	Func flagsMask P1
+		return java_do("callone",[nHandle,"flagsMask",P1])
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.reflect.AccessFlag$Location","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.reflect.AccessFlag$Location","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.reflect.AccessFlag$Location","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.reflect.AccessFlag$Location","values"]))
@@ -420,16 +387,12 @@ Class AccessibleObject from Object
 		return java_do("call",[nHandle,"isAnnotationPresent",P1])
 
 	Func setAccessible P1
-		java_do("call",[nHandle,"setAccessible",P1])
-		return self
-
-	Func setAccessible_1 P1
-		java_do("call",[nHandle,"setAccessible",P1])
-		return self
-
-	Func setAccessible_2 P1,P2
-		java_do("scall",["java.lang.reflect.AccessibleObject","setAccessible",P1,P2])
+		if nHandle = 0
+			java_do("scallone",["java.lang.reflect.AccessibleObject","setAccessible",P1])
 		return 1
+		ok
+		java_do("callone",[nHandle,"setAccessible",P1])
+		return self
 
 	Func trySetAccessible
 		return java_do("call",[nHandle,"trySetAccessible"])
@@ -752,44 +715,23 @@ Class Array from Object
 	Func init
 		return self
 
-	Func @get_1 P1
-		return jFinish(java_do("scall",["java.lang.reflect.Array","get",P1]))
-
 	Func @get P1,P2
 		return jFinish(java_do("scall",["java.lang.reflect.Array","get",P1,P2]))
-
-	Func getBoolean_1 P1
-		return java_do("scall",["java.lang.reflect.Array","getBoolean",P1])
 
 	Func getBoolean P1,P2
 		return java_do("scall",["java.lang.reflect.Array","getBoolean",P1,P2])
 
-	Func getByte_1 P1
-		return java_do("scall",["java.lang.reflect.Array","getByte",P1])
-
 	Func getByte P1,P2
 		return java_do("scall",["java.lang.reflect.Array","getByte",P1,P2])
-
-	Func getChar_1 P1
-		return java_do("scall",["java.lang.reflect.Array","getChar",P1])
 
 	Func getChar P1,P2
 		return java_do("scall",["java.lang.reflect.Array","getChar",P1,P2])
 
-	Func getDouble_1 P1
-		return java_do("scall",["java.lang.reflect.Array","getDouble",P1])
-
 	Func getDouble P1,P2
 		return java_do("scall",["java.lang.reflect.Array","getDouble",P1,P2])
 
-	Func getFloat_1 P1
-		return java_do("scall",["java.lang.reflect.Array","getFloat",P1])
-
 	Func getFloat P1,P2
 		return java_do("scall",["java.lang.reflect.Array","getFloat",P1,P2])
-
-	Func getInt_1 P1
-		return java_do("scall",["java.lang.reflect.Array","getInt",P1])
 
 	Func getInt P1,P2
 		return java_do("scall",["java.lang.reflect.Array","getInt",P1,P2])
@@ -797,90 +739,45 @@ Class Array from Object
 	Func getLength P1
 		return java_do("scall",["java.lang.reflect.Array","getLength",P1])
 
-	Func getLong_1 P1
-		return java_do("scall",["java.lang.reflect.Array","getLong",P1])
-
 	Func getLong P1,P2
 		return java_do("scall",["java.lang.reflect.Array","getLong",P1,P2])
-
-	Func getShort_1 P1
-		return java_do("scall",["java.lang.reflect.Array","getShort",P1])
 
 	Func getShort P1,P2
 		return java_do("scall",["java.lang.reflect.Array","getShort",P1,P2])
 
-	Func newInstance_1 P1
-		return jFinish(java_do("scall",["java.lang.reflect.Array","newInstance",P1]))
-
 	Func newInstance P1,P2
 		return jFinish(java_do("scall",["java.lang.reflect.Array","newInstance",P1,P2]))
 
-	Func set_1 P1
-		java_do("scall",["java.lang.reflect.Array","set",P1])
-		return 1
-
 	Func set P1,P2,P3
 		java_do("scall",["java.lang.reflect.Array","set",P1,P2,P3])
-		return 1
-
-	Func setBoolean_1 P1
-		java_do("scall",["java.lang.reflect.Array","setBoolean",P1])
 		return 1
 
 	Func setBoolean P1,P2,P3
 		java_do("scall",["java.lang.reflect.Array","setBoolean",P1,P2,P3])
 		return 1
 
-	Func setByte_1 P1
-		java_do("scall",["java.lang.reflect.Array","setByte",P1])
-		return 1
-
 	Func setByte P1,P2,P3
 		java_do("scall",["java.lang.reflect.Array","setByte",P1,P2,P3])
-		return 1
-
-	Func setChar_1 P1
-		java_do("scall",["java.lang.reflect.Array","setChar",P1])
 		return 1
 
 	Func setChar P1,P2,P3
 		java_do("scall",["java.lang.reflect.Array","setChar",P1,P2,P3])
 		return 1
 
-	Func setDouble_1 P1
-		java_do("scall",["java.lang.reflect.Array","setDouble",P1])
-		return 1
-
 	Func setDouble P1,P2,P3
 		java_do("scall",["java.lang.reflect.Array","setDouble",P1,P2,P3])
-		return 1
-
-	Func setFloat_1 P1
-		java_do("scall",["java.lang.reflect.Array","setFloat",P1])
 		return 1
 
 	Func setFloat P1,P2,P3
 		java_do("scall",["java.lang.reflect.Array","setFloat",P1,P2,P3])
 		return 1
 
-	Func setInt_1 P1
-		java_do("scall",["java.lang.reflect.Array","setInt",P1])
-		return 1
-
 	Func setInt P1,P2,P3
 		java_do("scall",["java.lang.reflect.Array","setInt",P1,P2,P3])
 		return 1
 
-	Func setLong_1 P1
-		java_do("scall",["java.lang.reflect.Array","setLong",P1])
-		return 1
-
 	Func setLong P1,P2,P3
 		java_do("scall",["java.lang.reflect.Array","setLong",P1,P2,P3])
-		return 1
-
-	Func setShort_1 P1
-		java_do("scall",["java.lang.reflect.Array","setShort",P1])
 		return 1
 
 	Func setShort P1,P2,P3
@@ -947,10 +844,7 @@ Class ClassFileFormatVersion from Enum
 		return jFinish(java_do("call",[nHandle,"runtimeVersion"]))
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.reflect.ClassFileFormatVersion","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.reflect.ClassFileFormatVersion","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.reflect.ClassFileFormatVersion","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.reflect.ClassFileFormatVersion","values"]))
@@ -1220,72 +1114,36 @@ Class Field from AccessibleObject
 	Func isSynthetic
 		return java_do("call",[nHandle,"isSynthetic"])
 
-	Func set_1 P1
-		java_do("call",[nHandle,"set",P1])
-		return self
-
 	Func set P1,P2
 		java_do("call",[nHandle,"set",P1,P2])
-		return self
-
-	Func setBoolean_1 P1
-		java_do("call",[nHandle,"setBoolean",P1])
 		return self
 
 	Func setBoolean P1,P2
 		java_do("call",[nHandle,"setBoolean",P1,P2])
 		return self
 
-	Func setByte_1 P1
-		java_do("call",[nHandle,"setByte",P1])
-		return self
-
 	Func setByte P1,P2
 		java_do("call",[nHandle,"setByte",P1,P2])
-		return self
-
-	Func setChar_1 P1
-		java_do("call",[nHandle,"setChar",P1])
 		return self
 
 	Func setChar P1,P2
 		java_do("call",[nHandle,"setChar",P1,P2])
 		return self
 
-	Func setDouble_1 P1
-		java_do("call",[nHandle,"setDouble",P1])
-		return self
-
 	Func setDouble P1,P2
 		java_do("call",[nHandle,"setDouble",P1,P2])
-		return self
-
-	Func setFloat_1 P1
-		java_do("call",[nHandle,"setFloat",P1])
 		return self
 
 	Func setFloat P1,P2
 		java_do("call",[nHandle,"setFloat",P1,P2])
 		return self
 
-	Func setInt_1 P1
-		java_do("call",[nHandle,"setInt",P1])
-		return self
-
 	Func setInt P1,P2
 		java_do("call",[nHandle,"setInt",P1,P2])
 		return self
 
-	Func setLong_1 P1
-		java_do("call",[nHandle,"setLong",P1])
-		return self
-
 	Func setLong P1,P2
 		java_do("call",[nHandle,"setLong",P1,P2])
-		return self
-
-	Func setShort_1 P1
-		java_do("call",[nHandle,"setShort",P1])
 		return self
 
 	Func setShort P1,P2
@@ -1438,14 +1296,8 @@ Class InvocationHandler from JavaObject
 	Func init
 		return self
 
-	Func invoke_1 P1
-		return jFinish(java_do("call",[nHandle,"invoke",P1]))
-
 	Func invoke P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"invoke",P1,P2,P3]))
-
-	Func invokeDefault_1 P1
-		return jFinish(java_do("scall",["java.lang.reflect.InvocationHandler","invokeDefault",P1]))
 
 	Func invokeDefault P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.reflect.InvocationHandler","invokeDefault",P1,P2,P3]))
@@ -1593,9 +1445,6 @@ Class Method from Executable
 	Func getReturnType
 		return jFinish(java_do("call",[nHandle,"getReturnType"]))
 
-	Func invoke_1 P1
-		return jFinish(java_do("call",[nHandle,"invoke",P1]))
-
 	Func invoke P1,P2
 		return jFinish(java_do("call",[nHandle,"invoke",P1,P2]))
 
@@ -1692,10 +1541,7 @@ Class Modifier from Object
 	Func parameterModifiers
 		return java_do("scall",["java.lang.reflect.Modifier","parameterModifiers"])
 
-	Func toString_0
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
-	Func toString_1 P1
+	Func @toString P1
 		return jFinish(java_do("scall",["java.lang.reflect.Modifier","toString",P1]))
 
 	Func GetPUBLIC
@@ -1866,17 +1712,11 @@ Class Proxy from Object
 	Func getInvocationHandler P1
 		return jFinish(java_do("scall",["java.lang.reflect.Proxy","getInvocationHandler",P1]))
 
-	Func getProxyClass_1 P1
-		return jFinish(java_do("scall",["java.lang.reflect.Proxy","getProxyClass",P1]))
-
 	Func getProxyClass P1,P2
 		return jFinish(java_do("scall",["java.lang.reflect.Proxy","getProxyClass",P1,P2]))
 
 	Func isProxyClass P1
 		return java_do("scall",["java.lang.reflect.Proxy","isProxyClass",P1])
-
-	Func newProxyInstance_1 P1
-		return jFinish(java_do("scall",["java.lang.reflect.Proxy","newProxyInstance",P1]))
 
 	Func newProxyInstance P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.reflect.Proxy","newProxyInstance",P1,P2,P3]))

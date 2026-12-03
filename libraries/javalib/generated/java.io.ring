@@ -380,29 +380,14 @@ Class InputStream from Object
 	Func nullInputStream
 		return jFinish(java_do("scall",["java.io.InputStream","nullInputStream"]))
 
-	Func read
-		return java_do("call",[nHandle,"read"])
-
-	Func read_0
-		return java_do("call",[nHandle,"read"])
-
-	Func read_1 P1
-		return java_do("call",[nHandle,"read",P1])
-
-	Func read_3 P1,P2,P3
-		return java_do("call",[nHandle,"read",P1,P2,P3])
+	Func read P1
+		return java_do("callone",[nHandle,"read",P1])
 
 	Func readAllBytes
 		return jFinish(java_do("call",[nHandle,"readAllBytes"]))
 
 	Func readNBytes P1
-		return jFinish(java_do("call",[nHandle,"readNBytes",P1]))
-
-	Func readNBytes_1 P1
-		return jFinish(java_do("call",[nHandle,"readNBytes",P1]))
-
-	Func readNBytes_3 P1,P2,P3
-		return java_do("call",[nHandle,"readNBytes",P1,P2,P3])
+		return jFinish(java_do("callone",[nHandle,"readNBytes",P1]))
 
 	Func reset
 		java_do("call",[nHandle,"reset"])
@@ -494,15 +479,7 @@ Class OutputStream from Object
 		return jFinish(java_do("scall",["java.io.OutputStream","nullOutputStream"]))
 
 	Func write P1
-		java_do("call",[nHandle,"write",P1])
-		return self
-
-	Func write_1 P1
-		java_do("call",[nHandle,"write",P1])
-		return self
-
-	Func write_3 P1,P2,P3
-		java_do("call",[nHandle,"write",P1,P2,P3])
+		java_do("callone",[nHandle,"write",P1])
 		return self
 
 # java.io.FilterOutputStream (class)
@@ -587,17 +564,8 @@ Class Reader from Object
 	Func of P1
 		return jFinish(java_do("scall",["java.io.Reader","of",P1]))
 
-	Func read
-		return java_do("call",[nHandle,"read"])
-
-	Func read_0
-		return java_do("call",[nHandle,"read"])
-
-	Func read_1 P1
-		return java_do("call",[nHandle,"read",P1])
-
-	Func read_3 P1,P2,P3
-		return java_do("call",[nHandle,"read",P1,P2,P3])
+	Func read P1
+		return java_do("callone",[nHandle,"read",P1])
 
 	Func readAllAsString
 		return jFinish(java_do("call",[nHandle,"readAllAsString"]))
@@ -668,13 +636,7 @@ Class Writer from Object
 		return self
 
 	Func append P1
-		return jFinish(java_do("call",[nHandle,"append",P1]))
-
-	Func append_1 P1
-		return jFinish(java_do("call",[nHandle,"append",P1]))
-
-	Func append_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"append",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"append",P1]))
 
 	Func close
 		java_do("call",[nHandle,"close"])
@@ -688,15 +650,7 @@ Class Writer from Object
 		return jFinish(java_do("scall",["java.io.Writer","nullWriter"]))
 
 	Func write P1
-		java_do("call",[nHandle,"write",P1])
-		return self
-
-	Func write_1 P1
-		java_do("call",[nHandle,"write",P1])
-		return self
-
-	Func write_3 P1,P2,P3
-		java_do("call",[nHandle,"write",P1,P2,P3])
+		java_do("callone",[nHandle,"write",P1])
 		return self
 
 # java.io.BufferedWriter (class)
@@ -779,10 +733,7 @@ Class ByteArrayOutputStream from OutputStream
 	Func toByteArray
 		return jFinish(java_do("call",[nHandle,"toByteArray"]))
 
-	Func toString_0
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
-	Func toString_1 P1
+	Func @toString P1
 		return jFinish(java_do("call",[nHandle,"toString",P1]))
 
 	Func writeBytes P1
@@ -948,65 +899,23 @@ Class Console from Object
 		java_do("call",[nHandle,"flush"])
 		return self
 
-	Func format_1 P1
-		return jFinish(java_do("call",[nHandle,"format",P1]))
-
-	Func format P1,P2
-		return jFinish(java_do("call",[nHandle,"format",P1,P2]))
-
-	Func format_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"format",P1,P2]))
-
-	Func format_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"format",P1,P2,P3]))
+	Func format P1
+		return jFinish(java_do("callone",[nHandle,"format",P1]))
 
 	Func isTerminal
 		return java_do("call",[nHandle,"isTerminal"])
 
-	Func printf_1 P1
-		return jFinish(java_do("call",[nHandle,"printf",P1]))
-
-	Func printf P1,P2
-		return jFinish(java_do("call",[nHandle,"printf",P1,P2]))
-
-	Func printf_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"printf",P1,P2]))
-
-	Func printf_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"printf",P1,P2,P3]))
+	Func printf P1
+		return jFinish(java_do("callone",[nHandle,"printf",P1]))
 
 	Func reader
 		return jFinish(java_do("call",[nHandle,"reader"]))
 
-	Func readLine_1 P1
-		return jFinish(java_do("call",[nHandle,"readLine",P1]))
+	Func readLine P1
+		return jFinish(java_do("callone",[nHandle,"readLine",P1]))
 
-	Func readLine
-		return jFinish(java_do("call",[nHandle,"readLine"]))
-
-	Func readLine_0
-		return jFinish(java_do("call",[nHandle,"readLine"]))
-
-	Func readLine_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"readLine",P1,P2]))
-
-	Func readLine_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"readLine",P1,P2,P3]))
-
-	Func readPassword_1 P1
-		return jFinish(java_do("call",[nHandle,"readPassword",P1]))
-
-	Func readPassword
-		return jFinish(java_do("call",[nHandle,"readPassword"]))
-
-	Func readPassword_0
-		return jFinish(java_do("call",[nHandle,"readPassword"]))
-
-	Func readPassword_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"readPassword",P1,P2]))
-
-	Func readPassword_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"readPassword",P1,P2,P3]))
+	Func readPassword P1
+		return jFinish(java_do("callone",[nHandle,"readPassword",P1]))
 
 	Func writer
 		return jFinish(java_do("call",[nHandle,"writer"]))
@@ -1048,15 +957,7 @@ Class DataInput from JavaObject
 		return java_do("call",[nHandle,"readFloat"])
 
 	Func readFully P1
-		java_do("call",[nHandle,"readFully",P1])
-		return self
-
-	Func readFully_1 P1
-		java_do("call",[nHandle,"readFully",P1])
-		return self
-
-	Func readFully_3 P1,P2,P3
-		java_do("call",[nHandle,"readFully",P1,P2,P3])
+		java_do("callone",[nHandle,"readFully",P1])
 		return self
 
 	Func readInt
@@ -1121,15 +1022,7 @@ Class DataInputStream from FilterInputStream
 		return java_do("call",[nHandle,"readFloat"])
 
 	Func readFully P1
-		java_do("call",[nHandle,"readFully",P1])
-		return self
-
-	Func readFully_1 P1
-		java_do("call",[nHandle,"readFully",P1])
-		return self
-
-	Func readFully_3 P1,P2,P3
-		java_do("call",[nHandle,"readFully",P1,P2,P3])
+		java_do("callone",[nHandle,"readFully",P1])
 		return self
 
 	Func readInt
@@ -1150,14 +1043,11 @@ Class DataInputStream from FilterInputStream
 	Func readUnsignedShort
 		return java_do("call",[nHandle,"readUnsignedShort"])
 
-	Func readUTF
-		return jFinish(java_do("call",[nHandle,"readUTF"]))
-
-	Func readUTF_0
-		return jFinish(java_do("call",[nHandle,"readUTF"]))
-
-	Func readUTF_1 P1
-		return jFinish(java_do("scall",["java.io.DataInputStream","readUTF",P1]))
+	Func readUTF P1
+		if nHandle = 0
+			return jFinish(java_do("scallone",["java.io.DataInputStream","readUTF",P1]))
+		ok
+		return jFinish(java_do("callone",[nHandle,"readUTF",P1]))
 
 	Func skipBytes P1
 		return java_do("call",[nHandle,"skipBytes",P1])
@@ -1184,15 +1074,7 @@ Class DataOutput from JavaObject
 		return self
 
 	Func write P1
-		java_do("call",[nHandle,"write",P1])
-		return self
-
-	Func write_1 P1
-		java_do("call",[nHandle,"write",P1])
-		return self
-
-	Func write_3 P1,P2,P3
-		java_do("call",[nHandle,"write",P1,P2,P3])
+		java_do("callone",[nHandle,"write",P1])
 		return self
 
 	Func writeBoolean P1
@@ -1400,17 +1282,8 @@ Class File from Object
 	Func createNewFile
 		return java_do("call",[nHandle,"createNewFile"])
 
-	Func createTempFile_1 P1
-		return jFinish(java_do("scall",["java.io.File","createTempFile",P1]))
-
-	Func createTempFile P1,P2
-		return jFinish(java_do("scall",["java.io.File","createTempFile",P1,P2]))
-
-	Func createTempFile_2 P1,P2
-		return jFinish(java_do("scall",["java.io.File","createTempFile",P1,P2]))
-
-	Func createTempFile_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.io.File","createTempFile",P1,P2,P3]))
+	Func createTempFile P1
+		return jFinish(java_do("scallone",["java.io.File","createTempFile",P1]))
 
 	Func delete
 		return java_do("call",[nHandle,"delete"])
@@ -1473,23 +1346,11 @@ Class File from Object
 	Func length
 		return java_do("call",[nHandle,"length"])
 
-	Func list
-		return jFinish(java_do("call",[nHandle,"list"]))
+	Func list P1
+		return jFinish(java_do("callone",[nHandle,"list",P1]))
 
-	Func list_0
-		return jFinish(java_do("call",[nHandle,"list"]))
-
-	Func list_1 P1
-		return jFinish(java_do("call",[nHandle,"list",P1]))
-
-	Func listFiles
-		return jFinish(java_do("call",[nHandle,"listFiles"]))
-
-	Func listFiles_0
-		return jFinish(java_do("call",[nHandle,"listFiles"]))
-
-	Func listFiles_1 P1
-		return jFinish(java_do("call",[nHandle,"listFiles",P1]))
+	Func listFiles P1
+		return jFinish(java_do("callone",[nHandle,"listFiles",P1]))
 
 	Func listRoots
 		return jFinish(java_do("scall",["java.io.File","listRoots"]))
@@ -1504,37 +1365,19 @@ Class File from Object
 		return java_do("call",[nHandle,"renameTo",P1])
 
 	Func setExecutable P1
-		return java_do("call",[nHandle,"setExecutable",P1])
-
-	Func setExecutable_1 P1
-		return java_do("call",[nHandle,"setExecutable",P1])
-
-	Func setExecutable_2 P1,P2
-		return java_do("call",[nHandle,"setExecutable",P1,P2])
+		return java_do("callone",[nHandle,"setExecutable",P1])
 
 	Func setLastModified P1
 		return java_do("call",[nHandle,"setLastModified",P1])
 
 	Func setReadable P1
-		return java_do("call",[nHandle,"setReadable",P1])
-
-	Func setReadable_1 P1
-		return java_do("call",[nHandle,"setReadable",P1])
-
-	Func setReadable_2 P1,P2
-		return java_do("call",[nHandle,"setReadable",P1,P2])
+		return java_do("callone",[nHandle,"setReadable",P1])
 
 	Func setReadOnly
 		return java_do("call",[nHandle,"setReadOnly"])
 
 	Func setWritable P1
-		return java_do("call",[nHandle,"setWritable",P1])
-
-	Func setWritable_1 P1
-		return java_do("call",[nHandle,"setWritable",P1])
-
-	Func setWritable_2 P1,P2
-		return java_do("call",[nHandle,"setWritable",P1,P2])
+		return java_do("callone",[nHandle,"setWritable",P1])
 
 	Func toPath
 		return jFinish(java_do("call",[nHandle,"toPath"]))
@@ -1835,9 +1678,6 @@ Class FilenameFilter from JavaObject
 
 	Func init
 		return self
-
-	Func accept_1 P1
-		return java_do("call",[nHandle,"accept",P1])
 
 	Func accept P1,P2
 		return java_do("call",[nHandle,"accept",P1,P2])
@@ -2162,17 +2002,8 @@ Class ObjectInput from JavaObject
 		java_do("call",[nHandle,"close"])
 		return self
 
-	Func read
-		return java_do("call",[nHandle,"read"])
-
-	Func read_0
-		return java_do("call",[nHandle,"read"])
-
-	Func read_1 P1
-		return java_do("call",[nHandle,"read",P1])
-
-	Func read_3 P1,P2,P3
-		return java_do("call",[nHandle,"read",P1,P2,P3])
+	Func read P1
+		return java_do("callone",[nHandle,"read",P1])
 
 	Func readBoolean
 		return java_do("call",[nHandle,"readBoolean"])
@@ -2190,15 +2021,7 @@ Class ObjectInput from JavaObject
 		return java_do("call",[nHandle,"readFloat"])
 
 	Func readFully P1
-		java_do("call",[nHandle,"readFully",P1])
-		return self
-
-	Func readFully_1 P1
-		java_do("call",[nHandle,"readFully",P1])
-		return self
-
-	Func readFully_3 P1,P2,P3
-		java_do("call",[nHandle,"readFully",P1,P2,P3])
+		java_do("callone",[nHandle,"readFully",P1])
 		return self
 
 	Func readInt
@@ -2252,23 +2075,14 @@ Class ObjectInputFilter from JavaObject
 	Func init
 		return self
 
-	Func allowFilter_1 P1
-		return jFinish(java_do("scall",["java.io.ObjectInputFilter","allowFilter",P1]))
-
 	Func allowFilter P1,P2
 		return jFinish(java_do("scall",["java.io.ObjectInputFilter","allowFilter",P1,P2]))
 
 	Func checkInput P1
 		return jFinish(java_do("call",[nHandle,"checkInput",P1]))
 
-	Func merge_1 P1
-		return jFinish(java_do("scall",["java.io.ObjectInputFilter","merge",P1]))
-
 	Func merge P1,P2
 		return jFinish(java_do("scall",["java.io.ObjectInputFilter","merge",P1,P2]))
-
-	Func rejectFilter_1 P1
-		return jFinish(java_do("scall",["java.io.ObjectInputFilter","rejectFilter",P1]))
 
 	Func rejectFilter P1,P2
 		return jFinish(java_do("scall",["java.io.ObjectInputFilter","rejectFilter",P1,P2]))
@@ -2339,10 +2153,7 @@ Class ObjectInputFilterStatus from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.io.ObjectInputFilter$Status","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.io.ObjectInputFilter$Status","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.io.ObjectInputFilter$Status","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.io.ObjectInputFilter$Status","values"]))
@@ -2470,15 +2281,7 @@ Class ObjectInputStream from InputStream
 		return java_do("call",[nHandle,"readFloat"])
 
 	Func readFully P1
-		java_do("call",[nHandle,"readFully",P1])
-		return self
-
-	Func readFully_1 P1
-		java_do("call",[nHandle,"readFully",P1])
-		return self
-
-	Func readFully_3 P1,P2,P3
-		java_do("call",[nHandle,"readFully",P1,P2,P3])
+		java_do("callone",[nHandle,"readFully",P1])
 		return self
 
 	Func readInt
@@ -2507,10 +2310,6 @@ Class ObjectInputStream from InputStream
 
 	Func readUTF
 		return jFinish(java_do("call",[nHandle,"readUTF"]))
-
-	Func registerValidation_1 P1
-		java_do("call",[nHandle,"registerValidation",P1])
-		return self
 
 	Func registerValidation P1,P2
 		java_do("call",[nHandle,"registerValidation",P1,P2])
@@ -2637,9 +2436,6 @@ Class ObjectInputStreamGetField from Object
 	Func defaulted P1
 		return java_do("call",[nHandle,"defaulted",P1])
 
-	Func @get_1 P1
-		return jFinish(java_do("call",[nHandle,"get",P1]))
-
 	Func @get P1,P2
 		return jFinish(java_do("call",[nHandle,"get",P1,P2]))
 
@@ -2701,15 +2497,7 @@ Class ObjectOutput from JavaObject
 		return self
 
 	Func write P1
-		java_do("call",[nHandle,"write",P1])
-		return self
-
-	Func write_1 P1
-		java_do("call",[nHandle,"write",P1])
-		return self
-
-	Func write_3 P1,P2,P3
-		java_do("call",[nHandle,"write",P1,P2,P3])
+		java_do("callone",[nHandle,"write",P1])
 		return self
 
 	Func writeBoolean P1
@@ -2992,10 +2780,6 @@ Class ObjectOutputStreamPutField from Object
 	ok
 
 	Func init
-		return self
-
-	Func @put_1 P1
-		java_do("call",[nHandle,"put",P1])
 		return self
 
 	Func @put P1,P2
@@ -3398,13 +3182,7 @@ Class PrintStream from FilterOutputStream
 		return self
 
 	Func append P1
-		return jFinish(java_do("call",[nHandle,"append",P1]))
-
-	Func append_1 P1
-		return jFinish(java_do("call",[nHandle,"append",P1]))
-
-	Func append_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"append",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"append",P1]))
 
 	Func charset
 		return jFinish(java_do("call",[nHandle,"charset"]))
@@ -3412,44 +3190,18 @@ Class PrintStream from FilterOutputStream
 	Func checkError
 		return java_do("call",[nHandle,"checkError"])
 
-	Func format_1 P1
-		return jFinish(java_do("call",[nHandle,"format",P1]))
-
-	Func format P1,P2
-		return jFinish(java_do("call",[nHandle,"format",P1,P2]))
-
-	Func format_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"format",P1,P2]))
-
-	Func format_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"format",P1,P2,P3]))
+	Func format P1
+		return jFinish(java_do("callone",[nHandle,"format",P1]))
 
 	Func print P1
 		java_do("call",[nHandle,"print",P1])
 		return self
 
-	Func printf_1 P1
-		return jFinish(java_do("call",[nHandle,"printf",P1]))
-
-	Func printf P1,P2
-		return jFinish(java_do("call",[nHandle,"printf",P1,P2]))
-
-	Func printf_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"printf",P1,P2]))
-
-	Func printf_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"printf",P1,P2,P3]))
-
-	Func println_0
-		java_do("call",[nHandle,"println"])
-		return self
+	Func printf P1
+		return jFinish(java_do("callone",[nHandle,"printf",P1]))
 
 	Func println P1
-		java_do("call",[nHandle,"println",P1])
-		return self
-
-	Func println_1 P1
-		java_do("call",[nHandle,"println",P1])
+		java_do("callone",[nHandle,"println",P1])
 		return self
 
 	Func writeBytes P1
@@ -3481,44 +3233,18 @@ Class PrintWriter from Writer
 	Func checkError
 		return java_do("call",[nHandle,"checkError"])
 
-	Func format_1 P1
-		return jFinish(java_do("call",[nHandle,"format",P1]))
-
-	Func format P1,P2
-		return jFinish(java_do("call",[nHandle,"format",P1,P2]))
-
-	Func format_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"format",P1,P2]))
-
-	Func format_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"format",P1,P2,P3]))
+	Func format P1
+		return jFinish(java_do("callone",[nHandle,"format",P1]))
 
 	Func print P1
 		java_do("call",[nHandle,"print",P1])
 		return self
 
-	Func printf_1 P1
-		return jFinish(java_do("call",[nHandle,"printf",P1]))
-
-	Func printf P1,P2
-		return jFinish(java_do("call",[nHandle,"printf",P1,P2]))
-
-	Func printf_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"printf",P1,P2]))
-
-	Func printf_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"printf",P1,P2,P3]))
-
-	Func println_0
-		java_do("call",[nHandle,"println"])
-		return self
+	Func printf P1
+		return jFinish(java_do("callone",[nHandle,"printf",P1]))
 
 	Func println P1
-		java_do("call",[nHandle,"println",P1])
-		return self
-
-	Func println_1 P1
-		java_do("call",[nHandle,"println",P1])
+		java_do("callone",[nHandle,"println",P1])
 		return self
 
 # java.io.PushbackInputStream (class)
@@ -3544,15 +3270,7 @@ Class PushbackInputStream from FilterInputStream
 		return self
 
 	Func unread P1
-		java_do("call",[nHandle,"unread",P1])
-		return self
-
-	Func unread_1 P1
-		java_do("call",[nHandle,"unread",P1])
-		return self
-
-	Func unread_3 P1,P2,P3
-		java_do("call",[nHandle,"unread",P1,P2,P3])
+		java_do("callone",[nHandle,"unread",P1])
 		return self
 
 # java.io.PushbackReader (class)
@@ -3578,15 +3296,7 @@ Class PushbackReader from FilterReader
 		return self
 
 	Func unread P1
-		java_do("call",[nHandle,"unread",P1])
-		return self
-
-	Func unread_1 P1
-		java_do("call",[nHandle,"unread",P1])
-		return self
-
-	Func unread_3 P1,P2,P3
-		java_do("call",[nHandle,"unread",P1,P2,P3])
+		java_do("callone",[nHandle,"unread",P1])
 		return self
 
 # java.io.RandomAccessFile (class)
@@ -3627,17 +3337,8 @@ Class RandomAccessFile from Object
 	Func length
 		return java_do("call",[nHandle,"length"])
 
-	Func read
-		return java_do("call",[nHandle,"read"])
-
-	Func read_0
-		return java_do("call",[nHandle,"read"])
-
-	Func read_1 P1
-		return java_do("call",[nHandle,"read",P1])
-
-	Func read_3 P1,P2,P3
-		return java_do("call",[nHandle,"read",P1,P2,P3])
+	Func read P1
+		return java_do("callone",[nHandle,"read",P1])
 
 	Func readBoolean
 		return java_do("call",[nHandle,"readBoolean"])
@@ -3655,15 +3356,7 @@ Class RandomAccessFile from Object
 		return java_do("call",[nHandle,"readFloat"])
 
 	Func readFully P1
-		java_do("call",[nHandle,"readFully",P1])
-		return self
-
-	Func readFully_1 P1
-		java_do("call",[nHandle,"readFully",P1])
-		return self
-
-	Func readFully_3 P1,P2,P3
-		java_do("call",[nHandle,"readFully",P1,P2,P3])
+		java_do("callone",[nHandle,"readFully",P1])
 		return self
 
 	Func readInt
@@ -3699,15 +3392,7 @@ Class RandomAccessFile from Object
 		return java_do("call",[nHandle,"skipBytes",P1])
 
 	Func write P1
-		java_do("call",[nHandle,"write",P1])
-		return self
-
-	Func write_1 P1
-		java_do("call",[nHandle,"write",P1])
-		return self
-
-	Func write_3 P1,P2,P3
-		java_do("call",[nHandle,"write",P1,P2,P3])
+		java_do("callone",[nHandle,"write",P1])
 		return self
 
 	Func writeBoolean P1
@@ -3892,10 +3577,6 @@ Class StreamTokenizer from Object
 		java_do("call",[nHandle,"ordinaryChar",P1])
 		return self
 
-	Func ordinaryChars_1 P1
-		java_do("call",[nHandle,"ordinaryChars",P1])
-		return self
-
 	Func ordinaryChars P1,P2
 		java_do("call",[nHandle,"ordinaryChars",P1,P2])
 		return self
@@ -3924,16 +3605,8 @@ Class StreamTokenizer from Object
 		java_do("call",[nHandle,"slashStarComments",P1])
 		return self
 
-	Func whitespaceChars_1 P1
-		java_do("call",[nHandle,"whitespaceChars",P1])
-		return self
-
 	Func whitespaceChars P1,P2
 		java_do("call",[nHandle,"whitespaceChars",P1,P2])
-		return self
-
-	Func wordChars_1 P1
-		java_do("call",[nHandle,"wordChars",P1])
 		return self
 
 	Func wordChars P1,P2

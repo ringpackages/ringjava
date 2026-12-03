@@ -572,10 +572,7 @@ Class FormSubmitEventMethodType from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["javax.swing.text.html.FormSubmitEvent$MethodType","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["javax.swing.text.html.FormSubmitEvent$MethodType","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["javax.swing.text.html.FormSubmitEvent$MethodType","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["javax.swing.text.html.FormSubmitEvent$MethodType","values"]))
@@ -650,9 +647,6 @@ Class HTML from Object
 
 	Func getAttributeKey P1
 		return jFinish(java_do("scall",["javax.swing.text.html.HTML","getAttributeKey",P1]))
-
-	Func getIntegerAttributeValue_1 P1
-		return java_do("scall",["javax.swing.text.html.HTML","getIntegerAttributeValue",P1])
 
 	Func getIntegerAttributeValue P1,P2,P3
 		return java_do("scall",["javax.swing.text.html.HTML","getIntegerAttributeValue",P1,P2,P3])
@@ -1387,13 +1381,7 @@ Class HTMLDocument from DefaultStyledDocument
 		return jFinish(java_do("call",[nHandle,"getBase"]))
 
 	Func getElement P1
-		return jFinish(java_do("call",[nHandle,"getElement",P1]))
-
-	Func getElement_1 P1
-		return jFinish(java_do("call",[nHandle,"getElement",P1]))
-
-	Func getElement_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"getElement",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"getElement",P1]))
 
 	Func getIterator P1
 		return jFinish(java_do("call",[nHandle,"getIterator",P1]))
@@ -1405,13 +1393,7 @@ Class HTMLDocument from DefaultStyledDocument
 		return java_do("call",[nHandle,"getPreservesUnknownTags"])
 
 	Func getReader P1
-		return jFinish(java_do("call",[nHandle,"getReader",P1]))
-
-	Func getReader_1 P1
-		return jFinish(java_do("call",[nHandle,"getReader",P1]))
-
-	Func getReader_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"getReader",P1,P2,P3,P4]))
+		return jFinish(java_do("callone",[nHandle,"getReader",P1]))
 
 	Func getStyleSheet
 		return jFinish(java_do("call",[nHandle,"getStyleSheet"]))
@@ -1419,32 +1401,16 @@ Class HTMLDocument from DefaultStyledDocument
 	Func getTokenThreshold
 		return java_do("call",[nHandle,"getTokenThreshold"])
 
-	Func insertAfterEnd_1 P1
-		java_do("call",[nHandle,"insertAfterEnd",P1])
-		return self
-
 	Func insertAfterEnd P1,P2
 		java_do("call",[nHandle,"insertAfterEnd",P1,P2])
-		return self
-
-	Func insertAfterStart_1 P1
-		java_do("call",[nHandle,"insertAfterStart",P1])
 		return self
 
 	Func insertAfterStart P1,P2
 		java_do("call",[nHandle,"insertAfterStart",P1,P2])
 		return self
 
-	Func insertBeforeEnd_1 P1
-		java_do("call",[nHandle,"insertBeforeEnd",P1])
-		return self
-
 	Func insertBeforeEnd P1,P2
 		java_do("call",[nHandle,"insertBeforeEnd",P1,P2])
-		return self
-
-	Func insertBeforeStart_1 P1
-		java_do("call",[nHandle,"insertBeforeStart",P1])
 		return self
 
 	Func insertBeforeStart P1,P2
@@ -1459,16 +1425,8 @@ Class HTMLDocument from DefaultStyledDocument
 		java_do("call",[nHandle,"setBase",P1])
 		return self
 
-	Func setInnerHTML_1 P1
-		java_do("call",[nHandle,"setInnerHTML",P1])
-		return self
-
 	Func setInnerHTML P1,P2
 		java_do("call",[nHandle,"setInnerHTML",P1,P2])
-		return self
-
-	Func setOuterHTML_1 P1
-		java_do("call",[nHandle,"setOuterHTML",P1])
 		return self
 
 	Func setOuterHTML P1,P2
@@ -1516,10 +1474,6 @@ Class HTMLEditorKitParserCallback from Object
 		java_do("call",[nHandle,"flush"])
 		return self
 
-	Func handleComment_1 P1
-		java_do("call",[nHandle,"handleComment",P1])
-		return self
-
 	Func handleComment P1,P2
 		java_do("call",[nHandle,"handleComment",P1,P2])
 		return self
@@ -1528,40 +1482,20 @@ Class HTMLEditorKitParserCallback from Object
 		java_do("call",[nHandle,"handleEndOfLineString",P1])
 		return self
 
-	Func handleEndTag_1 P1
-		java_do("call",[nHandle,"handleEndTag",P1])
-		return self
-
 	Func handleEndTag P1,P2
 		java_do("call",[nHandle,"handleEndTag",P1,P2])
-		return self
-
-	Func handleError_1 P1
-		java_do("call",[nHandle,"handleError",P1])
 		return self
 
 	Func handleError P1,P2
 		java_do("call",[nHandle,"handleError",P1,P2])
 		return self
 
-	Func handleSimpleTag_1 P1
-		java_do("call",[nHandle,"handleSimpleTag",P1])
-		return self
-
 	Func handleSimpleTag P1,P2,P3
 		java_do("call",[nHandle,"handleSimpleTag",P1,P2,P3])
 		return self
 
-	Func handleStartTag_1 P1
-		java_do("call",[nHandle,"handleStartTag",P1])
-		return self
-
 	Func handleStartTag P1,P2,P3
 		java_do("call",[nHandle,"handleStartTag",P1,P2,P3])
-		return self
-
-	Func handleText_1 P1
-		java_do("call",[nHandle,"handleText",P1])
 		return self
 
 	Func handleText P1,P2
@@ -1617,10 +1551,6 @@ Class HTMLDocumentHTMLReaderTagAction from Object
 
 	Func @end P1
 		java_do("call",[nHandle,"end",P1])
-		return self
-
-	Func start_1 P1
-		java_do("call",[nHandle,"start",P1])
 		return self
 
 	Func start P1,P2
@@ -1933,10 +1863,6 @@ Class HTMLEditorKit from StyledEditorKit
 	Func getStyleSheet
 		return jFinish(java_do("call",[nHandle,"getStyleSheet"]))
 
-	Func insertHTML_1 P1
-		java_do("call",[nHandle,"insertHTML",P1])
-		return self
-
 	Func insertHTML P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"insertHTML",P1,P2,P3,P4,P5,P6])
 		return self
@@ -2039,10 +1965,6 @@ Class HTMLEditorKitParser from Object
 	ok
 
 	Func init
-		return self
-
-	Func parse_1 P1
-		java_do("call",[nHandle,"parse",P1])
 		return self
 
 	Func parse P1,P2,P3
@@ -2359,16 +2281,9 @@ Class StyleSheet from StyleContext
 	Func init
 		return self
 
-	Func addCSSAttribute_1 P1
-		java_do("call",[nHandle,"addCSSAttribute",P1])
-		return self
-
 	Func addCSSAttribute P1,P2,P3
 		java_do("call",[nHandle,"addCSSAttribute",P1,P2,P3])
 		return self
-
-	Func addCSSAttributeFromHTML_1 P1
-		return java_do("call",[nHandle,"addCSSAttributeFromHTML",P1])
 
 	Func addCSSAttributeFromHTML P1,P2,P3
 		return java_do("call",[nHandle,"addCSSAttributeFromHTML",P1,P2,P3])
@@ -2400,13 +2315,7 @@ Class StyleSheet from StyleContext
 		return java_do("call",[nHandle,"getPointSize",P1])
 
 	Func getRule P1
-		return jFinish(java_do("call",[nHandle,"getRule",P1]))
-
-	Func getRule_1 P1
-		return jFinish(java_do("call",[nHandle,"getRule",P1]))
-
-	Func getRule_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getRule",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"getRule",P1]))
 
 	Func getStyleSheets
 		return jFinish(java_do("call",[nHandle,"getStyleSheets"]))
@@ -2416,10 +2325,6 @@ Class StyleSheet from StyleContext
 
 	Func importStyleSheet P1
 		java_do("call",[nHandle,"importStyleSheet",P1])
-		return self
-
-	Func loadRules_1 P1
-		java_do("call",[nHandle,"loadRules",P1])
 		return self
 
 	Func loadRules P1,P2
@@ -2465,15 +2370,8 @@ Class StyleSheetBoxPainter from Object
 	Func init
 		return self
 
-	Func getInset_1 P1
-		return java_do("call",[nHandle,"getInset",P1])
-
 	Func getInset P1,P2
 		return java_do("call",[nHandle,"getInset",P1,P2])
-
-	Func paint_1 P1
-		java_do("call",[nHandle,"paint",P1])
-		return self
 
 	Func paint P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paint",P1,P2,P3,P4,P5,P6])
@@ -2498,10 +2396,6 @@ Class StyleSheetListPainter from Object
 	ok
 
 	Func init
-		return self
-
-	Func paint_1 P1
-		java_do("call",[nHandle,"paint",P1])
 		return self
 
 	Func paint P1,P2,P3,P4,P5,P6,P7

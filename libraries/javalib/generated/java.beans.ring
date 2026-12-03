@@ -175,10 +175,6 @@ Class AppletInitializer from JavaObject
 		java_do("call",[nHandle,"activate",P1])
 		return self
 
-	Func initialize_1 P1
-		java_do("call",[nHandle,"initialize",P1])
-		return self
-
 	Func initialize P1,P2
 		java_do("call",[nHandle,"initialize",P1,P2])
 		return self
@@ -250,10 +246,6 @@ Class FeatureDescriptor from Object
 
 	Func setShortDescription P1
 		java_do("call",[nHandle,"setShortDescription",P1])
-		return self
-
-	Func setValue_1 P1
-		java_do("call",[nHandle,"setValue",P1])
 		return self
 
 	Func setValue P1,P2
@@ -370,35 +362,17 @@ Class Beans from Object
 	Func init
 		return self
 
-	Func getInstanceOf_1 P1
-		return jFinish(java_do("scall",["java.beans.Beans","getInstanceOf",P1]))
-
 	Func getInstanceOf P1,P2
 		return jFinish(java_do("scall",["java.beans.Beans","getInstanceOf",P1,P2]))
 
-	Func instantiate_1 P1
-		return jFinish(java_do("scall",["java.beans.Beans","instantiate",P1]))
-
-	Func instantiate P1,P2
-		return jFinish(java_do("scall",["java.beans.Beans","instantiate",P1,P2]))
-
-	Func instantiate_2 P1,P2
-		return jFinish(java_do("scall",["java.beans.Beans","instantiate",P1,P2]))
-
-	Func instantiate_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.beans.Beans","instantiate",P1,P2,P3]))
-
-	Func instantiate_4 P1,P2,P3,P4
-		return jFinish(java_do("scall",["java.beans.Beans","instantiate",P1,P2,P3,P4]))
+	Func instantiate P1
+		return jFinish(java_do("scallone",["java.beans.Beans","instantiate",P1]))
 
 	Func isDesignTime
 		return java_do("scall",["java.beans.Beans","isDesignTime"])
 
 	Func isGuiAvailable
 		return java_do("scall",["java.beans.Beans","isGuiAvailable"])
-
-	Func isInstanceOf_1 P1
-		return java_do("scall",["java.beans.Beans","isInstanceOf",P1])
 
 	Func isInstanceOf P1,P2
 		return java_do("scall",["java.beans.Beans","isInstanceOf",P1,P2])
@@ -463,10 +437,6 @@ Class PersistenceDelegate from Object
 	ok
 
 	Func init
-		return self
-
-	Func writeObject_1 P1
-		java_do("call",[nHandle,"writeObject",P1])
 		return self
 
 	Func writeObject P1,P2
@@ -564,10 +534,6 @@ Class Encoder from Object
 		java_do("call",[nHandle,"setExceptionListener",P1])
 		return self
 
-	Func setPersistenceDelegate_1 P1
-		java_do("call",[nHandle,"setPersistenceDelegate",P1])
-		return self
-
 	Func setPersistenceDelegate P1,P2
 		java_do("call",[nHandle,"setPersistenceDelegate",P1,P2])
 		return self
@@ -602,20 +568,8 @@ Class EventHandler from Object
 		jvReplace(java_do("new",["java.beans.EventHandler",P1,P2,P3,P4])[2])
 		return self
 
-	Func create_1 P1
-		return jFinish(java_do("scall",["java.beans.EventHandler","create",P1]))
-
-	Func create P1,P2,P3
-		return jFinish(java_do("scall",["java.beans.EventHandler","create",P1,P2,P3]))
-
-	Func create_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.beans.EventHandler","create",P1,P2,P3]))
-
-	Func create_4 P1,P2,P3,P4
-		return jFinish(java_do("scall",["java.beans.EventHandler","create",P1,P2,P3,P4]))
-
-	Func create_5 P1,P2,P3,P4,P5
-		return jFinish(java_do("scall",["java.beans.EventHandler","create",P1,P2,P3,P4,P5]))
+	Func create P1
+		return jFinish(java_do("scallone",["java.beans.EventHandler","create",P1]))
 
 	Func getAction
 		return jFinish(java_do("call",[nHandle,"getAction"]))
@@ -628,9 +582,6 @@ Class EventHandler from Object
 
 	Func getTarget
 		return jFinish(java_do("call",[nHandle,"getTarget"]))
-
-	Func invoke_1 P1
-		return jFinish(java_do("call",[nHandle,"invoke",P1]))
 
 	Func invoke P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"invoke",P1,P2,P3]))
@@ -1001,16 +952,7 @@ Class Introspector from Object
 		return 1
 
 	Func getBeanInfo P1
-		return jFinish(java_do("scall",["java.beans.Introspector","getBeanInfo",P1]))
-
-	Func getBeanInfo_1 P1
-		return jFinish(java_do("scall",["java.beans.Introspector","getBeanInfo",P1]))
-
-	Func getBeanInfo_2 P1,P2
-		return jFinish(java_do("scall",["java.beans.Introspector","getBeanInfo",P1,P2]))
-
-	Func getBeanInfo_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.beans.Introspector","getBeanInfo",P1,P2,P3]))
+		return jFinish(java_do("scallone",["java.beans.Introspector","getBeanInfo",P1]))
 
 	Func getBeanInfoSearchPath
 		return jFinish(java_do("scall",["java.beans.Introspector","getBeanInfoSearchPath"]))
@@ -1154,19 +1096,7 @@ Class PropertyChangeSupport from Object
 		return self
 
 	Func addPropertyChangeListener P1
-		java_do("call",[nHandle,"addPropertyChangeListener",P1])
-		return self
-
-	Func addPropertyChangeListener_1 P1
-		java_do("call",[nHandle,"addPropertyChangeListener",P1])
-		return self
-
-	Func addPropertyChangeListener_2 P1,P2
-		java_do("call",[nHandle,"addPropertyChangeListener",P1,P2])
-		return self
-
-	Func fireIndexedPropertyChange_1 P1
-		java_do("call",[nHandle,"fireIndexedPropertyChange",P1])
+		java_do("callone",[nHandle,"addPropertyChangeListener",P1])
 		return self
 
 	Func fireIndexedPropertyChange P1,P2,P3,P4
@@ -1174,39 +1104,17 @@ Class PropertyChangeSupport from Object
 		return self
 
 	Func firePropertyChange P1
-		java_do("call",[nHandle,"firePropertyChange",P1])
+		java_do("callone",[nHandle,"firePropertyChange",P1])
 		return self
 
-	Func firePropertyChange_1 P1
-		java_do("call",[nHandle,"firePropertyChange",P1])
-		return self
-
-	Func firePropertyChange_3 P1,P2,P3
-		java_do("call",[nHandle,"firePropertyChange",P1,P2,P3])
-		return self
-
-	Func getPropertyChangeListeners
-		return jFinish(java_do("call",[nHandle,"getPropertyChangeListeners"]))
-
-	Func getPropertyChangeListeners_0
-		return jFinish(java_do("call",[nHandle,"getPropertyChangeListeners"]))
-
-	Func getPropertyChangeListeners_1 P1
-		return jFinish(java_do("call",[nHandle,"getPropertyChangeListeners",P1]))
+	Func getPropertyChangeListeners P1
+		return jFinish(java_do("callone",[nHandle,"getPropertyChangeListeners",P1]))
 
 	Func hasListeners P1
 		return java_do("call",[nHandle,"hasListeners",P1])
 
 	Func removePropertyChangeListener P1
-		java_do("call",[nHandle,"removePropertyChangeListener",P1])
-		return self
-
-	Func removePropertyChangeListener_1 P1
-		java_do("call",[nHandle,"removePropertyChangeListener",P1])
-		return self
-
-	Func removePropertyChangeListener_2 P1,P2
-		java_do("call",[nHandle,"removePropertyChangeListener",P1,P2])
+		java_do("callone",[nHandle,"removePropertyChangeListener",P1])
 		return self
 
 # java.beans.PropertyEditor (interface)
@@ -1251,10 +1159,6 @@ Class PropertyEditor from JavaObject
 
 	Func isPaintable
 		return java_do("call",[nHandle,"isPaintable"])
-
-	Func paintValue_1 P1
-		java_do("call",[nHandle,"paintValue",P1])
-		return self
 
 	Func paintValue P1,P2
 		java_do("call",[nHandle,"paintValue",P1,P2])
@@ -1301,10 +1205,6 @@ Class PropertyEditorManager from Object
 
 	Func getEditorSearchPath
 		return jFinish(java_do("scall",["java.beans.PropertyEditorManager","getEditorSearchPath"]))
-
-	Func registerEditor_1 P1
-		java_do("scall",["java.beans.PropertyEditorManager","registerEditor",P1])
-		return 1
 
 	Func registerEditor P1,P2
 		java_do("scall",["java.beans.PropertyEditorManager","registerEditor",P1,P2])
@@ -1364,10 +1264,6 @@ Class PropertyEditorSupport from Object
 
 	Func isPaintable
 		return java_do("call",[nHandle,"isPaintable"])
-
-	Func paintValue_1 P1
-		java_do("call",[nHandle,"paintValue",P1])
-		return self
 
 	Func paintValue P1,P2
 		java_do("call",[nHandle,"paintValue",P1,P2])
@@ -1558,51 +1454,21 @@ Class VetoableChangeSupport from Object
 		return self
 
 	Func addVetoableChangeListener P1
-		java_do("call",[nHandle,"addVetoableChangeListener",P1])
-		return self
-
-	Func addVetoableChangeListener_1 P1
-		java_do("call",[nHandle,"addVetoableChangeListener",P1])
-		return self
-
-	Func addVetoableChangeListener_2 P1,P2
-		java_do("call",[nHandle,"addVetoableChangeListener",P1,P2])
+		java_do("callone",[nHandle,"addVetoableChangeListener",P1])
 		return self
 
 	Func fireVetoableChange P1
-		java_do("call",[nHandle,"fireVetoableChange",P1])
+		java_do("callone",[nHandle,"fireVetoableChange",P1])
 		return self
 
-	Func fireVetoableChange_1 P1
-		java_do("call",[nHandle,"fireVetoableChange",P1])
-		return self
-
-	Func fireVetoableChange_3 P1,P2,P3
-		java_do("call",[nHandle,"fireVetoableChange",P1,P2,P3])
-		return self
-
-	Func getVetoableChangeListeners
-		return jFinish(java_do("call",[nHandle,"getVetoableChangeListeners"]))
-
-	Func getVetoableChangeListeners_0
-		return jFinish(java_do("call",[nHandle,"getVetoableChangeListeners"]))
-
-	Func getVetoableChangeListeners_1 P1
-		return jFinish(java_do("call",[nHandle,"getVetoableChangeListeners",P1]))
+	Func getVetoableChangeListeners P1
+		return jFinish(java_do("callone",[nHandle,"getVetoableChangeListeners",P1]))
 
 	Func hasListeners P1
 		return java_do("call",[nHandle,"hasListeners",P1])
 
 	Func removeVetoableChangeListener P1
-		java_do("call",[nHandle,"removeVetoableChangeListener",P1])
-		return self
-
-	Func removeVetoableChangeListener_1 P1
-		java_do("call",[nHandle,"removeVetoableChangeListener",P1])
-		return self
-
-	Func removeVetoableChangeListener_2 P1,P2
-		java_do("call",[nHandle,"removeVetoableChangeListener",P1,P2])
+		java_do("callone",[nHandle,"removeVetoableChangeListener",P1])
 		return self
 
 # java.beans.Visibility (interface)
@@ -1665,9 +1531,6 @@ Class XMLDecoder from Object
 	Func close
 		java_do("call",[nHandle,"close"])
 		return self
-
-	Func createHandler_1 P1
-		return jFinish(java_do("scall",["java.beans.XMLDecoder","createHandler",P1]))
 
 	Func createHandler P1,P2,P3
 		return jFinish(java_do("scall",["java.beans.XMLDecoder","createHandler",P1,P2,P3]))

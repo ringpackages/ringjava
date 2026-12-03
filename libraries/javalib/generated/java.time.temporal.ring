@@ -117,9 +117,6 @@ Class ChronoField from Enum
 	Func init
 		return self
 
-	Func adjustInto_1 P1
-		return jFinish(java_do("call",[nHandle,"adjustInto",P1]))
-
 	Func adjustInto P1,P2
 		return jFinish(java_do("call",[nHandle,"adjustInto",P1,P2]))
 
@@ -156,17 +153,11 @@ Class ChronoField from Enum
 	Func rangeRefinedBy P1
 		return jFinish(java_do("call",[nHandle,"rangeRefinedBy",P1]))
 
-	Func resolve_1 P1
-		return jFinish(java_do("call",[nHandle,"resolve",P1]))
-
 	Func resolve P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"resolve",P1,P2,P3]))
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.time.temporal.ChronoField","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.time.temporal.ChronoField","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.time.temporal.ChronoField","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.time.temporal.ChronoField","values"]))
@@ -298,14 +289,8 @@ Class ChronoUnit from Enum
 	Func init
 		return self
 
-	Func addTo_1 P1
-		return jFinish(java_do("call",[nHandle,"addTo",P1]))
-
 	Func addTo P1,P2
 		return jFinish(java_do("call",[nHandle,"addTo",P1,P2]))
-
-	Func between_1 P1
-		return java_do("call",[nHandle,"between",P1])
 
 	Func between P1,P2
 		return java_do("call",[nHandle,"between",P1,P2])
@@ -326,10 +311,7 @@ Class ChronoUnit from Enum
 		return java_do("call",[nHandle,"isTimeBased"])
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.time.temporal.ChronoUnit","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.time.temporal.ChronoUnit","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.time.temporal.ChronoUnit","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.time.temporal.ChronoUnit","values"]))
@@ -491,22 +473,10 @@ Class Temporal from JavaObject
 		return java_do("call",[nHandle,"isSupported",P1])
 
 	Func minus P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_1 P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"minus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"minus",P1]))
 
 	Func plus P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_1 P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"plus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"plus",P1]))
 
 	Func query P1
 		return jFinish(java_do("call",[nHandle,"query",P1]))
@@ -514,20 +484,11 @@ Class Temporal from JavaObject
 	Func range P1
 		return jFinish(java_do("call",[nHandle,"range",P1]))
 
-	Func until_1 P1
-		return java_do("call",[nHandle,"until",P1])
-
 	Func until P1,P2
 		return java_do("call",[nHandle,"until",P1,P2])
 
 	Func with P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_1 P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"with",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"with",P1]))
 
 # java.time.temporal.TemporalAccessor (interface)
 Class TemporalAccessor from JavaObject
@@ -609,9 +570,6 @@ Class TemporalAdjusters from Object
 
 	Func init
 		return self
-
-	Func dayOfWeekInMonth_1 P1
-		return jFinish(java_do("scall",["java.time.temporal.TemporalAdjusters","dayOfWeekInMonth",P1]))
 
 	Func dayOfWeekInMonth P1,P2
 		return jFinish(java_do("scall",["java.time.temporal.TemporalAdjusters","dayOfWeekInMonth",P1,P2]))
@@ -709,9 +667,6 @@ Class TemporalField from JavaObject
 	Func init
 		return self
 
-	Func adjustInto_1 P1
-		return jFinish(java_do("call",[nHandle,"adjustInto",P1]))
-
 	Func adjustInto P1,P2
 		return jFinish(java_do("call",[nHandle,"adjustInto",P1,P2]))
 
@@ -742,14 +697,8 @@ Class TemporalField from JavaObject
 	Func rangeRefinedBy P1
 		return jFinish(java_do("call",[nHandle,"rangeRefinedBy",P1]))
 
-	Func resolve_1 P1
-		return jFinish(java_do("call",[nHandle,"resolve",P1]))
-
 	Func resolve P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"resolve",P1,P2,P3]))
-
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
 
 # java.time.temporal.TemporalQueries (class)
 Class TemporalQueries from Object
@@ -838,14 +787,8 @@ Class TemporalUnit from JavaObject
 	Func init
 		return self
 
-	Func addTo_1 P1
-		return jFinish(java_do("call",[nHandle,"addTo",P1]))
-
 	Func addTo P1,P2
 		return jFinish(java_do("call",[nHandle,"addTo",P1,P2]))
-
-	Func between_1 P1
-		return java_do("call",[nHandle,"between",P1])
 
 	Func between P1,P2
 		return java_do("call",[nHandle,"between",P1,P2])
@@ -864,9 +807,6 @@ Class TemporalUnit from JavaObject
 
 	Func isTimeBased
 		return java_do("call",[nHandle,"isTimeBased"])
-
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
 
 # java.time.temporal.UnsupportedTemporalTypeException (class)
 Class UnsupportedTemporalTypeException from DateTimeException
@@ -911,14 +851,8 @@ Class ValueRange from Object
 	Func init
 		return self
 
-	Func checkValidIntValue_1 P1
-		return java_do("call",[nHandle,"checkValidIntValue",P1])
-
 	Func checkValidIntValue P1,P2
 		return java_do("call",[nHandle,"checkValidIntValue",P1,P2])
-
-	Func checkValidValue_1 P1
-		return java_do("call",[nHandle,"checkValidValue",P1])
 
 	Func checkValidValue P1,P2
 		return java_do("call",[nHandle,"checkValidValue",P1,P2])
@@ -947,20 +881,8 @@ Class ValueRange from Object
 	Func isValidValue P1
 		return java_do("call",[nHandle,"isValidValue",P1])
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.time.temporal.ValueRange","of",P1]))
-
-	Func of P1,P2
-		return jFinish(java_do("scall",["java.time.temporal.ValueRange","of",P1,P2]))
-
-	Func of_2 P1,P2
-		return jFinish(java_do("scall",["java.time.temporal.ValueRange","of",P1,P2]))
-
-	Func of_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.time.temporal.ValueRange","of",P1,P2,P3]))
-
-	Func of_4 P1,P2,P3,P4
-		return jFinish(java_do("scall",["java.time.temporal.ValueRange","of",P1,P2,P3,P4]))
+	Func of P1
+		return jFinish(java_do("scallone",["java.time.temporal.ValueRange","of",P1]))
 
 # java.time.temporal.WeekFields (class)
 Class WeekFields from Object
@@ -996,13 +918,7 @@ Class WeekFields from Object
 		return java_do("call",[nHandle,"getMinimalDaysInFirstWeek"])
 
 	Func of P1
-		return jFinish(java_do("scall",["java.time.temporal.WeekFields","of",P1]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.time.temporal.WeekFields","of",P1]))
-
-	Func of_2 P1,P2
-		return jFinish(java_do("scall",["java.time.temporal.WeekFields","of",P1,P2]))
+		return jFinish(java_do("scallone",["java.time.temporal.WeekFields","of",P1]))
 
 	Func weekBasedYear
 		return jFinish(java_do("call",[nHandle,"weekBasedYear"]))

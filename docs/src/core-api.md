@@ -62,7 +62,7 @@ In every call the one item of `aArgs` can be a list of key/value pairs: `jStatic
 ## Methods of every Java object (`JavaObject`)
 
 `isNull()`, `toString()`, `javaClassName()`, `instanceOf(cClass)`, `equalsTo(oOther)`, `hashCodeOf()`, `toList()`, `callMethod(cMethod,aArgs)`, `getField(cField)`, `setField(cField,xValue)`,
-`construct(aArgs)`, `item(n)` / `setItem(n,x)` / `arrayLength()` (for a Java array; `item` counts from 1), `javaRelease()`.
+`@New(xParameters)` (the same as `construct`), `item(n)` / `setItem(n,x)` / `arrayLength()` (for a Java array; `item` counts from 1), `javaRelease()`.
 
 Generated classes add the methods and the fields of the Java class. `toList` is not generated: it is always the conversion to a Ring list
 (the `toList()` of a Java `Stream` is `oStream.callMethod("toList",[])`).

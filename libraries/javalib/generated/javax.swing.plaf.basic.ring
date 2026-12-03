@@ -638,10 +638,6 @@ Class BasicArrowButton from JButton
 	Func getDirection
 		return java_do("call",[nHandle,"getDirection"])
 
-	Func paintTriangle_1 P1
-		java_do("call",[nHandle,"paintTriangle",P1])
-		return self
-
 	Func paintTriangle P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintTriangle",P1,P2,P3,P4,P5,P6])
 		return self
@@ -835,10 +831,6 @@ Class BasicBordersSplitPaneBorder from Object
 	Func isBorderOpaque
 		return java_do("call",[nHandle,"isBorderOpaque"])
 
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
-
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
 		return self
@@ -1028,10 +1020,6 @@ Class BasicCheckBoxMenuItemUI from BasicMenuItemUI
 	ok
 
 	Func init
-		return self
-
-	Func processMouseEvent_1 P1
-		java_do("call",[nHandle,"processMouseEvent",P1])
 		return self
 
 	Func processMouseEvent P1,P2,P3,P4
@@ -1247,9 +1235,6 @@ Class BasicComboBoxRenderer from JLabel
 	Func init
 		return self
 
-	Func getListCellRendererComponent_1 P1
-		return jFinish(java_do("call",[nHandle,"getListCellRendererComponent",P1]))
-
 	Func getListCellRendererComponent P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"getListCellRendererComponent",P1,P2,P3,P4,P5]))
 
@@ -1303,16 +1288,8 @@ Class BasicComboBoxUI from ComboBoxUI
 		java_do("call",[nHandle,"configureArrowButton"])
 		return self
 
-	Func paintCurrentValue_1 P1
-		java_do("call",[nHandle,"paintCurrentValue",P1])
-		return self
-
 	Func paintCurrentValue P1,P2,P3
 		java_do("call",[nHandle,"paintCurrentValue",P1,P2,P3])
-		return self
-
-	Func paintCurrentValueBackground_1 P1
-		java_do("call",[nHandle,"paintCurrentValueBackground",P1])
 		return self
 
 	Func paintCurrentValueBackground P1,P2,P3
@@ -1347,10 +1324,6 @@ Class BasicComboBoxUIComboBoxLayoutManager from Object
 
 	Func init P1
 		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicComboBoxUI$ComboBoxLayoutManager",P1])[2])
-		return self
-
-	Func addLayoutComponent_1 P1
-		java_do("call",[nHandle,"addLayoutComponent",P1])
 		return self
 
 	Func addLayoutComponent P1,P2
@@ -1653,10 +1626,6 @@ Class BasicDesktopIconUIMouseInputHandler from MouseInputAdapter
 		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicDesktopIconUI$MouseInputHandler",P1])[2])
 		return self
 
-	Func moveAndRepaint_1 P1
-		java_do("call",[nHandle,"moveAndRepaint",P1])
-		return self
-
 	Func moveAndRepaint P1,P2,P3,P4,P5
 		java_do("call",[nHandle,"moveAndRepaint",P1,P2,P3,P4,P5])
 		return self
@@ -1747,9 +1716,6 @@ Class BasicDirectoryModel from AbstractListModel
 		java_do("call",[nHandle,"removePropertyChangeListener",P1])
 		return self
 
-	Func renameFile_1 P1
-		return java_do("call",[nHandle,"renameFile",P1])
-
 	Func renameFile P1,P2
 		return java_do("call",[nHandle,"renameFile",P1,P2])
 
@@ -1779,13 +1745,7 @@ Class BasicTextUI from TextUI
 		return self
 
 	Func create P1
-		return jFinish(java_do("call",[nHandle,"create",P1]))
-
-	Func create_1 P1
-		return jFinish(java_do("call",[nHandle,"create",P1]))
-
-	Func create_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"create",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"create",P1]))
 
 # javax.swing.plaf.basic.BasicEditorPaneUI (class)
 Class BasicEditorPaneUI from BasicTextUI
@@ -1958,72 +1918,33 @@ Class BasicGraphicsUtils from Object
 	Func init
 		return self
 
-	Func drawBezel_1 P1
-		java_do("scall",["javax.swing.plaf.basic.BasicGraphicsUtils","drawBezel",P1])
-		return 1
-
 	Func drawBezel P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11
 		java_do("scall",["javax.swing.plaf.basic.BasicGraphicsUtils","drawBezel",P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11])
-		return 1
-
-	Func drawDashedRect_1 P1
-		java_do("scall",["javax.swing.plaf.basic.BasicGraphicsUtils","drawDashedRect",P1])
 		return 1
 
 	Func drawDashedRect P1,P2,P3,P4,P5
 		java_do("scall",["javax.swing.plaf.basic.BasicGraphicsUtils","drawDashedRect",P1,P2,P3,P4,P5])
 		return 1
 
-	Func drawEtchedRect_1 P1
-		java_do("scall",["javax.swing.plaf.basic.BasicGraphicsUtils","drawEtchedRect",P1])
-		return 1
-
 	Func drawEtchedRect P1,P2,P3,P4,P5,P6,P7,P8,P9
 		java_do("scall",["javax.swing.plaf.basic.BasicGraphicsUtils","drawEtchedRect",P1,P2,P3,P4,P5,P6,P7,P8,P9])
-		return 1
-
-	Func drawGroove_1 P1
-		java_do("scall",["javax.swing.plaf.basic.BasicGraphicsUtils","drawGroove",P1])
 		return 1
 
 	Func drawGroove P1,P2,P3,P4,P5,P6,P7
 		java_do("scall",["javax.swing.plaf.basic.BasicGraphicsUtils","drawGroove",P1,P2,P3,P4,P5,P6,P7])
 		return 1
 
-	Func drawLoweredBezel_1 P1
-		java_do("scall",["javax.swing.plaf.basic.BasicGraphicsUtils","drawLoweredBezel",P1])
-		return 1
-
 	Func drawLoweredBezel P1,P2,P3,P4,P5,P6,P7,P8,P9
 		java_do("scall",["javax.swing.plaf.basic.BasicGraphicsUtils","drawLoweredBezel",P1,P2,P3,P4,P5,P6,P7,P8,P9])
-		return 1
-
-	Func drawString_1 P1
-		java_do("scall",["javax.swing.plaf.basic.BasicGraphicsUtils","drawString",P1])
 		return 1
 
 	Func drawString P1,P2,P3,P4,P5
 		java_do("scall",["javax.swing.plaf.basic.BasicGraphicsUtils","drawString",P1,P2,P3,P4,P5])
 		return 1
 
-	Func drawStringUnderlineCharAt_1 P1
-		java_do("scall",["javax.swing.plaf.basic.BasicGraphicsUtils","drawStringUnderlineCharAt",P1])
+	Func drawStringUnderlineCharAt P1
+		java_do("scallone",["javax.swing.plaf.basic.BasicGraphicsUtils","drawStringUnderlineCharAt",P1])
 		return 1
-
-	Func drawStringUnderlineCharAt P1,P2,P3,P4,P5
-		java_do("scall",["javax.swing.plaf.basic.BasicGraphicsUtils","drawStringUnderlineCharAt",P1,P2,P3,P4,P5])
-		return 1
-
-	Func drawStringUnderlineCharAt_5 P1,P2,P3,P4,P5
-		java_do("scall",["javax.swing.plaf.basic.BasicGraphicsUtils","drawStringUnderlineCharAt",P1,P2,P3,P4,P5])
-		return 1
-
-	Func drawStringUnderlineCharAt_6 P1,P2,P3,P4,P5,P6
-		java_do("scall",["javax.swing.plaf.basic.BasicGraphicsUtils","drawStringUnderlineCharAt",P1,P2,P3,P4,P5,P6])
-		return 1
-
-	Func getClippedString_1 P1
-		return jFinish(java_do("scall",["javax.swing.plaf.basic.BasicGraphicsUtils","getClippedString",P1]))
 
 	Func getClippedString P1,P2,P3,P4
 		return jFinish(java_do("scall",["javax.swing.plaf.basic.BasicGraphicsUtils","getClippedString",P1,P2,P3,P4]))
@@ -2034,14 +1955,8 @@ Class BasicGraphicsUtils from Object
 	Func getGrooveInsets
 		return jFinish(java_do("scall",["javax.swing.plaf.basic.BasicGraphicsUtils","getGrooveInsets"]))
 
-	Func getPreferredButtonSize_1 P1
-		return jFinish(java_do("scall",["javax.swing.plaf.basic.BasicGraphicsUtils","getPreferredButtonSize",P1]))
-
 	Func getPreferredButtonSize P1,P2
 		return jFinish(java_do("scall",["javax.swing.plaf.basic.BasicGraphicsUtils","getPreferredButtonSize",P1,P2]))
-
-	Func getStringWidth_1 P1
-		return java_do("scall",["javax.swing.plaf.basic.BasicGraphicsUtils","getStringWidth",P1])
 
 	Func getStringWidth P1,P2,P3
 		return java_do("scall",["javax.swing.plaf.basic.BasicGraphicsUtils","getStringWidth",P1,P2,P3])
@@ -2069,24 +1984,14 @@ Class BasicHTML from Object
 	Func init
 		return self
 
-	Func createHTMLView_1 P1
-		return jFinish(java_do("scall",["javax.swing.plaf.basic.BasicHTML","createHTMLView",P1]))
-
 	Func createHTMLView P1,P2
 		return jFinish(java_do("scall",["javax.swing.plaf.basic.BasicHTML","createHTMLView",P1,P2]))
-
-	Func getHTMLBaseline_1 P1
-		return java_do("scall",["javax.swing.plaf.basic.BasicHTML","getHTMLBaseline",P1])
 
 	Func getHTMLBaseline P1,P2,P3
 		return java_do("scall",["javax.swing.plaf.basic.BasicHTML","getHTMLBaseline",P1,P2,P3])
 
 	Func isHTMLString P1
 		return java_do("scall",["javax.swing.plaf.basic.BasicHTML","isHTMLString",P1])
-
-	Func updateRenderer_1 P1
-		java_do("scall",["javax.swing.plaf.basic.BasicHTML","updateRenderer",P1])
-		return 1
 
 	Func updateRenderer P1,P2
 		java_do("scall",["javax.swing.plaf.basic.BasicHTML","updateRenderer",P1,P2])
@@ -2345,10 +2250,6 @@ Class BasicInternalFrameTitlePaneTitlePaneLayout from Object
 		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicInternalFrameTitlePane$TitlePaneLayout",P1])[2])
 		return self
 
-	Func addLayoutComponent_1 P1
-		java_do("call",[nHandle,"addLayoutComponent",P1])
-		return self
-
 	Func addLayoutComponent P1,P2
 		java_do("call",[nHandle,"addLayoutComponent",P1,P2])
 		return self
@@ -2466,10 +2367,6 @@ Class BasicInternalFrameUIInternalFrameLayout from Object
 
 	Func init P1
 		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicInternalFrameUI$InternalFrameLayout",P1])[2])
-		return self
-
-	Func addLayoutComponent_1 P1
-		java_do("call",[nHandle,"addLayoutComponent",P1])
 		return self
 
 	Func addLayoutComponent P1,P2
@@ -2899,10 +2796,6 @@ Class BasicOptionPaneUIButtonAreaLayout from Object
 		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicOptionPaneUI$ButtonAreaLayout",P1,P2])[2])
 		return self
 
-	Func addLayoutComponent_1 P1
-		java_do("call",[nHandle,"addLayoutComponent",P1])
-		return self
-
 	Func addLayoutComponent P1,P2
 		java_do("call",[nHandle,"addLayoutComponent",P1,P2])
 		return self
@@ -3171,10 +3064,6 @@ Class BasicRadioButtonMenuItemUI from BasicMenuItemUI
 	Func init
 		return self
 
-	Func processMouseEvent_1 P1
-		java_do("call",[nHandle,"processMouseEvent",P1])
-		return self
-
 	Func processMouseEvent P1,P2,P3,P4
 		java_do("call",[nHandle,"processMouseEvent",P1,P2,P3,P4])
 		return self
@@ -3242,10 +3131,6 @@ Class BasicScrollBarUI from ScrollBarUI
 	ok
 
 	Func init
-		return self
-
-	Func addLayoutComponent_1 P1
-		java_do("call",[nHandle,"addLayoutComponent",P1])
 		return self
 
 	Func addLayoutComponent P1,P2
@@ -3630,10 +3515,6 @@ Class BasicSliderUI from SliderUI
 		java_do("call",[nHandle,"scrollByUnit",P1])
 		return self
 
-	Func setThumbLocation_1 P1
-		java_do("call",[nHandle,"setThumbLocation",P1])
-		return self
-
 	Func setThumbLocation P1,P2
 		java_do("call",[nHandle,"setThumbLocation",P1,P2])
 		return self
@@ -3990,10 +3871,6 @@ Class BasicSplitPaneUIBasicHorizontalLayoutManager from Object
 	Func init
 		return self
 
-	Func addLayoutComponent_1 P1
-		java_do("call",[nHandle,"addLayoutComponent",P1])
-		return self
-
 	Func addLayoutComponent P1,P2
 		java_do("call",[nHandle,"addLayoutComponent",P1,P2])
 		return self
@@ -4346,10 +4223,6 @@ Class BasicTabbedPaneUITabbedPaneLayout from Object
 
 	Func init P1
 		jvReplace(java_do("new",["javax.swing.plaf.basic.BasicTabbedPaneUI$TabbedPaneLayout",P1])[2])
-		return self
-
-	Func addLayoutComponent_1 P1
-		java_do("call",[nHandle,"addLayoutComponent",P1])
 		return self
 
 	Func addLayoutComponent P1,P2
@@ -4821,9 +4694,6 @@ Class BasicToolBarUI from ToolBarUI
 	Func init
 		return self
 
-	Func canDock_1 P1
-		return java_do("call",[nHandle,"canDock",P1])
-
 	Func canDock P1,P2
 		return java_do("call",[nHandle,"canDock",P1,P2])
 
@@ -4843,20 +4713,12 @@ Class BasicToolBarUI from ToolBarUI
 		java_do("call",[nHandle,"setDockingColor",P1])
 		return self
 
-	Func setFloating_1 P1
-		java_do("call",[nHandle,"setFloating",P1])
-		return self
-
 	Func setFloating P1,P2
 		java_do("call",[nHandle,"setFloating",P1,P2])
 		return self
 
 	Func setFloatingColor P1
 		java_do("call",[nHandle,"setFloatingColor",P1])
-		return self
-
-	Func setFloatingLocation_1 P1
-		java_do("call",[nHandle,"setFloatingLocation",P1])
 		return self
 
 	Func setFloatingLocation P1,P2
@@ -5031,12 +4893,6 @@ Class BasicTreeUI from TreeUI
 
 	Func getPreferredMinSize
 		return jFinish(java_do("call",[nHandle,"getPreferredMinSize"]))
-
-	Func getPreferredSize_1 P1
-		return jFinish(java_do("call",[nHandle,"getPreferredSize",P1]))
-
-	Func getPreferredSize_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getPreferredSize",P1,P2]))
 
 	Func getRightChildIndent
 		return java_do("call",[nHandle,"getRightChildIndent"])

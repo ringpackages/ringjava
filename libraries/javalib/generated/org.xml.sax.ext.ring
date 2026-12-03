@@ -55,13 +55,7 @@ Class Attributes2 from JavaObject
 		return self
 
 	Func getIndex P1
-		return java_do("call",[nHandle,"getIndex",P1])
-
-	Func getIndex_1 P1
-		return java_do("call",[nHandle,"getIndex",P1])
-
-	Func getIndex_2 P1,P2
-		return java_do("call",[nHandle,"getIndex",P1,P2])
+		return java_do("callone",[nHandle,"getIndex",P1])
 
 	Func getLength
 		return java_do("call",[nHandle,"getLength"])
@@ -73,43 +67,19 @@ Class Attributes2 from JavaObject
 		return jFinish(java_do("call",[nHandle,"getQName",P1]))
 
 	Func getType P1
-		return jFinish(java_do("call",[nHandle,"getType",P1]))
-
-	Func getType_1 P1
-		return jFinish(java_do("call",[nHandle,"getType",P1]))
-
-	Func getType_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getType",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"getType",P1]))
 
 	Func getURI P1
 		return jFinish(java_do("call",[nHandle,"getURI",P1]))
 
 	Func getValue P1
-		return jFinish(java_do("call",[nHandle,"getValue",P1]))
-
-	Func getValue_1 P1
-		return jFinish(java_do("call",[nHandle,"getValue",P1]))
-
-	Func getValue_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getValue",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"getValue",P1]))
 
 	Func isDeclared P1
-		return java_do("call",[nHandle,"isDeclared",P1])
-
-	Func isDeclared_1 P1
-		return java_do("call",[nHandle,"isDeclared",P1])
-
-	Func isDeclared_2 P1,P2
-		return java_do("call",[nHandle,"isDeclared",P1,P2])
+		return java_do("callone",[nHandle,"isDeclared",P1])
 
 	Func isSpecified P1
-		return java_do("call",[nHandle,"isSpecified",P1])
-
-	Func isSpecified_1 P1
-		return java_do("call",[nHandle,"isSpecified",P1])
-
-	Func isSpecified_2 P1,P2
-		return java_do("call",[nHandle,"isSpecified",P1,P2])
+		return java_do("callone",[nHandle,"isSpecified",P1])
 
 # org.xml.sax.ext.Attributes2Impl (class)
 Class Attributes2Impl from AttributesImpl
@@ -134,33 +104,13 @@ Class Attributes2Impl from AttributesImpl
 		return self
 
 	Func isDeclared P1
-		return java_do("call",[nHandle,"isDeclared",P1])
-
-	Func isDeclared_1 P1
-		return java_do("call",[nHandle,"isDeclared",P1])
-
-	Func isDeclared_2 P1,P2
-		return java_do("call",[nHandle,"isDeclared",P1,P2])
+		return java_do("callone",[nHandle,"isDeclared",P1])
 
 	Func isSpecified P1
-		return java_do("call",[nHandle,"isSpecified",P1])
-
-	Func isSpecified_1 P1
-		return java_do("call",[nHandle,"isSpecified",P1])
-
-	Func isSpecified_2 P1,P2
-		return java_do("call",[nHandle,"isSpecified",P1,P2])
-
-	Func setDeclared_1 P1
-		java_do("call",[nHandle,"setDeclared",P1])
-		return self
+		return java_do("callone",[nHandle,"isSpecified",P1])
 
 	Func setDeclared P1,P2
 		java_do("call",[nHandle,"setDeclared",P1,P2])
-		return self
-
-	Func setSpecified_1 P1
-		java_do("call",[nHandle,"setSpecified",P1])
 		return self
 
 	Func setSpecified P1,P2
@@ -188,32 +138,16 @@ Class DeclHandler from JavaObject
 	Func init
 		return self
 
-	Func attributeDecl_1 P1
-		java_do("call",[nHandle,"attributeDecl",P1])
-		return self
-
 	Func attributeDecl P1,P2,P3,P4,P5
 		java_do("call",[nHandle,"attributeDecl",P1,P2,P3,P4,P5])
-		return self
-
-	Func elementDecl_1 P1
-		java_do("call",[nHandle,"elementDecl",P1])
 		return self
 
 	Func elementDecl P1,P2
 		java_do("call",[nHandle,"elementDecl",P1,P2])
 		return self
 
-	Func externalEntityDecl_1 P1
-		java_do("call",[nHandle,"externalEntityDecl",P1])
-		return self
-
 	Func externalEntityDecl P1,P2,P3
 		java_do("call",[nHandle,"externalEntityDecl",P1,P2,P3])
-		return self
-
-	Func internalEntityDecl_1 P1
-		java_do("call",[nHandle,"internalEntityDecl",P1])
 		return self
 
 	Func internalEntityDecl P1,P2
@@ -241,24 +175,12 @@ Class DefaultHandler2 from DefaultHandler
 	Func init
 		return self
 
-	Func attributeDecl_1 P1
-		java_do("call",[nHandle,"attributeDecl",P1])
-		return self
-
 	Func attributeDecl P1,P2,P3,P4,P5
 		java_do("call",[nHandle,"attributeDecl",P1,P2,P3,P4,P5])
 		return self
 
-	Func comment_1 P1
-		java_do("call",[nHandle,"comment",P1])
-		return self
-
 	Func comment P1,P2,P3
 		java_do("call",[nHandle,"comment",P1,P2,P3])
-		return self
-
-	Func elementDecl_1 P1
-		java_do("call",[nHandle,"elementDecl",P1])
 		return self
 
 	Func elementDecl P1,P2
@@ -277,40 +199,22 @@ Class DefaultHandler2 from DefaultHandler
 		java_do("call",[nHandle,"endEntity",P1])
 		return self
 
-	Func externalEntityDecl_1 P1
-		java_do("call",[nHandle,"externalEntityDecl",P1])
-		return self
-
 	Func externalEntityDecl P1,P2,P3
 		java_do("call",[nHandle,"externalEntityDecl",P1,P2,P3])
 		return self
 
-	Func getExternalSubset_1 P1
-		return jFinish(java_do("call",[nHandle,"getExternalSubset",P1]))
-
 	Func getExternalSubset P1,P2
 		return jFinish(java_do("call",[nHandle,"getExternalSubset",P1,P2]))
-
-	Func internalEntityDecl_1 P1
-		java_do("call",[nHandle,"internalEntityDecl",P1])
-		return self
 
 	Func internalEntityDecl P1,P2
 		java_do("call",[nHandle,"internalEntityDecl",P1,P2])
 		return self
 
-	Func resolveEntity_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"resolveEntity",P1,P2]))
-
-	Func resolveEntity_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"resolveEntity",P1,P2,P3,P4]))
+	Func resolveEntity P1
+		return jFinish(java_do("callone",[nHandle,"resolveEntity",P1]))
 
 	Func startCDATA
 		java_do("call",[nHandle,"startCDATA"])
-		return self
-
-	Func startDTD_1 P1
-		java_do("call",[nHandle,"startDTD",P1])
 		return self
 
 	Func startDTD P1,P2,P3
@@ -342,23 +246,11 @@ Class EntityResolver2 from JavaObject
 	Func init
 		return self
 
-	Func getExternalSubset_1 P1
-		return jFinish(java_do("call",[nHandle,"getExternalSubset",P1]))
-
 	Func getExternalSubset P1,P2
 		return jFinish(java_do("call",[nHandle,"getExternalSubset",P1,P2]))
 
-	Func resolveEntity_1 P1
-		return jFinish(java_do("call",[nHandle,"resolveEntity",P1]))
-
-	Func resolveEntity P1,P2
-		return jFinish(java_do("call",[nHandle,"resolveEntity",P1,P2]))
-
-	Func resolveEntity_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"resolveEntity",P1,P2]))
-
-	Func resolveEntity_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"resolveEntity",P1,P2,P3,P4]))
+	Func resolveEntity P1
+		return jFinish(java_do("callone",[nHandle,"resolveEntity",P1]))
 
 # org.xml.sax.ext.LexicalHandler (interface)
 Class LexicalHandler from JavaObject
@@ -381,10 +273,6 @@ Class LexicalHandler from JavaObject
 	Func init
 		return self
 
-	Func comment_1 P1
-		java_do("call",[nHandle,"comment",P1])
-		return self
-
 	Func comment P1,P2,P3
 		java_do("call",[nHandle,"comment",P1,P2,P3])
 		return self
@@ -403,10 +291,6 @@ Class LexicalHandler from JavaObject
 
 	Func startCDATA
 		java_do("call",[nHandle,"startCDATA"])
-		return self
-
-	Func startDTD_1 P1
-		java_do("call",[nHandle,"startDTD",P1])
 		return self
 
 	Func startDTD P1,P2,P3

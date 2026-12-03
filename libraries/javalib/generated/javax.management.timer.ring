@@ -39,23 +39,8 @@ Class TimerTimer from NotificationBroadcasterSupport
 	Func init
 		return self
 
-	Func addNotification_1 P1
-		return jFinish(java_do("call",[nHandle,"addNotification",P1]))
-
-	Func addNotification P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"addNotification",P1,P2,P3,P4]))
-
-	Func addNotification_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"addNotification",P1,P2,P3,P4]))
-
-	Func addNotification_5 P1,P2,P3,P4,P5
-		return jFinish(java_do("call",[nHandle,"addNotification",P1,P2,P3,P4,P5]))
-
-	Func addNotification_6 P1,P2,P3,P4,P5,P6
-		return jFinish(java_do("call",[nHandle,"addNotification",P1,P2,P3,P4,P5,P6]))
-
-	Func addNotification_7 P1,P2,P3,P4,P5,P6,P7
-		return jFinish(java_do("call",[nHandle,"addNotification",P1,P2,P3,P4,P5,P6,P7]))
+	Func addNotification P1
+		return jFinish(java_do("callone",[nHandle,"addNotification",P1]))
 
 	Func getAllNotificationIDs
 		return jFinish(java_do("call",[nHandle,"getAllNotificationIDs"]))
@@ -107,9 +92,6 @@ Class TimerTimer from NotificationBroadcasterSupport
 	Func preDeregister
 		java_do("call",[nHandle,"preDeregister"])
 		return self
-
-	Func preRegister_1 P1
-		return jFinish(java_do("call",[nHandle,"preRegister",P1]))
 
 	Func preRegister P1,P2
 		return jFinish(java_do("call",[nHandle,"preRegister",P1,P2]))
@@ -174,23 +156,8 @@ Class TimerMBean from JavaObject
 	Func init
 		return self
 
-	Func addNotification_1 P1
-		return jFinish(java_do("call",[nHandle,"addNotification",P1]))
-
-	Func addNotification P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"addNotification",P1,P2,P3,P4]))
-
-	Func addNotification_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"addNotification",P1,P2,P3,P4]))
-
-	Func addNotification_5 P1,P2,P3,P4,P5
-		return jFinish(java_do("call",[nHandle,"addNotification",P1,P2,P3,P4,P5]))
-
-	Func addNotification_6 P1,P2,P3,P4,P5,P6
-		return jFinish(java_do("call",[nHandle,"addNotification",P1,P2,P3,P4,P5,P6]))
-
-	Func addNotification_7 P1,P2,P3,P4,P5,P6,P7
-		return jFinish(java_do("call",[nHandle,"addNotification",P1,P2,P3,P4,P5,P6,P7]))
+	Func addNotification P1
+		return jFinish(java_do("callone",[nHandle,"addNotification",P1]))
 
 	Func getAllNotificationIDs
 		return jFinish(java_do("call",[nHandle,"getAllNotificationIDs"]))

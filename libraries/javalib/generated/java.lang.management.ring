@@ -319,31 +319,16 @@ Class ManagementFactory from Object
 		return jFinish(java_do("scall",["java.lang.management.ManagementFactory","getPlatformMBeanServer"]))
 
 	Func getPlatformMXBean P1
-		return jFinish(java_do("scall",["java.lang.management.ManagementFactory","getPlatformMXBean",P1]))
-
-	Func getPlatformMXBean_1 P1
-		return jFinish(java_do("scall",["java.lang.management.ManagementFactory","getPlatformMXBean",P1]))
-
-	Func getPlatformMXBean_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.management.ManagementFactory","getPlatformMXBean",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.management.ManagementFactory","getPlatformMXBean",P1]))
 
 	Func getPlatformMXBeans P1
-		return jFinish(java_do("scall",["java.lang.management.ManagementFactory","getPlatformMXBeans",P1]))
-
-	Func getPlatformMXBeans_1 P1
-		return jFinish(java_do("scall",["java.lang.management.ManagementFactory","getPlatformMXBeans",P1]))
-
-	Func getPlatformMXBeans_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.management.ManagementFactory","getPlatformMXBeans",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.management.ManagementFactory","getPlatformMXBeans",P1]))
 
 	Func getRuntimeMXBean
 		return jFinish(java_do("scall",["java.lang.management.ManagementFactory","getRuntimeMXBean"]))
 
 	Func getThreadMXBean
 		return jFinish(java_do("scall",["java.lang.management.ManagementFactory","getThreadMXBean"]))
-
-	Func newPlatformMXBeanProxy_1 P1
-		return jFinish(java_do("scall",["java.lang.management.ManagementFactory","newPlatformMXBeanProxy",P1]))
 
 	Func newPlatformMXBeanProxy P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.management.ManagementFactory","newPlatformMXBeanProxy",P1,P2,P3]))
@@ -621,10 +606,7 @@ Class MemoryType from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.management.MemoryType","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.management.MemoryType","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.management.MemoryType","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.management.MemoryType","values"]))
@@ -771,10 +753,6 @@ Class PlatformLoggingMXBean from JavaObject
 
 	Func getParentLoggerName P1
 		return jFinish(java_do("call",[nHandle,"getParentLoggerName",P1]))
-
-	Func setLoggerLevel_1 P1
-		java_do("call",[nHandle,"setLoggerLevel",P1])
-		return self
 
 	Func setLoggerLevel P1,P2
 		java_do("call",[nHandle,"setLoggerLevel",P1,P2])
@@ -978,17 +956,8 @@ Class ThreadMXBean from JavaObject
 	Func init
 		return self
 
-	Func dumpAllThreads_1 P1
-		return jFinish(java_do("call",[nHandle,"dumpAllThreads",P1]))
-
-	Func dumpAllThreads P1,P2
-		return jFinish(java_do("call",[nHandle,"dumpAllThreads",P1,P2]))
-
-	Func dumpAllThreads_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"dumpAllThreads",P1,P2]))
-
-	Func dumpAllThreads_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"dumpAllThreads",P1,P2,P3]))
+	Func dumpAllThreads P1
+		return jFinish(java_do("callone",[nHandle,"dumpAllThreads",P1]))
 
 	Func findDeadlockedThreads
 		return jFinish(java_do("call",[nHandle,"findDeadlockedThreads"]))
@@ -1021,19 +990,7 @@ Class ThreadMXBean from JavaObject
 		return java_do("call",[nHandle,"getThreadCpuTime",P1])
 
 	Func getThreadInfo P1
-		return jFinish(java_do("call",[nHandle,"getThreadInfo",P1]))
-
-	Func getThreadInfo_1 P1
-		return jFinish(java_do("call",[nHandle,"getThreadInfo",P1]))
-
-	Func getThreadInfo_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getThreadInfo",P1,P2]))
-
-	Func getThreadInfo_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"getThreadInfo",P1,P2,P3]))
-
-	Func getThreadInfo_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"getThreadInfo",P1,P2,P3,P4]))
+		return jFinish(java_do("callone",[nHandle,"getThreadInfo",P1]))
 
 	Func getThreadUserTime P1
 		return java_do("call",[nHandle,"getThreadUserTime",P1])

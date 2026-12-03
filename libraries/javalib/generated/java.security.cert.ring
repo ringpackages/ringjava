@@ -292,10 +292,7 @@ Class CRLReason from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.security.cert.CRLReason","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.security.cert.CRLReason","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.security.cert.CRLReason","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.security.cert.CRLReason","values"]))
@@ -384,14 +381,8 @@ Class CertPath from Object
 	Func getCertificates
 		return jFinish(java_do("call",[nHandle,"getCertificates"]))
 
-	Func getEncoded
-		return jFinish(java_do("call",[nHandle,"getEncoded"]))
-
-	Func getEncoded_0
-		return jFinish(java_do("call",[nHandle,"getEncoded"]))
-
-	Func getEncoded_1 P1
-		return jFinish(java_do("call",[nHandle,"getEncoded",P1]))
+	Func getEncoded P1
+		return jFinish(java_do("callone",[nHandle,"getEncoded",P1]))
 
 	Func getEncodings
 		return jFinish(java_do("call",[nHandle,"getEncodings"]))
@@ -430,13 +421,7 @@ Class CertPathBuilder from Object
 		return jFinish(java_do("scall",["java.security.cert.CertPathBuilder","getDefaultType"]))
 
 	Func getInstance P1
-		return jFinish(java_do("scall",["java.security.cert.CertPathBuilder","getInstance",P1]))
-
-	Func getInstance_1 P1
-		return jFinish(java_do("scall",["java.security.cert.CertPathBuilder","getInstance",P1]))
-
-	Func getInstance_2 P1,P2
-		return jFinish(java_do("scall",["java.security.cert.CertPathBuilder","getInstance",P1,P2]))
+		return jFinish(java_do("scallone",["java.security.cert.CertPathBuilder","getInstance",P1]))
 
 	Func getProvider
 		return jFinish(java_do("call",[nHandle,"getProvider"]))
@@ -604,22 +589,13 @@ Class CertPathValidator from Object
 		return jFinish(java_do("scall",["java.security.cert.CertPathValidator","getDefaultType"]))
 
 	Func getInstance P1
-		return jFinish(java_do("scall",["java.security.cert.CertPathValidator","getInstance",P1]))
-
-	Func getInstance_1 P1
-		return jFinish(java_do("scall",["java.security.cert.CertPathValidator","getInstance",P1]))
-
-	Func getInstance_2 P1,P2
-		return jFinish(java_do("scall",["java.security.cert.CertPathValidator","getInstance",P1,P2]))
+		return jFinish(java_do("scallone",["java.security.cert.CertPathValidator","getInstance",P1]))
 
 	Func getProvider
 		return jFinish(java_do("call",[nHandle,"getProvider"]))
 
 	Func getRevocationChecker
 		return jFinish(java_do("call",[nHandle,"getRevocationChecker"]))
-
-	Func validate_1 P1
-		return jFinish(java_do("call",[nHandle,"validate",P1]))
 
 	Func validate P1,P2
 		return jFinish(java_do("call",[nHandle,"validate",P1,P2]))
@@ -684,10 +660,7 @@ Class CertPathValidatorExceptionBasicReason from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.security.cert.CertPathValidatorException$BasicReason","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.security.cert.CertPathValidatorException$BasicReason","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.security.cert.CertPathValidatorException$BasicReason","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.security.cert.CertPathValidatorException$BasicReason","values"]))
@@ -782,9 +755,6 @@ Class CertPathValidatorSpi from Object
 	Func engineGetRevocationChecker
 		return jFinish(java_do("call",[nHandle,"engineGetRevocationChecker"]))
 
-	Func engineValidate_1 P1
-		return jFinish(java_do("call",[nHandle,"engineValidate",P1]))
-
 	Func engineValidate P1,P2
 		return jFinish(java_do("call",[nHandle,"engineValidate",P1,P2]))
 
@@ -848,17 +818,8 @@ Class CertStore from Object
 	Func getDefaultType
 		return jFinish(java_do("scall",["java.security.cert.CertStore","getDefaultType"]))
 
-	Func getInstance_1 P1
-		return jFinish(java_do("scall",["java.security.cert.CertStore","getInstance",P1]))
-
-	Func getInstance P1,P2
-		return jFinish(java_do("scall",["java.security.cert.CertStore","getInstance",P1,P2]))
-
-	Func getInstance_2 P1,P2
-		return jFinish(java_do("scall",["java.security.cert.CertStore","getInstance",P1,P2]))
-
-	Func getInstance_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.security.cert.CertStore","getInstance",P1,P2,P3]))
+	Func getInstance P1
+		return jFinish(java_do("scallone",["java.security.cert.CertStore","getInstance",P1]))
 
 	Func getProvider
 		return jFinish(java_do("call",[nHandle,"getProvider"]))
@@ -970,15 +931,7 @@ Class CertCertificate from Object
 		return jFinish(java_do("call",[nHandle,"getType"]))
 
 	Func verify P1
-		java_do("call",[nHandle,"verify",P1])
-		return self
-
-	Func verify_1 P1
-		java_do("call",[nHandle,"verify",P1])
-		return self
-
-	Func verify_2 P1,P2
-		java_do("call",[nHandle,"verify",P1,P2])
+		java_do("callone",[nHandle,"verify",P1])
 		return self
 
 # java.security.cert.CertificateException (class)
@@ -1075,13 +1028,7 @@ Class CertificateFactory from Object
 		return jFinish(java_do("call",[nHandle,"generateCertificates",P1]))
 
 	Func generateCertPath P1
-		return jFinish(java_do("call",[nHandle,"generateCertPath",P1]))
-
-	Func generateCertPath_1 P1
-		return jFinish(java_do("call",[nHandle,"generateCertPath",P1]))
-
-	Func generateCertPath_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"generateCertPath",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"generateCertPath",P1]))
 
 	Func generateCRL P1
 		return jFinish(java_do("call",[nHandle,"generateCRL",P1]))
@@ -1093,13 +1040,7 @@ Class CertificateFactory from Object
 		return jFinish(java_do("call",[nHandle,"getCertPathEncodings"]))
 
 	Func getInstance P1
-		return jFinish(java_do("scall",["java.security.cert.CertificateFactory","getInstance",P1]))
-
-	Func getInstance_1 P1
-		return jFinish(java_do("scall",["java.security.cert.CertificateFactory","getInstance",P1]))
-
-	Func getInstance_2 P1,P2
-		return jFinish(java_do("scall",["java.security.cert.CertificateFactory","getInstance",P1,P2]))
+		return jFinish(java_do("scallone",["java.security.cert.CertificateFactory","getInstance",P1]))
 
 	Func getProvider
 		return jFinish(java_do("call",[nHandle,"getProvider"]))
@@ -1135,13 +1076,7 @@ Class CertificateFactorySpi from Object
 		return jFinish(java_do("call",[nHandle,"engineGenerateCertificates",P1]))
 
 	Func engineGenerateCertPath P1
-		return jFinish(java_do("call",[nHandle,"engineGenerateCertPath",P1]))
-
-	Func engineGenerateCertPath_1 P1
-		return jFinish(java_do("call",[nHandle,"engineGenerateCertPath",P1]))
-
-	Func engineGenerateCertPath_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"engineGenerateCertPath",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"engineGenerateCertPath",P1]))
 
 	Func engineGenerateCRL P1
 		return jFinish(java_do("call",[nHandle,"engineGenerateCRL",P1]))
@@ -1553,15 +1488,7 @@ Class PKIXCertPathChecker from Object
 		return self
 
 	Func check P1
-		java_do("call",[nHandle,"check",P1])
-		return self
-
-	Func check_1 P1
-		java_do("call",[nHandle,"check",P1])
-		return self
-
-	Func check_2 P1,P2
-		java_do("call",[nHandle,"check",P1,P2])
+		java_do("callone",[nHandle,"check",P1])
 		return self
 
 	Func clone
@@ -1607,10 +1534,7 @@ Class PKIXReason from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.security.cert.PKIXReason","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.security.cert.PKIXReason","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.security.cert.PKIXReason","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.security.cert.PKIXReason","values"]))
@@ -1724,10 +1648,7 @@ Class PKIXRevocationCheckerOption from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.security.cert.PKIXRevocationChecker$Option","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.security.cert.PKIXRevocationChecker$Option","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.security.cert.PKIXRevocationChecker$Option","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.security.cert.PKIXRevocationChecker$Option","values"]))
@@ -1955,15 +1876,7 @@ Class X509CRL from CRL
 		return java_do("call",[nHandle,"hasUnsupportedCriticalExtension"])
 
 	Func verify P1
-		java_do("call",[nHandle,"verify",P1])
-		return self
-
-	Func verify_1 P1
-		java_do("call",[nHandle,"verify",P1])
-		return self
-
-	Func verify_2 P1,P2
-		java_do("call",[nHandle,"verify",P1,P2])
+		java_do("callone",[nHandle,"verify",P1])
 		return self
 
 # java.security.cert.X509CRLEntry (abstract)
@@ -2115,16 +2028,8 @@ Class X509CertSelector from Object
 	Func init
 		return self
 
-	Func addPathToName_1 P1
-		java_do("call",[nHandle,"addPathToName",P1])
-		return self
-
 	Func addPathToName P1,P2
 		java_do("call",[nHandle,"addPathToName",P1,P2])
-		return self
-
-	Func addSubjectAlternativeName_1 P1
-		java_do("call",[nHandle,"addSubjectAlternativeName",P1])
 		return self
 
 	Func addSubjectAlternativeName P1,P2
@@ -2296,16 +2201,8 @@ Class X509Certificate from CertCertificate
 	Func init
 		return self
 
-	Func checkValidity
-		java_do("call",[nHandle,"checkValidity"])
-		return self
-
-	Func checkValidity_0
-		java_do("call",[nHandle,"checkValidity"])
-		return self
-
-	Func checkValidity_1 P1
-		java_do("call",[nHandle,"checkValidity",P1])
+	Func checkValidity P1
+		java_do("callone",[nHandle,"checkValidity",P1])
 		return self
 
 	Func getBasicConstraints

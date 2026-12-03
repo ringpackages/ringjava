@@ -561,32 +561,18 @@ Class EventListenerList from Object
 	Func init
 		return self
 
-	Func add_1 P1
-		java_do("call",[nHandle,"add",P1])
-		return self
-
 	Func add P1,P2
 		java_do("call",[nHandle,"add",P1,P2])
 		return self
 
-	Func getListenerCount
-		return java_do("call",[nHandle,"getListenerCount"])
-
-	Func getListenerCount_0
-		return java_do("call",[nHandle,"getListenerCount"])
-
-	Func getListenerCount_1 P1
-		return java_do("call",[nHandle,"getListenerCount",P1])
+	Func getListenerCount P1
+		return java_do("callone",[nHandle,"getListenerCount",P1])
 
 	Func getListenerList
 		return jFinish(java_do("call",[nHandle,"getListenerList"]))
 
 	Func getListeners P1
 		return jFinish(java_do("call",[nHandle,"getListeners",P1]))
-
-	Func remove_1 P1
-		java_do("call",[nHandle,"remove",P1])
-		return self
 
 	Func remove P1,P2
 		java_do("call",[nHandle,"remove",P1,P2])
@@ -1339,10 +1325,7 @@ Class RowSorterEventType from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["javax.swing.event.RowSorterEvent$Type","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["javax.swing.event.RowSorterEvent$Type","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["javax.swing.event.RowSorterEvent$Type","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["javax.swing.event.RowSorterEvent$Type","values"]))
@@ -1713,14 +1696,8 @@ Class TreeSelectionEvent from EventObject
 	Func getPaths
 		return jFinish(java_do("call",[nHandle,"getPaths"]))
 
-	Func isAddedPath
-		return java_do("call",[nHandle,"isAddedPath"])
-
-	Func isAddedPath_0
-		return java_do("call",[nHandle,"isAddedPath"])
-
-	Func isAddedPath_1 P1
-		return java_do("call",[nHandle,"isAddedPath",P1])
+	Func isAddedPath P1
+		return java_do("callone",[nHandle,"isAddedPath",P1])
 
 # javax.swing.event.TreeSelectionListener (interface)
 Class TreeSelectionListener from JavaObject

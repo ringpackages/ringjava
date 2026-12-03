@@ -291,26 +291,8 @@ Class Authenticator from Object
 	Func getDefault
 		return jFinish(java_do("scall",["java.net.Authenticator","getDefault"]))
 
-	Func requestPasswordAuthentication_1 P1
-		return jFinish(java_do("scall",["java.net.Authenticator","requestPasswordAuthentication",P1]))
-
-	Func requestPasswordAuthentication P1,P2,P3,P4,P5
-		return jFinish(java_do("scall",["java.net.Authenticator","requestPasswordAuthentication",P1,P2,P3,P4,P5]))
-
-	Func requestPasswordAuthentication_5 P1,P2,P3,P4,P5
-		return jFinish(java_do("scall",["java.net.Authenticator","requestPasswordAuthentication",P1,P2,P3,P4,P5]))
-
-	Func requestPasswordAuthentication_6 P1,P2,P3,P4,P5,P6
-		return jFinish(java_do("scall",["java.net.Authenticator","requestPasswordAuthentication",P1,P2,P3,P4,P5,P6]))
-
-	Func requestPasswordAuthentication_8 P1,P2,P3,P4,P5,P6,P7,P8
-		return jFinish(java_do("scall",["java.net.Authenticator","requestPasswordAuthentication",P1,P2,P3,P4,P5,P6,P7,P8]))
-
-	Func requestPasswordAuthentication_9 P1,P2,P3,P4,P5,P6,P7,P8,P9
-		return jFinish(java_do("scall",["java.net.Authenticator","requestPasswordAuthentication",P1,P2,P3,P4,P5,P6,P7,P8,P9]))
-
-	Func requestPasswordAuthenticationInstance_1 P1
-		return jFinish(java_do("call",[nHandle,"requestPasswordAuthenticationInstance",P1]))
+	Func requestPasswordAuthentication P1
+		return jFinish(java_do("scallone",["java.net.Authenticator","requestPasswordAuthentication",P1]))
 
 	Func requestPasswordAuthenticationInstance P1,P2,P3,P4,P5,P6,P7,P8
 		return jFinish(java_do("call",[nHandle,"requestPasswordAuthenticationInstance",P1,P2,P3,P4,P5,P6,P7,P8]))
@@ -343,10 +325,7 @@ Class AuthenticatorRequestorType from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.net.Authenticator$RequestorType","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.net.Authenticator$RequestorType","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.net.Authenticator$RequestorType","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.net.Authenticator$RequestorType","values"]))
@@ -500,13 +479,7 @@ Class ContentHandler from Object
 		return self
 
 	Func getContent P1
-		return jFinish(java_do("call",[nHandle,"getContent",P1]))
-
-	Func getContent_1 P1
-		return jFinish(java_do("call",[nHandle,"getContent",P1]))
-
-	Func getContent_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getContent",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"getContent",P1]))
 
 # java.net.ContentHandlerFactory (interface)
 Class ContentHandlerFactory from JavaObject
@@ -553,18 +526,11 @@ Class CookieHandler from Object
 	Func init
 		return self
 
-	Func @get_1 P1
-		return jFinish(java_do("call",[nHandle,"get",P1]))
-
 	Func @get P1,P2
 		return jFinish(java_do("call",[nHandle,"get",P1,P2]))
 
 	Func getDefault
 		return jFinish(java_do("scall",["java.net.CookieHandler","getDefault"]))
-
-	Func @put_1 P1
-		java_do("call",[nHandle,"put",P1])
-		return self
 
 	Func @put P1,P2
 		java_do("call",[nHandle,"put",P1,P2])
@@ -627,9 +593,6 @@ Class CookiePolicy from JavaObject
 	Func init
 		return self
 
-	Func shouldAccept_1 P1
-		return java_do("call",[nHandle,"shouldAccept",P1])
-
 	Func shouldAccept P1,P2
 		return java_do("call",[nHandle,"shouldAccept",P1,P2])
 
@@ -663,10 +626,6 @@ Class CookieStore from JavaObject
 	Func init
 		return self
 
-	Func add_1 P1
-		java_do("call",[nHandle,"add",P1])
-		return self
-
 	Func add P1,P2
 		java_do("call",[nHandle,"add",P1,P2])
 		return self
@@ -679,9 +638,6 @@ Class CookieStore from JavaObject
 
 	Func getURIs
 		return jFinish(java_do("call",[nHandle,"getURIs"]))
-
-	Func remove_1 P1
-		return java_do("call",[nHandle,"remove",P1])
 
 	Func remove P1,P2
 		return java_do("call",[nHandle,"remove",P1,P2])
@@ -734,15 +690,7 @@ Class DatagramPacket from Object
 		return self
 
 	Func setData P1
-		java_do("call",[nHandle,"setData",P1])
-		return self
-
-	Func setData_1 P1
-		java_do("call",[nHandle,"setData",P1])
-		return self
-
-	Func setData_3 P1,P2,P3
-		java_do("call",[nHandle,"setData",P1,P2,P3])
+		java_do("callone",[nHandle,"setData",P1])
 		return self
 
 	Func setLength P1
@@ -788,15 +736,7 @@ Class DatagramSocket from Object
 		return self
 
 	Func connect P1
-		java_do("call",[nHandle,"connect",P1])
-		return self
-
-	Func connect_1 P1
-		java_do("call",[nHandle,"connect",P1])
-		return self
-
-	Func connect_2 P1,P2
-		java_do("call",[nHandle,"connect",P1,P2])
+		java_do("callone",[nHandle,"connect",P1])
 		return self
 
 	Func disconnect
@@ -854,16 +794,8 @@ Class DatagramSocket from Object
 	Func isConnected
 		return java_do("call",[nHandle,"isConnected"])
 
-	Func joinGroup_1 P1
-		java_do("call",[nHandle,"joinGroup",P1])
-		return self
-
 	Func joinGroup P1,P2
 		java_do("call",[nHandle,"joinGroup",P1,P2])
-		return self
-
-	Func leaveGroup_1 P1
-		java_do("call",[nHandle,"leaveGroup",P1])
 		return self
 
 	Func leaveGroup P1,P2
@@ -885,9 +817,6 @@ Class DatagramSocket from Object
 	Func setDatagramSocketImplFactory P1
 		java_do("scall",["java.net.DatagramSocket","setDatagramSocketImplFactory",P1])
 		return 1
-
-	Func setOption_1 P1
-		return jFinish(java_do("call",[nHandle,"setOption",P1]))
 
 	Func setOption P1,P2
 		return jFinish(java_do("call",[nHandle,"setOption",P1,P2]))
@@ -953,10 +882,6 @@ Class DatagramSocketImpl from Object
 
 	Func getOption P1
 		return jFinish(java_do("call",[nHandle,"getOption",P1]))
-
-	Func setOption_1 P1
-		java_do("call",[nHandle,"setOption",P1])
-		return self
 
 	Func setOption P1,P2
 		java_do("call",[nHandle,"setOption",P1,P2])
@@ -1079,9 +1004,6 @@ Class HttpCookie from Object
 
 	Func clone
 		return jFinish(java_do("call",[nHandle,"clone"]))
-
-	Func domainMatches_1 P1
-		return java_do("scall",["java.net.HttpCookie","domainMatches",P1])
 
 	Func domainMatches P1,P2
 		return java_do("scall",["java.net.HttpCookie","domainMatches",P1,P2])
@@ -1224,10 +1146,6 @@ Class URLConnection from Object
 	Func init
 		return self
 
-	Func addRequestProperty_1 P1
-		java_do("call",[nHandle,"addRequestProperty",P1])
-		return self
-
 	Func addRequestProperty P1,P2
 		java_do("call",[nHandle,"addRequestProperty",P1,P2])
 		return self
@@ -1242,14 +1160,8 @@ Class URLConnection from Object
 	Func getConnectTimeout
 		return java_do("call",[nHandle,"getConnectTimeout"])
 
-	Func getContent
-		return jFinish(java_do("call",[nHandle,"getContent"]))
-
-	Func getContent_0
-		return jFinish(java_do("call",[nHandle,"getContent"]))
-
-	Func getContent_1 P1
-		return jFinish(java_do("call",[nHandle,"getContent",P1]))
+	Func getContent P1
+		return jFinish(java_do("callone",[nHandle,"getContent",P1]))
 
 	Func getContentEncoding
 		return jFinish(java_do("call",[nHandle,"getContentEncoding"]))
@@ -1272,14 +1184,11 @@ Class URLConnection from Object
 	Func getDefaultRequestProperty P1
 		return jFinish(java_do("scall",["java.net.URLConnection","getDefaultRequestProperty",P1]))
 
-	Func getDefaultUseCaches
-		return java_do("call",[nHandle,"getDefaultUseCaches"])
-
-	Func getDefaultUseCaches_0
-		return java_do("call",[nHandle,"getDefaultUseCaches"])
-
-	Func getDefaultUseCaches_1 P1
-		return java_do("scall",["java.net.URLConnection","getDefaultUseCaches",P1])
+	Func getDefaultUseCaches P1
+		if nHandle = 0
+			return java_do("scallone",["java.net.URLConnection","getDefaultUseCaches",P1])
+		ok
+		return java_do("callone",[nHandle,"getDefaultUseCaches",P1])
 
 	Func getDoInput
 		return java_do("call",[nHandle,"getDoInput"])
@@ -1296,23 +1205,14 @@ Class URLConnection from Object
 	Func getHeaderField P1
 		return jFinish(java_do("call",[nHandle,"getHeaderField",P1]))
 
-	Func getHeaderFieldDate_1 P1
-		return java_do("call",[nHandle,"getHeaderFieldDate",P1])
-
 	Func getHeaderFieldDate P1,P2
 		return java_do("call",[nHandle,"getHeaderFieldDate",P1,P2])
-
-	Func getHeaderFieldInt_1 P1
-		return java_do("call",[nHandle,"getHeaderFieldInt",P1])
 
 	Func getHeaderFieldInt P1,P2
 		return java_do("call",[nHandle,"getHeaderFieldInt",P1,P2])
 
 	Func getHeaderFieldKey P1
 		return jFinish(java_do("call",[nHandle,"getHeaderFieldKey",P1]))
-
-	Func getHeaderFieldLong_1 P1
-		return java_do("call",[nHandle,"getHeaderFieldLong",P1])
 
 	Func getHeaderFieldLong P1,P2
 		return java_do("call",[nHandle,"getHeaderFieldLong",P1,P2])
@@ -1372,25 +1272,17 @@ Class URLConnection from Object
 		java_do("scall",["java.net.URLConnection","setDefaultAllowUserInteraction",P1])
 		return 1
 
-	Func setDefaultRequestProperty_1 P1
-		java_do("scall",["java.net.URLConnection","setDefaultRequestProperty",P1])
-		return 1
-
 	Func setDefaultRequestProperty P1,P2
 		java_do("scall",["java.net.URLConnection","setDefaultRequestProperty",P1,P2])
 		return 1
 
 	Func setDefaultUseCaches P1
-		java_do("call",[nHandle,"setDefaultUseCaches",P1])
-		return self
-
-	Func setDefaultUseCaches_1 P1
-		java_do("call",[nHandle,"setDefaultUseCaches",P1])
-		return self
-
-	Func setDefaultUseCaches_2 P1,P2
-		java_do("scall",["java.net.URLConnection","setDefaultUseCaches",P1,P2])
+		if nHandle = 0
+			java_do("scallone",["java.net.URLConnection","setDefaultUseCaches",P1])
 		return 1
+		ok
+		java_do("callone",[nHandle,"setDefaultUseCaches",P1])
+		return self
 
 	Func setDoInput P1
 		java_do("call",[nHandle,"setDoInput",P1])
@@ -1410,10 +1302,6 @@ Class URLConnection from Object
 
 	Func setReadTimeout P1
 		java_do("call",[nHandle,"setReadTimeout",P1])
-		return self
-
-	Func setRequestProperty_1 P1
-		java_do("call",[nHandle,"setRequestProperty",P1])
 		return self
 
 	Func setRequestProperty P1,P2
@@ -1662,22 +1550,10 @@ Class IDN from Object
 		return self
 
 	Func toASCII P1
-		return jFinish(java_do("scall",["java.net.IDN","toASCII",P1]))
-
-	Func toASCII_1 P1
-		return jFinish(java_do("scall",["java.net.IDN","toASCII",P1]))
-
-	Func toASCII_2 P1,P2
-		return jFinish(java_do("scall",["java.net.IDN","toASCII",P1,P2]))
+		return jFinish(java_do("scallone",["java.net.IDN","toASCII",P1]))
 
 	Func toUnicode P1
-		return jFinish(java_do("scall",["java.net.IDN","toUnicode",P1]))
-
-	Func toUnicode_1 P1
-		return jFinish(java_do("scall",["java.net.IDN","toUnicode",P1]))
-
-	Func toUnicode_2 P1,P2
-		return jFinish(java_do("scall",["java.net.IDN","toUnicode",P1,P2]))
+		return jFinish(java_do("scallone",["java.net.IDN","toUnicode",P1]))
 
 	Func GetALLOW_UNASSIGNED
 		return java_do("sget",["java.net.IDN","ALLOW_UNASSIGNED"])
@@ -1713,13 +1589,7 @@ Class InetAddress from Object
 		return jFinish(java_do("scall",["java.net.InetAddress","getAllByName",P1]))
 
 	Func getByAddress P1
-		return jFinish(java_do("scall",["java.net.InetAddress","getByAddress",P1]))
-
-	Func getByAddress_1 P1
-		return jFinish(java_do("scall",["java.net.InetAddress","getByAddress",P1]))
-
-	Func getByAddress_2 P1,P2
-		return jFinish(java_do("scall",["java.net.InetAddress","getByAddress",P1,P2]))
+		return jFinish(java_do("scallone",["java.net.InetAddress","getByAddress",P1]))
 
 	Func getByName P1
 		return jFinish(java_do("scall",["java.net.InetAddress","getByName",P1]))
@@ -1767,13 +1637,7 @@ Class InetAddress from Object
 		return java_do("call",[nHandle,"isMulticastAddress"])
 
 	Func isReachable P1
-		return java_do("call",[nHandle,"isReachable",P1])
-
-	Func isReachable_1 P1
-		return java_do("call",[nHandle,"isReachable",P1])
-
-	Func isReachable_3 P1,P2,P3
-		return java_do("call",[nHandle,"isReachable",P1,P2,P3])
+		return java_do("callone",[nHandle,"isReachable",P1])
 
 	Func isSiteLocalAddress
 		return java_do("call",[nHandle,"isSiteLocalAddress"])
@@ -1826,9 +1690,6 @@ Class Inet6Address from InetAddress
 	Func init
 		return self
 
-	Func getByAddress_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.net.Inet6Address","getByAddress",P1,P2,P3]))
-
 	Func getScopedInterface
 		return jFinish(java_do("call",[nHandle,"getScopedInterface"]))
 
@@ -1880,9 +1741,6 @@ Class InetSocketAddress from SocketAddress
 	Func init P1
 		jvReplace(java_do("new",["java.net.InetSocketAddress",P1])[2])
 		return self
-
-	Func createUnresolved_1 P1
-		return jFinish(java_do("scall",["java.net.InetSocketAddress","createUnresolved",P1]))
 
 	Func createUnresolved P1,P2
 		return jFinish(java_do("scall",["java.net.InetSocketAddress","createUnresolved",P1,P2]))
@@ -2037,27 +1895,11 @@ Class MulticastSocket from DatagramSocket
 		return java_do("call",[nHandle,"getTTL"])
 
 	Func joinGroup P1
-		java_do("call",[nHandle,"joinGroup",P1])
-		return self
-
-	Func joinGroup_2 P1,P2
-		java_do("call",[nHandle,"joinGroup",P1,P2])
+		java_do("callone",[nHandle,"joinGroup",P1])
 		return self
 
 	Func leaveGroup P1
-		java_do("call",[nHandle,"leaveGroup",P1])
-		return self
-
-	Func leaveGroup_2 P1,P2
-		java_do("call",[nHandle,"leaveGroup",P1,P2])
-		return self
-
-	Func send_1 P1
-		java_do("call",[nHandle,"send",P1])
-		return self
-
-	Func send_2 P1,P2
-		java_do("call",[nHandle,"send",P1,P2])
+		java_do("callone",[nHandle,"leaveGroup",P1])
 		return self
 
 	Func setInterface P1
@@ -2361,10 +2203,7 @@ Class ProxyType from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.net.Proxy$Type","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.net.Proxy$Type","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.net.Proxy$Type","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.net.Proxy$Type","values"]))
@@ -2397,10 +2236,6 @@ Class ProxySelector from Object
 	ok
 
 	Func init
-		return self
-
-	Func connectFailed_1 P1
-		java_do("call",[nHandle,"connectFailed",P1])
 		return self
 
 	Func connectFailed P1,P2,P3
@@ -2441,17 +2276,11 @@ Class ResponseCache from Object
 	Func init
 		return self
 
-	Func @get_1 P1
-		return jFinish(java_do("call",[nHandle,"get",P1]))
-
 	Func @get P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"get",P1,P2,P3]))
 
 	Func getDefault
 		return jFinish(java_do("scall",["java.net.ResponseCache","getDefault"]))
-
-	Func @put_1 P1
-		return jFinish(java_do("call",[nHandle,"put",P1]))
 
 	Func @put P1,P2
 		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
@@ -2525,15 +2354,7 @@ Class ServerSocket from Object
 		return jFinish(java_do("call",[nHandle,"accept"]))
 
 	Func bind P1
-		java_do("call",[nHandle,"bind",P1])
-		return self
-
-	Func bind_1 P1
-		java_do("call",[nHandle,"bind",P1])
-		return self
-
-	Func bind_2 P1,P2
-		java_do("call",[nHandle,"bind",P1,P2])
+		java_do("callone",[nHandle,"bind",P1])
 		return self
 
 	Func close
@@ -2570,15 +2391,8 @@ Class ServerSocket from Object
 	Func isClosed
 		return java_do("call",[nHandle,"isClosed"])
 
-	Func setOption_1 P1
-		return jFinish(java_do("call",[nHandle,"setOption",P1]))
-
 	Func setOption P1,P2
 		return jFinish(java_do("call",[nHandle,"setOption",P1,P2]))
-
-	Func setPerformancePreferences_1 P1
-		java_do("call",[nHandle,"setPerformancePreferences",P1])
-		return self
 
 	Func setPerformancePreferences P1,P2,P3
 		java_do("call",[nHandle,"setPerformancePreferences",P1,P2,P3])
@@ -2634,15 +2448,7 @@ Class Socket from Object
 		return self
 
 	Func connect P1
-		java_do("call",[nHandle,"connect",P1])
-		return self
-
-	Func connect_1 P1
-		java_do("call",[nHandle,"connect",P1])
-		return self
-
-	Func connect_2 P1,P2
-		java_do("call",[nHandle,"connect",P1,P2])
+		java_do("callone",[nHandle,"connect",P1])
 		return self
 
 	Func getChannel
@@ -2729,15 +2535,8 @@ Class Socket from Object
 		java_do("call",[nHandle,"setOOBInline",P1])
 		return self
 
-	Func setOption_1 P1
-		return jFinish(java_do("call",[nHandle,"setOption",P1]))
-
 	Func setOption P1,P2
 		return jFinish(java_do("call",[nHandle,"setOption",P1,P2]))
-
-	Func setPerformancePreferences_1 P1
-		java_do("call",[nHandle,"setPerformancePreferences",P1])
-		return self
 
 	Func setPerformancePreferences P1,P2,P3
 		java_do("call",[nHandle,"setPerformancePreferences",P1,P2,P3])
@@ -2758,10 +2557,6 @@ Class Socket from Object
 	Func setSocketImplFactory P1
 		java_do("scall",["java.net.Socket","setSocketImplFactory",P1])
 		return 1
-
-	Func setSoLinger_1 P1
-		java_do("call",[nHandle,"setSoLinger",P1])
-		return self
 
 	Func setSoLinger P1,P2
 		java_do("call",[nHandle,"setSoLinger",P1,P2])
@@ -2828,10 +2623,6 @@ Class SocketImpl from Object
 
 	Func getOption P1
 		return jFinish(java_do("call",[nHandle,"getOption",P1]))
-
-	Func setOption_1 P1
-		java_do("call",[nHandle,"setOption",P1])
-		return self
 
 	Func setOption P1,P2
 		java_do("call",[nHandle,"setOption",P1,P2])
@@ -2972,10 +2763,6 @@ Class SocketOptions from JavaObject
 	Func getOption P1
 		return jFinish(java_do("call",[nHandle,"getOption",P1]))
 
-	Func setOption_1 P1
-		java_do("call",[nHandle,"setOption",P1])
-		return self
-
 	Func setOption P1,P2
 		java_do("call",[nHandle,"setOption",P1,P2])
 		return self
@@ -3094,10 +2881,7 @@ Class StandardProtocolFamily from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.net.StandardProtocolFamily","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.net.StandardProtocolFamily","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.net.StandardProtocolFamily","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.net.StandardProtocolFamily","values"]))
@@ -3332,14 +3116,8 @@ Class URL from Object
 	Func getAuthority
 		return jFinish(java_do("call",[nHandle,"getAuthority"]))
 
-	Func getContent
-		return jFinish(java_do("call",[nHandle,"getContent"]))
-
-	Func getContent_0
-		return jFinish(java_do("call",[nHandle,"getContent"]))
-
-	Func getContent_1 P1
-		return jFinish(java_do("call",[nHandle,"getContent",P1]))
+	Func getContent P1
+		return jFinish(java_do("callone",[nHandle,"getContent",P1]))
 
 	Func getDefaultPort
 		return java_do("call",[nHandle,"getDefaultPort"])
@@ -3368,20 +3146,11 @@ Class URL from Object
 	Func getUserInfo
 		return jFinish(java_do("call",[nHandle,"getUserInfo"]))
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.net.URL","of",P1]))
-
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.net.URL","of",P1,P2]))
 
-	Func openConnection
-		return jFinish(java_do("call",[nHandle,"openConnection"]))
-
-	Func openConnection_0
-		return jFinish(java_do("call",[nHandle,"openConnection"]))
-
-	Func openConnection_1 P1
-		return jFinish(java_do("call",[nHandle,"openConnection",P1]))
+	Func openConnection P1
+		return jFinish(java_do("callone",[nHandle,"openConnection",P1]))
 
 	Func openStream
 		return jFinish(java_do("call",[nHandle,"openStream"]))
@@ -3435,13 +3204,7 @@ Class URLClassLoader from SecureClassLoader
 		return jFinish(java_do("call",[nHandle,"getURLs"]))
 
 	Func newInstance P1
-		return jFinish(java_do("scall",["java.net.URLClassLoader","newInstance",P1]))
-
-	Func newInstance_1 P1
-		return jFinish(java_do("scall",["java.net.URLClassLoader","newInstance",P1]))
-
-	Func newInstance_2 P1,P2
-		return jFinish(java_do("scall",["java.net.URLClassLoader","newInstance",P1,P2]))
+		return jFinish(java_do("scallone",["java.net.URLClassLoader","newInstance",P1]))
 
 # java.net.URLDecoder (class)
 Class URLDecoder from Object
@@ -3465,13 +3228,7 @@ Class URLDecoder from Object
 		return self
 
 	Func decode P1
-		return jFinish(java_do("scall",["java.net.URLDecoder","decode",P1]))
-
-	Func decode_1 P1
-		return jFinish(java_do("scall",["java.net.URLDecoder","decode",P1]))
-
-	Func decode_2 P1,P2
-		return jFinish(java_do("scall",["java.net.URLDecoder","decode",P1,P2]))
+		return jFinish(java_do("scallone",["java.net.URLDecoder","decode",P1]))
 
 # java.net.URLEncoder (class)
 Class URLEncoder from Object
@@ -3495,13 +3252,7 @@ Class URLEncoder from Object
 		return self
 
 	Func encode P1
-		return jFinish(java_do("scall",["java.net.URLEncoder","encode",P1]))
-
-	Func encode_1 P1
-		return jFinish(java_do("scall",["java.net.URLEncoder","encode",P1]))
-
-	Func encode_2 P1,P2
-		return jFinish(java_do("scall",["java.net.URLEncoder","encode",P1,P2]))
+		return jFinish(java_do("scallone",["java.net.URLEncoder","encode",P1]))
 
 # java.net.URLPermission (class)
 Class URLPermission from Permission

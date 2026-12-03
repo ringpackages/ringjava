@@ -34,7 +34,7 @@ import java.util.jar.JarFile;
  *
  * For each package it writes <output>/<package>.ring that registers the classes, defines the Ring class of each public class, interface and enum
  * of the package, and loads the packages of the super classes first. A Ring class has a method for each Java method name of its class; a name
- * that has several parameter counts (arities) gets the main arity under its own name and the others as name_N (see the manual, "Rules and limits").
+ * that has several parameter counts (arities) becomes one Ring method with one parameter: NULL, a list of :name = value pairs, or a value (see the manual, "Core concepts").
  */
 public class GenRing {
 
@@ -53,7 +53,7 @@ public class GenRing {
 
 	/** names of the base class JavaObject (a generated method must not take their place) */
 	static final Set<String> RESERVED = new HashSet<>(Arrays.asList("nhandle", "ojavaguard", "cjavaclass", "jvreplace", "javarelease", "construct",
-		"getfield", "setfield", "callmethod", "tolist", "javaclassname", "instanceof", "equalsto", "hashcodeof", "isnull"));
+		"@new", "getfield", "setfield", "callmethod", "tolist", "javaclassname", "instanceof", "equalsto", "hashcodeof", "isnull"));
 
 	static Path outDir;
 	static final Map<String, List<Class<?>>> byPackage = new HashMap<>();
@@ -200,10 +200,10 @@ public class GenRing {
 	static final class Group {
 		String javaName;
 		int arity;
-		boolean hasStatic, hasInstance, allVoid = true, allDirect = true;
+		boolean hasStatic, hasInstance, allVoid = true, allDirect = true, one;
 	}
 
-	/** Ring method (name, arity) -> its group; the main arity of a name has the plain name, the others name_N */
+	/** Ring method (name, arity) -> its group; a name with one number of parameters keeps them, a name with several gets one parameter */
 	static Map<String, Group> methodsOf(Class<?> c) {
 		Map<String, Map<Integer, Group>> byName = new TreeMap<>();
 		for (Method m : c.getMethods()) {
@@ -220,20 +220,27 @@ public class GenRing {
 		for (Map.Entry<String, Map<Integer, Group>> e : byName.entrySet()) {
 			String ring = ringMember(e.getValue().values().iterator().next().javaName);
 			if (RESERVED.contains(ring.toLowerCase())) continue;
-			int main = mainArity(c, e.getKey(), e.getValue().keySet());
-			// a name without a version with one parameter also gets name_1: the one parameter is a list of key/value pairs (named values)
-			if (!e.getValue().containsKey(1) && Collections.max(e.getValue().keySet()) >= 2) {
-				Group big = e.getValue().get(Collections.max(e.getValue().keySet()));
-				Group h = copy(big);
-				h.arity = 1;
-				out.put((ring + "_1").toLowerCase() + "/1", withName(h, ring + "_1"));
+			if (e.getKey().equals("tostring")) {
+				// toString() is the method of every object; the forms with parameters are @toString(...)
+				e.getValue().remove(0);
+				if (e.getValue().isEmpty()) continue;
+				ring = "@toString";
 			}
-			for (Group g : e.getValue().values()) {
-				if (g.arity == main) out.put(ring.toLowerCase() + "/" + g.arity, withName(g, ring));
-				if (e.getValue().size() > 1) {
-					Group h = copy(g);
-					out.put((ring + "_" + g.arity).toLowerCase() + "/" + g.arity, withName(h, ring + "_" + g.arity));
+			if (e.getValue().size() == 1) {
+				// one number of parameters: the Ring method has these parameters
+				Group g = e.getValue().values().iterator().next();
+				out.put(ring.toLowerCase() + "/" + g.arity, withName(g, ring));
+			} else {
+				// several numbers of parameters: one Ring method with one parameter (as in RingDotNet):
+				// NULL = no parameters, a list of :name = value pairs = the overload with these parameter names, a value or a list of values = the parameters in order
+				Group h = new Group();
+				h.javaName = e.getValue().values().iterator().next().javaName;
+				h.arity = 1;
+				h.one = true;
+				for (Group g : e.getValue().values()) {
+					h.hasStatic |= g.hasStatic; h.hasInstance |= g.hasInstance; h.allVoid &= g.allVoid; h.allDirect &= g.allDirect;
 				}
+				out.put(ring.toLowerCase() + "/1", withName(h, ring));
 			}
 		}
 		return out;
@@ -241,26 +248,12 @@ public class GenRing {
 
 	static Group copy(Group g) {
 		Group h = new Group();
-		h.javaName = g.javaName; h.arity = g.arity; h.hasStatic = g.hasStatic; h.hasInstance = g.hasInstance; h.allVoid = g.allVoid; h.allDirect = g.allDirect;
+		h.javaName = g.javaName; h.arity = g.arity; h.one = g.one; h.hasStatic = g.hasStatic; h.hasInstance = g.hasInstance; h.allVoid = g.allVoid; h.allDirect = g.allDirect;
 		return h;
 	}
 
 	static Group withName(Group g, String rn) { ringNames.put(g, rn); return g; }
 	static final Map<Group, String> ringNames = new HashMap<>();
-
-	/** names where the call with one or more values is the usual one, although the method also has a version without values */
-	static final Set<String> PREFER_VALUES = new HashSet<>(Arrays.asList("println", "print", "nextint", "nextlong", "nextdouble", "nextfloat", "nextboolean", "of", "copyof"));
-
-	/** the arity that gets the plain name: the smallest number of parameters; 0 (a call without values) wins, except for the names above */
-	static int mainArity(Class<?> c, String lowerName, Set<Integer> arities) {
-		int smallest = -1, smallestNonZero = -1;
-		for (int a : arities) {
-			if (smallest < 0 || a < smallest) smallest = a;
-			if (a > 0 && (smallestNonZero < 0 || a < smallestNonZero)) smallestNonZero = a;
-		}
-		if (smallest == 0 && smallestNonZero > 0 && PREFER_VALUES.contains(lowerName)) return smallestNonZero;
-		return smallest;
-	}
 
 	/** the constructor arity of init(): the smallest arity of one or more parameters (new Thread(r), new File(path)); 0 when there is none */
 	static int initArity(Class<?> c) {
@@ -389,8 +382,8 @@ public class GenRing {
 			if (inherited.containsKey(key)) continue;
 			StringBuilder pp = new StringBuilder(), aa = new StringBuilder();
 			for (int i = 1; i <= g.arity; i++) { pp.append(i > 1 ? "," : "").append("P").append(i); aa.append(",P").append(i); }
-			String sc = "java_do(\"scall\",[" + q(c.getName()) + "," + q(g.javaName) + aa + "])";
-			String ic = "java_do(\"call\",[nHandle," + q(g.javaName) + aa + "])";
+			String sc = "java_do(\"" + (g.one ? "scallone" : "scall") + "\",[" + q(c.getName()) + "," + q(g.javaName) + aa + "])";
+			String ic = "java_do(\"" + (g.one ? "callone" : "call") + "\",[nHandle," + q(g.javaName) + aa + "])";
 			o.append("\tFunc ").append(rm).append(g.arity > 0 ? " " + pp : "").append("\n");
 			if (g.hasStatic && g.hasInstance) {
 				o.append("\t\tif nHandle = 0\n\t\t\t").append(wrap(g, sc, false)).append("\n\t\tok\n\t\t").append(wrap(g, ic, true)).append("\n\n");

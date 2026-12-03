@@ -261,10 +261,6 @@ Class BorderUIResource from Object
 	Func isBorderOpaque
 		return java_do("call",[nHandle,"isBorderOpaque"])
 
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
-
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
 		return self
@@ -444,26 +440,17 @@ Class ComponentUI from Object
 	Func init
 		return self
 
-	Func contains_1 P1
-		return java_do("call",[nHandle,"contains",P1])
-
 	Func contains P1,P2,P3
 		return java_do("call",[nHandle,"contains",P1,P2,P3])
 
 	Func createUI P1
 		return jFinish(java_do("scall",["javax.swing.plaf.ComponentUI","createUI",P1]))
 
-	Func getAccessibleChild_1 P1
-		return jFinish(java_do("call",[nHandle,"getAccessibleChild",P1]))
-
 	Func getAccessibleChild P1,P2
 		return jFinish(java_do("call",[nHandle,"getAccessibleChild",P1,P2]))
 
 	Func getAccessibleChildrenCount P1
 		return java_do("call",[nHandle,"getAccessibleChildrenCount",P1])
-
-	Func getBaseline_1 P1
-		return java_do("call",[nHandle,"getBaseline",P1])
 
 	Func getBaseline P1,P2,P3
 		return java_do("call",[nHandle,"getBaseline",P1,P2,P3])
@@ -484,20 +471,12 @@ Class ComponentUI from Object
 		java_do("call",[nHandle,"installUI",P1])
 		return self
 
-	Func paint_1 P1
-		java_do("call",[nHandle,"paint",P1])
-		return self
-
 	Func paint P1,P2
 		java_do("call",[nHandle,"paint",P1,P2])
 		return self
 
 	Func uninstallUI P1
 		java_do("call",[nHandle,"uninstallUI",P1])
-		return self
-
-	Func update_1 P1
-		java_do("call",[nHandle,"update",P1])
 		return self
 
 	Func update P1,P2
@@ -594,10 +573,6 @@ Class ComboBoxUI from ComponentUI
 
 	Func isPopupVisible P1
 		return java_do("call",[nHandle,"isPopupVisible",P1])
-
-	Func setPopupVisible_1 P1
-		java_do("call",[nHandle,"setPopupVisible",P1])
-		return self
 
 	Func setPopupVisible P1,P2
 		java_do("call",[nHandle,"setPopupVisible",P1,P2])
@@ -710,10 +685,6 @@ Class FileChooserUI from ComponentUI
 	Func init
 		return self
 
-	Func ensureFileIsVisible_1 P1
-		java_do("call",[nHandle,"ensureFileIsVisible",P1])
-		return self
-
 	Func ensureFileIsVisible P1,P2
 		java_do("call",[nHandle,"ensureFileIsVisible",P1,P2])
 		return self
@@ -786,10 +757,6 @@ Class IconUIResource from Object
 
 	Func getIconWidth
 		return java_do("call",[nHandle,"getIconWidth"])
-
-	Func paintIcon_1 P1
-		java_do("call",[nHandle,"paintIcon",P1])
-		return self
 
 	Func paintIcon P1,P2,P3,P4
 		java_do("call",[nHandle,"paintIcon",P1,P2,P3,P4])
@@ -902,19 +869,7 @@ Class LayerUI from ComponentUI
 		return self
 
 	Func addPropertyChangeListener P1
-		java_do("call",[nHandle,"addPropertyChangeListener",P1])
-		return self
-
-	Func addPropertyChangeListener_1 P1
-		java_do("call",[nHandle,"addPropertyChangeListener",P1])
-		return self
-
-	Func addPropertyChangeListener_2 P1,P2
-		java_do("call",[nHandle,"addPropertyChangeListener",P1,P2])
-		return self
-
-	Func applyPropertyChange_1 P1
-		java_do("call",[nHandle,"applyPropertyChange",P1])
+		java_do("callone",[nHandle,"addPropertyChangeListener",P1])
 		return self
 
 	Func applyPropertyChange P1,P2
@@ -925,47 +880,22 @@ Class LayerUI from ComponentUI
 		java_do("call",[nHandle,"doLayout",P1])
 		return self
 
-	Func eventDispatched_1 P1
-		java_do("call",[nHandle,"eventDispatched",P1])
-		return self
-
 	Func eventDispatched P1,P2
 		java_do("call",[nHandle,"eventDispatched",P1,P2])
 		return self
 
-	Func getPropertyChangeListeners
-		return jFinish(java_do("call",[nHandle,"getPropertyChangeListeners"]))
-
-	Func getPropertyChangeListeners_0
-		return jFinish(java_do("call",[nHandle,"getPropertyChangeListeners"]))
-
-	Func getPropertyChangeListeners_1 P1
-		return jFinish(java_do("call",[nHandle,"getPropertyChangeListeners",P1]))
-
-	Func imageUpdate_1 P1
-		return java_do("call",[nHandle,"imageUpdate",P1])
+	Func getPropertyChangeListeners P1
+		return jFinish(java_do("callone",[nHandle,"getPropertyChangeListeners",P1]))
 
 	Func imageUpdate P1,P2,P3,P4,P5,P6,P7
 		return java_do("call",[nHandle,"imageUpdate",P1,P2,P3,P4,P5,P6,P7])
-
-	Func paintImmediately_1 P1
-		java_do("call",[nHandle,"paintImmediately",P1])
-		return self
 
 	Func paintImmediately P1,P2,P3,P4,P5
 		java_do("call",[nHandle,"paintImmediately",P1,P2,P3,P4,P5])
 		return self
 
 	Func removePropertyChangeListener P1
-		java_do("call",[nHandle,"removePropertyChangeListener",P1])
-		return self
-
-	Func removePropertyChangeListener_1 P1
-		java_do("call",[nHandle,"removePropertyChangeListener",P1])
-		return self
-
-	Func removePropertyChangeListener_2 P1,P2
-		java_do("call",[nHandle,"removePropertyChangeListener",P1,P2])
+		java_do("callone",[nHandle,"removePropertyChangeListener",P1])
 		return self
 
 	Func updateUI P1
@@ -993,20 +923,11 @@ Class ListUI from ComponentUI
 	Func init
 		return self
 
-	Func getCellBounds_1 P1
-		return jFinish(java_do("call",[nHandle,"getCellBounds",P1]))
-
 	Func getCellBounds P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getCellBounds",P1,P2,P3]))
 
-	Func indexToLocation_1 P1
-		return jFinish(java_do("call",[nHandle,"indexToLocation",P1]))
-
 	Func indexToLocation P1,P2
 		return jFinish(java_do("call",[nHandle,"indexToLocation",P1,P2]))
-
-	Func locationToIndex_1 P1
-		return java_do("call",[nHandle,"locationToIndex",P1])
 
 	Func locationToIndex P1,P2
 		return java_do("call",[nHandle,"locationToIndex",P1,P2])
@@ -1122,9 +1043,6 @@ Class PopupMenuUI from ComponentUI
 
 	Func init
 		return self
-
-	Func getPopup_1 P1
-		return jFinish(java_do("call",[nHandle,"getPopup",P1]))
 
 	Func getPopup P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getPopup",P1,P2,P3]))
@@ -1300,10 +1218,6 @@ Class SplitPaneUI from ComponentUI
 	Func init
 		return self
 
-	Func finishedPaintingChildren_1 P1
-		java_do("call",[nHandle,"finishedPaintingChildren",P1])
-		return self
-
 	Func finishedPaintingChildren P1,P2
 		java_do("call",[nHandle,"finishedPaintingChildren",P1,P2])
 		return self
@@ -1319,10 +1233,6 @@ Class SplitPaneUI from ComponentUI
 
 	Func resetToPreferredSizes P1
 		java_do("call",[nHandle,"resetToPreferredSizes",P1])
-		return self
-
-	Func setDividerLocation_1 P1
-		java_do("call",[nHandle,"setDividerLocation",P1])
 		return self
 
 	Func setDividerLocation P1,P2
@@ -1350,17 +1260,11 @@ Class TabbedPaneUI from ComponentUI
 	Func init
 		return self
 
-	Func getTabBounds_1 P1
-		return jFinish(java_do("call",[nHandle,"getTabBounds",P1]))
-
 	Func getTabBounds P1,P2
 		return jFinish(java_do("call",[nHandle,"getTabBounds",P1,P2]))
 
 	Func getTabRunCount P1
 		return java_do("call",[nHandle,"getTabRunCount",P1])
-
-	Func tabForCoordinate_1 P1
-		return java_do("call",[nHandle,"tabForCoordinate",P1])
 
 	Func tabForCoordinate P1,P2,P3
 		return java_do("call",[nHandle,"tabForCoordinate",P1,P2,P3])
@@ -1428,27 +1332,12 @@ Class TextUI from ComponentUI
 	Func init
 		return self
 
-	Func damageRange_1 P1
-		java_do("call",[nHandle,"damageRange",P1])
-		return self
-
-	Func damageRange P1,P2,P3
-		java_do("call",[nHandle,"damageRange",P1,P2,P3])
-		return self
-
-	Func damageRange_3 P1,P2,P3
-		java_do("call",[nHandle,"damageRange",P1,P2,P3])
-		return self
-
-	Func damageRange_5 P1,P2,P3,P4,P5
-		java_do("call",[nHandle,"damageRange",P1,P2,P3,P4,P5])
+	Func damageRange P1
+		java_do("callone",[nHandle,"damageRange",P1])
 		return self
 
 	Func getEditorKit P1
 		return jFinish(java_do("call",[nHandle,"getEditorKit",P1]))
-
-	Func getNextVisualPositionFrom_1 P1
-		return java_do("call",[nHandle,"getNextVisualPositionFrom",P1])
 
 	Func getNextVisualPositionFrom P1,P2,P3,P4,P5
 		return java_do("call",[nHandle,"getNextVisualPositionFrom",P1,P2,P3,P4,P5])
@@ -1456,50 +1345,20 @@ Class TextUI from ComponentUI
 	Func getRootView P1
 		return jFinish(java_do("call",[nHandle,"getRootView",P1]))
 
-	Func getToolTipText_1 P1
-		return jFinish(java_do("call",[nHandle,"getToolTipText",P1]))
-
 	Func getToolTipText P1,P2
 		return jFinish(java_do("call",[nHandle,"getToolTipText",P1,P2]))
-
-	Func getToolTipText2D_1 P1
-		return jFinish(java_do("call",[nHandle,"getToolTipText2D",P1]))
 
 	Func getToolTipText2D P1,P2
 		return jFinish(java_do("call",[nHandle,"getToolTipText2D",P1,P2]))
 
-	Func modelToView_1 P1
-		return jFinish(java_do("call",[nHandle,"modelToView",P1]))
-
-	Func modelToView P1,P2
-		return jFinish(java_do("call",[nHandle,"modelToView",P1,P2]))
-
-	Func modelToView_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"modelToView",P1,P2]))
-
-	Func modelToView_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"modelToView",P1,P2,P3]))
-
-	Func modelToView2D_1 P1
-		return jFinish(java_do("call",[nHandle,"modelToView2D",P1]))
+	Func modelToView P1
+		return jFinish(java_do("callone",[nHandle,"modelToView",P1]))
 
 	Func modelToView2D P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"modelToView2D",P1,P2,P3]))
 
-	Func viewToModel_1 P1
-		return java_do("call",[nHandle,"viewToModel",P1])
-
-	Func viewToModel P1,P2
-		return java_do("call",[nHandle,"viewToModel",P1,P2])
-
-	Func viewToModel_2 P1,P2
-		return java_do("call",[nHandle,"viewToModel",P1,P2])
-
-	Func viewToModel_3 P1,P2,P3
-		return java_do("call",[nHandle,"viewToModel",P1,P2,P3])
-
-	Func viewToModel2D_1 P1
-		return java_do("call",[nHandle,"viewToModel2D",P1])
+	Func viewToModel P1
+		return java_do("callone",[nHandle,"viewToModel",P1])
 
 	Func viewToModel2D P1,P2,P3
 		return java_do("call",[nHandle,"viewToModel2D",P1,P2,P3])
@@ -1571,23 +1430,14 @@ Class TreeUI from ComponentUI
 		java_do("call",[nHandle,"cancelEditing",P1])
 		return self
 
-	Func getClosestPathForLocation_1 P1
-		return jFinish(java_do("call",[nHandle,"getClosestPathForLocation",P1]))
-
 	Func getClosestPathForLocation P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getClosestPathForLocation",P1,P2,P3]))
 
 	Func getEditingPath P1
 		return jFinish(java_do("call",[nHandle,"getEditingPath",P1]))
 
-	Func getPathBounds_1 P1
-		return jFinish(java_do("call",[nHandle,"getPathBounds",P1]))
-
 	Func getPathBounds P1,P2
 		return jFinish(java_do("call",[nHandle,"getPathBounds",P1,P2]))
-
-	Func getPathForRow_1 P1
-		return jFinish(java_do("call",[nHandle,"getPathForRow",P1]))
 
 	Func getPathForRow P1,P2
 		return jFinish(java_do("call",[nHandle,"getPathForRow",P1,P2]))
@@ -1595,18 +1445,11 @@ Class TreeUI from ComponentUI
 	Func getRowCount P1
 		return java_do("call",[nHandle,"getRowCount",P1])
 
-	Func getRowForPath_1 P1
-		return java_do("call",[nHandle,"getRowForPath",P1])
-
 	Func getRowForPath P1,P2
 		return java_do("call",[nHandle,"getRowForPath",P1,P2])
 
 	Func isEditing P1
 		return java_do("call",[nHandle,"isEditing",P1])
-
-	Func startEditingAtPath_1 P1
-		java_do("call",[nHandle,"startEditingAtPath",P1])
-		return self
 
 	Func startEditingAtPath P1,P2
 		java_do("call",[nHandle,"startEditingAtPath",P1,P2])

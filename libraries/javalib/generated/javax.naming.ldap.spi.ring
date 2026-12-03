@@ -30,9 +30,6 @@ Class LdapDnsProvider from Object
 	Func init
 		return self
 
-	Func lookupEndpoints_1 P1
-		return jFinish(java_do("call",[nHandle,"lookupEndpoints",P1]))
-
 	Func lookupEndpoints P1,P2
 		return jFinish(java_do("call",[nHandle,"lookupEndpoints",P1,P2]))
 

@@ -7,7 +7,7 @@ using {
 oList = new ArrayList
 oList.add("one")
 oList.add("two")
-oList.add_2(0,"zero")
+oList.add([ :index = 0 , :element = "zero" ])
 jtCheck("list size",oList.size(),3)
 jtCheck("list get",oList.@get(0),"zero")
 jtCheck("list toString",oList.toString(),"[zero, one, two]")

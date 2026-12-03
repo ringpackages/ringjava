@@ -304,10 +304,6 @@ Class MetaMessage from MidiMessage
 	Func getType
 		return java_do("call",[nHandle,"getType"])
 
-	Func setMessage_1 P1
-		java_do("call",[nHandle,"setMessage",P1])
-		return self
-
 	Func setMessage P1,P2,P3
 		java_do("call",[nHandle,"setMessage",P1,P2,P3])
 		return self
@@ -342,10 +338,6 @@ Class MidiChannel from JavaObject
 
 	Func allSoundOff
 		java_do("call",[nHandle,"allSoundOff"])
-		return self
-
-	Func controlChange_1 P1
-		java_do("call",[nHandle,"controlChange",P1])
 		return self
 
 	Func controlChange P1,P2
@@ -383,19 +375,7 @@ Class MidiChannel from JavaObject
 		return java_do("call",[nHandle,"localControl",P1])
 
 	Func noteOff P1
-		java_do("call",[nHandle,"noteOff",P1])
-		return self
-
-	Func noteOff_1 P1
-		java_do("call",[nHandle,"noteOff",P1])
-		return self
-
-	Func noteOff_2 P1,P2
-		java_do("call",[nHandle,"noteOff",P1,P2])
-		return self
-
-	Func noteOn_1 P1
-		java_do("call",[nHandle,"noteOn",P1])
+		java_do("callone",[nHandle,"noteOff",P1])
 		return self
 
 	Func noteOn P1,P2
@@ -403,15 +383,7 @@ Class MidiChannel from JavaObject
 		return self
 
 	Func programChange P1
-		java_do("call",[nHandle,"programChange",P1])
-		return self
-
-	Func programChange_1 P1
-		java_do("call",[nHandle,"programChange",P1])
-		return self
-
-	Func programChange_2 P1,P2
-		java_do("call",[nHandle,"programChange",P1,P2])
+		java_do("callone",[nHandle,"programChange",P1])
 		return self
 
 	Func resetAllControllers
@@ -436,10 +408,6 @@ Class MidiChannel from JavaObject
 
 	Func setPitchBend P1
 		java_do("call",[nHandle,"setPitchBend",P1])
-		return self
-
-	Func setPolyPressure_1 P1
-		java_do("call",[nHandle,"setPolyPressure",P1])
 		return self
 
 	Func setPolyPressure P1,P2
@@ -566,10 +534,6 @@ Class MidiDeviceReceiver from JavaObject
 
 	Func getMidiDevice
 		return jFinish(java_do("call",[nHandle,"getMidiDevice"]))
-
-	Func send_1 P1
-		java_do("call",[nHandle,"send",P1])
-		return self
 
 	Func send P1,P2
 		java_do("call",[nHandle,"send",P1,P2])
@@ -719,14 +683,8 @@ Class MidiSystem from Object
 	Func getMidiFileFormat P1
 		return jFinish(java_do("scall",["javax.sound.midi.MidiSystem","getMidiFileFormat",P1]))
 
-	Func getMidiFileTypes
-		return jFinish(java_do("scall",["javax.sound.midi.MidiSystem","getMidiFileTypes"]))
-
-	Func getMidiFileTypes_0
-		return jFinish(java_do("scall",["javax.sound.midi.MidiSystem","getMidiFileTypes"]))
-
-	Func getMidiFileTypes_1 P1
-		return jFinish(java_do("scall",["javax.sound.midi.MidiSystem","getMidiFileTypes",P1]))
+	Func getMidiFileTypes P1
+		return jFinish(java_do("scallone",["javax.sound.midi.MidiSystem","getMidiFileTypes",P1]))
 
 	Func getReceiver
 		return jFinish(java_do("scall",["javax.sound.midi.MidiSystem","getReceiver"]))
@@ -734,14 +692,8 @@ Class MidiSystem from Object
 	Func getSequence P1
 		return jFinish(java_do("scall",["javax.sound.midi.MidiSystem","getSequence",P1]))
 
-	Func getSequencer
-		return jFinish(java_do("scall",["javax.sound.midi.MidiSystem","getSequencer"]))
-
-	Func getSequencer_0
-		return jFinish(java_do("scall",["javax.sound.midi.MidiSystem","getSequencer"]))
-
-	Func getSequencer_1 P1
-		return jFinish(java_do("scall",["javax.sound.midi.MidiSystem","getSequencer",P1]))
+	Func getSequencer P1
+		return jFinish(java_do("scallone",["javax.sound.midi.MidiSystem","getSequencer",P1]))
 
 	Func getSoundbank P1
 		return jFinish(java_do("scall",["javax.sound.midi.MidiSystem","getSoundbank",P1]))
@@ -753,16 +705,7 @@ Class MidiSystem from Object
 		return jFinish(java_do("scall",["javax.sound.midi.MidiSystem","getTransmitter"]))
 
 	Func isFileTypeSupported P1
-		return java_do("scall",["javax.sound.midi.MidiSystem","isFileTypeSupported",P1])
-
-	Func isFileTypeSupported_1 P1
-		return java_do("scall",["javax.sound.midi.MidiSystem","isFileTypeSupported",P1])
-
-	Func isFileTypeSupported_2 P1,P2
-		return java_do("scall",["javax.sound.midi.MidiSystem","isFileTypeSupported",P1,P2])
-
-	Func write_1 P1
-		return java_do("scall",["javax.sound.midi.MidiSystem","write",P1])
+		return java_do("scallone",["javax.sound.midi.MidiSystem","isFileTypeSupported",P1])
 
 	Func write P1,P2,P3
 		return java_do("scall",["javax.sound.midi.MidiSystem","write",P1,P2,P3])
@@ -840,10 +783,6 @@ Class Receiver from JavaObject
 
 	Func close
 		java_do("call",[nHandle,"close"])
-		return self
-
-	Func send_1 P1
-		java_do("call",[nHandle,"send",P1])
 		return self
 
 	Func send P1,P2
@@ -937,9 +876,6 @@ Class Sequencer from JavaObject
 
 	Func init
 		return self
-
-	Func addControllerEventListener_1 P1
-		return jFinish(java_do("call",[nHandle,"addControllerEventListener",P1]))
 
 	Func addControllerEventListener P1,P2
 		return jFinish(java_do("call",[nHandle,"addControllerEventListener",P1,P2]))
@@ -1040,16 +976,9 @@ Class Sequencer from JavaObject
 		java_do("call",[nHandle,"recordDisable",P1])
 		return self
 
-	Func recordEnable_1 P1
-		java_do("call",[nHandle,"recordEnable",P1])
-		return self
-
 	Func recordEnable P1,P2
 		java_do("call",[nHandle,"recordEnable",P1,P2])
 		return self
-
-	Func removeControllerEventListener_1 P1
-		return jFinish(java_do("call",[nHandle,"removeControllerEventListener",P1]))
 
 	Func removeControllerEventListener P1,P2
 		return jFinish(java_do("call",[nHandle,"removeControllerEventListener",P1,P2]))
@@ -1102,16 +1031,8 @@ Class Sequencer from JavaObject
 		java_do("call",[nHandle,"setTickPosition",P1])
 		return self
 
-	Func setTrackMute_1 P1
-		java_do("call",[nHandle,"setTrackMute",P1])
-		return self
-
 	Func setTrackMute P1,P2
 		java_do("call",[nHandle,"setTrackMute",P1,P2])
-		return self
-
-	Func setTrackSolo_1 P1
-		java_do("call",[nHandle,"setTrackSolo",P1])
 		return self
 
 	Func setTrackSolo P1,P2
@@ -1227,19 +1148,7 @@ Class ShortMessage from MidiMessage
 		return java_do("call",[nHandle,"getData2"])
 
 	Func setMessage P1
-		java_do("call",[nHandle,"setMessage",P1])
-		return self
-
-	Func setMessage_1 P1
-		java_do("call",[nHandle,"setMessage",P1])
-		return self
-
-	Func setMessage_3 P1,P2,P3
-		java_do("call",[nHandle,"setMessage",P1,P2,P3])
-		return self
-
-	Func setMessage_4 P1,P2,P3,P4
-		java_do("call",[nHandle,"setMessage",P1,P2,P3,P4])
+		java_do("callone",[nHandle,"setMessage",P1])
 		return self
 
 	Func GetMIDI_TIME_CODE
@@ -1420,18 +1329,12 @@ Class Synthesizer from JavaObject
 	Func loadInstrument P1
 		return java_do("call",[nHandle,"loadInstrument",P1])
 
-	Func loadInstruments_1 P1
-		return java_do("call",[nHandle,"loadInstruments",P1])
-
 	Func loadInstruments P1,P2
 		return java_do("call",[nHandle,"loadInstruments",P1,P2])
 
 	Func open
 		java_do("call",[nHandle,"open"])
 		return self
-
-	Func remapInstrument_1 P1
-		return java_do("call",[nHandle,"remapInstrument",P1])
 
 	Func remapInstrument P1,P2
 		return java_do("call",[nHandle,"remapInstrument",P1,P2])
@@ -1442,10 +1345,6 @@ Class Synthesizer from JavaObject
 
 	Func unloadInstrument P1
 		java_do("call",[nHandle,"unloadInstrument",P1])
-		return self
-
-	Func unloadInstruments_1 P1
-		java_do("call",[nHandle,"unloadInstruments",P1])
 		return self
 
 	Func unloadInstruments P1,P2
@@ -1479,20 +1378,8 @@ Class SysexMessage from MidiMessage
 	Func getData
 		return jFinish(java_do("call",[nHandle,"getData"]))
 
-	Func setMessage_1 P1
-		java_do("call",[nHandle,"setMessage",P1])
-		return self
-
-	Func setMessage P1,P2
-		java_do("call",[nHandle,"setMessage",P1,P2])
-		return self
-
-	Func setMessage_2 P1,P2
-		java_do("call",[nHandle,"setMessage",P1,P2])
-		return self
-
-	Func setMessage_3 P1,P2,P3
-		java_do("call",[nHandle,"setMessage",P1,P2,P3])
+	Func setMessage P1
+		java_do("callone",[nHandle,"setMessage",P1])
 		return self
 
 	Func GetSYSTEM_EXCLUSIVE

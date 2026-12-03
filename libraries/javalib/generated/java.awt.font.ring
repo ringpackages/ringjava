@@ -312,17 +312,11 @@ Class GlyphVector from Object
 	Func getGlyphCharIndex P1
 		return java_do("call",[nHandle,"getGlyphCharIndex",P1])
 
-	Func getGlyphCharIndices_1 P1
-		return jFinish(java_do("call",[nHandle,"getGlyphCharIndices",P1]))
-
 	Func getGlyphCharIndices P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getGlyphCharIndices",P1,P2,P3]))
 
 	Func getGlyphCode P1
 		return java_do("call",[nHandle,"getGlyphCode",P1])
-
-	Func getGlyphCodes_1 P1
-		return jFinish(java_do("call",[nHandle,"getGlyphCodes",P1]))
 
 	Func getGlyphCodes P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getGlyphCodes",P1,P2,P3]))
@@ -337,25 +331,13 @@ Class GlyphVector from Object
 		return jFinish(java_do("call",[nHandle,"getGlyphMetrics",P1]))
 
 	Func getGlyphOutline P1
-		return jFinish(java_do("call",[nHandle,"getGlyphOutline",P1]))
-
-	Func getGlyphOutline_1 P1
-		return jFinish(java_do("call",[nHandle,"getGlyphOutline",P1]))
-
-	Func getGlyphOutline_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"getGlyphOutline",P1,P2,P3]))
-
-	Func getGlyphPixelBounds_1 P1
-		return jFinish(java_do("call",[nHandle,"getGlyphPixelBounds",P1]))
+		return jFinish(java_do("callone",[nHandle,"getGlyphOutline",P1]))
 
 	Func getGlyphPixelBounds P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getGlyphPixelBounds",P1,P2,P3,P4]))
 
 	Func getGlyphPosition P1
 		return jFinish(java_do("call",[nHandle,"getGlyphPosition",P1]))
-
-	Func getGlyphPositions_1 P1
-		return jFinish(java_do("call",[nHandle,"getGlyphPositions",P1]))
 
 	Func getGlyphPositions P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getGlyphPositions",P1,P2,P3]))
@@ -375,20 +357,8 @@ Class GlyphVector from Object
 	Func getNumGlyphs
 		return java_do("call",[nHandle,"getNumGlyphs"])
 
-	Func getOutline_1 P1
-		return jFinish(java_do("call",[nHandle,"getOutline",P1]))
-
-	Func getOutline
-		return jFinish(java_do("call",[nHandle,"getOutline"]))
-
-	Func getOutline_0
-		return jFinish(java_do("call",[nHandle,"getOutline"]))
-
-	Func getOutline_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getOutline",P1,P2]))
-
-	Func getPixelBounds_1 P1
-		return jFinish(java_do("call",[nHandle,"getPixelBounds",P1]))
+	Func getOutline P1
+		return jFinish(java_do("callone",[nHandle,"getOutline",P1]))
 
 	Func getPixelBounds P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getPixelBounds",P1,P2,P3]))
@@ -400,16 +370,8 @@ Class GlyphVector from Object
 		java_do("call",[nHandle,"performDefaultLayout"])
 		return self
 
-	Func setGlyphPosition_1 P1
-		java_do("call",[nHandle,"setGlyphPosition",P1])
-		return self
-
 	Func setGlyphPosition P1,P2
 		java_do("call",[nHandle,"setGlyphPosition",P1,P2])
-		return self
-
-	Func setGlyphTransform_1 P1
-		java_do("call",[nHandle,"setGlyphTransform",P1])
 		return self
 
 	Func setGlyphTransform P1,P2
@@ -455,10 +417,6 @@ Class GraphicAttribute from Object
 	ok
 
 	Func init
-		return self
-
-	Func draw_1 P1
-		java_do("call",[nHandle,"draw",P1])
 		return self
 
 	Func draw P1,P2,P3
@@ -544,16 +502,9 @@ Class LayoutPath from Object
 	Func init
 		return self
 
-	Func pathToPoint_1 P1
-		java_do("call",[nHandle,"pathToPoint",P1])
-		return self
-
 	Func pathToPoint P1,P2,P3
 		java_do("call",[nHandle,"pathToPoint",P1,P2,P3])
 		return self
-
-	Func pointToPath_1 P1
-		return java_do("call",[nHandle,"pointToPath",P1])
 
 	Func pointToPath P1,P2
 		return java_do("call",[nHandle,"pointToPath",P1,P2])
@@ -580,10 +531,6 @@ Class LineBreakMeasurer from Object
 		jvReplace(java_do("new",["java.awt.font.LineBreakMeasurer",P1,P2])[2])
 		return self
 
-	Func deleteChar_1 P1
-		java_do("call",[nHandle,"deleteChar",P1])
-		return self
-
 	Func deleteChar P1,P2
 		java_do("call",[nHandle,"deleteChar",P1,P2])
 		return self
@@ -591,31 +538,15 @@ Class LineBreakMeasurer from Object
 	Func getPosition
 		return java_do("call",[nHandle,"getPosition"])
 
-	Func insertChar_1 P1
-		java_do("call",[nHandle,"insertChar",P1])
-		return self
-
 	Func insertChar P1,P2
 		java_do("call",[nHandle,"insertChar",P1,P2])
 		return self
 
 	Func nextLayout P1
-		return jFinish(java_do("call",[nHandle,"nextLayout",P1]))
-
-	Func nextLayout_1 P1
-		return jFinish(java_do("call",[nHandle,"nextLayout",P1]))
-
-	Func nextLayout_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"nextLayout",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"nextLayout",P1]))
 
 	Func nextOffset P1
-		return java_do("call",[nHandle,"nextOffset",P1])
-
-	Func nextOffset_1 P1
-		return java_do("call",[nHandle,"nextOffset",P1])
-
-	Func nextOffset_3 P1,P2,P3
-		return java_do("call",[nHandle,"nextOffset",P1,P2,P3])
+		return java_do("callone",[nHandle,"nextOffset",P1])
 
 	Func setPosition P1
 		java_do("call",[nHandle,"setPosition",P1])
@@ -697,13 +628,7 @@ Class MultipleMaster from JavaObject
 		return self
 
 	Func deriveMMFont P1
-		return jFinish(java_do("call",[nHandle,"deriveMMFont",P1]))
-
-	Func deriveMMFont_1 P1
-		return jFinish(java_do("call",[nHandle,"deriveMMFont",P1]))
-
-	Func deriveMMFont_5 P1,P2,P3,P4,P5
-		return jFinish(java_do("call",[nHandle,"deriveMMFont",P1,P2,P3,P4,P5]))
+		return jFinish(java_do("callone",[nHandle,"deriveMMFont",P1]))
 
 	Func getDesignAxisDefaults
 		return jFinish(java_do("call",[nHandle,"getDesignAxisDefaults"]))
@@ -759,13 +684,7 @@ Class NumericShaper from Object
 		return self
 
 	Func getContextualShaper P1
-		return jFinish(java_do("scall",["java.awt.font.NumericShaper","getContextualShaper",P1]))
-
-	Func getContextualShaper_1 P1
-		return jFinish(java_do("scall",["java.awt.font.NumericShaper","getContextualShaper",P1]))
-
-	Func getContextualShaper_2 P1,P2
-		return jFinish(java_do("scall",["java.awt.font.NumericShaper","getContextualShaper",P1,P2]))
+		return jFinish(java_do("scallone",["java.awt.font.NumericShaper","getContextualShaper",P1]))
 
 	Func getRanges
 		return java_do("call",[nHandle,"getRanges"])
@@ -779,20 +698,8 @@ Class NumericShaper from Object
 	Func isContextual
 		return java_do("call",[nHandle,"isContextual"])
 
-	Func shape_1 P1
-		java_do("call",[nHandle,"shape",P1])
-		return self
-
-	Func shape P1,P2,P3
-		java_do("call",[nHandle,"shape",P1,P2,P3])
-		return self
-
-	Func shape_3 P1,P2,P3
-		java_do("call",[nHandle,"shape",P1,P2,P3])
-		return self
-
-	Func shape_4 P1,P2,P3,P4
-		java_do("call",[nHandle,"shape",P1,P2,P3,P4])
+	Func shape P1
+		java_do("callone",[nHandle,"shape",P1])
 		return self
 
 	Func GetEUROPEAN
@@ -914,10 +821,7 @@ Class NumericShaperRange from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.awt.font.NumericShaper$Range","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.awt.font.NumericShaper$Range","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.awt.font.NumericShaper$Range","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.awt.font.NumericShaper$Range","values"]))
@@ -1106,13 +1010,7 @@ Class OpenType from JavaObject
 		return self
 
 	Func getFontTable P1
-		return jFinish(java_do("call",[nHandle,"getFontTable",P1]))
-
-	Func getFontTable_1 P1
-		return jFinish(java_do("call",[nHandle,"getFontTable",P1]))
-
-	Func getFontTable_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"getFontTable",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"getFontTable",P1]))
 
 	Func getFontTableSize P1
 		return java_do("call",[nHandle,"getFontTableSize",P1])
@@ -1631,10 +1529,6 @@ Class TextLayout from Object
 		jvReplace(java_do("new",["java.awt.font.TextLayout",P1,P2])[2])
 		return self
 
-	Func draw_1 P1
-		java_do("call",[nHandle,"draw",P1])
-		return self
-
 	Func draw P1,P2,P3
 		java_do("call",[nHandle,"draw",P1,P2,P3])
 		return self
@@ -1651,9 +1545,6 @@ Class TextLayout from Object
 	Func getBaselineOffsets
 		return jFinish(java_do("call",[nHandle,"getBaselineOffsets"]))
 
-	Func getBlackBoxBounds_1 P1
-		return jFinish(java_do("call",[nHandle,"getBlackBoxBounds",P1]))
-
 	Func getBlackBoxBounds P1,P2
 		return jFinish(java_do("call",[nHandle,"getBlackBoxBounds",P1,P2]))
 
@@ -1661,34 +1552,13 @@ Class TextLayout from Object
 		return jFinish(java_do("call",[nHandle,"getBounds"]))
 
 	Func getCaretInfo P1
-		return jFinish(java_do("call",[nHandle,"getCaretInfo",P1]))
-
-	Func getCaretInfo_1 P1
-		return jFinish(java_do("call",[nHandle,"getCaretInfo",P1]))
-
-	Func getCaretInfo_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getCaretInfo",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"getCaretInfo",P1]))
 
 	Func getCaretShape P1
-		return jFinish(java_do("call",[nHandle,"getCaretShape",P1]))
-
-	Func getCaretShape_1 P1
-		return jFinish(java_do("call",[nHandle,"getCaretShape",P1]))
-
-	Func getCaretShape_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getCaretShape",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"getCaretShape",P1]))
 
 	Func getCaretShapes P1
-		return jFinish(java_do("call",[nHandle,"getCaretShapes",P1]))
-
-	Func getCaretShapes_1 P1
-		return jFinish(java_do("call",[nHandle,"getCaretShapes",P1]))
-
-	Func getCaretShapes_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getCaretShapes",P1,P2]))
-
-	Func getCaretShapes_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"getCaretShapes",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"getCaretShapes",P1]))
 
 	Func getCharacterCount
 		return java_do("call",[nHandle,"getCharacterCount"])
@@ -1708,47 +1578,20 @@ Class TextLayout from Object
 	Func getLeading
 		return java_do("call",[nHandle,"getLeading"])
 
-	Func getLogicalHighlightShape_1 P1
-		return jFinish(java_do("call",[nHandle,"getLogicalHighlightShape",P1]))
-
-	Func getLogicalHighlightShape P1,P2
-		return jFinish(java_do("call",[nHandle,"getLogicalHighlightShape",P1,P2]))
-
-	Func getLogicalHighlightShape_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getLogicalHighlightShape",P1,P2]))
-
-	Func getLogicalHighlightShape_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"getLogicalHighlightShape",P1,P2,P3]))
-
-	Func getLogicalRangesForVisualSelection_1 P1
-		return jFinish(java_do("call",[nHandle,"getLogicalRangesForVisualSelection",P1]))
+	Func getLogicalHighlightShape P1
+		return jFinish(java_do("callone",[nHandle,"getLogicalHighlightShape",P1]))
 
 	Func getLogicalRangesForVisualSelection P1,P2
 		return jFinish(java_do("call",[nHandle,"getLogicalRangesForVisualSelection",P1,P2]))
 
 	Func getNextLeftHit P1
-		return jFinish(java_do("call",[nHandle,"getNextLeftHit",P1]))
-
-	Func getNextLeftHit_1 P1
-		return jFinish(java_do("call",[nHandle,"getNextLeftHit",P1]))
-
-	Func getNextLeftHit_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getNextLeftHit",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"getNextLeftHit",P1]))
 
 	Func getNextRightHit P1
-		return jFinish(java_do("call",[nHandle,"getNextRightHit",P1]))
-
-	Func getNextRightHit_1 P1
-		return jFinish(java_do("call",[nHandle,"getNextRightHit",P1]))
-
-	Func getNextRightHit_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getNextRightHit",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"getNextRightHit",P1]))
 
 	Func getOutline P1
 		return jFinish(java_do("call",[nHandle,"getOutline",P1]))
-
-	Func getPixelBounds_1 P1
-		return jFinish(java_do("call",[nHandle,"getPixelBounds",P1]))
 
 	Func getPixelBounds P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getPixelBounds",P1,P2,P3]))
@@ -1756,36 +1599,14 @@ Class TextLayout from Object
 	Func getVisibleAdvance
 		return java_do("call",[nHandle,"getVisibleAdvance"])
 
-	Func getVisualHighlightShape_1 P1
-		return jFinish(java_do("call",[nHandle,"getVisualHighlightShape",P1]))
-
-	Func getVisualHighlightShape P1,P2
-		return jFinish(java_do("call",[nHandle,"getVisualHighlightShape",P1,P2]))
-
-	Func getVisualHighlightShape_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getVisualHighlightShape",P1,P2]))
-
-	Func getVisualHighlightShape_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"getVisualHighlightShape",P1,P2,P3]))
+	Func getVisualHighlightShape P1
+		return jFinish(java_do("callone",[nHandle,"getVisualHighlightShape",P1]))
 
 	Func getVisualOtherHit P1
 		return jFinish(java_do("call",[nHandle,"getVisualOtherHit",P1]))
 
-	Func hitTestChar_1 P1
-		return jFinish(java_do("call",[nHandle,"hitTestChar",P1]))
-
-	Func hitTestChar P1,P2
-		return jFinish(java_do("call",[nHandle,"hitTestChar",P1,P2]))
-
-	Func hitTestChar_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"hitTestChar",P1,P2]))
-
-	Func hitTestChar_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"hitTestChar",P1,P2,P3]))
-
-	Func hitToPoint_1 P1
-		java_do("call",[nHandle,"hitToPoint",P1])
-		return self
+	Func hitTestChar P1
+		return jFinish(java_do("callone",[nHandle,"hitTestChar",P1]))
 
 	Func hitToPoint P1,P2
 		java_do("call",[nHandle,"hitToPoint",P1,P2])
@@ -1821,9 +1642,6 @@ Class TextLayoutCaretPolicy from Object
 	Func init
 		return self
 
-	Func getStrongCaret_1 P1
-		return jFinish(java_do("call",[nHandle,"getStrongCaret",P1]))
-
 	Func getStrongCaret P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getStrongCaret",P1,P2,P3]))
 
@@ -1849,35 +1667,18 @@ Class TextMeasurer from Object
 		jvReplace(java_do("new",["java.awt.font.TextMeasurer",P1,P2])[2])
 		return self
 
-	Func deleteChar_1 P1
-		java_do("call",[nHandle,"deleteChar",P1])
-		return self
-
 	Func deleteChar P1,P2
 		java_do("call",[nHandle,"deleteChar",P1,P2])
 		return self
 
-	Func getAdvanceBetween_1 P1
-		return java_do("call",[nHandle,"getAdvanceBetween",P1])
-
 	Func getAdvanceBetween P1,P2
 		return java_do("call",[nHandle,"getAdvanceBetween",P1,P2])
-
-	Func getLayout_1 P1
-		return jFinish(java_do("call",[nHandle,"getLayout",P1]))
 
 	Func getLayout P1,P2
 		return jFinish(java_do("call",[nHandle,"getLayout",P1,P2]))
 
-	Func getLineBreakIndex_1 P1
-		return java_do("call",[nHandle,"getLineBreakIndex",P1])
-
 	Func getLineBreakIndex P1,P2
 		return java_do("call",[nHandle,"getLineBreakIndex",P1,P2])
-
-	Func insertChar_1 P1
-		java_do("call",[nHandle,"insertChar",P1])
-		return self
 
 	Func insertChar P1,P2
 		java_do("call",[nHandle,"insertChar",P1,P2])

@@ -26,9 +26,9 @@ jtCheck("duration",(new Duration).ofMinutes(135).toHours(),2)
 jtCheck("period",(new Period).between(oDate,(new LocalDate).of(2024,12,25)).getMonths(),9)
 
 # text files
-cFile = (new Files).createTempFile("ringjava",".txt",[]).toString()
+cFile = (new Files).createTempFile(["ringjava",".txt",[]]).toString()
 oPath = (new Paths).@get(cFile)
-(new Files).writeString(oPath,"line1" + nl + "line2" + nl + "ü",[])
+(new Files).writeString([oPath,"line1" + nl + "line2" + nl + "ü",[]])
 jtCheck("file size",(new Files).size(oPath),14)
 jtCheck("readString",(new Files).readString(oPath),"line1" + nl + "line2" + nl + "ü")
 aLines = (new Files).readAllLines(oPath).toList()
@@ -59,8 +59,8 @@ jtCheck("File exists",oFile.exists(),0)
 # regex
 oPattern = (new Pattern).compile("(\d+)-(\d+)")
 oMatcher = oPattern.matcher("tel 12-345 end")
-jtCheck("regex find",oMatcher.find(),1)
-jtCheck("regex group",oMatcher.group_1(2),"345")
+jtCheck("regex find",oMatcher.find(NULL),1)
+jtCheck("regex group",oMatcher.group(2),"345")
 jtCheck("matches",(new Pattern).matches("a.c","abc"),1)
 
 # math
@@ -71,7 +71,7 @@ jtCheck("BigInteger pow",(new BigInteger("2")).pow(100).toString(),"126765060022
 # system and properties
 jtCheck("property",(new System).getProperty("file.encoding"),"UTF-8")
 jtCheck("java version",jVersion() != "",1)
-jtCheck("getenv",(new System).getenv_1("PATH") != "",1)
+jtCheck("getenv",(new System).getenv("PATH") != "",1)
 jtCheck("currentTimeMillis",(new System).currentTimeMillis() > 1700000000000,1)
 
 # the output of Java in the order of the output of Ring

@@ -159,13 +159,7 @@ Class LoaderHandler from JavaObject
 		return jFinish(java_do("call",[nHandle,"getSecurityContext",P1]))
 
 	Func loadClass P1
-		return jFinish(java_do("call",[nHandle,"loadClass",P1]))
-
-	Func loadClass_1 P1
-		return jFinish(java_do("call",[nHandle,"loadClass",P1]))
-
-	Func loadClass_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"loadClass",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"loadClass",P1]))
 
 	Func GetpackagePrefix
 		return jFinish(java_do("sget",["java.rmi.server.LoaderHandler","packagePrefix"]))
@@ -322,19 +316,7 @@ Class RMIClassLoader from Object
 		return jFinish(java_do("scall",["java.rmi.server.RMIClassLoader","getSecurityContext",P1]))
 
 	Func loadClass P1
-		return jFinish(java_do("scall",["java.rmi.server.RMIClassLoader","loadClass",P1]))
-
-	Func loadClass_1 P1
-		return jFinish(java_do("scall",["java.rmi.server.RMIClassLoader","loadClass",P1]))
-
-	Func loadClass_2 P1,P2
-		return jFinish(java_do("scall",["java.rmi.server.RMIClassLoader","loadClass",P1,P2]))
-
-	Func loadClass_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.rmi.server.RMIClassLoader","loadClass",P1,P2,P3]))
-
-	Func loadProxyClass_1 P1
-		return jFinish(java_do("scall",["java.rmi.server.RMIClassLoader","loadProxyClass",P1]))
+		return jFinish(java_do("scallone",["java.rmi.server.RMIClassLoader","loadClass",P1]))
 
 	Func loadProxyClass P1,P2,P3
 		return jFinish(java_do("scall",["java.rmi.server.RMIClassLoader","loadProxyClass",P1,P2,P3]))
@@ -366,14 +348,8 @@ Class RMIClassLoaderSpi from Object
 	Func getClassLoader P1
 		return jFinish(java_do("call",[nHandle,"getClassLoader",P1]))
 
-	Func loadClass_1 P1
-		return jFinish(java_do("call",[nHandle,"loadClass",P1]))
-
 	Func loadClass P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"loadClass",P1,P2,P3]))
-
-	Func loadProxyClass_1 P1
-		return jFinish(java_do("call",[nHandle,"loadProxyClass",P1]))
 
 	Func loadProxyClass P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"loadProxyClass",P1,P2,P3]))
@@ -398,9 +374,6 @@ Class RMIClientSocketFactory from JavaObject
 
 	Func init
 		return self
-
-	Func createSocket_1 P1
-		return jFinish(java_do("call",[nHandle,"createSocket",P1]))
 
 	Func createSocket P1,P2
 		return jFinish(java_do("call",[nHandle,"createSocket",P1,P2]))
@@ -476,9 +449,6 @@ Class RMISocketFactory from Object
 
 	Func createServerSocket P1
 		return jFinish(java_do("call",[nHandle,"createServerSocket",P1]))
-
-	Func createSocket_1 P1
-		return jFinish(java_do("call",[nHandle,"createSocket",P1]))
 
 	Func createSocket P1,P2
 		return jFinish(java_do("call",[nHandle,"createSocket",P1,P2]))
@@ -595,9 +565,6 @@ Class RemoteObjectInvocationHandler from RemoteObject
 		jvReplace(java_do("new",["java.rmi.server.RemoteObjectInvocationHandler",P1])[2])
 		return self
 
-	Func invoke_1 P1
-		return jFinish(java_do("call",[nHandle,"invoke",P1]))
-
 	Func invoke P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"invoke",P1,P2,P3]))
 
@@ -632,18 +599,7 @@ Class RemoteRef from JavaObject
 		return jFinish(java_do("call",[nHandle,"getRefClass",P1]))
 
 	Func invoke P1
-		java_do("call",[nHandle,"invoke",P1])
-		return self
-
-	Func invoke_1 P1
-		java_do("call",[nHandle,"invoke",P1])
-		return self
-
-	Func invoke_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"invoke",P1,P2,P3,P4]))
-
-	Func newCall_1 P1
-		return jFinish(java_do("call",[nHandle,"newCall",P1]))
+		return jFinish(java_do("callone",[nHandle,"invoke",P1]))
 
 	Func newCall P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"newCall",P1,P2,P3,P4]))
@@ -801,9 +757,6 @@ Class ServerRef from JavaObject
 		java_do("call",[nHandle,"done",P1])
 		return self
 
-	Func exportObject_1 P1
-		return jFinish(java_do("call",[nHandle,"exportObject",P1]))
-
 	Func exportObject P1,P2
 		return jFinish(java_do("call",[nHandle,"exportObject",P1,P2]))
 
@@ -814,18 +767,7 @@ Class ServerRef from JavaObject
 		return jFinish(java_do("call",[nHandle,"getRefClass",P1]))
 
 	Func invoke P1
-		java_do("call",[nHandle,"invoke",P1])
-		return self
-
-	Func invoke_1 P1
-		java_do("call",[nHandle,"invoke",P1])
-		return self
-
-	Func invoke_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"invoke",P1,P2,P3,P4]))
-
-	Func newCall_1 P1
-		return jFinish(java_do("call",[nHandle,"newCall",P1]))
+		return jFinish(java_do("callone",[nHandle,"invoke",P1]))
 
 	Func newCall P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"newCall",P1,P2,P3,P4]))
@@ -872,10 +814,6 @@ Class Skeleton from JavaObject
 	ok
 
 	Func init
-		return self
-
-	Func dispatch_1 P1
-		java_do("call",[nHandle,"dispatch",P1])
 		return self
 
 	Func dispatch P1,P2,P3,P4
@@ -1004,25 +942,7 @@ Class UnicastRemoteObject from RemoteServer
 		return jFinish(java_do("call",[nHandle,"clone"]))
 
 	Func exportObject P1
-		return jFinish(java_do("scall",["java.rmi.server.UnicastRemoteObject","exportObject",P1]))
-
-	Func exportObject_1 P1
-		return jFinish(java_do("scall",["java.rmi.server.UnicastRemoteObject","exportObject",P1]))
-
-	Func exportObject_2 P1,P2
-		return jFinish(java_do("scall",["java.rmi.server.UnicastRemoteObject","exportObject",P1,P2]))
-
-	Func exportObject_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.rmi.server.UnicastRemoteObject","exportObject",P1,P2,P3]))
-
-	Func exportObject_4 P1,P2,P3,P4
-		return jFinish(java_do("scall",["java.rmi.server.UnicastRemoteObject","exportObject",P1,P2,P3,P4]))
-
-	Func exportObject_5 P1,P2,P3,P4,P5
-		return jFinish(java_do("scall",["java.rmi.server.UnicastRemoteObject","exportObject",P1,P2,P3,P4,P5]))
-
-	Func unexportObject_1 P1
-		return java_do("scall",["java.rmi.server.UnicastRemoteObject","unexportObject",P1])
+		return jFinish(java_do("scallone",["java.rmi.server.UnicastRemoteObject","exportObject",P1]))
 
 	Func unexportObject P1,P2
 		return java_do("scall",["java.rmi.server.UnicastRemoteObject","unexportObject",P1,P2])

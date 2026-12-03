@@ -50,17 +50,8 @@ Class Cleaner from Object
 	Func init
 		return self
 
-	Func create
-		return jFinish(java_do("scall",["java.lang.ref.Cleaner","create"]))
-
-	Func create_0
-		return jFinish(java_do("scall",["java.lang.ref.Cleaner","create"]))
-
-	Func create_1 P1
-		return jFinish(java_do("scall",["java.lang.ref.Cleaner","create",P1]))
-
-	Func register_1 P1
-		return jFinish(java_do("call",[nHandle,"register",P1]))
+	Func create P1
+		return jFinish(java_do("scallone",["java.lang.ref.Cleaner","create",P1]))
 
 	Func register P1,P2
 		return jFinish(java_do("call",[nHandle,"register",P1,P2]))
@@ -177,14 +168,8 @@ Class ReferenceQueue from Object
 	Func poll
 		return jFinish(java_do("call",[nHandle,"poll"]))
 
-	Func remove
-		return jFinish(java_do("call",[nHandle,"remove"]))
-
-	Func remove_0
-		return jFinish(java_do("call",[nHandle,"remove"]))
-
-	Func remove_1 P1
-		return jFinish(java_do("call",[nHandle,"remove",P1]))
+	Func remove P1
+		return jFinish(java_do("callone",[nHandle,"remove",P1]))
 
 # java.lang.ref.SoftReference (class)
 Class SoftReference from Reference

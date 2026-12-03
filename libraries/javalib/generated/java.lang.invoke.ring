@@ -157,62 +157,29 @@ Class ConstantBootstraps from Object
 	Func init
 		return self
 
-	Func arrayVarHandle_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.ConstantBootstraps","arrayVarHandle",P1]))
-
 	Func arrayVarHandle P1,P2,P3,P4
 		return jFinish(java_do("scall",["java.lang.invoke.ConstantBootstraps","arrayVarHandle",P1,P2,P3,P4]))
-
-	Func enumConstant_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.ConstantBootstraps","enumConstant",P1]))
 
 	Func enumConstant P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.invoke.ConstantBootstraps","enumConstant",P1,P2,P3]))
 
-	Func explicitCast_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.ConstantBootstraps","explicitCast",P1]))
-
 	Func explicitCast P1,P2,P3,P4
 		return jFinish(java_do("scall",["java.lang.invoke.ConstantBootstraps","explicitCast",P1,P2,P3,P4]))
-
-	Func fieldVarHandle_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.ConstantBootstraps","fieldVarHandle",P1]))
 
 	Func fieldVarHandle P1,P2,P3,P4,P5
 		return jFinish(java_do("scall",["java.lang.invoke.ConstantBootstraps","fieldVarHandle",P1,P2,P3,P4,P5]))
 
-	Func getStaticFinal_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.ConstantBootstraps","getStaticFinal",P1]))
-
-	Func getStaticFinal P1,P2,P3
-		return jFinish(java_do("scall",["java.lang.invoke.ConstantBootstraps","getStaticFinal",P1,P2,P3]))
-
-	Func getStaticFinal_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.lang.invoke.ConstantBootstraps","getStaticFinal",P1,P2,P3]))
-
-	Func getStaticFinal_4 P1,P2,P3,P4
-		return jFinish(java_do("scall",["java.lang.invoke.ConstantBootstraps","getStaticFinal",P1,P2,P3,P4]))
-
-	Func invoke_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.ConstantBootstraps","invoke",P1]))
+	Func getStaticFinal P1
+		return jFinish(java_do("scallone",["java.lang.invoke.ConstantBootstraps","getStaticFinal",P1]))
 
 	Func invoke P1,P2,P3,P4,P5
 		return jFinish(java_do("scall",["java.lang.invoke.ConstantBootstraps","invoke",P1,P2,P3,P4,P5]))
 
-	Func nullConstant_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.ConstantBootstraps","nullConstant",P1]))
-
 	Func nullConstant P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.invoke.ConstantBootstraps","nullConstant",P1,P2,P3]))
 
-	Func primitiveClass_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.ConstantBootstraps","primitiveClass",P1]))
-
 	Func primitiveClass P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.invoke.ConstantBootstraps","primitiveClass",P1,P2,P3]))
-
-	Func staticFieldVarHandle_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.ConstantBootstraps","staticFieldVarHandle",P1]))
 
 	Func staticFieldVarHandle P1,P2,P3,P4,P5
 		return jFinish(java_do("scall",["java.lang.invoke.ConstantBootstraps","staticFieldVarHandle",P1,P2,P3,P4,P5]))
@@ -285,14 +252,8 @@ Class LambdaMetafactory from Object
 	Func init
 		return self
 
-	Func altMetafactory_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.LambdaMetafactory","altMetafactory",P1]))
-
 	Func altMetafactory P1,P2,P3,P4
 		return jFinish(java_do("scall",["java.lang.invoke.LambdaMetafactory","altMetafactory",P1,P2,P3,P4]))
-
-	Func metafactory_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.LambdaMetafactory","metafactory",P1]))
 
 	Func metafactory P1,P2,P3,P4,P5,P6
 		return jFinish(java_do("scall",["java.lang.invoke.LambdaMetafactory","metafactory",P1,P2,P3,P4,P5,P6]))
@@ -327,32 +288,14 @@ Class MethodHandle from Object
 	Func init
 		return self
 
-	Func asCollector_1 P1
-		return jFinish(java_do("call",[nHandle,"asCollector",P1]))
-
-	Func asCollector P1,P2
-		return jFinish(java_do("call",[nHandle,"asCollector",P1,P2]))
-
-	Func asCollector_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"asCollector",P1,P2]))
-
-	Func asCollector_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"asCollector",P1,P2,P3]))
+	Func asCollector P1
+		return jFinish(java_do("callone",[nHandle,"asCollector",P1]))
 
 	Func asFixedArity
 		return jFinish(java_do("call",[nHandle,"asFixedArity"]))
 
-	Func asSpreader_1 P1
-		return jFinish(java_do("call",[nHandle,"asSpreader",P1]))
-
-	Func asSpreader P1,P2
-		return jFinish(java_do("call",[nHandle,"asSpreader",P1,P2]))
-
-	Func asSpreader_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"asSpreader",P1,P2]))
-
-	Func asSpreader_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"asSpreader",P1,P2,P3]))
+	Func asSpreader P1
+		return jFinish(java_do("callone",[nHandle,"asSpreader",P1]))
 
 	Func asType P1
 		return jFinish(java_do("call",[nHandle,"asType",P1]))
@@ -435,16 +378,10 @@ Class MethodHandleInfo from JavaObject
 	Func referenceKindToString P1
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandleInfo","referenceKindToString",P1]))
 
-	Func reflectAs_1 P1
-		return jFinish(java_do("call",[nHandle,"reflectAs",P1]))
-
 	Func reflectAs P1,P2
 		return jFinish(java_do("call",[nHandle,"reflectAs",P1,P2]))
 
-	Func toString_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandleInfo","toString",P1]))
-
-	Func toString P1,P2,P3,P4
+	Func @toString P1,P2,P3,P4
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandleInfo","toString",P1,P2,P3,P4]))
 
 	Func GetREF_getField
@@ -495,9 +432,6 @@ Class MethodHandleProxies from Object
 	Func init
 		return self
 
-	Func asInterfaceInstance_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandleProxies","asInterfaceInstance",P1]))
-
 	Func asInterfaceInstance P1,P2
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandleProxies","asInterfaceInstance",P1,P2]))
 
@@ -546,86 +480,41 @@ Class MethodHandles from Object
 	Func arrayLength P1
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","arrayLength",P1]))
 
-	Func byteArrayViewVarHandle_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","byteArrayViewVarHandle",P1]))
-
 	Func byteArrayViewVarHandle P1,P2
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","byteArrayViewVarHandle",P1,P2]))
-
-	Func byteBufferViewVarHandle_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","byteBufferViewVarHandle",P1]))
 
 	Func byteBufferViewVarHandle P1,P2
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","byteBufferViewVarHandle",P1,P2]))
 
-	Func catchException_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","catchException",P1]))
-
 	Func catchException P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","catchException",P1,P2,P3]))
-
-	Func classData_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","classData",P1]))
 
 	Func classData P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","classData",P1,P2,P3]))
 
-	Func classDataAt_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","classDataAt",P1]))
-
 	Func classDataAt P1,P2,P3,P4
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","classDataAt",P1,P2,P3,P4]))
-
-	Func collectArguments_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","collectArguments",P1]))
 
 	Func collectArguments P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","collectArguments",P1,P2,P3]))
 
-	Func collectCoordinates_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","collectCoordinates",P1]))
-
 	Func collectCoordinates P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","collectCoordinates",P1,P2,P3]))
-
-	Func constant_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","constant",P1]))
 
 	Func constant P1,P2
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","constant",P1,P2]))
 
-	Func countedLoop_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","countedLoop",P1]))
-
-	Func countedLoop P1,P2,P3
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","countedLoop",P1,P2,P3]))
-
-	Func countedLoop_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","countedLoop",P1,P2,P3]))
-
-	Func countedLoop_4 P1,P2,P3,P4
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","countedLoop",P1,P2,P3,P4]))
-
-	Func doWhileLoop_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","doWhileLoop",P1]))
+	Func countedLoop P1
+		return jFinish(java_do("scallone",["java.lang.invoke.MethodHandles","countedLoop",P1]))
 
 	Func doWhileLoop P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","doWhileLoop",P1,P2,P3]))
 
-	Func dropArguments_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","dropArguments",P1]))
-
 	Func dropArguments P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","dropArguments",P1,P2,P3]))
 
-	Func dropArgumentsToMatch_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","dropArgumentsToMatch",P1]))
-
 	Func dropArgumentsToMatch P1,P2,P3,P4
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","dropArgumentsToMatch",P1,P2,P3,P4]))
-
-	Func dropCoordinates_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","dropCoordinates",P1]))
 
 	Func dropCoordinates P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","dropCoordinates",P1,P2,P3]))
@@ -639,50 +528,23 @@ Class MethodHandles from Object
 	Func exactInvoker P1
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","exactInvoker",P1]))
 
-	Func explicitCastArguments_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","explicitCastArguments",P1]))
-
 	Func explicitCastArguments P1,P2
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","explicitCastArguments",P1,P2]))
-
-	Func filterArguments_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","filterArguments",P1]))
 
 	Func filterArguments P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","filterArguments",P1,P2,P3]))
 
-	Func filterCoordinates_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","filterCoordinates",P1]))
-
 	Func filterCoordinates P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","filterCoordinates",P1,P2,P3]))
-
-	Func filterReturnValue_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","filterReturnValue",P1]))
 
 	Func filterReturnValue P1,P2
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","filterReturnValue",P1,P2]))
 
-	Func filterValue_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","filterValue",P1]))
-
 	Func filterValue P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","filterValue",P1,P2,P3]))
 
-	Func foldArguments_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","foldArguments",P1]))
-
-	Func foldArguments P1,P2
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","foldArguments",P1,P2]))
-
-	Func foldArguments_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","foldArguments",P1,P2]))
-
-	Func foldArguments_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","foldArguments",P1,P2,P3]))
-
-	Func guardWithTest_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","guardWithTest",P1]))
+	Func foldArguments P1
+		return jFinish(java_do("scallone",["java.lang.invoke.MethodHandles","foldArguments",P1]))
 
 	Func guardWithTest P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","guardWithTest",P1,P2,P3]))
@@ -690,23 +552,14 @@ Class MethodHandles from Object
 	Func identity P1
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","identity",P1]))
 
-	Func insertArguments_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","insertArguments",P1]))
-
 	Func insertArguments P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","insertArguments",P1,P2,P3]))
-
-	Func insertCoordinates_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","insertCoordinates",P1]))
 
 	Func insertCoordinates P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","insertCoordinates",P1,P2,P3]))
 
 	Func invoker P1
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","invoker",P1]))
-
-	Func iteratedLoop_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","iteratedLoop",P1]))
 
 	Func iteratedLoop P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","iteratedLoop",P1,P2,P3]))
@@ -717,20 +570,11 @@ Class MethodHandles from Object
 	Func @loop P1
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","loop",P1]))
 
-	Func permuteArguments_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","permuteArguments",P1]))
-
 	Func permuteArguments P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","permuteArguments",P1,P2,P3]))
 
-	Func permuteCoordinates_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","permuteCoordinates",P1]))
-
 	Func permuteCoordinates P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","permuteCoordinates",P1,P2,P3]))
-
-	Func privateLookupIn_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","privateLookupIn",P1]))
 
 	Func privateLookupIn P1,P2
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","privateLookupIn",P1,P2]))
@@ -738,50 +582,26 @@ Class MethodHandles from Object
 	Func publicLookup
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","publicLookup"]))
 
-	Func reflectAs_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","reflectAs",P1]))
-
 	Func reflectAs P1,P2
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","reflectAs",P1,P2]))
-
-	Func spreadInvoker_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","spreadInvoker",P1]))
 
 	Func spreadInvoker P1,P2
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","spreadInvoker",P1,P2]))
 
-	Func tableSwitch_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","tableSwitch",P1]))
-
 	Func tableSwitch P1,P2
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","tableSwitch",P1,P2]))
-
-	Func throwException_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","throwException",P1]))
 
 	Func throwException P1,P2
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","throwException",P1,P2]))
 
-	Func tryFinally_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","tryFinally",P1]))
-
 	Func tryFinally P1,P2
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","tryFinally",P1,P2]))
-
-	Func varHandleExactInvoker_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","varHandleExactInvoker",P1]))
 
 	Func varHandleExactInvoker P1,P2
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","varHandleExactInvoker",P1,P2]))
 
-	Func varHandleInvoker_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","varHandleInvoker",P1]))
-
 	Func varHandleInvoker P1,P2
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","varHandleInvoker",P1,P2]))
-
-	Func whileLoop_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","whileLoop",P1]))
 
 	Func whileLoop P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles","whileLoop",P1,P2,P3]))
@@ -820,23 +640,14 @@ Class MethodHandlesLookup from Object
 	Func accessClass P1
 		return jFinish(java_do("call",[nHandle,"accessClass",P1]))
 
-	Func bind_1 P1
-		return jFinish(java_do("call",[nHandle,"bind",P1]))
-
 	Func bind P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"bind",P1,P2,P3]))
 
 	Func defineClass P1
 		return jFinish(java_do("call",[nHandle,"defineClass",P1]))
 
-	Func defineHiddenClass_1 P1
-		return jFinish(java_do("call",[nHandle,"defineHiddenClass",P1]))
-
 	Func defineHiddenClass P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"defineHiddenClass",P1,P2,P3]))
-
-	Func defineHiddenClassWithClassData_1 P1
-		return jFinish(java_do("call",[nHandle,"defineHiddenClassWithClassData",P1]))
 
 	Func defineHiddenClassWithClassData P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"defineHiddenClassWithClassData",P1,P2,P3,P4]))
@@ -850,62 +661,32 @@ Class MethodHandlesLookup from Object
 	Func findClass P1
 		return jFinish(java_do("call",[nHandle,"findClass",P1]))
 
-	Func findConstructor_1 P1
-		return jFinish(java_do("call",[nHandle,"findConstructor",P1]))
-
 	Func findConstructor P1,P2
 		return jFinish(java_do("call",[nHandle,"findConstructor",P1,P2]))
-
-	Func findGetter_1 P1
-		return jFinish(java_do("call",[nHandle,"findGetter",P1]))
 
 	Func findGetter P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"findGetter",P1,P2,P3]))
 
-	Func findSetter_1 P1
-		return jFinish(java_do("call",[nHandle,"findSetter",P1]))
-
 	Func findSetter P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"findSetter",P1,P2,P3]))
-
-	Func findSpecial_1 P1
-		return jFinish(java_do("call",[nHandle,"findSpecial",P1]))
 
 	Func findSpecial P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"findSpecial",P1,P2,P3,P4]))
 
-	Func findStatic_1 P1
-		return jFinish(java_do("call",[nHandle,"findStatic",P1]))
-
 	Func findStatic P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"findStatic",P1,P2,P3]))
-
-	Func findStaticGetter_1 P1
-		return jFinish(java_do("call",[nHandle,"findStaticGetter",P1]))
 
 	Func findStaticGetter P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"findStaticGetter",P1,P2,P3]))
 
-	Func findStaticSetter_1 P1
-		return jFinish(java_do("call",[nHandle,"findStaticSetter",P1]))
-
 	Func findStaticSetter P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"findStaticSetter",P1,P2,P3]))
-
-	Func findStaticVarHandle_1 P1
-		return jFinish(java_do("call",[nHandle,"findStaticVarHandle",P1]))
 
 	Func findStaticVarHandle P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"findStaticVarHandle",P1,P2,P3]))
 
-	Func findVarHandle_1 P1
-		return jFinish(java_do("call",[nHandle,"findVarHandle",P1]))
-
 	Func findVarHandle P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"findVarHandle",P1,P2,P3]))
-
-	Func findVirtual_1 P1
-		return jFinish(java_do("call",[nHandle,"findVirtual",P1]))
 
 	Func findVirtual P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"findVirtual",P1,P2,P3]))
@@ -942,9 +723,6 @@ Class MethodHandlesLookup from Object
 
 	Func unreflectSetter P1
 		return jFinish(java_do("call",[nHandle,"unreflectSetter",P1]))
-
-	Func unreflectSpecial_1 P1
-		return jFinish(java_do("call",[nHandle,"unreflectSpecial",P1]))
 
 	Func unreflectSpecial P1,P2
 		return jFinish(java_do("call",[nHandle,"unreflectSpecial",P1,P2]))
@@ -997,10 +775,7 @@ Class MethodHandlesLookupClassOption from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles$Lookup$ClassOption","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles$Lookup$ClassOption","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.invoke.MethodHandles$Lookup$ClassOption","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.invoke.MethodHandles$Lookup$ClassOption","values"]))
@@ -1035,9 +810,6 @@ Class MethodType from Object
 	Func appendParameterTypes P1
 		return jFinish(java_do("call",[nHandle,"appendParameterTypes",P1]))
 
-	Func changeParameterType_1 P1
-		return jFinish(java_do("call",[nHandle,"changeParameterType",P1]))
-
 	Func changeParameterType P1,P2
 		return jFinish(java_do("call",[nHandle,"changeParameterType",P1,P2]))
 
@@ -1050,17 +822,11 @@ Class MethodType from Object
 	Func descriptorString
 		return jFinish(java_do("call",[nHandle,"descriptorString"]))
 
-	Func dropParameterTypes_1 P1
-		return jFinish(java_do("call",[nHandle,"dropParameterTypes",P1]))
-
 	Func dropParameterTypes P1,P2
 		return jFinish(java_do("call",[nHandle,"dropParameterTypes",P1,P2]))
 
 	Func erase
 		return jFinish(java_do("call",[nHandle,"erase"]))
-
-	Func fromMethodDescriptorString_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodType","fromMethodDescriptorString",P1]))
 
 	Func fromMethodDescriptorString P1,P2
 		return jFinish(java_do("scall",["java.lang.invoke.MethodType","fromMethodDescriptorString",P1,P2]))
@@ -1069,22 +835,13 @@ Class MethodType from Object
 		return jFinish(java_do("call",[nHandle,"generic"]))
 
 	Func genericMethodType P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodType","genericMethodType",P1]))
-
-	Func genericMethodType_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodType","genericMethodType",P1]))
-
-	Func genericMethodType_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.invoke.MethodType","genericMethodType",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.invoke.MethodType","genericMethodType",P1]))
 
 	Func hasPrimitives
 		return java_do("call",[nHandle,"hasPrimitives"])
 
 	Func hasWrappers
 		return java_do("call",[nHandle,"hasWrappers"])
-
-	Func insertParameterTypes_1 P1
-		return jFinish(java_do("call",[nHandle,"insertParameterTypes",P1]))
 
 	Func insertParameterTypes P1,P2
 		return jFinish(java_do("call",[nHandle,"insertParameterTypes",P1,P2]))
@@ -1093,16 +850,7 @@ Class MethodType from Object
 		return jFinish(java_do("call",[nHandle,"lastParameterType"]))
 
 	Func methodType P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodType","methodType",P1]))
-
-	Func methodType_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.MethodType","methodType",P1]))
-
-	Func methodType_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.invoke.MethodType","methodType",P1,P2]))
-
-	Func methodType_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.lang.invoke.MethodType","methodType",P1,P2,P3]))
+		return jFinish(java_do("scallone",["java.lang.invoke.MethodType","methodType",P1]))
 
 	Func parameterArray
 		return jFinish(java_do("call",[nHandle,"parameterArray"]))
@@ -1252,14 +1000,8 @@ Class StringConcatFactory from Object
 	Func init
 		return self
 
-	Func makeConcat_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.StringConcatFactory","makeConcat",P1]))
-
 	Func makeConcat P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.invoke.StringConcatFactory","makeConcat",P1,P2,P3]))
-
-	Func makeConcatWithConstants_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.StringConcatFactory","makeConcatWithConstants",P1]))
 
 	Func makeConcatWithConstants P1,P2,P3,P4,P5
 		return jFinish(java_do("scall",["java.lang.invoke.StringConcatFactory","makeConcatWithConstants",P1,P2,P3,P4,P5]))
@@ -1284,9 +1026,6 @@ Class SwitchPoint from Object
 
 	Func init
 		return self
-
-	Func guardWithTest_1 P1
-		return jFinish(java_do("call",[nHandle,"guardWithTest",P1]))
 
 	Func guardWithTest P1,P2
 		return jFinish(java_do("call",[nHandle,"guardWithTest",P1,P2]))
@@ -1343,9 +1082,6 @@ Class TypeDescriptorOfMethod from JavaObject
 	Func init
 		return self
 
-	Func changeParameterType_1 P1
-		return jFinish(java_do("call",[nHandle,"changeParameterType",P1]))
-
 	Func changeParameterType P1,P2
 		return jFinish(java_do("call",[nHandle,"changeParameterType",P1,P2]))
 
@@ -1355,14 +1091,8 @@ Class TypeDescriptorOfMethod from JavaObject
 	Func descriptorString
 		return jFinish(java_do("call",[nHandle,"descriptorString"]))
 
-	Func dropParameterTypes_1 P1
-		return jFinish(java_do("call",[nHandle,"dropParameterTypes",P1]))
-
 	Func dropParameterTypes P1,P2
 		return jFinish(java_do("call",[nHandle,"dropParameterTypes",P1,P2]))
-
-	Func insertParameterTypes_1 P1
-		return jFinish(java_do("call",[nHandle,"insertParameterTypes",P1]))
 
 	Func insertParameterTypes P1,P2
 		return jFinish(java_do("call",[nHandle,"insertParameterTypes",P1,P2]))
@@ -1642,10 +1372,7 @@ Class VarHandleAccessMode from Enum
 		return jFinish(java_do("scall",["java.lang.invoke.VarHandle$AccessMode","valueFromMethodName",P1]))
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.invoke.VarHandle$AccessMode","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.invoke.VarHandle$AccessMode","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.invoke.VarHandle$AccessMode","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.invoke.VarHandle$AccessMode","values"]))
@@ -1767,14 +1494,8 @@ Class VarHandleVarHandleDesc from DynamicConstantDesc
 	Func ofArray P1
 		return jFinish(java_do("scall",["java.lang.invoke.VarHandle$VarHandleDesc","ofArray",P1]))
 
-	Func ofField_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.VarHandle$VarHandleDesc","ofField",P1]))
-
 	Func ofField P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.invoke.VarHandle$VarHandleDesc","ofField",P1,P2,P3]))
-
-	Func ofStaticField_1 P1
-		return jFinish(java_do("scall",["java.lang.invoke.VarHandle$VarHandleDesc","ofStaticField",P1]))
 
 	Func ofStaticField P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.invoke.VarHandle$VarHandleDesc","ofStaticField",P1,P2,P3]))

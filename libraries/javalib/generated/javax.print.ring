@@ -149,10 +149,6 @@ Class CancelablePrintJob from JavaObject
 	Func init
 		return self
 
-	Func addPrintJobAttributeListener_1 P1
-		java_do("call",[nHandle,"addPrintJobAttributeListener",P1])
-		return self
-
 	Func addPrintJobAttributeListener P1,P2
 		java_do("call",[nHandle,"addPrintJobAttributeListener",P1,P2])
 		return self
@@ -170,10 +166,6 @@ Class CancelablePrintJob from JavaObject
 
 	Func getPrintService
 		return jFinish(java_do("call",[nHandle,"getPrintService"]))
-
-	Func print_1 P1
-		java_do("call",[nHandle,"print",P1])
-		return self
 
 	Func print P1,P2
 		java_do("call",[nHandle,"print",P1,P2])
@@ -703,10 +695,6 @@ Class DocPrintJob from JavaObject
 	Func init
 		return self
 
-	Func addPrintJobAttributeListener_1 P1
-		java_do("call",[nHandle,"addPrintJobAttributeListener",P1])
-		return self
-
 	Func addPrintJobAttributeListener P1,P2
 		java_do("call",[nHandle,"addPrintJobAttributeListener",P1,P2])
 		return self
@@ -720,10 +708,6 @@ Class DocPrintJob from JavaObject
 
 	Func getPrintService
 		return jFinish(java_do("call",[nHandle,"getPrintService"]))
-
-	Func print_1 P1
-		java_do("call",[nHandle,"print",P1])
-		return self
 
 	Func print P1,P2
 		java_do("call",[nHandle,"print",P1,P2])
@@ -809,10 +793,6 @@ Class MultiDocPrintJob from JavaObject
 	Func init
 		return self
 
-	Func addPrintJobAttributeListener_1 P1
-		java_do("call",[nHandle,"addPrintJobAttributeListener",P1])
-		return self
-
 	Func addPrintJobAttributeListener P1,P2
 		java_do("call",[nHandle,"addPrintJobAttributeListener",P1,P2])
 		return self
@@ -826,10 +806,6 @@ Class MultiDocPrintJob from JavaObject
 
 	Func getPrintService
 		return jFinish(java_do("call",[nHandle,"getPrintService"]))
-
-	Func print_1 P1
-		java_do("call",[nHandle,"print",P1])
-		return self
 
 	Func print P1,P2
 		java_do("call",[nHandle,"print",P1,P2])
@@ -895,17 +871,11 @@ Class MultiDocPrintService from JavaObject
 	Func getSupportedAttributeCategories
 		return jFinish(java_do("call",[nHandle,"getSupportedAttributeCategories"]))
 
-	Func getSupportedAttributeValues_1 P1
-		return jFinish(java_do("call",[nHandle,"getSupportedAttributeValues",P1]))
-
 	Func getSupportedAttributeValues P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getSupportedAttributeValues",P1,P2,P3]))
 
 	Func getSupportedDocFlavors
 		return jFinish(java_do("call",[nHandle,"getSupportedDocFlavors"]))
-
-	Func getUnsupportedAttributes_1 P1
-		return jFinish(java_do("call",[nHandle,"getUnsupportedAttributes",P1]))
 
 	Func getUnsupportedAttributes P1,P2
 		return jFinish(java_do("call",[nHandle,"getUnsupportedAttributes",P1,P2]))
@@ -915,9 +885,6 @@ Class MultiDocPrintService from JavaObject
 
 	Func isAttributeCategorySupported P1
 		return java_do("call",[nHandle,"isAttributeCategorySupported",P1])
-
-	Func isAttributeValueSupported_1 P1
-		return java_do("call",[nHandle,"isAttributeValueSupported",P1])
 
 	Func isAttributeValueSupported P1,P2,P3
 		return java_do("call",[nHandle,"isAttributeValueSupported",P1,P2,P3])
@@ -1000,17 +967,11 @@ Class PrintService from JavaObject
 	Func getSupportedAttributeCategories
 		return jFinish(java_do("call",[nHandle,"getSupportedAttributeCategories"]))
 
-	Func getSupportedAttributeValues_1 P1
-		return jFinish(java_do("call",[nHandle,"getSupportedAttributeValues",P1]))
-
 	Func getSupportedAttributeValues P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getSupportedAttributeValues",P1,P2,P3]))
 
 	Func getSupportedDocFlavors
 		return jFinish(java_do("call",[nHandle,"getSupportedDocFlavors"]))
-
-	Func getUnsupportedAttributes_1 P1
-		return jFinish(java_do("call",[nHandle,"getUnsupportedAttributes",P1]))
 
 	Func getUnsupportedAttributes P1,P2
 		return jFinish(java_do("call",[nHandle,"getUnsupportedAttributes",P1,P2]))
@@ -1020,9 +981,6 @@ Class PrintService from JavaObject
 
 	Func isAttributeCategorySupported P1
 		return java_do("call",[nHandle,"isAttributeCategorySupported",P1])
-
-	Func isAttributeValueSupported_1 P1
-		return java_do("call",[nHandle,"isAttributeValueSupported",P1])
 
 	Func isAttributeValueSupported P1,P2,P3
 		return java_do("call",[nHandle,"isAttributeValueSupported",P1,P2,P3])
@@ -1058,35 +1016,17 @@ Class PrintServiceLookup from Object
 	Func getDefaultPrintService
 		return jFinish(java_do("call",[nHandle,"getDefaultPrintService"]))
 
-	Func getMultiDocPrintServices_1 P1
-		return jFinish(java_do("call",[nHandle,"getMultiDocPrintServices",P1]))
-
 	Func getMultiDocPrintServices P1,P2
 		return jFinish(java_do("call",[nHandle,"getMultiDocPrintServices",P1,P2]))
 
-	Func getPrintServices_1 P1
-		return jFinish(java_do("call",[nHandle,"getPrintServices",P1]))
-
-	Func getPrintServices
-		return jFinish(java_do("call",[nHandle,"getPrintServices"]))
-
-	Func getPrintServices_0
-		return jFinish(java_do("call",[nHandle,"getPrintServices"]))
-
-	Func getPrintServices_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getPrintServices",P1,P2]))
+	Func getPrintServices P1
+		return jFinish(java_do("callone",[nHandle,"getPrintServices",P1]))
 
 	Func lookupDefaultPrintService
 		return jFinish(java_do("scall",["javax.print.PrintServiceLookup","lookupDefaultPrintService"]))
 
-	Func lookupMultiDocPrintServices_1 P1
-		return jFinish(java_do("scall",["javax.print.PrintServiceLookup","lookupMultiDocPrintServices",P1]))
-
 	Func lookupMultiDocPrintServices P1,P2
 		return jFinish(java_do("scall",["javax.print.PrintServiceLookup","lookupMultiDocPrintServices",P1,P2]))
-
-	Func lookupPrintServices_1 P1
-		return jFinish(java_do("scall",["javax.print.PrintServiceLookup","lookupPrintServices",P1]))
 
 	Func lookupPrintServices P1,P2
 		return jFinish(java_do("scall",["javax.print.PrintServiceLookup","lookupPrintServices",P1,P2]))
@@ -1117,9 +1057,6 @@ Class ServiceUI from Object
 
 	Func init
 		return self
-
-	Func printDialog_1 P1
-		return jFinish(java_do("scall",["javax.print.ServiceUI","printDialog",P1]))
 
 	Func printDialog P1,P2,P3,P4,P5,P6,P7
 		return jFinish(java_do("scall",["javax.print.ServiceUI","printDialog",P1,P2,P3,P4,P5,P6,P7]))
@@ -1152,9 +1089,6 @@ Class ServiceUIFactory from Object
 
 	Func init
 		return self
-
-	Func getUI_1 P1
-		return jFinish(java_do("call",[nHandle,"getUI",P1]))
 
 	Func getUI P1,P2
 		return jFinish(java_do("call",[nHandle,"getUI",P1,P2]))
@@ -1279,26 +1213,17 @@ Class StreamPrintService from Object
 	Func getSupportedAttributeCategories
 		return jFinish(java_do("call",[nHandle,"getSupportedAttributeCategories"]))
 
-	Func getSupportedAttributeValues_1 P1
-		return jFinish(java_do("call",[nHandle,"getSupportedAttributeValues",P1]))
-
 	Func getSupportedAttributeValues P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getSupportedAttributeValues",P1,P2,P3]))
 
 	Func getSupportedDocFlavors
 		return jFinish(java_do("call",[nHandle,"getSupportedDocFlavors"]))
 
-	Func getUnsupportedAttributes_1 P1
-		return jFinish(java_do("call",[nHandle,"getUnsupportedAttributes",P1]))
-
 	Func getUnsupportedAttributes P1,P2
 		return jFinish(java_do("call",[nHandle,"getUnsupportedAttributes",P1,P2]))
 
 	Func isAttributeCategorySupported P1
 		return java_do("call",[nHandle,"isAttributeCategorySupported",P1])
-
-	Func isAttributeValueSupported_1 P1
-		return java_do("call",[nHandle,"isAttributeValueSupported",P1])
 
 	Func isAttributeValueSupported P1,P2,P3
 		return java_do("call",[nHandle,"isAttributeValueSupported",P1,P2,P3])
@@ -1342,9 +1267,6 @@ Class StreamPrintServiceFactory from Object
 
 	Func getSupportedDocFlavors
 		return jFinish(java_do("call",[nHandle,"getSupportedDocFlavors"]))
-
-	Func lookupStreamPrintServiceFactories_1 P1
-		return jFinish(java_do("scall",["javax.print.StreamPrintServiceFactory","lookupStreamPrintServiceFactories",P1]))
 
 	Func lookupStreamPrintServiceFactories P1,P2
 		return jFinish(java_do("scall",["javax.print.StreamPrintServiceFactory","lookupStreamPrintServiceFactories",P1,P2]))

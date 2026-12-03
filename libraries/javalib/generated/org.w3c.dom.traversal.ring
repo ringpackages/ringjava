@@ -37,14 +37,8 @@ Class DocumentTraversal from JavaObject
 	Func init
 		return self
 
-	Func createNodeIterator_1 P1
-		return jFinish(java_do("call",[nHandle,"createNodeIterator",P1]))
-
 	Func createNodeIterator P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"createNodeIterator",P1,P2,P3,P4]))
-
-	Func createTreeWalker_1 P1
-		return jFinish(java_do("call",[nHandle,"createTreeWalker",P1]))
 
 	Func createTreeWalker P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"createTreeWalker",P1,P2,P3,P4]))

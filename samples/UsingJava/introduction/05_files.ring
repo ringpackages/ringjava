@@ -8,10 +8,10 @@ using {
 }
 
 oFiles = new Files
-oPath = oFiles.createTempFile("ringjava",".txt",[])
+oPath = oFiles.createTempFile(["ringjava",".txt",[]])
 ? "temp file: " + oPath.getFileName().toString()
 
-oFiles.writeString(oPath,"first line" + nl + "second line" + nl + "third line",[])
+oFiles.writeString([oPath,"first line" + nl + "second line" + nl + "third line",[]])
 ? oFiles.size(oPath)
 ? oFiles.readString(oPath)
 

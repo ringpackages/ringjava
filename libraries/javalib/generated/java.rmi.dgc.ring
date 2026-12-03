@@ -34,16 +34,9 @@ Class DGC from JavaObject
 	Func init
 		return self
 
-	Func clean_1 P1
-		java_do("call",[nHandle,"clean",P1])
-		return self
-
 	Func clean P1,P2,P3,P4
 		java_do("call",[nHandle,"clean",P1,P2,P3,P4])
 		return self
-
-	Func dirty_1 P1
-		return jFinish(java_do("call",[nHandle,"dirty",P1]))
 
 	Func dirty P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"dirty",P1,P2,P3]))

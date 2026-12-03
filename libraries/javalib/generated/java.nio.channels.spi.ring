@@ -138,9 +138,6 @@ Class AsynchronousChannelProvider from Object
 	Func init
 		return self
 
-	Func openAsynchronousChannelGroup_1 P1
-		return jFinish(java_do("call",[nHandle,"openAsynchronousChannelGroup",P1]))
-
 	Func openAsynchronousChannelGroup P1,P2
 		return jFinish(java_do("call",[nHandle,"openAsynchronousChannelGroup",P1,P2]))
 
@@ -177,14 +174,8 @@ Class SelectorProvider from Object
 	Func inheritedChannel
 		return jFinish(java_do("call",[nHandle,"inheritedChannel"]))
 
-	Func openDatagramChannel
-		return jFinish(java_do("call",[nHandle,"openDatagramChannel"]))
-
-	Func openDatagramChannel_0
-		return jFinish(java_do("call",[nHandle,"openDatagramChannel"]))
-
-	Func openDatagramChannel_1 P1
-		return jFinish(java_do("call",[nHandle,"openDatagramChannel",P1]))
+	Func openDatagramChannel P1
+		return jFinish(java_do("callone",[nHandle,"openDatagramChannel",P1]))
 
 	Func openPipe
 		return jFinish(java_do("call",[nHandle,"openPipe"]))
@@ -192,23 +183,11 @@ Class SelectorProvider from Object
 	Func openSelector
 		return jFinish(java_do("call",[nHandle,"openSelector"]))
 
-	Func openServerSocketChannel
-		return jFinish(java_do("call",[nHandle,"openServerSocketChannel"]))
+	Func openServerSocketChannel P1
+		return jFinish(java_do("callone",[nHandle,"openServerSocketChannel",P1]))
 
-	Func openServerSocketChannel_0
-		return jFinish(java_do("call",[nHandle,"openServerSocketChannel"]))
-
-	Func openServerSocketChannel_1 P1
-		return jFinish(java_do("call",[nHandle,"openServerSocketChannel",P1]))
-
-	Func openSocketChannel
-		return jFinish(java_do("call",[nHandle,"openSocketChannel"]))
-
-	Func openSocketChannel_0
-		return jFinish(java_do("call",[nHandle,"openSocketChannel"]))
-
-	Func openSocketChannel_1 P1
-		return jFinish(java_do("call",[nHandle,"openSocketChannel",P1]))
+	Func openSocketChannel P1
+		return jFinish(java_do("callone",[nHandle,"openSocketChannel",P1]))
 
 	Func provider
 		return jFinish(java_do("scall",["java.nio.channels.spi.SelectorProvider","provider"]))

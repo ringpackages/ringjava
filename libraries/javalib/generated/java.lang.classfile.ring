@@ -472,9 +472,6 @@ Class ClassfileAnnotation from JavaObject
 	Func elements
 		return jFinish(java_do("call",[nHandle,"elements"]))
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.Annotation","of",P1]))
-
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.Annotation","of",P1,P2]))
 
@@ -502,80 +499,41 @@ Class AnnotationElement from JavaObject
 	Func name
 		return jFinish(java_do("call",[nHandle,"name"]))
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.AnnotationElement","of",P1]))
-
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.AnnotationElement","of",P1,P2]))
-
-	Func ofAnnotation_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.AnnotationElement","ofAnnotation",P1]))
 
 	Func ofAnnotation P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.AnnotationElement","ofAnnotation",P1,P2]))
 
-	Func ofArray_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.AnnotationElement","ofArray",P1]))
-
 	Func ofArray P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.AnnotationElement","ofArray",P1,P2]))
-
-	Func ofBoolean_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.AnnotationElement","ofBoolean",P1]))
 
 	Func ofBoolean P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.AnnotationElement","ofBoolean",P1,P2]))
 
-	Func ofByte_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.AnnotationElement","ofByte",P1]))
-
 	Func ofByte P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.AnnotationElement","ofByte",P1,P2]))
-
-	Func ofChar_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.AnnotationElement","ofChar",P1]))
 
 	Func ofChar P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.AnnotationElement","ofChar",P1,P2]))
 
-	Func ofClass_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.AnnotationElement","ofClass",P1]))
-
 	Func ofClass P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.AnnotationElement","ofClass",P1,P2]))
-
-	Func ofDouble_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.AnnotationElement","ofDouble",P1]))
 
 	Func ofDouble P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.AnnotationElement","ofDouble",P1,P2]))
 
-	Func ofFloat_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.AnnotationElement","ofFloat",P1]))
-
 	Func ofFloat P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.AnnotationElement","ofFloat",P1,P2]))
-
-	Func ofInt_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.AnnotationElement","ofInt",P1]))
 
 	Func ofInt P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.AnnotationElement","ofInt",P1,P2]))
 
-	Func ofLong_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.AnnotationElement","ofLong",P1]))
-
 	Func ofLong P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.AnnotationElement","ofLong",P1,P2]))
 
-	Func ofShort_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.AnnotationElement","ofShort",P1]))
-
 	Func ofShort P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.AnnotationElement","ofShort",P1,P2]))
-
-	Func ofString_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.AnnotationElement","ofString",P1]))
 
 	Func ofString P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.AnnotationElement","ofString",P1,P2]))
@@ -640,9 +598,6 @@ Class AnnotationValue from JavaObject
 
 	Func ofDouble P1
 		return jFinish(java_do("scall",["java.lang.classfile.AnnotationValue","ofDouble",P1]))
-
-	Func ofEnum_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.AnnotationValue","ofEnum",P1]))
 
 	Func ofEnum P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.AnnotationValue","ofEnum",P1,P2]))
@@ -1930,18 +1885,11 @@ Class AttributeMapper from JavaObject
 	Func name
 		return jFinish(java_do("call",[nHandle,"name"]))
 
-	Func readAttribute_1 P1
-		return jFinish(java_do("call",[nHandle,"readAttribute",P1]))
-
 	Func readAttribute P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"readAttribute",P1,P2,P3]))
 
 	Func stability
 		return jFinish(java_do("call",[nHandle,"stability"]))
-
-	Func writeAttribute_1 P1
-		java_do("call",[nHandle,"writeAttribute",P1])
-		return self
 
 	Func writeAttribute P1,P2
 		java_do("call",[nHandle,"writeAttribute",P1,P2])
@@ -1974,10 +1922,7 @@ Class AttributeMapperAttributeStability from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.classfile.AttributeMapper$AttributeStability","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.AttributeMapper$AttributeStability","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.classfile.AttributeMapper$AttributeStability","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.classfile.AttributeMapper$AttributeStability","values"]))
@@ -2360,10 +2305,6 @@ Class BufWriter from JavaObject
 	Func constantPool
 		return jFinish(java_do("call",[nHandle,"constantPool"]))
 
-	Func patchInt_1 P1
-		java_do("call",[nHandle,"patchInt",P1])
-		return self
-
 	Func patchInt P1,P2,P3
 		java_do("call",[nHandle,"patchInt",P1,P2,P3])
 		return self
@@ -2376,15 +2317,7 @@ Class BufWriter from JavaObject
 		return java_do("call",[nHandle,"size"])
 
 	Func writeBytes P1
-		java_do("call",[nHandle,"writeBytes",P1])
-		return self
-
-	Func writeBytes_1 P1
-		java_do("call",[nHandle,"writeBytes",P1])
-		return self
-
-	Func writeBytes_3 P1,P2,P3
-		java_do("call",[nHandle,"writeBytes",P1,P2,P3])
+		java_do("callone",[nHandle,"writeBytes",P1])
 		return self
 
 	Func writeDouble P1
@@ -2405,10 +2338,6 @@ Class BufWriter from JavaObject
 
 	Func writeInt P1
 		java_do("call",[nHandle,"writeInt",P1])
-		return self
-
-	Func writeIntBytes_1 P1
-		java_do("call",[nHandle,"writeIntBytes",P1])
 		return self
 
 	Func writeIntBytes P1,P2
@@ -2458,29 +2387,17 @@ Class ClassBuilder from JavaObject
 	Func constantPool
 		return jFinish(java_do("call",[nHandle,"constantPool"]))
 
-	Func transform_1 P1
-		return jFinish(java_do("call",[nHandle,"transform",P1]))
-
 	Func transform P1,P2
 		return jFinish(java_do("call",[nHandle,"transform",P1,P2]))
 
-	Func transformField_1 P1
-		return jFinish(java_do("call",[nHandle,"transformField",P1]))
-
 	Func transformField P1,P2
 		return jFinish(java_do("call",[nHandle,"transformField",P1,P2]))
-
-	Func transformMethod_1 P1
-		return jFinish(java_do("call",[nHandle,"transformMethod",P1]))
 
 	Func transformMethod P1,P2
 		return jFinish(java_do("call",[nHandle,"transformMethod",P1,P2]))
 
 	Func with P1
 		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func withField_1 P1
-		return jFinish(java_do("call",[nHandle,"withField",P1]))
 
 	Func withField P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"withField",P1,P2,P3]))
@@ -2494,23 +2411,14 @@ Class ClassBuilder from JavaObject
 	Func withInterfaceSymbols P1
 		return jFinish(java_do("call",[nHandle,"withInterfaceSymbols",P1]))
 
-	Func withMethod_1 P1
-		return jFinish(java_do("call",[nHandle,"withMethod",P1]))
-
 	Func withMethod P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"withMethod",P1,P2,P3,P4]))
-
-	Func withMethodBody_1 P1
-		return jFinish(java_do("call",[nHandle,"withMethodBody",P1]))
 
 	Func withMethodBody P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"withMethodBody",P1,P2,P3,P4]))
 
 	Func withSuperclass P1
 		return jFinish(java_do("call",[nHandle,"withSuperclass",P1]))
-
-	Func withVersion_1 P1
-		return jFinish(java_do("call",[nHandle,"withVersion",P1]))
 
 	Func withVersion P1,P2
 		return jFinish(java_do("call",[nHandle,"withVersion",P1,P2]))
@@ -2607,57 +2515,18 @@ Class ClassFile from JavaObject
 	Func init
 		return self
 
-	Func build_1 P1
-		return jFinish(java_do("call",[nHandle,"build",P1]))
-
-	Func build P1,P2
-		return jFinish(java_do("call",[nHandle,"build",P1,P2]))
-
-	Func build_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"build",P1,P2]))
-
-	Func build_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"build",P1,P2,P3]))
+	Func build P1
+		return jFinish(java_do("callone",[nHandle,"build",P1]))
 
 	Func buildModule P1
-		return jFinish(java_do("call",[nHandle,"buildModule",P1]))
+		return jFinish(java_do("callone",[nHandle,"buildModule",P1]))
 
-	Func buildModule_1 P1
-		return jFinish(java_do("call",[nHandle,"buildModule",P1]))
-
-	Func buildModule_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"buildModule",P1,P2]))
-
-	Func buildModuleTo_1 P1
-		java_do("call",[nHandle,"buildModuleTo",P1])
+	Func buildModuleTo P1
+		java_do("callone",[nHandle,"buildModuleTo",P1])
 		return self
 
-	Func buildModuleTo P1,P2
-		java_do("call",[nHandle,"buildModuleTo",P1,P2])
-		return self
-
-	Func buildModuleTo_2 P1,P2
-		java_do("call",[nHandle,"buildModuleTo",P1,P2])
-		return self
-
-	Func buildModuleTo_3 P1,P2,P3
-		java_do("call",[nHandle,"buildModuleTo",P1,P2,P3])
-		return self
-
-	Func buildTo_1 P1
-		java_do("call",[nHandle,"buildTo",P1])
-		return self
-
-	Func buildTo P1,P2,P3
-		java_do("call",[nHandle,"buildTo",P1,P2,P3])
-		return self
-
-	Func buildTo_3 P1,P2,P3
-		java_do("call",[nHandle,"buildTo",P1,P2,P3])
-		return self
-
-	Func buildTo_4 P1,P2,P3,P4
-		java_do("call",[nHandle,"buildTo",P1,P2,P3,P4])
+	Func buildTo P1
+		java_do("callone",[nHandle,"buildTo",P1])
 		return self
 
 	Func latestMajorVersion
@@ -2666,29 +2535,14 @@ Class ClassFile from JavaObject
 	Func latestMinorVersion
 		return java_do("scall",["java.lang.classfile.ClassFile","latestMinorVersion"])
 
-	Func of_0
-		return jFinish(java_do("scall",["java.lang.classfile.ClassFile","of"]))
-
 	Func of P1
-		return jFinish(java_do("scall",["java.lang.classfile.ClassFile","of",P1]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.ClassFile","of",P1]))
+		return jFinish(java_do("scallone",["java.lang.classfile.ClassFile","of",P1]))
 
 	Func parse P1
 		return jFinish(java_do("call",[nHandle,"parse",P1]))
 
-	Func transformClass_1 P1
-		return jFinish(java_do("call",[nHandle,"transformClass",P1]))
-
-	Func transformClass P1,P2
-		return jFinish(java_do("call",[nHandle,"transformClass",P1,P2]))
-
-	Func transformClass_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"transformClass",P1,P2]))
-
-	Func transformClass_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"transformClass",P1,P2,P3]))
+	Func transformClass P1
+		return jFinish(java_do("callone",[nHandle,"transformClass",P1]))
 
 	Func verify P1
 		return jFinish(java_do("call",[nHandle,"verify",P1]))
@@ -2892,10 +2746,7 @@ Class ClassFileAttributesProcessingOption from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.classfile.ClassFile$AttributesProcessingOption","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.ClassFile$AttributesProcessingOption","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.classfile.ClassFile$AttributesProcessingOption","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.classfile.ClassFile$AttributesProcessingOption","values"]))
@@ -2934,10 +2785,7 @@ Class ClassFileStackMapsOption from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.classfile.ClassFile$StackMapsOption","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.ClassFile$StackMapsOption","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.classfile.ClassFile$StackMapsOption","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.classfile.ClassFile$StackMapsOption","values"]))
@@ -2975,10 +2823,7 @@ Class ClassFileShortJumpsOption from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.classfile.ClassFile$ShortJumpsOption","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.ClassFile$ShortJumpsOption","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.classfile.ClassFile$ShortJumpsOption","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.classfile.ClassFile$ShortJumpsOption","values"]))
@@ -3013,10 +2858,7 @@ Class ClassFileLineNumbersOption from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.classfile.ClassFile$LineNumbersOption","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.ClassFile$LineNumbersOption","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.classfile.ClassFile$LineNumbersOption","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.classfile.ClassFile$LineNumbersOption","values"]))
@@ -3051,10 +2893,7 @@ Class ClassFileDebugElementsOption from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.classfile.ClassFile$DebugElementsOption","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.ClassFile$DebugElementsOption","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.classfile.ClassFile$DebugElementsOption","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.classfile.ClassFile$DebugElementsOption","values"]))
@@ -3089,10 +2928,7 @@ Class ClassFileDeadLabelsOption from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.classfile.ClassFile$DeadLabelsOption","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.ClassFile$DeadLabelsOption","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.classfile.ClassFile$DeadLabelsOption","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.classfile.ClassFile$DeadLabelsOption","values"]))
@@ -3127,10 +2963,7 @@ Class ClassFileDeadCodeOption from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.classfile.ClassFile$DeadCodeOption","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.ClassFile$DeadCodeOption","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.classfile.ClassFile$DeadCodeOption","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.classfile.ClassFile$DeadCodeOption","values"]))
@@ -3165,10 +2998,7 @@ Class ClassFileConstantPoolSharingOption from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.classfile.ClassFile$ConstantPoolSharingOption","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.ClassFile$ConstantPoolSharingOption","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.classfile.ClassFile$ConstantPoolSharingOption","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.classfile.ClassFile$ConstantPoolSharingOption","values"]))
@@ -3264,9 +3094,6 @@ Class ClassFileBuilder from JavaObject
 	Func constantPool
 		return jFinish(java_do("call",[nHandle,"constantPool"]))
 
-	Func transform_1 P1
-		return jFinish(java_do("call",[nHandle,"transform",P1]))
-
 	Func transform P1,P2
 		return jFinish(java_do("call",[nHandle,"transform",P1,P2]))
 
@@ -3315,10 +3142,6 @@ Class ClassFileTransform from JavaObject
 	Func init
 		return self
 
-	Func accept_1 P1
-		java_do("call",[nHandle,"accept",P1])
-		return self
-
 	Func accept P1,P2
 		java_do("call",[nHandle,"accept",P1,P2])
 		return self
@@ -3361,9 +3184,6 @@ Class ClassFileVersion from JavaObject
 	Func minorVersion
 		return java_do("call",[nHandle,"minorVersion"])
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.ClassFileVersion","of",P1]))
-
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.ClassFileVersion","of",P1,P2]))
 
@@ -3388,23 +3208,14 @@ Class ClassHierarchyResolver from JavaObject
 	Func init
 		return self
 
-	Func cached
-		return jFinish(java_do("call",[nHandle,"cached"]))
-
-	Func cached_0
-		return jFinish(java_do("call",[nHandle,"cached"]))
-
-	Func cached_1 P1
-		return jFinish(java_do("call",[nHandle,"cached",P1]))
+	Func cached P1
+		return jFinish(java_do("callone",[nHandle,"cached",P1]))
 
 	Func defaultResolver
 		return jFinish(java_do("scall",["java.lang.classfile.ClassHierarchyResolver","defaultResolver"]))
 
 	Func getClassInfo P1
 		return jFinish(java_do("call",[nHandle,"getClassInfo",P1]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.ClassHierarchyResolver","of",P1]))
 
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.ClassHierarchyResolver","of",P1,P2]))
@@ -3554,10 +3365,6 @@ Class ClassReader from JavaObject
 	Func classfileLength
 		return java_do("call",[nHandle,"classfileLength"])
 
-	Func copyBytesTo_1 P1
-		java_do("call",[nHandle,"copyBytesTo",P1])
-		return self
-
 	Func copyBytesTo P1,P2,P3
 		java_do("call",[nHandle,"copyBytesTo",P1,P2,P3])
 		return self
@@ -3566,13 +3373,7 @@ Class ClassReader from JavaObject
 		return jFinish(java_do("call",[nHandle,"customAttributes"]))
 
 	Func entryByIndex P1
-		return jFinish(java_do("call",[nHandle,"entryByIndex",P1]))
-
-	Func entryByIndex_1 P1
-		return jFinish(java_do("call",[nHandle,"entryByIndex",P1]))
-
-	Func entryByIndex_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"entryByIndex",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"entryByIndex",P1]))
 
 	Func flags
 		return java_do("call",[nHandle,"flags"])
@@ -3584,9 +3385,6 @@ Class ClassReader from JavaObject
 	Func iterator
 		return jFinish(java_do("call",[nHandle,"iterator"]))
 
-	Func readBytes_1 P1
-		return jFinish(java_do("call",[nHandle,"readBytes",P1]))
-
 	Func readBytes P1,P2
 		return jFinish(java_do("call",[nHandle,"readBytes",P1,P2]))
 
@@ -3594,22 +3392,10 @@ Class ClassReader from JavaObject
 		return java_do("call",[nHandle,"readDouble",P1])
 
 	Func readEntry P1
-		return jFinish(java_do("call",[nHandle,"readEntry",P1]))
-
-	Func readEntry_1 P1
-		return jFinish(java_do("call",[nHandle,"readEntry",P1]))
-
-	Func readEntry_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"readEntry",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"readEntry",P1]))
 
 	Func readEntryOrNull P1
-		return jFinish(java_do("call",[nHandle,"readEntryOrNull",P1]))
-
-	Func readEntryOrNull_1 P1
-		return jFinish(java_do("call",[nHandle,"readEntryOrNull",P1]))
-
-	Func readEntryOrNull_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"readEntryOrNull",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"readEntryOrNull",P1]))
 
 	Func readFloat P1
 		return java_do("call",[nHandle,"readFloat",P1])
@@ -3665,17 +3451,8 @@ Class ClassSignature from JavaObject
 	Func init
 		return self
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.ClassSignature","of",P1]))
-
-	Func of P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.ClassSignature","of",P1,P2]))
-
-	Func of_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.ClassSignature","of",P1,P2]))
-
-	Func of_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.lang.classfile.ClassSignature","of",P1,P2,P3]))
+	Func of P1
+		return jFinish(java_do("scallone",["java.lang.classfile.ClassSignature","of",P1]))
 
 	Func parseFrom P1
 		return jFinish(java_do("scall",["java.lang.classfile.ClassSignature","parseFrom",P1]))
@@ -3714,10 +3491,6 @@ Class ClassTransform from JavaObject
 	Func init
 		return self
 
-	Func accept_1 P1
-		java_do("call",[nHandle,"accept",P1])
-		return self
-
 	Func accept P1,P2
 		java_do("call",[nHandle,"accept",P1,P2])
 		return self
@@ -3746,22 +3519,10 @@ Class ClassTransform from JavaObject
 		return jFinish(java_do("scall",["java.lang.classfile.ClassTransform","transformingFields",P1]))
 
 	Func transformingMethodBodies P1
-		return jFinish(java_do("scall",["java.lang.classfile.ClassTransform","transformingMethodBodies",P1]))
-
-	Func transformingMethodBodies_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.ClassTransform","transformingMethodBodies",P1]))
-
-	Func transformingMethodBodies_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.ClassTransform","transformingMethodBodies",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.classfile.ClassTransform","transformingMethodBodies",P1]))
 
 	Func transformingMethods P1
-		return jFinish(java_do("scall",["java.lang.classfile.ClassTransform","transformingMethods",P1]))
-
-	Func transformingMethods_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.ClassTransform","transformingMethods",P1]))
-
-	Func transformingMethods_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.ClassTransform","transformingMethods",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.classfile.ClassTransform","transformingMethods",P1]))
 
 	Func GetACCEPT_ALL
 		return jFinish(java_do("sget",["java.lang.classfile.ClassTransform","ACCEPT_ALL"]))
@@ -3842,9 +3603,6 @@ Class CodeBuilder from JavaObject
 	Func block P1
 		return jFinish(java_do("call",[nHandle,"block",P1]))
 
-	Func branch_1 P1
-		return jFinish(java_do("call",[nHandle,"branch",P1]))
-
 	Func branch P1,P2
 		return jFinish(java_do("call",[nHandle,"branch",P1,P2]))
 
@@ -3854,9 +3612,6 @@ Class CodeBuilder from JavaObject
 	Func castore
 		return jFinish(java_do("call",[nHandle,"castore"]))
 
-	Func characterRange_1 P1
-		return jFinish(java_do("call",[nHandle,"characterRange",P1]))
-
 	Func characterRange P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"characterRange",P1,P2,P3,P4,P5]))
 
@@ -3865,9 +3620,6 @@ Class CodeBuilder from JavaObject
 
 	Func constantPool
 		return jFinish(java_do("call",[nHandle,"constantPool"]))
-
-	Func conversion_1 P1
-		return jFinish(java_do("call",[nHandle,"conversion",P1]))
 
 	Func conversion P1,P2
 		return jFinish(java_do("call",[nHandle,"conversion",P1,P2]))
@@ -3947,14 +3699,8 @@ Class CodeBuilder from JavaObject
 	Func endLabel
 		return jFinish(java_do("call",[nHandle,"endLabel"]))
 
-	Func exceptionCatch_1 P1
-		return jFinish(java_do("call",[nHandle,"exceptionCatch",P1]))
-
 	Func exceptionCatch P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"exceptionCatch",P1,P2,P3,P4]))
-
-	Func exceptionCatchAll_1 P1
-		return jFinish(java_do("call",[nHandle,"exceptionCatchAll",P1]))
 
 	Func exceptionCatchAll P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"exceptionCatchAll",P1,P2,P3]))
@@ -3995,17 +3741,8 @@ Class CodeBuilder from JavaObject
 	Func fdiv
 		return jFinish(java_do("call",[nHandle,"fdiv"]))
 
-	Func fieldAccess_1 P1
-		return jFinish(java_do("call",[nHandle,"fieldAccess",P1]))
-
-	Func fieldAccess P1,P2
-		return jFinish(java_do("call",[nHandle,"fieldAccess",P1,P2]))
-
-	Func fieldAccess_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"fieldAccess",P1,P2]))
-
-	Func fieldAccess_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"fieldAccess",P1,P2,P3,P4]))
+	Func fieldAccess P1
+		return jFinish(java_do("callone",[nHandle,"fieldAccess",P1]))
 
 	Func fload P1
 		return jFinish(java_do("call",[nHandle,"fload",P1]))
@@ -4029,13 +3766,7 @@ Class CodeBuilder from JavaObject
 		return jFinish(java_do("call",[nHandle,"fsub"]))
 
 	Func getstatic P1
-		return jFinish(java_do("call",[nHandle,"getstatic",P1]))
-
-	Func getstatic_1 P1
-		return jFinish(java_do("call",[nHandle,"getstatic",P1]))
-
-	Func getstatic_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"getstatic",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"getstatic",P1]))
 
 	Func goto_ P1
 		return jFinish(java_do("call",[nHandle,"goto_",P1]))
@@ -4146,28 +3877,10 @@ Class CodeBuilder from JavaObject
 		return jFinish(java_do("call",[nHandle,"ifnull",P1]))
 
 	Func ifThen P1
-		return jFinish(java_do("call",[nHandle,"ifThen",P1]))
+		return jFinish(java_do("callone",[nHandle,"ifThen",P1]))
 
-	Func ifThen_1 P1
-		return jFinish(java_do("call",[nHandle,"ifThen",P1]))
-
-	Func ifThen_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"ifThen",P1,P2]))
-
-	Func ifThenElse_1 P1
-		return jFinish(java_do("call",[nHandle,"ifThenElse",P1]))
-
-	Func ifThenElse P1,P2
-		return jFinish(java_do("call",[nHandle,"ifThenElse",P1,P2]))
-
-	Func ifThenElse_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"ifThenElse",P1,P2]))
-
-	Func ifThenElse_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"ifThenElse",P1,P2,P3]))
-
-	Func iinc_1 P1
-		return jFinish(java_do("call",[nHandle,"iinc",P1]))
+	Func ifThenElse P1
+		return jFinish(java_do("callone",[nHandle,"ifThenElse",P1]))
 
 	Func iinc P1,P2
 		return jFinish(java_do("call",[nHandle,"iinc",P1,P2]))
@@ -4181,62 +3894,23 @@ Class CodeBuilder from JavaObject
 	Func ineg
 		return jFinish(java_do("call",[nHandle,"ineg"]))
 
-	Func invoke_1 P1
-		return jFinish(java_do("call",[nHandle,"invoke",P1]))
-
-	Func invoke P1,P2
-		return jFinish(java_do("call",[nHandle,"invoke",P1,P2]))
-
-	Func invoke_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"invoke",P1,P2]))
-
-	Func invoke_5 P1,P2,P3,P4,P5
-		return jFinish(java_do("call",[nHandle,"invoke",P1,P2,P3,P4,P5]))
+	Func invoke P1
+		return jFinish(java_do("callone",[nHandle,"invoke",P1]))
 
 	Func invokedynamic P1
 		return jFinish(java_do("call",[nHandle,"invokedynamic",P1]))
 
 	Func invokeinterface P1
-		return jFinish(java_do("call",[nHandle,"invokeinterface",P1]))
-
-	Func invokeinterface_1 P1
-		return jFinish(java_do("call",[nHandle,"invokeinterface",P1]))
-
-	Func invokeinterface_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"invokeinterface",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"invokeinterface",P1]))
 
 	Func invokespecial P1
-		return jFinish(java_do("call",[nHandle,"invokespecial",P1]))
-
-	Func invokespecial_1 P1
-		return jFinish(java_do("call",[nHandle,"invokespecial",P1]))
-
-	Func invokespecial_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"invokespecial",P1,P2,P3]))
-
-	Func invokespecial_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"invokespecial",P1,P2,P3,P4]))
+		return jFinish(java_do("callone",[nHandle,"invokespecial",P1]))
 
 	Func invokestatic P1
-		return jFinish(java_do("call",[nHandle,"invokestatic",P1]))
-
-	Func invokestatic_1 P1
-		return jFinish(java_do("call",[nHandle,"invokestatic",P1]))
-
-	Func invokestatic_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"invokestatic",P1,P2,P3]))
-
-	Func invokestatic_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"invokestatic",P1,P2,P3,P4]))
+		return jFinish(java_do("callone",[nHandle,"invokestatic",P1]))
 
 	Func invokevirtual P1
-		return jFinish(java_do("call",[nHandle,"invokevirtual",P1]))
-
-	Func invokevirtual_1 P1
-		return jFinish(java_do("call",[nHandle,"invokevirtual",P1]))
-
-	Func invokevirtual_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"invokevirtual",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"invokevirtual",P1]))
 
 	Func ior
 		return jFinish(java_do("call",[nHandle,"ior"]))
@@ -4319,26 +3993,14 @@ Class CodeBuilder from JavaObject
 	Func loadConstant P1
 		return jFinish(java_do("call",[nHandle,"loadConstant",P1]))
 
-	Func loadLocal_1 P1
-		return jFinish(java_do("call",[nHandle,"loadLocal",P1]))
-
 	Func loadLocal P1,P2
 		return jFinish(java_do("call",[nHandle,"loadLocal",P1,P2]))
-
-	Func localVariable_1 P1
-		return jFinish(java_do("call",[nHandle,"localVariable",P1]))
 
 	Func localVariable P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"localVariable",P1,P2,P3,P4,P5]))
 
-	Func localVariableType_1 P1
-		return jFinish(java_do("call",[nHandle,"localVariableType",P1]))
-
 	Func localVariableType P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"localVariableType",P1,P2,P3,P4,P5]))
-
-	Func lookupswitch_1 P1
-		return jFinish(java_do("call",[nHandle,"lookupswitch",P1]))
 
 	Func lookupswitch P1,P2
 		return jFinish(java_do("call",[nHandle,"lookupswitch",P1,P2]))
@@ -4376,9 +4038,6 @@ Class CodeBuilder from JavaObject
 	Func monitorexit
 		return jFinish(java_do("call",[nHandle,"monitorexit"]))
 
-	Func multianewarray_1 P1
-		return jFinish(java_do("call",[nHandle,"multianewarray",P1]))
-
 	Func multianewarray P1,P2
 		return jFinish(java_do("call",[nHandle,"multianewarray",P1,P2]))
 
@@ -4407,34 +4066,16 @@ Class CodeBuilder from JavaObject
 		return jFinish(java_do("call",[nHandle,"pop2"]))
 
 	Func putfield P1
-		return jFinish(java_do("call",[nHandle,"putfield",P1]))
-
-	Func putfield_1 P1
-		return jFinish(java_do("call",[nHandle,"putfield",P1]))
-
-	Func putfield_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"putfield",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"putfield",P1]))
 
 	Func putstatic P1
-		return jFinish(java_do("call",[nHandle,"putstatic",P1]))
-
-	Func putstatic_1 P1
-		return jFinish(java_do("call",[nHandle,"putstatic",P1]))
-
-	Func putstatic_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"putstatic",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"putstatic",P1]))
 
 	Func receiverSlot
 		return java_do("call",[nHandle,"receiverSlot"])
 
-	Func return_
-		return jFinish(java_do("call",[nHandle,"return_"]))
-
-	Func return__0
-		return jFinish(java_do("call",[nHandle,"return_"]))
-
-	Func return__1 P1
-		return jFinish(java_do("call",[nHandle,"return_",P1]))
+	Func return_ P1
+		return jFinish(java_do("callone",[nHandle,"return_",P1]))
 
 	Func saload
 		return jFinish(java_do("call",[nHandle,"saload"]))
@@ -4448,41 +4089,20 @@ Class CodeBuilder from JavaObject
 	Func startLabel
 		return jFinish(java_do("call",[nHandle,"startLabel"]))
 
-	Func storeLocal_1 P1
-		return jFinish(java_do("call",[nHandle,"storeLocal",P1]))
-
 	Func storeLocal P1,P2
 		return jFinish(java_do("call",[nHandle,"storeLocal",P1,P2]))
 
 	Func swap
 		return jFinish(java_do("call",[nHandle,"swap"]))
 
-	Func tableswitch_1 P1
-		return jFinish(java_do("call",[nHandle,"tableswitch",P1]))
-
-	Func tableswitch P1,P2
-		return jFinish(java_do("call",[nHandle,"tableswitch",P1,P2]))
-
-	Func tableswitch_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"tableswitch",P1,P2]))
-
-	Func tableswitch_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"tableswitch",P1,P2,P3,P4]))
-
-	Func transform_1 P1
-		return jFinish(java_do("call",[nHandle,"transform",P1]))
+	Func tableswitch P1
+		return jFinish(java_do("callone",[nHandle,"tableswitch",P1]))
 
 	Func transform P1,P2
 		return jFinish(java_do("call",[nHandle,"transform",P1,P2]))
 
-	Func transforming_1 P1
-		return jFinish(java_do("call",[nHandle,"transforming",P1]))
-
 	Func transforming P1,P2
 		return jFinish(java_do("call",[nHandle,"transforming",P1,P2]))
-
-	Func trying_1 P1
-		return jFinish(java_do("call",[nHandle,"trying",P1]))
 
 	Func trying P1,P2
 		return jFinish(java_do("call",[nHandle,"trying",P1,P2]))
@@ -4511,18 +4131,12 @@ Class CodeBuilderCatchBuilder from JavaObject
 	Func init
 		return self
 
-	Func catching_1 P1
-		return jFinish(java_do("call",[nHandle,"catching",P1]))
-
 	Func catching P1,P2
 		return jFinish(java_do("call",[nHandle,"catching",P1,P2]))
 
 	Func catchingAll P1
 		java_do("call",[nHandle,"catchingAll",P1])
 		return self
-
-	Func catchingMulti_1 P1
-		return jFinish(java_do("call",[nHandle,"catchingMulti",P1]))
 
 	Func catchingMulti P1,P2
 		return jFinish(java_do("call",[nHandle,"catchingMulti",P1,P2]))
@@ -4603,9 +4217,6 @@ Class CodeBuilderBlockCodeBuilder from JavaObject
 	Func block P1
 		return jFinish(java_do("call",[nHandle,"block",P1]))
 
-	Func branch_1 P1
-		return jFinish(java_do("call",[nHandle,"branch",P1]))
-
 	Func branch P1,P2
 		return jFinish(java_do("call",[nHandle,"branch",P1,P2]))
 
@@ -4618,9 +4229,6 @@ Class CodeBuilderBlockCodeBuilder from JavaObject
 	Func castore
 		return jFinish(java_do("call",[nHandle,"castore"]))
 
-	Func characterRange_1 P1
-		return jFinish(java_do("call",[nHandle,"characterRange",P1]))
-
 	Func characterRange P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"characterRange",P1,P2,P3,P4,P5]))
 
@@ -4629,9 +4237,6 @@ Class CodeBuilderBlockCodeBuilder from JavaObject
 
 	Func constantPool
 		return jFinish(java_do("call",[nHandle,"constantPool"]))
-
-	Func conversion_1 P1
-		return jFinish(java_do("call",[nHandle,"conversion",P1]))
 
 	Func conversion P1,P2
 		return jFinish(java_do("call",[nHandle,"conversion",P1,P2]))
@@ -4711,14 +4316,8 @@ Class CodeBuilderBlockCodeBuilder from JavaObject
 	Func endLabel
 		return jFinish(java_do("call",[nHandle,"endLabel"]))
 
-	Func exceptionCatch_1 P1
-		return jFinish(java_do("call",[nHandle,"exceptionCatch",P1]))
-
 	Func exceptionCatch P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"exceptionCatch",P1,P2,P3,P4]))
-
-	Func exceptionCatchAll_1 P1
-		return jFinish(java_do("call",[nHandle,"exceptionCatchAll",P1]))
 
 	Func exceptionCatchAll P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"exceptionCatchAll",P1,P2,P3]))
@@ -4759,17 +4358,8 @@ Class CodeBuilderBlockCodeBuilder from JavaObject
 	Func fdiv
 		return jFinish(java_do("call",[nHandle,"fdiv"]))
 
-	Func fieldAccess_1 P1
-		return jFinish(java_do("call",[nHandle,"fieldAccess",P1]))
-
-	Func fieldAccess P1,P2
-		return jFinish(java_do("call",[nHandle,"fieldAccess",P1,P2]))
-
-	Func fieldAccess_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"fieldAccess",P1,P2]))
-
-	Func fieldAccess_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"fieldAccess",P1,P2,P3,P4]))
+	Func fieldAccess P1
+		return jFinish(java_do("callone",[nHandle,"fieldAccess",P1]))
 
 	Func fload P1
 		return jFinish(java_do("call",[nHandle,"fload",P1]))
@@ -4793,13 +4383,7 @@ Class CodeBuilderBlockCodeBuilder from JavaObject
 		return jFinish(java_do("call",[nHandle,"fsub"]))
 
 	Func getstatic P1
-		return jFinish(java_do("call",[nHandle,"getstatic",P1]))
-
-	Func getstatic_1 P1
-		return jFinish(java_do("call",[nHandle,"getstatic",P1]))
-
-	Func getstatic_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"getstatic",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"getstatic",P1]))
 
 	Func goto_ P1
 		return jFinish(java_do("call",[nHandle,"goto_",P1]))
@@ -4910,28 +4494,10 @@ Class CodeBuilderBlockCodeBuilder from JavaObject
 		return jFinish(java_do("call",[nHandle,"ifnull",P1]))
 
 	Func ifThen P1
-		return jFinish(java_do("call",[nHandle,"ifThen",P1]))
+		return jFinish(java_do("callone",[nHandle,"ifThen",P1]))
 
-	Func ifThen_1 P1
-		return jFinish(java_do("call",[nHandle,"ifThen",P1]))
-
-	Func ifThen_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"ifThen",P1,P2]))
-
-	Func ifThenElse_1 P1
-		return jFinish(java_do("call",[nHandle,"ifThenElse",P1]))
-
-	Func ifThenElse P1,P2
-		return jFinish(java_do("call",[nHandle,"ifThenElse",P1,P2]))
-
-	Func ifThenElse_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"ifThenElse",P1,P2]))
-
-	Func ifThenElse_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"ifThenElse",P1,P2,P3]))
-
-	Func iinc_1 P1
-		return jFinish(java_do("call",[nHandle,"iinc",P1]))
+	Func ifThenElse P1
+		return jFinish(java_do("callone",[nHandle,"ifThenElse",P1]))
 
 	Func iinc P1,P2
 		return jFinish(java_do("call",[nHandle,"iinc",P1,P2]))
@@ -4945,62 +4511,23 @@ Class CodeBuilderBlockCodeBuilder from JavaObject
 	Func ineg
 		return jFinish(java_do("call",[nHandle,"ineg"]))
 
-	Func invoke_1 P1
-		return jFinish(java_do("call",[nHandle,"invoke",P1]))
-
-	Func invoke P1,P2
-		return jFinish(java_do("call",[nHandle,"invoke",P1,P2]))
-
-	Func invoke_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"invoke",P1,P2]))
-
-	Func invoke_5 P1,P2,P3,P4,P5
-		return jFinish(java_do("call",[nHandle,"invoke",P1,P2,P3,P4,P5]))
+	Func invoke P1
+		return jFinish(java_do("callone",[nHandle,"invoke",P1]))
 
 	Func invokedynamic P1
 		return jFinish(java_do("call",[nHandle,"invokedynamic",P1]))
 
 	Func invokeinterface P1
-		return jFinish(java_do("call",[nHandle,"invokeinterface",P1]))
-
-	Func invokeinterface_1 P1
-		return jFinish(java_do("call",[nHandle,"invokeinterface",P1]))
-
-	Func invokeinterface_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"invokeinterface",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"invokeinterface",P1]))
 
 	Func invokespecial P1
-		return jFinish(java_do("call",[nHandle,"invokespecial",P1]))
-
-	Func invokespecial_1 P1
-		return jFinish(java_do("call",[nHandle,"invokespecial",P1]))
-
-	Func invokespecial_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"invokespecial",P1,P2,P3]))
-
-	Func invokespecial_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"invokespecial",P1,P2,P3,P4]))
+		return jFinish(java_do("callone",[nHandle,"invokespecial",P1]))
 
 	Func invokestatic P1
-		return jFinish(java_do("call",[nHandle,"invokestatic",P1]))
-
-	Func invokestatic_1 P1
-		return jFinish(java_do("call",[nHandle,"invokestatic",P1]))
-
-	Func invokestatic_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"invokestatic",P1,P2,P3]))
-
-	Func invokestatic_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"invokestatic",P1,P2,P3,P4]))
+		return jFinish(java_do("callone",[nHandle,"invokestatic",P1]))
 
 	Func invokevirtual P1
-		return jFinish(java_do("call",[nHandle,"invokevirtual",P1]))
-
-	Func invokevirtual_1 P1
-		return jFinish(java_do("call",[nHandle,"invokevirtual",P1]))
-
-	Func invokevirtual_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"invokevirtual",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"invokevirtual",P1]))
 
 	Func ior
 		return jFinish(java_do("call",[nHandle,"ior"]))
@@ -5083,26 +4610,14 @@ Class CodeBuilderBlockCodeBuilder from JavaObject
 	Func loadConstant P1
 		return jFinish(java_do("call",[nHandle,"loadConstant",P1]))
 
-	Func loadLocal_1 P1
-		return jFinish(java_do("call",[nHandle,"loadLocal",P1]))
-
 	Func loadLocal P1,P2
 		return jFinish(java_do("call",[nHandle,"loadLocal",P1,P2]))
-
-	Func localVariable_1 P1
-		return jFinish(java_do("call",[nHandle,"localVariable",P1]))
 
 	Func localVariable P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"localVariable",P1,P2,P3,P4,P5]))
 
-	Func localVariableType_1 P1
-		return jFinish(java_do("call",[nHandle,"localVariableType",P1]))
-
 	Func localVariableType P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"localVariableType",P1,P2,P3,P4,P5]))
-
-	Func lookupswitch_1 P1
-		return jFinish(java_do("call",[nHandle,"lookupswitch",P1]))
 
 	Func lookupswitch P1,P2
 		return jFinish(java_do("call",[nHandle,"lookupswitch",P1,P2]))
@@ -5140,9 +4655,6 @@ Class CodeBuilderBlockCodeBuilder from JavaObject
 	Func monitorexit
 		return jFinish(java_do("call",[nHandle,"monitorexit"]))
 
-	Func multianewarray_1 P1
-		return jFinish(java_do("call",[nHandle,"multianewarray",P1]))
-
 	Func multianewarray P1,P2
 		return jFinish(java_do("call",[nHandle,"multianewarray",P1,P2]))
 
@@ -5171,34 +4683,16 @@ Class CodeBuilderBlockCodeBuilder from JavaObject
 		return jFinish(java_do("call",[nHandle,"pop2"]))
 
 	Func putfield P1
-		return jFinish(java_do("call",[nHandle,"putfield",P1]))
-
-	Func putfield_1 P1
-		return jFinish(java_do("call",[nHandle,"putfield",P1]))
-
-	Func putfield_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"putfield",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"putfield",P1]))
 
 	Func putstatic P1
-		return jFinish(java_do("call",[nHandle,"putstatic",P1]))
-
-	Func putstatic_1 P1
-		return jFinish(java_do("call",[nHandle,"putstatic",P1]))
-
-	Func putstatic_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"putstatic",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"putstatic",P1]))
 
 	Func receiverSlot
 		return java_do("call",[nHandle,"receiverSlot"])
 
-	Func return_
-		return jFinish(java_do("call",[nHandle,"return_"]))
-
-	Func return__0
-		return jFinish(java_do("call",[nHandle,"return_"]))
-
-	Func return__1 P1
-		return jFinish(java_do("call",[nHandle,"return_",P1]))
+	Func return_ P1
+		return jFinish(java_do("callone",[nHandle,"return_",P1]))
 
 	Func saload
 		return jFinish(java_do("call",[nHandle,"saload"]))
@@ -5212,41 +4706,20 @@ Class CodeBuilderBlockCodeBuilder from JavaObject
 	Func startLabel
 		return jFinish(java_do("call",[nHandle,"startLabel"]))
 
-	Func storeLocal_1 P1
-		return jFinish(java_do("call",[nHandle,"storeLocal",P1]))
-
 	Func storeLocal P1,P2
 		return jFinish(java_do("call",[nHandle,"storeLocal",P1,P2]))
 
 	Func swap
 		return jFinish(java_do("call",[nHandle,"swap"]))
 
-	Func tableswitch_1 P1
-		return jFinish(java_do("call",[nHandle,"tableswitch",P1]))
-
-	Func tableswitch P1,P2
-		return jFinish(java_do("call",[nHandle,"tableswitch",P1,P2]))
-
-	Func tableswitch_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"tableswitch",P1,P2]))
-
-	Func tableswitch_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"tableswitch",P1,P2,P3,P4]))
-
-	Func transform_1 P1
-		return jFinish(java_do("call",[nHandle,"transform",P1]))
+	Func tableswitch P1
+		return jFinish(java_do("callone",[nHandle,"tableswitch",P1]))
 
 	Func transform P1,P2
 		return jFinish(java_do("call",[nHandle,"transform",P1,P2]))
 
-	Func transforming_1 P1
-		return jFinish(java_do("call",[nHandle,"transforming",P1]))
-
 	Func transforming P1,P2
 		return jFinish(java_do("call",[nHandle,"transforming",P1,P2]))
-
-	Func trying_1 P1
-		return jFinish(java_do("call",[nHandle,"trying",P1]))
 
 	Func trying P1,P2
 		return jFinish(java_do("call",[nHandle,"trying",P1,P2]))
@@ -5350,10 +4823,6 @@ Class CodeTransform from JavaObject
 	ok
 
 	Func init
-		return self
-
-	Func accept_1 P1
-		java_do("call",[nHandle,"accept",P1])
 		return self
 
 	Func accept P1,P2
@@ -5478,9 +4947,6 @@ Class FieldBuilder from JavaObject
 	Func constantPool
 		return jFinish(java_do("call",[nHandle,"constantPool"]))
 
-	Func transform_1 P1
-		return jFinish(java_do("call",[nHandle,"transform",P1]))
-
 	Func transform P1,P2
 		return jFinish(java_do("call",[nHandle,"transform",P1,P2]))
 
@@ -5595,10 +5061,6 @@ Class FieldTransform from JavaObject
 	ok
 
 	Func init
-		return self
-
-	Func accept_1 P1
-		java_do("call",[nHandle,"accept",P1])
 		return self
 
 	Func accept P1,P2
@@ -5737,14 +5199,8 @@ Class MethodBuilder from JavaObject
 	Func constantPool
 		return jFinish(java_do("call",[nHandle,"constantPool"]))
 
-	Func transform_1 P1
-		return jFinish(java_do("call",[nHandle,"transform",P1]))
-
 	Func transform P1,P2
 		return jFinish(java_do("call",[nHandle,"transform",P1,P2]))
-
-	Func transformCode_1 P1
-		return jFinish(java_do("call",[nHandle,"transformCode",P1]))
 
 	Func transformCode P1,P2
 		return jFinish(java_do("call",[nHandle,"transformCode",P1,P2]))
@@ -5871,16 +5327,7 @@ Class MethodSignature from JavaObject
 		return jFinish(java_do("call",[nHandle,"arguments"]))
 
 	Func of P1
-		return jFinish(java_do("scall",["java.lang.classfile.MethodSignature","of",P1]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.MethodSignature","of",P1]))
-
-	Func of_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.MethodSignature","of",P1,P2]))
-
-	Func of_4 P1,P2,P3,P4
-		return jFinish(java_do("scall",["java.lang.classfile.MethodSignature","of",P1,P2,P3,P4]))
+		return jFinish(java_do("scallone",["java.lang.classfile.MethodSignature","of",P1]))
 
 	Func parseFrom P1
 		return jFinish(java_do("scall",["java.lang.classfile.MethodSignature","parseFrom",P1]))
@@ -5917,10 +5364,6 @@ Class MethodTransform from JavaObject
 	ok
 
 	Func init
-		return self
-
-	Func accept_1 P1
-		java_do("call",[nHandle,"accept",P1])
 		return self
 
 	Func accept P1,P2
@@ -6198,10 +5641,7 @@ Class Opcode from Enum
 		return java_do("call",[nHandle,"sizeIfFixed"])
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.classfile.Opcode","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.Opcode","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.classfile.Opcode","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.classfile.Opcode","values"]))
@@ -6887,10 +6327,7 @@ Class OpcodeKind from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.classfile.Opcode$Kind","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.Opcode$Kind","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.classfile.Opcode$Kind","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.classfile.Opcode$Kind","values"]))
@@ -7049,13 +6486,7 @@ Class SignatureArrayTypeSig from JavaObject
 		return jFinish(java_do("call",[nHandle,"componentSignature"]))
 
 	Func of P1
-		return jFinish(java_do("scall",["java.lang.classfile.Signature$ArrayTypeSig","of",P1]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.Signature$ArrayTypeSig","of",P1]))
-
-	Func of_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.Signature$ArrayTypeSig","of",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.classfile.Signature$ArrayTypeSig","of",P1]))
 
 	Func signatureString
 		return jFinish(java_do("call",[nHandle,"signatureString"]))
@@ -7110,9 +6541,6 @@ Class SignatureTypeArg from JavaObject
 
 	Func init
 		return self
-
-	Func bounded_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.Signature$TypeArg","bounded",P1]))
 
 	Func bounded P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.Signature$TypeArg","bounded",P1,P2]))
@@ -7181,10 +6609,7 @@ Class SignatureTypeArgBoundedWildcardIndicator from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.classfile.Signature$TypeArg$Bounded$WildcardIndicator","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.Signature$TypeArg$Bounded$WildcardIndicator","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.classfile.Signature$TypeArg$Bounded$WildcardIndicator","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.classfile.Signature$TypeArg$Bounded$WildcardIndicator","values"]))
@@ -7246,17 +6671,8 @@ Class SignatureClassTypeSig from JavaObject
 	Func className
 		return jFinish(java_do("call",[nHandle,"className"]))
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.Signature$ClassTypeSig","of",P1]))
-
-	Func of P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.Signature$ClassTypeSig","of",P1,P2]))
-
-	Func of_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.Signature$ClassTypeSig","of",P1,P2]))
-
-	Func of_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.lang.classfile.Signature$ClassTypeSig","of",P1,P2,P3]))
+	Func of P1
+		return jFinish(java_do("scallone",["java.lang.classfile.Signature$ClassTypeSig","of",P1]))
 
 	Func outerType
 		return jFinish(java_do("call",[nHandle,"outerType"]))
@@ -7320,9 +6736,6 @@ Class SignatureTypeParam from JavaObject
 
 	Func interfaceBounds
 		return jFinish(java_do("call",[nHandle,"interfaceBounds"]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.Signature$TypeParam","of",P1]))
 
 	Func of P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.classfile.Signature$TypeParam","of",P1,P2,P3]))
@@ -7432,9 +6845,6 @@ Class TypeAnnotation from JavaObject
 	Func annotation
 		return jFinish(java_do("call",[nHandle,"annotation"]))
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation","of",P1]))
-
 	Func of P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation","of",P1,P2,P3]))
 
@@ -7490,9 +6900,6 @@ Class TypeAnnotationTargetInfo from JavaObject
 	Func of P1
 		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","of",P1]))
 
-	Func ofCastExpr_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofCastExpr",P1]))
-
 	Func ofCastExpr P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofCastExpr",P1,P2]))
 
@@ -7502,23 +6909,14 @@ Class TypeAnnotationTargetInfo from JavaObject
 	Func ofClassTypeParameter P1
 		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofClassTypeParameter",P1]))
 
-	Func ofClassTypeParameterBound_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofClassTypeParameterBound",P1]))
-
 	Func ofClassTypeParameterBound P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofClassTypeParameterBound",P1,P2]))
-
-	Func ofConstructorInvocationTypeArgument_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofConstructorInvocationTypeArgument",P1]))
 
 	Func ofConstructorInvocationTypeArgument P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofConstructorInvocationTypeArgument",P1,P2]))
 
 	Func ofConstructorReference P1
 		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofConstructorReference",P1]))
-
-	Func ofConstructorReferenceTypeArgument_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofConstructorReferenceTypeArgument",P1]))
 
 	Func ofConstructorReferenceTypeArgument P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofConstructorReferenceTypeArgument",P1,P2]))
@@ -7538,9 +6936,6 @@ Class TypeAnnotationTargetInfo from JavaObject
 	Func ofMethodFormalParameter P1
 		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofMethodFormalParameter",P1]))
 
-	Func ofMethodInvocationTypeArgument_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofMethodInvocationTypeArgument",P1]))
-
 	Func ofMethodInvocationTypeArgument P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofMethodInvocationTypeArgument",P1,P2]))
 
@@ -7549,9 +6944,6 @@ Class TypeAnnotationTargetInfo from JavaObject
 
 	Func ofMethodReference P1
 		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofMethodReference",P1]))
-
-	Func ofMethodReferenceTypeArgument_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofMethodReferenceTypeArgument",P1]))
 
 	Func ofMethodReferenceTypeArgument P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofMethodReferenceTypeArgument",P1,P2]))
@@ -7562,17 +6954,11 @@ Class TypeAnnotationTargetInfo from JavaObject
 	Func ofMethodTypeParameter P1
 		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofMethodTypeParameter",P1]))
 
-	Func ofMethodTypeParameterBound_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofMethodTypeParameterBound",P1]))
-
 	Func ofMethodTypeParameterBound P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofMethodTypeParameterBound",P1,P2]))
 
 	Func ofNewExpr P1
 		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofNewExpr",P1]))
-
-	Func ofOffset_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofOffset",P1]))
 
 	Func ofOffset P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofOffset",P1,P2]))
@@ -7583,26 +6969,14 @@ Class TypeAnnotationTargetInfo from JavaObject
 	Func ofThrows P1
 		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofThrows",P1]))
 
-	Func ofTypeArgument_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofTypeArgument",P1]))
-
 	Func ofTypeArgument P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofTypeArgument",P1,P2,P3]))
-
-	Func ofTypeParameter_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofTypeParameter",P1]))
 
 	Func ofTypeParameter P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofTypeParameter",P1,P2]))
 
-	Func ofTypeParameterBound_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofTypeParameterBound",P1]))
-
 	Func ofTypeParameterBound P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofTypeParameterBound",P1,P2,P3]))
-
-	Func ofVariable_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofVariable",P1]))
 
 	Func ofVariable P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetInfo","ofVariable",P1,P2]))
@@ -7703,9 +7077,6 @@ Class TypeAnnotationTypePathComponent from JavaObject
 	Func init
 		return self
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TypePathComponent","of",P1]))
-
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TypePathComponent","of",P1,P2]))
 
@@ -7753,10 +7124,7 @@ Class TypeAnnotationTypePathComponentKind from Enum
 		return java_do("call",[nHandle,"tag"])
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TypePathComponent$Kind","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TypePathComponent$Kind","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.classfile.TypeAnnotation$TypePathComponent$Kind","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TypePathComponent$Kind","values"]))
@@ -8156,9 +7524,6 @@ Class TypeAnnotationLocalVarTargetInfo from JavaObject
 
 	Func index
 		return java_do("call",[nHandle,"index"])
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$LocalVarTargetInfo","of",P1]))
 
 	Func of P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$LocalVarTargetInfo","of",P1,P2,P3]))
@@ -9041,10 +8406,7 @@ Class TypeAnnotationTargetType from Enum
 		return java_do("call",[nHandle,"targetTypeValue"])
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetType","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetType","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.classfile.TypeAnnotation$TargetType","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.classfile.TypeAnnotation$TargetType","values"]))
@@ -9165,10 +8527,7 @@ Class TypeKind from Enum
 		return jFinish(java_do("call",[nHandle,"upperBound"]))
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.classfile.TypeKind","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.TypeKind","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.classfile.TypeKind","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.classfile.TypeKind","values"]))

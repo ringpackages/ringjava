@@ -394,32 +394,14 @@ Class AudioSystem from Object
 	Func getAudioFileFormat P1
 		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getAudioFileFormat",P1]))
 
-	Func getAudioFileTypes
-		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getAudioFileTypes"]))
-
-	Func getAudioFileTypes_0
-		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getAudioFileTypes"]))
-
-	Func getAudioFileTypes_1 P1
-		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getAudioFileTypes",P1]))
+	Func getAudioFileTypes P1
+		return jFinish(java_do("scallone",["javax.sound.sampled.AudioSystem","getAudioFileTypes",P1]))
 
 	Func getAudioInputStream P1
-		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getAudioInputStream",P1]))
+		return jFinish(java_do("scallone",["javax.sound.sampled.AudioSystem","getAudioInputStream",P1]))
 
-	Func getAudioInputStream_1 P1
-		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getAudioInputStream",P1]))
-
-	Func getAudioInputStream_2 P1,P2
-		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getAudioInputStream",P1,P2]))
-
-	Func getClip
-		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getClip"]))
-
-	Func getClip_0
-		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getClip"]))
-
-	Func getClip_1 P1
-		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getClip",P1]))
+	Func getClip P1
+		return jFinish(java_do("scallone",["javax.sound.sampled.AudioSystem","getClip",P1]))
 
 	Func getLine P1
 		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getLine",P1]))
@@ -431,31 +413,16 @@ Class AudioSystem from Object
 		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getMixerInfo"]))
 
 	Func getSourceDataLine P1
-		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getSourceDataLine",P1]))
-
-	Func getSourceDataLine_1 P1
-		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getSourceDataLine",P1]))
-
-	Func getSourceDataLine_2 P1,P2
-		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getSourceDataLine",P1,P2]))
+		return jFinish(java_do("scallone",["javax.sound.sampled.AudioSystem","getSourceDataLine",P1]))
 
 	Func getSourceLineInfo P1
 		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getSourceLineInfo",P1]))
 
 	Func getTargetDataLine P1
-		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getTargetDataLine",P1]))
-
-	Func getTargetDataLine_1 P1
-		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getTargetDataLine",P1]))
-
-	Func getTargetDataLine_2 P1,P2
-		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getTargetDataLine",P1,P2]))
+		return jFinish(java_do("scallone",["javax.sound.sampled.AudioSystem","getTargetDataLine",P1]))
 
 	Func getTargetEncodings P1
 		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getTargetEncodings",P1]))
-
-	Func getTargetFormats_1 P1
-		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getTargetFormats",P1]))
 
 	Func getTargetFormats P1,P2
 		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getTargetFormats",P1,P2]))
@@ -463,26 +430,14 @@ Class AudioSystem from Object
 	Func getTargetLineInfo P1
 		return jFinish(java_do("scall",["javax.sound.sampled.AudioSystem","getTargetLineInfo",P1]))
 
-	Func isConversionSupported_1 P1
-		return java_do("scall",["javax.sound.sampled.AudioSystem","isConversionSupported",P1])
-
 	Func isConversionSupported P1,P2
 		return java_do("scall",["javax.sound.sampled.AudioSystem","isConversionSupported",P1,P2])
 
 	Func isFileTypeSupported P1
-		return java_do("scall",["javax.sound.sampled.AudioSystem","isFileTypeSupported",P1])
-
-	Func isFileTypeSupported_1 P1
-		return java_do("scall",["javax.sound.sampled.AudioSystem","isFileTypeSupported",P1])
-
-	Func isFileTypeSupported_2 P1,P2
-		return java_do("scall",["javax.sound.sampled.AudioSystem","isFileTypeSupported",P1,P2])
+		return java_do("scallone",["javax.sound.sampled.AudioSystem","isFileTypeSupported",P1])
 
 	Func isLineSupported P1
 		return java_do("scall",["javax.sound.sampled.AudioSystem","isLineSupported",P1])
-
-	Func write_1 P1
-		return java_do("scall",["javax.sound.sampled.AudioSystem","write",P1])
 
 	Func write P1,P2,P3
 		return java_do("scall",["javax.sound.sampled.AudioSystem","write",P1,P2,P3])
@@ -685,20 +640,8 @@ Class Clip from JavaObject
 		java_do("call",[nHandle,"loop",P1])
 		return self
 
-	Func open
-		java_do("call",[nHandle,"open"])
-		return self
-
-	Func open_0
-		java_do("call",[nHandle,"open"])
-		return self
-
-	Func open_1 P1
-		java_do("call",[nHandle,"open",P1])
-		return self
-
-	Func open_4 P1,P2,P3,P4
-		java_do("call",[nHandle,"open",P1,P2,P3,P4])
+	Func open P1
+		java_do("callone",[nHandle,"open",P1])
 		return self
 
 	Func removeLineListener P1
@@ -707,10 +650,6 @@ Class Clip from JavaObject
 
 	Func setFramePosition P1
 		java_do("call",[nHandle,"setFramePosition",P1])
-		return self
-
-	Func setLoopPoints_1 P1
-		java_do("call",[nHandle,"setLoopPoints",P1])
 		return self
 
 	Func setLoopPoints P1,P2
@@ -1042,10 +981,6 @@ Class FloatControl from Control
 		java_do("call",[nHandle,"setValue",P1])
 		return self
 
-	Func shift_1 P1
-		java_do("call",[nHandle,"shift",P1])
-		return self
-
 	Func shift P1,P2,P3
 		java_do("call",[nHandle,"shift",P1,P2,P3])
 		return self
@@ -1321,26 +1256,14 @@ Class Mixer from JavaObject
 	Func getMixerInfo
 		return jFinish(java_do("call",[nHandle,"getMixerInfo"]))
 
-	Func getSourceLineInfo
-		return jFinish(java_do("call",[nHandle,"getSourceLineInfo"]))
-
-	Func getSourceLineInfo_0
-		return jFinish(java_do("call",[nHandle,"getSourceLineInfo"]))
-
-	Func getSourceLineInfo_1 P1
-		return jFinish(java_do("call",[nHandle,"getSourceLineInfo",P1]))
+	Func getSourceLineInfo P1
+		return jFinish(java_do("callone",[nHandle,"getSourceLineInfo",P1]))
 
 	Func getSourceLines
 		return jFinish(java_do("call",[nHandle,"getSourceLines"]))
 
-	Func getTargetLineInfo
-		return jFinish(java_do("call",[nHandle,"getTargetLineInfo"]))
-
-	Func getTargetLineInfo_0
-		return jFinish(java_do("call",[nHandle,"getTargetLineInfo"]))
-
-	Func getTargetLineInfo_1 P1
-		return jFinish(java_do("call",[nHandle,"getTargetLineInfo",P1]))
+	Func getTargetLineInfo P1
+		return jFinish(java_do("callone",[nHandle,"getTargetLineInfo",P1]))
 
 	Func getTargetLines
 		return jFinish(java_do("call",[nHandle,"getTargetLines"]))
@@ -1354,9 +1277,6 @@ Class Mixer from JavaObject
 	Func isOpen
 		return java_do("call",[nHandle,"isOpen"])
 
-	Func isSynchronizationSupported_1 P1
-		return java_do("call",[nHandle,"isSynchronizationSupported",P1])
-
 	Func isSynchronizationSupported P1,P2
 		return java_do("call",[nHandle,"isSynchronizationSupported",P1,P2])
 
@@ -1366,10 +1286,6 @@ Class Mixer from JavaObject
 
 	Func removeLineListener P1
 		java_do("call",[nHandle,"removeLineListener",P1])
-		return self
-
-	Func synchronize_1 P1
-		java_do("call",[nHandle,"synchronize",P1])
 		return self
 
 	Func synchronize P1,P2
@@ -1635,20 +1551,8 @@ Class SourceDataLine from JavaObject
 	Func isRunning
 		return java_do("call",[nHandle,"isRunning"])
 
-	Func open
-		java_do("call",[nHandle,"open"])
-		return self
-
-	Func open_0
-		java_do("call",[nHandle,"open"])
-		return self
-
-	Func open_1 P1
-		java_do("call",[nHandle,"open",P1])
-		return self
-
-	Func open_2 P1,P2
-		java_do("call",[nHandle,"open",P1,P2])
+	Func open P1
+		java_do("callone",[nHandle,"open",P1])
 		return self
 
 	Func removeLineListener P1
@@ -1662,9 +1566,6 @@ Class SourceDataLine from JavaObject
 	Func stop
 		java_do("call",[nHandle,"stop"])
 		return self
-
-	Func write_1 P1
-		return java_do("call",[nHandle,"write",P1])
 
 	Func write P1,P2,P3
 		return java_do("call",[nHandle,"write",P1,P2,P3])
@@ -1748,24 +1649,9 @@ Class TargetDataLine from JavaObject
 	Func isRunning
 		return java_do("call",[nHandle,"isRunning"])
 
-	Func open
-		java_do("call",[nHandle,"open"])
+	Func open P1
+		java_do("callone",[nHandle,"open",P1])
 		return self
-
-	Func open_0
-		java_do("call",[nHandle,"open"])
-		return self
-
-	Func open_1 P1
-		java_do("call",[nHandle,"open",P1])
-		return self
-
-	Func open_2 P1,P2
-		java_do("call",[nHandle,"open",P1,P2])
-		return self
-
-	Func read_1 P1
-		return java_do("call",[nHandle,"read",P1])
 
 	Func read P1,P2,P3
 		return java_do("call",[nHandle,"read",P1,P2,P3])

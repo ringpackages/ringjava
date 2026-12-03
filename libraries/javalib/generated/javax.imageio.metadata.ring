@@ -105,10 +105,6 @@ Class IIOMetadata from Object
 	Func isStandardMetadataFormatSupported
 		return java_do("call",[nHandle,"isStandardMetadataFormatSupported"])
 
-	Func mergeTree_1 P1
-		java_do("call",[nHandle,"mergeTree",P1])
-		return self
-
 	Func mergeTree P1,P2
 		java_do("call",[nHandle,"mergeTree",P1,P2])
 		return self
@@ -119,10 +115,6 @@ Class IIOMetadata from Object
 
 	Func setController P1
 		java_do("call",[nHandle,"setController",P1])
-		return self
-
-	Func setFromTree_1 P1
-		java_do("call",[nHandle,"setFromTree",P1])
 		return self
 
 	Func setFromTree P1,P2
@@ -196,65 +188,35 @@ Class IIOMetadataFormat from JavaObject
 	Func init
 		return self
 
-	Func canNodeAppear_1 P1
-		return java_do("call",[nHandle,"canNodeAppear",P1])
-
 	Func canNodeAppear P1,P2
 		return java_do("call",[nHandle,"canNodeAppear",P1,P2])
-
-	Func getAttributeDataType_1 P1
-		return java_do("call",[nHandle,"getAttributeDataType",P1])
 
 	Func getAttributeDataType P1,P2
 		return java_do("call",[nHandle,"getAttributeDataType",P1,P2])
 
-	Func getAttributeDefaultValue_1 P1
-		return jFinish(java_do("call",[nHandle,"getAttributeDefaultValue",P1]))
-
 	Func getAttributeDefaultValue P1,P2
 		return jFinish(java_do("call",[nHandle,"getAttributeDefaultValue",P1,P2]))
-
-	Func getAttributeDescription_1 P1
-		return jFinish(java_do("call",[nHandle,"getAttributeDescription",P1]))
 
 	Func getAttributeDescription P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getAttributeDescription",P1,P2,P3]))
 
-	Func getAttributeEnumerations_1 P1
-		return jFinish(java_do("call",[nHandle,"getAttributeEnumerations",P1]))
-
 	Func getAttributeEnumerations P1,P2
 		return jFinish(java_do("call",[nHandle,"getAttributeEnumerations",P1,P2]))
-
-	Func getAttributeListMaxLength_1 P1
-		return java_do("call",[nHandle,"getAttributeListMaxLength",P1])
 
 	Func getAttributeListMaxLength P1,P2
 		return java_do("call",[nHandle,"getAttributeListMaxLength",P1,P2])
 
-	Func getAttributeListMinLength_1 P1
-		return java_do("call",[nHandle,"getAttributeListMinLength",P1])
-
 	Func getAttributeListMinLength P1,P2
 		return java_do("call",[nHandle,"getAttributeListMinLength",P1,P2])
 
-	Func getAttributeMaxValue_1 P1
-		return jFinish(java_do("call",[nHandle,"getAttributeMaxValue",P1]))
-
 	Func getAttributeMaxValue P1,P2
 		return jFinish(java_do("call",[nHandle,"getAttributeMaxValue",P1,P2]))
-
-	Func getAttributeMinValue_1 P1
-		return jFinish(java_do("call",[nHandle,"getAttributeMinValue",P1]))
 
 	Func getAttributeMinValue P1,P2
 		return jFinish(java_do("call",[nHandle,"getAttributeMinValue",P1,P2]))
 
 	Func getAttributeNames P1
 		return jFinish(java_do("call",[nHandle,"getAttributeNames",P1]))
-
-	Func getAttributeValueType_1 P1
-		return java_do("call",[nHandle,"getAttributeValueType",P1])
 
 	Func getAttributeValueType P1,P2
 		return java_do("call",[nHandle,"getAttributeValueType",P1,P2])
@@ -264,9 +226,6 @@ Class IIOMetadataFormat from JavaObject
 
 	Func getChildPolicy P1
 		return java_do("call",[nHandle,"getChildPolicy",P1])
-
-	Func getElementDescription_1 P1
-		return jFinish(java_do("call",[nHandle,"getElementDescription",P1]))
 
 	Func getElementDescription P1,P2
 		return jFinish(java_do("call",[nHandle,"getElementDescription",P1,P2]))
@@ -303,9 +262,6 @@ Class IIOMetadataFormat from JavaObject
 
 	Func getRootName
 		return jFinish(java_do("call",[nHandle,"getRootName"]))
-
-	Func isAttributeRequired_1 P1
-		return java_do("call",[nHandle,"isAttributeRequired",P1])
 
 	Func isAttributeRequired P1,P2
 		return java_do("call",[nHandle,"isAttributeRequired",P1,P2])
@@ -420,65 +376,35 @@ Class IIOMetadataFormatImpl from Object
 	Func init
 		return self
 
-	Func canNodeAppear_1 P1
-		return java_do("call",[nHandle,"canNodeAppear",P1])
-
 	Func canNodeAppear P1,P2
 		return java_do("call",[nHandle,"canNodeAppear",P1,P2])
-
-	Func getAttributeDataType_1 P1
-		return java_do("call",[nHandle,"getAttributeDataType",P1])
 
 	Func getAttributeDataType P1,P2
 		return java_do("call",[nHandle,"getAttributeDataType",P1,P2])
 
-	Func getAttributeDefaultValue_1 P1
-		return jFinish(java_do("call",[nHandle,"getAttributeDefaultValue",P1]))
-
 	Func getAttributeDefaultValue P1,P2
 		return jFinish(java_do("call",[nHandle,"getAttributeDefaultValue",P1,P2]))
-
-	Func getAttributeDescription_1 P1
-		return jFinish(java_do("call",[nHandle,"getAttributeDescription",P1]))
 
 	Func getAttributeDescription P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getAttributeDescription",P1,P2,P3]))
 
-	Func getAttributeEnumerations_1 P1
-		return jFinish(java_do("call",[nHandle,"getAttributeEnumerations",P1]))
-
 	Func getAttributeEnumerations P1,P2
 		return jFinish(java_do("call",[nHandle,"getAttributeEnumerations",P1,P2]))
-
-	Func getAttributeListMaxLength_1 P1
-		return java_do("call",[nHandle,"getAttributeListMaxLength",P1])
 
 	Func getAttributeListMaxLength P1,P2
 		return java_do("call",[nHandle,"getAttributeListMaxLength",P1,P2])
 
-	Func getAttributeListMinLength_1 P1
-		return java_do("call",[nHandle,"getAttributeListMinLength",P1])
-
 	Func getAttributeListMinLength P1,P2
 		return java_do("call",[nHandle,"getAttributeListMinLength",P1,P2])
 
-	Func getAttributeMaxValue_1 P1
-		return jFinish(java_do("call",[nHandle,"getAttributeMaxValue",P1]))
-
 	Func getAttributeMaxValue P1,P2
 		return jFinish(java_do("call",[nHandle,"getAttributeMaxValue",P1,P2]))
-
-	Func getAttributeMinValue_1 P1
-		return jFinish(java_do("call",[nHandle,"getAttributeMinValue",P1]))
 
 	Func getAttributeMinValue P1,P2
 		return jFinish(java_do("call",[nHandle,"getAttributeMinValue",P1,P2]))
 
 	Func getAttributeNames P1
 		return jFinish(java_do("call",[nHandle,"getAttributeNames",P1]))
-
-	Func getAttributeValueType_1 P1
-		return java_do("call",[nHandle,"getAttributeValueType",P1])
 
 	Func getAttributeValueType P1,P2
 		return java_do("call",[nHandle,"getAttributeValueType",P1,P2])
@@ -488,9 +414,6 @@ Class IIOMetadataFormatImpl from Object
 
 	Func getChildPolicy P1
 		return java_do("call",[nHandle,"getChildPolicy",P1])
-
-	Func getElementDescription_1 P1
-		return jFinish(java_do("call",[nHandle,"getElementDescription",P1]))
 
 	Func getElementDescription P1,P2
 		return jFinish(java_do("call",[nHandle,"getElementDescription",P1,P2]))
@@ -530,9 +453,6 @@ Class IIOMetadataFormatImpl from Object
 
 	Func getStandardFormatInstance
 		return jFinish(java_do("scall",["javax.imageio.metadata.IIOMetadataFormatImpl","getStandardFormatInstance"]))
-
-	Func isAttributeRequired_1 P1
-		return java_do("call",[nHandle,"isAttributeRequired",P1])
 
 	Func isAttributeRequired P1,P2
 		return java_do("call",[nHandle,"isAttributeRequired",P1,P2])
@@ -661,14 +581,8 @@ Class IIOMetadataNode from Object
 	Func getAttributeNode P1
 		return jFinish(java_do("call",[nHandle,"getAttributeNode",P1]))
 
-	Func getAttributeNodeNS_1 P1
-		return jFinish(java_do("call",[nHandle,"getAttributeNodeNS",P1]))
-
 	Func getAttributeNodeNS P1,P2
 		return jFinish(java_do("call",[nHandle,"getAttributeNodeNS",P1,P2]))
-
-	Func getAttributeNS_1 P1
-		return jFinish(java_do("call",[nHandle,"getAttributeNS",P1]))
 
 	Func getAttributeNS P1,P2
 		return jFinish(java_do("call",[nHandle,"getAttributeNS",P1,P2]))
@@ -685,14 +599,8 @@ Class IIOMetadataNode from Object
 	Func getElementsByTagName P1
 		return jFinish(java_do("call",[nHandle,"getElementsByTagName",P1]))
 
-	Func getElementsByTagNameNS_1 P1
-		return jFinish(java_do("call",[nHandle,"getElementsByTagNameNS",P1]))
-
 	Func getElementsByTagNameNS P1,P2
 		return jFinish(java_do("call",[nHandle,"getElementsByTagNameNS",P1,P2]))
-
-	Func getFeature_1 P1
-		return jFinish(java_do("call",[nHandle,"getFeature",P1]))
 
 	Func getFeature P1,P2
 		return jFinish(java_do("call",[nHandle,"getFeature",P1,P2]))
@@ -754,9 +662,6 @@ Class IIOMetadataNode from Object
 	Func hasAttribute P1
 		return java_do("call",[nHandle,"hasAttribute",P1])
 
-	Func hasAttributeNS_1 P1
-		return java_do("call",[nHandle,"hasAttributeNS",P1])
-
 	Func hasAttributeNS P1,P2
 		return java_do("call",[nHandle,"hasAttributeNS",P1,P2])
 
@@ -765,9 +670,6 @@ Class IIOMetadataNode from Object
 
 	Func hasChildNodes
 		return java_do("call",[nHandle,"hasChildNodes"])
-
-	Func insertBefore_1 P1
-		return jFinish(java_do("call",[nHandle,"insertBefore",P1]))
 
 	Func insertBefore P1,P2
 		return jFinish(java_do("call",[nHandle,"insertBefore",P1,P2]))
@@ -780,9 +682,6 @@ Class IIOMetadataNode from Object
 
 	Func isSameNode P1
 		return java_do("call",[nHandle,"isSameNode",P1])
-
-	Func isSupported_1 P1
-		return java_do("call",[nHandle,"isSupported",P1])
 
 	Func isSupported P1,P2
 		return java_do("call",[nHandle,"isSupported",P1,P2])
@@ -807,10 +706,6 @@ Class IIOMetadataNode from Object
 	Func removeAttributeNode P1
 		return jFinish(java_do("call",[nHandle,"removeAttributeNode",P1]))
 
-	Func removeAttributeNS_1 P1
-		java_do("call",[nHandle,"removeAttributeNS",P1])
-		return self
-
 	Func removeAttributeNS P1,P2
 		java_do("call",[nHandle,"removeAttributeNS",P1,P2])
 		return self
@@ -818,15 +713,8 @@ Class IIOMetadataNode from Object
 	Func removeChild P1
 		return jFinish(java_do("call",[nHandle,"removeChild",P1]))
 
-	Func replaceChild_1 P1
-		return jFinish(java_do("call",[nHandle,"replaceChild",P1]))
-
 	Func replaceChild P1,P2
 		return jFinish(java_do("call",[nHandle,"replaceChild",P1,P2]))
-
-	Func setAttribute_1 P1
-		java_do("call",[nHandle,"setAttribute",P1])
-		return self
 
 	Func setAttribute P1,P2
 		java_do("call",[nHandle,"setAttribute",P1,P2])
@@ -838,32 +726,16 @@ Class IIOMetadataNode from Object
 	Func setAttributeNodeNS P1
 		return jFinish(java_do("call",[nHandle,"setAttributeNodeNS",P1]))
 
-	Func setAttributeNS_1 P1
-		java_do("call",[nHandle,"setAttributeNS",P1])
-		return self
-
 	Func setAttributeNS P1,P2,P3
 		java_do("call",[nHandle,"setAttributeNS",P1,P2,P3])
-		return self
-
-	Func setIdAttribute_1 P1
-		java_do("call",[nHandle,"setIdAttribute",P1])
 		return self
 
 	Func setIdAttribute P1,P2
 		java_do("call",[nHandle,"setIdAttribute",P1,P2])
 		return self
 
-	Func setIdAttributeNode_1 P1
-		java_do("call",[nHandle,"setIdAttributeNode",P1])
-		return self
-
 	Func setIdAttributeNode P1,P2
 		java_do("call",[nHandle,"setIdAttributeNode",P1,P2])
-		return self
-
-	Func setIdAttributeNS_1 P1
-		java_do("call",[nHandle,"setIdAttributeNS",P1])
 		return self
 
 	Func setIdAttributeNS P1,P2,P3
@@ -881,9 +753,6 @@ Class IIOMetadataNode from Object
 	Func setTextContent P1
 		java_do("call",[nHandle,"setTextContent",P1])
 		return self
-
-	Func setUserData_1 P1
-		return jFinish(java_do("call",[nHandle,"setUserData",P1]))
 
 	Func setUserData P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"setUserData",P1,P2,P3]))

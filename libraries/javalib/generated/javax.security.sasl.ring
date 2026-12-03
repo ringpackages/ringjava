@@ -208,14 +208,8 @@ Class Sasl from Object
 	Func init
 		return self
 
-	Func createSaslClient_1 P1
-		return jFinish(java_do("scall",["javax.security.sasl.Sasl","createSaslClient",P1]))
-
 	Func createSaslClient P1,P2,P3,P4,P5,P6
 		return jFinish(java_do("scall",["javax.security.sasl.Sasl","createSaslClient",P1,P2,P3,P4,P5,P6]))
-
-	Func createSaslServer_1 P1
-		return jFinish(java_do("scall",["javax.security.sasl.Sasl","createSaslServer",P1]))
 
 	Func createSaslServer P1,P2,P3,P4,P5
 		return jFinish(java_do("scall",["javax.security.sasl.Sasl","createSaslServer",P1,P2,P3,P4,P5]))
@@ -308,14 +302,8 @@ Class SaslClient from JavaObject
 	Func isComplete
 		return java_do("call",[nHandle,"isComplete"])
 
-	Func unwrap_1 P1
-		return jFinish(java_do("call",[nHandle,"unwrap",P1]))
-
 	Func unwrap P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"unwrap",P1,P2,P3]))
-
-	Func wrap_1 P1
-		return jFinish(java_do("call",[nHandle,"wrap",P1]))
 
 	Func wrap P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"wrap",P1,P2,P3]))
@@ -340,9 +328,6 @@ Class SaslClientFactory from JavaObject
 
 	Func init
 		return self
-
-	Func createSaslClient_1 P1
-		return jFinish(java_do("call",[nHandle,"createSaslClient",P1]))
 
 	Func createSaslClient P1,P2,P3,P4,P5,P6
 		return jFinish(java_do("call",[nHandle,"createSaslClient",P1,P2,P3,P4,P5,P6]))
@@ -390,14 +375,8 @@ Class SaslServer from JavaObject
 	Func isComplete
 		return java_do("call",[nHandle,"isComplete"])
 
-	Func unwrap_1 P1
-		return jFinish(java_do("call",[nHandle,"unwrap",P1]))
-
 	Func unwrap P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"unwrap",P1,P2,P3]))
-
-	Func wrap_1 P1
-		return jFinish(java_do("call",[nHandle,"wrap",P1]))
 
 	Func wrap P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"wrap",P1,P2,P3]))
@@ -422,9 +401,6 @@ Class SaslServerFactory from JavaObject
 
 	Func init
 		return self
-
-	Func createSaslServer_1 P1
-		return jFinish(java_do("call",[nHandle,"createSaslServer",P1]))
 
 	Func createSaslServer P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"createSaslServer",P1,P2,P3,P4,P5]))

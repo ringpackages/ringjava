@@ -87,26 +87,14 @@ Class AtomicBoolean from Object
 		jvReplace(java_do("new",["java.util.concurrent.atomic.AtomicBoolean",P1])[2])
 		return self
 
-	Func compareAndExchange_1 P1
-		return java_do("call",[nHandle,"compareAndExchange",P1])
-
 	Func compareAndExchange P1,P2
 		return java_do("call",[nHandle,"compareAndExchange",P1,P2])
-
-	Func compareAndExchangeAcquire_1 P1
-		return java_do("call",[nHandle,"compareAndExchangeAcquire",P1])
 
 	Func compareAndExchangeAcquire P1,P2
 		return java_do("call",[nHandle,"compareAndExchangeAcquire",P1,P2])
 
-	Func compareAndExchangeRelease_1 P1
-		return java_do("call",[nHandle,"compareAndExchangeRelease",P1])
-
 	Func compareAndExchangeRelease P1,P2
 		return java_do("call",[nHandle,"compareAndExchangeRelease",P1,P2])
-
-	Func compareAndSet_1 P1
-		return java_do("call",[nHandle,"compareAndSet",P1])
 
 	Func compareAndSet P1,P2
 		return java_do("call",[nHandle,"compareAndSet",P1,P2])
@@ -146,32 +134,17 @@ Class AtomicBoolean from Object
 		java_do("call",[nHandle,"setRelease",P1])
 		return self
 
-	Func weakCompareAndSet_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSet",P1])
-
 	Func weakCompareAndSet P1,P2
 		return java_do("call",[nHandle,"weakCompareAndSet",P1,P2])
-
-	Func weakCompareAndSetAcquire_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetAcquire",P1])
 
 	Func weakCompareAndSetAcquire P1,P2
 		return java_do("call",[nHandle,"weakCompareAndSetAcquire",P1,P2])
 
-	Func weakCompareAndSetPlain_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetPlain",P1])
-
 	Func weakCompareAndSetPlain P1,P2
 		return java_do("call",[nHandle,"weakCompareAndSetPlain",P1,P2])
 
-	Func weakCompareAndSetRelease_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetRelease",P1])
-
 	Func weakCompareAndSetRelease P1,P2
 		return java_do("call",[nHandle,"weakCompareAndSetRelease",P1,P2])
-
-	Func weakCompareAndSetVolatile_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetVolatile",P1])
 
 	Func weakCompareAndSetVolatile P1,P2
 		return java_do("call",[nHandle,"weakCompareAndSetVolatile",P1,P2])
@@ -198,35 +171,20 @@ Class AtomicInteger from Number
 		jvReplace(java_do("new",["java.util.concurrent.atomic.AtomicInteger",P1])[2])
 		return self
 
-	Func accumulateAndGet_1 P1
-		return java_do("call",[nHandle,"accumulateAndGet",P1])
-
 	Func accumulateAndGet P1,P2
 		return java_do("call",[nHandle,"accumulateAndGet",P1,P2])
 
 	Func addAndGet P1
 		return java_do("call",[nHandle,"addAndGet",P1])
 
-	Func compareAndExchange_1 P1
-		return java_do("call",[nHandle,"compareAndExchange",P1])
-
 	Func compareAndExchange P1,P2
 		return java_do("call",[nHandle,"compareAndExchange",P1,P2])
-
-	Func compareAndExchangeAcquire_1 P1
-		return java_do("call",[nHandle,"compareAndExchangeAcquire",P1])
 
 	Func compareAndExchangeAcquire P1,P2
 		return java_do("call",[nHandle,"compareAndExchangeAcquire",P1,P2])
 
-	Func compareAndExchangeRelease_1 P1
-		return java_do("call",[nHandle,"compareAndExchangeRelease",P1])
-
 	Func compareAndExchangeRelease P1,P2
 		return java_do("call",[nHandle,"compareAndExchangeRelease",P1,P2])
-
-	Func compareAndSet_1 P1
-		return java_do("call",[nHandle,"compareAndSet",P1])
 
 	Func compareAndSet P1,P2
 		return java_do("call",[nHandle,"compareAndSet",P1,P2])
@@ -239,9 +197,6 @@ Class AtomicInteger from Number
 
 	Func getAcquire
 		return java_do("call",[nHandle,"getAcquire"])
-
-	Func getAndAccumulate_1 P1
-		return java_do("call",[nHandle,"getAndAccumulate",P1])
 
 	Func getAndAccumulate P1,P2
 		return java_do("call",[nHandle,"getAndAccumulate",P1,P2])
@@ -293,32 +248,17 @@ Class AtomicInteger from Number
 	Func updateAndGet P1
 		return java_do("call",[nHandle,"updateAndGet",P1])
 
-	Func weakCompareAndSet_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSet",P1])
-
 	Func weakCompareAndSet P1,P2
 		return java_do("call",[nHandle,"weakCompareAndSet",P1,P2])
-
-	Func weakCompareAndSetAcquire_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetAcquire",P1])
 
 	Func weakCompareAndSetAcquire P1,P2
 		return java_do("call",[nHandle,"weakCompareAndSetAcquire",P1,P2])
 
-	Func weakCompareAndSetPlain_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetPlain",P1])
-
 	Func weakCompareAndSetPlain P1,P2
 		return java_do("call",[nHandle,"weakCompareAndSetPlain",P1,P2])
 
-	Func weakCompareAndSetRelease_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetRelease",P1])
-
 	Func weakCompareAndSetRelease P1,P2
 		return java_do("call",[nHandle,"weakCompareAndSetRelease",P1,P2])
-
-	Func weakCompareAndSetVolatile_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetVolatile",P1])
 
 	Func weakCompareAndSetVolatile P1,P2
 		return java_do("call",[nHandle,"weakCompareAndSetVolatile",P1,P2])
@@ -345,38 +285,20 @@ Class AtomicIntegerArray from Object
 		jvReplace(java_do("new",["java.util.concurrent.atomic.AtomicIntegerArray",P1])[2])
 		return self
 
-	Func accumulateAndGet_1 P1
-		return java_do("call",[nHandle,"accumulateAndGet",P1])
-
 	Func accumulateAndGet P1,P2,P3
 		return java_do("call",[nHandle,"accumulateAndGet",P1,P2,P3])
-
-	Func addAndGet_1 P1
-		return java_do("call",[nHandle,"addAndGet",P1])
 
 	Func addAndGet P1,P2
 		return java_do("call",[nHandle,"addAndGet",P1,P2])
 
-	Func compareAndExchange_1 P1
-		return java_do("call",[nHandle,"compareAndExchange",P1])
-
 	Func compareAndExchange P1,P2,P3
 		return java_do("call",[nHandle,"compareAndExchange",P1,P2,P3])
-
-	Func compareAndExchangeAcquire_1 P1
-		return java_do("call",[nHandle,"compareAndExchangeAcquire",P1])
 
 	Func compareAndExchangeAcquire P1,P2,P3
 		return java_do("call",[nHandle,"compareAndExchangeAcquire",P1,P2,P3])
 
-	Func compareAndExchangeRelease_1 P1
-		return java_do("call",[nHandle,"compareAndExchangeRelease",P1])
-
 	Func compareAndExchangeRelease P1,P2,P3
 		return java_do("call",[nHandle,"compareAndExchangeRelease",P1,P2,P3])
-
-	Func compareAndSet_1 P1
-		return java_do("call",[nHandle,"compareAndSet",P1])
 
 	Func compareAndSet P1,P2,P3
 		return java_do("call",[nHandle,"compareAndSet",P1,P2,P3])
@@ -390,14 +312,8 @@ Class AtomicIntegerArray from Object
 	Func getAcquire P1
 		return java_do("call",[nHandle,"getAcquire",P1])
 
-	Func getAndAccumulate_1 P1
-		return java_do("call",[nHandle,"getAndAccumulate",P1])
-
 	Func getAndAccumulate P1,P2,P3
 		return java_do("call",[nHandle,"getAndAccumulate",P1,P2,P3])
-
-	Func getAndAdd_1 P1
-		return java_do("call",[nHandle,"getAndAdd",P1])
 
 	Func getAndAdd P1,P2
 		return java_do("call",[nHandle,"getAndAdd",P1,P2])
@@ -408,14 +324,8 @@ Class AtomicIntegerArray from Object
 	Func getAndIncrement P1
 		return java_do("call",[nHandle,"getAndIncrement",P1])
 
-	Func getAndSet_1 P1
-		return java_do("call",[nHandle,"getAndSet",P1])
-
 	Func getAndSet P1,P2
 		return java_do("call",[nHandle,"getAndSet",P1,P2])
-
-	Func getAndUpdate_1 P1
-		return java_do("call",[nHandle,"getAndUpdate",P1])
 
 	Func getAndUpdate P1,P2
 		return java_do("call",[nHandle,"getAndUpdate",P1,P2])
@@ -429,10 +339,6 @@ Class AtomicIntegerArray from Object
 	Func incrementAndGet P1
 		return java_do("call",[nHandle,"incrementAndGet",P1])
 
-	Func lazySet_1 P1
-		java_do("call",[nHandle,"lazySet",P1])
-		return self
-
 	Func lazySet P1,P2
 		java_do("call",[nHandle,"lazySet",P1,P2])
 		return self
@@ -440,70 +346,36 @@ Class AtomicIntegerArray from Object
 	Func length
 		return java_do("call",[nHandle,"length"])
 
-	Func set_1 P1
-		java_do("call",[nHandle,"set",P1])
-		return self
-
 	Func set P1,P2
 		java_do("call",[nHandle,"set",P1,P2])
-		return self
-
-	Func setOpaque_1 P1
-		java_do("call",[nHandle,"setOpaque",P1])
 		return self
 
 	Func setOpaque P1,P2
 		java_do("call",[nHandle,"setOpaque",P1,P2])
 		return self
 
-	Func setPlain_1 P1
-		java_do("call",[nHandle,"setPlain",P1])
-		return self
-
 	Func setPlain P1,P2
 		java_do("call",[nHandle,"setPlain",P1,P2])
-		return self
-
-	Func setRelease_1 P1
-		java_do("call",[nHandle,"setRelease",P1])
 		return self
 
 	Func setRelease P1,P2
 		java_do("call",[nHandle,"setRelease",P1,P2])
 		return self
 
-	Func updateAndGet_1 P1
-		return java_do("call",[nHandle,"updateAndGet",P1])
-
 	Func updateAndGet P1,P2
 		return java_do("call",[nHandle,"updateAndGet",P1,P2])
-
-	Func weakCompareAndSet_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSet",P1])
 
 	Func weakCompareAndSet P1,P2,P3
 		return java_do("call",[nHandle,"weakCompareAndSet",P1,P2,P3])
 
-	Func weakCompareAndSetAcquire_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetAcquire",P1])
-
 	Func weakCompareAndSetAcquire P1,P2,P3
 		return java_do("call",[nHandle,"weakCompareAndSetAcquire",P1,P2,P3])
-
-	Func weakCompareAndSetPlain_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetPlain",P1])
 
 	Func weakCompareAndSetPlain P1,P2,P3
 		return java_do("call",[nHandle,"weakCompareAndSetPlain",P1,P2,P3])
 
-	Func weakCompareAndSetRelease_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetRelease",P1])
-
 	Func weakCompareAndSetRelease P1,P2,P3
 		return java_do("call",[nHandle,"weakCompareAndSetRelease",P1,P2,P3])
-
-	Func weakCompareAndSetVolatile_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetVolatile",P1])
 
 	Func weakCompareAndSetVolatile P1,P2,P3
 		return java_do("call",[nHandle,"weakCompareAndSetVolatile",P1,P2,P3])
@@ -529,20 +401,11 @@ Class AtomicIntegerFieldUpdater from Object
 	Func init
 		return self
 
-	Func accumulateAndGet_1 P1
-		return java_do("call",[nHandle,"accumulateAndGet",P1])
-
 	Func accumulateAndGet P1,P2,P3
 		return java_do("call",[nHandle,"accumulateAndGet",P1,P2,P3])
 
-	Func addAndGet_1 P1
-		return java_do("call",[nHandle,"addAndGet",P1])
-
 	Func addAndGet P1,P2
 		return java_do("call",[nHandle,"addAndGet",P1,P2])
-
-	Func compareAndSet_1 P1
-		return java_do("call",[nHandle,"compareAndSet",P1])
 
 	Func compareAndSet P1,P2,P3
 		return java_do("call",[nHandle,"compareAndSet",P1,P2,P3])
@@ -553,14 +416,8 @@ Class AtomicIntegerFieldUpdater from Object
 	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
 
-	Func getAndAccumulate_1 P1
-		return java_do("call",[nHandle,"getAndAccumulate",P1])
-
 	Func getAndAccumulate P1,P2,P3
 		return java_do("call",[nHandle,"getAndAccumulate",P1,P2,P3])
-
-	Func getAndAdd_1 P1
-		return java_do("call",[nHandle,"getAndAdd",P1])
 
 	Func getAndAdd P1,P2
 		return java_do("call",[nHandle,"getAndAdd",P1,P2])
@@ -571,14 +428,8 @@ Class AtomicIntegerFieldUpdater from Object
 	Func getAndIncrement P1
 		return java_do("call",[nHandle,"getAndIncrement",P1])
 
-	Func getAndSet_1 P1
-		return java_do("call",[nHandle,"getAndSet",P1])
-
 	Func getAndSet P1,P2
 		return java_do("call",[nHandle,"getAndSet",P1,P2])
-
-	Func getAndUpdate_1 P1
-		return java_do("call",[nHandle,"getAndUpdate",P1])
 
 	Func getAndUpdate P1,P2
 		return java_do("call",[nHandle,"getAndUpdate",P1,P2])
@@ -586,36 +437,19 @@ Class AtomicIntegerFieldUpdater from Object
 	Func incrementAndGet P1
 		return java_do("call",[nHandle,"incrementAndGet",P1])
 
-	Func lazySet_1 P1
-		java_do("call",[nHandle,"lazySet",P1])
-		return self
-
 	Func lazySet P1,P2
 		java_do("call",[nHandle,"lazySet",P1,P2])
 		return self
 
-	Func newUpdater_1 P1
-		return jFinish(java_do("scall",["java.util.concurrent.atomic.AtomicIntegerFieldUpdater","newUpdater",P1]))
-
 	Func newUpdater P1,P2
 		return jFinish(java_do("scall",["java.util.concurrent.atomic.AtomicIntegerFieldUpdater","newUpdater",P1,P2]))
-
-	Func set_1 P1
-		java_do("call",[nHandle,"set",P1])
-		return self
 
 	Func set P1,P2
 		java_do("call",[nHandle,"set",P1,P2])
 		return self
 
-	Func updateAndGet_1 P1
-		return java_do("call",[nHandle,"updateAndGet",P1])
-
 	Func updateAndGet P1,P2
 		return java_do("call",[nHandle,"updateAndGet",P1,P2])
-
-	Func weakCompareAndSet_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSet",P1])
 
 	Func weakCompareAndSet P1,P2,P3
 		return java_do("call",[nHandle,"weakCompareAndSet",P1,P2,P3])
@@ -642,35 +476,20 @@ Class AtomicLong from Number
 		jvReplace(java_do("new",["java.util.concurrent.atomic.AtomicLong",P1])[2])
 		return self
 
-	Func accumulateAndGet_1 P1
-		return java_do("call",[nHandle,"accumulateAndGet",P1])
-
 	Func accumulateAndGet P1,P2
 		return java_do("call",[nHandle,"accumulateAndGet",P1,P2])
 
 	Func addAndGet P1
 		return java_do("call",[nHandle,"addAndGet",P1])
 
-	Func compareAndExchange_1 P1
-		return java_do("call",[nHandle,"compareAndExchange",P1])
-
 	Func compareAndExchange P1,P2
 		return java_do("call",[nHandle,"compareAndExchange",P1,P2])
-
-	Func compareAndExchangeAcquire_1 P1
-		return java_do("call",[nHandle,"compareAndExchangeAcquire",P1])
 
 	Func compareAndExchangeAcquire P1,P2
 		return java_do("call",[nHandle,"compareAndExchangeAcquire",P1,P2])
 
-	Func compareAndExchangeRelease_1 P1
-		return java_do("call",[nHandle,"compareAndExchangeRelease",P1])
-
 	Func compareAndExchangeRelease P1,P2
 		return java_do("call",[nHandle,"compareAndExchangeRelease",P1,P2])
-
-	Func compareAndSet_1 P1
-		return java_do("call",[nHandle,"compareAndSet",P1])
 
 	Func compareAndSet P1,P2
 		return java_do("call",[nHandle,"compareAndSet",P1,P2])
@@ -683,9 +502,6 @@ Class AtomicLong from Number
 
 	Func getAcquire
 		return java_do("call",[nHandle,"getAcquire"])
-
-	Func getAndAccumulate_1 P1
-		return java_do("call",[nHandle,"getAndAccumulate",P1])
 
 	Func getAndAccumulate P1,P2
 		return java_do("call",[nHandle,"getAndAccumulate",P1,P2])
@@ -737,32 +553,17 @@ Class AtomicLong from Number
 	Func updateAndGet P1
 		return java_do("call",[nHandle,"updateAndGet",P1])
 
-	Func weakCompareAndSet_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSet",P1])
-
 	Func weakCompareAndSet P1,P2
 		return java_do("call",[nHandle,"weakCompareAndSet",P1,P2])
-
-	Func weakCompareAndSetAcquire_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetAcquire",P1])
 
 	Func weakCompareAndSetAcquire P1,P2
 		return java_do("call",[nHandle,"weakCompareAndSetAcquire",P1,P2])
 
-	Func weakCompareAndSetPlain_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetPlain",P1])
-
 	Func weakCompareAndSetPlain P1,P2
 		return java_do("call",[nHandle,"weakCompareAndSetPlain",P1,P2])
 
-	Func weakCompareAndSetRelease_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetRelease",P1])
-
 	Func weakCompareAndSetRelease P1,P2
 		return java_do("call",[nHandle,"weakCompareAndSetRelease",P1,P2])
-
-	Func weakCompareAndSetVolatile_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetVolatile",P1])
 
 	Func weakCompareAndSetVolatile P1,P2
 		return java_do("call",[nHandle,"weakCompareAndSetVolatile",P1,P2])
@@ -789,38 +590,20 @@ Class AtomicLongArray from Object
 		jvReplace(java_do("new",["java.util.concurrent.atomic.AtomicLongArray",P1])[2])
 		return self
 
-	Func accumulateAndGet_1 P1
-		return java_do("call",[nHandle,"accumulateAndGet",P1])
-
 	Func accumulateAndGet P1,P2,P3
 		return java_do("call",[nHandle,"accumulateAndGet",P1,P2,P3])
-
-	Func addAndGet_1 P1
-		return java_do("call",[nHandle,"addAndGet",P1])
 
 	Func addAndGet P1,P2
 		return java_do("call",[nHandle,"addAndGet",P1,P2])
 
-	Func compareAndExchange_1 P1
-		return java_do("call",[nHandle,"compareAndExchange",P1])
-
 	Func compareAndExchange P1,P2,P3
 		return java_do("call",[nHandle,"compareAndExchange",P1,P2,P3])
-
-	Func compareAndExchangeAcquire_1 P1
-		return java_do("call",[nHandle,"compareAndExchangeAcquire",P1])
 
 	Func compareAndExchangeAcquire P1,P2,P3
 		return java_do("call",[nHandle,"compareAndExchangeAcquire",P1,P2,P3])
 
-	Func compareAndExchangeRelease_1 P1
-		return java_do("call",[nHandle,"compareAndExchangeRelease",P1])
-
 	Func compareAndExchangeRelease P1,P2,P3
 		return java_do("call",[nHandle,"compareAndExchangeRelease",P1,P2,P3])
-
-	Func compareAndSet_1 P1
-		return java_do("call",[nHandle,"compareAndSet",P1])
 
 	Func compareAndSet P1,P2,P3
 		return java_do("call",[nHandle,"compareAndSet",P1,P2,P3])
@@ -834,14 +617,8 @@ Class AtomicLongArray from Object
 	Func getAcquire P1
 		return java_do("call",[nHandle,"getAcquire",P1])
 
-	Func getAndAccumulate_1 P1
-		return java_do("call",[nHandle,"getAndAccumulate",P1])
-
 	Func getAndAccumulate P1,P2,P3
 		return java_do("call",[nHandle,"getAndAccumulate",P1,P2,P3])
-
-	Func getAndAdd_1 P1
-		return java_do("call",[nHandle,"getAndAdd",P1])
 
 	Func getAndAdd P1,P2
 		return java_do("call",[nHandle,"getAndAdd",P1,P2])
@@ -852,14 +629,8 @@ Class AtomicLongArray from Object
 	Func getAndIncrement P1
 		return java_do("call",[nHandle,"getAndIncrement",P1])
 
-	Func getAndSet_1 P1
-		return java_do("call",[nHandle,"getAndSet",P1])
-
 	Func getAndSet P1,P2
 		return java_do("call",[nHandle,"getAndSet",P1,P2])
-
-	Func getAndUpdate_1 P1
-		return java_do("call",[nHandle,"getAndUpdate",P1])
 
 	Func getAndUpdate P1,P2
 		return java_do("call",[nHandle,"getAndUpdate",P1,P2])
@@ -873,10 +644,6 @@ Class AtomicLongArray from Object
 	Func incrementAndGet P1
 		return java_do("call",[nHandle,"incrementAndGet",P1])
 
-	Func lazySet_1 P1
-		java_do("call",[nHandle,"lazySet",P1])
-		return self
-
 	Func lazySet P1,P2
 		java_do("call",[nHandle,"lazySet",P1,P2])
 		return self
@@ -884,70 +651,36 @@ Class AtomicLongArray from Object
 	Func length
 		return java_do("call",[nHandle,"length"])
 
-	Func set_1 P1
-		java_do("call",[nHandle,"set",P1])
-		return self
-
 	Func set P1,P2
 		java_do("call",[nHandle,"set",P1,P2])
-		return self
-
-	Func setOpaque_1 P1
-		java_do("call",[nHandle,"setOpaque",P1])
 		return self
 
 	Func setOpaque P1,P2
 		java_do("call",[nHandle,"setOpaque",P1,P2])
 		return self
 
-	Func setPlain_1 P1
-		java_do("call",[nHandle,"setPlain",P1])
-		return self
-
 	Func setPlain P1,P2
 		java_do("call",[nHandle,"setPlain",P1,P2])
-		return self
-
-	Func setRelease_1 P1
-		java_do("call",[nHandle,"setRelease",P1])
 		return self
 
 	Func setRelease P1,P2
 		java_do("call",[nHandle,"setRelease",P1,P2])
 		return self
 
-	Func updateAndGet_1 P1
-		return java_do("call",[nHandle,"updateAndGet",P1])
-
 	Func updateAndGet P1,P2
 		return java_do("call",[nHandle,"updateAndGet",P1,P2])
-
-	Func weakCompareAndSet_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSet",P1])
 
 	Func weakCompareAndSet P1,P2,P3
 		return java_do("call",[nHandle,"weakCompareAndSet",P1,P2,P3])
 
-	Func weakCompareAndSetAcquire_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetAcquire",P1])
-
 	Func weakCompareAndSetAcquire P1,P2,P3
 		return java_do("call",[nHandle,"weakCompareAndSetAcquire",P1,P2,P3])
-
-	Func weakCompareAndSetPlain_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetPlain",P1])
 
 	Func weakCompareAndSetPlain P1,P2,P3
 		return java_do("call",[nHandle,"weakCompareAndSetPlain",P1,P2,P3])
 
-	Func weakCompareAndSetRelease_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetRelease",P1])
-
 	Func weakCompareAndSetRelease P1,P2,P3
 		return java_do("call",[nHandle,"weakCompareAndSetRelease",P1,P2,P3])
-
-	Func weakCompareAndSetVolatile_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetVolatile",P1])
 
 	Func weakCompareAndSetVolatile P1,P2,P3
 		return java_do("call",[nHandle,"weakCompareAndSetVolatile",P1,P2,P3])
@@ -973,20 +706,11 @@ Class AtomicLongFieldUpdater from Object
 	Func init
 		return self
 
-	Func accumulateAndGet_1 P1
-		return java_do("call",[nHandle,"accumulateAndGet",P1])
-
 	Func accumulateAndGet P1,P2,P3
 		return java_do("call",[nHandle,"accumulateAndGet",P1,P2,P3])
 
-	Func addAndGet_1 P1
-		return java_do("call",[nHandle,"addAndGet",P1])
-
 	Func addAndGet P1,P2
 		return java_do("call",[nHandle,"addAndGet",P1,P2])
-
-	Func compareAndSet_1 P1
-		return java_do("call",[nHandle,"compareAndSet",P1])
 
 	Func compareAndSet P1,P2,P3
 		return java_do("call",[nHandle,"compareAndSet",P1,P2,P3])
@@ -997,14 +721,8 @@ Class AtomicLongFieldUpdater from Object
 	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
 
-	Func getAndAccumulate_1 P1
-		return java_do("call",[nHandle,"getAndAccumulate",P1])
-
 	Func getAndAccumulate P1,P2,P3
 		return java_do("call",[nHandle,"getAndAccumulate",P1,P2,P3])
-
-	Func getAndAdd_1 P1
-		return java_do("call",[nHandle,"getAndAdd",P1])
 
 	Func getAndAdd P1,P2
 		return java_do("call",[nHandle,"getAndAdd",P1,P2])
@@ -1015,14 +733,8 @@ Class AtomicLongFieldUpdater from Object
 	Func getAndIncrement P1
 		return java_do("call",[nHandle,"getAndIncrement",P1])
 
-	Func getAndSet_1 P1
-		return java_do("call",[nHandle,"getAndSet",P1])
-
 	Func getAndSet P1,P2
 		return java_do("call",[nHandle,"getAndSet",P1,P2])
-
-	Func getAndUpdate_1 P1
-		return java_do("call",[nHandle,"getAndUpdate",P1])
 
 	Func getAndUpdate P1,P2
 		return java_do("call",[nHandle,"getAndUpdate",P1,P2])
@@ -1030,36 +742,19 @@ Class AtomicLongFieldUpdater from Object
 	Func incrementAndGet P1
 		return java_do("call",[nHandle,"incrementAndGet",P1])
 
-	Func lazySet_1 P1
-		java_do("call",[nHandle,"lazySet",P1])
-		return self
-
 	Func lazySet P1,P2
 		java_do("call",[nHandle,"lazySet",P1,P2])
 		return self
 
-	Func newUpdater_1 P1
-		return jFinish(java_do("scall",["java.util.concurrent.atomic.AtomicLongFieldUpdater","newUpdater",P1]))
-
 	Func newUpdater P1,P2
 		return jFinish(java_do("scall",["java.util.concurrent.atomic.AtomicLongFieldUpdater","newUpdater",P1,P2]))
-
-	Func set_1 P1
-		java_do("call",[nHandle,"set",P1])
-		return self
 
 	Func set P1,P2
 		java_do("call",[nHandle,"set",P1,P2])
 		return self
 
-	Func updateAndGet_1 P1
-		return java_do("call",[nHandle,"updateAndGet",P1])
-
 	Func updateAndGet P1,P2
 		return java_do("call",[nHandle,"updateAndGet",P1,P2])
-
-	Func weakCompareAndSet_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSet",P1])
 
 	Func weakCompareAndSet P1,P2,P3
 		return java_do("call",[nHandle,"weakCompareAndSet",P1,P2,P3])
@@ -1086,14 +781,8 @@ Class AtomicMarkableReference from Object
 		jvReplace(java_do("new",["java.util.concurrent.atomic.AtomicMarkableReference",P1,P2])[2])
 		return self
 
-	Func attemptMark_1 P1
-		return java_do("call",[nHandle,"attemptMark",P1])
-
 	Func attemptMark P1,P2
 		return java_do("call",[nHandle,"attemptMark",P1,P2])
-
-	Func compareAndSet_1 P1
-		return java_do("call",[nHandle,"compareAndSet",P1])
 
 	Func compareAndSet P1,P2,P3,P4
 		return java_do("call",[nHandle,"compareAndSet",P1,P2,P3,P4])
@@ -1107,16 +796,9 @@ Class AtomicMarkableReference from Object
 	Func isMarked
 		return java_do("call",[nHandle,"isMarked"])
 
-	Func set_1 P1
-		java_do("call",[nHandle,"set",P1])
-		return self
-
 	Func set P1,P2
 		java_do("call",[nHandle,"set",P1,P2])
 		return self
-
-	Func weakCompareAndSet_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSet",P1])
 
 	Func weakCompareAndSet P1,P2,P3,P4
 		return java_do("call",[nHandle,"weakCompareAndSet",P1,P2,P3,P4])
@@ -1143,32 +825,17 @@ Class AtomicReference from Object
 		jvReplace(java_do("new",["java.util.concurrent.atomic.AtomicReference",P1])[2])
 		return self
 
-	Func accumulateAndGet_1 P1
-		return jFinish(java_do("call",[nHandle,"accumulateAndGet",P1]))
-
 	Func accumulateAndGet P1,P2
 		return jFinish(java_do("call",[nHandle,"accumulateAndGet",P1,P2]))
-
-	Func compareAndExchange_1 P1
-		return jFinish(java_do("call",[nHandle,"compareAndExchange",P1]))
 
 	Func compareAndExchange P1,P2
 		return jFinish(java_do("call",[nHandle,"compareAndExchange",P1,P2]))
 
-	Func compareAndExchangeAcquire_1 P1
-		return jFinish(java_do("call",[nHandle,"compareAndExchangeAcquire",P1]))
-
 	Func compareAndExchangeAcquire P1,P2
 		return jFinish(java_do("call",[nHandle,"compareAndExchangeAcquire",P1,P2]))
 
-	Func compareAndExchangeRelease_1 P1
-		return jFinish(java_do("call",[nHandle,"compareAndExchangeRelease",P1]))
-
 	Func compareAndExchangeRelease P1,P2
 		return jFinish(java_do("call",[nHandle,"compareAndExchangeRelease",P1,P2]))
-
-	Func compareAndSet_1 P1
-		return java_do("call",[nHandle,"compareAndSet",P1])
 
 	Func compareAndSet P1,P2
 		return java_do("call",[nHandle,"compareAndSet",P1,P2])
@@ -1178,9 +845,6 @@ Class AtomicReference from Object
 
 	Func getAcquire
 		return jFinish(java_do("call",[nHandle,"getAcquire"]))
-
-	Func getAndAccumulate_1 P1
-		return jFinish(java_do("call",[nHandle,"getAndAccumulate",P1]))
 
 	Func getAndAccumulate P1,P2
 		return jFinish(java_do("call",[nHandle,"getAndAccumulate",P1,P2]))
@@ -1220,32 +884,17 @@ Class AtomicReference from Object
 	Func updateAndGet P1
 		return jFinish(java_do("call",[nHandle,"updateAndGet",P1]))
 
-	Func weakCompareAndSet_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSet",P1])
-
 	Func weakCompareAndSet P1,P2
 		return java_do("call",[nHandle,"weakCompareAndSet",P1,P2])
-
-	Func weakCompareAndSetAcquire_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetAcquire",P1])
 
 	Func weakCompareAndSetAcquire P1,P2
 		return java_do("call",[nHandle,"weakCompareAndSetAcquire",P1,P2])
 
-	Func weakCompareAndSetPlain_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetPlain",P1])
-
 	Func weakCompareAndSetPlain P1,P2
 		return java_do("call",[nHandle,"weakCompareAndSetPlain",P1,P2])
 
-	Func weakCompareAndSetRelease_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetRelease",P1])
-
 	Func weakCompareAndSetRelease P1,P2
 		return java_do("call",[nHandle,"weakCompareAndSetRelease",P1,P2])
-
-	Func weakCompareAndSetVolatile_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetVolatile",P1])
 
 	Func weakCompareAndSetVolatile P1,P2
 		return java_do("call",[nHandle,"weakCompareAndSetVolatile",P1,P2])
@@ -1272,32 +921,17 @@ Class AtomicReferenceArray from Object
 		jvReplace(java_do("new",["java.util.concurrent.atomic.AtomicReferenceArray",P1])[2])
 		return self
 
-	Func accumulateAndGet_1 P1
-		return jFinish(java_do("call",[nHandle,"accumulateAndGet",P1]))
-
 	Func accumulateAndGet P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"accumulateAndGet",P1,P2,P3]))
-
-	Func compareAndExchange_1 P1
-		return jFinish(java_do("call",[nHandle,"compareAndExchange",P1]))
 
 	Func compareAndExchange P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"compareAndExchange",P1,P2,P3]))
 
-	Func compareAndExchangeAcquire_1 P1
-		return jFinish(java_do("call",[nHandle,"compareAndExchangeAcquire",P1]))
-
 	Func compareAndExchangeAcquire P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"compareAndExchangeAcquire",P1,P2,P3]))
 
-	Func compareAndExchangeRelease_1 P1
-		return jFinish(java_do("call",[nHandle,"compareAndExchangeRelease",P1]))
-
 	Func compareAndExchangeRelease P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"compareAndExchangeRelease",P1,P2,P3]))
-
-	Func compareAndSet_1 P1
-		return java_do("call",[nHandle,"compareAndSet",P1])
 
 	Func compareAndSet P1,P2,P3
 		return java_do("call",[nHandle,"compareAndSet",P1,P2,P3])
@@ -1308,20 +942,11 @@ Class AtomicReferenceArray from Object
 	Func getAcquire P1
 		return jFinish(java_do("call",[nHandle,"getAcquire",P1]))
 
-	Func getAndAccumulate_1 P1
-		return jFinish(java_do("call",[nHandle,"getAndAccumulate",P1]))
-
 	Func getAndAccumulate P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getAndAccumulate",P1,P2,P3]))
 
-	Func getAndSet_1 P1
-		return jFinish(java_do("call",[nHandle,"getAndSet",P1]))
-
 	Func getAndSet P1,P2
 		return jFinish(java_do("call",[nHandle,"getAndSet",P1,P2]))
-
-	Func getAndUpdate_1 P1
-		return jFinish(java_do("call",[nHandle,"getAndUpdate",P1]))
 
 	Func getAndUpdate P1,P2
 		return jFinish(java_do("call",[nHandle,"getAndUpdate",P1,P2]))
@@ -1332,10 +957,6 @@ Class AtomicReferenceArray from Object
 	Func getPlain P1
 		return jFinish(java_do("call",[nHandle,"getPlain",P1]))
 
-	Func lazySet_1 P1
-		java_do("call",[nHandle,"lazySet",P1])
-		return self
-
 	Func lazySet P1,P2
 		java_do("call",[nHandle,"lazySet",P1,P2])
 		return self
@@ -1343,70 +964,36 @@ Class AtomicReferenceArray from Object
 	Func length
 		return java_do("call",[nHandle,"length"])
 
-	Func set_1 P1
-		java_do("call",[nHandle,"set",P1])
-		return self
-
 	Func set P1,P2
 		java_do("call",[nHandle,"set",P1,P2])
-		return self
-
-	Func setOpaque_1 P1
-		java_do("call",[nHandle,"setOpaque",P1])
 		return self
 
 	Func setOpaque P1,P2
 		java_do("call",[nHandle,"setOpaque",P1,P2])
 		return self
 
-	Func setPlain_1 P1
-		java_do("call",[nHandle,"setPlain",P1])
-		return self
-
 	Func setPlain P1,P2
 		java_do("call",[nHandle,"setPlain",P1,P2])
-		return self
-
-	Func setRelease_1 P1
-		java_do("call",[nHandle,"setRelease",P1])
 		return self
 
 	Func setRelease P1,P2
 		java_do("call",[nHandle,"setRelease",P1,P2])
 		return self
 
-	Func updateAndGet_1 P1
-		return jFinish(java_do("call",[nHandle,"updateAndGet",P1]))
-
 	Func updateAndGet P1,P2
 		return jFinish(java_do("call",[nHandle,"updateAndGet",P1,P2]))
-
-	Func weakCompareAndSet_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSet",P1])
 
 	Func weakCompareAndSet P1,P2,P3
 		return java_do("call",[nHandle,"weakCompareAndSet",P1,P2,P3])
 
-	Func weakCompareAndSetAcquire_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetAcquire",P1])
-
 	Func weakCompareAndSetAcquire P1,P2,P3
 		return java_do("call",[nHandle,"weakCompareAndSetAcquire",P1,P2,P3])
-
-	Func weakCompareAndSetPlain_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetPlain",P1])
 
 	Func weakCompareAndSetPlain P1,P2,P3
 		return java_do("call",[nHandle,"weakCompareAndSetPlain",P1,P2,P3])
 
-	Func weakCompareAndSetRelease_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetRelease",P1])
-
 	Func weakCompareAndSetRelease P1,P2,P3
 		return java_do("call",[nHandle,"weakCompareAndSetRelease",P1,P2,P3])
-
-	Func weakCompareAndSetVolatile_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSetVolatile",P1])
 
 	Func weakCompareAndSetVolatile P1,P2,P3
 		return java_do("call",[nHandle,"weakCompareAndSetVolatile",P1,P2,P3])
@@ -1432,14 +1019,8 @@ Class AtomicReferenceFieldUpdater from Object
 	Func init
 		return self
 
-	Func accumulateAndGet_1 P1
-		return jFinish(java_do("call",[nHandle,"accumulateAndGet",P1]))
-
 	Func accumulateAndGet P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"accumulateAndGet",P1,P2,P3]))
-
-	Func compareAndSet_1 P1
-		return java_do("call",[nHandle,"compareAndSet",P1])
 
 	Func compareAndSet P1,P2,P3
 		return java_do("call",[nHandle,"compareAndSet",P1,P2,P3])
@@ -1447,54 +1028,28 @@ Class AtomicReferenceFieldUpdater from Object
 	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
-	Func getAndAccumulate_1 P1
-		return jFinish(java_do("call",[nHandle,"getAndAccumulate",P1]))
-
 	Func getAndAccumulate P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getAndAccumulate",P1,P2,P3]))
-
-	Func getAndSet_1 P1
-		return jFinish(java_do("call",[nHandle,"getAndSet",P1]))
 
 	Func getAndSet P1,P2
 		return jFinish(java_do("call",[nHandle,"getAndSet",P1,P2]))
 
-	Func getAndUpdate_1 P1
-		return jFinish(java_do("call",[nHandle,"getAndUpdate",P1]))
-
 	Func getAndUpdate P1,P2
 		return jFinish(java_do("call",[nHandle,"getAndUpdate",P1,P2]))
-
-	Func lazySet_1 P1
-		java_do("call",[nHandle,"lazySet",P1])
-		return self
 
 	Func lazySet P1,P2
 		java_do("call",[nHandle,"lazySet",P1,P2])
 		return self
 
-	Func newUpdater_1 P1
-		return jFinish(java_do("scall",["java.util.concurrent.atomic.AtomicReferenceFieldUpdater","newUpdater",P1]))
-
 	Func newUpdater P1,P2,P3
 		return jFinish(java_do("scall",["java.util.concurrent.atomic.AtomicReferenceFieldUpdater","newUpdater",P1,P2,P3]))
-
-	Func set_1 P1
-		java_do("call",[nHandle,"set",P1])
-		return self
 
 	Func set P1,P2
 		java_do("call",[nHandle,"set",P1,P2])
 		return self
 
-	Func updateAndGet_1 P1
-		return jFinish(java_do("call",[nHandle,"updateAndGet",P1]))
-
 	Func updateAndGet P1,P2
 		return jFinish(java_do("call",[nHandle,"updateAndGet",P1,P2]))
-
-	Func weakCompareAndSet_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSet",P1])
 
 	Func weakCompareAndSet P1,P2,P3
 		return java_do("call",[nHandle,"weakCompareAndSet",P1,P2,P3])
@@ -1521,14 +1076,8 @@ Class AtomicStampedReference from Object
 		jvReplace(java_do("new",["java.util.concurrent.atomic.AtomicStampedReference",P1,P2])[2])
 		return self
 
-	Func attemptStamp_1 P1
-		return java_do("call",[nHandle,"attemptStamp",P1])
-
 	Func attemptStamp P1,P2
 		return java_do("call",[nHandle,"attemptStamp",P1,P2])
-
-	Func compareAndSet_1 P1
-		return java_do("call",[nHandle,"compareAndSet",P1])
 
 	Func compareAndSet P1,P2,P3,P4
 		return java_do("call",[nHandle,"compareAndSet",P1,P2,P3,P4])
@@ -1542,16 +1091,9 @@ Class AtomicStampedReference from Object
 	Func getStamp
 		return java_do("call",[nHandle,"getStamp"])
 
-	Func set_1 P1
-		java_do("call",[nHandle,"set",P1])
-		return self
-
 	Func set P1,P2
 		java_do("call",[nHandle,"set",P1,P2])
 		return self
-
-	Func weakCompareAndSet_1 P1
-		return java_do("call",[nHandle,"weakCompareAndSet",P1])
 
 	Func weakCompareAndSet P1,P2,P3,P4
 		return java_do("call",[nHandle,"weakCompareAndSet",P1,P2,P3,P4])

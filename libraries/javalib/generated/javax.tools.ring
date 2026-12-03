@@ -176,10 +176,7 @@ Class DiagnosticKind from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["javax.tools.Diagnostic$Kind","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["javax.tools.Diagnostic$Kind","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["javax.tools.Diagnostic$Kind","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["javax.tools.Diagnostic$Kind","values"]))
@@ -276,14 +273,8 @@ Class DocumentationTool from JavaObject
 	Func getSourceVersions
 		return jFinish(java_do("call",[nHandle,"getSourceVersions"]))
 
-	Func getStandardFileManager_1 P1
-		return jFinish(java_do("call",[nHandle,"getStandardFileManager",P1]))
-
 	Func getStandardFileManager P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getStandardFileManager",P1,P2,P3]))
-
-	Func getTask_1 P1
-		return jFinish(java_do("call",[nHandle,"getTask",P1]))
 
 	Func getTask P1,P2,P3,P4,P5,P6
 		return jFinish(java_do("call",[nHandle,"getTask",P1,P2,P3,P4,P5,P6]))
@@ -293,9 +284,6 @@ Class DocumentationTool from JavaObject
 
 	Func name
 		return jFinish(java_do("call",[nHandle,"name"]))
-
-	Func run_1 P1
-		return java_do("call",[nHandle,"run",P1])
 
 	Func run P1,P2,P3,P4
 		return java_do("call",[nHandle,"run",P1,P2,P3,P4])
@@ -335,10 +323,7 @@ Class DocumentationToolLocation from Enum
 		return java_do("call",[nHandle,"isOutputLocation"])
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["javax.tools.DocumentationTool$Location","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["javax.tools.DocumentationTool$Location","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["javax.tools.DocumentationTool$Location","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["javax.tools.DocumentationTool$Location","values"]))
@@ -508,9 +493,6 @@ Class ForwardingJavaFileManager from Object
 		java_do("call",[nHandle,"close"])
 		return self
 
-	Func contains_1 P1
-		return java_do("call",[nHandle,"contains",P1])
-
 	Func contains P1,P2
 		return java_do("call",[nHandle,"contains",P1,P2])
 
@@ -521,56 +503,29 @@ Class ForwardingJavaFileManager from Object
 	Func getClassLoader P1
 		return jFinish(java_do("call",[nHandle,"getClassLoader",P1]))
 
-	Func getFileForInput_1 P1
-		return jFinish(java_do("call",[nHandle,"getFileForInput",P1]))
-
 	Func getFileForInput P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getFileForInput",P1,P2,P3]))
-
-	Func getFileForOutput_1 P1
-		return jFinish(java_do("call",[nHandle,"getFileForOutput",P1]))
 
 	Func getFileForOutput P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getFileForOutput",P1,P2,P3,P4]))
 
-	Func getFileForOutputForOriginatingFiles_1 P1
-		return jFinish(java_do("call",[nHandle,"getFileForOutputForOriginatingFiles",P1]))
-
 	Func getFileForOutputForOriginatingFiles P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getFileForOutputForOriginatingFiles",P1,P2,P3,P4]))
-
-	Func getJavaFileForInput_1 P1
-		return jFinish(java_do("call",[nHandle,"getJavaFileForInput",P1]))
 
 	Func getJavaFileForInput P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getJavaFileForInput",P1,P2,P3]))
 
-	Func getJavaFileForOutput_1 P1
-		return jFinish(java_do("call",[nHandle,"getJavaFileForOutput",P1]))
-
 	Func getJavaFileForOutput P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getJavaFileForOutput",P1,P2,P3,P4]))
-
-	Func getJavaFileForOutputForOriginatingFiles_1 P1
-		return jFinish(java_do("call",[nHandle,"getJavaFileForOutputForOriginatingFiles",P1]))
 
 	Func getJavaFileForOutputForOriginatingFiles P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getJavaFileForOutputForOriginatingFiles",P1,P2,P3,P4]))
 
-	Func getLocationForModule_1 P1
-		return jFinish(java_do("call",[nHandle,"getLocationForModule",P1]))
-
 	Func getLocationForModule P1,P2
 		return jFinish(java_do("call",[nHandle,"getLocationForModule",P1,P2]))
 
-	Func getServiceLoader_1 P1
-		return jFinish(java_do("call",[nHandle,"getServiceLoader",P1]))
-
 	Func getServiceLoader P1,P2
 		return jFinish(java_do("call",[nHandle,"getServiceLoader",P1,P2]))
-
-	Func handleOption_1 P1
-		return java_do("call",[nHandle,"handleOption",P1])
 
 	Func handleOption P1,P2
 		return java_do("call",[nHandle,"handleOption",P1,P2])
@@ -578,26 +533,17 @@ Class ForwardingJavaFileManager from Object
 	Func hasLocation P1
 		return java_do("call",[nHandle,"hasLocation",P1])
 
-	Func inferBinaryName_1 P1
-		return jFinish(java_do("call",[nHandle,"inferBinaryName",P1]))
-
 	Func inferBinaryName P1,P2
 		return jFinish(java_do("call",[nHandle,"inferBinaryName",P1,P2]))
 
 	Func inferModuleName P1
 		return jFinish(java_do("call",[nHandle,"inferModuleName",P1]))
 
-	Func isSameFile_1 P1
-		return java_do("call",[nHandle,"isSameFile",P1])
-
 	Func isSameFile P1,P2
 		return java_do("call",[nHandle,"isSameFile",P1,P2])
 
 	Func isSupportedOption P1
 		return java_do("call",[nHandle,"isSupportedOption",P1])
-
-	Func list_1 P1
-		return jFinish(java_do("call",[nHandle,"list",P1]))
 
 	Func list P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"list",P1,P2,P3,P4]))
@@ -635,9 +581,6 @@ Class ForwardingJavaFileObject from ForwardingFileObject
 	Func getNestingKind
 		return jFinish(java_do("call",[nHandle,"getNestingKind"]))
 
-	Func isNameCompatible_1 P1
-		return java_do("call",[nHandle,"isNameCompatible",P1])
-
 	Func isNameCompatible P1,P2
 		return java_do("call",[nHandle,"isNameCompatible",P1,P2])
 
@@ -665,14 +608,8 @@ Class JavaCompiler from JavaObject
 	Func getSourceVersions
 		return jFinish(java_do("call",[nHandle,"getSourceVersions"]))
 
-	Func getStandardFileManager_1 P1
-		return jFinish(java_do("call",[nHandle,"getStandardFileManager",P1]))
-
 	Func getStandardFileManager P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getStandardFileManager",P1,P2,P3]))
-
-	Func getTask_1 P1
-		return jFinish(java_do("call",[nHandle,"getTask",P1]))
 
 	Func getTask P1,P2,P3,P4,P5,P6
 		return jFinish(java_do("call",[nHandle,"getTask",P1,P2,P3,P4,P5,P6]))
@@ -682,9 +619,6 @@ Class JavaCompiler from JavaObject
 
 	Func name
 		return jFinish(java_do("call",[nHandle,"name"]))
-
-	Func run_1 P1
-		return java_do("call",[nHandle,"run",P1])
 
 	Func run P1,P2,P3,P4
 		return java_do("call",[nHandle,"run",P1,P2,P3,P4])
@@ -750,9 +684,6 @@ Class JavaFileManager from JavaObject
 		java_do("call",[nHandle,"close"])
 		return self
 
-	Func contains_1 P1
-		return java_do("call",[nHandle,"contains",P1])
-
 	Func contains P1,P2
 		return java_do("call",[nHandle,"contains",P1,P2])
 
@@ -763,56 +694,29 @@ Class JavaFileManager from JavaObject
 	Func getClassLoader P1
 		return jFinish(java_do("call",[nHandle,"getClassLoader",P1]))
 
-	Func getFileForInput_1 P1
-		return jFinish(java_do("call",[nHandle,"getFileForInput",P1]))
-
 	Func getFileForInput P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getFileForInput",P1,P2,P3]))
-
-	Func getFileForOutput_1 P1
-		return jFinish(java_do("call",[nHandle,"getFileForOutput",P1]))
 
 	Func getFileForOutput P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getFileForOutput",P1,P2,P3,P4]))
 
-	Func getFileForOutputForOriginatingFiles_1 P1
-		return jFinish(java_do("call",[nHandle,"getFileForOutputForOriginatingFiles",P1]))
-
 	Func getFileForOutputForOriginatingFiles P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getFileForOutputForOriginatingFiles",P1,P2,P3,P4]))
-
-	Func getJavaFileForInput_1 P1
-		return jFinish(java_do("call",[nHandle,"getJavaFileForInput",P1]))
 
 	Func getJavaFileForInput P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getJavaFileForInput",P1,P2,P3]))
 
-	Func getJavaFileForOutput_1 P1
-		return jFinish(java_do("call",[nHandle,"getJavaFileForOutput",P1]))
-
 	Func getJavaFileForOutput P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getJavaFileForOutput",P1,P2,P3,P4]))
-
-	Func getJavaFileForOutputForOriginatingFiles_1 P1
-		return jFinish(java_do("call",[nHandle,"getJavaFileForOutputForOriginatingFiles",P1]))
 
 	Func getJavaFileForOutputForOriginatingFiles P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getJavaFileForOutputForOriginatingFiles",P1,P2,P3,P4]))
 
-	Func getLocationForModule_1 P1
-		return jFinish(java_do("call",[nHandle,"getLocationForModule",P1]))
-
 	Func getLocationForModule P1,P2
 		return jFinish(java_do("call",[nHandle,"getLocationForModule",P1,P2]))
 
-	Func getServiceLoader_1 P1
-		return jFinish(java_do("call",[nHandle,"getServiceLoader",P1]))
-
 	Func getServiceLoader P1,P2
 		return jFinish(java_do("call",[nHandle,"getServiceLoader",P1,P2]))
-
-	Func handleOption_1 P1
-		return java_do("call",[nHandle,"handleOption",P1])
 
 	Func handleOption P1,P2
 		return java_do("call",[nHandle,"handleOption",P1,P2])
@@ -820,26 +724,17 @@ Class JavaFileManager from JavaObject
 	Func hasLocation P1
 		return java_do("call",[nHandle,"hasLocation",P1])
 
-	Func inferBinaryName_1 P1
-		return jFinish(java_do("call",[nHandle,"inferBinaryName",P1]))
-
 	Func inferBinaryName P1,P2
 		return jFinish(java_do("call",[nHandle,"inferBinaryName",P1,P2]))
 
 	Func inferModuleName P1
 		return jFinish(java_do("call",[nHandle,"inferModuleName",P1]))
 
-	Func isSameFile_1 P1
-		return java_do("call",[nHandle,"isSameFile",P1])
-
 	Func isSameFile P1,P2
 		return java_do("call",[nHandle,"isSameFile",P1,P2])
 
 	Func isSupportedOption P1
 		return java_do("call",[nHandle,"isSupportedOption",P1])
-
-	Func list_1 P1
-		return jFinish(java_do("call",[nHandle,"list",P1]))
 
 	Func list P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"list",P1,P2,P3,P4]))
@@ -919,9 +814,6 @@ Class JavaFileObject from JavaObject
 	Func getNestingKind
 		return jFinish(java_do("call",[nHandle,"getNestingKind"]))
 
-	Func isNameCompatible_1 P1
-		return java_do("call",[nHandle,"isNameCompatible",P1])
-
 	Func isNameCompatible P1,P2
 		return java_do("call",[nHandle,"isNameCompatible",P1,P2])
 
@@ -967,10 +859,7 @@ Class JavaFileObjectKind from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["javax.tools.JavaFileObject$Kind","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["javax.tools.JavaFileObject$Kind","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["javax.tools.JavaFileObject$Kind","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["javax.tools.JavaFileObject$Kind","values"]))
@@ -1038,9 +927,6 @@ Class SimpleJavaFileObject from Object
 	Func delete
 		return java_do("call",[nHandle,"delete"])
 
-	Func forSource_1 P1
-		return jFinish(java_do("scall",["javax.tools.SimpleJavaFileObject","forSource",P1]))
-
 	Func forSource P1,P2
 		return jFinish(java_do("scall",["javax.tools.SimpleJavaFileObject","forSource",P1,P2]))
 
@@ -1061,9 +947,6 @@ Class SimpleJavaFileObject from Object
 
 	Func getNestingKind
 		return jFinish(java_do("call",[nHandle,"getNestingKind"]))
-
-	Func isNameCompatible_1 P1
-		return java_do("call",[nHandle,"isNameCompatible",P1])
 
 	Func isNameCompatible P1,P2
 		return java_do("call",[nHandle,"isNameCompatible",P1,P2])
@@ -1111,9 +994,6 @@ Class StandardJavaFileManager from JavaObject
 		java_do("call",[nHandle,"close"])
 		return self
 
-	Func contains_1 P1
-		return java_do("call",[nHandle,"contains",P1])
-
 	Func contains P1,P2
 		return java_do("call",[nHandle,"contains",P1,P2])
 
@@ -1124,38 +1004,20 @@ Class StandardJavaFileManager from JavaObject
 	Func getClassLoader P1
 		return jFinish(java_do("call",[nHandle,"getClassLoader",P1]))
 
-	Func getFileForInput_1 P1
-		return jFinish(java_do("call",[nHandle,"getFileForInput",P1]))
-
 	Func getFileForInput P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getFileForInput",P1,P2,P3]))
-
-	Func getFileForOutput_1 P1
-		return jFinish(java_do("call",[nHandle,"getFileForOutput",P1]))
 
 	Func getFileForOutput P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getFileForOutput",P1,P2,P3,P4]))
 
-	Func getFileForOutputForOriginatingFiles_1 P1
-		return jFinish(java_do("call",[nHandle,"getFileForOutputForOriginatingFiles",P1]))
-
 	Func getFileForOutputForOriginatingFiles P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getFileForOutputForOriginatingFiles",P1,P2,P3,P4]))
-
-	Func getJavaFileForInput_1 P1
-		return jFinish(java_do("call",[nHandle,"getJavaFileForInput",P1]))
 
 	Func getJavaFileForInput P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getJavaFileForInput",P1,P2,P3]))
 
-	Func getJavaFileForOutput_1 P1
-		return jFinish(java_do("call",[nHandle,"getJavaFileForOutput",P1]))
-
 	Func getJavaFileForOutput P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getJavaFileForOutput",P1,P2,P3,P4]))
-
-	Func getJavaFileForOutputForOriginatingFiles_1 P1
-		return jFinish(java_do("call",[nHandle,"getJavaFileForOutputForOriginatingFiles",P1]))
 
 	Func getJavaFileForOutputForOriginatingFiles P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getJavaFileForOutputForOriginatingFiles",P1,P2,P3,P4]))
@@ -1178,20 +1040,11 @@ Class StandardJavaFileManager from JavaObject
 	Func getLocationAsPaths P1
 		return jFinish(java_do("call",[nHandle,"getLocationAsPaths",P1]))
 
-	Func getLocationForModule_1 P1
-		return jFinish(java_do("call",[nHandle,"getLocationForModule",P1]))
-
 	Func getLocationForModule P1,P2
 		return jFinish(java_do("call",[nHandle,"getLocationForModule",P1,P2]))
 
-	Func getServiceLoader_1 P1
-		return jFinish(java_do("call",[nHandle,"getServiceLoader",P1]))
-
 	Func getServiceLoader P1,P2
 		return jFinish(java_do("call",[nHandle,"getServiceLoader",P1,P2]))
-
-	Func handleOption_1 P1
-		return java_do("call",[nHandle,"handleOption",P1])
 
 	Func handleOption P1,P2
 		return java_do("call",[nHandle,"handleOption",P1,P2])
@@ -1199,17 +1052,11 @@ Class StandardJavaFileManager from JavaObject
 	Func hasLocation P1
 		return java_do("call",[nHandle,"hasLocation",P1])
 
-	Func inferBinaryName_1 P1
-		return jFinish(java_do("call",[nHandle,"inferBinaryName",P1]))
-
 	Func inferBinaryName P1,P2
 		return jFinish(java_do("call",[nHandle,"inferBinaryName",P1,P2]))
 
 	Func inferModuleName P1
 		return jFinish(java_do("call",[nHandle,"inferModuleName",P1]))
-
-	Func isSameFile_1 P1
-		return java_do("call",[nHandle,"isSameFile",P1])
 
 	Func isSameFile P1,P2
 		return java_do("call",[nHandle,"isSameFile",P1,P2])
@@ -1217,33 +1064,18 @@ Class StandardJavaFileManager from JavaObject
 	Func isSupportedOption P1
 		return java_do("call",[nHandle,"isSupportedOption",P1])
 
-	Func list_1 P1
-		return jFinish(java_do("call",[nHandle,"list",P1]))
-
 	Func list P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"list",P1,P2,P3,P4]))
 
 	Func listLocationsForModules P1
 		return jFinish(java_do("call",[nHandle,"listLocationsForModules",P1]))
 
-	Func setLocation_1 P1
-		java_do("call",[nHandle,"setLocation",P1])
-		return self
-
 	Func setLocation P1,P2
 		java_do("call",[nHandle,"setLocation",P1,P2])
 		return self
 
-	Func setLocationForModule_1 P1
-		java_do("call",[nHandle,"setLocationForModule",P1])
-		return self
-
 	Func setLocationForModule P1,P2,P3
 		java_do("call",[nHandle,"setLocationForModule",P1,P2,P3])
-		return self
-
-	Func setLocationFromPaths_1 P1
-		java_do("call",[nHandle,"setLocationFromPaths",P1])
 		return self
 
 	Func setLocationFromPaths P1,P2
@@ -1274,9 +1106,6 @@ Class StandardJavaFileManagerPathFactory from JavaObject
 
 	Func init
 		return self
-
-	Func getPath_1 P1
-		return jFinish(java_do("call",[nHandle,"getPath",P1]))
 
 	Func getPath P1,P2
 		return jFinish(java_do("call",[nHandle,"getPath",P1,P2]))
@@ -1328,10 +1157,7 @@ Class StandardLocation from Enum
 		return jFinish(java_do("scall",["javax.tools.StandardLocation","locationFor",P1]))
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["javax.tools.StandardLocation","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["javax.tools.StandardLocation","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["javax.tools.StandardLocation","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["javax.tools.StandardLocation","values"]))
@@ -1401,9 +1227,6 @@ Class Tool from JavaObject
 
 	Func name
 		return jFinish(java_do("call",[nHandle,"name"]))
-
-	Func run_1 P1
-		return java_do("call",[nHandle,"run",P1])
 
 	Func run P1,P2,P3,P4
 		return java_do("call",[nHandle,"run",P1,P2,P3,P4])

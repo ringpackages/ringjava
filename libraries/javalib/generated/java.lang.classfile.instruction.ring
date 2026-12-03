@@ -235,9 +235,6 @@ Class BranchInstruction from JavaObject
 	Func init
 		return self
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.BranchInstruction","of",P1]))
-
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.instruction.BranchInstruction","of",P1,P2]))
 
@@ -291,9 +288,6 @@ Class CharacterRange from JavaObject
 
 	Func flags
 		return java_do("call",[nHandle,"flags"])
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.CharacterRange","of",P1]))
 
 	Func of P1,P2,P3,P4,P5
 		return jFinish(java_do("scall",["java.lang.classfile.instruction.CharacterRange","of",P1,P2,P3,P4,P5]))
@@ -352,17 +346,11 @@ Class ConstantInstruction from JavaObject
 	Func constantValue
 		return jFinish(java_do("call",[nHandle,"constantValue"]))
 
-	Func ofArgument_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.ConstantInstruction","ofArgument",P1]))
-
 	Func ofArgument P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.instruction.ConstantInstruction","ofArgument",P1,P2]))
 
 	Func ofIntrinsic P1
 		return jFinish(java_do("scall",["java.lang.classfile.instruction.ConstantInstruction","ofIntrinsic",P1]))
-
-	Func ofLoad_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.ConstantInstruction","ofLoad",P1]))
 
 	Func ofLoad P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.instruction.ConstantInstruction","ofLoad",P1,P2]))
@@ -503,13 +491,7 @@ Class ConvertInstruction from JavaObject
 		return jFinish(java_do("call",[nHandle,"fromType"]))
 
 	Func of P1
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.ConvertInstruction","of",P1]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.ConvertInstruction","of",P1]))
-
-	Func of_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.ConvertInstruction","of",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.classfile.instruction.ConvertInstruction","of",P1]))
 
 	Func opcode
 		return jFinish(java_do("call",[nHandle,"opcode"]))
@@ -569,13 +551,7 @@ Class DiscontinuedInstructionRetInstruction from JavaObject
 		return self
 
 	Func of P1
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.DiscontinuedInstruction$RetInstruction","of",P1]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.DiscontinuedInstruction$RetInstruction","of",P1]))
-
-	Func of_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.DiscontinuedInstruction$RetInstruction","of",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.classfile.instruction.DiscontinuedInstruction$RetInstruction","of",P1]))
 
 	Func opcode
 		return jFinish(java_do("call",[nHandle,"opcode"]))
@@ -608,13 +584,7 @@ Class DiscontinuedInstructionJsrInstruction from JavaObject
 		return self
 
 	Func of P1
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.DiscontinuedInstruction$JsrInstruction","of",P1]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.DiscontinuedInstruction$JsrInstruction","of",P1]))
-
-	Func of_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.DiscontinuedInstruction$JsrInstruction","of",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.classfile.instruction.DiscontinuedInstruction$JsrInstruction","of",P1]))
 
 	Func opcode
 		return jFinish(java_do("call",[nHandle,"opcode"]))
@@ -652,17 +622,8 @@ Class ExceptionCatch from JavaObject
 	Func handler
 		return jFinish(java_do("call",[nHandle,"handler"]))
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.ExceptionCatch","of",P1]))
-
-	Func of P1,P2,P3
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.ExceptionCatch","of",P1,P2,P3]))
-
-	Func of_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.ExceptionCatch","of",P1,P2,P3]))
-
-	Func of_4 P1,P2,P3,P4
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.ExceptionCatch","of",P1,P2,P3,P4]))
+	Func of P1
+		return jFinish(java_do("scallone",["java.lang.classfile.instruction.ExceptionCatch","of",P1]))
 
 	Func tryEnd
 		return jFinish(java_do("call",[nHandle,"tryEnd"]))
@@ -697,20 +658,8 @@ Class FieldInstruction from JavaObject
 	Func name
 		return jFinish(java_do("call",[nHandle,"name"]))
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.FieldInstruction","of",P1]))
-
-	Func of P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.FieldInstruction","of",P1,P2]))
-
-	Func of_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.FieldInstruction","of",P1,P2]))
-
-	Func of_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.FieldInstruction","of",P1,P2,P3]))
-
-	Func of_4 P1,P2,P3,P4
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.FieldInstruction","of",P1,P2,P3,P4]))
+	Func of P1
+		return jFinish(java_do("scallone",["java.lang.classfile.instruction.FieldInstruction","of",P1]))
 
 	Func opcode
 		return jFinish(java_do("call",[nHandle,"opcode"]))
@@ -750,9 +699,6 @@ Class IncrementInstruction from JavaObject
 
 	Func constant
 		return java_do("call",[nHandle,"constant"])
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.IncrementInstruction","of",P1]))
 
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.instruction.IncrementInstruction","of",P1,P2]))
@@ -847,20 +793,8 @@ Class InvokeInstruction from JavaObject
 	Func name
 		return jFinish(java_do("call",[nHandle,"name"]))
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.InvokeInstruction","of",P1]))
-
-	Func of P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.InvokeInstruction","of",P1,P2]))
-
-	Func of_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.InvokeInstruction","of",P1,P2]))
-
-	Func of_4 P1,P2,P3,P4
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.InvokeInstruction","of",P1,P2,P3,P4]))
-
-	Func of_5 P1,P2,P3,P4,P5
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.InvokeInstruction","of",P1,P2,P3,P4,P5]))
+	Func of P1
+		return jFinish(java_do("scallone",["java.lang.classfile.instruction.InvokeInstruction","of",P1]))
 
 	Func opcode
 		return jFinish(java_do("call",[nHandle,"opcode"]))
@@ -949,9 +883,6 @@ Class LoadInstruction from JavaObject
 	Func init
 		return self
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.LoadInstruction","of",P1]))
-
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.instruction.LoadInstruction","of",P1,P2]))
 
@@ -993,9 +924,6 @@ Class LocalVariable from JavaObject
 
 	Func name
 		return jFinish(java_do("call",[nHandle,"name"]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.LocalVariable","of",P1]))
 
 	Func of P1,P2,P3,P4,P5
 		return jFinish(java_do("scall",["java.lang.classfile.instruction.LocalVariable","of",P1,P2,P3,P4,P5]))
@@ -1039,9 +967,6 @@ Class LocalVariableType from JavaObject
 	Func name
 		return jFinish(java_do("call",[nHandle,"name"]))
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.LocalVariableType","of",P1]))
-
 	Func of P1,P2,P3,P4,P5
 		return jFinish(java_do("scall",["java.lang.classfile.instruction.LocalVariableType","of",P1,P2,P3,P4,P5]))
 
@@ -1083,9 +1008,6 @@ Class LookupSwitchInstruction from JavaObject
 
 	Func defaultTarget
 		return jFinish(java_do("call",[nHandle,"defaultTarget"]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.LookupSwitchInstruction","of",P1]))
 
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.instruction.LookupSwitchInstruction","of",P1,P2]))
@@ -1152,9 +1074,6 @@ Class NewMultiArrayInstruction from JavaObject
 
 	Func dimensions
 		return java_do("call",[nHandle,"dimensions"])
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.NewMultiArrayInstruction","of",P1]))
 
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.instruction.NewMultiArrayInstruction","of",P1,P2]))
@@ -1411,9 +1330,6 @@ Class StoreInstruction from JavaObject
 	Func init
 		return self
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.StoreInstruction","of",P1]))
-
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.instruction.StoreInstruction","of",P1,P2]))
 
@@ -1453,9 +1369,6 @@ Class SwitchCase from JavaObject
 	Func caseValue
 		return java_do("call",[nHandle,"caseValue"])
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.SwitchCase","of",P1]))
-
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.instruction.SwitchCase","of",P1,P2]))
 
@@ -1494,9 +1407,6 @@ Class TableSwitchInstruction from JavaObject
 
 	Func lowValue
 		return java_do("call",[nHandle,"lowValue"])
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.TableSwitchInstruction","of",P1]))
 
 	Func of P1,P2,P3,P4
 		return jFinish(java_do("scall",["java.lang.classfile.instruction.TableSwitchInstruction","of",P1,P2,P3,P4]))
@@ -1557,9 +1467,6 @@ Class TypeCheckInstruction from JavaObject
 
 	Func init
 		return self
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.instruction.TypeCheckInstruction","of",P1]))
 
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.instruction.TypeCheckInstruction","of",P1,P2]))

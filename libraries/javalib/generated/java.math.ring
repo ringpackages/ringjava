@@ -51,23 +51,11 @@ Class BigDecimal from Number
 		jvReplace(java_do("new",["java.math.BigDecimal",P1])[2])
 		return self
 
-	Func abs
-		return jFinish(java_do("call",[nHandle,"abs"]))
-
-	Func abs_0
-		return jFinish(java_do("call",[nHandle,"abs"]))
-
-	Func abs_1 P1
-		return jFinish(java_do("call",[nHandle,"abs",P1]))
+	Func abs P1
+		return jFinish(java_do("callone",[nHandle,"abs",P1]))
 
 	Func add P1
-		return jFinish(java_do("call",[nHandle,"add",P1]))
-
-	Func add_1 P1
-		return jFinish(java_do("call",[nHandle,"add",P1]))
-
-	Func add_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"add",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"add",P1]))
 
 	Func byteValueExact
 		return java_do("call",[nHandle,"byteValueExact"])
@@ -76,34 +64,13 @@ Class BigDecimal from Number
 		return java_do("call",[nHandle,"compareTo",P1])
 
 	Func divide P1
-		return jFinish(java_do("call",[nHandle,"divide",P1]))
-
-	Func divide_1 P1
-		return jFinish(java_do("call",[nHandle,"divide",P1]))
-
-	Func divide_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"divide",P1,P2]))
-
-	Func divide_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"divide",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"divide",P1]))
 
 	Func divideAndRemainder P1
-		return jFinish(java_do("call",[nHandle,"divideAndRemainder",P1]))
-
-	Func divideAndRemainder_1 P1
-		return jFinish(java_do("call",[nHandle,"divideAndRemainder",P1]))
-
-	Func divideAndRemainder_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"divideAndRemainder",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"divideAndRemainder",P1]))
 
 	Func divideToIntegralValue P1
-		return jFinish(java_do("call",[nHandle,"divideToIntegralValue",P1]))
-
-	Func divideToIntegralValue_1 P1
-		return jFinish(java_do("call",[nHandle,"divideToIntegralValue",P1]))
-
-	Func divideToIntegralValue_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"divideToIntegralValue",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"divideToIntegralValue",P1]))
 
 	Func intValueExact
 		return java_do("call",[nHandle,"intValueExact"])
@@ -124,52 +91,22 @@ Class BigDecimal from Number
 		return jFinish(java_do("call",[nHandle,"movePointRight",P1]))
 
 	Func multiply P1
-		return jFinish(java_do("call",[nHandle,"multiply",P1]))
+		return jFinish(java_do("callone",[nHandle,"multiply",P1]))
 
-	Func multiply_1 P1
-		return jFinish(java_do("call",[nHandle,"multiply",P1]))
+	Func negate P1
+		return jFinish(java_do("callone",[nHandle,"negate",P1]))
 
-	Func multiply_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"multiply",P1,P2]))
-
-	Func negate
-		return jFinish(java_do("call",[nHandle,"negate"]))
-
-	Func negate_0
-		return jFinish(java_do("call",[nHandle,"negate"]))
-
-	Func negate_1 P1
-		return jFinish(java_do("call",[nHandle,"negate",P1]))
-
-	Func plus
-		return jFinish(java_do("call",[nHandle,"plus"]))
-
-	Func plus_0
-		return jFinish(java_do("call",[nHandle,"plus"]))
-
-	Func plus_1 P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
+	Func plus P1
+		return jFinish(java_do("callone",[nHandle,"plus",P1]))
 
 	Func pow P1
-		return jFinish(java_do("call",[nHandle,"pow",P1]))
-
-	Func pow_1 P1
-		return jFinish(java_do("call",[nHandle,"pow",P1]))
-
-	Func pow_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"pow",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"pow",P1]))
 
 	Func precision
 		return java_do("call",[nHandle,"precision"])
 
 	Func remainder P1
-		return jFinish(java_do("call",[nHandle,"remainder",P1]))
-
-	Func remainder_1 P1
-		return jFinish(java_do("call",[nHandle,"remainder",P1]))
-
-	Func remainder_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"remainder",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"remainder",P1]))
 
 	Func round P1
 		return jFinish(java_do("call",[nHandle,"round",P1]))
@@ -181,13 +118,7 @@ Class BigDecimal from Number
 		return jFinish(java_do("call",[nHandle,"scaleByPowerOfTen",P1]))
 
 	Func setScale P1
-		return jFinish(java_do("call",[nHandle,"setScale",P1]))
-
-	Func setScale_1 P1
-		return jFinish(java_do("call",[nHandle,"setScale",P1]))
-
-	Func setScale_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"setScale",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"setScale",P1]))
 
 	Func shortValueExact
 		return java_do("call",[nHandle,"shortValueExact"])
@@ -202,13 +133,7 @@ Class BigDecimal from Number
 		return jFinish(java_do("call",[nHandle,"stripTrailingZeros"]))
 
 	Func subtract P1
-		return jFinish(java_do("call",[nHandle,"subtract",P1]))
-
-	Func subtract_1 P1
-		return jFinish(java_do("call",[nHandle,"subtract",P1]))
-
-	Func subtract_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"subtract",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"subtract",P1]))
 
 	Func toBigInteger
 		return jFinish(java_do("call",[nHandle,"toBigInteger"]))
@@ -229,13 +154,7 @@ Class BigDecimal from Number
 		return jFinish(java_do("call",[nHandle,"unscaledValue"]))
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.math.BigDecimal","valueOf",P1]))
-
-	Func valueOf_1 P1
-		return jFinish(java_do("scall",["java.math.BigDecimal","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.math.BigDecimal","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.math.BigDecimal","valueOf",P1]))
 
 	Func GetZERO
 		return jFinish(java_do("sget",["java.math.BigDecimal","ZERO"]))
@@ -362,9 +281,6 @@ Class BigInteger from Number
 	Func modInverse P1
 		return jFinish(java_do("call",[nHandle,"modInverse",P1]))
 
-	Func modPow_1 P1
-		return jFinish(java_do("call",[nHandle,"modPow",P1]))
-
 	Func modPow P1,P2
 		return jFinish(java_do("call",[nHandle,"modPow",P1,P2]))
 
@@ -388,9 +304,6 @@ Class BigInteger from Number
 
 	Func pow P1
 		return jFinish(java_do("call",[nHandle,"pow",P1]))
-
-	Func probablePrime_1 P1
-		return jFinish(java_do("scall",["java.math.BigInteger","probablePrime",P1]))
 
 	Func probablePrime P1,P2
 		return jFinish(java_do("scall",["java.math.BigInteger","probablePrime",P1,P2]))
@@ -428,10 +341,7 @@ Class BigInteger from Number
 	Func toByteArray
 		return jFinish(java_do("call",[nHandle,"toByteArray"]))
 
-	Func toString_0
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
-	Func toString_1 P1
+	Func @toString P1
 		return jFinish(java_do("call",[nHandle,"toString",P1]))
 
 	Func valueOf P1
@@ -526,10 +436,7 @@ Class RoundingMode from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.math.RoundingMode","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.math.RoundingMode","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.math.RoundingMode","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.math.RoundingMode","values"]))

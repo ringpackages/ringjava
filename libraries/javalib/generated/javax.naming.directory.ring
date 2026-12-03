@@ -97,14 +97,7 @@ Class DirectoryAttribute from JavaObject
 		return self
 
 	Func add P1
-		return java_do("call",[nHandle,"add",P1])
-
-	Func add_1 P1
-		return java_do("call",[nHandle,"add",P1])
-
-	Func add_2 P1,P2
-		java_do("call",[nHandle,"add",P1,P2])
-		return self
+		return java_do("callone",[nHandle,"add",P1])
 
 	Func clear
 		java_do("call",[nHandle,"clear"])
@@ -116,14 +109,8 @@ Class DirectoryAttribute from JavaObject
 	Func contains P1
 		return java_do("call",[nHandle,"contains",P1])
 
-	Func @get
-		return jFinish(java_do("call",[nHandle,"get"]))
-
-	Func @get_0
-		return jFinish(java_do("call",[nHandle,"get"]))
-
-	Func @get_1 P1
-		return jFinish(java_do("call",[nHandle,"get",P1]))
+	Func @get P1
+		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func getAll
 		return jFinish(java_do("call",[nHandle,"getAll"]))
@@ -142,9 +129,6 @@ Class DirectoryAttribute from JavaObject
 
 	Func remove P1
 		return jFinish(java_do("call",[nHandle,"remove",P1]))
-
-	Func set_1 P1
-		return jFinish(java_do("call",[nHandle,"set",P1]))
 
 	Func set P1,P2
 		return jFinish(java_do("call",[nHandle,"set",P1,P2]))
@@ -243,13 +227,7 @@ Class DirectoryAttributes from JavaObject
 		return java_do("call",[nHandle,"isCaseIgnored"])
 
 	Func @put P1
-		return jFinish(java_do("call",[nHandle,"put",P1]))
-
-	Func @put_1 P1
-		return jFinish(java_do("call",[nHandle,"put",P1]))
-
-	Func @put_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"put",P1]))
 
 	Func remove P1
 		return jFinish(java_do("call",[nHandle,"remove",P1]))
@@ -281,14 +259,7 @@ Class BasicAttribute from Object
 		return self
 
 	Func add P1
-		return java_do("call",[nHandle,"add",P1])
-
-	Func add_1 P1
-		return java_do("call",[nHandle,"add",P1])
-
-	Func add_2 P1,P2
-		java_do("call",[nHandle,"add",P1,P2])
-		return self
+		return java_do("callone",[nHandle,"add",P1])
 
 	Func clear
 		java_do("call",[nHandle,"clear"])
@@ -300,14 +271,8 @@ Class BasicAttribute from Object
 	Func contains P1
 		return java_do("call",[nHandle,"contains",P1])
 
-	Func @get
-		return jFinish(java_do("call",[nHandle,"get"]))
-
-	Func @get_0
-		return jFinish(java_do("call",[nHandle,"get"]))
-
-	Func @get_1 P1
-		return jFinish(java_do("call",[nHandle,"get",P1]))
+	Func @get P1
+		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func getAll
 		return jFinish(java_do("call",[nHandle,"getAll"]))
@@ -326,9 +291,6 @@ Class BasicAttribute from Object
 
 	Func remove P1
 		return jFinish(java_do("call",[nHandle,"remove",P1]))
-
-	Func set_1 P1
-		return jFinish(java_do("call",[nHandle,"set",P1]))
 
 	Func set P1,P2
 		return jFinish(java_do("call",[nHandle,"set",P1,P2]))
@@ -377,13 +339,7 @@ Class BasicAttributes from Object
 		return java_do("call",[nHandle,"isCaseIgnored"])
 
 	Func @put P1
-		return jFinish(java_do("call",[nHandle,"put",P1]))
-
-	Func @put_1 P1
-		return jFinish(java_do("call",[nHandle,"put",P1]))
-
-	Func @put_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"put",P1]))
 
 	Func remove P1
 		return jFinish(java_do("call",[nHandle,"remove",P1]))
@@ -429,59 +385,29 @@ Class DirContext from JavaObject
 	Func init
 		return self
 
-	Func addToEnvironment_1 P1
-		return jFinish(java_do("call",[nHandle,"addToEnvironment",P1]))
-
 	Func addToEnvironment P1,P2
 		return jFinish(java_do("call",[nHandle,"addToEnvironment",P1,P2]))
 
-	Func bind_1 P1
-		java_do("call",[nHandle,"bind",P1])
-		return self
-
-	Func bind P1,P2
-		java_do("call",[nHandle,"bind",P1,P2])
-		return self
-
-	Func bind_2 P1,P2
-		java_do("call",[nHandle,"bind",P1,P2])
-		return self
-
-	Func bind_3 P1,P2,P3
-		java_do("call",[nHandle,"bind",P1,P2,P3])
+	Func bind P1
+		java_do("callone",[nHandle,"bind",P1])
 		return self
 
 	Func close
 		java_do("call",[nHandle,"close"])
 		return self
 
-	Func composeName_1 P1
-		return jFinish(java_do("call",[nHandle,"composeName",P1]))
-
 	Func composeName P1,P2
 		return jFinish(java_do("call",[nHandle,"composeName",P1,P2]))
 
 	Func createSubcontext P1
-		return jFinish(java_do("call",[nHandle,"createSubcontext",P1]))
-
-	Func createSubcontext_1 P1
-		return jFinish(java_do("call",[nHandle,"createSubcontext",P1]))
-
-	Func createSubcontext_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"createSubcontext",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"createSubcontext",P1]))
 
 	Func destroySubcontext P1
 		java_do("call",[nHandle,"destroySubcontext",P1])
 		return self
 
 	Func getAttributes P1
-		return jFinish(java_do("call",[nHandle,"getAttributes",P1]))
-
-	Func getAttributes_1 P1
-		return jFinish(java_do("call",[nHandle,"getAttributes",P1]))
-
-	Func getAttributes_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getAttributes",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"getAttributes",P1]))
 
 	Func getEnvironment
 		return jFinish(java_do("call",[nHandle,"getEnvironment"]))
@@ -510,63 +436,23 @@ Class DirContext from JavaObject
 	Func lookupLink P1
 		return jFinish(java_do("call",[nHandle,"lookupLink",P1]))
 
-	Func modifyAttributes_1 P1
-		java_do("call",[nHandle,"modifyAttributes",P1])
+	Func modifyAttributes P1
+		java_do("callone",[nHandle,"modifyAttributes",P1])
 		return self
 
-	Func modifyAttributes P1,P2
-		java_do("call",[nHandle,"modifyAttributes",P1,P2])
-		return self
-
-	Func modifyAttributes_2 P1,P2
-		java_do("call",[nHandle,"modifyAttributes",P1,P2])
-		return self
-
-	Func modifyAttributes_3 P1,P2,P3
-		java_do("call",[nHandle,"modifyAttributes",P1,P2,P3])
-		return self
-
-	Func rebind_1 P1
-		java_do("call",[nHandle,"rebind",P1])
-		return self
-
-	Func rebind P1,P2
-		java_do("call",[nHandle,"rebind",P1,P2])
-		return self
-
-	Func rebind_2 P1,P2
-		java_do("call",[nHandle,"rebind",P1,P2])
-		return self
-
-	Func rebind_3 P1,P2,P3
-		java_do("call",[nHandle,"rebind",P1,P2,P3])
+	Func rebind P1
+		java_do("callone",[nHandle,"rebind",P1])
 		return self
 
 	Func removeFromEnvironment P1
 		return jFinish(java_do("call",[nHandle,"removeFromEnvironment",P1]))
 
-	Func rename_1 P1
-		java_do("call",[nHandle,"rename",P1])
-		return self
-
 	Func rename P1,P2
 		java_do("call",[nHandle,"rename",P1,P2])
 		return self
 
-	Func search_1 P1
-		return jFinish(java_do("call",[nHandle,"search",P1]))
-
-	Func search P1,P2
-		return jFinish(java_do("call",[nHandle,"search",P1,P2]))
-
-	Func search_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"search",P1,P2]))
-
-	Func search_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"search",P1,P2,P3]))
-
-	Func search_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"search",P1,P2,P3,P4]))
+	Func search P1
+		return jFinish(java_do("callone",[nHandle,"search",P1]))
 
 	Func unbind P1
 		java_do("call",[nHandle,"unbind",P1])
@@ -648,28 +534,12 @@ Class InitialDirContext from InitialContext
 		jvReplace(java_do("new",["javax.naming.directory.InitialDirContext",P1])[2])
 		return self
 
-	Func bind_2 P1,P2
-		java_do("call",[nHandle,"bind",P1,P2])
+	Func bind P1
+		java_do("callone",[nHandle,"bind",P1])
 		return self
-
-	Func bind_3 P1,P2,P3
-		java_do("call",[nHandle,"bind",P1,P2,P3])
-		return self
-
-	Func createSubcontext_1 P1
-		return jFinish(java_do("call",[nHandle,"createSubcontext",P1]))
-
-	Func createSubcontext_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"createSubcontext",P1,P2]))
 
 	Func getAttributes P1
-		return jFinish(java_do("call",[nHandle,"getAttributes",P1]))
-
-	Func getAttributes_1 P1
-		return jFinish(java_do("call",[nHandle,"getAttributes",P1]))
-
-	Func getAttributes_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getAttributes",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"getAttributes",P1]))
 
 	Func getSchema P1
 		return jFinish(java_do("call",[nHandle,"getSchema",P1]))
@@ -677,44 +547,16 @@ Class InitialDirContext from InitialContext
 	Func getSchemaClassDefinition P1
 		return jFinish(java_do("call",[nHandle,"getSchemaClassDefinition",P1]))
 
-	Func modifyAttributes_1 P1
-		java_do("call",[nHandle,"modifyAttributes",P1])
+	Func modifyAttributes P1
+		java_do("callone",[nHandle,"modifyAttributes",P1])
 		return self
 
-	Func modifyAttributes P1,P2
-		java_do("call",[nHandle,"modifyAttributes",P1,P2])
+	Func rebind P1
+		java_do("callone",[nHandle,"rebind",P1])
 		return self
 
-	Func modifyAttributes_2 P1,P2
-		java_do("call",[nHandle,"modifyAttributes",P1,P2])
-		return self
-
-	Func modifyAttributes_3 P1,P2,P3
-		java_do("call",[nHandle,"modifyAttributes",P1,P2,P3])
-		return self
-
-	Func rebind_2 P1,P2
-		java_do("call",[nHandle,"rebind",P1,P2])
-		return self
-
-	Func rebind_3 P1,P2,P3
-		java_do("call",[nHandle,"rebind",P1,P2,P3])
-		return self
-
-	Func search_1 P1
-		return jFinish(java_do("call",[nHandle,"search",P1]))
-
-	Func search P1,P2
-		return jFinish(java_do("call",[nHandle,"search",P1,P2]))
-
-	Func search_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"search",P1,P2]))
-
-	Func search_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"search",P1,P2,P3]))
-
-	Func search_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"search",P1,P2,P3,P4]))
+	Func search P1
+		return jFinish(java_do("callone",[nHandle,"search",P1]))
 
 	Func GetADD_ATTRIBUTE
 		return java_do("sget",["javax.naming.directory.InitialDirContext","ADD_ATTRIBUTE"])

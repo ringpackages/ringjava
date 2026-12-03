@@ -57,15 +57,7 @@ Class CertCertificate2 from Object
 		return jFinish(java_do("call",[nHandle,"getPublicKey"]))
 
 	Func verify P1
-		java_do("call",[nHandle,"verify",P1])
-		return self
-
-	Func verify_1 P1
-		java_do("call",[nHandle,"verify",P1])
-		return self
-
-	Func verify_2 P1,P2
-		java_do("call",[nHandle,"verify",P1,P2])
+		java_do("callone",[nHandle,"verify",P1])
 		return self
 
 # javax.security.cert.CertificateException (class)
@@ -199,16 +191,8 @@ Class CertX509Certificate from CertCertificate2
 	Func init
 		return self
 
-	Func checkValidity
-		java_do("call",[nHandle,"checkValidity"])
-		return self
-
-	Func checkValidity_0
-		java_do("call",[nHandle,"checkValidity"])
-		return self
-
-	Func checkValidity_1 P1
-		java_do("call",[nHandle,"checkValidity",P1])
+	Func checkValidity P1
+		java_do("callone",[nHandle,"checkValidity",P1])
 		return self
 
 	Func getInstance P1

@@ -263,73 +263,25 @@ Class DatatypeFactory from Object
 		return jFinish(java_do("scall",["javax.xml.datatype.DatatypeFactory","newDefaultInstance"]))
 
 	Func newDuration P1
-		return jFinish(java_do("call",[nHandle,"newDuration",P1]))
-
-	Func newDuration_1 P1
-		return jFinish(java_do("call",[nHandle,"newDuration",P1]))
-
-	Func newDuration_7 P1,P2,P3,P4,P5,P6,P7
-		return jFinish(java_do("call",[nHandle,"newDuration",P1,P2,P3,P4,P5,P6,P7]))
+		return jFinish(java_do("callone",[nHandle,"newDuration",P1]))
 
 	Func newDurationDayTime P1
-		return jFinish(java_do("call",[nHandle,"newDurationDayTime",P1]))
-
-	Func newDurationDayTime_1 P1
-		return jFinish(java_do("call",[nHandle,"newDurationDayTime",P1]))
-
-	Func newDurationDayTime_5 P1,P2,P3,P4,P5
-		return jFinish(java_do("call",[nHandle,"newDurationDayTime",P1,P2,P3,P4,P5]))
+		return jFinish(java_do("callone",[nHandle,"newDurationDayTime",P1]))
 
 	Func newDurationYearMonth P1
-		return jFinish(java_do("call",[nHandle,"newDurationYearMonth",P1]))
+		return jFinish(java_do("callone",[nHandle,"newDurationYearMonth",P1]))
 
-	Func newDurationYearMonth_1 P1
-		return jFinish(java_do("call",[nHandle,"newDurationYearMonth",P1]))
+	Func newInstance P1
+		return jFinish(java_do("scallone",["javax.xml.datatype.DatatypeFactory","newInstance",P1]))
 
-	Func newDurationYearMonth_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"newDurationYearMonth",P1,P2,P3]))
-
-	Func newInstance_1 P1
-		return jFinish(java_do("scall",["javax.xml.datatype.DatatypeFactory","newInstance",P1]))
-
-	Func newInstance
-		return jFinish(java_do("scall",["javax.xml.datatype.DatatypeFactory","newInstance"]))
-
-	Func newInstance_0
-		return jFinish(java_do("scall",["javax.xml.datatype.DatatypeFactory","newInstance"]))
-
-	Func newInstance_2 P1,P2
-		return jFinish(java_do("scall",["javax.xml.datatype.DatatypeFactory","newInstance",P1,P2]))
-
-	Func newXMLGregorianCalendar
-		return jFinish(java_do("call",[nHandle,"newXMLGregorianCalendar"]))
-
-	Func newXMLGregorianCalendar_0
-		return jFinish(java_do("call",[nHandle,"newXMLGregorianCalendar"]))
-
-	Func newXMLGregorianCalendar_1 P1
-		return jFinish(java_do("call",[nHandle,"newXMLGregorianCalendar",P1]))
-
-	Func newXMLGregorianCalendar_8 P1,P2,P3,P4,P5,P6,P7,P8
-		return jFinish(java_do("call",[nHandle,"newXMLGregorianCalendar",P1,P2,P3,P4,P5,P6,P7,P8]))
-
-	Func newXMLGregorianCalendarDate_1 P1
-		return jFinish(java_do("call",[nHandle,"newXMLGregorianCalendarDate",P1]))
+	Func newXMLGregorianCalendar P1
+		return jFinish(java_do("callone",[nHandle,"newXMLGregorianCalendar",P1]))
 
 	Func newXMLGregorianCalendarDate P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"newXMLGregorianCalendarDate",P1,P2,P3,P4]))
 
-	Func newXMLGregorianCalendarTime_1 P1
-		return jFinish(java_do("call",[nHandle,"newXMLGregorianCalendarTime",P1]))
-
-	Func newXMLGregorianCalendarTime P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"newXMLGregorianCalendarTime",P1,P2,P3,P4]))
-
-	Func newXMLGregorianCalendarTime_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"newXMLGregorianCalendarTime",P1,P2,P3,P4]))
-
-	Func newXMLGregorianCalendarTime_5 P1,P2,P3,P4,P5
-		return jFinish(java_do("call",[nHandle,"newXMLGregorianCalendarTime",P1,P2,P3,P4,P5]))
+	Func newXMLGregorianCalendarTime P1
+		return jFinish(java_do("callone",[nHandle,"newXMLGregorianCalendarTime",P1]))
 
 	Func GetDATATYPEFACTORY_PROPERTY
 		return jFinish(java_do("sget",["javax.xml.datatype.DatatypeFactory","DATATYPEFACTORY_PROPERTY"]))
@@ -478,14 +430,8 @@ Class XMLGregorianCalendar from Object
 	Func getSecond
 		return java_do("call",[nHandle,"getSecond"])
 
-	Func getTimezone
-		return java_do("call",[nHandle,"getTimezone"])
-
-	Func getTimezone_0
-		return java_do("call",[nHandle,"getTimezone"])
-
-	Func getTimezone_1 P1
-		return jFinish(java_do("call",[nHandle,"getTimeZone",P1]))
+	Func getTimezone P1
+		return jFinish(java_do("callone",[nHandle,"getTimezone",P1]))
 
 	Func getXMLSchemaType
 		return jFinish(java_do("call",[nHandle,"getXMLSchemaType"]))
@@ -531,20 +477,8 @@ Class XMLGregorianCalendar from Object
 		java_do("call",[nHandle,"setSecond",P1])
 		return self
 
-	Func setTime_1 P1
-		java_do("call",[nHandle,"setTime",P1])
-		return self
-
-	Func setTime P1,P2,P3
-		java_do("call",[nHandle,"setTime",P1,P2,P3])
-		return self
-
-	Func setTime_3 P1,P2,P3
-		java_do("call",[nHandle,"setTime",P1,P2,P3])
-		return self
-
-	Func setTime_4 P1,P2,P3,P4
-		java_do("call",[nHandle,"setTime",P1,P2,P3,P4])
+	Func setTime P1
+		java_do("callone",[nHandle,"setTime",P1])
 		return self
 
 	Func setTimezone P1
@@ -555,17 +489,8 @@ Class XMLGregorianCalendar from Object
 		java_do("call",[nHandle,"setYear",P1])
 		return self
 
-	Func toGregorianCalendar_1 P1
-		return jFinish(java_do("call",[nHandle,"toGregorianCalendar",P1]))
-
-	Func toGregorianCalendar
-		return jFinish(java_do("call",[nHandle,"toGregorianCalendar"]))
-
-	Func toGregorianCalendar_0
-		return jFinish(java_do("call",[nHandle,"toGregorianCalendar"]))
-
-	Func toGregorianCalendar_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"toGregorianCalendar",P1,P2,P3]))
+	Func toGregorianCalendar P1
+		return jFinish(java_do("callone",[nHandle,"toGregorianCalendar",P1]))
 
 	Func toXMLFormat
 		return jFinish(java_do("call",[nHandle,"toXMLFormat"]))

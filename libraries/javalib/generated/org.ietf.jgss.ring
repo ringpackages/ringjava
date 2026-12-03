@@ -87,19 +87,8 @@ Class GSSContext from JavaObject
 	Func init
 		return self
 
-	Func acceptSecContext_1 P1
-		return jFinish(java_do("call",[nHandle,"acceptSecContext",P1]))
-
-	Func acceptSecContext P1,P2
-		java_do("call",[nHandle,"acceptSecContext",P1,P2])
-		return self
-
-	Func acceptSecContext_2 P1,P2
-		java_do("call",[nHandle,"acceptSecContext",P1,P2])
-		return self
-
-	Func acceptSecContext_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"acceptSecContext",P1,P2,P3]))
+	Func acceptSecContext P1
+		return jFinish(java_do("callone",[nHandle,"acceptSecContext",P1]))
 
 	Func dispose
 		java_do("call",[nHandle,"dispose"])
@@ -129,19 +118,8 @@ Class GSSContext from JavaObject
 	Func getMech
 		return jFinish(java_do("call",[nHandle,"getMech"]))
 
-	Func getMIC_1 P1
-		return jFinish(java_do("call",[nHandle,"getMIC",P1]))
-
-	Func getMIC P1,P2,P3
-		java_do("call",[nHandle,"getMIC",P1,P2,P3])
-		return self
-
-	Func getMIC_3 P1,P2,P3
-		java_do("call",[nHandle,"getMIC",P1,P2,P3])
-		return self
-
-	Func getMIC_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"getMIC",P1,P2,P3,P4]))
+	Func getMIC P1
+		return jFinish(java_do("callone",[nHandle,"getMIC",P1]))
 
 	Func getMutualAuthState
 		return java_do("call",[nHandle,"getMutualAuthState"])
@@ -158,23 +136,11 @@ Class GSSContext from JavaObject
 	Func getTargName
 		return jFinish(java_do("call",[nHandle,"getTargName"]))
 
-	Func getWrapSizeLimit_1 P1
-		return java_do("call",[nHandle,"getWrapSizeLimit",P1])
-
 	Func getWrapSizeLimit P1,P2,P3
 		return java_do("call",[nHandle,"getWrapSizeLimit",P1,P2,P3])
 
-	Func initSecContext_1 P1
-		return jFinish(java_do("call",[nHandle,"initSecContext",P1]))
-
-	Func initSecContext P1,P2
-		return java_do("call",[nHandle,"initSecContext",P1,P2])
-
-	Func initSecContext_2 P1,P2
-		return java_do("call",[nHandle,"initSecContext",P1,P2])
-
-	Func initSecContext_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"initSecContext",P1,P2,P3]))
+	Func initSecContext P1
+		return jFinish(java_do("callone",[nHandle,"initSecContext",P1]))
 
 	Func isEstablished
 		return java_do("call",[nHandle,"isEstablished"])
@@ -224,49 +190,15 @@ Class GSSContext from JavaObject
 		java_do("call",[nHandle,"setChannelBinding",P1])
 		return self
 
-	Func unwrap_1 P1
-		return jFinish(java_do("call",[nHandle,"unwrap",P1]))
+	Func unwrap P1
+		return jFinish(java_do("callone",[nHandle,"unwrap",P1]))
 
-	Func unwrap P1,P2,P3
-		java_do("call",[nHandle,"unwrap",P1,P2,P3])
+	Func verifyMIC P1
+		java_do("callone",[nHandle,"verifyMIC",P1])
 		return self
 
-	Func unwrap_3 P1,P2,P3
-		java_do("call",[nHandle,"unwrap",P1,P2,P3])
-		return self
-
-	Func unwrap_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"unwrap",P1,P2,P3,P4]))
-
-	Func verifyMIC_1 P1
-		java_do("call",[nHandle,"verifyMIC",P1])
-		return self
-
-	Func verifyMIC P1,P2,P3
-		java_do("call",[nHandle,"verifyMIC",P1,P2,P3])
-		return self
-
-	Func verifyMIC_3 P1,P2,P3
-		java_do("call",[nHandle,"verifyMIC",P1,P2,P3])
-		return self
-
-	Func verifyMIC_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"verifyMIC",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func wrap_1 P1
-		return jFinish(java_do("call",[nHandle,"wrap",P1]))
-
-	Func wrap P1,P2,P3
-		java_do("call",[nHandle,"wrap",P1,P2,P3])
-		return self
-
-	Func wrap_3 P1,P2,P3
-		java_do("call",[nHandle,"wrap",P1,P2,P3])
-		return self
-
-	Func wrap_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"wrap",P1,P2,P3,P4]))
+	Func wrap P1
+		return jFinish(java_do("callone",[nHandle,"wrap",P1]))
 
 	Func GetDEFAULT_LIFETIME
 		return java_do("sget",["org.ietf.jgss.GSSContext","DEFAULT_LIFETIME"])
@@ -300,10 +232,6 @@ Class GSSCredential from JavaObject
 	Func init
 		return self
 
-	Func add_1 P1
-		java_do("call",[nHandle,"add",P1])
-		return self
-
 	Func add P1,P2,P3,P4,P5
 		java_do("call",[nHandle,"add",P1,P2,P3,P4,P5])
 		return self
@@ -318,14 +246,8 @@ Class GSSCredential from JavaObject
 	Func getMechs
 		return jFinish(java_do("call",[nHandle,"getMechs"]))
 
-	Func getName
-		return jFinish(java_do("call",[nHandle,"getName"]))
-
-	Func getName_0
-		return jFinish(java_do("call",[nHandle,"getName"]))
-
-	Func getName_1 P1
-		return jFinish(java_do("call",[nHandle,"getName",P1]))
+	Func getName P1
+		return jFinish(java_do("callone",[nHandle,"getName",P1]))
 
 	Func getRemainingAcceptLifetime P1
 		return java_do("call",[nHandle,"getRemainingAcceptLifetime",P1])
@@ -336,14 +258,8 @@ Class GSSCredential from JavaObject
 	Func getRemainingLifetime
 		return java_do("call",[nHandle,"getRemainingLifetime"])
 
-	Func getUsage
-		return java_do("call",[nHandle,"getUsage"])
-
-	Func getUsage_0
-		return java_do("call",[nHandle,"getUsage"])
-
-	Func getUsage_1 P1
-		return java_do("call",[nHandle,"getUsage",P1])
+	Func getUsage P1
+		return java_do("callone",[nHandle,"getUsage",P1])
 
 	Func hashCode
 		return java_do("call",[nHandle,"hashCode"])
@@ -418,10 +334,6 @@ Class GSSException from Exception
 
 	Func getMinorString
 		return jFinish(java_do("call",[nHandle,"getMinorString"]))
-
-	Func setMinor_1 P1
-		java_do("call",[nHandle,"setMinor",P1])
-		return self
 
 	Func setMinor P1,P2
 		java_do("call",[nHandle,"setMinor",P1,P2])
@@ -514,16 +426,8 @@ Class GSSManager from Object
 	Func init
 		return self
 
-	Func addProviderAtEnd_1 P1
-		java_do("call",[nHandle,"addProviderAtEnd",P1])
-		return self
-
 	Func addProviderAtEnd P1,P2
 		java_do("call",[nHandle,"addProviderAtEnd",P1,P2])
-		return self
-
-	Func addProviderAtFront_1 P1
-		java_do("call",[nHandle,"addProviderAtFront",P1])
 		return self
 
 	Func addProviderAtFront P1,P2
@@ -531,34 +435,13 @@ Class GSSManager from Object
 		return self
 
 	Func createContext P1
-		return jFinish(java_do("call",[nHandle,"createContext",P1]))
-
-	Func createContext_1 P1
-		return jFinish(java_do("call",[nHandle,"createContext",P1]))
-
-	Func createContext_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"createContext",P1,P2,P3,P4]))
+		return jFinish(java_do("callone",[nHandle,"createContext",P1]))
 
 	Func createCredential P1
-		return jFinish(java_do("call",[nHandle,"createCredential",P1]))
+		return jFinish(java_do("callone",[nHandle,"createCredential",P1]))
 
-	Func createCredential_1 P1
-		return jFinish(java_do("call",[nHandle,"createCredential",P1]))
-
-	Func createCredential_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"createCredential",P1,P2,P3,P4]))
-
-	Func createName_1 P1
-		return jFinish(java_do("call",[nHandle,"createName",P1]))
-
-	Func createName P1,P2
-		return jFinish(java_do("call",[nHandle,"createName",P1,P2]))
-
-	Func createName_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"createName",P1,P2]))
-
-	Func createName_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"createName",P1,P2,P3]))
+	Func createName P1
+		return jFinish(java_do("callone",[nHandle,"createName",P1]))
 
 	Func getInstance
 		return jFinish(java_do("scall",["org.ietf.jgss.GSSManager","getInstance"]))
@@ -619,9 +502,6 @@ Class GSSName from JavaObject
 
 	Func isMN
 		return java_do("call",[nHandle,"isMN"])
-
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
 
 	Func GetNT_HOSTBASED_SERVICE
 		return jFinish(java_do("sget",["org.ietf.jgss.GSSName","NT_HOSTBASED_SERVICE"]))
@@ -693,10 +573,6 @@ Class MessageProp from Object
 
 	Func setQOP P1
 		java_do("call",[nHandle,"setQOP",P1])
-		return self
-
-	Func setSupplementaryStates_1 P1
-		java_do("call",[nHandle,"setSupplementaryStates",P1])
 		return self
 
 	Func setSupplementaryStates P1,P2,P3,P4,P5,P6

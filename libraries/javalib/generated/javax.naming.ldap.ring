@@ -191,13 +191,10 @@ Class ControlFactory from Object
 		return self
 
 	Func getControlInstance P1
-		return jFinish(java_do("call",[nHandle,"getControlInstance",P1]))
-
-	Func getControlInstance_1 P1
-		return jFinish(java_do("call",[nHandle,"getControlInstance",P1]))
-
-	Func getControlInstance_3 P1,P2,P3
-		return jFinish(java_do("scall",["javax.naming.ldap.ControlFactory","getControlInstance",P1,P2,P3]))
+		if nHandle = 0
+			return jFinish(java_do("scallone",["javax.naming.ldap.ControlFactory","getControlInstance",P1]))
+		ok
+		return jFinish(java_do("callone",[nHandle,"getControlInstance",P1]))
 
 # javax.naming.ldap.ExtendedRequest (interface)
 Class ExtendedRequest from JavaObject
@@ -219,9 +216,6 @@ Class ExtendedRequest from JavaObject
 
 	Func init
 		return self
-
-	Func createExtendedResponse_1 P1
-		return jFinish(java_do("call",[nHandle,"createExtendedResponse",P1]))
 
 	Func createExtendedResponse P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"createExtendedResponse",P1,P2,P3,P4]))
@@ -371,46 +365,22 @@ Class LdapContext from JavaObject
 	Func init
 		return self
 
-	Func addToEnvironment_1 P1
-		return jFinish(java_do("call",[nHandle,"addToEnvironment",P1]))
-
 	Func addToEnvironment P1,P2
 		return jFinish(java_do("call",[nHandle,"addToEnvironment",P1,P2]))
 
-	Func bind_1 P1
-		java_do("call",[nHandle,"bind",P1])
-		return self
-
-	Func bind P1,P2
-		java_do("call",[nHandle,"bind",P1,P2])
-		return self
-
-	Func bind_2 P1,P2
-		java_do("call",[nHandle,"bind",P1,P2])
-		return self
-
-	Func bind_3 P1,P2,P3
-		java_do("call",[nHandle,"bind",P1,P2,P3])
+	Func bind P1
+		java_do("callone",[nHandle,"bind",P1])
 		return self
 
 	Func close
 		java_do("call",[nHandle,"close"])
 		return self
 
-	Func composeName_1 P1
-		return jFinish(java_do("call",[nHandle,"composeName",P1]))
-
 	Func composeName P1,P2
 		return jFinish(java_do("call",[nHandle,"composeName",P1,P2]))
 
 	Func createSubcontext P1
-		return jFinish(java_do("call",[nHandle,"createSubcontext",P1]))
-
-	Func createSubcontext_1 P1
-		return jFinish(java_do("call",[nHandle,"createSubcontext",P1]))
-
-	Func createSubcontext_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"createSubcontext",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"createSubcontext",P1]))
 
 	Func destroySubcontext P1
 		java_do("call",[nHandle,"destroySubcontext",P1])
@@ -420,13 +390,7 @@ Class LdapContext from JavaObject
 		return jFinish(java_do("call",[nHandle,"extendedOperation",P1]))
 
 	Func getAttributes P1
-		return jFinish(java_do("call",[nHandle,"getAttributes",P1]))
-
-	Func getAttributes_1 P1
-		return jFinish(java_do("call",[nHandle,"getAttributes",P1]))
-
-	Func getAttributes_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getAttributes",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"getAttributes",P1]))
 
 	Func getConnectControls
 		return jFinish(java_do("call",[nHandle,"getConnectControls"]))
@@ -464,39 +428,15 @@ Class LdapContext from JavaObject
 	Func lookupLink P1
 		return jFinish(java_do("call",[nHandle,"lookupLink",P1]))
 
-	Func modifyAttributes_1 P1
-		java_do("call",[nHandle,"modifyAttributes",P1])
-		return self
-
-	Func modifyAttributes P1,P2
-		java_do("call",[nHandle,"modifyAttributes",P1,P2])
-		return self
-
-	Func modifyAttributes_2 P1,P2
-		java_do("call",[nHandle,"modifyAttributes",P1,P2])
-		return self
-
-	Func modifyAttributes_3 P1,P2,P3
-		java_do("call",[nHandle,"modifyAttributes",P1,P2,P3])
+	Func modifyAttributes P1
+		java_do("callone",[nHandle,"modifyAttributes",P1])
 		return self
 
 	Func newInstance P1
 		return jFinish(java_do("call",[nHandle,"newInstance",P1]))
 
-	Func rebind_1 P1
-		java_do("call",[nHandle,"rebind",P1])
-		return self
-
-	Func rebind P1,P2
-		java_do("call",[nHandle,"rebind",P1,P2])
-		return self
-
-	Func rebind_2 P1,P2
-		java_do("call",[nHandle,"rebind",P1,P2])
-		return self
-
-	Func rebind_3 P1,P2,P3
-		java_do("call",[nHandle,"rebind",P1,P2,P3])
+	Func rebind P1
+		java_do("callone",[nHandle,"rebind",P1])
 		return self
 
 	Func reconnect P1
@@ -506,28 +446,12 @@ Class LdapContext from JavaObject
 	Func removeFromEnvironment P1
 		return jFinish(java_do("call",[nHandle,"removeFromEnvironment",P1]))
 
-	Func rename_1 P1
-		java_do("call",[nHandle,"rename",P1])
-		return self
-
 	Func rename P1,P2
 		java_do("call",[nHandle,"rename",P1,P2])
 		return self
 
-	Func search_1 P1
-		return jFinish(java_do("call",[nHandle,"search",P1]))
-
-	Func search P1,P2
-		return jFinish(java_do("call",[nHandle,"search",P1,P2]))
-
-	Func search_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"search",P1,P2]))
-
-	Func search_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"search",P1,P2,P3]))
-
-	Func search_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"search",P1,P2,P3,P4]))
+	Func search P1
+		return jFinish(java_do("callone",[nHandle,"search",P1]))
 
 	Func setRequestControls P1
 		java_do("call",[nHandle,"setRequestControls",P1])
@@ -615,22 +539,10 @@ Class LdapName from Object
 		return self
 
 	Func add P1
-		return jFinish(java_do("call",[nHandle,"add",P1]))
-
-	Func add_1 P1
-		return jFinish(java_do("call",[nHandle,"add",P1]))
-
-	Func add_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"add",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"add",P1]))
 
 	Func addAll P1
-		return jFinish(java_do("call",[nHandle,"addAll",P1]))
-
-	Func addAll_1 P1
-		return jFinish(java_do("call",[nHandle,"addAll",P1]))
-
-	Func addAll_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"addAll",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"addAll",P1]))
 
 	Func clone
 		return jFinish(java_do("call",[nHandle,"clone"]))
@@ -694,9 +606,6 @@ Class LdapReferralException from ReferralException
 
 	Func init
 		return self
-
-	Func getReferralContext_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getReferralContext",P1,P2]))
 
 # javax.naming.ldap.ManageReferralControl (class)
 Class ManageReferralControl from BasicControl
@@ -942,9 +851,6 @@ Class StartTlsRequest from Object
 	Func init
 		return self
 
-	Func createExtendedResponse_1 P1
-		return jFinish(java_do("call",[nHandle,"createExtendedResponse",P1]))
-
 	Func createExtendedResponse P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"createExtendedResponse",P1,P2,P3,P4]))
 
@@ -989,14 +895,8 @@ Class StartTlsResponse from Object
 	Func getID
 		return jFinish(java_do("call",[nHandle,"getID"]))
 
-	Func negotiate
-		return jFinish(java_do("call",[nHandle,"negotiate"]))
-
-	Func negotiate_0
-		return jFinish(java_do("call",[nHandle,"negotiate"]))
-
-	Func negotiate_1 P1
-		return jFinish(java_do("call",[nHandle,"negotiate",P1]))
+	Func negotiate P1
+		return jFinish(java_do("callone",[nHandle,"negotiate",P1]))
 
 	Func setEnabledCipherSuites P1
 		java_do("call",[nHandle,"setEnabledCipherSuites",P1])

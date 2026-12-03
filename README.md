@@ -57,7 +57,7 @@ func byLength aArgs
 | Folder | Content |
 | --- | --- |
 | `extensions/ringjava` | the C extension `ring_java.c` and the Java bridge (`java/ringjava/*.java`) with the build scripts |
-| `libraries/javalib` | the Ring library and `generated/`: the Ring classes of 181 Java packages (4,100+ classes, 262,000 lines) |
+| `libraries/javalib` | the Ring library and `generated/`: the Ring classes of 181 Java packages (4,100+ classes, 233,000 lines) |
 | `bin/` | `ring_java.dll`, `ringjava.jar`, `load/java.ring` (what `load "java.ring"` finds) |
 | `tools/javatools` | the generator `GenRing.java` and its manifest, and `checkgenerated.ring` |
 | `samples/UsingJava` | `introduction` (short programs) and `tests` (the automated tests) |
@@ -79,7 +79,7 @@ powershell samples/UsingJava/tests/run.ps1          # Windows
 sh samples/UsingJava/tests/run.sh                   # Linux and macOS
 ```
 
-It prints `190 checks passed, 0 failed` (ten test files: basics, collections, conversions, callbacks and threads, errors, time and files,
+It prints `198 checks passed, 0 failed` (ten test files: basics, collections, conversions, callbacks and threads, errors, time and files,
 the dynamic API, memory, jars and the class path).
 
 ## License

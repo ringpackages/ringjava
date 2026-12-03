@@ -115,14 +115,8 @@ Class SQLInputImpl from Object
 	Func readNString
 		return jFinish(java_do("call",[nHandle,"readNString"]))
 
-	Func readObject
-		return jFinish(java_do("call",[nHandle,"readObject"]))
-
-	Func readObject_0
-		return jFinish(java_do("call",[nHandle,"readObject"]))
-
-	Func readObject_1 P1
-		return jFinish(java_do("call",[nHandle,"readObject",P1]))
+	Func readObject P1
+		return jFinish(java_do("callone",[nHandle,"readObject",P1]))
 
 	Func readRef
 		return jFinish(java_do("call",[nHandle,"readRef"]))
@@ -242,15 +236,7 @@ Class SQLOutputImpl from Object
 		return self
 
 	Func writeObject P1
-		java_do("call",[nHandle,"writeObject",P1])
-		return self
-
-	Func writeObject_1 P1
-		java_do("call",[nHandle,"writeObject",P1])
-		return self
-
-	Func writeObject_2 P1,P2
-		java_do("call",[nHandle,"writeObject",P1,P2])
+		java_do("callone",[nHandle,"writeObject",P1])
 		return self
 
 	Func writeRef P1
@@ -318,20 +304,8 @@ Class SerialArray from Object
 		java_do("call",[nHandle,"free"])
 		return self
 
-	Func getArray
-		return jFinish(java_do("call",[nHandle,"getArray"]))
-
-	Func getArray_0
-		return jFinish(java_do("call",[nHandle,"getArray"]))
-
-	Func getArray_1 P1
-		return jFinish(java_do("call",[nHandle,"getArray",P1]))
-
-	Func getArray_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getArray",P1,P2]))
-
-	Func getArray_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"getArray",P1,P2,P3]))
+	Func getArray P1
+		return jFinish(java_do("callone",[nHandle,"getArray",P1]))
 
 	Func getBaseType
 		return java_do("call",[nHandle,"getBaseType"])
@@ -339,20 +313,8 @@ Class SerialArray from Object
 	Func getBaseTypeName
 		return jFinish(java_do("call",[nHandle,"getBaseTypeName"]))
 
-	Func getResultSet
-		return jFinish(java_do("call",[nHandle,"getResultSet"]))
-
-	Func getResultSet_0
-		return jFinish(java_do("call",[nHandle,"getResultSet"]))
-
-	Func getResultSet_1 P1
-		return jFinish(java_do("call",[nHandle,"getResultSet",P1]))
-
-	Func getResultSet_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getResultSet",P1,P2]))
-
-	Func getResultSet_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"getResultSet",P1,P2,P3]))
+	Func getResultSet P1
+		return jFinish(java_do("callone",[nHandle,"getResultSet",P1]))
 
 # javax.sql.rowset.serial.SerialBlob (class)
 Class SerialBlob from Object
@@ -383,20 +345,8 @@ Class SerialBlob from Object
 		java_do("call",[nHandle,"free"])
 		return self
 
-	Func getBinaryStream_1 P1
-		return jFinish(java_do("call",[nHandle,"getBinaryStream",P1]))
-
-	Func getBinaryStream
-		return jFinish(java_do("call",[nHandle,"getBinaryStream"]))
-
-	Func getBinaryStream_0
-		return jFinish(java_do("call",[nHandle,"getBinaryStream"]))
-
-	Func getBinaryStream_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getBinaryStream",P1,P2]))
-
-	Func getBytes_1 P1
-		return jFinish(java_do("call",[nHandle,"getBytes",P1]))
+	Func getBinaryStream P1
+		return jFinish(java_do("callone",[nHandle,"getBinaryStream",P1]))
 
 	Func getBytes P1,P2
 		return jFinish(java_do("call",[nHandle,"getBytes",P1,P2]))
@@ -404,26 +354,14 @@ Class SerialBlob from Object
 	Func length
 		return java_do("call",[nHandle,"length"])
 
-	Func position_1 P1
-		return java_do("call",[nHandle,"position",P1])
-
 	Func position P1,P2
 		return java_do("call",[nHandle,"position",P1,P2])
 
 	Func setBinaryStream P1
 		return jFinish(java_do("call",[nHandle,"setBinaryStream",P1]))
 
-	Func setBytes_1 P1
-		return java_do("call",[nHandle,"setBytes",P1])
-
-	Func setBytes P1,P2
-		return java_do("call",[nHandle,"setBytes",P1,P2])
-
-	Func setBytes_2 P1,P2
-		return java_do("call",[nHandle,"setBytes",P1,P2])
-
-	Func setBytes_4 P1,P2,P3,P4
-		return java_do("call",[nHandle,"setBytes",P1,P2,P3,P4])
+	Func setBytes P1
+		return java_do("callone",[nHandle,"setBytes",P1])
 
 	Func truncate P1
 		java_do("call",[nHandle,"truncate",P1])
@@ -461,29 +399,14 @@ Class SerialClob from Object
 	Func getAsciiStream
 		return jFinish(java_do("call",[nHandle,"getAsciiStream"]))
 
-	Func getCharacterStream_1 P1
-		return jFinish(java_do("call",[nHandle,"getCharacterStream",P1]))
-
-	Func getCharacterStream
-		return jFinish(java_do("call",[nHandle,"getCharacterStream"]))
-
-	Func getCharacterStream_0
-		return jFinish(java_do("call",[nHandle,"getCharacterStream"]))
-
-	Func getCharacterStream_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getCharacterStream",P1,P2]))
-
-	Func getSubString_1 P1
-		return jFinish(java_do("call",[nHandle,"getSubString",P1]))
+	Func getCharacterStream P1
+		return jFinish(java_do("callone",[nHandle,"getCharacterStream",P1]))
 
 	Func getSubString P1,P2
 		return jFinish(java_do("call",[nHandle,"getSubString",P1,P2]))
 
 	Func length
 		return java_do("call",[nHandle,"length"])
-
-	Func position_1 P1
-		return java_do("call",[nHandle,"position",P1])
 
 	Func position P1,P2
 		return java_do("call",[nHandle,"position",P1,P2])
@@ -494,17 +417,8 @@ Class SerialClob from Object
 	Func setCharacterStream P1
 		return jFinish(java_do("call",[nHandle,"setCharacterStream",P1]))
 
-	Func setString_1 P1
-		return java_do("call",[nHandle,"setString",P1])
-
-	Func setString P1,P2
-		return java_do("call",[nHandle,"setString",P1,P2])
-
-	Func setString_2 P1,P2
-		return java_do("call",[nHandle,"setString",P1,P2])
-
-	Func setString_4 P1,P2,P3,P4
-		return java_do("call",[nHandle,"setString",P1,P2,P3,P4])
+	Func setString P1
+		return java_do("callone",[nHandle,"setString",P1])
 
 	Func truncate P1
 		java_do("call",[nHandle,"truncate",P1])
@@ -619,14 +533,8 @@ Class SerialRef from Object
 	Func getBaseTypeName
 		return jFinish(java_do("call",[nHandle,"getBaseTypeName"]))
 
-	Func getObject
-		return jFinish(java_do("call",[nHandle,"getObject"]))
-
-	Func getObject_0
-		return jFinish(java_do("call",[nHandle,"getObject"]))
-
-	Func getObject_1 P1
-		return jFinish(java_do("call",[nHandle,"getObject",P1]))
+	Func getObject P1
+		return jFinish(java_do("callone",[nHandle,"getObject",P1]))
 
 	Func setObject P1
 		java_do("call",[nHandle,"setObject",P1])
@@ -657,14 +565,8 @@ Class SerialStruct from Object
 	Func clone
 		return jFinish(java_do("call",[nHandle,"clone"]))
 
-	Func getAttributes
-		return jFinish(java_do("call",[nHandle,"getAttributes"]))
-
-	Func getAttributes_0
-		return jFinish(java_do("call",[nHandle,"getAttributes"]))
-
-	Func getAttributes_1 P1
-		return jFinish(java_do("call",[nHandle,"getAttributes",P1]))
+	Func getAttributes P1
+		return jFinish(java_do("callone",[nHandle,"getAttributes",P1]))
 
 	Func getSQLTypeName
 		return jFinish(java_do("call",[nHandle,"getSQLTypeName"]))

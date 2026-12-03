@@ -66,9 +66,6 @@ Class AbstractBorder from Object
 	Func init
 		return self
 
-	Func getBaseline_1 P1
-		return java_do("call",[nHandle,"getBaseline",P1])
-
 	Func getBaseline P1,P2,P3
 		return java_do("call",[nHandle,"getBaseline",P1,P2,P3])
 
@@ -76,32 +73,16 @@ Class AbstractBorder from Object
 		return jFinish(java_do("call",[nHandle,"getBaselineResizeBehavior",P1]))
 
 	Func getBorderInsets P1
-		return jFinish(java_do("call",[nHandle,"getBorderInsets",P1]))
+		return jFinish(java_do("callone",[nHandle,"getBorderInsets",P1]))
 
-	Func getBorderInsets_1 P1
-		return jFinish(java_do("call",[nHandle,"getBorderInsets",P1]))
-
-	Func getBorderInsets_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getBorderInsets",P1,P2]))
-
-	Func getInteriorRectangle_1 P1
-		return jFinish(java_do("scall",["javax.swing.border.AbstractBorder","getInteriorRectangle",P1]))
-
-	Func getInteriorRectangle P1,P2,P3,P4,P5
-		return jFinish(java_do("call",[nHandle,"getInteriorRectangle",P1,P2,P3,P4,P5]))
-
-	Func getInteriorRectangle_5 P1,P2,P3,P4,P5
-		return jFinish(java_do("call",[nHandle,"getInteriorRectangle",P1,P2,P3,P4,P5]))
-
-	Func getInteriorRectangle_6 P1,P2,P3,P4,P5,P6
-		return jFinish(java_do("scall",["javax.swing.border.AbstractBorder","getInteriorRectangle",P1,P2,P3,P4,P5,P6]))
+	Func getInteriorRectangle P1
+		if nHandle = 0
+			return jFinish(java_do("scallone",["javax.swing.border.AbstractBorder","getInteriorRectangle",P1]))
+		ok
+		return jFinish(java_do("callone",[nHandle,"getInteriorRectangle",P1]))
 
 	Func isBorderOpaque
 		return java_do("call",[nHandle,"isBorderOpaque"])
-
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
 
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
@@ -134,41 +115,17 @@ Class BevelBorder from AbstractBorder
 	Func getBevelType
 		return java_do("call",[nHandle,"getBevelType"])
 
-	Func getHighlightInnerColor
-		return jFinish(java_do("call",[nHandle,"getHighlightInnerColor"]))
+	Func getHighlightInnerColor P1
+		return jFinish(java_do("callone",[nHandle,"getHighlightInnerColor",P1]))
 
-	Func getHighlightInnerColor_0
-		return jFinish(java_do("call",[nHandle,"getHighlightInnerColor"]))
+	Func getHighlightOuterColor P1
+		return jFinish(java_do("callone",[nHandle,"getHighlightOuterColor",P1]))
 
-	Func getHighlightInnerColor_1 P1
-		return jFinish(java_do("call",[nHandle,"getHighlightInnerColor",P1]))
+	Func getShadowInnerColor P1
+		return jFinish(java_do("callone",[nHandle,"getShadowInnerColor",P1]))
 
-	Func getHighlightOuterColor
-		return jFinish(java_do("call",[nHandle,"getHighlightOuterColor"]))
-
-	Func getHighlightOuterColor_0
-		return jFinish(java_do("call",[nHandle,"getHighlightOuterColor"]))
-
-	Func getHighlightOuterColor_1 P1
-		return jFinish(java_do("call",[nHandle,"getHighlightOuterColor",P1]))
-
-	Func getShadowInnerColor
-		return jFinish(java_do("call",[nHandle,"getShadowInnerColor"]))
-
-	Func getShadowInnerColor_0
-		return jFinish(java_do("call",[nHandle,"getShadowInnerColor"]))
-
-	Func getShadowInnerColor_1 P1
-		return jFinish(java_do("call",[nHandle,"getShadowInnerColor",P1]))
-
-	Func getShadowOuterColor
-		return jFinish(java_do("call",[nHandle,"getShadowOuterColor"]))
-
-	Func getShadowOuterColor_0
-		return jFinish(java_do("call",[nHandle,"getShadowOuterColor"]))
-
-	Func getShadowOuterColor_1 P1
-		return jFinish(java_do("call",[nHandle,"getShadowOuterColor",P1]))
+	Func getShadowOuterColor P1
+		return jFinish(java_do("callone",[nHandle,"getShadowOuterColor",P1]))
 
 	Func GetRAISED
 		return java_do("sget",["javax.swing.border.BevelBorder","RAISED"])
@@ -202,10 +159,6 @@ Class Border from JavaObject
 
 	Func isBorderOpaque
 		return java_do("call",[nHandle,"isBorderOpaque"])
-
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
 
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
@@ -261,12 +214,6 @@ Class EmptyBorder from AbstractBorder
 		jvReplace(java_do("new",["javax.swing.border.EmptyBorder",P1])[2])
 		return self
 
-	Func getBorderInsets
-		return jFinish(java_do("call",[nHandle,"getBorderInsets"]))
-
-	Func getBorderInsets_0
-		return jFinish(java_do("call",[nHandle,"getBorderInsets"]))
-
 # javax.swing.border.EtchedBorder (class)
 Class EtchedBorder from AbstractBorder
 
@@ -294,23 +241,11 @@ Class EtchedBorder from AbstractBorder
 	Func getEtchType
 		return java_do("call",[nHandle,"getEtchType"])
 
-	Func getHighlightColor
-		return jFinish(java_do("call",[nHandle,"getHighlightColor"]))
+	Func getHighlightColor P1
+		return jFinish(java_do("callone",[nHandle,"getHighlightColor",P1]))
 
-	Func getHighlightColor_0
-		return jFinish(java_do("call",[nHandle,"getHighlightColor"]))
-
-	Func getHighlightColor_1 P1
-		return jFinish(java_do("call",[nHandle,"getHighlightColor",P1]))
-
-	Func getShadowColor
-		return jFinish(java_do("call",[nHandle,"getShadowColor"]))
-
-	Func getShadowColor_0
-		return jFinish(java_do("call",[nHandle,"getShadowColor"]))
-
-	Func getShadowColor_1 P1
-		return jFinish(java_do("call",[nHandle,"getShadowColor",P1]))
+	Func getShadowColor P1
+		return jFinish(java_do("callone",[nHandle,"getShadowColor",P1]))
 
 	Func GetRAISED
 		return java_do("sget",["javax.swing.border.EtchedBorder","RAISED"])

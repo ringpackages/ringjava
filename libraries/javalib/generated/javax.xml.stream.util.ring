@@ -139,13 +139,7 @@ Class StreamReaderDelegate from Object
 		return jFinish(java_do("call",[nHandle,"getAttributeType",P1]))
 
 	Func getAttributeValue P1
-		return jFinish(java_do("call",[nHandle,"getAttributeValue",P1]))
-
-	Func getAttributeValue_1 P1
-		return jFinish(java_do("call",[nHandle,"getAttributeValue",P1]))
-
-	Func getAttributeValue_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getAttributeValue",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"getAttributeValue",P1]))
 
 	Func getCharacterEncodingScheme
 		return jFinish(java_do("call",[nHandle,"getCharacterEncodingScheme"]))
@@ -177,14 +171,8 @@ Class StreamReaderDelegate from Object
 	Func getNamespacePrefix P1
 		return jFinish(java_do("call",[nHandle,"getNamespacePrefix",P1]))
 
-	Func getNamespaceURI
-		return jFinish(java_do("call",[nHandle,"getNamespaceURI"]))
-
-	Func getNamespaceURI_0
-		return jFinish(java_do("call",[nHandle,"getNamespaceURI"]))
-
-	Func getNamespaceURI_1 P1
-		return jFinish(java_do("call",[nHandle,"getNamespaceURI",P1]))
+	Func getNamespaceURI P1
+		return jFinish(java_do("callone",[nHandle,"getNamespaceURI",P1]))
 
 	Func getParent
 		return jFinish(java_do("call",[nHandle,"getParent"]))
@@ -204,17 +192,8 @@ Class StreamReaderDelegate from Object
 	Func getText
 		return jFinish(java_do("call",[nHandle,"getText"]))
 
-	Func getTextCharacters_1 P1
-		return java_do("call",[nHandle,"getTextCharacters",P1])
-
-	Func getTextCharacters
-		return jFinish(java_do("call",[nHandle,"getTextCharacters"]))
-
-	Func getTextCharacters_0
-		return jFinish(java_do("call",[nHandle,"getTextCharacters"]))
-
-	Func getTextCharacters_4 P1,P2,P3,P4
-		return java_do("call",[nHandle,"getTextCharacters",P1,P2,P3,P4])
+	Func getTextCharacters P1
+		return jFinish(java_do("callone",[nHandle,"getTextCharacters",P1]))
 
 	Func getTextLength
 		return java_do("call",[nHandle,"getTextLength"])
@@ -257,10 +236,6 @@ Class StreamReaderDelegate from Object
 
 	Func nextTag
 		return java_do("call",[nHandle,"nextTag"])
-
-	Func require_1 P1
-		java_do("call",[nHandle,"require",P1])
-		return self
 
 	Func require P1,P2,P3
 		java_do("call",[nHandle,"require",P1,P2,P3])
@@ -340,14 +315,7 @@ Class XMLEventAllocator from JavaObject
 		return self
 
 	Func allocate P1
-		return jFinish(java_do("call",[nHandle,"allocate",P1]))
-
-	Func allocate_1 P1
-		return jFinish(java_do("call",[nHandle,"allocate",P1]))
-
-	Func allocate_2 P1,P2
-		java_do("call",[nHandle,"allocate",P1,P2])
-		return self
+		return jFinish(java_do("callone",[nHandle,"allocate",P1]))
 
 	Func newInstance
 		return jFinish(java_do("call",[nHandle,"newInstance"]))

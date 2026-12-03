@@ -164,17 +164,8 @@ Class Collector from JavaObject
 	Func finisher
 		return jFinish(java_do("call",[nHandle,"finisher"]))
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.util.stream.Collector","of",P1]))
-
-	Func of P1,P2,P3,P4
-		return jFinish(java_do("scall",["java.util.stream.Collector","of",P1,P2,P3,P4]))
-
-	Func of_4 P1,P2,P3,P4
-		return jFinish(java_do("scall",["java.util.stream.Collector","of",P1,P2,P3,P4]))
-
-	Func of_5 P1,P2,P3,P4,P5
-		return jFinish(java_do("scall",["java.util.stream.Collector","of",P1,P2,P3,P4,P5]))
+	Func of P1
+		return jFinish(java_do("scallone",["java.util.stream.Collector","of",P1]))
 
 	Func supplier
 		return jFinish(java_do("call",[nHandle,"supplier"]))
@@ -204,10 +195,7 @@ Class CollectorCharacteristics from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.util.stream.Collector$Characteristics","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.util.stream.Collector$Characteristics","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.util.stream.Collector$Characteristics","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.util.stream.Collector$Characteristics","values"]))
@@ -251,65 +239,26 @@ Class Collectors from Object
 	Func averagingLong P1
 		return jFinish(java_do("scall",["java.util.stream.Collectors","averagingLong",P1]))
 
-	Func collectingAndThen_1 P1
-		return jFinish(java_do("scall",["java.util.stream.Collectors","collectingAndThen",P1]))
-
 	Func collectingAndThen P1,P2
 		return jFinish(java_do("scall",["java.util.stream.Collectors","collectingAndThen",P1,P2]))
 
 	Func counting
 		return jFinish(java_do("scall",["java.util.stream.Collectors","counting"]))
 
-	Func filtering_1 P1
-		return jFinish(java_do("scall",["java.util.stream.Collectors","filtering",P1]))
-
 	Func filtering P1,P2
 		return jFinish(java_do("scall",["java.util.stream.Collectors","filtering",P1,P2]))
-
-	Func flatMapping_1 P1
-		return jFinish(java_do("scall",["java.util.stream.Collectors","flatMapping",P1]))
 
 	Func flatMapping P1,P2
 		return jFinish(java_do("scall",["java.util.stream.Collectors","flatMapping",P1,P2]))
 
 	Func groupingBy P1
-		return jFinish(java_do("scall",["java.util.stream.Collectors","groupingBy",P1]))
-
-	Func groupingBy_1 P1
-		return jFinish(java_do("scall",["java.util.stream.Collectors","groupingBy",P1]))
-
-	Func groupingBy_2 P1,P2
-		return jFinish(java_do("scall",["java.util.stream.Collectors","groupingBy",P1,P2]))
-
-	Func groupingBy_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.util.stream.Collectors","groupingBy",P1,P2,P3]))
+		return jFinish(java_do("scallone",["java.util.stream.Collectors","groupingBy",P1]))
 
 	Func groupingByConcurrent P1
-		return jFinish(java_do("scall",["java.util.stream.Collectors","groupingByConcurrent",P1]))
+		return jFinish(java_do("scallone",["java.util.stream.Collectors","groupingByConcurrent",P1]))
 
-	Func groupingByConcurrent_1 P1
-		return jFinish(java_do("scall",["java.util.stream.Collectors","groupingByConcurrent",P1]))
-
-	Func groupingByConcurrent_2 P1,P2
-		return jFinish(java_do("scall",["java.util.stream.Collectors","groupingByConcurrent",P1,P2]))
-
-	Func groupingByConcurrent_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.util.stream.Collectors","groupingByConcurrent",P1,P2,P3]))
-
-	Func joining
-		return jFinish(java_do("scall",["java.util.stream.Collectors","joining"]))
-
-	Func joining_0
-		return jFinish(java_do("scall",["java.util.stream.Collectors","joining"]))
-
-	Func joining_1 P1
-		return jFinish(java_do("scall",["java.util.stream.Collectors","joining",P1]))
-
-	Func joining_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.util.stream.Collectors","joining",P1,P2,P3]))
-
-	Func mapping_1 P1
-		return jFinish(java_do("scall",["java.util.stream.Collectors","mapping",P1]))
+	Func joining P1
+		return jFinish(java_do("scallone",["java.util.stream.Collectors","joining",P1]))
 
 	Func mapping P1,P2
 		return jFinish(java_do("scall",["java.util.stream.Collectors","mapping",P1,P2]))
@@ -321,25 +270,10 @@ Class Collectors from Object
 		return jFinish(java_do("scall",["java.util.stream.Collectors","minBy",P1]))
 
 	Func partitioningBy P1
-		return jFinish(java_do("scall",["java.util.stream.Collectors","partitioningBy",P1]))
-
-	Func partitioningBy_1 P1
-		return jFinish(java_do("scall",["java.util.stream.Collectors","partitioningBy",P1]))
-
-	Func partitioningBy_2 P1,P2
-		return jFinish(java_do("scall",["java.util.stream.Collectors","partitioningBy",P1,P2]))
+		return jFinish(java_do("scallone",["java.util.stream.Collectors","partitioningBy",P1]))
 
 	Func reducing P1
-		return jFinish(java_do("scall",["java.util.stream.Collectors","reducing",P1]))
-
-	Func reducing_1 P1
-		return jFinish(java_do("scall",["java.util.stream.Collectors","reducing",P1]))
-
-	Func reducing_2 P1,P2
-		return jFinish(java_do("scall",["java.util.stream.Collectors","reducing",P1,P2]))
-
-	Func reducing_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.util.stream.Collectors","reducing",P1,P2,P3]))
+		return jFinish(java_do("scallone",["java.util.stream.Collectors","reducing",P1]))
 
 	Func summarizingDouble P1
 		return jFinish(java_do("scall",["java.util.stream.Collectors","summarizingDouble",P1]))
@@ -359,44 +293,17 @@ Class Collectors from Object
 	Func summingLong P1
 		return jFinish(java_do("scall",["java.util.stream.Collectors","summingLong",P1]))
 
-	Func teeing_1 P1
-		return jFinish(java_do("scall",["java.util.stream.Collectors","teeing",P1]))
-
 	Func teeing P1,P2,P3
 		return jFinish(java_do("scall",["java.util.stream.Collectors","teeing",P1,P2,P3]))
 
 	Func toCollection P1
 		return jFinish(java_do("scall",["java.util.stream.Collectors","toCollection",P1]))
 
-	Func toConcurrentMap_1 P1
-		return jFinish(java_do("scall",["java.util.stream.Collectors","toConcurrentMap",P1]))
+	Func toConcurrentMap P1
+		return jFinish(java_do("scallone",["java.util.stream.Collectors","toConcurrentMap",P1]))
 
-	Func toConcurrentMap P1,P2
-		return jFinish(java_do("scall",["java.util.stream.Collectors","toConcurrentMap",P1,P2]))
-
-	Func toConcurrentMap_2 P1,P2
-		return jFinish(java_do("scall",["java.util.stream.Collectors","toConcurrentMap",P1,P2]))
-
-	Func toConcurrentMap_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.util.stream.Collectors","toConcurrentMap",P1,P2,P3]))
-
-	Func toConcurrentMap_4 P1,P2,P3,P4
-		return jFinish(java_do("scall",["java.util.stream.Collectors","toConcurrentMap",P1,P2,P3,P4]))
-
-	Func toMap_1 P1
-		return jFinish(java_do("scall",["java.util.stream.Collectors","toMap",P1]))
-
-	Func toMap P1,P2
-		return jFinish(java_do("scall",["java.util.stream.Collectors","toMap",P1,P2]))
-
-	Func toMap_2 P1,P2
-		return jFinish(java_do("scall",["java.util.stream.Collectors","toMap",P1,P2]))
-
-	Func toMap_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.util.stream.Collectors","toMap",P1,P2,P3]))
-
-	Func toMap_4 P1,P2,P3,P4
-		return jFinish(java_do("scall",["java.util.stream.Collectors","toMap",P1,P2,P3,P4]))
+	Func toMap P1
+		return jFinish(java_do("scallone",["java.util.stream.Collectors","toMap",P1]))
 
 	Func toSet
 		return jFinish(java_do("scall",["java.util.stream.Collectors","toSet"]))
@@ -404,17 +311,8 @@ Class Collectors from Object
 	Func toUnmodifiableList
 		return jFinish(java_do("scall",["java.util.stream.Collectors","toUnmodifiableList"]))
 
-	Func toUnmodifiableMap_1 P1
-		return jFinish(java_do("scall",["java.util.stream.Collectors","toUnmodifiableMap",P1]))
-
-	Func toUnmodifiableMap P1,P2
-		return jFinish(java_do("scall",["java.util.stream.Collectors","toUnmodifiableMap",P1,P2]))
-
-	Func toUnmodifiableMap_2 P1,P2
-		return jFinish(java_do("scall",["java.util.stream.Collectors","toUnmodifiableMap",P1,P2]))
-
-	Func toUnmodifiableMap_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.util.stream.Collectors","toUnmodifiableMap",P1,P2,P3]))
+	Func toUnmodifiableMap P1
+		return jFinish(java_do("scallone",["java.util.stream.Collectors","toUnmodifiableMap",P1]))
 
 	Func toUnmodifiableSet
 		return jFinish(java_do("scall",["java.util.stream.Collectors","toUnmodifiableSet"]))
@@ -459,14 +357,8 @@ Class DoubleStream from JavaObject
 		java_do("call",[nHandle,"close"])
 		return self
 
-	Func collect_1 P1
-		return jFinish(java_do("call",[nHandle,"collect",P1]))
-
 	Func collect P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"collect",P1,P2,P3]))
-
-	Func concat_1 P1
-		return jFinish(java_do("scall",["java.util.stream.DoubleStream","concat",P1]))
 
 	Func concat P1,P2
 		return jFinish(java_do("scall",["java.util.stream.DoubleStream","concat",P1,P2]))
@@ -509,17 +401,8 @@ Class DoubleStream from JavaObject
 	Func isParallel
 		return java_do("call",[nHandle,"isParallel"])
 
-	Func iterate_1 P1
-		return jFinish(java_do("scall",["java.util.stream.DoubleStream","iterate",P1]))
-
-	Func iterate P1,P2
-		return jFinish(java_do("scall",["java.util.stream.DoubleStream","iterate",P1,P2]))
-
-	Func iterate_2 P1,P2
-		return jFinish(java_do("scall",["java.util.stream.DoubleStream","iterate",P1,P2]))
-
-	Func iterate_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.util.stream.DoubleStream","iterate",P1,P2,P3]))
+	Func iterate P1
+		return jFinish(java_do("scallone",["java.util.stream.DoubleStream","iterate",P1]))
 
 	Func iterator
 		return jFinish(java_do("call",[nHandle,"iterator"]))
@@ -564,13 +447,7 @@ Class DoubleStream from JavaObject
 		return jFinish(java_do("call",[nHandle,"peek",P1]))
 
 	Func reduce P1
-		return jFinish(java_do("call",[nHandle,"reduce",P1]))
-
-	Func reduce_1 P1
-		return jFinish(java_do("call",[nHandle,"reduce",P1]))
-
-	Func reduce_2 P1,P2
-		return java_do("call",[nHandle,"reduce",P1,P2])
+		return jFinish(java_do("callone",[nHandle,"reduce",P1]))
 
 	Func sequential
 		return jFinish(java_do("call",[nHandle,"sequential"]))
@@ -618,10 +495,6 @@ Class DoubleStreamDoubleMapMultiConsumer from JavaObject
 	ok
 
 	Func init
-		return self
-
-	Func accept_1 P1
-		java_do("call",[nHandle,"accept",P1])
 		return self
 
 	Func accept P1,P2
@@ -708,28 +581,10 @@ Class Gatherer from JavaObject
 		return jFinish(java_do("call",[nHandle,"integrator"]))
 
 	Func of P1
-		return jFinish(java_do("scall",["java.util.stream.Gatherer","of",P1]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.util.stream.Gatherer","of",P1]))
-
-	Func of_2 P1,P2
-		return jFinish(java_do("scall",["java.util.stream.Gatherer","of",P1,P2]))
-
-	Func of_4 P1,P2,P3,P4
-		return jFinish(java_do("scall",["java.util.stream.Gatherer","of",P1,P2,P3,P4]))
+		return jFinish(java_do("scallone",["java.util.stream.Gatherer","of",P1]))
 
 	Func ofSequential P1
-		return jFinish(java_do("scall",["java.util.stream.Gatherer","ofSequential",P1]))
-
-	Func ofSequential_1 P1
-		return jFinish(java_do("scall",["java.util.stream.Gatherer","ofSequential",P1]))
-
-	Func ofSequential_2 P1,P2
-		return jFinish(java_do("scall",["java.util.stream.Gatherer","ofSequential",P1,P2]))
-
-	Func ofSequential_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.util.stream.Gatherer","ofSequential",P1,P2,P3]))
+		return jFinish(java_do("scallone",["java.util.stream.Gatherer","ofSequential",P1]))
 
 # java.util.stream.Gatherer$Integrator (interface)
 Class GathererIntegrator from JavaObject
@@ -751,9 +606,6 @@ Class GathererIntegrator from JavaObject
 
 	Func init
 		return self
-
-	Func integrate_1 P1
-		return java_do("call",[nHandle,"integrate",P1])
 
 	Func integrate P1,P2,P3
 		return java_do("call",[nHandle,"integrate",P1,P2,P3])
@@ -784,9 +636,6 @@ Class GathererIntegratorGreedy from JavaObject
 
 	Func init
 		return self
-
-	Func integrate_1 P1
-		return java_do("call",[nHandle,"integrate",P1])
 
 	Func integrate P1,P2,P3
 		return java_do("call",[nHandle,"integrate",P1,P2,P3])
@@ -839,20 +688,11 @@ Class Gatherers from Object
 	Func init
 		return self
 
-	Func fold_1 P1
-		return jFinish(java_do("scall",["java.util.stream.Gatherers","fold",P1]))
-
 	Func fold P1,P2
 		return jFinish(java_do("scall",["java.util.stream.Gatherers","fold",P1,P2]))
 
-	Func mapConcurrent_1 P1
-		return jFinish(java_do("scall",["java.util.stream.Gatherers","mapConcurrent",P1]))
-
 	Func mapConcurrent P1,P2
 		return jFinish(java_do("scall",["java.util.stream.Gatherers","mapConcurrent",P1,P2]))
-
-	Func scan_1 P1
-		return jFinish(java_do("scall",["java.util.stream.Gatherers","scan",P1]))
 
 	Func scan P1,P2
 		return jFinish(java_do("scall",["java.util.stream.Gatherers","scan",P1,P2]))
@@ -909,14 +749,8 @@ Class IntStream from JavaObject
 		java_do("call",[nHandle,"close"])
 		return self
 
-	Func collect_1 P1
-		return jFinish(java_do("call",[nHandle,"collect",P1]))
-
 	Func collect P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"collect",P1,P2,P3]))
-
-	Func concat_1 P1
-		return jFinish(java_do("scall",["java.util.stream.IntStream","concat",P1]))
 
 	Func concat P1,P2
 		return jFinish(java_do("scall",["java.util.stream.IntStream","concat",P1,P2]))
@@ -959,17 +793,8 @@ Class IntStream from JavaObject
 	Func isParallel
 		return java_do("call",[nHandle,"isParallel"])
 
-	Func iterate_1 P1
-		return jFinish(java_do("scall",["java.util.stream.IntStream","iterate",P1]))
-
-	Func iterate P1,P2
-		return jFinish(java_do("scall",["java.util.stream.IntStream","iterate",P1,P2]))
-
-	Func iterate_2 P1,P2
-		return jFinish(java_do("scall",["java.util.stream.IntStream","iterate",P1,P2]))
-
-	Func iterate_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.util.stream.IntStream","iterate",P1,P2,P3]))
+	Func iterate P1
+		return jFinish(java_do("scallone",["java.util.stream.IntStream","iterate",P1]))
 
 	Func iterator
 		return jFinish(java_do("call",[nHandle,"iterator"]))
@@ -1013,26 +838,14 @@ Class IntStream from JavaObject
 	Func peek P1
 		return jFinish(java_do("call",[nHandle,"peek",P1]))
 
-	Func range_1 P1
-		return jFinish(java_do("scall",["java.util.stream.IntStream","range",P1]))
-
 	Func range P1,P2
 		return jFinish(java_do("scall",["java.util.stream.IntStream","range",P1,P2]))
-
-	Func rangeClosed_1 P1
-		return jFinish(java_do("scall",["java.util.stream.IntStream","rangeClosed",P1]))
 
 	Func rangeClosed P1,P2
 		return jFinish(java_do("scall",["java.util.stream.IntStream","rangeClosed",P1,P2]))
 
 	Func reduce P1
-		return jFinish(java_do("call",[nHandle,"reduce",P1]))
-
-	Func reduce_1 P1
-		return jFinish(java_do("call",[nHandle,"reduce",P1]))
-
-	Func reduce_2 P1,P2
-		return java_do("call",[nHandle,"reduce",P1,P2])
+		return jFinish(java_do("callone",[nHandle,"reduce",P1]))
 
 	Func sequential
 		return jFinish(java_do("call",[nHandle,"sequential"]))
@@ -1080,10 +893,6 @@ Class IntStreamIntMapMultiConsumer from JavaObject
 	ok
 
 	Func init
-		return self
-
-	Func accept_1 P1
-		java_do("call",[nHandle,"accept",P1])
 		return self
 
 	Func accept P1,P2
@@ -1167,14 +976,8 @@ Class LongStream from JavaObject
 		java_do("call",[nHandle,"close"])
 		return self
 
-	Func collect_1 P1
-		return jFinish(java_do("call",[nHandle,"collect",P1]))
-
 	Func collect P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"collect",P1,P2,P3]))
-
-	Func concat_1 P1
-		return jFinish(java_do("scall",["java.util.stream.LongStream","concat",P1]))
 
 	Func concat P1,P2
 		return jFinish(java_do("scall",["java.util.stream.LongStream","concat",P1,P2]))
@@ -1217,17 +1020,8 @@ Class LongStream from JavaObject
 	Func isParallel
 		return java_do("call",[nHandle,"isParallel"])
 
-	Func iterate_1 P1
-		return jFinish(java_do("scall",["java.util.stream.LongStream","iterate",P1]))
-
-	Func iterate P1,P2
-		return jFinish(java_do("scall",["java.util.stream.LongStream","iterate",P1,P2]))
-
-	Func iterate_2 P1,P2
-		return jFinish(java_do("scall",["java.util.stream.LongStream","iterate",P1,P2]))
-
-	Func iterate_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.util.stream.LongStream","iterate",P1,P2,P3]))
+	Func iterate P1
+		return jFinish(java_do("scallone",["java.util.stream.LongStream","iterate",P1]))
 
 	Func iterator
 		return jFinish(java_do("call",[nHandle,"iterator"]))
@@ -1271,26 +1065,14 @@ Class LongStream from JavaObject
 	Func peek P1
 		return jFinish(java_do("call",[nHandle,"peek",P1]))
 
-	Func range_1 P1
-		return jFinish(java_do("scall",["java.util.stream.LongStream","range",P1]))
-
 	Func range P1,P2
 		return jFinish(java_do("scall",["java.util.stream.LongStream","range",P1,P2]))
-
-	Func rangeClosed_1 P1
-		return jFinish(java_do("scall",["java.util.stream.LongStream","rangeClosed",P1]))
 
 	Func rangeClosed P1,P2
 		return jFinish(java_do("scall",["java.util.stream.LongStream","rangeClosed",P1,P2]))
 
 	Func reduce P1
-		return jFinish(java_do("call",[nHandle,"reduce",P1]))
-
-	Func reduce_1 P1
-		return jFinish(java_do("call",[nHandle,"reduce",P1]))
-
-	Func reduce_2 P1,P2
-		return java_do("call",[nHandle,"reduce",P1,P2])
+		return jFinish(java_do("callone",[nHandle,"reduce",P1]))
 
 	Func sequential
 		return jFinish(java_do("call",[nHandle,"sequential"]))
@@ -1338,10 +1120,6 @@ Class LongStreamLongMapMultiConsumer from JavaObject
 	ok
 
 	Func init
-		return self
-
-	Func accept_1 P1
-		java_do("call",[nHandle,"accept",P1])
 		return self
 
 	Func accept P1,P2
@@ -1417,16 +1195,7 @@ Class Stream from JavaObject
 		return self
 
 	Func collect P1
-		return jFinish(java_do("call",[nHandle,"collect",P1]))
-
-	Func collect_1 P1
-		return jFinish(java_do("call",[nHandle,"collect",P1]))
-
-	Func collect_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"collect",P1,P2,P3]))
-
-	Func concat_1 P1
-		return jFinish(java_do("scall",["java.util.stream.Stream","concat",P1]))
+		return jFinish(java_do("callone",[nHandle,"collect",P1]))
 
 	Func concat P1,P2
 		return jFinish(java_do("scall",["java.util.stream.Stream","concat",P1,P2]))
@@ -1481,17 +1250,8 @@ Class Stream from JavaObject
 	Func isParallel
 		return java_do("call",[nHandle,"isParallel"])
 
-	Func iterate_1 P1
-		return jFinish(java_do("scall",["java.util.stream.Stream","iterate",P1]))
-
-	Func iterate P1,P2
-		return jFinish(java_do("scall",["java.util.stream.Stream","iterate",P1,P2]))
-
-	Func iterate_2 P1,P2
-		return jFinish(java_do("scall",["java.util.stream.Stream","iterate",P1,P2]))
-
-	Func iterate_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.util.stream.Stream","iterate",P1,P2,P3]))
+	Func iterate P1
+		return jFinish(java_do("scallone",["java.util.stream.Stream","iterate",P1]))
 
 	Func iterator
 		return jFinish(java_do("call",[nHandle,"iterator"]))
@@ -1548,16 +1308,7 @@ Class Stream from JavaObject
 		return jFinish(java_do("call",[nHandle,"peek",P1]))
 
 	Func reduce P1
-		return jFinish(java_do("call",[nHandle,"reduce",P1]))
-
-	Func reduce_1 P1
-		return jFinish(java_do("call",[nHandle,"reduce",P1]))
-
-	Func reduce_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"reduce",P1,P2]))
-
-	Func reduce_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"reduce",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"reduce",P1]))
 
 	Func sequential
 		return jFinish(java_do("call",[nHandle,"sequential"]))
@@ -1565,14 +1316,8 @@ Class Stream from JavaObject
 	Func skip P1
 		return jFinish(java_do("call",[nHandle,"skip",P1]))
 
-	Func sorted
-		return jFinish(java_do("call",[nHandle,"sorted"]))
-
-	Func sorted_0
-		return jFinish(java_do("call",[nHandle,"sorted"]))
-
-	Func sorted_1 P1
-		return jFinish(java_do("call",[nHandle,"sorted",P1]))
+	Func sorted P1
+		return jFinish(java_do("callone",[nHandle,"sorted",P1]))
 
 	Func spliterator
 		return jFinish(java_do("call",[nHandle,"spliterator"]))
@@ -1580,14 +1325,8 @@ Class Stream from JavaObject
 	Func takeWhile P1
 		return jFinish(java_do("call",[nHandle,"takeWhile",P1]))
 
-	Func toArray
-		return jFinish(java_do("call",[nHandle,"toArray"]))
-
-	Func toArray_0
-		return jFinish(java_do("call",[nHandle,"toArray"]))
-
-	Func toArray_1 P1
-		return jFinish(java_do("call",[nHandle,"toArray",P1]))
+	Func toArray P1
+		return jFinish(java_do("callone",[nHandle,"toArray",P1]))
 
 	Func unordered
 		return jFinish(java_do("call",[nHandle,"unordered"]))
@@ -1647,51 +1386,15 @@ Class StreamSupport from Object
 	Func init
 		return self
 
-	Func doubleStream_1 P1
-		return jFinish(java_do("scall",["java.util.stream.StreamSupport","doubleStream",P1]))
+	Func doubleStream P1
+		return jFinish(java_do("scallone",["java.util.stream.StreamSupport","doubleStream",P1]))
 
-	Func doubleStream P1,P2
-		return jFinish(java_do("scall",["java.util.stream.StreamSupport","doubleStream",P1,P2]))
+	Func intStream P1
+		return jFinish(java_do("scallone",["java.util.stream.StreamSupport","intStream",P1]))
 
-	Func doubleStream_2 P1,P2
-		return jFinish(java_do("scall",["java.util.stream.StreamSupport","doubleStream",P1,P2]))
+	Func longStream P1
+		return jFinish(java_do("scallone",["java.util.stream.StreamSupport","longStream",P1]))
 
-	Func doubleStream_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.util.stream.StreamSupport","doubleStream",P1,P2,P3]))
-
-	Func intStream_1 P1
-		return jFinish(java_do("scall",["java.util.stream.StreamSupport","intStream",P1]))
-
-	Func intStream P1,P2
-		return jFinish(java_do("scall",["java.util.stream.StreamSupport","intStream",P1,P2]))
-
-	Func intStream_2 P1,P2
-		return jFinish(java_do("scall",["java.util.stream.StreamSupport","intStream",P1,P2]))
-
-	Func intStream_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.util.stream.StreamSupport","intStream",P1,P2,P3]))
-
-	Func longStream_1 P1
-		return jFinish(java_do("scall",["java.util.stream.StreamSupport","longStream",P1]))
-
-	Func longStream P1,P2
-		return jFinish(java_do("scall",["java.util.stream.StreamSupport","longStream",P1,P2]))
-
-	Func longStream_2 P1,P2
-		return jFinish(java_do("scall",["java.util.stream.StreamSupport","longStream",P1,P2]))
-
-	Func longStream_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.util.stream.StreamSupport","longStream",P1,P2,P3]))
-
-	Func stream_1 P1
-		return jFinish(java_do("scall",["java.util.stream.StreamSupport","stream",P1]))
-
-	Func stream P1,P2
-		return jFinish(java_do("scall",["java.util.stream.StreamSupport","stream",P1,P2]))
-
-	Func stream_2 P1,P2
-		return jFinish(java_do("scall",["java.util.stream.StreamSupport","stream",P1,P2]))
-
-	Func stream_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.util.stream.StreamSupport","stream",P1,P2,P3]))
+	Func stream P1
+		return jFinish(java_do("scallone",["java.util.stream.StreamSupport","stream",P1]))
 

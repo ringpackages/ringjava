@@ -206,34 +206,12 @@ Class DragGestureEvent from EventObject
 	Func iterator
 		return jFinish(java_do("call",[nHandle,"iterator"]))
 
-	Func startDrag_1 P1
-		java_do("call",[nHandle,"startDrag",P1])
+	Func startDrag P1
+		java_do("callone",[nHandle,"startDrag",P1])
 		return self
 
-	Func startDrag P1,P2
-		java_do("call",[nHandle,"startDrag",P1,P2])
-		return self
-
-	Func startDrag_2 P1,P2
-		java_do("call",[nHandle,"startDrag",P1,P2])
-		return self
-
-	Func startDrag_3 P1,P2,P3
-		java_do("call",[nHandle,"startDrag",P1,P2,P3])
-		return self
-
-	Func startDrag_5 P1,P2,P3,P4,P5
-		java_do("call",[nHandle,"startDrag",P1,P2,P3,P4,P5])
-		return self
-
-	Func toArray
-		return jFinish(java_do("call",[nHandle,"toArray"]))
-
-	Func toArray_0
-		return jFinish(java_do("call",[nHandle,"toArray"]))
-
-	Func toArray_1 P1
-		return jFinish(java_do("call",[nHandle,"toArray",P1]))
+	Func toArray P1
+		return jFinish(java_do("callone",[nHandle,"toArray",P1]))
 
 # java.awt.dnd.DragGestureListener (interface)
 Class DragGestureListener from JavaObject
@@ -348,14 +326,8 @@ Class DragSource from Object
 		java_do("call",[nHandle,"addDragSourceMotionListener",P1])
 		return self
 
-	Func createDefaultDragGestureRecognizer_1 P1
-		return jFinish(java_do("call",[nHandle,"createDefaultDragGestureRecognizer",P1]))
-
 	Func createDefaultDragGestureRecognizer P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"createDefaultDragGestureRecognizer",P1,P2,P3]))
-
-	Func createDragGestureRecognizer_1 P1
-		return jFinish(java_do("call",[nHandle,"createDragGestureRecognizer",P1]))
 
 	Func createDragGestureRecognizer P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"createDragGestureRecognizer",P1,P2,P3,P4]))
@@ -389,28 +361,8 @@ Class DragSource from Object
 		java_do("call",[nHandle,"removeDragSourceMotionListener",P1])
 		return self
 
-	Func startDrag_1 P1
-		java_do("call",[nHandle,"startDrag",P1])
-		return self
-
-	Func startDrag P1,P2,P3,P4
-		java_do("call",[nHandle,"startDrag",P1,P2,P3,P4])
-		return self
-
-	Func startDrag_4 P1,P2,P3,P4
-		java_do("call",[nHandle,"startDrag",P1,P2,P3,P4])
-		return self
-
-	Func startDrag_5 P1,P2,P3,P4,P5
-		java_do("call",[nHandle,"startDrag",P1,P2,P3,P4,P5])
-		return self
-
-	Func startDrag_6 P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"startDrag",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func startDrag_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"startDrag",P1,P2,P3,P4,P5,P6,P7])
+	Func startDrag P1
+		java_do("callone",[nHandle,"startDrag",P1])
 		return self
 
 	Func GetDefaultCopyDrop

@@ -130,9 +130,6 @@ Class KeySelector from Object
 	Func init
 		return self
 
-	Func select_1 P1
-		return jFinish(java_do("call",[nHandle,"select",P1]))
-
 	Func select P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"select",P1,P2,P3,P4]))
 
@@ -349,9 +346,6 @@ Class URIDereferencer from JavaObject
 	Func init
 		return self
 
-	Func dereference_1 P1
-		return jFinish(java_do("call",[nHandle,"dereference",P1]))
-
 	Func dereference P1,P2
 		return jFinish(java_do("call",[nHandle,"dereference",P1,P2]))
 
@@ -440,9 +434,6 @@ Class XMLCryptoContext from JavaObject
 	Func getKeySelector
 		return jFinish(java_do("call",[nHandle,"getKeySelector"]))
 
-	Func getNamespacePrefix_1 P1
-		return jFinish(java_do("call",[nHandle,"getNamespacePrefix",P1]))
-
 	Func getNamespacePrefix P1,P2
 		return jFinish(java_do("call",[nHandle,"getNamespacePrefix",P1,P2]))
 
@@ -452,14 +443,8 @@ Class XMLCryptoContext from JavaObject
 	Func getURIDereferencer
 		return jFinish(java_do("call",[nHandle,"getURIDereferencer"]))
 
-	Func @put_1 P1
-		return jFinish(java_do("call",[nHandle,"put",P1]))
-
 	Func @put P1,P2
 		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
-
-	Func putNamespacePrefix_1 P1
-		return jFinish(java_do("call",[nHandle,"putNamespacePrefix",P1]))
 
 	Func putNamespacePrefix P1,P2
 		return jFinish(java_do("call",[nHandle,"putNamespacePrefix",P1,P2]))
@@ -475,9 +460,6 @@ Class XMLCryptoContext from JavaObject
 	Func setKeySelector P1
 		java_do("call",[nHandle,"setKeySelector",P1])
 		return self
-
-	Func setProperty_1 P1
-		return jFinish(java_do("call",[nHandle,"setProperty",P1]))
 
 	Func setProperty P1,P2
 		return jFinish(java_do("call",[nHandle,"setProperty",P1,P2]))

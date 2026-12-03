@@ -29,7 +29,7 @@ For the other constructors:
 
 ```ring
 oList = new ArrayList
-oList.construct([ 100 ])                                  # any constructor, the arguments are a list
+oList.@New([ 100 ])                                      # any constructor, the arguments are a list
 oThread = jNew("java.lang.Thread",[oRunnable,"worker"])   # the dynamic function
 ```
 
@@ -43,39 +43,44 @@ call static methods and read constants.
 oSB.append("x").append(5)             # an answer that is an object can be used at once
 ```
 
-The values you pass are converted by the type of the parameter (see below). Ring has no overloading and needs the exact number of values, so a Java
-method that exists with several numbers of parameters (an *arity*) becomes several Ring methods:
+The values you pass are converted by the type of the parameter (see below). Ring has no overloading and needs the exact number of values, so, as in RingDotNet:
 
-| Ring method | Java |
+- a Java method name that has **one number of parameters** is one Ring method with these parameters: `oM.max(3,9)`, `oList.get(0)` is `oList.@get(0)`;
+- a Java method name that has **several overloads with different numbers of parameters** is **one Ring method with one parameter**, and the value you pass chooses the overload:
+
+| You pass | What happens | Example |
+| --- | --- | --- |
+| `NULL` (an empty text) | the version **without parameters** | `oText.toUpperCase(NULL)`, `oFuture.@get(NULL)`, `oMatcher.find(NULL)` |
+| a list of `:name = value` pairs | the version with these **parameter names** (see below) | `oList.add([ :index = 0 , :element = "x" ])` |
+| a value | the version with **one parameter** | `oText.substring(5)`, `oRandom.nextInt(1000)` |
+| a plain list, when no version takes the list as its one parameter | the values **in order** | `oText.substring([5,8])`, `(new String).format(["%s-%s",["x","y"]])` |
+
+| Ring | Java |
 | --- | --- |
-| `substring(5)` | the version with the **smallest** number of parameters gets the plain name |
-| `substring_2(5,8)` | every arity also has the name with `_N`: `substring_1`, `substring_2` |
 | `@get(0)` | a word that Ring does not accept after a dot (`get`, `put`, `next`, `end`, `new`, `load`, `class`, `import`, `call`...) gets an `@` at the start |
+| `oText.toString()` | every object has `toString()`; the forms with parameters are `@toString(x)`: `(new Integer).@toString(255)` |
 
-When the call with no values exists (`toString()`, `join()`, `getBytes()`) it is the plain name, except for `println`, `print`, `nextInt` and the like and for `of` and `copyOf`, where
-the call with values is. The method `callMethod("name",[args])` of every object calls any version.
+`callMethod("name",[args])` of every object calls any version with the values in order: `oList.callMethod("add",[0,"x"])`. The bridge still picks the real overload from the types of the values.
+A list that is an item (`add(E)` takes any object) is passed as the item, so use the names to choose a version of such a method.
 
 ## Named values: the parameters as a list of key/value pairs
 
-Ring does not need the exact number of values when the one value is a list of key/value pairs, as in RingDotNet. The names are the names of the Java parameters
+A list of key/value pairs is the one value of a method that has several overloads, as in RingDotNet. The names are the names of the Java parameters
 (`add(int index, E element)`), the order does not matter, and the bridge finds the overload that has these names:
 
 ```ring
-oList.add_1([ :index = 0 , :element = "x" ])          # name_1: the version for one value, which is the key/value list
-oList.add([ :e = "q" ])                              # the plain name also takes it when the plain name has one parameter
-oBig = new ArrayList([ :initialCapacity = 50 ])       # constructors
-oM = new Math
-? oM.max_1([ :a = 3 , :b = 9 ])                      # static methods
-oList.callMethod("set",[ [ :index = 0 , :element = "first" ] ])   # the dynamic API: the list is the one item of aArgs
+oList.add([ :index = 0 , :element = "x" ])
+oBig = new ArrayList([ :initialCapacity = 50 ])       # constructors: init() takes the list as its one value
+oCopy = (new ArrayList).@New([ :c = oList ])          # any other constructor: @New(...)
+jStatic("java.lang.Math","max",[ [ :a = 3 , :b = 9 ] ])   # the dynamic API: the list is the one item of aArgs
 ```
 
-Every method name that has no version with one parameter gets `name_1` for this. The names of the parameters come from the Java sources (`bin/paramnames.txt`,
-made by `tools/javatools/DumpParams.java` from the `src.zip` of the JDK) and for your own classes from the classes compiled with `javac -parameters`.
-`jParamNames("java.util.ArrayList","add")` shows the names of every version of a method.
+The constructors: `init(...)` takes the values of the main constructor (the smallest of one or more parameters), `new X` without parentheses makes the default object, and
+`@New(NULL)`, `@New([ :name = value ])` or `@New([ value1, value2 ])` makes the object with any constructor.
 
-A list that is a usual value stays a value: when no overload has these names, the list is passed as the one argument (`(new Arrays).asList([["k","v"]])`).
-So a method that takes one `Object` (as `add(E)` does) accepts a key/value list as an item; to name the parameters of such a method, use a name that is in its signature.
-Wrong names for a method that takes no list give the error *No overload ... has the parameters named*.
+A name that has only one number of parameters (`Math.max(a,b)`) stays positional. The names of the parameters come from the Java sources (`bin/paramnames.txt`,
+made by `tools/javatools/DumpParams.java` from the `src.zip` of the JDK) and for your own classes from the classes compiled with `javac -parameters`.
+`jParamNames("java.util.ArrayList","add")` shows the names of every version of a method. A name that matches no version is an error that lists the candidates.
 
 ## Values
 

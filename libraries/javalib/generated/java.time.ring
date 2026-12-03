@@ -98,9 +98,6 @@ Class Clock from Object
 	Func init
 		return self
 
-	Func fixed_1 P1
-		return jFinish(java_do("scall",["java.time.Clock","fixed",P1]))
-
 	Func fixed P1,P2
 		return jFinish(java_do("scall",["java.time.Clock","fixed",P1,P2]))
 
@@ -113,9 +110,6 @@ Class Clock from Object
 	Func millis
 		return java_do("call",[nHandle,"millis"])
 
-	Func offset_1 P1
-		return jFinish(java_do("scall",["java.time.Clock","offset",P1]))
-
 	Func offset P1,P2
 		return jFinish(java_do("scall",["java.time.Clock","offset",P1,P2]))
 
@@ -127,9 +121,6 @@ Class Clock from Object
 
 	Func systemUTC
 		return jFinish(java_do("scall",["java.time.Clock","systemUTC"]))
-
-	Func tick_1 P1
-		return jFinish(java_do("scall",["java.time.Clock","tick",P1]))
 
 	Func tick P1,P2
 		return jFinish(java_do("scall",["java.time.Clock","tick",P1,P2]))
@@ -205,9 +196,6 @@ Class DayOfWeek from Enum
 	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
 
-	Func getDisplayName_1 P1
-		return jFinish(java_do("call",[nHandle,"getDisplayName",P1]))
-
 	Func getDisplayName P1,P2
 		return jFinish(java_do("call",[nHandle,"getDisplayName",P1,P2]))
 
@@ -236,10 +224,7 @@ Class DayOfWeek from Enum
 		return jFinish(java_do("call",[nHandle,"range",P1]))
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.time.DayOfWeek","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.time.DayOfWeek","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.time.DayOfWeek","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.time.DayOfWeek","values"]))
@@ -293,9 +278,6 @@ Class Duration from Object
 	Func addTo P1
 		return jFinish(java_do("call",[nHandle,"addTo",P1]))
 
-	Func between_1 P1
-		return jFinish(java_do("scall",["java.time.Duration","between",P1]))
-
 	Func between P1,P2
 		return jFinish(java_do("scall",["java.time.Duration","between",P1,P2]))
 
@@ -330,13 +312,7 @@ Class Duration from Object
 		return java_do("call",[nHandle,"isZero"])
 
 	Func minus P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_1 P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"minus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"minus",P1]))
 
 	Func minusDays P1
 		return jFinish(java_do("call",[nHandle,"minusDays",P1]))
@@ -362,9 +338,6 @@ Class Duration from Object
 	Func negated
 		return jFinish(java_do("call",[nHandle,"negated"]))
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.time.Duration","of",P1]))
-
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.time.Duration","of",P1,P2]))
 
@@ -384,25 +357,13 @@ Class Duration from Object
 		return jFinish(java_do("scall",["java.time.Duration","ofNanos",P1]))
 
 	Func ofSeconds P1
-		return jFinish(java_do("scall",["java.time.Duration","ofSeconds",P1]))
-
-	Func ofSeconds_1 P1
-		return jFinish(java_do("scall",["java.time.Duration","ofSeconds",P1]))
-
-	Func ofSeconds_2 P1,P2
-		return jFinish(java_do("scall",["java.time.Duration","ofSeconds",P1,P2]))
+		return jFinish(java_do("scallone",["java.time.Duration","ofSeconds",P1]))
 
 	Func parse P1
 		return jFinish(java_do("scall",["java.time.Duration","parse",P1]))
 
 	Func plus P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_1 P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"plus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"plus",P1]))
 
 	Func plusDays P1
 		return jFinish(java_do("call",[nHandle,"plusDays",P1]))
@@ -534,13 +495,7 @@ Class Instant from Object
 		return java_do("call",[nHandle,"isSupported",P1])
 
 	Func minus P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_1 P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"minus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"minus",P1]))
 
 	Func minusMillis P1
 		return jFinish(java_do("call",[nHandle,"minusMillis",P1]))
@@ -551,38 +506,20 @@ Class Instant from Object
 	Func minusSeconds P1
 		return jFinish(java_do("call",[nHandle,"minusSeconds",P1]))
 
-	Func now
-		return jFinish(java_do("scall",["java.time.Instant","now"]))
-
-	Func now_0
-		return jFinish(java_do("scall",["java.time.Instant","now"]))
-
-	Func now_1 P1
-		return jFinish(java_do("scall",["java.time.Instant","now",P1]))
+	Func now P1
+		return jFinish(java_do("scallone",["java.time.Instant","now",P1]))
 
 	Func ofEpochMilli P1
 		return jFinish(java_do("scall",["java.time.Instant","ofEpochMilli",P1]))
 
 	Func ofEpochSecond P1
-		return jFinish(java_do("scall",["java.time.Instant","ofEpochSecond",P1]))
-
-	Func ofEpochSecond_1 P1
-		return jFinish(java_do("scall",["java.time.Instant","ofEpochSecond",P1]))
-
-	Func ofEpochSecond_2 P1,P2
-		return jFinish(java_do("scall",["java.time.Instant","ofEpochSecond",P1,P2]))
+		return jFinish(java_do("scallone",["java.time.Instant","ofEpochSecond",P1]))
 
 	Func parse P1
 		return jFinish(java_do("scall",["java.time.Instant","parse",P1]))
 
 	Func plus P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_1 P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"plus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"plus",P1]))
 
 	Func plusMillis P1
 		return jFinish(java_do("call",[nHandle,"plusMillis",P1]))
@@ -606,22 +543,10 @@ Class Instant from Object
 		return jFinish(java_do("call",[nHandle,"truncatedTo",P1]))
 
 	Func until P1
-		return jFinish(java_do("call",[nHandle,"until",P1]))
-
-	Func until_1 P1
-		return jFinish(java_do("call",[nHandle,"until",P1]))
-
-	Func until_2 P1,P2
-		return java_do("call",[nHandle,"until",P1,P2])
+		return jFinish(java_do("callone",[nHandle,"until",P1]))
 
 	Func with P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_1 P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"with",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"with",P1]))
 
 	Func GetEPOCH
 		return jFinish(java_do("sget",["java.time.Instant","EPOCH"]))
@@ -662,17 +587,11 @@ Class InstantSource from JavaObject
 	Func millis
 		return java_do("call",[nHandle,"millis"])
 
-	Func offset_1 P1
-		return jFinish(java_do("scall",["java.time.InstantSource","offset",P1]))
-
 	Func offset P1,P2
 		return jFinish(java_do("scall",["java.time.InstantSource","offset",P1,P2]))
 
 	Func system
 		return jFinish(java_do("scall",["java.time.InstantSource","system"]))
-
-	Func tick_1 P1
-		return jFinish(java_do("scall",["java.time.InstantSource","tick",P1]))
 
 	Func tick P1,P2
 		return jFinish(java_do("scall",["java.time.InstantSource","tick",P1,P2]))
@@ -707,41 +626,17 @@ Class LocalDate from Object
 	Func adjustInto P1
 		return jFinish(java_do("call",[nHandle,"adjustInto",P1]))
 
-	Func atStartOfDay
-		return jFinish(java_do("call",[nHandle,"atStartOfDay"]))
-
-	Func atStartOfDay_0
-		return jFinish(java_do("call",[nHandle,"atStartOfDay"]))
-
-	Func atStartOfDay_1 P1
-		return jFinish(java_do("call",[nHandle,"atStartOfDay",P1]))
+	Func atStartOfDay P1
+		return jFinish(java_do("callone",[nHandle,"atStartOfDay",P1]))
 
 	Func atTime P1
-		return jFinish(java_do("call",[nHandle,"atTime",P1]))
-
-	Func atTime_1 P1
-		return jFinish(java_do("call",[nHandle,"atTime",P1]))
-
-	Func atTime_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"atTime",P1,P2]))
-
-	Func atTime_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"atTime",P1,P2,P3]))
-
-	Func atTime_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"atTime",P1,P2,P3,P4]))
+		return jFinish(java_do("callone",[nHandle,"atTime",P1]))
 
 	Func compareTo P1
 		return java_do("call",[nHandle,"compareTo",P1])
 
 	Func datesUntil P1
-		return jFinish(java_do("call",[nHandle,"datesUntil",P1]))
-
-	Func datesUntil_1 P1
-		return jFinish(java_do("call",[nHandle,"datesUntil",P1]))
-
-	Func datesUntil_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"datesUntil",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"datesUntil",P1]))
 
 	Func format P1
 		return jFinish(java_do("call",[nHandle,"format",P1]))
@@ -801,13 +696,7 @@ Class LocalDate from Object
 		return java_do("call",[nHandle,"lengthOfYear"])
 
 	Func minus P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_1 P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"minus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"minus",P1]))
 
 	Func minusDays P1
 		return jFinish(java_do("call",[nHandle,"minusDays",P1]))
@@ -821,17 +710,8 @@ Class LocalDate from Object
 	Func minusYears P1
 		return jFinish(java_do("call",[nHandle,"minusYears",P1]))
 
-	Func now
-		return jFinish(java_do("scall",["java.time.LocalDate","now"]))
-
-	Func now_0
-		return jFinish(java_do("scall",["java.time.LocalDate","now"]))
-
-	Func now_1 P1
-		return jFinish(java_do("scall",["java.time.LocalDate","now",P1]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.time.LocalDate","of",P1]))
+	Func now P1
+		return jFinish(java_do("scallone",["java.time.LocalDate","now",P1]))
 
 	Func of P1,P2,P3
 		return jFinish(java_do("scall",["java.time.LocalDate","of",P1,P2,P3]))
@@ -839,35 +719,17 @@ Class LocalDate from Object
 	Func ofEpochDay P1
 		return jFinish(java_do("scall",["java.time.LocalDate","ofEpochDay",P1]))
 
-	Func ofInstant_1 P1
-		return jFinish(java_do("scall",["java.time.LocalDate","ofInstant",P1]))
-
 	Func ofInstant P1,P2
 		return jFinish(java_do("scall",["java.time.LocalDate","ofInstant",P1,P2]))
-
-	Func ofYearDay_1 P1
-		return jFinish(java_do("scall",["java.time.LocalDate","ofYearDay",P1]))
 
 	Func ofYearDay P1,P2
 		return jFinish(java_do("scall",["java.time.LocalDate","ofYearDay",P1,P2]))
 
 	Func parse P1
-		return jFinish(java_do("scall",["java.time.LocalDate","parse",P1]))
-
-	Func parse_1 P1
-		return jFinish(java_do("scall",["java.time.LocalDate","parse",P1]))
-
-	Func parse_2 P1,P2
-		return jFinish(java_do("scall",["java.time.LocalDate","parse",P1,P2]))
+		return jFinish(java_do("scallone",["java.time.LocalDate","parse",P1]))
 
 	Func plus P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_1 P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"plus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"plus",P1]))
 
 	Func plusDays P1
 		return jFinish(java_do("call",[nHandle,"plusDays",P1]))
@@ -890,29 +752,14 @@ Class LocalDate from Object
 	Func toEpochDay
 		return java_do("call",[nHandle,"toEpochDay"])
 
-	Func toEpochSecond_1 P1
-		return java_do("call",[nHandle,"toEpochSecond",P1])
-
 	Func toEpochSecond P1,P2
 		return java_do("call",[nHandle,"toEpochSecond",P1,P2])
 
 	Func until P1
-		return jFinish(java_do("call",[nHandle,"until",P1]))
-
-	Func until_1 P1
-		return jFinish(java_do("call",[nHandle,"until",P1]))
-
-	Func until_2 P1,P2
-		return java_do("call",[nHandle,"until",P1,P2])
+		return jFinish(java_do("callone",[nHandle,"until",P1]))
 
 	Func with P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_1 P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"with",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"with",P1]))
 
 	Func withDayOfMonth P1
 		return jFinish(java_do("call",[nHandle,"withDayOfMonth",P1]))
@@ -1028,13 +875,7 @@ Class LocalDateTime from Object
 		return java_do("call",[nHandle,"isSupported",P1])
 
 	Func minus P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_1 P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"minus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"minus",P1]))
 
 	Func minusDays P1
 		return jFinish(java_do("call",[nHandle,"minusDays",P1]))
@@ -1060,62 +901,23 @@ Class LocalDateTime from Object
 	Func minusYears P1
 		return jFinish(java_do("call",[nHandle,"minusYears",P1]))
 
-	Func now
-		return jFinish(java_do("scall",["java.time.LocalDateTime","now"]))
+	Func now P1
+		return jFinish(java_do("scallone",["java.time.LocalDateTime","now",P1]))
 
-	Func now_0
-		return jFinish(java_do("scall",["java.time.LocalDateTime","now"]))
-
-	Func now_1 P1
-		return jFinish(java_do("scall",["java.time.LocalDateTime","now",P1]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.time.LocalDateTime","of",P1]))
-
-	Func of P1,P2
-		return jFinish(java_do("scall",["java.time.LocalDateTime","of",P1,P2]))
-
-	Func of_2 P1,P2
-		return jFinish(java_do("scall",["java.time.LocalDateTime","of",P1,P2]))
-
-	Func of_5 P1,P2,P3,P4,P5
-		return jFinish(java_do("scall",["java.time.LocalDateTime","of",P1,P2,P3,P4,P5]))
-
-	Func of_6 P1,P2,P3,P4,P5,P6
-		return jFinish(java_do("scall",["java.time.LocalDateTime","of",P1,P2,P3,P4,P5,P6]))
-
-	Func of_7 P1,P2,P3,P4,P5,P6,P7
-		return jFinish(java_do("scall",["java.time.LocalDateTime","of",P1,P2,P3,P4,P5,P6,P7]))
-
-	Func ofEpochSecond_1 P1
-		return jFinish(java_do("scall",["java.time.LocalDateTime","ofEpochSecond",P1]))
+	Func of P1
+		return jFinish(java_do("scallone",["java.time.LocalDateTime","of",P1]))
 
 	Func ofEpochSecond P1,P2,P3
 		return jFinish(java_do("scall",["java.time.LocalDateTime","ofEpochSecond",P1,P2,P3]))
-
-	Func ofInstant_1 P1
-		return jFinish(java_do("scall",["java.time.LocalDateTime","ofInstant",P1]))
 
 	Func ofInstant P1,P2
 		return jFinish(java_do("scall",["java.time.LocalDateTime","ofInstant",P1,P2]))
 
 	Func parse P1
-		return jFinish(java_do("scall",["java.time.LocalDateTime","parse",P1]))
-
-	Func parse_1 P1
-		return jFinish(java_do("scall",["java.time.LocalDateTime","parse",P1]))
-
-	Func parse_2 P1,P2
-		return jFinish(java_do("scall",["java.time.LocalDateTime","parse",P1,P2]))
+		return jFinish(java_do("scallone",["java.time.LocalDateTime","parse",P1]))
 
 	Func plus P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_1 P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"plus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"plus",P1]))
 
 	Func plusDays P1
 		return jFinish(java_do("call",[nHandle,"plusDays",P1]))
@@ -1162,20 +964,11 @@ Class LocalDateTime from Object
 	Func truncatedTo P1
 		return jFinish(java_do("call",[nHandle,"truncatedTo",P1]))
 
-	Func until_1 P1
-		return java_do("call",[nHandle,"until",P1])
-
 	Func until P1,P2
 		return java_do("call",[nHandle,"until",P1,P2])
 
 	Func with P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_1 P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"with",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"with",P1]))
 
 	Func withDayOfMonth P1
 		return jFinish(java_do("call",[nHandle,"withDayOfMonth",P1]))
@@ -1278,13 +1071,7 @@ Class LocalTime from Object
 		return java_do("call",[nHandle,"isSupported",P1])
 
 	Func minus P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_1 P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"minus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"minus",P1]))
 
 	Func minusHours P1
 		return jFinish(java_do("call",[nHandle,"minusHours",P1]))
@@ -1298,32 +1085,11 @@ Class LocalTime from Object
 	Func minusSeconds P1
 		return jFinish(java_do("call",[nHandle,"minusSeconds",P1]))
 
-	Func now
-		return jFinish(java_do("scall",["java.time.LocalTime","now"]))
+	Func now P1
+		return jFinish(java_do("scallone",["java.time.LocalTime","now",P1]))
 
-	Func now_0
-		return jFinish(java_do("scall",["java.time.LocalTime","now"]))
-
-	Func now_1 P1
-		return jFinish(java_do("scall",["java.time.LocalTime","now",P1]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.time.LocalTime","of",P1]))
-
-	Func of P1,P2
-		return jFinish(java_do("scall",["java.time.LocalTime","of",P1,P2]))
-
-	Func of_2 P1,P2
-		return jFinish(java_do("scall",["java.time.LocalTime","of",P1,P2]))
-
-	Func of_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.time.LocalTime","of",P1,P2,P3]))
-
-	Func of_4 P1,P2,P3,P4
-		return jFinish(java_do("scall",["java.time.LocalTime","of",P1,P2,P3,P4]))
-
-	Func ofInstant_1 P1
-		return jFinish(java_do("scall",["java.time.LocalTime","ofInstant",P1]))
+	Func of P1
+		return jFinish(java_do("scallone",["java.time.LocalTime","of",P1]))
 
 	Func ofInstant P1,P2
 		return jFinish(java_do("scall",["java.time.LocalTime","ofInstant",P1,P2]))
@@ -1335,22 +1101,10 @@ Class LocalTime from Object
 		return jFinish(java_do("scall",["java.time.LocalTime","ofSecondOfDay",P1]))
 
 	Func parse P1
-		return jFinish(java_do("scall",["java.time.LocalTime","parse",P1]))
-
-	Func parse_1 P1
-		return jFinish(java_do("scall",["java.time.LocalTime","parse",P1]))
-
-	Func parse_2 P1,P2
-		return jFinish(java_do("scall",["java.time.LocalTime","parse",P1,P2]))
+		return jFinish(java_do("scallone",["java.time.LocalTime","parse",P1]))
 
 	Func plus P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_1 P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"plus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"plus",P1]))
 
 	Func plusHours P1
 		return jFinish(java_do("call",[nHandle,"plusHours",P1]))
@@ -1370,9 +1124,6 @@ Class LocalTime from Object
 	Func range P1
 		return jFinish(java_do("call",[nHandle,"range",P1]))
 
-	Func toEpochSecond_1 P1
-		return java_do("call",[nHandle,"toEpochSecond",P1])
-
 	Func toEpochSecond P1,P2
 		return java_do("call",[nHandle,"toEpochSecond",P1,P2])
 
@@ -1385,20 +1136,11 @@ Class LocalTime from Object
 	Func truncatedTo P1
 		return jFinish(java_do("call",[nHandle,"truncatedTo",P1]))
 
-	Func until_1 P1
-		return java_do("call",[nHandle,"until",P1])
-
 	Func until P1,P2
 		return java_do("call",[nHandle,"until",P1,P2])
 
 	Func with P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_1 P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"with",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"with",P1]))
 
 	Func withHour P1
 		return jFinish(java_do("call",[nHandle,"withHour",P1]))
@@ -1472,9 +1214,6 @@ Class Month from Enum
 	Func @get P1
 		return java_do("call",[nHandle,"get",P1])
 
-	Func getDisplayName_1 P1
-		return jFinish(java_do("call",[nHandle,"getDisplayName",P1]))
-
 	Func getDisplayName P1,P2
 		return jFinish(java_do("call",[nHandle,"getDisplayName",P1,P2]))
 
@@ -1512,10 +1251,7 @@ Class Month from Enum
 		return jFinish(java_do("call",[nHandle,"range",P1]))
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.time.Month","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.time.Month","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.time.Month","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.time.Month","values"]))
@@ -1619,29 +1355,14 @@ Class MonthDay from Object
 	Func isValidYear P1
 		return java_do("call",[nHandle,"isValidYear",P1])
 
-	Func now
-		return jFinish(java_do("scall",["java.time.MonthDay","now"]))
-
-	Func now_0
-		return jFinish(java_do("scall",["java.time.MonthDay","now"]))
-
-	Func now_1 P1
-		return jFinish(java_do("scall",["java.time.MonthDay","now",P1]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.time.MonthDay","of",P1]))
+	Func now P1
+		return jFinish(java_do("scallone",["java.time.MonthDay","now",P1]))
 
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.time.MonthDay","of",P1,P2]))
 
 	Func parse P1
-		return jFinish(java_do("scall",["java.time.MonthDay","parse",P1]))
-
-	Func parse_1 P1
-		return jFinish(java_do("scall",["java.time.MonthDay","parse",P1]))
-
-	Func parse_2 P1,P2
-		return jFinish(java_do("scall",["java.time.MonthDay","parse",P1,P2]))
+		return jFinish(java_do("scallone",["java.time.MonthDay","parse",P1]))
 
 	Func query P1
 		return jFinish(java_do("call",[nHandle,"query",P1]))
@@ -1751,13 +1472,7 @@ Class OffsetDateTime from Object
 		return java_do("call",[nHandle,"isSupported",P1])
 
 	Func minus P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_1 P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"minus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"minus",P1]))
 
 	Func minusDays P1
 		return jFinish(java_do("call",[nHandle,"minusDays",P1]))
@@ -1783,53 +1498,20 @@ Class OffsetDateTime from Object
 	Func minusYears P1
 		return jFinish(java_do("call",[nHandle,"minusYears",P1]))
 
-	Func now
-		return jFinish(java_do("scall",["java.time.OffsetDateTime","now"]))
+	Func now P1
+		return jFinish(java_do("scallone",["java.time.OffsetDateTime","now",P1]))
 
-	Func now_0
-		return jFinish(java_do("scall",["java.time.OffsetDateTime","now"]))
-
-	Func now_1 P1
-		return jFinish(java_do("scall",["java.time.OffsetDateTime","now",P1]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.time.OffsetDateTime","of",P1]))
-
-	Func of P1,P2
-		return jFinish(java_do("scall",["java.time.OffsetDateTime","of",P1,P2]))
-
-	Func of_2 P1,P2
-		return jFinish(java_do("scall",["java.time.OffsetDateTime","of",P1,P2]))
-
-	Func of_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.time.OffsetDateTime","of",P1,P2,P3]))
-
-	Func of_8 P1,P2,P3,P4,P5,P6,P7,P8
-		return jFinish(java_do("scall",["java.time.OffsetDateTime","of",P1,P2,P3,P4,P5,P6,P7,P8]))
-
-	Func ofInstant_1 P1
-		return jFinish(java_do("scall",["java.time.OffsetDateTime","ofInstant",P1]))
+	Func of P1
+		return jFinish(java_do("scallone",["java.time.OffsetDateTime","of",P1]))
 
 	Func ofInstant P1,P2
 		return jFinish(java_do("scall",["java.time.OffsetDateTime","ofInstant",P1,P2]))
 
 	Func parse P1
-		return jFinish(java_do("scall",["java.time.OffsetDateTime","parse",P1]))
-
-	Func parse_1 P1
-		return jFinish(java_do("scall",["java.time.OffsetDateTime","parse",P1]))
-
-	Func parse_2 P1,P2
-		return jFinish(java_do("scall",["java.time.OffsetDateTime","parse",P1,P2]))
+		return jFinish(java_do("scallone",["java.time.OffsetDateTime","parse",P1]))
 
 	Func plus P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_1 P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"plus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"plus",P1]))
 
 	Func plusDays P1
 		return jFinish(java_do("call",[nHandle,"plusDays",P1]))
@@ -1888,20 +1570,11 @@ Class OffsetDateTime from Object
 	Func truncatedTo P1
 		return jFinish(java_do("call",[nHandle,"truncatedTo",P1]))
 
-	Func until_1 P1
-		return java_do("call",[nHandle,"until",P1])
-
 	Func until P1,P2
 		return java_do("call",[nHandle,"until",P1,P2])
 
 	Func with P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_1 P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"with",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"with",P1]))
 
 	Func withDayOfMonth P1
 		return jFinish(java_do("call",[nHandle,"withDayOfMonth",P1]))
@@ -2011,13 +1684,7 @@ Class OffsetTime from Object
 		return java_do("call",[nHandle,"isSupported",P1])
 
 	Func minus P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_1 P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"minus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"minus",P1]))
 
 	Func minusHours P1
 		return jFinish(java_do("call",[nHandle,"minusHours",P1]))
@@ -2031,50 +1698,20 @@ Class OffsetTime from Object
 	Func minusSeconds P1
 		return jFinish(java_do("call",[nHandle,"minusSeconds",P1]))
 
-	Func now
-		return jFinish(java_do("scall",["java.time.OffsetTime","now"]))
+	Func now P1
+		return jFinish(java_do("scallone",["java.time.OffsetTime","now",P1]))
 
-	Func now_0
-		return jFinish(java_do("scall",["java.time.OffsetTime","now"]))
-
-	Func now_1 P1
-		return jFinish(java_do("scall",["java.time.OffsetTime","now",P1]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.time.OffsetTime","of",P1]))
-
-	Func of P1,P2
-		return jFinish(java_do("scall",["java.time.OffsetTime","of",P1,P2]))
-
-	Func of_2 P1,P2
-		return jFinish(java_do("scall",["java.time.OffsetTime","of",P1,P2]))
-
-	Func of_5 P1,P2,P3,P4,P5
-		return jFinish(java_do("scall",["java.time.OffsetTime","of",P1,P2,P3,P4,P5]))
-
-	Func ofInstant_1 P1
-		return jFinish(java_do("scall",["java.time.OffsetTime","ofInstant",P1]))
+	Func of P1
+		return jFinish(java_do("scallone",["java.time.OffsetTime","of",P1]))
 
 	Func ofInstant P1,P2
 		return jFinish(java_do("scall",["java.time.OffsetTime","ofInstant",P1,P2]))
 
 	Func parse P1
-		return jFinish(java_do("scall",["java.time.OffsetTime","parse",P1]))
-
-	Func parse_1 P1
-		return jFinish(java_do("scall",["java.time.OffsetTime","parse",P1]))
-
-	Func parse_2 P1,P2
-		return jFinish(java_do("scall",["java.time.OffsetTime","parse",P1,P2]))
+		return jFinish(java_do("scallone",["java.time.OffsetTime","parse",P1]))
 
 	Func plus P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_1 P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"plus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"plus",P1]))
 
 	Func plusHours P1
 		return jFinish(java_do("call",[nHandle,"plusHours",P1]))
@@ -2103,20 +1740,11 @@ Class OffsetTime from Object
 	Func truncatedTo P1
 		return jFinish(java_do("call",[nHandle,"truncatedTo",P1]))
 
-	Func until_1 P1
-		return java_do("call",[nHandle,"until",P1])
-
 	Func until P1,P2
 		return java_do("call",[nHandle,"until",P1,P2])
 
 	Func with P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_1 P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"with",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"with",P1]))
 
 	Func withHour P1
 		return jFinish(java_do("call",[nHandle,"withHour",P1]))
@@ -2166,9 +1794,6 @@ Class Period from Object
 
 	Func addTo P1
 		return jFinish(java_do("call",[nHandle,"addTo",P1]))
-
-	Func between_1 P1
-		return jFinish(java_do("scall",["java.time.Period","between",P1]))
 
 	Func between P1,P2
 		return jFinish(java_do("scall",["java.time.Period","between",P1,P2]))
@@ -2220,9 +1845,6 @@ Class Period from Object
 
 	Func normalized
 		return jFinish(java_do("call",[nHandle,"normalized"]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.time.Period","of",P1]))
 
 	Func of P1,P2,P3
 		return jFinish(java_do("scall",["java.time.Period","of",P1,P2,P3]))
@@ -2331,14 +1953,11 @@ Class Year from Object
 	Func isBefore P1
 		return java_do("call",[nHandle,"isBefore",P1])
 
-	Func isLeap
-		return java_do("call",[nHandle,"isLeap"])
-
-	Func isLeap_0
-		return java_do("call",[nHandle,"isLeap"])
-
-	Func isLeap_1 P1
-		return java_do("scall",["java.time.Year","isLeap",P1])
+	Func isLeap P1
+		if nHandle = 0
+			return java_do("scallone",["java.time.Year","isLeap",P1])
+		ok
+		return java_do("callone",[nHandle,"isLeap",P1])
 
 	Func isSupported P1
 		return java_do("call",[nHandle,"isSupported",P1])
@@ -2350,46 +1969,22 @@ Class Year from Object
 		return java_do("call",[nHandle,"length"])
 
 	Func minus P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_1 P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"minus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"minus",P1]))
 
 	Func minusYears P1
 		return jFinish(java_do("call",[nHandle,"minusYears",P1]))
 
-	Func now
-		return jFinish(java_do("scall",["java.time.Year","now"]))
-
-	Func now_0
-		return jFinish(java_do("scall",["java.time.Year","now"]))
-
-	Func now_1 P1
-		return jFinish(java_do("scall",["java.time.Year","now",P1]))
+	Func now P1
+		return jFinish(java_do("scallone",["java.time.Year","now",P1]))
 
 	Func of P1
 		return jFinish(java_do("scall",["java.time.Year","of",P1]))
 
 	Func parse P1
-		return jFinish(java_do("scall",["java.time.Year","parse",P1]))
-
-	Func parse_1 P1
-		return jFinish(java_do("scall",["java.time.Year","parse",P1]))
-
-	Func parse_2 P1,P2
-		return jFinish(java_do("scall",["java.time.Year","parse",P1,P2]))
+		return jFinish(java_do("scallone",["java.time.Year","parse",P1]))
 
 	Func plus P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_1 P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"plus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"plus",P1]))
 
 	Func plusYears P1
 		return jFinish(java_do("call",[nHandle,"plusYears",P1]))
@@ -2400,20 +1995,11 @@ Class Year from Object
 	Func range P1
 		return jFinish(java_do("call",[nHandle,"range",P1]))
 
-	Func until_1 P1
-		return java_do("call",[nHandle,"until",P1])
-
 	Func until P1,P2
 		return java_do("call",[nHandle,"until",P1,P2])
 
 	Func with P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_1 P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"with",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"with",P1]))
 
 	Func GetMIN_VALUE
 		return java_do("sget",["java.time.Year","MIN_VALUE"])
@@ -2497,13 +2083,7 @@ Class YearMonth from Object
 		return java_do("call",[nHandle,"lengthOfYear"])
 
 	Func minus P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_1 P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"minus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"minus",P1]))
 
 	Func minusMonths P1
 		return jFinish(java_do("call",[nHandle,"minusMonths",P1]))
@@ -2511,38 +2091,17 @@ Class YearMonth from Object
 	Func minusYears P1
 		return jFinish(java_do("call",[nHandle,"minusYears",P1]))
 
-	Func now
-		return jFinish(java_do("scall",["java.time.YearMonth","now"]))
-
-	Func now_0
-		return jFinish(java_do("scall",["java.time.YearMonth","now"]))
-
-	Func now_1 P1
-		return jFinish(java_do("scall",["java.time.YearMonth","now",P1]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.time.YearMonth","of",P1]))
+	Func now P1
+		return jFinish(java_do("scallone",["java.time.YearMonth","now",P1]))
 
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.time.YearMonth","of",P1,P2]))
 
 	Func parse P1
-		return jFinish(java_do("scall",["java.time.YearMonth","parse",P1]))
-
-	Func parse_1 P1
-		return jFinish(java_do("scall",["java.time.YearMonth","parse",P1]))
-
-	Func parse_2 P1,P2
-		return jFinish(java_do("scall",["java.time.YearMonth","parse",P1,P2]))
+		return jFinish(java_do("scallone",["java.time.YearMonth","parse",P1]))
 
 	Func plus P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_1 P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"plus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"plus",P1]))
 
 	Func plusMonths P1
 		return jFinish(java_do("call",[nHandle,"plusMonths",P1]))
@@ -2556,20 +2115,11 @@ Class YearMonth from Object
 	Func range P1
 		return jFinish(java_do("call",[nHandle,"range",P1]))
 
-	Func until_1 P1
-		return java_do("call",[nHandle,"until",P1])
-
 	Func until P1,P2
 		return java_do("call",[nHandle,"until",P1,P2])
 
 	Func with P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_1 P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"with",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"with",P1]))
 
 	Func withMonth P1
 		return jFinish(java_do("call",[nHandle,"withMonth",P1]))
@@ -2605,9 +2155,6 @@ Class ZoneId from Object
 	Func getAvailableZoneIds
 		return jFinish(java_do("scall",["java.time.ZoneId","getAvailableZoneIds"]))
 
-	Func getDisplayName_1 P1
-		return jFinish(java_do("call",[nHandle,"getDisplayName",P1]))
-
 	Func getDisplayName P1,P2
 		return jFinish(java_do("call",[nHandle,"getDisplayName",P1,P2]))
 
@@ -2621,16 +2168,7 @@ Class ZoneId from Object
 		return jFinish(java_do("call",[nHandle,"normalized"]))
 
 	Func of P1
-		return jFinish(java_do("scall",["java.time.ZoneId","of",P1]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.time.ZoneId","of",P1]))
-
-	Func of_2 P1,P2
-		return jFinish(java_do("scall",["java.time.ZoneId","of",P1,P2]))
-
-	Func ofOffset_1 P1
-		return jFinish(java_do("scall",["java.time.ZoneId","ofOffset",P1]))
+		return jFinish(java_do("scallone",["java.time.ZoneId","of",P1]))
 
 	Func ofOffset P1,P2
 		return jFinish(java_do("scall",["java.time.ZoneId","ofOffset",P1,P2]))
@@ -2686,14 +2224,8 @@ Class ZoneOffset from ZoneId
 	Func ofHours P1
 		return jFinish(java_do("scall",["java.time.ZoneOffset","ofHours",P1]))
 
-	Func ofHoursMinutes_1 P1
-		return jFinish(java_do("scall",["java.time.ZoneOffset","ofHoursMinutes",P1]))
-
 	Func ofHoursMinutes P1,P2
 		return jFinish(java_do("scall",["java.time.ZoneOffset","ofHoursMinutes",P1,P2]))
-
-	Func ofHoursMinutesSeconds_1 P1
-		return jFinish(java_do("scall",["java.time.ZoneOffset","ofHoursMinutesSeconds",P1]))
 
 	Func ofHoursMinutesSeconds P1,P2,P3
 		return jFinish(java_do("scall",["java.time.ZoneOffset","ofHoursMinutesSeconds",P1,P2,P3]))
@@ -2804,13 +2336,7 @@ Class ZonedDateTime from Object
 		return java_do("call",[nHandle,"isSupported",P1])
 
 	Func minus P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_1 P1
-		return jFinish(java_do("call",[nHandle,"minus",P1]))
-
-	Func minus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"minus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"minus",P1]))
 
 	Func minusDays P1
 		return jFinish(java_do("call",[nHandle,"minusDays",P1]))
@@ -2836,71 +2362,26 @@ Class ZonedDateTime from Object
 	Func minusYears P1
 		return jFinish(java_do("call",[nHandle,"minusYears",P1]))
 
-	Func now
-		return jFinish(java_do("scall",["java.time.ZonedDateTime","now"]))
+	Func now P1
+		return jFinish(java_do("scallone",["java.time.ZonedDateTime","now",P1]))
 
-	Func now_0
-		return jFinish(java_do("scall",["java.time.ZonedDateTime","now"]))
+	Func of P1
+		return jFinish(java_do("scallone",["java.time.ZonedDateTime","of",P1]))
 
-	Func now_1 P1
-		return jFinish(java_do("scall",["java.time.ZonedDateTime","now",P1]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.time.ZonedDateTime","of",P1]))
-
-	Func of P1,P2
-		return jFinish(java_do("scall",["java.time.ZonedDateTime","of",P1,P2]))
-
-	Func of_2 P1,P2
-		return jFinish(java_do("scall",["java.time.ZonedDateTime","of",P1,P2]))
-
-	Func of_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.time.ZonedDateTime","of",P1,P2,P3]))
-
-	Func of_8 P1,P2,P3,P4,P5,P6,P7,P8
-		return jFinish(java_do("scall",["java.time.ZonedDateTime","of",P1,P2,P3,P4,P5,P6,P7,P8]))
-
-	Func ofInstant_1 P1
-		return jFinish(java_do("scall",["java.time.ZonedDateTime","ofInstant",P1]))
-
-	Func ofInstant P1,P2
-		return jFinish(java_do("scall",["java.time.ZonedDateTime","ofInstant",P1,P2]))
-
-	Func ofInstant_2 P1,P2
-		return jFinish(java_do("scall",["java.time.ZonedDateTime","ofInstant",P1,P2]))
-
-	Func ofInstant_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.time.ZonedDateTime","ofInstant",P1,P2,P3]))
-
-	Func ofLocal_1 P1
-		return jFinish(java_do("scall",["java.time.ZonedDateTime","ofLocal",P1]))
+	Func ofInstant P1
+		return jFinish(java_do("scallone",["java.time.ZonedDateTime","ofInstant",P1]))
 
 	Func ofLocal P1,P2,P3
 		return jFinish(java_do("scall",["java.time.ZonedDateTime","ofLocal",P1,P2,P3]))
-
-	Func ofStrict_1 P1
-		return jFinish(java_do("scall",["java.time.ZonedDateTime","ofStrict",P1]))
 
 	Func ofStrict P1,P2,P3
 		return jFinish(java_do("scall",["java.time.ZonedDateTime","ofStrict",P1,P2,P3]))
 
 	Func parse P1
-		return jFinish(java_do("scall",["java.time.ZonedDateTime","parse",P1]))
-
-	Func parse_1 P1
-		return jFinish(java_do("scall",["java.time.ZonedDateTime","parse",P1]))
-
-	Func parse_2 P1,P2
-		return jFinish(java_do("scall",["java.time.ZonedDateTime","parse",P1,P2]))
+		return jFinish(java_do("scallone",["java.time.ZonedDateTime","parse",P1]))
 
 	Func plus P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_1 P1
-		return jFinish(java_do("call",[nHandle,"plus",P1]))
-
-	Func plus_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"plus",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"plus",P1]))
 
 	Func plusDays P1
 		return jFinish(java_do("call",[nHandle,"plusDays",P1]))
@@ -2953,20 +2434,11 @@ Class ZonedDateTime from Object
 	Func truncatedTo P1
 		return jFinish(java_do("call",[nHandle,"truncatedTo",P1]))
 
-	Func until_1 P1
-		return java_do("call",[nHandle,"until",P1])
-
 	Func until P1,P2
 		return java_do("call",[nHandle,"until",P1,P2])
 
 	Func with P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_1 P1
-		return jFinish(java_do("call",[nHandle,"with",P1]))
-
-	Func with_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"with",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"with",P1]))
 
 	Func withDayOfMonth P1
 		return jFinish(java_do("call",[nHandle,"withDayOfMonth",P1]))

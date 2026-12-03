@@ -267,17 +267,8 @@ Class LoginConfiguration from Object
 	Func getConfiguration
 		return jFinish(java_do("scall",["javax.security.auth.login.Configuration","getConfiguration"]))
 
-	Func getInstance_1 P1
-		return jFinish(java_do("scall",["javax.security.auth.login.Configuration","getInstance",P1]))
-
-	Func getInstance P1,P2
-		return jFinish(java_do("scall",["javax.security.auth.login.Configuration","getInstance",P1,P2]))
-
-	Func getInstance_2 P1,P2
-		return jFinish(java_do("scall",["javax.security.auth.login.Configuration","getInstance",P1,P2]))
-
-	Func getInstance_3 P1,P2,P3
-		return jFinish(java_do("scall",["javax.security.auth.login.Configuration","getInstance",P1,P2,P3]))
+	Func getInstance P1
+		return jFinish(java_do("scallone",["javax.security.auth.login.Configuration","getInstance",P1]))
 
 	Func getParameters
 		return jFinish(java_do("call",[nHandle,"getParameters"]))

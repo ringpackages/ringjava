@@ -224,14 +224,8 @@ Class ExtendedSSLSession from Object
 	Func init
 		return self
 
-	Func exportKeyingMaterialData_1 P1
-		return jFinish(java_do("call",[nHandle,"exportKeyingMaterialData",P1]))
-
 	Func exportKeyingMaterialData P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"exportKeyingMaterialData",P1,P2,P3]))
-
-	Func exportKeyingMaterialKey_1 P1
-		return jFinish(java_do("call",[nHandle,"exportKeyingMaterialKey",P1]))
 
 	Func exportKeyingMaterialKey P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"exportKeyingMaterialKey",P1,P2,P3,P4]))
@@ -305,10 +299,6 @@ Class ExtendedSSLSession from Object
 
 	Func isValid
 		return java_do("call",[nHandle,"isValid"])
-
-	Func putValue_1 P1
-		java_do("call",[nHandle,"putValue",P1])
-		return self
 
 	Func putValue P1,P2
 		java_do("call",[nHandle,"putValue",P1,P2])
@@ -409,9 +399,6 @@ Class HostnameVerifier from JavaObject
 
 	Func init
 		return self
-
-	Func verify_1 P1
-		return java_do("call",[nHandle,"verify",P1])
 
 	Func verify P1,P2
 		return java_do("call",[nHandle,"verify",P1,P2])
@@ -532,13 +519,7 @@ Class KeyManagerFactory from Object
 		return jFinish(java_do("scall",["javax.net.ssl.KeyManagerFactory","getDefaultAlgorithm"]))
 
 	Func getInstance P1
-		return jFinish(java_do("scall",["javax.net.ssl.KeyManagerFactory","getInstance",P1]))
-
-	Func getInstance_1 P1
-		return jFinish(java_do("scall",["javax.net.ssl.KeyManagerFactory","getInstance",P1]))
-
-	Func getInstance_2 P1,P2
-		return jFinish(java_do("scall",["javax.net.ssl.KeyManagerFactory","getInstance",P1,P2]))
+		return jFinish(java_do("scallone",["javax.net.ssl.KeyManagerFactory","getInstance",P1]))
 
 	Func getKeyManagers
 		return jFinish(java_do("call",[nHandle,"getKeyManagers"]))
@@ -547,15 +528,7 @@ Class KeyManagerFactory from Object
 		return jFinish(java_do("call",[nHandle,"getProvider"]))
 
 	Func @init P1
-		java_do("call",[nHandle,"init",P1])
-		return self
-
-	Func @init_1 P1
-		java_do("call",[nHandle,"init",P1])
-		return self
-
-	Func @init_2 P1,P2
-		java_do("call",[nHandle,"init",P1,P2])
+		java_do("callone",[nHandle,"init",P1])
 		return self
 
 # javax.net.ssl.KeyManagerFactorySpi (abstract)
@@ -728,17 +701,8 @@ Class SSLContext from Object
 	Func init
 		return self
 
-	Func createSSLEngine_1 P1
-		return jFinish(java_do("call",[nHandle,"createSSLEngine",P1]))
-
-	Func createSSLEngine
-		return jFinish(java_do("call",[nHandle,"createSSLEngine"]))
-
-	Func createSSLEngine_0
-		return jFinish(java_do("call",[nHandle,"createSSLEngine"]))
-
-	Func createSSLEngine_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"createSSLEngine",P1,P2]))
+	Func createSSLEngine P1
+		return jFinish(java_do("callone",[nHandle,"createSSLEngine",P1]))
 
 	Func getClientSessionContext
 		return jFinish(java_do("call",[nHandle,"getClientSessionContext"]))
@@ -750,13 +714,7 @@ Class SSLContext from Object
 		return jFinish(java_do("call",[nHandle,"getDefaultSSLParameters"]))
 
 	Func getInstance P1
-		return jFinish(java_do("scall",["javax.net.ssl.SSLContext","getInstance",P1]))
-
-	Func getInstance_1 P1
-		return jFinish(java_do("scall",["javax.net.ssl.SSLContext","getInstance",P1]))
-
-	Func getInstance_2 P1,P2
-		return jFinish(java_do("scall",["javax.net.ssl.SSLContext","getInstance",P1,P2]))
+		return jFinish(java_do("scallone",["javax.net.ssl.SSLContext","getInstance",P1]))
 
 	Func getProtocol
 		return jFinish(java_do("call",[nHandle,"getProtocol"]))
@@ -775,10 +733,6 @@ Class SSLContext from Object
 
 	Func getSupportedSSLParameters
 		return jFinish(java_do("call",[nHandle,"getSupportedSSLParameters"]))
-
-	Func @init_1 P1
-		java_do("call",[nHandle,"init",P1])
-		return self
 
 	Func @init P1,P2,P3
 		java_do("call",[nHandle,"init",P1,P2,P3])
@@ -934,29 +888,11 @@ Class SSLEngine from Object
 		java_do("call",[nHandle,"setWantClientAuth",P1])
 		return self
 
-	Func unwrap_1 P1
-		return jFinish(java_do("call",[nHandle,"unwrap",P1]))
+	Func unwrap P1
+		return jFinish(java_do("callone",[nHandle,"unwrap",P1]))
 
-	Func unwrap P1,P2
-		return jFinish(java_do("call",[nHandle,"unwrap",P1,P2]))
-
-	Func unwrap_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"unwrap",P1,P2]))
-
-	Func unwrap_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"unwrap",P1,P2,P3,P4]))
-
-	Func wrap_1 P1
-		return jFinish(java_do("call",[nHandle,"wrap",P1]))
-
-	Func wrap P1,P2
-		return jFinish(java_do("call",[nHandle,"wrap",P1,P2]))
-
-	Func wrap_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"wrap",P1,P2]))
-
-	Func wrap_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"wrap",P1,P2,P3,P4]))
+	Func wrap P1
+		return jFinish(java_do("callone",[nHandle,"wrap",P1]))
 
 # javax.net.ssl.SSLEngineResult (class)
 Class SSLEngineResult from Object
@@ -1021,10 +957,7 @@ Class SSLEngineResultStatus from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["javax.net.ssl.SSLEngineResult$Status","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["javax.net.ssl.SSLEngineResult$Status","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["javax.net.ssl.SSLEngineResult$Status","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["javax.net.ssl.SSLEngineResult$Status","values"]))
@@ -1069,10 +1002,7 @@ Class SSLEngineResultHandshakeStatus from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["javax.net.ssl.SSLEngineResult$HandshakeStatus","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["javax.net.ssl.SSLEngineResult$HandshakeStatus","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["javax.net.ssl.SSLEngineResult$HandshakeStatus","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["javax.net.ssl.SSLEngineResult$HandshakeStatus","values"]))
@@ -1529,10 +1459,6 @@ Class SSLSession from JavaObject
 	Func isValid
 		return java_do("call",[nHandle,"isValid"])
 
-	Func putValue_1 P1
-		java_do("call",[nHandle,"putValue",P1])
-		return self
-
 	Func putValue P1,P2
 		java_do("call",[nHandle,"putValue",P1,P2])
 		return self
@@ -1767,9 +1693,6 @@ Class SSLSocketFactory from SocketFactory
 	Func init
 		return self
 
-	Func createSocket_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"createSocket",P1,P2,P3]))
-
 	Func getDefaultCipherSuites
 		return jFinish(java_do("call",[nHandle,"getDefaultCipherSuites"]))
 
@@ -1850,13 +1773,7 @@ Class TrustManagerFactory from Object
 		return jFinish(java_do("scall",["javax.net.ssl.TrustManagerFactory","getDefaultAlgorithm"]))
 
 	Func getInstance P1
-		return jFinish(java_do("scall",["javax.net.ssl.TrustManagerFactory","getInstance",P1]))
-
-	Func getInstance_1 P1
-		return jFinish(java_do("scall",["javax.net.ssl.TrustManagerFactory","getInstance",P1]))
-
-	Func getInstance_2 P1,P2
-		return jFinish(java_do("scall",["javax.net.ssl.TrustManagerFactory","getInstance",P1,P2]))
+		return jFinish(java_do("scallone",["javax.net.ssl.TrustManagerFactory","getInstance",P1]))
 
 	Func getProvider
 		return jFinish(java_do("call",[nHandle,"getProvider"]))
@@ -1910,26 +1827,14 @@ Class X509ExtendedKeyManager from Object
 	Func init
 		return self
 
-	Func chooseClientAlias_1 P1
-		return jFinish(java_do("call",[nHandle,"chooseClientAlias",P1]))
-
 	Func chooseClientAlias P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"chooseClientAlias",P1,P2,P3]))
-
-	Func chooseEngineClientAlias_1 P1
-		return jFinish(java_do("call",[nHandle,"chooseEngineClientAlias",P1]))
 
 	Func chooseEngineClientAlias P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"chooseEngineClientAlias",P1,P2,P3]))
 
-	Func chooseEngineServerAlias_1 P1
-		return jFinish(java_do("call",[nHandle,"chooseEngineServerAlias",P1]))
-
 	Func chooseEngineServerAlias P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"chooseEngineServerAlias",P1,P2,P3]))
-
-	Func chooseServerAlias_1 P1
-		return jFinish(java_do("call",[nHandle,"chooseServerAlias",P1]))
 
 	Func chooseServerAlias P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"chooseServerAlias",P1,P2,P3]))
@@ -1937,17 +1842,11 @@ Class X509ExtendedKeyManager from Object
 	Func getCertificateChain P1
 		return jFinish(java_do("call",[nHandle,"getCertificateChain",P1]))
 
-	Func getClientAliases_1 P1
-		return jFinish(java_do("call",[nHandle,"getClientAliases",P1]))
-
 	Func getClientAliases P1,P2
 		return jFinish(java_do("call",[nHandle,"getClientAliases",P1,P2]))
 
 	Func getPrivateKey P1
 		return jFinish(java_do("call",[nHandle,"getPrivateKey",P1]))
-
-	Func getServerAliases_1 P1
-		return jFinish(java_do("call",[nHandle,"getServerAliases",P1]))
 
 	Func getServerAliases P1,P2
 		return jFinish(java_do("call",[nHandle,"getServerAliases",P1,P2]))
@@ -1973,36 +1872,12 @@ Class X509ExtendedTrustManager from Object
 	Func init
 		return self
 
-	Func checkClientTrusted_1 P1
-		java_do("call",[nHandle,"checkClientTrusted",P1])
+	Func checkClientTrusted P1
+		java_do("callone",[nHandle,"checkClientTrusted",P1])
 		return self
 
-	Func checkClientTrusted P1,P2
-		java_do("call",[nHandle,"checkClientTrusted",P1,P2])
-		return self
-
-	Func checkClientTrusted_2 P1,P2
-		java_do("call",[nHandle,"checkClientTrusted",P1,P2])
-		return self
-
-	Func checkClientTrusted_3 P1,P2,P3
-		java_do("call",[nHandle,"checkClientTrusted",P1,P2,P3])
-		return self
-
-	Func checkServerTrusted_1 P1
-		java_do("call",[nHandle,"checkServerTrusted",P1])
-		return self
-
-	Func checkServerTrusted P1,P2
-		java_do("call",[nHandle,"checkServerTrusted",P1,P2])
-		return self
-
-	Func checkServerTrusted_2 P1,P2
-		java_do("call",[nHandle,"checkServerTrusted",P1,P2])
-		return self
-
-	Func checkServerTrusted_3 P1,P2,P3
-		java_do("call",[nHandle,"checkServerTrusted",P1,P2,P3])
+	Func checkServerTrusted P1
+		java_do("callone",[nHandle,"checkServerTrusted",P1])
 		return self
 
 	Func getAcceptedIssuers
@@ -2029,14 +1904,8 @@ Class X509KeyManager from JavaObject
 	Func init
 		return self
 
-	Func chooseClientAlias_1 P1
-		return jFinish(java_do("call",[nHandle,"chooseClientAlias",P1]))
-
 	Func chooseClientAlias P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"chooseClientAlias",P1,P2,P3]))
-
-	Func chooseServerAlias_1 P1
-		return jFinish(java_do("call",[nHandle,"chooseServerAlias",P1]))
 
 	Func chooseServerAlias P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"chooseServerAlias",P1,P2,P3]))
@@ -2044,17 +1913,11 @@ Class X509KeyManager from JavaObject
 	Func getCertificateChain P1
 		return jFinish(java_do("call",[nHandle,"getCertificateChain",P1]))
 
-	Func getClientAliases_1 P1
-		return jFinish(java_do("call",[nHandle,"getClientAliases",P1]))
-
 	Func getClientAliases P1,P2
 		return jFinish(java_do("call",[nHandle,"getClientAliases",P1,P2]))
 
 	Func getPrivateKey P1
 		return jFinish(java_do("call",[nHandle,"getPrivateKey",P1]))
-
-	Func getServerAliases_1 P1
-		return jFinish(java_do("call",[nHandle,"getServerAliases",P1]))
 
 	Func getServerAliases P1,P2
 		return jFinish(java_do("call",[nHandle,"getServerAliases",P1,P2]))
@@ -2080,16 +1943,8 @@ Class X509TrustManager from JavaObject
 	Func init
 		return self
 
-	Func checkClientTrusted_1 P1
-		java_do("call",[nHandle,"checkClientTrusted",P1])
-		return self
-
 	Func checkClientTrusted P1,P2
 		java_do("call",[nHandle,"checkClientTrusted",P1,P2])
-		return self
-
-	Func checkServerTrusted_1 P1
-		java_do("call",[nHandle,"checkServerTrusted",P1])
 		return self
 
 	Func checkServerTrusted P1,P2

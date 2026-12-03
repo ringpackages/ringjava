@@ -148,23 +148,11 @@ Class HttpClient from Object
 	Func proxy
 		return jFinish(java_do("call",[nHandle,"proxy"]))
 
-	Func send_1 P1
-		return jFinish(java_do("call",[nHandle,"send",P1]))
-
 	Func send P1,P2
 		return jFinish(java_do("call",[nHandle,"send",P1,P2]))
 
-	Func sendAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"sendAsync",P1]))
-
-	Func sendAsync P1,P2
-		return jFinish(java_do("call",[nHandle,"sendAsync",P1,P2]))
-
-	Func sendAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"sendAsync",P1,P2]))
-
-	Func sendAsync_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"sendAsync",P1,P2,P3]))
+	Func sendAsync P1
+		return jFinish(java_do("callone",[nHandle,"sendAsync",P1]))
 
 	Func shutdown
 		java_do("call",[nHandle,"shutdown"])
@@ -269,10 +257,7 @@ Class HttpClientRedirect from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.net.http.HttpClient$Redirect","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.net.http.HttpClient$Redirect","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.net.http.HttpClient$Redirect","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.net.http.HttpClient$Redirect","values"]))
@@ -310,10 +295,7 @@ Class HttpClientVersion from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.net.http.HttpClient$Version","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.net.http.HttpClient$Version","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.net.http.HttpClient$Version","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.net.http.HttpClient$Version","values"]))
@@ -401,9 +383,6 @@ Class HttpHeaders from Object
 	Func map
 		return jFinish(java_do("call",[nHandle,"map"]))
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.net.http.HttpHeaders","of",P1]))
-
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.net.http.HttpHeaders","of",P1,P2]))
 
@@ -440,17 +419,8 @@ Class HttpRequest from Object
 	Func method
 		return jFinish(java_do("call",[nHandle,"method"]))
 
-	Func newBuilder
-		return jFinish(java_do("scall",["java.net.http.HttpRequest","newBuilder"]))
-
-	Func newBuilder_0
-		return jFinish(java_do("scall",["java.net.http.HttpRequest","newBuilder"]))
-
-	Func newBuilder_1 P1
-		return jFinish(java_do("scall",["java.net.http.HttpRequest","newBuilder",P1]))
-
-	Func newBuilder_2 P1,P2
-		return jFinish(java_do("scall",["java.net.http.HttpRequest","newBuilder",P1,P2]))
+	Func newBuilder P1
+		return jFinish(java_do("scallone",["java.net.http.HttpRequest","newBuilder",P1]))
 
 	Func timeout
 		return jFinish(java_do("call",[nHandle,"timeout"]))
@@ -500,17 +470,11 @@ Class HttpRequestBuilder from JavaObject
 	Func HEAD
 		return jFinish(java_do("call",[nHandle,"HEAD"]))
 
-	Func header_1 P1
-		return jFinish(java_do("call",[nHandle,"header",P1]))
-
 	Func header P1,P2
 		return jFinish(java_do("call",[nHandle,"header",P1,P2]))
 
 	Func headers P1
 		return jFinish(java_do("call",[nHandle,"headers",P1]))
-
-	Func method_1 P1
-		return jFinish(java_do("call",[nHandle,"method",P1]))
 
 	Func method P1,P2
 		return jFinish(java_do("call",[nHandle,"method",P1,P2]))
@@ -520,9 +484,6 @@ Class HttpRequestBuilder from JavaObject
 
 	Func @PUT P1
 		return jFinish(java_do("call",[nHandle,"PUT",P1]))
-
-	Func setHeader_1 P1
-		return jFinish(java_do("call",[nHandle,"setHeader",P1]))
 
 	Func setHeader P1,P2
 		return jFinish(java_do("call",[nHandle,"setHeader",P1,P2]))
@@ -561,25 +522,13 @@ Class HttpRequestBodyPublishers from Object
 		return jFinish(java_do("scall",["java.net.http.HttpRequest$BodyPublishers","concat",P1]))
 
 	Func fromPublisher P1
-		return jFinish(java_do("scall",["java.net.http.HttpRequest$BodyPublishers","fromPublisher",P1]))
-
-	Func fromPublisher_1 P1
-		return jFinish(java_do("scall",["java.net.http.HttpRequest$BodyPublishers","fromPublisher",P1]))
-
-	Func fromPublisher_2 P1,P2
-		return jFinish(java_do("scall",["java.net.http.HttpRequest$BodyPublishers","fromPublisher",P1,P2]))
+		return jFinish(java_do("scallone",["java.net.http.HttpRequest$BodyPublishers","fromPublisher",P1]))
 
 	Func noBody
 		return jFinish(java_do("scall",["java.net.http.HttpRequest$BodyPublishers","noBody"]))
 
 	Func ofByteArray P1
-		return jFinish(java_do("scall",["java.net.http.HttpRequest$BodyPublishers","ofByteArray",P1]))
-
-	Func ofByteArray_1 P1
-		return jFinish(java_do("scall",["java.net.http.HttpRequest$BodyPublishers","ofByteArray",P1]))
-
-	Func ofByteArray_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.net.http.HttpRequest$BodyPublishers","ofByteArray",P1,P2,P3]))
+		return jFinish(java_do("scallone",["java.net.http.HttpRequest$BodyPublishers","ofByteArray",P1]))
 
 	Func ofByteArrays P1
 		return jFinish(java_do("scall",["java.net.http.HttpRequest$BodyPublishers","ofByteArrays",P1]))
@@ -591,13 +540,7 @@ Class HttpRequestBodyPublishers from Object
 		return jFinish(java_do("scall",["java.net.http.HttpRequest$BodyPublishers","ofInputStream",P1]))
 
 	Func ofString P1
-		return jFinish(java_do("scall",["java.net.http.HttpRequest$BodyPublishers","ofString",P1]))
-
-	Func ofString_1 P1
-		return jFinish(java_do("scall",["java.net.http.HttpRequest$BodyPublishers","ofString",P1]))
-
-	Func ofString_2 P1,P2
-		return jFinish(java_do("scall",["java.net.http.HttpRequest$BodyPublishers","ofString",P1,P2]))
+		return jFinish(java_do("scallone",["java.net.http.HttpRequest$BodyPublishers","ofString",P1]))
 
 # java.net.http.HttpRequest$BodyPublisher (interface)
 Class HttpRequestBodyPublisher from JavaObject
@@ -696,9 +639,6 @@ Class HttpResponseBodySubscribers from Object
 	Func init
 		return self
 
-	Func buffering_1 P1
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodySubscribers","buffering",P1]))
-
 	Func buffering P1,P2
 		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodySubscribers","buffering",P1,P2]))
 
@@ -706,31 +646,13 @@ Class HttpResponseBodySubscribers from Object
 		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodySubscribers","discarding"]))
 
 	Func fromLineSubscriber P1
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodySubscribers","fromLineSubscriber",P1]))
-
-	Func fromLineSubscriber_1 P1
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodySubscribers","fromLineSubscriber",P1]))
-
-	Func fromLineSubscriber_4 P1,P2,P3,P4
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodySubscribers","fromLineSubscriber",P1,P2,P3,P4]))
+		return jFinish(java_do("scallone",["java.net.http.HttpResponse$BodySubscribers","fromLineSubscriber",P1]))
 
 	Func fromSubscriber P1
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodySubscribers","fromSubscriber",P1]))
-
-	Func fromSubscriber_1 P1
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodySubscribers","fromSubscriber",P1]))
-
-	Func fromSubscriber_2 P1,P2
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodySubscribers","fromSubscriber",P1,P2]))
-
-	Func limiting_1 P1
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodySubscribers","limiting",P1]))
+		return jFinish(java_do("scallone",["java.net.http.HttpResponse$BodySubscribers","fromSubscriber",P1]))
 
 	Func limiting P1,P2
 		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodySubscribers","limiting",P1,P2]))
-
-	Func mapping_1 P1
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodySubscribers","mapping",P1]))
 
 	Func mapping P1,P2
 		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodySubscribers","mapping",P1,P2]))
@@ -742,13 +664,7 @@ Class HttpResponseBodySubscribers from Object
 		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodySubscribers","ofByteArrayConsumer",P1]))
 
 	Func ofFile P1
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodySubscribers","ofFile",P1]))
-
-	Func ofFile_1 P1
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodySubscribers","ofFile",P1]))
-
-	Func ofFile_2 P1,P2
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodySubscribers","ofFile",P1,P2]))
+		return jFinish(java_do("scallone",["java.net.http.HttpResponse$BodySubscribers","ofFile",P1]))
 
 	Func ofInputStream
 		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodySubscribers","ofInputStream"]))
@@ -826,16 +742,9 @@ Class HttpResponsePushPromiseHandler from JavaObject
 	Func init
 		return self
 
-	Func applyPushPromise_1 P1
-		java_do("call",[nHandle,"applyPushPromise",P1])
-		return self
-
 	Func applyPushPromise P1,P2,P3
 		java_do("call",[nHandle,"applyPushPromise",P1,P2,P3])
 		return self
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$PushPromiseHandler","of",P1]))
 
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.net.http.HttpResponse$PushPromiseHandler","of",P1,P2]))
@@ -861,9 +770,6 @@ Class HttpResponseBodyHandlers from Object
 	Func init
 		return self
 
-	Func buffering_1 P1
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodyHandlers","buffering",P1]))
-
 	Func buffering P1,P2
 		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodyHandlers","buffering",P1,P2]))
 
@@ -871,25 +777,10 @@ Class HttpResponseBodyHandlers from Object
 		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodyHandlers","discarding"]))
 
 	Func fromLineSubscriber P1
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodyHandlers","fromLineSubscriber",P1]))
-
-	Func fromLineSubscriber_1 P1
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodyHandlers","fromLineSubscriber",P1]))
-
-	Func fromLineSubscriber_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodyHandlers","fromLineSubscriber",P1,P2,P3]))
+		return jFinish(java_do("scallone",["java.net.http.HttpResponse$BodyHandlers","fromLineSubscriber",P1]))
 
 	Func fromSubscriber P1
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodyHandlers","fromSubscriber",P1]))
-
-	Func fromSubscriber_1 P1
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodyHandlers","fromSubscriber",P1]))
-
-	Func fromSubscriber_2 P1,P2
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodyHandlers","fromSubscriber",P1,P2]))
-
-	Func limiting_1 P1
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodyHandlers","limiting",P1]))
+		return jFinish(java_do("scallone",["java.net.http.HttpResponse$BodyHandlers","fromSubscriber",P1]))
 
 	Func limiting P1,P2
 		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodyHandlers","limiting",P1,P2]))
@@ -901,16 +792,7 @@ Class HttpResponseBodyHandlers from Object
 		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodyHandlers","ofByteArrayConsumer",P1]))
 
 	Func ofFile P1
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodyHandlers","ofFile",P1]))
-
-	Func ofFile_1 P1
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodyHandlers","ofFile",P1]))
-
-	Func ofFile_2 P1,P2
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodyHandlers","ofFile",P1,P2]))
-
-	Func ofFileDownload_1 P1
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodyHandlers","ofFileDownload",P1]))
+		return jFinish(java_do("scallone",["java.net.http.HttpResponse$BodyHandlers","ofFile",P1]))
 
 	Func ofFileDownload P1,P2
 		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodyHandlers","ofFileDownload",P1,P2]))
@@ -924,14 +806,8 @@ Class HttpResponseBodyHandlers from Object
 	Func ofPublisher
 		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodyHandlers","ofPublisher"]))
 
-	Func ofString
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodyHandlers","ofString"]))
-
-	Func ofString_0
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodyHandlers","ofString"]))
-
-	Func ofString_1 P1
-		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodyHandlers","ofString",P1]))
+	Func ofString P1
+		return jFinish(java_do("scallone",["java.net.http.HttpResponse$BodyHandlers","ofString",P1]))
 
 	Func replacing P1
 		return jFinish(java_do("scall",["java.net.http.HttpResponse$BodyHandlers","replacing",P1]))
@@ -1029,14 +905,8 @@ Class WebSocket from JavaObject
 		java_do("call",[nHandle,"request",P1])
 		return self
 
-	Func sendBinary_1 P1
-		return jFinish(java_do("call",[nHandle,"sendBinary",P1]))
-
 	Func sendBinary P1,P2
 		return jFinish(java_do("call",[nHandle,"sendBinary",P1,P2]))
-
-	Func sendClose_1 P1
-		return jFinish(java_do("call",[nHandle,"sendClose",P1]))
 
 	Func sendClose P1,P2
 		return jFinish(java_do("call",[nHandle,"sendClose",P1,P2]))
@@ -1046,9 +916,6 @@ Class WebSocket from JavaObject
 
 	Func sendPong P1
 		return jFinish(java_do("call",[nHandle,"sendPong",P1]))
-
-	Func sendText_1 P1
-		return jFinish(java_do("call",[nHandle,"sendText",P1]))
 
 	Func sendText P1,P2
 		return jFinish(java_do("call",[nHandle,"sendText",P1,P2]))
@@ -1077,21 +944,11 @@ Class WebSocketListener from JavaObject
 	Func init
 		return self
 
-	Func onBinary_1 P1
-		return jFinish(java_do("call",[nHandle,"onBinary",P1]))
-
 	Func onBinary P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"onBinary",P1,P2,P3]))
 
-	Func onClose_1 P1
-		return jFinish(java_do("call",[nHandle,"onClose",P1]))
-
 	Func onClose P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"onClose",P1,P2,P3]))
-
-	Func onError_1 P1
-		java_do("call",[nHandle,"onError",P1])
-		return self
 
 	Func onError P1,P2
 		java_do("call",[nHandle,"onError",P1,P2])
@@ -1101,20 +958,11 @@ Class WebSocketListener from JavaObject
 		java_do("call",[nHandle,"onOpen",P1])
 		return self
 
-	Func onPing_1 P1
-		return jFinish(java_do("call",[nHandle,"onPing",P1]))
-
 	Func onPing P1,P2
 		return jFinish(java_do("call",[nHandle,"onPing",P1,P2]))
 
-	Func onPong_1 P1
-		return jFinish(java_do("call",[nHandle,"onPong",P1]))
-
 	Func onPong P1,P2
 		return jFinish(java_do("call",[nHandle,"onPong",P1,P2]))
-
-	Func onText_1 P1
-		return jFinish(java_do("call",[nHandle,"onText",P1]))
 
 	Func onText P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"onText",P1,P2,P3]))
@@ -1140,23 +988,14 @@ Class WebSocketBuilder from JavaObject
 	Func init
 		return self
 
-	Func buildAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"buildAsync",P1]))
-
 	Func buildAsync P1,P2
 		return jFinish(java_do("call",[nHandle,"buildAsync",P1,P2]))
 
 	Func connectTimeout P1
 		return jFinish(java_do("call",[nHandle,"connectTimeout",P1]))
 
-	Func header_1 P1
-		return jFinish(java_do("call",[nHandle,"header",P1]))
-
 	Func header P1,P2
 		return jFinish(java_do("call",[nHandle,"header",P1,P2]))
-
-	Func subprotocols_1 P1
-		return jFinish(java_do("call",[nHandle,"subprotocols",P1]))
 
 	Func subprotocols P1,P2
 		return jFinish(java_do("call",[nHandle,"subprotocols",P1,P2]))

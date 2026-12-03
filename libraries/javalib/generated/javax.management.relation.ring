@@ -331,10 +331,6 @@ Class Relation from JavaObject
 	Func getRoles P1
 		return jFinish(java_do("call",[nHandle,"getRoles",P1]))
 
-	Func handleMBeanUnregistration_1 P1
-		java_do("call",[nHandle,"handleMBeanUnregistration",P1])
-		return self
-
 	Func handleMBeanUnregistration P1,P2
 		java_do("call",[nHandle,"handleMBeanUnregistration",P1,P2])
 		return self
@@ -468,42 +464,22 @@ Class RelationService from NotificationBroadcasterSupport
 		java_do("call",[nHandle,"addRelationType",P1])
 		return self
 
-	Func checkRoleReading_1 P1
-		return jFinish(java_do("call",[nHandle,"checkRoleReading",P1]))
-
 	Func checkRoleReading P1,P2
 		return jFinish(java_do("call",[nHandle,"checkRoleReading",P1,P2]))
-
-	Func checkRoleWriting_1 P1
-		return jFinish(java_do("call",[nHandle,"checkRoleWriting",P1]))
 
 	Func checkRoleWriting P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"checkRoleWriting",P1,P2,P3]))
 
-	Func createRelation_1 P1
-		java_do("call",[nHandle,"createRelation",P1])
-		return self
-
 	Func createRelation P1,P2,P3
 		java_do("call",[nHandle,"createRelation",P1,P2,P3])
-		return self
-
-	Func createRelationType_1 P1
-		java_do("call",[nHandle,"createRelationType",P1])
 		return self
 
 	Func createRelationType P1,P2
 		java_do("call",[nHandle,"createRelationType",P1,P2])
 		return self
 
-	Func findAssociatedMBeans_1 P1
-		return jFinish(java_do("call",[nHandle,"findAssociatedMBeans",P1]))
-
 	Func findAssociatedMBeans P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"findAssociatedMBeans",P1,P2,P3]))
-
-	Func findReferencingRelations_1 P1
-		return jFinish(java_do("call",[nHandle,"findReferencingRelations",P1]))
 
 	Func findReferencingRelations P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"findReferencingRelations",P1,P2,P3]))
@@ -529,20 +505,11 @@ Class RelationService from NotificationBroadcasterSupport
 	Func getRelationTypeName P1
 		return jFinish(java_do("call",[nHandle,"getRelationTypeName",P1]))
 
-	Func getRole_1 P1
-		return jFinish(java_do("call",[nHandle,"getRole",P1]))
-
 	Func getRole P1,P2
 		return jFinish(java_do("call",[nHandle,"getRole",P1,P2]))
 
-	Func getRoleCardinality_1 P1
-		return jFinish(java_do("call",[nHandle,"getRoleCardinality",P1]))
-
 	Func getRoleCardinality P1,P2
 		return jFinish(java_do("call",[nHandle,"getRoleCardinality",P1,P2]))
-
-	Func getRoleInfo_1 P1
-		return jFinish(java_do("call",[nHandle,"getRoleInfo",P1]))
 
 	Func getRoleInfo P1,P2
 		return jFinish(java_do("call",[nHandle,"getRoleInfo",P1,P2]))
@@ -550,15 +517,8 @@ Class RelationService from NotificationBroadcasterSupport
 	Func getRoleInfos P1
 		return jFinish(java_do("call",[nHandle,"getRoleInfos",P1]))
 
-	Func getRoles_1 P1
-		return jFinish(java_do("call",[nHandle,"getRoles",P1]))
-
 	Func getRoles P1,P2
 		return jFinish(java_do("call",[nHandle,"getRoles",P1,P2]))
-
-	Func handleNotification_1 P1
-		java_do("call",[nHandle,"handleNotification",P1])
-		return self
 
 	Func handleNotification P1,P2
 		java_do("call",[nHandle,"handleNotification",P1,P2])
@@ -589,9 +549,6 @@ Class RelationService from NotificationBroadcasterSupport
 		java_do("call",[nHandle,"preDeregister"])
 		return self
 
-	Func preRegister_1 P1
-		return jFinish(java_do("call",[nHandle,"preRegister",P1]))
-
 	Func preRegister P1,P2
 		return jFinish(java_do("call",[nHandle,"preRegister",P1,P2]))
 
@@ -611,16 +568,8 @@ Class RelationService from NotificationBroadcasterSupport
 		java_do("call",[nHandle,"sendRelationCreationNotification",P1])
 		return self
 
-	Func sendRelationRemovalNotification_1 P1
-		java_do("call",[nHandle,"sendRelationRemovalNotification",P1])
-		return self
-
 	Func sendRelationRemovalNotification P1,P2
 		java_do("call",[nHandle,"sendRelationRemovalNotification",P1,P2])
-		return self
-
-	Func sendRoleUpdateNotification_1 P1
-		java_do("call",[nHandle,"sendRoleUpdateNotification",P1])
 		return self
 
 	Func sendRoleUpdateNotification P1,P2,P3
@@ -631,23 +580,12 @@ Class RelationService from NotificationBroadcasterSupport
 		java_do("call",[nHandle,"setPurgeFlag",P1])
 		return self
 
-	Func setRole_1 P1
-		java_do("call",[nHandle,"setRole",P1])
-		return self
-
 	Func setRole P1,P2
 		java_do("call",[nHandle,"setRole",P1,P2])
 		return self
 
-	Func setRoles_1 P1
-		return jFinish(java_do("call",[nHandle,"setRoles",P1]))
-
 	Func setRoles P1,P2
 		return jFinish(java_do("call",[nHandle,"setRoles",P1,P2]))
-
-	Func updateRoleMap_1 P1
-		java_do("call",[nHandle,"updateRoleMap",P1])
-		return self
 
 	Func updateRoleMap P1,P2,P3
 		java_do("call",[nHandle,"updateRoleMap",P1,P2,P3])
@@ -682,42 +620,22 @@ Class RelationServiceMBean from JavaObject
 		java_do("call",[nHandle,"addRelationType",P1])
 		return self
 
-	Func checkRoleReading_1 P1
-		return jFinish(java_do("call",[nHandle,"checkRoleReading",P1]))
-
 	Func checkRoleReading P1,P2
 		return jFinish(java_do("call",[nHandle,"checkRoleReading",P1,P2]))
-
-	Func checkRoleWriting_1 P1
-		return jFinish(java_do("call",[nHandle,"checkRoleWriting",P1]))
 
 	Func checkRoleWriting P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"checkRoleWriting",P1,P2,P3]))
 
-	Func createRelation_1 P1
-		java_do("call",[nHandle,"createRelation",P1])
-		return self
-
 	Func createRelation P1,P2,P3
 		java_do("call",[nHandle,"createRelation",P1,P2,P3])
-		return self
-
-	Func createRelationType_1 P1
-		java_do("call",[nHandle,"createRelationType",P1])
 		return self
 
 	Func createRelationType P1,P2
 		java_do("call",[nHandle,"createRelationType",P1,P2])
 		return self
 
-	Func findAssociatedMBeans_1 P1
-		return jFinish(java_do("call",[nHandle,"findAssociatedMBeans",P1]))
-
 	Func findAssociatedMBeans P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"findAssociatedMBeans",P1,P2,P3]))
-
-	Func findReferencingRelations_1 P1
-		return jFinish(java_do("call",[nHandle,"findReferencingRelations",P1]))
 
 	Func findReferencingRelations P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"findReferencingRelations",P1,P2,P3]))
@@ -743,29 +661,17 @@ Class RelationServiceMBean from JavaObject
 	Func getRelationTypeName P1
 		return jFinish(java_do("call",[nHandle,"getRelationTypeName",P1]))
 
-	Func getRole_1 P1
-		return jFinish(java_do("call",[nHandle,"getRole",P1]))
-
 	Func getRole P1,P2
 		return jFinish(java_do("call",[nHandle,"getRole",P1,P2]))
 
-	Func getRoleCardinality_1 P1
-		return jFinish(java_do("call",[nHandle,"getRoleCardinality",P1]))
-
 	Func getRoleCardinality P1,P2
 		return jFinish(java_do("call",[nHandle,"getRoleCardinality",P1,P2]))
-
-	Func getRoleInfo_1 P1
-		return jFinish(java_do("call",[nHandle,"getRoleInfo",P1]))
 
 	Func getRoleInfo P1,P2
 		return jFinish(java_do("call",[nHandle,"getRoleInfo",P1,P2]))
 
 	Func getRoleInfos P1
 		return jFinish(java_do("call",[nHandle,"getRoleInfos",P1]))
-
-	Func getRoles_1 P1
-		return jFinish(java_do("call",[nHandle,"getRoles",P1]))
 
 	Func getRoles P1,P2
 		return jFinish(java_do("call",[nHandle,"getRoles",P1,P2]))
@@ -799,16 +705,8 @@ Class RelationServiceMBean from JavaObject
 		java_do("call",[nHandle,"sendRelationCreationNotification",P1])
 		return self
 
-	Func sendRelationRemovalNotification_1 P1
-		java_do("call",[nHandle,"sendRelationRemovalNotification",P1])
-		return self
-
 	Func sendRelationRemovalNotification P1,P2
 		java_do("call",[nHandle,"sendRelationRemovalNotification",P1,P2])
-		return self
-
-	Func sendRoleUpdateNotification_1 P1
-		java_do("call",[nHandle,"sendRoleUpdateNotification",P1])
 		return self
 
 	Func sendRoleUpdateNotification P1,P2,P3
@@ -819,23 +717,12 @@ Class RelationServiceMBean from JavaObject
 		java_do("call",[nHandle,"setPurgeFlag",P1])
 		return self
 
-	Func setRole_1 P1
-		java_do("call",[nHandle,"setRole",P1])
-		return self
-
 	Func setRole P1,P2
 		java_do("call",[nHandle,"setRole",P1,P2])
 		return self
 
-	Func setRoles_1 P1
-		return jFinish(java_do("call",[nHandle,"setRoles",P1]))
-
 	Func setRoles P1,P2
 		return jFinish(java_do("call",[nHandle,"setRoles",P1,P2]))
-
-	Func updateRoleMap_1 P1
-		java_do("call",[nHandle,"updateRoleMap",P1])
-		return self
 
 	Func updateRoleMap P1,P2,P3
 		java_do("call",[nHandle,"updateRoleMap",P1,P2,P3])
@@ -909,10 +796,6 @@ Class RelationSupport from Object
 	Func getRoles P1
 		return jFinish(java_do("call",[nHandle,"getRoles",P1]))
 
-	Func handleMBeanUnregistration_1 P1
-		java_do("call",[nHandle,"handleMBeanUnregistration",P1])
-		return self
-
 	Func handleMBeanUnregistration P1,P2
 		java_do("call",[nHandle,"handleMBeanUnregistration",P1,P2])
 		return self
@@ -931,9 +814,6 @@ Class RelationSupport from Object
 	Func preDeregister
 		java_do("call",[nHandle,"preDeregister"])
 		return self
-
-	Func preRegister_1 P1
-		return jFinish(java_do("call",[nHandle,"preRegister",P1]))
 
 	Func preRegister P1,P2
 		return jFinish(java_do("call",[nHandle,"preRegister",P1,P2]))
@@ -996,10 +876,6 @@ Class RelationSupportMBean from JavaObject
 
 	Func getRoles P1
 		return jFinish(java_do("call",[nHandle,"getRoles",P1]))
-
-	Func handleMBeanUnregistration_1 P1
-		java_do("call",[nHandle,"handleMBeanUnregistration",P1])
-		return self
 
 	Func handleMBeanUnregistration P1,P2
 		java_do("call",[nHandle,"handleMBeanUnregistration",P1,P2])

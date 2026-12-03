@@ -1614,13 +1614,7 @@ Class MediaPrintableArea from Object
 	Func getY P1
 		return java_do("call",[nHandle,"getY",P1])
 
-	Func toString_1 P1
-		return jFinish(java_do("call",[nHandle,"toString",P1]))
-
-	Func toString_0
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
-	Func toString_2 P1,P2
+	Func @toString P1,P2
 		return jFinish(java_do("call",[nHandle,"toString",P1,P2]))
 
 	Func GetINCH
@@ -1650,9 +1644,6 @@ Class MediaSize from Size2DSyntax
 	Func init P1,P2,P3
 		jvReplace(java_do("new",["javax.print.attribute.standard.MediaSize",P1,P2,P3])[2])
 		return self
-
-	Func findMedia_1 P1
-		return jFinish(java_do("scall",["javax.print.attribute.standard.MediaSize","findMedia",P1]))
 
 	Func findMedia P1,P2,P3
 		return jFinish(java_do("scall",["javax.print.attribute.standard.MediaSize","findMedia",P1,P2,P3]))

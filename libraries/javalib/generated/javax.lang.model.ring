@@ -94,22 +94,10 @@ Class SourceVersion from Enum
 		return java_do("scall",["javax.lang.model.SourceVersion","isIdentifier",P1])
 
 	Func isKeyword P1
-		return java_do("scall",["javax.lang.model.SourceVersion","isKeyword",P1])
-
-	Func isKeyword_1 P1
-		return java_do("scall",["javax.lang.model.SourceVersion","isKeyword",P1])
-
-	Func isKeyword_2 P1,P2
-		return java_do("scall",["javax.lang.model.SourceVersion","isKeyword",P1,P2])
+		return java_do("scallone",["javax.lang.model.SourceVersion","isKeyword",P1])
 
 	Func isName P1
-		return java_do("scall",["javax.lang.model.SourceVersion","isName",P1])
-
-	Func isName_1 P1
-		return java_do("scall",["javax.lang.model.SourceVersion","isName",P1])
-
-	Func isName_2 P1,P2
-		return java_do("scall",["javax.lang.model.SourceVersion","isName",P1,P2])
+		return java_do("scallone",["javax.lang.model.SourceVersion","isName",P1])
 
 	Func latest
 		return jFinish(java_do("scall",["javax.lang.model.SourceVersion","latest"]))
@@ -121,10 +109,7 @@ Class SourceVersion from Enum
 		return jFinish(java_do("call",[nHandle,"runtimeVersion"]))
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["javax.lang.model.SourceVersion","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["javax.lang.model.SourceVersion","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["javax.lang.model.SourceVersion","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["javax.lang.model.SourceVersion","values"]))

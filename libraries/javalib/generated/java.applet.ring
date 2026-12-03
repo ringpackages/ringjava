@@ -49,13 +49,7 @@ Class Applet from Panel
 		return jFinish(java_do("call",[nHandle,"getAppletInfo"]))
 
 	Func getAudioClip P1
-		return jFinish(java_do("call",[nHandle,"getAudioClip",P1]))
-
-	Func getAudioClip_1 P1
-		return jFinish(java_do("call",[nHandle,"getAudioClip",P1]))
-
-	Func getAudioClip_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getAudioClip",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"getAudioClip",P1]))
 
 	Func getCodeBase
 		return jFinish(java_do("call",[nHandle,"getCodeBase"]))
@@ -64,13 +58,7 @@ Class Applet from Panel
 		return jFinish(java_do("call",[nHandle,"getDocumentBase"]))
 
 	Func getImage P1
-		return jFinish(java_do("call",[nHandle,"getImage",P1]))
-
-	Func getImage_1 P1
-		return jFinish(java_do("call",[nHandle,"getImage",P1]))
-
-	Func getImage_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getImage",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"getImage",P1]))
 
 	Func getParameter P1
 		return jFinish(java_do("call",[nHandle,"getParameter",P1]))
@@ -89,15 +77,7 @@ Class Applet from Panel
 		return jFinish(java_do("scall",["java.applet.Applet","newAudioClip",P1]))
 
 	Func play P1
-		java_do("call",[nHandle,"play",P1])
-		return self
-
-	Func play_1 P1
-		java_do("call",[nHandle,"play",P1])
-		return self
-
-	Func play_2 P1,P2
-		java_do("call",[nHandle,"play",P1,P2])
+		java_do("callone",[nHandle,"play",P1])
 		return self
 
 	Func setStub P1
@@ -155,24 +135,12 @@ Class AppletContext from JavaObject
 	Func getStreamKeys
 		return jFinish(java_do("call",[nHandle,"getStreamKeys"]))
 
-	Func setStream_1 P1
-		java_do("call",[nHandle,"setStream",P1])
-		return self
-
 	Func setStream P1,P2
 		java_do("call",[nHandle,"setStream",P1,P2])
 		return self
 
 	Func showDocument P1
-		java_do("call",[nHandle,"showDocument",P1])
-		return self
-
-	Func showDocument_1 P1
-		java_do("call",[nHandle,"showDocument",P1])
-		return self
-
-	Func showDocument_2 P1,P2
-		java_do("call",[nHandle,"showDocument",P1,P2])
+		java_do("callone",[nHandle,"showDocument",P1])
 		return self
 
 	Func showStatus P1
@@ -198,10 +166,6 @@ Class AppletStub from JavaObject
 	ok
 
 	Func init
-		return self
-
-	Func appletResize_1 P1
-		java_do("call",[nHandle,"appletResize",P1])
 		return self
 
 	Func appletResize P1,P2

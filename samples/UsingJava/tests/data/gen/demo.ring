@@ -41,14 +41,8 @@ Class Greeter from JavaObject
 	Func getClass
 		return jFinish(java_do("call",[nHandle,"getClass"]))
 
-	Func greet
-		return jFinish(java_do("call",[nHandle,"greet"]))
-
-	Func greet_0
-		return jFinish(java_do("call",[nHandle,"greet"]))
-
-	Func greet_1 P1
-		return jFinish(java_do("call",[nHandle,"greet",P1]))
+	Func greet P1
+		return jFinish(java_do("callone",[nHandle,"greet",P1]))
 
 	Func hashCode
 		return java_do("call",[nHandle,"hashCode"])
@@ -61,26 +55,11 @@ Class Greeter from JavaObject
 		java_do("call",[nHandle,"notifyAll"])
 		return self
 
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
 	Func twice P1
 		return java_do("scall",["demo.Greeter","twice",P1])
 
-	Func wait
-		java_do("call",[nHandle,"wait"])
-		return self
-
-	Func wait_0
-		java_do("call",[nHandle,"wait"])
-		return self
-
-	Func wait_1 P1
-		java_do("call",[nHandle,"wait",P1])
-		return self
-
-	Func wait_2 P1,P2
-		java_do("call",[nHandle,"wait",P1,P2])
+	Func wait P1
+		java_do("callone",[nHandle,"wait",P1])
 		return self
 
 	Func GetVERSION

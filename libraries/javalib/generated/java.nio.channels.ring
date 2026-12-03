@@ -319,24 +319,10 @@ Class AsynchronousByteChannel from JavaObject
 		return java_do("call",[nHandle,"isOpen"])
 
 	Func read P1
-		return jFinish(java_do("call",[nHandle,"read",P1]))
-
-	Func read_1 P1
-		return jFinish(java_do("call",[nHandle,"read",P1]))
-
-	Func read_3 P1,P2,P3
-		java_do("call",[nHandle,"read",P1,P2,P3])
-		return self
+		return jFinish(java_do("callone",[nHandle,"read",P1]))
 
 	Func write P1
-		return jFinish(java_do("call",[nHandle,"write",P1]))
-
-	Func write_1 P1
-		return jFinish(java_do("call",[nHandle,"write",P1]))
-
-	Func write_3 P1,P2,P3
-		java_do("call",[nHandle,"write",P1,P2,P3])
-		return self
+		return jFinish(java_do("callone",[nHandle,"write",P1]))
 
 # java.nio.channels.AsynchronousChannel (interface)
 Class AsynchronousChannel from JavaObject
@@ -387,9 +373,6 @@ Class AsynchronousChannelGroup from Object
 	Func init
 		return self
 
-	Func awaitTermination_1 P1
-		return java_do("call",[nHandle,"awaitTermination",P1])
-
 	Func awaitTermination P1,P2
 		return java_do("call",[nHandle,"awaitTermination",P1,P2])
 
@@ -410,14 +393,8 @@ Class AsynchronousChannelGroup from Object
 		java_do("call",[nHandle,"shutdownNow"])
 		return self
 
-	Func withCachedThreadPool_1 P1
-		return jFinish(java_do("scall",["java.nio.channels.AsynchronousChannelGroup","withCachedThreadPool",P1]))
-
 	Func withCachedThreadPool P1,P2
 		return jFinish(java_do("scall",["java.nio.channels.AsynchronousChannelGroup","withCachedThreadPool",P1,P2]))
-
-	Func withFixedThreadPool_1 P1
-		return jFinish(java_do("scall",["java.nio.channels.AsynchronousChannelGroup","withFixedThreadPool",P1]))
 
 	Func withFixedThreadPool P1,P2
 		return jFinish(java_do("scall",["java.nio.channels.AsynchronousChannelGroup","withFixedThreadPool",P1,P2]))
@@ -499,52 +476,14 @@ Class AsynchronousFileChannel from Object
 	Func isOpen
 		return java_do("call",[nHandle,"isOpen"])
 
-	Func lock_1 P1
-		java_do("call",[nHandle,"lock",P1])
-		return self
+	Func lock P1
+		return jFinish(java_do("callone",[nHandle,"lock",P1]))
 
-	Func lock
-		return jFinish(java_do("call",[nHandle,"lock"]))
+	Func open P1
+		return jFinish(java_do("scallone",["java.nio.channels.AsynchronousFileChannel","open",P1]))
 
-	Func lock_0
-		return jFinish(java_do("call",[nHandle,"lock"]))
-
-	Func lock_2 P1,P2
-		java_do("call",[nHandle,"lock",P1,P2])
-		return self
-
-	Func lock_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"lock",P1,P2,P3]))
-
-	Func lock_5 P1,P2,P3,P4,P5
-		java_do("call",[nHandle,"lock",P1,P2,P3,P4,P5])
-		return self
-
-	Func open_1 P1
-		return jFinish(java_do("scall",["java.nio.channels.AsynchronousFileChannel","open",P1]))
-
-	Func open P1,P2
-		return jFinish(java_do("scall",["java.nio.channels.AsynchronousFileChannel","open",P1,P2]))
-
-	Func open_2 P1,P2
-		return jFinish(java_do("scall",["java.nio.channels.AsynchronousFileChannel","open",P1,P2]))
-
-	Func open_4 P1,P2,P3,P4
-		return jFinish(java_do("scall",["java.nio.channels.AsynchronousFileChannel","open",P1,P2,P3,P4]))
-
-	Func read_1 P1
-		java_do("call",[nHandle,"read",P1])
-		return self
-
-	Func read P1,P2
-		return jFinish(java_do("call",[nHandle,"read",P1,P2]))
-
-	Func read_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"read",P1,P2]))
-
-	Func read_4 P1,P2,P3,P4
-		java_do("call",[nHandle,"read",P1,P2,P3,P4])
-		return self
+	Func read P1
+		return jFinish(java_do("callone",[nHandle,"read",P1]))
 
 	Func size
 		return java_do("call",[nHandle,"size"])
@@ -552,31 +491,11 @@ Class AsynchronousFileChannel from Object
 	Func truncate P1
 		return jFinish(java_do("call",[nHandle,"truncate",P1]))
 
-	Func tryLock_1 P1
-		return jFinish(java_do("call",[nHandle,"tryLock",P1]))
+	Func tryLock P1
+		return jFinish(java_do("callone",[nHandle,"tryLock",P1]))
 
-	Func tryLock
-		return jFinish(java_do("call",[nHandle,"tryLock"]))
-
-	Func tryLock_0
-		return jFinish(java_do("call",[nHandle,"tryLock"]))
-
-	Func tryLock_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"tryLock",P1,P2,P3]))
-
-	Func write_1 P1
-		java_do("call",[nHandle,"write",P1])
-		return self
-
-	Func write P1,P2
-		return jFinish(java_do("call",[nHandle,"write",P1,P2]))
-
-	Func write_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"write",P1,P2]))
-
-	Func write_4 P1,P2,P3,P4
-		java_do("call",[nHandle,"write",P1,P2,P3,P4])
-		return self
+	Func write P1
+		return jFinish(java_do("callone",[nHandle,"write",P1]))
 
 # java.nio.channels.AsynchronousServerSocketChannel (abstract)
 Class AsynchronousServerSocketChannel from Object
@@ -599,28 +518,11 @@ Class AsynchronousServerSocketChannel from Object
 	Func init
 		return self
 
-	Func accept_1 P1
-		java_do("call",[nHandle,"accept",P1])
-		return self
-
-	Func accept
-		return jFinish(java_do("call",[nHandle,"accept"]))
-
-	Func accept_0
-		return jFinish(java_do("call",[nHandle,"accept"]))
-
-	Func accept_2 P1,P2
-		java_do("call",[nHandle,"accept",P1,P2])
-		return self
+	Func accept P1
+		return jFinish(java_do("callone",[nHandle,"accept",P1]))
 
 	Func bind P1
-		return jFinish(java_do("call",[nHandle,"bind",P1]))
-
-	Func bind_1 P1
-		return jFinish(java_do("call",[nHandle,"bind",P1]))
-
-	Func bind_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"bind",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"bind",P1]))
 
 	Func close
 		java_do("call",[nHandle,"close"])
@@ -635,20 +537,11 @@ Class AsynchronousServerSocketChannel from Object
 	Func isOpen
 		return java_do("call",[nHandle,"isOpen"])
 
-	Func open
-		return jFinish(java_do("scall",["java.nio.channels.AsynchronousServerSocketChannel","open"]))
-
-	Func open_0
-		return jFinish(java_do("scall",["java.nio.channels.AsynchronousServerSocketChannel","open"]))
-
-	Func open_1 P1
-		return jFinish(java_do("scall",["java.nio.channels.AsynchronousServerSocketChannel","open",P1]))
+	Func open P1
+		return jFinish(java_do("scallone",["java.nio.channels.AsynchronousServerSocketChannel","open",P1]))
 
 	Func provider
 		return jFinish(java_do("call",[nHandle,"provider"]))
-
-	Func setOption_1 P1
-		return jFinish(java_do("call",[nHandle,"setOption",P1]))
 
 	Func setOption P1,P2
 		return jFinish(java_do("call",[nHandle,"setOption",P1,P2]))
@@ -685,14 +578,7 @@ Class AsynchronousSocketChannel from Object
 		return self
 
 	Func connect P1
-		return jFinish(java_do("call",[nHandle,"connect",P1]))
-
-	Func connect_1 P1
-		return jFinish(java_do("call",[nHandle,"connect",P1]))
-
-	Func connect_3 P1,P2,P3
-		java_do("call",[nHandle,"connect",P1,P2,P3])
-		return self
+		return jFinish(java_do("callone",[nHandle,"connect",P1]))
 
 	Func getLocalAddress
 		return jFinish(java_do("call",[nHandle,"getLocalAddress"]))
@@ -706,38 +592,14 @@ Class AsynchronousSocketChannel from Object
 	Func isOpen
 		return java_do("call",[nHandle,"isOpen"])
 
-	Func open
-		return jFinish(java_do("scall",["java.nio.channels.AsynchronousSocketChannel","open"]))
-
-	Func open_0
-		return jFinish(java_do("scall",["java.nio.channels.AsynchronousSocketChannel","open"]))
-
-	Func open_1 P1
-		return jFinish(java_do("scall",["java.nio.channels.AsynchronousSocketChannel","open",P1]))
+	Func open P1
+		return jFinish(java_do("scallone",["java.nio.channels.AsynchronousSocketChannel","open",P1]))
 
 	Func provider
 		return jFinish(java_do("call",[nHandle,"provider"]))
 
 	Func read P1
-		return jFinish(java_do("call",[nHandle,"read",P1]))
-
-	Func read_1 P1
-		return jFinish(java_do("call",[nHandle,"read",P1]))
-
-	Func read_3 P1,P2,P3
-		java_do("call",[nHandle,"read",P1,P2,P3])
-		return self
-
-	Func read_5 P1,P2,P3,P4,P5
-		java_do("call",[nHandle,"read",P1,P2,P3,P4,P5])
-		return self
-
-	Func read_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"read",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func setOption_1 P1
-		return jFinish(java_do("call",[nHandle,"setOption",P1]))
+		return jFinish(java_do("callone",[nHandle,"read",P1]))
 
 	Func setOption P1,P2
 		return jFinish(java_do("call",[nHandle,"setOption",P1,P2]))
@@ -752,22 +614,7 @@ Class AsynchronousSocketChannel from Object
 		return jFinish(java_do("call",[nHandle,"supportedOptions"]))
 
 	Func write P1
-		return jFinish(java_do("call",[nHandle,"write",P1]))
-
-	Func write_1 P1
-		return jFinish(java_do("call",[nHandle,"write",P1]))
-
-	Func write_3 P1,P2,P3
-		java_do("call",[nHandle,"write",P1,P2,P3])
-		return self
-
-	Func write_5 P1,P2,P3,P4,P5
-		java_do("call",[nHandle,"write",P1,P2,P3,P4,P5])
-		return self
-
-	Func write_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"write",P1,P2,P3,P4,P5,P6,P7])
-		return self
+		return jFinish(java_do("callone",[nHandle,"write",P1]))
 
 # java.nio.channels.ByteChannel (interface)
 Class ByteChannel from JavaObject
@@ -882,29 +729,11 @@ Class Channels from Object
 	Func newOutputStream P1
 		return jFinish(java_do("scall",["java.nio.channels.Channels","newOutputStream",P1]))
 
-	Func newReader_1 P1
-		return jFinish(java_do("scall",["java.nio.channels.Channels","newReader",P1]))
+	Func newReader P1
+		return jFinish(java_do("scallone",["java.nio.channels.Channels","newReader",P1]))
 
-	Func newReader P1,P2
-		return jFinish(java_do("scall",["java.nio.channels.Channels","newReader",P1,P2]))
-
-	Func newReader_2 P1,P2
-		return jFinish(java_do("scall",["java.nio.channels.Channels","newReader",P1,P2]))
-
-	Func newReader_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.nio.channels.Channels","newReader",P1,P2,P3]))
-
-	Func newWriter_1 P1
-		return jFinish(java_do("scall",["java.nio.channels.Channels","newWriter",P1]))
-
-	Func newWriter P1,P2
-		return jFinish(java_do("scall",["java.nio.channels.Channels","newWriter",P1,P2]))
-
-	Func newWriter_2 P1,P2
-		return jFinish(java_do("scall",["java.nio.channels.Channels","newWriter",P1,P2]))
-
-	Func newWriter_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.nio.channels.Channels","newWriter",P1,P2,P3]))
+	Func newWriter P1
+		return jFinish(java_do("scallone",["java.nio.channels.Channels","newWriter",P1]))
 
 # java.nio.channels.ClosedByInterruptException (class)
 Class ClosedByInterruptException from AsynchronousCloseException
@@ -969,16 +798,8 @@ Class CompletionHandler from JavaObject
 	Func init
 		return self
 
-	Func completed_1 P1
-		java_do("call",[nHandle,"completed",P1])
-		return self
-
 	Func completed P1,P2
 		java_do("call",[nHandle,"completed",P1,P2])
-		return self
-
-	Func failed_1 P1
-		java_do("call",[nHandle,"failed",P1])
 		return self
 
 	Func failed P1,P2
@@ -1048,47 +869,20 @@ Class DatagramChannel from AbstractSelectableChannel
 	Func isConnected
 		return java_do("call",[nHandle,"isConnected"])
 
-	Func join_1 P1
-		return jFinish(java_do("call",[nHandle,"join",P1]))
+	Func join P1
+		return jFinish(java_do("callone",[nHandle,"join",P1]))
 
-	Func join P1,P2
-		return jFinish(java_do("call",[nHandle,"join",P1,P2]))
-
-	Func join_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"join",P1,P2]))
-
-	Func join_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"join",P1,P2,P3]))
-
-	Func open
-		return jFinish(java_do("scall",["java.nio.channels.DatagramChannel","open"]))
-
-	Func open_0
-		return jFinish(java_do("scall",["java.nio.channels.DatagramChannel","open"]))
-
-	Func open_1 P1
-		return jFinish(java_do("scall",["java.nio.channels.DatagramChannel","open",P1]))
+	Func open P1
+		return jFinish(java_do("scallone",["java.nio.channels.DatagramChannel","open",P1]))
 
 	Func read P1
-		return java_do("call",[nHandle,"read",P1])
-
-	Func read_1 P1
-		return java_do("call",[nHandle,"read",P1])
-
-	Func read_3 P1,P2,P3
-		return java_do("call",[nHandle,"read",P1,P2,P3])
+		return java_do("callone",[nHandle,"read",P1])
 
 	Func receive P1
 		return jFinish(java_do("call",[nHandle,"receive",P1]))
 
-	Func send_1 P1
-		return java_do("call",[nHandle,"send",P1])
-
 	Func send P1,P2
 		return java_do("call",[nHandle,"send",P1,P2])
-
-	Func setOption_1 P1
-		return jFinish(java_do("call",[nHandle,"setOption",P1]))
 
 	Func setOption P1,P2
 		return jFinish(java_do("call",[nHandle,"setOption",P1,P2]))
@@ -1100,13 +894,7 @@ Class DatagramChannel from AbstractSelectableChannel
 		return jFinish(java_do("call",[nHandle,"supportedOptions"]))
 
 	Func write P1
-		return java_do("call",[nHandle,"write",P1])
-
-	Func write_1 P1
-		return java_do("call",[nHandle,"write",P1])
-
-	Func write_3 P1,P2,P3
-		return java_do("call",[nHandle,"write",P1,P2,P3])
+		return java_do("callone",[nHandle,"write",P1])
 
 # java.nio.channels.FileChannel (abstract)
 Class FileChannel from AbstractInterruptibleChannel
@@ -1133,74 +921,26 @@ Class FileChannel from AbstractInterruptibleChannel
 		java_do("call",[nHandle,"force",P1])
 		return self
 
-	Func lock_1 P1
-		return jFinish(java_do("call",[nHandle,"lock",P1]))
+	Func lock P1
+		return jFinish(java_do("callone",[nHandle,"lock",P1]))
 
-	Func lock
-		return jFinish(java_do("call",[nHandle,"lock"]))
+	Func map P1
+		return jFinish(java_do("callone",[nHandle,"map",P1]))
 
-	Func lock_0
-		return jFinish(java_do("call",[nHandle,"lock"]))
+	Func open P1
+		return jFinish(java_do("scallone",["java.nio.channels.FileChannel","open",P1]))
 
-	Func lock_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"lock",P1,P2,P3]))
-
-	Func map_1 P1
-		return jFinish(java_do("call",[nHandle,"map",P1]))
-
-	Func map P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"map",P1,P2,P3]))
-
-	Func map_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"map",P1,P2,P3]))
-
-	Func map_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"map",P1,P2,P3,P4]))
-
-	Func open_1 P1
-		return jFinish(java_do("scall",["java.nio.channels.FileChannel","open",P1]))
-
-	Func open P1,P2
-		return jFinish(java_do("scall",["java.nio.channels.FileChannel","open",P1,P2]))
-
-	Func open_2 P1,P2
-		return jFinish(java_do("scall",["java.nio.channels.FileChannel","open",P1,P2]))
-
-	Func open_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.nio.channels.FileChannel","open",P1,P2,P3]))
-
-	Func position
-		return java_do("call",[nHandle,"position"])
-
-	Func position_0
-		return java_do("call",[nHandle,"position"])
-
-	Func position_1 P1
-		return jFinish(java_do("call",[nHandle,"position",P1]))
+	Func position P1
+		return jFinish(java_do("callone",[nHandle,"position",P1]))
 
 	Func read P1
-		return java_do("call",[nHandle,"read",P1])
-
-	Func read_1 P1
-		return java_do("call",[nHandle,"read",P1])
-
-	Func read_2 P1,P2
-		return java_do("call",[nHandle,"read",P1,P2])
-
-	Func read_3 P1,P2,P3
-		return java_do("call",[nHandle,"read",P1,P2,P3])
+		return java_do("callone",[nHandle,"read",P1])
 
 	Func size
 		return java_do("call",[nHandle,"size"])
 
-	Func transferFrom_1 P1
-		return java_do("call",[nHandle,"transferFrom",P1])
-
 	Func transferFrom P1,P2,P3
 		return java_do("call",[nHandle,"transferFrom",P1,P2,P3])
-
-	Func transferTo_1 P1
-		return java_do("call",[nHandle,"transferTo",P1])
 
 	Func transferTo P1,P2,P3
 		return java_do("call",[nHandle,"transferTo",P1,P2,P3])
@@ -1208,29 +948,11 @@ Class FileChannel from AbstractInterruptibleChannel
 	Func truncate P1
 		return jFinish(java_do("call",[nHandle,"truncate",P1]))
 
-	Func tryLock_1 P1
-		return jFinish(java_do("call",[nHandle,"tryLock",P1]))
-
-	Func tryLock
-		return jFinish(java_do("call",[nHandle,"tryLock"]))
-
-	Func tryLock_0
-		return jFinish(java_do("call",[nHandle,"tryLock"]))
-
-	Func tryLock_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"tryLock",P1,P2,P3]))
+	Func tryLock P1
+		return jFinish(java_do("callone",[nHandle,"tryLock",P1]))
 
 	Func write P1
-		return java_do("call",[nHandle,"write",P1])
-
-	Func write_1 P1
-		return java_do("call",[nHandle,"write",P1])
-
-	Func write_2 P1,P2
-		return java_do("call",[nHandle,"write",P1,P2])
-
-	Func write_3 P1,P2,P3
-		return java_do("call",[nHandle,"write",P1,P2,P3])
+		return java_do("callone",[nHandle,"write",P1])
 
 # java.nio.channels.FileChannel$MapMode (class)
 Class FileChannelMapMode from Object
@@ -1302,9 +1024,6 @@ Class FileLock from Object
 	Func isValid
 		return java_do("call",[nHandle,"isValid"])
 
-	Func overlaps_1 P1
-		return java_do("call",[nHandle,"overlaps",P1])
-
 	Func overlaps P1,P2
 		return java_do("call",[nHandle,"overlaps",P1,P2])
 
@@ -1368,13 +1087,7 @@ Class GatheringByteChannel from JavaObject
 		return java_do("call",[nHandle,"isOpen"])
 
 	Func write P1
-		return java_do("call",[nHandle,"write",P1])
-
-	Func write_1 P1
-		return java_do("call",[nHandle,"write",P1])
-
-	Func write_3 P1,P2,P3
-		return java_do("call",[nHandle,"write",P1,P2,P3])
+		return java_do("callone",[nHandle,"write",P1])
 
 # java.nio.channels.IllegalBlockingModeException (class)
 Class IllegalBlockingModeException from IllegalStateException
@@ -1571,20 +1284,8 @@ Class MulticastChannel from JavaObject
 	Func isOpen
 		return java_do("call",[nHandle,"isOpen"])
 
-	Func join_1 P1
-		return jFinish(java_do("call",[nHandle,"join",P1]))
-
-	Func join P1,P2
-		return jFinish(java_do("call",[nHandle,"join",P1,P2]))
-
-	Func join_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"join",P1,P2]))
-
-	Func join_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"join",P1,P2,P3]))
-
-	Func setOption_1 P1
-		return jFinish(java_do("call",[nHandle,"setOption",P1]))
+	Func join P1
+		return jFinish(java_do("callone",[nHandle,"join",P1]))
 
 	Func setOption P1,P2
 		return jFinish(java_do("call",[nHandle,"setOption",P1,P2]))
@@ -1628,9 +1329,6 @@ Class NetworkChannel from JavaObject
 
 	Func isOpen
 		return java_do("call",[nHandle,"isOpen"])
-
-	Func setOption_1 P1
-		return jFinish(java_do("call",[nHandle,"setOption",P1]))
 
 	Func setOption P1,P2
 		return jFinish(java_do("call",[nHandle,"setOption",P1,P2]))
@@ -1816,13 +1514,7 @@ Class PipeSinkChannel from AbstractSelectableChannel
 		return self
 
 	Func write P1
-		return java_do("call",[nHandle,"write",P1])
-
-	Func write_1 P1
-		return java_do("call",[nHandle,"write",P1])
-
-	Func write_3 P1,P2,P3
-		return java_do("call",[nHandle,"write",P1,P2,P3])
+		return java_do("callone",[nHandle,"write",P1])
 
 # java.nio.channels.Pipe$SourceChannel (abstract)
 Class PipeSourceChannel from AbstractSelectableChannel
@@ -1846,13 +1538,7 @@ Class PipeSourceChannel from AbstractSelectableChannel
 		return self
 
 	Func read P1
-		return java_do("call",[nHandle,"read",P1])
-
-	Func read_1 P1
-		return java_do("call",[nHandle,"read",P1])
-
-	Func read_3 P1,P2,P3
-		return java_do("call",[nHandle,"read",P1,P2,P3])
+		return java_do("callone",[nHandle,"read",P1])
 
 # java.nio.channels.ReadPendingException (class)
 Class ReadPendingException from IllegalStateException
@@ -1935,13 +1621,7 @@ Class ScatteringByteChannel from JavaObject
 		return java_do("call",[nHandle,"isOpen"])
 
 	Func read P1
-		return java_do("call",[nHandle,"read",P1])
-
-	Func read_1 P1
-		return java_do("call",[nHandle,"read",P1])
-
-	Func read_3 P1,P2,P3
-		return java_do("call",[nHandle,"read",P1,P2,P3])
+		return java_do("callone",[nHandle,"read",P1])
 
 # java.nio.channels.SeekableByteChannel (interface)
 Class SeekableByteChannel from JavaObject
@@ -1971,14 +1651,8 @@ Class SeekableByteChannel from JavaObject
 	Func isOpen
 		return java_do("call",[nHandle,"isOpen"])
 
-	Func position
-		return java_do("call",[nHandle,"position"])
-
-	Func position_0
-		return java_do("call",[nHandle,"position"])
-
-	Func position_1 P1
-		return jFinish(java_do("call",[nHandle,"position",P1]))
+	Func position P1
+		return jFinish(java_do("callone",[nHandle,"position",P1]))
 
 	Func read P1
 		return java_do("call",[nHandle,"read",P1])
@@ -2031,17 +1705,8 @@ Class SelectableChannel from AbstractInterruptibleChannel
 	Func provider
 		return jFinish(java_do("call",[nHandle,"provider"]))
 
-	Func register_1 P1
-		return jFinish(java_do("call",[nHandle,"register",P1]))
-
-	Func register P1,P2
-		return jFinish(java_do("call",[nHandle,"register",P1,P2]))
-
-	Func register_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"register",P1,P2]))
-
-	Func register_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"register",P1,P2,P3]))
+	Func register P1
+		return jFinish(java_do("callone",[nHandle,"register",P1]))
 
 	Func validOps
 		return java_do("call",[nHandle,"validOps"])
@@ -2084,14 +1749,8 @@ Class SelectionKey from Object
 	Func channel
 		return jFinish(java_do("call",[nHandle,"channel"]))
 
-	Func interestOps
-		return java_do("call",[nHandle,"interestOps"])
-
-	Func interestOps_0
-		return java_do("call",[nHandle,"interestOps"])
-
-	Func interestOps_1 P1
-		return jFinish(java_do("call",[nHandle,"interestOps",P1]))
+	Func interestOps P1
+		return jFinish(java_do("callone",[nHandle,"interestOps",P1]))
 
 	Func interestOpsAnd P1
 		return java_do("call",[nHandle,"interestOpsAnd",P1])
@@ -2169,29 +1828,14 @@ Class Selector from Object
 	Func provider
 		return jFinish(java_do("call",[nHandle,"provider"]))
 
-	Func select
-		return java_do("call",[nHandle,"select"])
-
-	Func select_0
-		return java_do("call",[nHandle,"select"])
-
-	Func select_1 P1
-		return java_do("call",[nHandle,"select",P1])
-
-	Func select_2 P1,P2
-		return java_do("call",[nHandle,"select",P1,P2])
+	Func select P1
+		return java_do("callone",[nHandle,"select",P1])
 
 	Func selectedKeys
 		return jFinish(java_do("call",[nHandle,"selectedKeys"]))
 
-	Func selectNow
-		return java_do("call",[nHandle,"selectNow"])
-
-	Func selectNow_0
-		return java_do("call",[nHandle,"selectNow"])
-
-	Func selectNow_1 P1
-		return java_do("call",[nHandle,"selectNow",P1])
+	Func selectNow P1
+		return java_do("callone",[nHandle,"selectNow",P1])
 
 	Func wakeup
 		return jFinish(java_do("call",[nHandle,"wakeup"]))
@@ -2221,13 +1865,7 @@ Class ServerSocketChannel from AbstractSelectableChannel
 		return jFinish(java_do("call",[nHandle,"accept"]))
 
 	Func bind P1
-		return jFinish(java_do("call",[nHandle,"bind",P1]))
-
-	Func bind_1 P1
-		return jFinish(java_do("call",[nHandle,"bind",P1]))
-
-	Func bind_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"bind",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"bind",P1]))
 
 	Func getLocalAddress
 		return jFinish(java_do("call",[nHandle,"getLocalAddress"]))
@@ -2235,17 +1873,8 @@ Class ServerSocketChannel from AbstractSelectableChannel
 	Func getOption P1
 		return jFinish(java_do("call",[nHandle,"getOption",P1]))
 
-	Func open
-		return jFinish(java_do("scall",["java.nio.channels.ServerSocketChannel","open"]))
-
-	Func open_0
-		return jFinish(java_do("scall",["java.nio.channels.ServerSocketChannel","open"]))
-
-	Func open_1 P1
-		return jFinish(java_do("scall",["java.nio.channels.ServerSocketChannel","open",P1]))
-
-	Func setOption_1 P1
-		return jFinish(java_do("call",[nHandle,"setOption",P1]))
+	Func open P1
+		return jFinish(java_do("scallone",["java.nio.channels.ServerSocketChannel","open",P1]))
 
 	Func setOption P1,P2
 		return jFinish(java_do("call",[nHandle,"setOption",P1,P2]))
@@ -2322,26 +1951,11 @@ Class SocketChannel from AbstractSelectableChannel
 	Func isConnectionPending
 		return java_do("call",[nHandle,"isConnectionPending"])
 
-	Func open
-		return jFinish(java_do("scall",["java.nio.channels.SocketChannel","open"]))
-
-	Func open_0
-		return jFinish(java_do("scall",["java.nio.channels.SocketChannel","open"]))
-
-	Func open_1 P1
-		return jFinish(java_do("scall",["java.nio.channels.SocketChannel","open",P1]))
+	Func open P1
+		return jFinish(java_do("scallone",["java.nio.channels.SocketChannel","open",P1]))
 
 	Func read P1
-		return java_do("call",[nHandle,"read",P1])
-
-	Func read_1 P1
-		return java_do("call",[nHandle,"read",P1])
-
-	Func read_3 P1,P2,P3
-		return java_do("call",[nHandle,"read",P1,P2,P3])
-
-	Func setOption_1 P1
-		return jFinish(java_do("call",[nHandle,"setOption",P1]))
+		return java_do("callone",[nHandle,"read",P1])
 
 	Func setOption P1,P2
 		return jFinish(java_do("call",[nHandle,"setOption",P1,P2]))
@@ -2359,13 +1973,7 @@ Class SocketChannel from AbstractSelectableChannel
 		return jFinish(java_do("call",[nHandle,"supportedOptions"]))
 
 	Func write P1
-		return java_do("call",[nHandle,"write",P1])
-
-	Func write_1 P1
-		return java_do("call",[nHandle,"write",P1])
-
-	Func write_3 P1,P2,P3
-		return java_do("call",[nHandle,"write",P1,P2,P3])
+		return java_do("callone",[nHandle,"write",P1])
 
 # java.nio.channels.UnresolvedAddressException (class)
 Class UnresolvedAddressException from IllegalArgumentException

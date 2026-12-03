@@ -63,17 +63,30 @@ class JavaObject
 	func toList
 		return jFinish(java_do("tolist",[nHandle]))
 
-	# Make a new Java object with the arguments of any constructor of the class: oObject.construct([ 10 ])
-	# (the Ring class has an init() with the arguments of its main constructor; this is for the other constructors)
-	func construct  aParameters
-		if not islist(aParameters)
-			aParameters = []
-		ok
+	# Make a new Java object with any constructor of the class (the Ring class has an init() with the values of its main constructor):
+	#   oObject.@New([ :initialCapacity = 50 ])   the constructor with these parameter names
+	#   oObject.@New([ 10 ])                      the values in order (a text that is not a list is one value)
+	#   oObject.@New(NULL)                        the constructor without values
+	func @New  xParameters
 		if not isattribute(self,"cJavaClass")
-			raise("Java Error: construct() needs a class that was generated for a Java class")
+			raise("Java Error: @New() needs a class that was generated for a Java class")
 		ok
-		jvReplace(java_do("new",jvJoin([cJavaClass],aParameters))[2])
+		if islist(xParameters)
+			if java_isnamed(xParameters)
+				jvReplace(java_do("new",[cJavaClass,xParameters])[2])
+				return self
+			ok
+		but isstring(xParameters) and len(xParameters) = 0
+			xParameters = []
+		else
+			xParameters = [xParameters]
+		ok
+		jvReplace(java_do("new",jvJoin([cJavaClass],xParameters))[2])
 		return self
+
+	# The same as @New: oObject.construct([ 10 ])
+	func construct  xParameters
+		return @New(xParameters)
 
 	# A Java array item (for an object that is an array): oArray.item(1) is the first item (Ring counts from 1)
 	func item  nIndex

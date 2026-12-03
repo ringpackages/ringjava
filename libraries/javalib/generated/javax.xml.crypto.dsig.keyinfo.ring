@@ -63,10 +63,6 @@ Class KeyInfo from JavaObject
 	Func isFeatureSupported P1
 		return java_do("call",[nHandle,"isFeatureSupported",P1])
 
-	Func marshal_1 P1
-		java_do("call",[nHandle,"marshal",P1])
-		return self
-
 	Func marshal P1,P2
 		java_do("call",[nHandle,"marshal",P1,P2])
 		return self
@@ -92,17 +88,8 @@ Class KeyInfoFactory from Object
 	Func init
 		return self
 
-	Func getInstance
-		return jFinish(java_do("scall",["javax.xml.crypto.dsig.keyinfo.KeyInfoFactory","getInstance"]))
-
-	Func getInstance_0
-		return jFinish(java_do("scall",["javax.xml.crypto.dsig.keyinfo.KeyInfoFactory","getInstance"]))
-
-	Func getInstance_1 P1
-		return jFinish(java_do("scall",["javax.xml.crypto.dsig.keyinfo.KeyInfoFactory","getInstance",P1]))
-
-	Func getInstance_2 P1,P2
-		return jFinish(java_do("scall",["javax.xml.crypto.dsig.keyinfo.KeyInfoFactory","getInstance",P1,P2]))
+	Func getInstance P1
+		return jFinish(java_do("scallone",["javax.xml.crypto.dsig.keyinfo.KeyInfoFactory","getInstance",P1]))
 
 	Func getMechanismType
 		return jFinish(java_do("call",[nHandle,"getMechanismType"]))
@@ -117,13 +104,7 @@ Class KeyInfoFactory from Object
 		return java_do("call",[nHandle,"isFeatureSupported",P1])
 
 	Func newKeyInfo P1
-		return jFinish(java_do("call",[nHandle,"newKeyInfo",P1]))
-
-	Func newKeyInfo_1 P1
-		return jFinish(java_do("call",[nHandle,"newKeyInfo",P1]))
-
-	Func newKeyInfo_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"newKeyInfo",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"newKeyInfo",P1]))
 
 	Func newKeyName P1
 		return jFinish(java_do("call",[nHandle,"newKeyName",P1]))
@@ -132,31 +113,13 @@ Class KeyInfoFactory from Object
 		return jFinish(java_do("call",[nHandle,"newKeyValue",P1]))
 
 	Func newPGPData P1
-		return jFinish(java_do("call",[nHandle,"newPGPData",P1]))
-
-	Func newPGPData_1 P1
-		return jFinish(java_do("call",[nHandle,"newPGPData",P1]))
-
-	Func newPGPData_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"newPGPData",P1,P2]))
-
-	Func newPGPData_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"newPGPData",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"newPGPData",P1]))
 
 	Func newRetrievalMethod P1
-		return jFinish(java_do("call",[nHandle,"newRetrievalMethod",P1]))
-
-	Func newRetrievalMethod_1 P1
-		return jFinish(java_do("call",[nHandle,"newRetrievalMethod",P1]))
-
-	Func newRetrievalMethod_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"newRetrievalMethod",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"newRetrievalMethod",P1]))
 
 	Func newX509Data P1
 		return jFinish(java_do("call",[nHandle,"newX509Data",P1]))
-
-	Func newX509IssuerSerial_1 P1
-		return jFinish(java_do("call",[nHandle,"newX509IssuerSerial",P1]))
 
 	Func newX509IssuerSerial P1,P2
 		return jFinish(java_do("call",[nHandle,"newX509IssuerSerial",P1,P2]))

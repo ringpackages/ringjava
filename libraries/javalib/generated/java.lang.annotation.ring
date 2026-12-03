@@ -55,9 +55,6 @@ Class Annotation from JavaObject
 	Func hashCode
 		return java_do("call",[nHandle,"hashCode"])
 
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
 # java.lang.annotation.AnnotationFormatError (class)
 Class AnnotationFormatError from Error
 
@@ -142,10 +139,7 @@ Class ElementType from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.annotation.ElementType","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.annotation.ElementType","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.annotation.ElementType","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.annotation.ElementType","values"]))
@@ -239,10 +233,7 @@ Class RetentionPolicy from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.annotation.RetentionPolicy","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.annotation.RetentionPolicy","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.annotation.RetentionPolicy","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.annotation.RetentionPolicy","values"]))

@@ -70,28 +70,12 @@ Class ServiceRegistry from Object
 	Func contains P1
 		return java_do("call",[nHandle,"contains",P1])
 
-	Func deregisterAll
-		java_do("call",[nHandle,"deregisterAll"])
-		return self
-
-	Func deregisterAll_0
-		java_do("call",[nHandle,"deregisterAll"])
-		return self
-
-	Func deregisterAll_1 P1
-		java_do("call",[nHandle,"deregisterAll",P1])
+	Func deregisterAll P1
+		java_do("callone",[nHandle,"deregisterAll",P1])
 		return self
 
 	Func deregisterServiceProvider P1
-		java_do("call",[nHandle,"deregisterServiceProvider",P1])
-		return self
-
-	Func deregisterServiceProvider_1 P1
-		java_do("call",[nHandle,"deregisterServiceProvider",P1])
-		return self
-
-	Func deregisterServiceProvider_2 P1,P2
-		return java_do("call",[nHandle,"deregisterServiceProvider",P1,P2])
+		return java_do("callone",[nHandle,"deregisterServiceProvider",P1])
 
 	Func finalize
 		java_do("call",[nHandle,"finalize"])
@@ -103,50 +87,21 @@ Class ServiceRegistry from Object
 	Func getServiceProviderByClass P1
 		return jFinish(java_do("call",[nHandle,"getServiceProviderByClass",P1]))
 
-	Func getServiceProviders_1 P1
-		return jFinish(java_do("call",[nHandle,"getServiceProviders",P1]))
-
-	Func getServiceProviders P1,P2
-		return jFinish(java_do("call",[nHandle,"getServiceProviders",P1,P2]))
-
-	Func getServiceProviders_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getServiceProviders",P1,P2]))
-
-	Func getServiceProviders_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"getServiceProviders",P1,P2,P3]))
+	Func getServiceProviders P1
+		return jFinish(java_do("callone",[nHandle,"getServiceProviders",P1]))
 
 	Func lookupProviders P1
-		return jFinish(java_do("scall",["javax.imageio.spi.ServiceRegistry","lookupProviders",P1]))
-
-	Func lookupProviders_1 P1
-		return jFinish(java_do("scall",["javax.imageio.spi.ServiceRegistry","lookupProviders",P1]))
-
-	Func lookupProviders_2 P1,P2
-		return jFinish(java_do("scall",["javax.imageio.spi.ServiceRegistry","lookupProviders",P1,P2]))
+		return jFinish(java_do("scallone",["javax.imageio.spi.ServiceRegistry","lookupProviders",P1]))
 
 	Func registerServiceProvider P1
-		java_do("call",[nHandle,"registerServiceProvider",P1])
-		return self
-
-	Func registerServiceProvider_1 P1
-		java_do("call",[nHandle,"registerServiceProvider",P1])
-		return self
-
-	Func registerServiceProvider_2 P1,P2
-		return java_do("call",[nHandle,"registerServiceProvider",P1,P2])
+		return java_do("callone",[nHandle,"registerServiceProvider",P1])
 
 	Func registerServiceProviders P1
 		java_do("call",[nHandle,"registerServiceProviders",P1])
 		return self
 
-	Func setOrdering_1 P1
-		return java_do("call",[nHandle,"setOrdering",P1])
-
 	Func setOrdering P1,P2,P3
 		return java_do("call",[nHandle,"setOrdering",P1,P2,P3])
-
-	Func unsetOrdering_1 P1
-		return java_do("call",[nHandle,"unsetOrdering",P1])
 
 	Func unsetOrdering P1,P2,P3
 		return java_do("call",[nHandle,"unsetOrdering",P1,P2,P3])
@@ -209,16 +164,8 @@ Class IIOServiceProvider from Object
 	Func getVersion
 		return jFinish(java_do("call",[nHandle,"getVersion"]))
 
-	Func onDeregistration_1 P1
-		java_do("call",[nHandle,"onDeregistration",P1])
-		return self
-
 	Func onDeregistration P1,P2
 		java_do("call",[nHandle,"onDeregistration",P1,P2])
-		return self
-
-	Func onRegistration_1 P1
-		java_do("call",[nHandle,"onRegistration",P1])
 		return self
 
 	Func onRegistration P1,P2
@@ -250,13 +197,7 @@ Class ImageInputStreamSpi from IIOServiceProvider
 		return java_do("call",[nHandle,"canUseCacheFile"])
 
 	Func createInputStreamInstance P1
-		return jFinish(java_do("call",[nHandle,"createInputStreamInstance",P1]))
-
-	Func createInputStreamInstance_1 P1
-		return jFinish(java_do("call",[nHandle,"createInputStreamInstance",P1]))
-
-	Func createInputStreamInstance_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"createInputStreamInstance",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"createInputStreamInstance",P1]))
 
 	Func getInputClass
 		return jFinish(java_do("call",[nHandle,"getInputClass"]))
@@ -289,13 +230,7 @@ Class ImageOutputStreamSpi from IIOServiceProvider
 		return java_do("call",[nHandle,"canUseCacheFile"])
 
 	Func createOutputStreamInstance P1
-		return jFinish(java_do("call",[nHandle,"createOutputStreamInstance",P1]))
-
-	Func createOutputStreamInstance_1 P1
-		return jFinish(java_do("call",[nHandle,"createOutputStreamInstance",P1]))
-
-	Func createOutputStreamInstance_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"createOutputStreamInstance",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"createOutputStreamInstance",P1]))
 
 	Func getOutputClass
 		return jFinish(java_do("call",[nHandle,"getOutputClass"]))
@@ -385,14 +320,8 @@ Class ImageReaderSpi from ImageReaderWriterSpi
 	Func canDecodeInput P1
 		return java_do("call",[nHandle,"canDecodeInput",P1])
 
-	Func createReaderInstance
-		return jFinish(java_do("call",[nHandle,"createReaderInstance"]))
-
-	Func createReaderInstance_0
-		return jFinish(java_do("call",[nHandle,"createReaderInstance"]))
-
-	Func createReaderInstance_1 P1
-		return jFinish(java_do("call",[nHandle,"createReaderInstance",P1]))
+	Func createReaderInstance P1
+		return jFinish(java_do("callone",[nHandle,"createReaderInstance",P1]))
 
 	Func getImageWriterSpiNames
 		return jFinish(java_do("call",[nHandle,"getImageWriterSpiNames"]))
@@ -461,14 +390,8 @@ Class ImageWriterSpi from ImageReaderWriterSpi
 	Func canEncodeImage P1
 		return java_do("call",[nHandle,"canEncodeImage",P1])
 
-	Func createWriterInstance
-		return jFinish(java_do("call",[nHandle,"createWriterInstance"]))
-
-	Func createWriterInstance_0
-		return jFinish(java_do("call",[nHandle,"createWriterInstance"]))
-
-	Func createWriterInstance_1 P1
-		return jFinish(java_do("call",[nHandle,"createWriterInstance",P1]))
+	Func createWriterInstance P1
+		return jFinish(java_do("callone",[nHandle,"createWriterInstance",P1]))
 
 	Func getImageReaderSpiNames
 		return jFinish(java_do("call",[nHandle,"getImageReaderSpiNames"]))
@@ -506,16 +429,8 @@ Class RegisterableService from JavaObject
 	Func init
 		return self
 
-	Func onDeregistration_1 P1
-		java_do("call",[nHandle,"onDeregistration",P1])
-		return self
-
 	Func onDeregistration P1,P2
 		java_do("call",[nHandle,"onDeregistration",P1,P2])
-		return self
-
-	Func onRegistration_1 P1
-		java_do("call",[nHandle,"onRegistration",P1])
 		return self
 
 	Func onRegistration P1,P2

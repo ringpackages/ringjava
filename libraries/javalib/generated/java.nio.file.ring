@@ -270,10 +270,7 @@ Class AccessMode from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.nio.file.AccessMode","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.nio.file.AccessMode","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.nio.file.AccessMode","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.nio.file.AccessMode","values"]))
@@ -597,9 +594,6 @@ Class FileSystem from Object
 	Func getFileStores
 		return jFinish(java_do("call",[nHandle,"getFileStores"]))
 
-	Func getPath_1 P1
-		return jFinish(java_do("call",[nHandle,"getPath",P1]))
-
 	Func getPath P1,P2
 		return jFinish(java_do("call",[nHandle,"getPath",P1,P2]))
 
@@ -724,16 +718,7 @@ Class FileSystems from Object
 		return jFinish(java_do("scall",["java.nio.file.FileSystems","getFileSystem",P1]))
 
 	Func newFileSystem P1
-		return jFinish(java_do("scall",["java.nio.file.FileSystems","newFileSystem",P1]))
-
-	Func newFileSystem_1 P1
-		return jFinish(java_do("scall",["java.nio.file.FileSystems","newFileSystem",P1]))
-
-	Func newFileSystem_2 P1,P2
-		return jFinish(java_do("scall",["java.nio.file.FileSystems","newFileSystem",P1,P2]))
-
-	Func newFileSystem_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.nio.file.FileSystems","newFileSystem",P1,P2,P3]))
+		return jFinish(java_do("scallone",["java.nio.file.FileSystems","newFileSystem",P1]))
 
 # java.nio.file.FileVisitOption (enum)
 Class FileVisitOption from Enum
@@ -758,10 +743,7 @@ Class FileVisitOption from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.nio.file.FileVisitOption","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.nio.file.FileVisitOption","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.nio.file.FileVisitOption","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.nio.file.FileVisitOption","values"]))
@@ -795,10 +777,7 @@ Class FileVisitResult from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.nio.file.FileVisitResult","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.nio.file.FileVisitResult","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.nio.file.FileVisitResult","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.nio.file.FileVisitResult","values"]))
@@ -836,26 +815,14 @@ Class FileVisitor from JavaObject
 	Func init
 		return self
 
-	Func postVisitDirectory_1 P1
-		return jFinish(java_do("call",[nHandle,"postVisitDirectory",P1]))
-
 	Func postVisitDirectory P1,P2
 		return jFinish(java_do("call",[nHandle,"postVisitDirectory",P1,P2]))
-
-	Func preVisitDirectory_1 P1
-		return jFinish(java_do("call",[nHandle,"preVisitDirectory",P1]))
 
 	Func preVisitDirectory P1,P2
 		return jFinish(java_do("call",[nHandle,"preVisitDirectory",P1,P2]))
 
-	Func visitFile_1 P1
-		return jFinish(java_do("call",[nHandle,"visitFile",P1]))
-
 	Func visitFile P1,P2
 		return jFinish(java_do("call",[nHandle,"visitFile",P1,P2]))
-
-	Func visitFileFailed_1 P1
-		return jFinish(java_do("call",[nHandle,"visitFileFailed",P1]))
 
 	Func visitFileFailed P1,P2
 		return jFinish(java_do("call",[nHandle,"visitFileFailed",P1,P2]))
@@ -881,71 +848,29 @@ Class Files from Object
 	Func init
 		return self
 
-	Func copy_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","copy",P1]))
-
-	Func copy P1,P2
-		return java_do("scall",["java.nio.file.Files","copy",P1,P2])
-
-	Func copy_2 P1,P2
-		return java_do("scall",["java.nio.file.Files","copy",P1,P2])
-
-	Func copy_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.nio.file.Files","copy",P1,P2,P3]))
-
-	Func createDirectories_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","createDirectories",P1]))
+	Func copy P1
+		return jFinish(java_do("scallone",["java.nio.file.Files","copy",P1]))
 
 	Func createDirectories P1,P2
 		return jFinish(java_do("scall",["java.nio.file.Files","createDirectories",P1,P2]))
 
-	Func createDirectory_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","createDirectory",P1]))
-
 	Func createDirectory P1,P2
 		return jFinish(java_do("scall",["java.nio.file.Files","createDirectory",P1,P2]))
-
-	Func createFile_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","createFile",P1]))
 
 	Func createFile P1,P2
 		return jFinish(java_do("scall",["java.nio.file.Files","createFile",P1,P2]))
 
-	Func createLink_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","createLink",P1]))
-
 	Func createLink P1,P2
 		return jFinish(java_do("scall",["java.nio.file.Files","createLink",P1,P2]))
-
-	Func createSymbolicLink_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","createSymbolicLink",P1]))
 
 	Func createSymbolicLink P1,P2,P3
 		return jFinish(java_do("scall",["java.nio.file.Files","createSymbolicLink",P1,P2,P3]))
 
-	Func createTempDirectory_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","createTempDirectory",P1]))
+	Func createTempDirectory P1
+		return jFinish(java_do("scallone",["java.nio.file.Files","createTempDirectory",P1]))
 
-	Func createTempDirectory P1,P2
-		return jFinish(java_do("scall",["java.nio.file.Files","createTempDirectory",P1,P2]))
-
-	Func createTempDirectory_2 P1,P2
-		return jFinish(java_do("scall",["java.nio.file.Files","createTempDirectory",P1,P2]))
-
-	Func createTempDirectory_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.nio.file.Files","createTempDirectory",P1,P2,P3]))
-
-	Func createTempFile_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","createTempFile",P1]))
-
-	Func createTempFile P1,P2,P3
-		return jFinish(java_do("scall",["java.nio.file.Files","createTempFile",P1,P2,P3]))
-
-	Func createTempFile_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.nio.file.Files","createTempFile",P1,P2,P3]))
-
-	Func createTempFile_4 P1,P2,P3,P4
-		return jFinish(java_do("scall",["java.nio.file.Files","createTempFile",P1,P2,P3,P4]))
+	Func createTempFile P1
+		return jFinish(java_do("scallone",["java.nio.file.Files","createTempFile",P1]))
 
 	Func delete P1
 		java_do("scall",["java.nio.file.Files","delete",P1])
@@ -954,26 +879,14 @@ Class Files from Object
 	Func deleteIfExists P1
 		return java_do("scall",["java.nio.file.Files","deleteIfExists",P1])
 
-	Func exists_1 P1
-		return java_do("scall",["java.nio.file.Files","exists",P1])
-
 	Func exists P1,P2
 		return java_do("scall",["java.nio.file.Files","exists",P1,P2])
-
-	Func find_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","find",P1]))
 
 	Func find P1,P2,P3,P4
 		return jFinish(java_do("scall",["java.nio.file.Files","find",P1,P2,P3,P4]))
 
-	Func getAttribute_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","getAttribute",P1]))
-
 	Func getAttribute P1,P2,P3
 		return jFinish(java_do("scall",["java.nio.file.Files","getAttribute",P1,P2,P3]))
-
-	Func getFileAttributeView_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","getFileAttributeView",P1]))
 
 	Func getFileAttributeView P1,P2,P3
 		return jFinish(java_do("scall",["java.nio.file.Files","getFileAttributeView",P1,P2,P3]))
@@ -981,26 +894,14 @@ Class Files from Object
 	Func getFileStore P1
 		return jFinish(java_do("scall",["java.nio.file.Files","getFileStore",P1]))
 
-	Func getLastModifiedTime_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","getLastModifiedTime",P1]))
-
 	Func getLastModifiedTime P1,P2
 		return jFinish(java_do("scall",["java.nio.file.Files","getLastModifiedTime",P1,P2]))
-
-	Func getOwner_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","getOwner",P1]))
 
 	Func getOwner P1,P2
 		return jFinish(java_do("scall",["java.nio.file.Files","getOwner",P1,P2]))
 
-	Func getPosixFilePermissions_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","getPosixFilePermissions",P1]))
-
 	Func getPosixFilePermissions P1,P2
 		return jFinish(java_do("scall",["java.nio.file.Files","getPosixFilePermissions",P1,P2]))
-
-	Func isDirectory_1 P1
-		return java_do("scall",["java.nio.file.Files","isDirectory",P1])
 
 	Func isDirectory P1,P2
 		return java_do("scall",["java.nio.file.Files","isDirectory",P1,P2])
@@ -1014,14 +915,8 @@ Class Files from Object
 	Func isReadable P1
 		return java_do("scall",["java.nio.file.Files","isReadable",P1])
 
-	Func isRegularFile_1 P1
-		return java_do("scall",["java.nio.file.Files","isRegularFile",P1])
-
 	Func isRegularFile P1,P2
 		return java_do("scall",["java.nio.file.Files","isRegularFile",P1,P2])
-
-	Func isSameFile_1 P1
-		return java_do("scall",["java.nio.file.Files","isSameFile",P1])
 
 	Func isSameFile P1,P2
 		return java_do("scall",["java.nio.file.Files","isSameFile",P1,P2])
@@ -1033,85 +928,34 @@ Class Files from Object
 		return java_do("scall",["java.nio.file.Files","isWritable",P1])
 
 	Func lines P1
-		return jFinish(java_do("scall",["java.nio.file.Files","lines",P1]))
-
-	Func lines_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","lines",P1]))
-
-	Func lines_2 P1,P2
-		return jFinish(java_do("scall",["java.nio.file.Files","lines",P1,P2]))
+		return jFinish(java_do("scallone",["java.nio.file.Files","lines",P1]))
 
 	Func list P1
 		return jFinish(java_do("scall",["java.nio.file.Files","list",P1]))
 
-	Func mismatch_1 P1
-		return java_do("scall",["java.nio.file.Files","mismatch",P1])
-
 	Func mismatch P1,P2
 		return java_do("scall",["java.nio.file.Files","mismatch",P1,P2])
-
-	Func move_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","move",P1]))
 
 	Func move P1,P2,P3
 		return jFinish(java_do("scall",["java.nio.file.Files","move",P1,P2,P3]))
 
 	Func newBufferedReader P1
-		return jFinish(java_do("scall",["java.nio.file.Files","newBufferedReader",P1]))
+		return jFinish(java_do("scallone",["java.nio.file.Files","newBufferedReader",P1]))
 
-	Func newBufferedReader_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","newBufferedReader",P1]))
+	Func newBufferedWriter P1
+		return jFinish(java_do("scallone",["java.nio.file.Files","newBufferedWriter",P1]))
 
-	Func newBufferedReader_2 P1,P2
-		return jFinish(java_do("scall",["java.nio.file.Files","newBufferedReader",P1,P2]))
-
-	Func newBufferedWriter_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","newBufferedWriter",P1]))
-
-	Func newBufferedWriter P1,P2
-		return jFinish(java_do("scall",["java.nio.file.Files","newBufferedWriter",P1,P2]))
-
-	Func newBufferedWriter_2 P1,P2
-		return jFinish(java_do("scall",["java.nio.file.Files","newBufferedWriter",P1,P2]))
-
-	Func newBufferedWriter_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.nio.file.Files","newBufferedWriter",P1,P2,P3]))
-
-	Func newByteChannel_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","newByteChannel",P1]))
-
-	Func newByteChannel P1,P2
-		return jFinish(java_do("scall",["java.nio.file.Files","newByteChannel",P1,P2]))
-
-	Func newByteChannel_2 P1,P2
-		return jFinish(java_do("scall",["java.nio.file.Files","newByteChannel",P1,P2]))
-
-	Func newByteChannel_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.nio.file.Files","newByteChannel",P1,P2,P3]))
+	Func newByteChannel P1
+		return jFinish(java_do("scallone",["java.nio.file.Files","newByteChannel",P1]))
 
 	Func newDirectoryStream P1
-		return jFinish(java_do("scall",["java.nio.file.Files","newDirectoryStream",P1]))
-
-	Func newDirectoryStream_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","newDirectoryStream",P1]))
-
-	Func newDirectoryStream_2 P1,P2
-		return jFinish(java_do("scall",["java.nio.file.Files","newDirectoryStream",P1,P2]))
-
-	Func newInputStream_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","newInputStream",P1]))
+		return jFinish(java_do("scallone",["java.nio.file.Files","newDirectoryStream",P1]))
 
 	Func newInputStream P1,P2
 		return jFinish(java_do("scall",["java.nio.file.Files","newInputStream",P1,P2]))
 
-	Func newOutputStream_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","newOutputStream",P1]))
-
 	Func newOutputStream P1,P2
 		return jFinish(java_do("scall",["java.nio.file.Files","newOutputStream",P1,P2]))
-
-	Func notExists_1 P1
-		return java_do("scall",["java.nio.file.Files","notExists",P1])
 
 	Func notExists P1,P2
 		return java_do("scall",["java.nio.file.Files","notExists",P1,P2])
@@ -1123,52 +967,25 @@ Class Files from Object
 		return jFinish(java_do("scall",["java.nio.file.Files","readAllBytes",P1]))
 
 	Func readAllLines P1
-		return jFinish(java_do("scall",["java.nio.file.Files","readAllLines",P1]))
-
-	Func readAllLines_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","readAllLines",P1]))
-
-	Func readAllLines_2 P1,P2
-		return jFinish(java_do("scall",["java.nio.file.Files","readAllLines",P1,P2]))
-
-	Func readAttributes_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","readAttributes",P1]))
+		return jFinish(java_do("scallone",["java.nio.file.Files","readAllLines",P1]))
 
 	Func readAttributes P1,P2,P3
 		return jFinish(java_do("scall",["java.nio.file.Files","readAttributes",P1,P2,P3]))
 
 	Func readString P1
-		return jFinish(java_do("scall",["java.nio.file.Files","readString",P1]))
-
-	Func readString_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","readString",P1]))
-
-	Func readString_2 P1,P2
-		return jFinish(java_do("scall",["java.nio.file.Files","readString",P1,P2]))
+		return jFinish(java_do("scallone",["java.nio.file.Files","readString",P1]))
 
 	Func readSymbolicLink P1
 		return jFinish(java_do("scall",["java.nio.file.Files","readSymbolicLink",P1]))
 
-	Func setAttribute_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","setAttribute",P1]))
-
 	Func setAttribute P1,P2,P3,P4
 		return jFinish(java_do("scall",["java.nio.file.Files","setAttribute",P1,P2,P3,P4]))
-
-	Func setLastModifiedTime_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","setLastModifiedTime",P1]))
 
 	Func setLastModifiedTime P1,P2
 		return jFinish(java_do("scall",["java.nio.file.Files","setLastModifiedTime",P1,P2]))
 
-	Func setOwner_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","setOwner",P1]))
-
 	Func setOwner P1,P2
 		return jFinish(java_do("scall",["java.nio.file.Files","setOwner",P1,P2]))
-
-	Func setPosixFilePermissions_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","setPosixFilePermissions",P1]))
 
 	Func setPosixFilePermissions P1,P2
 		return jFinish(java_do("scall",["java.nio.file.Files","setPosixFilePermissions",P1,P2]))
@@ -1176,53 +993,17 @@ Class Files from Object
 	Func size P1
 		return java_do("scall",["java.nio.file.Files","size",P1])
 
-	Func walk_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","walk",P1]))
+	Func walk P1
+		return jFinish(java_do("scallone",["java.nio.file.Files","walk",P1]))
 
-	Func walk P1,P2
-		return jFinish(java_do("scall",["java.nio.file.Files","walk",P1,P2]))
+	Func walkFileTree P1
+		return jFinish(java_do("scallone",["java.nio.file.Files","walkFileTree",P1]))
 
-	Func walk_2 P1,P2
-		return jFinish(java_do("scall",["java.nio.file.Files","walk",P1,P2]))
+	Func write P1
+		return jFinish(java_do("scallone",["java.nio.file.Files","write",P1]))
 
-	Func walk_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.nio.file.Files","walk",P1,P2,P3]))
-
-	Func walkFileTree_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","walkFileTree",P1]))
-
-	Func walkFileTree P1,P2
-		return jFinish(java_do("scall",["java.nio.file.Files","walkFileTree",P1,P2]))
-
-	Func walkFileTree_2 P1,P2
-		return jFinish(java_do("scall",["java.nio.file.Files","walkFileTree",P1,P2]))
-
-	Func walkFileTree_4 P1,P2,P3,P4
-		return jFinish(java_do("scall",["java.nio.file.Files","walkFileTree",P1,P2,P3,P4]))
-
-	Func write_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","write",P1]))
-
-	Func write P1,P2,P3
-		return jFinish(java_do("scall",["java.nio.file.Files","write",P1,P2,P3]))
-
-	Func write_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.nio.file.Files","write",P1,P2,P3]))
-
-	Func write_4 P1,P2,P3,P4
-		return jFinish(java_do("scall",["java.nio.file.Files","write",P1,P2,P3,P4]))
-
-	Func writeString_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Files","writeString",P1]))
-
-	Func writeString P1,P2,P3
-		return jFinish(java_do("scall",["java.nio.file.Files","writeString",P1,P2,P3]))
-
-	Func writeString_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.nio.file.Files","writeString",P1,P2,P3]))
-
-	Func writeString_4 P1,P2,P3,P4
-		return jFinish(java_do("scall",["java.nio.file.Files","writeString",P1,P2,P3,P4]))
+	Func writeString P1
+		return jFinish(java_do("scallone",["java.nio.file.Files","writeString",P1]))
 
 # java.nio.file.InvalidPathException (class)
 Class InvalidPathException from IllegalArgumentException
@@ -1278,10 +1059,7 @@ Class LinkOption from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.nio.file.LinkOption","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.nio.file.LinkOption","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.nio.file.LinkOption","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.nio.file.LinkOption","values"]))
@@ -1463,37 +1241,16 @@ Class Path from JavaObject
 		return jFinish(java_do("call",[nHandle,"normalize"]))
 
 	Func of P1
-		return jFinish(java_do("scall",["java.nio.file.Path","of",P1]))
+		return jFinish(java_do("scallone",["java.nio.file.Path","of",P1]))
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Path","of",P1]))
-
-	Func of_2 P1,P2
-		return jFinish(java_do("scall",["java.nio.file.Path","of",P1,P2]))
-
-	Func register_1 P1
-		return jFinish(java_do("call",[nHandle,"register",P1]))
-
-	Func register P1,P2
-		return jFinish(java_do("call",[nHandle,"register",P1,P2]))
-
-	Func register_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"register",P1,P2]))
-
-	Func register_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"register",P1,P2,P3]))
+	Func register P1
+		return jFinish(java_do("callone",[nHandle,"register",P1]))
 
 	Func relativize P1
 		return jFinish(java_do("call",[nHandle,"relativize",P1]))
 
 	Func resolve P1
-		return jFinish(java_do("call",[nHandle,"resolve",P1]))
-
-	Func resolve_1 P1
-		return jFinish(java_do("call",[nHandle,"resolve",P1]))
-
-	Func resolve_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"resolve",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"resolve",P1]))
 
 	Func resolveSibling P1
 		return jFinish(java_do("call",[nHandle,"resolveSibling",P1]))
@@ -1503,9 +1260,6 @@ Class Path from JavaObject
 
 	Func startsWith P1
 		return java_do("call",[nHandle,"startsWith",P1])
-
-	Func subpath_1 P1
-		return jFinish(java_do("call",[nHandle,"subpath",P1]))
 
 	Func subpath P1,P2
 		return jFinish(java_do("call",[nHandle,"subpath",P1,P2]))
@@ -1518,9 +1272,6 @@ Class Path from JavaObject
 
 	Func toRealPath P1
 		return jFinish(java_do("call",[nHandle,"toRealPath",P1]))
-
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
 
 	Func toUri
 		return jFinish(java_do("call",[nHandle,"toUri"]))
@@ -1571,13 +1322,7 @@ Class Paths from Object
 		return self
 
 	Func @get P1
-		return jFinish(java_do("scall",["java.nio.file.Paths","get",P1]))
-
-	Func @get_1 P1
-		return jFinish(java_do("scall",["java.nio.file.Paths","get",P1]))
-
-	Func @get_2 P1,P2
-		return jFinish(java_do("scall",["java.nio.file.Paths","get",P1,P2]))
+		return jFinish(java_do("scallone",["java.nio.file.Paths","get",P1]))
 
 # java.nio.file.ProviderMismatchException (class)
 Class ProviderMismatchException from IllegalArgumentException
@@ -1682,33 +1427,17 @@ Class SecureDirectoryStream from JavaObject
 		return self
 
 	Func getFileAttributeView P1
-		return jFinish(java_do("call",[nHandle,"getFileAttributeView",P1]))
-
-	Func getFileAttributeView_1 P1
-		return jFinish(java_do("call",[nHandle,"getFileAttributeView",P1]))
-
-	Func getFileAttributeView_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"getFileAttributeView",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"getFileAttributeView",P1]))
 
 	Func iterator
 		return jFinish(java_do("call",[nHandle,"iterator"]))
-
-	Func move_1 P1
-		java_do("call",[nHandle,"move",P1])
-		return self
 
 	Func move P1,P2,P3
 		java_do("call",[nHandle,"move",P1,P2,P3])
 		return self
 
-	Func newByteChannel_1 P1
-		return jFinish(java_do("call",[nHandle,"newByteChannel",P1]))
-
 	Func newByteChannel P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"newByteChannel",P1,P2,P3]))
-
-	Func newDirectoryStream_1 P1
-		return jFinish(java_do("call",[nHandle,"newDirectoryStream",P1]))
 
 	Func newDirectoryStream P1,P2
 		return jFinish(java_do("call",[nHandle,"newDirectoryStream",P1,P2]))
@@ -1737,26 +1466,14 @@ Class SimpleFileVisitor from Object
 	Func init
 		return self
 
-	Func postVisitDirectory_1 P1
-		return jFinish(java_do("call",[nHandle,"postVisitDirectory",P1]))
-
 	Func postVisitDirectory P1,P2
 		return jFinish(java_do("call",[nHandle,"postVisitDirectory",P1,P2]))
-
-	Func preVisitDirectory_1 P1
-		return jFinish(java_do("call",[nHandle,"preVisitDirectory",P1]))
 
 	Func preVisitDirectory P1,P2
 		return jFinish(java_do("call",[nHandle,"preVisitDirectory",P1,P2]))
 
-	Func visitFile_1 P1
-		return jFinish(java_do("call",[nHandle,"visitFile",P1]))
-
 	Func visitFile P1,P2
 		return jFinish(java_do("call",[nHandle,"visitFile",P1,P2]))
-
-	Func visitFileFailed_1 P1
-		return jFinish(java_do("call",[nHandle,"visitFileFailed",P1]))
 
 	Func visitFileFailed P1,P2
 		return jFinish(java_do("call",[nHandle,"visitFileFailed",P1,P2]))
@@ -1786,10 +1503,7 @@ Class StandardCopyOption from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.nio.file.StandardCopyOption","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.nio.file.StandardCopyOption","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.nio.file.StandardCopyOption","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.nio.file.StandardCopyOption","values"]))
@@ -1835,10 +1549,7 @@ Class StandardOpenOption from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.nio.file.StandardOpenOption","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.nio.file.StandardOpenOption","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.nio.file.StandardOpenOption","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.nio.file.StandardOpenOption","values"]))
@@ -2053,17 +1764,8 @@ Class WatchService from JavaObject
 		java_do("call",[nHandle,"close"])
 		return self
 
-	Func poll_1 P1
-		return jFinish(java_do("call",[nHandle,"poll",P1]))
-
-	Func poll
-		return jFinish(java_do("call",[nHandle,"poll"]))
-
-	Func poll_0
-		return jFinish(java_do("call",[nHandle,"poll"]))
-
-	Func poll_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"poll",P1,P2]))
+	Func poll P1
+		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
 	Func take
 		return jFinish(java_do("call",[nHandle,"take"]))
@@ -2089,15 +1791,6 @@ Class Watchable from JavaObject
 	Func init
 		return self
 
-	Func register_1 P1
-		return jFinish(java_do("call",[nHandle,"register",P1]))
-
-	Func register P1,P2
-		return jFinish(java_do("call",[nHandle,"register",P1,P2]))
-
-	Func register_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"register",P1,P2]))
-
-	Func register_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"register",P1,P2,P3]))
+	Func register P1
+		return jFinish(java_do("callone",[nHandle,"register",P1]))
 

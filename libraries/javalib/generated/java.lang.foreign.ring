@@ -167,9 +167,6 @@ Class AddressLayout from JavaObject
 	Func order
 		return jFinish(java_do("call",[nHandle,"order"]))
 
-	Func scale_1 P1
-		return java_do("call",[nHandle,"scale",P1])
-
 	Func scale P1,P2
 		return java_do("call",[nHandle,"scale",P1,P2])
 
@@ -185,17 +182,8 @@ Class AddressLayout from JavaObject
 	Func targetLayout
 		return jFinish(java_do("call",[nHandle,"targetLayout"]))
 
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
-	Func varHandle
-		return jFinish(java_do("call",[nHandle,"varHandle"]))
-
-	Func varHandle_0
-		return jFinish(java_do("call",[nHandle,"varHandle"]))
-
-	Func varHandle_1 P1
-		return jFinish(java_do("call",[nHandle,"varHandle",P1]))
+	Func varHandle P1
+		return jFinish(java_do("callone",[nHandle,"varHandle",P1]))
 
 	Func withByteAlignment P1
 		return jFinish(java_do("call",[nHandle,"withByteAlignment",P1]))
@@ -285,25 +273,10 @@ Class Arena from JavaObject
 		return self
 
 	Func allocate P1
-		return jFinish(java_do("call",[nHandle,"allocate",P1]))
-
-	Func allocate_1 P1
-		return jFinish(java_do("call",[nHandle,"allocate",P1]))
-
-	Func allocate_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"allocate",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"allocate",P1]))
 
 	Func allocateFrom P1
-		return jFinish(java_do("call",[nHandle,"allocateFrom",P1]))
-
-	Func allocateFrom_1 P1
-		return jFinish(java_do("call",[nHandle,"allocateFrom",P1]))
-
-	Func allocateFrom_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"allocateFrom",P1,P2]))
-
-	Func allocateFrom_5 P1,P2,P3,P4,P5
-		return jFinish(java_do("call",[nHandle,"allocateFrom",P1,P2,P3,P4,P5]))
+		return jFinish(java_do("callone",[nHandle,"allocateFrom",P1]))
 
 	Func close
 		java_do("call",[nHandle,"close"])
@@ -357,14 +330,8 @@ Class FunctionDescriptor from JavaObject
 	Func dropReturnLayout
 		return jFinish(java_do("call",[nHandle,"dropReturnLayout"]))
 
-	Func insertArgumentLayouts_1 P1
-		return jFinish(java_do("call",[nHandle,"insertArgumentLayouts",P1]))
-
 	Func insertArgumentLayouts P1,P2
 		return jFinish(java_do("call",[nHandle,"insertArgumentLayouts",P1,P2]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.foreign.FunctionDescriptor","of",P1]))
 
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.lang.foreign.FunctionDescriptor","of",P1,P2]))
@@ -426,9 +393,6 @@ Class GroupLayout from JavaObject
 	Func name
 		return jFinish(java_do("call",[nHandle,"name"]))
 
-	Func scale_1 P1
-		return java_do("call",[nHandle,"scale",P1])
-
 	Func scale P1,P2
 		return java_do("call",[nHandle,"scale",P1,P2])
 
@@ -440,9 +404,6 @@ Class GroupLayout from JavaObject
 
 	Func sliceHandle P1
 		return jFinish(java_do("call",[nHandle,"sliceHandle",P1]))
-
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
 
 	Func varHandle P1
 		return jFinish(java_do("call",[nHandle,"varHandle",P1]))
@@ -483,23 +444,11 @@ Class Linker from JavaObject
 	Func defaultLookup
 		return jFinish(java_do("call",[nHandle,"defaultLookup"]))
 
-	Func downcallHandle_1 P1
-		return jFinish(java_do("call",[nHandle,"downcallHandle",P1]))
-
-	Func downcallHandle P1,P2
-		return jFinish(java_do("call",[nHandle,"downcallHandle",P1,P2]))
-
-	Func downcallHandle_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"downcallHandle",P1,P2]))
-
-	Func downcallHandle_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"downcallHandle",P1,P2,P3]))
+	Func downcallHandle P1
+		return jFinish(java_do("callone",[nHandle,"downcallHandle",P1]))
 
 	Func nativeLinker
 		return jFinish(java_do("scall",["java.lang.foreign.Linker","nativeLinker"]))
-
-	Func upcallStub_1 P1
-		return jFinish(java_do("call",[nHandle,"upcallStub",P1]))
 
 	Func upcallStub P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"upcallStub",P1,P2,P3,P4]))
@@ -585,9 +534,6 @@ Class MemoryLayout from JavaObject
 	Func paddingLayout P1
 		return jFinish(java_do("scall",["java.lang.foreign.MemoryLayout","paddingLayout",P1]))
 
-	Func scale_1 P1
-		return java_do("call",[nHandle,"scale",P1])
-
 	Func scale P1,P2
 		return java_do("call",[nHandle,"scale",P1,P2])
 
@@ -597,9 +543,6 @@ Class MemoryLayout from JavaObject
 	Func select P1
 		return jFinish(java_do("call",[nHandle,"select",P1]))
 
-	Func sequenceLayout_1 P1
-		return jFinish(java_do("scall",["java.lang.foreign.MemoryLayout","sequenceLayout",P1]))
-
 	Func sequenceLayout P1,P2
 		return jFinish(java_do("scall",["java.lang.foreign.MemoryLayout","sequenceLayout",P1,P2]))
 
@@ -608,9 +551,6 @@ Class MemoryLayout from JavaObject
 
 	Func structLayout P1
 		return jFinish(java_do("scall",["java.lang.foreign.MemoryLayout","structLayout",P1]))
-
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
 
 	Func unionLayout P1
 		return jFinish(java_do("scall",["java.lang.foreign.MemoryLayout","unionLayout",P1]))
@@ -654,17 +594,8 @@ Class MemoryLayoutPathElement from JavaObject
 	Func groupElement P1
 		return jFinish(java_do("scall",["java.lang.foreign.MemoryLayout$PathElement","groupElement",P1]))
 
-	Func sequenceElement
-		return jFinish(java_do("scall",["java.lang.foreign.MemoryLayout$PathElement","sequenceElement"]))
-
-	Func sequenceElement_0
-		return jFinish(java_do("scall",["java.lang.foreign.MemoryLayout$PathElement","sequenceElement"]))
-
-	Func sequenceElement_1 P1
-		return jFinish(java_do("scall",["java.lang.foreign.MemoryLayout$PathElement","sequenceElement",P1]))
-
-	Func sequenceElement_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.foreign.MemoryLayout$PathElement","sequenceElement",P1,P2]))
+	Func sequenceElement P1
+		return jFinish(java_do("scallone",["java.lang.foreign.MemoryLayout$PathElement","sequenceElement",P1]))
 
 # java.lang.foreign.MemorySegment (interface)
 Class MemorySegment from JavaObject
@@ -701,38 +632,13 @@ Class MemorySegment from JavaObject
 		return jFinish(java_do("call",[nHandle,"asReadOnly"]))
 
 	Func asSlice P1
-		return jFinish(java_do("call",[nHandle,"asSlice",P1]))
-
-	Func asSlice_1 P1
-		return jFinish(java_do("call",[nHandle,"asSlice",P1]))
-
-	Func asSlice_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"asSlice",P1,P2]))
-
-	Func asSlice_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"asSlice",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"asSlice",P1]))
 
 	Func byteSize
 		return java_do("call",[nHandle,"byteSize"])
 
-	Func copy_1 P1
-		java_do("scall",["java.lang.foreign.MemorySegment","copy",P1])
-		return 1
-
-	Func copy P1,P2,P3,P4,P5
-		java_do("scall",["java.lang.foreign.MemorySegment","copy",P1,P2,P3,P4,P5])
-		return 1
-
-	Func copy_5 P1,P2,P3,P4,P5
-		java_do("scall",["java.lang.foreign.MemorySegment","copy",P1,P2,P3,P4,P5])
-		return 1
-
-	Func copy_6 P1,P2,P3,P4,P5,P6
-		java_do("scall",["java.lang.foreign.MemorySegment","copy",P1,P2,P3,P4,P5,P6])
-		return 1
-
-	Func copy_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("scall",["java.lang.foreign.MemorySegment","copy",P1,P2,P3,P4,P5,P6,P7])
+	Func copy P1
+		java_do("scallone",["java.lang.foreign.MemorySegment","copy",P1])
 		return 1
 
 	Func copyFrom P1
@@ -751,26 +657,14 @@ Class MemorySegment from JavaObject
 		java_do("call",[nHandle,"force"])
 		return self
 
-	Func @get_1 P1
-		return jFinish(java_do("call",[nHandle,"get",P1]))
-
 	Func @get P1,P2
 		return jFinish(java_do("call",[nHandle,"get",P1,P2]))
-
-	Func getAtIndex_1 P1
-		return jFinish(java_do("call",[nHandle,"getAtIndex",P1]))
 
 	Func getAtIndex P1,P2
 		return jFinish(java_do("call",[nHandle,"getAtIndex",P1,P2]))
 
 	Func getString P1
-		return jFinish(java_do("call",[nHandle,"getString",P1]))
-
-	Func getString_1 P1
-		return jFinish(java_do("call",[nHandle,"getString",P1]))
-
-	Func getString_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getString",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"getString",P1]))
 
 	Func hashCode
 		return java_do("call",[nHandle,"hashCode"])
@@ -801,13 +695,10 @@ Class MemorySegment from JavaObject
 		return java_do("call",[nHandle,"maxByteAlignment"])
 
 	Func mismatch P1
-		return java_do("call",[nHandle,"mismatch",P1])
-
-	Func mismatch_1 P1
-		return java_do("call",[nHandle,"mismatch",P1])
-
-	Func mismatch_6 P1,P2,P3,P4,P5,P6
-		return java_do("scall",["java.lang.foreign.MemorySegment","mismatch",P1,P2,P3,P4,P5,P6])
+		if nHandle = 0
+			return java_do("scallone",["java.lang.foreign.MemorySegment","mismatch",P1])
+		ok
+		return java_do("callone",[nHandle,"mismatch",P1])
 
 	Func ofAddress P1
 		return jFinish(java_do("scall",["java.lang.foreign.MemorySegment","ofAddress",P1]))
@@ -819,50 +710,21 @@ Class MemorySegment from JavaObject
 		return jFinish(java_do("scall",["java.lang.foreign.MemorySegment","ofBuffer",P1]))
 
 	Func reinterpret P1
-		return jFinish(java_do("call",[nHandle,"reinterpret",P1]))
-
-	Func reinterpret_1 P1
-		return jFinish(java_do("call",[nHandle,"reinterpret",P1]))
-
-	Func reinterpret_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"reinterpret",P1,P2]))
-
-	Func reinterpret_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"reinterpret",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"reinterpret",P1]))
 
 	Func scope
 		return jFinish(java_do("call",[nHandle,"scope"]))
 
-	Func set_1 P1
-		java_do("call",[nHandle,"set",P1])
-		return self
-
 	Func set P1,P2,P3
 		java_do("call",[nHandle,"set",P1,P2,P3])
-		return self
-
-	Func setAtIndex_1 P1
-		java_do("call",[nHandle,"setAtIndex",P1])
 		return self
 
 	Func setAtIndex P1,P2,P3
 		java_do("call",[nHandle,"setAtIndex",P1,P2,P3])
 		return self
 
-	Func setString_1 P1
-		java_do("call",[nHandle,"setString",P1])
-		return self
-
-	Func setString P1,P2
-		java_do("call",[nHandle,"setString",P1,P2])
-		return self
-
-	Func setString_2 P1,P2
-		java_do("call",[nHandle,"setString",P1,P2])
-		return self
-
-	Func setString_3 P1,P2,P3
-		java_do("call",[nHandle,"setString",P1,P2,P3])
+	Func setString P1
+		java_do("callone",[nHandle,"setString",P1])
 		return self
 
 	Func spliterator P1
@@ -953,9 +815,6 @@ Class PaddingLayout from JavaObject
 	Func name
 		return jFinish(java_do("call",[nHandle,"name"]))
 
-	Func scale_1 P1
-		return java_do("call",[nHandle,"scale",P1])
-
 	Func scale P1,P2
 		return java_do("call",[nHandle,"scale",P1,P2])
 
@@ -967,9 +826,6 @@ Class PaddingLayout from JavaObject
 
 	Func sliceHandle P1
 		return jFinish(java_do("call",[nHandle,"sliceHandle",P1]))
-
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
 
 	Func varHandle P1
 		return jFinish(java_do("call",[nHandle,"varHandle",P1]))
@@ -1005,25 +861,10 @@ Class SegmentAllocator from JavaObject
 		return self
 
 	Func allocate P1
-		return jFinish(java_do("call",[nHandle,"allocate",P1]))
-
-	Func allocate_1 P1
-		return jFinish(java_do("call",[nHandle,"allocate",P1]))
-
-	Func allocate_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"allocate",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"allocate",P1]))
 
 	Func allocateFrom P1
-		return jFinish(java_do("call",[nHandle,"allocateFrom",P1]))
-
-	Func allocateFrom_1 P1
-		return jFinish(java_do("call",[nHandle,"allocateFrom",P1]))
-
-	Func allocateFrom_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"allocateFrom",P1,P2]))
-
-	Func allocateFrom_5 P1,P2,P3,P4,P5
-		return jFinish(java_do("call",[nHandle,"allocateFrom",P1,P2,P3,P4,P5]))
+		return jFinish(java_do("callone",[nHandle,"allocateFrom",P1]))
 
 	Func prefixAllocator P1
 		return jFinish(java_do("scall",["java.lang.foreign.SegmentAllocator","prefixAllocator",P1]))
@@ -1088,9 +929,6 @@ Class SequenceLayout from JavaObject
 	Func reshape P1
 		return jFinish(java_do("call",[nHandle,"reshape",P1]))
 
-	Func scale_1 P1
-		return java_do("call",[nHandle,"scale",P1])
-
 	Func scale P1,P2
 		return java_do("call",[nHandle,"scale",P1,P2])
 
@@ -1102,9 +940,6 @@ Class SequenceLayout from JavaObject
 
 	Func sliceHandle P1
 		return jFinish(java_do("call",[nHandle,"sliceHandle",P1]))
-
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
 
 	Func varHandle P1
 		return jFinish(java_do("call",[nHandle,"varHandle",P1]))
@@ -1169,9 +1004,6 @@ Class StructLayout from JavaObject
 	Func name
 		return jFinish(java_do("call",[nHandle,"name"]))
 
-	Func scale_1 P1
-		return java_do("call",[nHandle,"scale",P1])
-
 	Func scale P1,P2
 		return java_do("call",[nHandle,"scale",P1,P2])
 
@@ -1183,9 +1015,6 @@ Class StructLayout from JavaObject
 
 	Func sliceHandle P1
 		return jFinish(java_do("call",[nHandle,"sliceHandle",P1]))
-
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
 
 	Func varHandle P1
 		return jFinish(java_do("call",[nHandle,"varHandle",P1]))
@@ -1225,9 +1054,6 @@ Class SymbolLookup from JavaObject
 
 	Func findOrThrow P1
 		return jFinish(java_do("call",[nHandle,"findOrThrow",P1]))
-
-	Func libraryLookup_1 P1
-		return jFinish(java_do("scall",["java.lang.foreign.SymbolLookup","libraryLookup",P1]))
 
 	Func libraryLookup P1,P2
 		return jFinish(java_do("scall",["java.lang.foreign.SymbolLookup","libraryLookup",P1,P2]))
@@ -1286,9 +1112,6 @@ Class UnionLayout from JavaObject
 	Func name
 		return jFinish(java_do("call",[nHandle,"name"]))
 
-	Func scale_1 P1
-		return java_do("call",[nHandle,"scale",P1])
-
 	Func scale P1,P2
 		return java_do("call",[nHandle,"scale",P1,P2])
 
@@ -1300,9 +1123,6 @@ Class UnionLayout from JavaObject
 
 	Func sliceHandle P1
 		return jFinish(java_do("call",[nHandle,"sliceHandle",P1]))
-
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
 
 	Func varHandle P1
 		return jFinish(java_do("call",[nHandle,"varHandle",P1]))
@@ -1383,9 +1203,6 @@ Class ValueLayout from JavaObject
 	Func order
 		return jFinish(java_do("call",[nHandle,"order"]))
 
-	Func scale_1 P1
-		return java_do("call",[nHandle,"scale",P1])
-
 	Func scale P1,P2
 		return java_do("call",[nHandle,"scale",P1,P2])
 
@@ -1398,17 +1215,8 @@ Class ValueLayout from JavaObject
 	Func sliceHandle P1
 		return jFinish(java_do("call",[nHandle,"sliceHandle",P1]))
 
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
-	Func varHandle
-		return jFinish(java_do("call",[nHandle,"varHandle"]))
-
-	Func varHandle_0
-		return jFinish(java_do("call",[nHandle,"varHandle"]))
-
-	Func varHandle_1 P1
-		return jFinish(java_do("call",[nHandle,"varHandle",P1]))
+	Func varHandle P1
+		return jFinish(java_do("callone",[nHandle,"varHandle",P1]))
 
 	Func withByteAlignment P1
 		return jFinish(java_do("call",[nHandle,"withByteAlignment",P1]))
@@ -1537,9 +1345,6 @@ Class ValueLayoutOfByte from JavaObject
 	Func order
 		return jFinish(java_do("call",[nHandle,"order"]))
 
-	Func scale_1 P1
-		return java_do("call",[nHandle,"scale",P1])
-
 	Func scale P1,P2
 		return java_do("call",[nHandle,"scale",P1,P2])
 
@@ -1552,17 +1357,8 @@ Class ValueLayoutOfByte from JavaObject
 	Func sliceHandle P1
 		return jFinish(java_do("call",[nHandle,"sliceHandle",P1]))
 
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
-	Func varHandle
-		return jFinish(java_do("call",[nHandle,"varHandle"]))
-
-	Func varHandle_0
-		return jFinish(java_do("call",[nHandle,"varHandle"]))
-
-	Func varHandle_1 P1
-		return jFinish(java_do("call",[nHandle,"varHandle",P1]))
+	Func varHandle P1
+		return jFinish(java_do("callone",[nHandle,"varHandle",P1]))
 
 	Func withByteAlignment P1
 		return jFinish(java_do("call",[nHandle,"withByteAlignment",P1]))
@@ -1691,9 +1487,6 @@ Class ValueLayoutOfBoolean from JavaObject
 	Func order
 		return jFinish(java_do("call",[nHandle,"order"]))
 
-	Func scale_1 P1
-		return java_do("call",[nHandle,"scale",P1])
-
 	Func scale P1,P2
 		return java_do("call",[nHandle,"scale",P1,P2])
 
@@ -1706,17 +1499,8 @@ Class ValueLayoutOfBoolean from JavaObject
 	Func sliceHandle P1
 		return jFinish(java_do("call",[nHandle,"sliceHandle",P1]))
 
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
-	Func varHandle
-		return jFinish(java_do("call",[nHandle,"varHandle"]))
-
-	Func varHandle_0
-		return jFinish(java_do("call",[nHandle,"varHandle"]))
-
-	Func varHandle_1 P1
-		return jFinish(java_do("call",[nHandle,"varHandle",P1]))
+	Func varHandle P1
+		return jFinish(java_do("callone",[nHandle,"varHandle",P1]))
 
 	Func withByteAlignment P1
 		return jFinish(java_do("call",[nHandle,"withByteAlignment",P1]))
@@ -1845,9 +1629,6 @@ Class ValueLayoutOfChar from JavaObject
 	Func order
 		return jFinish(java_do("call",[nHandle,"order"]))
 
-	Func scale_1 P1
-		return java_do("call",[nHandle,"scale",P1])
-
 	Func scale P1,P2
 		return java_do("call",[nHandle,"scale",P1,P2])
 
@@ -1860,17 +1641,8 @@ Class ValueLayoutOfChar from JavaObject
 	Func sliceHandle P1
 		return jFinish(java_do("call",[nHandle,"sliceHandle",P1]))
 
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
-	Func varHandle
-		return jFinish(java_do("call",[nHandle,"varHandle"]))
-
-	Func varHandle_0
-		return jFinish(java_do("call",[nHandle,"varHandle"]))
-
-	Func varHandle_1 P1
-		return jFinish(java_do("call",[nHandle,"varHandle",P1]))
+	Func varHandle P1
+		return jFinish(java_do("callone",[nHandle,"varHandle",P1]))
 
 	Func withByteAlignment P1
 		return jFinish(java_do("call",[nHandle,"withByteAlignment",P1]))
@@ -1999,9 +1771,6 @@ Class ValueLayoutOfShort from JavaObject
 	Func order
 		return jFinish(java_do("call",[nHandle,"order"]))
 
-	Func scale_1 P1
-		return java_do("call",[nHandle,"scale",P1])
-
 	Func scale P1,P2
 		return java_do("call",[nHandle,"scale",P1,P2])
 
@@ -2014,17 +1783,8 @@ Class ValueLayoutOfShort from JavaObject
 	Func sliceHandle P1
 		return jFinish(java_do("call",[nHandle,"sliceHandle",P1]))
 
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
-	Func varHandle
-		return jFinish(java_do("call",[nHandle,"varHandle"]))
-
-	Func varHandle_0
-		return jFinish(java_do("call",[nHandle,"varHandle"]))
-
-	Func varHandle_1 P1
-		return jFinish(java_do("call",[nHandle,"varHandle",P1]))
+	Func varHandle P1
+		return jFinish(java_do("callone",[nHandle,"varHandle",P1]))
 
 	Func withByteAlignment P1
 		return jFinish(java_do("call",[nHandle,"withByteAlignment",P1]))
@@ -2153,9 +1913,6 @@ Class ValueLayoutOfInt from JavaObject
 	Func order
 		return jFinish(java_do("call",[nHandle,"order"]))
 
-	Func scale_1 P1
-		return java_do("call",[nHandle,"scale",P1])
-
 	Func scale P1,P2
 		return java_do("call",[nHandle,"scale",P1,P2])
 
@@ -2168,17 +1925,8 @@ Class ValueLayoutOfInt from JavaObject
 	Func sliceHandle P1
 		return jFinish(java_do("call",[nHandle,"sliceHandle",P1]))
 
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
-	Func varHandle
-		return jFinish(java_do("call",[nHandle,"varHandle"]))
-
-	Func varHandle_0
-		return jFinish(java_do("call",[nHandle,"varHandle"]))
-
-	Func varHandle_1 P1
-		return jFinish(java_do("call",[nHandle,"varHandle",P1]))
+	Func varHandle P1
+		return jFinish(java_do("callone",[nHandle,"varHandle",P1]))
 
 	Func withByteAlignment P1
 		return jFinish(java_do("call",[nHandle,"withByteAlignment",P1]))
@@ -2307,9 +2055,6 @@ Class ValueLayoutOfLong from JavaObject
 	Func order
 		return jFinish(java_do("call",[nHandle,"order"]))
 
-	Func scale_1 P1
-		return java_do("call",[nHandle,"scale",P1])
-
 	Func scale P1,P2
 		return java_do("call",[nHandle,"scale",P1,P2])
 
@@ -2322,17 +2067,8 @@ Class ValueLayoutOfLong from JavaObject
 	Func sliceHandle P1
 		return jFinish(java_do("call",[nHandle,"sliceHandle",P1]))
 
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
-	Func varHandle
-		return jFinish(java_do("call",[nHandle,"varHandle"]))
-
-	Func varHandle_0
-		return jFinish(java_do("call",[nHandle,"varHandle"]))
-
-	Func varHandle_1 P1
-		return jFinish(java_do("call",[nHandle,"varHandle",P1]))
+	Func varHandle P1
+		return jFinish(java_do("callone",[nHandle,"varHandle",P1]))
 
 	Func withByteAlignment P1
 		return jFinish(java_do("call",[nHandle,"withByteAlignment",P1]))
@@ -2461,9 +2197,6 @@ Class ValueLayoutOfFloat from JavaObject
 	Func order
 		return jFinish(java_do("call",[nHandle,"order"]))
 
-	Func scale_1 P1
-		return java_do("call",[nHandle,"scale",P1])
-
 	Func scale P1,P2
 		return java_do("call",[nHandle,"scale",P1,P2])
 
@@ -2476,17 +2209,8 @@ Class ValueLayoutOfFloat from JavaObject
 	Func sliceHandle P1
 		return jFinish(java_do("call",[nHandle,"sliceHandle",P1]))
 
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
-	Func varHandle
-		return jFinish(java_do("call",[nHandle,"varHandle"]))
-
-	Func varHandle_0
-		return jFinish(java_do("call",[nHandle,"varHandle"]))
-
-	Func varHandle_1 P1
-		return jFinish(java_do("call",[nHandle,"varHandle",P1]))
+	Func varHandle P1
+		return jFinish(java_do("callone",[nHandle,"varHandle",P1]))
 
 	Func withByteAlignment P1
 		return jFinish(java_do("call",[nHandle,"withByteAlignment",P1]))
@@ -2615,9 +2339,6 @@ Class ValueLayoutOfDouble from JavaObject
 	Func order
 		return jFinish(java_do("call",[nHandle,"order"]))
 
-	Func scale_1 P1
-		return java_do("call",[nHandle,"scale",P1])
-
 	Func scale P1,P2
 		return java_do("call",[nHandle,"scale",P1,P2])
 
@@ -2630,17 +2351,8 @@ Class ValueLayoutOfDouble from JavaObject
 	Func sliceHandle P1
 		return jFinish(java_do("call",[nHandle,"sliceHandle",P1]))
 
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
-	Func varHandle
-		return jFinish(java_do("call",[nHandle,"varHandle"]))
-
-	Func varHandle_0
-		return jFinish(java_do("call",[nHandle,"varHandle"]))
-
-	Func varHandle_1 P1
-		return jFinish(java_do("call",[nHandle,"varHandle",P1]))
+	Func varHandle P1
+		return jFinish(java_do("callone",[nHandle,"varHandle",P1]))
 
 	Func withByteAlignment P1
 		return jFinish(java_do("call",[nHandle,"withByteAlignment",P1]))

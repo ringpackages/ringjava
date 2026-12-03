@@ -62,9 +62,6 @@ Class AbstractResourceBundleProvider from Object
 	Func init
 		return self
 
-	Func getBundle_1 P1
-		return jFinish(java_do("call",[nHandle,"getBundle",P1]))
-
 	Func getBundle P1,P2
 		return jFinish(java_do("call",[nHandle,"getBundle",P1,P2]))
 
@@ -143,14 +140,8 @@ Class CalendarNameProvider from LocaleServiceProvider
 	Func init
 		return self
 
-	Func getDisplayName_1 P1
-		return jFinish(java_do("call",[nHandle,"getDisplayName",P1]))
-
 	Func getDisplayName P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"getDisplayName",P1,P2,P3,P4,P5]))
-
-	Func getDisplayNames_1 P1
-		return jFinish(java_do("call",[nHandle,"getDisplayNames",P1]))
 
 	Func getDisplayNames P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getDisplayNames",P1,P2,P3,P4]))
@@ -176,14 +167,8 @@ Class CurrencyNameProvider from LocaleServiceProvider
 	Func init
 		return self
 
-	Func getDisplayName_1 P1
-		return jFinish(java_do("call",[nHandle,"getDisplayName",P1]))
-
 	Func getDisplayName P1,P2
 		return jFinish(java_do("call",[nHandle,"getDisplayName",P1,P2]))
-
-	Func getSymbol_1 P1
-		return jFinish(java_do("call",[nHandle,"getSymbol",P1]))
 
 	Func getSymbol P1,P2
 		return jFinish(java_do("call",[nHandle,"getSymbol",P1,P2]))
@@ -209,38 +194,20 @@ Class LocaleNameProvider from LocaleServiceProvider
 	Func init
 		return self
 
-	Func getDisplayCountry_1 P1
-		return jFinish(java_do("call",[nHandle,"getDisplayCountry",P1]))
-
 	Func getDisplayCountry P1,P2
 		return jFinish(java_do("call",[nHandle,"getDisplayCountry",P1,P2]))
-
-	Func getDisplayLanguage_1 P1
-		return jFinish(java_do("call",[nHandle,"getDisplayLanguage",P1]))
 
 	Func getDisplayLanguage P1,P2
 		return jFinish(java_do("call",[nHandle,"getDisplayLanguage",P1,P2]))
 
-	Func getDisplayScript_1 P1
-		return jFinish(java_do("call",[nHandle,"getDisplayScript",P1]))
-
 	Func getDisplayScript P1,P2
 		return jFinish(java_do("call",[nHandle,"getDisplayScript",P1,P2]))
-
-	Func getDisplayUnicodeExtensionKey_1 P1
-		return jFinish(java_do("call",[nHandle,"getDisplayUnicodeExtensionKey",P1]))
 
 	Func getDisplayUnicodeExtensionKey P1,P2
 		return jFinish(java_do("call",[nHandle,"getDisplayUnicodeExtensionKey",P1,P2]))
 
-	Func getDisplayUnicodeExtensionType_1 P1
-		return jFinish(java_do("call",[nHandle,"getDisplayUnicodeExtensionType",P1]))
-
 	Func getDisplayUnicodeExtensionType P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getDisplayUnicodeExtensionType",P1,P2,P3]))
-
-	Func getDisplayVariant_1 P1
-		return jFinish(java_do("call",[nHandle,"getDisplayVariant",P1]))
 
 	Func getDisplayVariant P1,P2
 		return jFinish(java_do("call",[nHandle,"getDisplayVariant",P1,P2]))
@@ -290,9 +257,6 @@ Class ResourceBundleProvider from JavaObject
 	Func init
 		return self
 
-	Func getBundle_1 P1
-		return jFinish(java_do("call",[nHandle,"getBundle",P1]))
-
 	Func getBundle P1,P2
 		return jFinish(java_do("call",[nHandle,"getBundle",P1,P2]))
 
@@ -317,14 +281,8 @@ Class TimeZoneNameProvider from LocaleServiceProvider
 	Func init
 		return self
 
-	Func getDisplayName_1 P1
-		return jFinish(java_do("call",[nHandle,"getDisplayName",P1]))
-
 	Func getDisplayName P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"getDisplayName",P1,P2,P3,P4]))
-
-	Func getGenericDisplayName_1 P1
-		return jFinish(java_do("call",[nHandle,"getGenericDisplayName",P1]))
 
 	Func getGenericDisplayName P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getGenericDisplayName",P1,P2,P3]))
@@ -358,9 +316,6 @@ Class ToolProvider from JavaObject
 
 	Func name
 		return jFinish(java_do("call",[nHandle,"name"]))
-
-	Func run_1 P1
-		return java_do("call",[nHandle,"run",P1])
 
 	Func run P1,P2,P3
 		return java_do("call",[nHandle,"run",P1,P2,P3])

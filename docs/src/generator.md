@@ -22,9 +22,9 @@ Class ArrayList from AbstractList
 	if classname(self) = "arraylist"            # "new ArrayList" (no parentheses) or an object that came from Java
 		...
 	Func init P1                                # the constructor with the smallest number of values (one or more)
-	Func add P1                                 # Java add(E): the arity with the smallest number of parameters
-	Func add_1 P1                               # every arity of a name that has several
-	Func add_2 P1,P2
+	Func add P1                                 # Java add(E) and add(int,E): a name with several arities has one parameter
+	Func ensureCapacity P1                      # a name with one arity keeps its parameters
+	Func @toString P1                           # toString() is the method of JavaObject; the forms with parameters are @toString
 	Func GetSomeField / SetSomeField            # public fields (attributes)
 ```
 
@@ -37,4 +37,4 @@ Class ArrayList from AbstractList
 
 ## Numbers
 
-The manifest of this step makes 181 packages and about 4,100 classes (262,000 lines) from 18 modules in about two seconds. More modules (`jdk.*`) and the classes of Maven packages come with the next steps.
+The manifest of this step makes 181 packages and about 4,100 classes (233,000 lines) from 18 modules in about two seconds. More modules (`jdk.*`) and the classes of Maven packages come with the next steps.

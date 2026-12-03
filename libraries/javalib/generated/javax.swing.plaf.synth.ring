@@ -541,10 +541,6 @@ Class SynthButtonUI from BasicButtonUI
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
 
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
-
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
 		return self
@@ -604,10 +600,6 @@ Class SynthMenuItemUI from BasicMenuItemUI
 
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
-
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
 
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
@@ -753,10 +745,6 @@ Class SynthColorChooserUI from BasicColorChooserUI
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
 
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
-
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
 		return self
@@ -816,10 +804,6 @@ Class SynthComboBoxUI from BasicComboBoxUI
 
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
-
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
 
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
@@ -964,10 +948,6 @@ Class SynthDesktopIconUI from BasicDesktopIconUI
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
 
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
-
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
 		return self
@@ -1027,10 +1007,6 @@ Class SynthDesktopPaneUI from BasicDesktopPaneUI
 
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
-
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
 
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
@@ -1092,10 +1068,6 @@ Class SynthEditorPaneUI from BasicEditorPaneUI
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
 
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
-
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
 		return self
@@ -1151,10 +1123,6 @@ Class SynthTextFieldUI from BasicTextFieldUI
 
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
-
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
 
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
@@ -1223,36 +1191,15 @@ Class SynthGraphicsUtils from Object
 	Func init
 		return self
 
-	Func computeStringWidth_1 P1
-		return java_do("call",[nHandle,"computeStringWidth",P1])
-
 	Func computeStringWidth P1,P2,P3,P4
 		return java_do("call",[nHandle,"computeStringWidth",P1,P2,P3,P4])
 
-	Func drawLine_1 P1
-		java_do("call",[nHandle,"drawLine",P1])
+	Func drawLine P1
+		java_do("callone",[nHandle,"drawLine",P1])
 		return self
-
-	Func drawLine P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"drawLine",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func drawLine_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"drawLine",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func drawLine_8 P1,P2,P3,P4,P5,P6,P7,P8
-		java_do("call",[nHandle,"drawLine",P1,P2,P3,P4,P5,P6,P7,P8])
-		return self
-
-	Func getIconHeight_1 P1
-		return java_do("scall",["javax.swing.plaf.synth.SynthGraphicsUtils","getIconHeight",P1])
 
 	Func getIconHeight P1,P2
 		return java_do("scall",["javax.swing.plaf.synth.SynthGraphicsUtils","getIconHeight",P1,P2])
-
-	Func getIconWidth_1 P1
-		return java_do("scall",["javax.swing.plaf.synth.SynthGraphicsUtils","getIconWidth",P1])
 
 	Func getIconWidth P1,P2
 		return java_do("scall",["javax.swing.plaf.synth.SynthGraphicsUtils","getIconWidth",P1,P2])
@@ -1260,56 +1207,24 @@ Class SynthGraphicsUtils from Object
 	Func getMaximumCharHeight P1
 		return java_do("call",[nHandle,"getMaximumCharHeight",P1])
 
-	Func getMaximumSize_1 P1
-		return jFinish(java_do("call",[nHandle,"getMaximumSize",P1]))
-
 	Func getMaximumSize P1,P2,P3,P4,P5,P6,P7,P8,P9,P10
 		return jFinish(java_do("call",[nHandle,"getMaximumSize",P1,P2,P3,P4,P5,P6,P7,P8,P9,P10]))
-
-	Func getMinimumSize_1 P1
-		return jFinish(java_do("call",[nHandle,"getMinimumSize",P1]))
 
 	Func getMinimumSize P1,P2,P3,P4,P5,P6,P7,P8,P9,P10
 		return jFinish(java_do("call",[nHandle,"getMinimumSize",P1,P2,P3,P4,P5,P6,P7,P8,P9,P10]))
 
-	Func getPreferredSize_1 P1
-		return jFinish(java_do("call",[nHandle,"getPreferredSize",P1]))
-
 	Func getPreferredSize P1,P2,P3,P4,P5,P6,P7,P8,P9,P10
 		return jFinish(java_do("call",[nHandle,"getPreferredSize",P1,P2,P3,P4,P5,P6,P7,P8,P9,P10]))
 
-	Func layoutText_1 P1
-		return jFinish(java_do("call",[nHandle,"layoutText",P1]))
-
 	Func layoutText P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11,P12
 		return jFinish(java_do("call",[nHandle,"layoutText",P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11,P12]))
-
-	Func paintIcon_1 P1
-		java_do("scall",["javax.swing.plaf.synth.SynthGraphicsUtils","paintIcon",P1])
-		return 1
 
 	Func paintIcon P1,P2,P3,P4,P5,P6,P7
 		java_do("scall",["javax.swing.plaf.synth.SynthGraphicsUtils","paintIcon",P1,P2,P3,P4,P5,P6,P7])
 		return 1
 
-	Func paintText_1 P1
-		java_do("call",[nHandle,"paintText",P1])
-		return self
-
-	Func paintText P1,P2,P3,P4,P5
-		java_do("call",[nHandle,"paintText",P1,P2,P3,P4,P5])
-		return self
-
-	Func paintText_5 P1,P2,P3,P4,P5
-		java_do("call",[nHandle,"paintText",P1,P2,P3,P4,P5])
-		return self
-
-	Func paintText_6 P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintText",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintText_11 P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11
-		java_do("call",[nHandle,"paintText",P1,P2,P3,P4,P5,P6,P7,P8,P9,P10,P11])
+	Func paintText P1
+		java_do("callone",[nHandle,"paintText",P1])
 		return self
 
 # javax.swing.plaf.synth.SynthIcon (interface)
@@ -1333,38 +1248,14 @@ Class SynthIcon from JavaObject
 	Func init
 		return self
 
-	Func getIconHeight
-		return java_do("call",[nHandle,"getIconHeight"])
+	Func getIconHeight P1
+		return java_do("callone",[nHandle,"getIconHeight",P1])
 
-	Func getIconHeight_0
-		return java_do("call",[nHandle,"getIconHeight"])
+	Func getIconWidth P1
+		return java_do("callone",[nHandle,"getIconWidth",P1])
 
-	Func getIconHeight_1 P1
-		return java_do("call",[nHandle,"getIconHeight",P1])
-
-	Func getIconWidth
-		return java_do("call",[nHandle,"getIconWidth"])
-
-	Func getIconWidth_0
-		return java_do("call",[nHandle,"getIconWidth"])
-
-	Func getIconWidth_1 P1
-		return java_do("call",[nHandle,"getIconWidth",P1])
-
-	Func paintIcon_1 P1
-		java_do("call",[nHandle,"paintIcon",P1])
-		return self
-
-	Func paintIcon P1,P2,P3,P4
-		java_do("call",[nHandle,"paintIcon",P1,P2,P3,P4])
-		return self
-
-	Func paintIcon_4 P1,P2,P3,P4
-		java_do("call",[nHandle,"paintIcon",P1,P2,P3,P4])
-		return self
-
-	Func paintIcon_6 P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintIcon",P1,P2,P3,P4,P5,P6])
+	Func paintIcon P1
+		java_do("callone",[nHandle,"paintIcon",P1])
 		return self
 
 # javax.swing.plaf.synth.SynthInternalFrameUI (class)
@@ -1400,10 +1291,6 @@ Class SynthInternalFrameUI from BasicInternalFrameUI
 
 	Func installDefaults
 		java_do("call",[nHandle,"installDefaults"])
-		return self
-
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
 		return self
 
 	Func paintBorder P1,P2,P3,P4,P5,P6
@@ -1466,10 +1353,6 @@ Class SynthLabelUI from BasicLabelUI
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
 
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
-
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
 		return self
@@ -1525,10 +1408,6 @@ Class SynthListUI from BasicListUI
 
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
-
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
 
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
@@ -1586,18 +1465,11 @@ Class SynthLookAndFeel from BasicLookAndFeel
 	Func getRegion P1
 		return jFinish(java_do("scall",["javax.swing.plaf.synth.SynthLookAndFeel","getRegion",P1]))
 
-	Func getStyle_1 P1
-		return jFinish(java_do("scall",["javax.swing.plaf.synth.SynthLookAndFeel","getStyle",P1]))
-
 	Func getStyle P1,P2
 		return jFinish(java_do("scall",["javax.swing.plaf.synth.SynthLookAndFeel","getStyle",P1,P2]))
 
 	Func getStyleFactory
 		return jFinish(java_do("scall",["javax.swing.plaf.synth.SynthLookAndFeel","getStyleFactory"]))
-
-	Func @load_1 P1
-		java_do("call",[nHandle,"load",P1])
-		return self
 
 	Func @load P1,P2
 		java_do("call",[nHandle,"load",P1,P2])
@@ -1644,10 +1516,6 @@ Class SynthMenuBarUI from BasicMenuBarUI
 
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
-
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
 
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
@@ -1709,10 +1577,6 @@ Class SynthMenuUI from BasicMenuUI
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
 
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
-
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
 		return self
@@ -1773,10 +1637,6 @@ Class SynthOptionPaneUI from BasicOptionPaneUI
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
 
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
-
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
 		return self
@@ -1827,1088 +1687,452 @@ Class SynthPainter from Object
 	Func init
 		return self
 
-	Func paintArrowButtonBackground_1 P1
-		java_do("call",[nHandle,"paintArrowButtonBackground",P1])
-		return self
-
 	Func paintArrowButtonBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintArrowButtonBackground",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintArrowButtonBorder_1 P1
-		java_do("call",[nHandle,"paintArrowButtonBorder",P1])
 		return self
 
 	Func paintArrowButtonBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintArrowButtonBorder",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintArrowButtonForeground_1 P1
-		java_do("call",[nHandle,"paintArrowButtonForeground",P1])
-		return self
-
 	Func paintArrowButtonForeground P1,P2,P3,P4,P5,P6,P7
 		java_do("call",[nHandle,"paintArrowButtonForeground",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func paintButtonBackground_1 P1
-		java_do("call",[nHandle,"paintButtonBackground",P1])
 		return self
 
 	Func paintButtonBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintButtonBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintButtonBorder_1 P1
-		java_do("call",[nHandle,"paintButtonBorder",P1])
-		return self
-
 	Func paintButtonBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintButtonBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintCheckBoxBackground_1 P1
-		java_do("call",[nHandle,"paintCheckBoxBackground",P1])
 		return self
 
 	Func paintCheckBoxBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintCheckBoxBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintCheckBoxBorder_1 P1
-		java_do("call",[nHandle,"paintCheckBoxBorder",P1])
-		return self
-
 	Func paintCheckBoxBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintCheckBoxBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintCheckBoxMenuItemBackground_1 P1
-		java_do("call",[nHandle,"paintCheckBoxMenuItemBackground",P1])
 		return self
 
 	Func paintCheckBoxMenuItemBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintCheckBoxMenuItemBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintCheckBoxMenuItemBorder_1 P1
-		java_do("call",[nHandle,"paintCheckBoxMenuItemBorder",P1])
-		return self
-
 	Func paintCheckBoxMenuItemBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintCheckBoxMenuItemBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintColorChooserBackground_1 P1
-		java_do("call",[nHandle,"paintColorChooserBackground",P1])
 		return self
 
 	Func paintColorChooserBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintColorChooserBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintColorChooserBorder_1 P1
-		java_do("call",[nHandle,"paintColorChooserBorder",P1])
-		return self
-
 	Func paintColorChooserBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintColorChooserBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintComboBoxBackground_1 P1
-		java_do("call",[nHandle,"paintComboBoxBackground",P1])
 		return self
 
 	Func paintComboBoxBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintComboBoxBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintComboBoxBorder_1 P1
-		java_do("call",[nHandle,"paintComboBoxBorder",P1])
-		return self
-
 	Func paintComboBoxBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintComboBoxBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintDesktopIconBackground_1 P1
-		java_do("call",[nHandle,"paintDesktopIconBackground",P1])
 		return self
 
 	Func paintDesktopIconBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintDesktopIconBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintDesktopIconBorder_1 P1
-		java_do("call",[nHandle,"paintDesktopIconBorder",P1])
-		return self
-
 	Func paintDesktopIconBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintDesktopIconBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintDesktopPaneBackground_1 P1
-		java_do("call",[nHandle,"paintDesktopPaneBackground",P1])
 		return self
 
 	Func paintDesktopPaneBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintDesktopPaneBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintDesktopPaneBorder_1 P1
-		java_do("call",[nHandle,"paintDesktopPaneBorder",P1])
-		return self
-
 	Func paintDesktopPaneBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintDesktopPaneBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintEditorPaneBackground_1 P1
-		java_do("call",[nHandle,"paintEditorPaneBackground",P1])
 		return self
 
 	Func paintEditorPaneBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintEditorPaneBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintEditorPaneBorder_1 P1
-		java_do("call",[nHandle,"paintEditorPaneBorder",P1])
-		return self
-
 	Func paintEditorPaneBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintEditorPaneBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintFileChooserBackground_1 P1
-		java_do("call",[nHandle,"paintFileChooserBackground",P1])
 		return self
 
 	Func paintFileChooserBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintFileChooserBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintFileChooserBorder_1 P1
-		java_do("call",[nHandle,"paintFileChooserBorder",P1])
-		return self
-
 	Func paintFileChooserBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintFileChooserBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintFormattedTextFieldBackground_1 P1
-		java_do("call",[nHandle,"paintFormattedTextFieldBackground",P1])
 		return self
 
 	Func paintFormattedTextFieldBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintFormattedTextFieldBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintFormattedTextFieldBorder_1 P1
-		java_do("call",[nHandle,"paintFormattedTextFieldBorder",P1])
-		return self
-
 	Func paintFormattedTextFieldBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintFormattedTextFieldBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintInternalFrameBackground_1 P1
-		java_do("call",[nHandle,"paintInternalFrameBackground",P1])
 		return self
 
 	Func paintInternalFrameBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintInternalFrameBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintInternalFrameBorder_1 P1
-		java_do("call",[nHandle,"paintInternalFrameBorder",P1])
-		return self
-
 	Func paintInternalFrameBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintInternalFrameBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintInternalFrameTitlePaneBackground_1 P1
-		java_do("call",[nHandle,"paintInternalFrameTitlePaneBackground",P1])
 		return self
 
 	Func paintInternalFrameTitlePaneBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintInternalFrameTitlePaneBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintInternalFrameTitlePaneBorder_1 P1
-		java_do("call",[nHandle,"paintInternalFrameTitlePaneBorder",P1])
-		return self
-
 	Func paintInternalFrameTitlePaneBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintInternalFrameTitlePaneBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintLabelBackground_1 P1
-		java_do("call",[nHandle,"paintLabelBackground",P1])
 		return self
 
 	Func paintLabelBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintLabelBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintLabelBorder_1 P1
-		java_do("call",[nHandle,"paintLabelBorder",P1])
-		return self
-
 	Func paintLabelBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintLabelBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintListBackground_1 P1
-		java_do("call",[nHandle,"paintListBackground",P1])
 		return self
 
 	Func paintListBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintListBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintListBorder_1 P1
-		java_do("call",[nHandle,"paintListBorder",P1])
-		return self
-
 	Func paintListBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintListBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintMenuBackground_1 P1
-		java_do("call",[nHandle,"paintMenuBackground",P1])
 		return self
 
 	Func paintMenuBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintMenuBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintMenuBarBackground_1 P1
-		java_do("call",[nHandle,"paintMenuBarBackground",P1])
-		return self
-
 	Func paintMenuBarBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintMenuBarBackground",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintMenuBarBorder_1 P1
-		java_do("call",[nHandle,"paintMenuBarBorder",P1])
 		return self
 
 	Func paintMenuBarBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintMenuBarBorder",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintMenuBorder_1 P1
-		java_do("call",[nHandle,"paintMenuBorder",P1])
-		return self
-
 	Func paintMenuBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintMenuBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintMenuItemBackground_1 P1
-		java_do("call",[nHandle,"paintMenuItemBackground",P1])
 		return self
 
 	Func paintMenuItemBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintMenuItemBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintMenuItemBorder_1 P1
-		java_do("call",[nHandle,"paintMenuItemBorder",P1])
-		return self
-
 	Func paintMenuItemBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintMenuItemBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintOptionPaneBackground_1 P1
-		java_do("call",[nHandle,"paintOptionPaneBackground",P1])
 		return self
 
 	Func paintOptionPaneBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintOptionPaneBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintOptionPaneBorder_1 P1
-		java_do("call",[nHandle,"paintOptionPaneBorder",P1])
-		return self
-
 	Func paintOptionPaneBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintOptionPaneBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintPanelBackground_1 P1
-		java_do("call",[nHandle,"paintPanelBackground",P1])
 		return self
 
 	Func paintPanelBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintPanelBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintPanelBorder_1 P1
-		java_do("call",[nHandle,"paintPanelBorder",P1])
-		return self
-
 	Func paintPanelBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintPanelBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintPasswordFieldBackground_1 P1
-		java_do("call",[nHandle,"paintPasswordFieldBackground",P1])
 		return self
 
 	Func paintPasswordFieldBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintPasswordFieldBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintPasswordFieldBorder_1 P1
-		java_do("call",[nHandle,"paintPasswordFieldBorder",P1])
-		return self
-
 	Func paintPasswordFieldBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintPasswordFieldBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintPopupMenuBackground_1 P1
-		java_do("call",[nHandle,"paintPopupMenuBackground",P1])
 		return self
 
 	Func paintPopupMenuBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintPopupMenuBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintPopupMenuBorder_1 P1
-		java_do("call",[nHandle,"paintPopupMenuBorder",P1])
-		return self
-
 	Func paintPopupMenuBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintPopupMenuBorder",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintProgressBarBackground_1 P1
-		java_do("call",[nHandle,"paintProgressBarBackground",P1])
+	Func paintProgressBarBackground P1
+		java_do("callone",[nHandle,"paintProgressBarBackground",P1])
 		return self
 
-	Func paintProgressBarBackground P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintProgressBarBackground",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintProgressBarBackground_6 P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintProgressBarBackground",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintProgressBarBackground_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"paintProgressBarBackground",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func paintProgressBarBorder_1 P1
-		java_do("call",[nHandle,"paintProgressBarBorder",P1])
-		return self
-
-	Func paintProgressBarBorder P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintProgressBarBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintProgressBarBorder_6 P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintProgressBarBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintProgressBarBorder_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"paintProgressBarBorder",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func paintProgressBarForeground_1 P1
-		java_do("call",[nHandle,"paintProgressBarForeground",P1])
+	Func paintProgressBarBorder P1
+		java_do("callone",[nHandle,"paintProgressBarBorder",P1])
 		return self
 
 	Func paintProgressBarForeground P1,P2,P3,P4,P5,P6,P7
 		java_do("call",[nHandle,"paintProgressBarForeground",P1,P2,P3,P4,P5,P6,P7])
 		return self
 
-	Func paintRadioButtonBackground_1 P1
-		java_do("call",[nHandle,"paintRadioButtonBackground",P1])
-		return self
-
 	Func paintRadioButtonBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintRadioButtonBackground",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintRadioButtonBorder_1 P1
-		java_do("call",[nHandle,"paintRadioButtonBorder",P1])
 		return self
 
 	Func paintRadioButtonBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintRadioButtonBorder",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintRadioButtonMenuItemBackground_1 P1
-		java_do("call",[nHandle,"paintRadioButtonMenuItemBackground",P1])
-		return self
-
 	Func paintRadioButtonMenuItemBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintRadioButtonMenuItemBackground",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintRadioButtonMenuItemBorder_1 P1
-		java_do("call",[nHandle,"paintRadioButtonMenuItemBorder",P1])
 		return self
 
 	Func paintRadioButtonMenuItemBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintRadioButtonMenuItemBorder",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintRootPaneBackground_1 P1
-		java_do("call",[nHandle,"paintRootPaneBackground",P1])
-		return self
-
 	Func paintRootPaneBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintRootPaneBackground",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintRootPaneBorder_1 P1
-		java_do("call",[nHandle,"paintRootPaneBorder",P1])
 		return self
 
 	Func paintRootPaneBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintRootPaneBorder",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintScrollBarBackground_1 P1
-		java_do("call",[nHandle,"paintScrollBarBackground",P1])
+	Func paintScrollBarBackground P1
+		java_do("callone",[nHandle,"paintScrollBarBackground",P1])
 		return self
 
-	Func paintScrollBarBackground P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintScrollBarBackground",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintScrollBarBackground_6 P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintScrollBarBackground",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintScrollBarBackground_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"paintScrollBarBackground",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func paintScrollBarBorder_1 P1
-		java_do("call",[nHandle,"paintScrollBarBorder",P1])
-		return self
-
-	Func paintScrollBarBorder P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintScrollBarBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintScrollBarBorder_6 P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintScrollBarBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintScrollBarBorder_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"paintScrollBarBorder",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func paintScrollBarThumbBackground_1 P1
-		java_do("call",[nHandle,"paintScrollBarThumbBackground",P1])
+	Func paintScrollBarBorder P1
+		java_do("callone",[nHandle,"paintScrollBarBorder",P1])
 		return self
 
 	Func paintScrollBarThumbBackground P1,P2,P3,P4,P5,P6,P7
 		java_do("call",[nHandle,"paintScrollBarThumbBackground",P1,P2,P3,P4,P5,P6,P7])
 		return self
 
-	Func paintScrollBarThumbBorder_1 P1
-		java_do("call",[nHandle,"paintScrollBarThumbBorder",P1])
-		return self
-
 	Func paintScrollBarThumbBorder P1,P2,P3,P4,P5,P6,P7
 		java_do("call",[nHandle,"paintScrollBarThumbBorder",P1,P2,P3,P4,P5,P6,P7])
 		return self
 
-	Func paintScrollBarTrackBackground_1 P1
-		java_do("call",[nHandle,"paintScrollBarTrackBackground",P1])
+	Func paintScrollBarTrackBackground P1
+		java_do("callone",[nHandle,"paintScrollBarTrackBackground",P1])
 		return self
 
-	Func paintScrollBarTrackBackground P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintScrollBarTrackBackground",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintScrollBarTrackBackground_6 P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintScrollBarTrackBackground",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintScrollBarTrackBackground_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"paintScrollBarTrackBackground",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func paintScrollBarTrackBorder_1 P1
-		java_do("call",[nHandle,"paintScrollBarTrackBorder",P1])
-		return self
-
-	Func paintScrollBarTrackBorder P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintScrollBarTrackBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintScrollBarTrackBorder_6 P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintScrollBarTrackBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintScrollBarTrackBorder_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"paintScrollBarTrackBorder",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func paintScrollPaneBackground_1 P1
-		java_do("call",[nHandle,"paintScrollPaneBackground",P1])
+	Func paintScrollBarTrackBorder P1
+		java_do("callone",[nHandle,"paintScrollBarTrackBorder",P1])
 		return self
 
 	Func paintScrollPaneBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintScrollPaneBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintScrollPaneBorder_1 P1
-		java_do("call",[nHandle,"paintScrollPaneBorder",P1])
-		return self
-
 	Func paintScrollPaneBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintScrollPaneBorder",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintSeparatorBackground_1 P1
-		java_do("call",[nHandle,"paintSeparatorBackground",P1])
+	Func paintSeparatorBackground P1
+		java_do("callone",[nHandle,"paintSeparatorBackground",P1])
 		return self
 
-	Func paintSeparatorBackground P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintSeparatorBackground",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintSeparatorBackground_6 P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintSeparatorBackground",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintSeparatorBackground_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"paintSeparatorBackground",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func paintSeparatorBorder_1 P1
-		java_do("call",[nHandle,"paintSeparatorBorder",P1])
-		return self
-
-	Func paintSeparatorBorder P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintSeparatorBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintSeparatorBorder_6 P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintSeparatorBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintSeparatorBorder_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"paintSeparatorBorder",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func paintSeparatorForeground_1 P1
-		java_do("call",[nHandle,"paintSeparatorForeground",P1])
+	Func paintSeparatorBorder P1
+		java_do("callone",[nHandle,"paintSeparatorBorder",P1])
 		return self
 
 	Func paintSeparatorForeground P1,P2,P3,P4,P5,P6,P7
 		java_do("call",[nHandle,"paintSeparatorForeground",P1,P2,P3,P4,P5,P6,P7])
 		return self
 
-	Func paintSliderBackground_1 P1
-		java_do("call",[nHandle,"paintSliderBackground",P1])
+	Func paintSliderBackground P1
+		java_do("callone",[nHandle,"paintSliderBackground",P1])
 		return self
 
-	Func paintSliderBackground P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintSliderBackground",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintSliderBackground_6 P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintSliderBackground",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintSliderBackground_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"paintSliderBackground",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func paintSliderBorder_1 P1
-		java_do("call",[nHandle,"paintSliderBorder",P1])
-		return self
-
-	Func paintSliderBorder P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintSliderBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintSliderBorder_6 P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintSliderBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintSliderBorder_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"paintSliderBorder",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func paintSliderThumbBackground_1 P1
-		java_do("call",[nHandle,"paintSliderThumbBackground",P1])
+	Func paintSliderBorder P1
+		java_do("callone",[nHandle,"paintSliderBorder",P1])
 		return self
 
 	Func paintSliderThumbBackground P1,P2,P3,P4,P5,P6,P7
 		java_do("call",[nHandle,"paintSliderThumbBackground",P1,P2,P3,P4,P5,P6,P7])
 		return self
 
-	Func paintSliderThumbBorder_1 P1
-		java_do("call",[nHandle,"paintSliderThumbBorder",P1])
-		return self
-
 	Func paintSliderThumbBorder P1,P2,P3,P4,P5,P6,P7
 		java_do("call",[nHandle,"paintSliderThumbBorder",P1,P2,P3,P4,P5,P6,P7])
 		return self
 
-	Func paintSliderTrackBackground_1 P1
-		java_do("call",[nHandle,"paintSliderTrackBackground",P1])
+	Func paintSliderTrackBackground P1
+		java_do("callone",[nHandle,"paintSliderTrackBackground",P1])
 		return self
 
-	Func paintSliderTrackBackground P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintSliderTrackBackground",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintSliderTrackBackground_6 P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintSliderTrackBackground",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintSliderTrackBackground_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"paintSliderTrackBackground",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func paintSliderTrackBorder_1 P1
-		java_do("call",[nHandle,"paintSliderTrackBorder",P1])
-		return self
-
-	Func paintSliderTrackBorder P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintSliderTrackBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintSliderTrackBorder_6 P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintSliderTrackBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintSliderTrackBorder_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"paintSliderTrackBorder",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func paintSpinnerBackground_1 P1
-		java_do("call",[nHandle,"paintSpinnerBackground",P1])
+	Func paintSliderTrackBorder P1
+		java_do("callone",[nHandle,"paintSliderTrackBorder",P1])
 		return self
 
 	Func paintSpinnerBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintSpinnerBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintSpinnerBorder_1 P1
-		java_do("call",[nHandle,"paintSpinnerBorder",P1])
-		return self
-
 	Func paintSpinnerBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintSpinnerBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintSplitPaneBackground_1 P1
-		java_do("call",[nHandle,"paintSplitPaneBackground",P1])
 		return self
 
 	Func paintSplitPaneBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintSplitPaneBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintSplitPaneBorder_1 P1
-		java_do("call",[nHandle,"paintSplitPaneBorder",P1])
-		return self
-
 	Func paintSplitPaneBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintSplitPaneBorder",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintSplitPaneDividerBackground_1 P1
-		java_do("call",[nHandle,"paintSplitPaneDividerBackground",P1])
-		return self
-
-	Func paintSplitPaneDividerBackground P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintSplitPaneDividerBackground",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintSplitPaneDividerBackground_6 P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintSplitPaneDividerBackground",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintSplitPaneDividerBackground_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"paintSplitPaneDividerBackground",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func paintSplitPaneDividerForeground_1 P1
-		java_do("call",[nHandle,"paintSplitPaneDividerForeground",P1])
+	Func paintSplitPaneDividerBackground P1
+		java_do("callone",[nHandle,"paintSplitPaneDividerBackground",P1])
 		return self
 
 	Func paintSplitPaneDividerForeground P1,P2,P3,P4,P5,P6,P7
 		java_do("call",[nHandle,"paintSplitPaneDividerForeground",P1,P2,P3,P4,P5,P6,P7])
 		return self
 
-	Func paintSplitPaneDragDivider_1 P1
-		java_do("call",[nHandle,"paintSplitPaneDragDivider",P1])
-		return self
-
 	Func paintSplitPaneDragDivider P1,P2,P3,P4,P5,P6,P7
 		java_do("call",[nHandle,"paintSplitPaneDragDivider",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func paintTabbedPaneBackground_1 P1
-		java_do("call",[nHandle,"paintTabbedPaneBackground",P1])
 		return self
 
 	Func paintTabbedPaneBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintTabbedPaneBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintTabbedPaneBorder_1 P1
-		java_do("call",[nHandle,"paintTabbedPaneBorder",P1])
-		return self
-
 	Func paintTabbedPaneBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintTabbedPaneBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintTabbedPaneContentBackground_1 P1
-		java_do("call",[nHandle,"paintTabbedPaneContentBackground",P1])
 		return self
 
 	Func paintTabbedPaneContentBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintTabbedPaneContentBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintTabbedPaneContentBorder_1 P1
-		java_do("call",[nHandle,"paintTabbedPaneContentBorder",P1])
-		return self
-
 	Func paintTabbedPaneContentBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintTabbedPaneContentBorder",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintTabbedPaneTabAreaBackground_1 P1
-		java_do("call",[nHandle,"paintTabbedPaneTabAreaBackground",P1])
+	Func paintTabbedPaneTabAreaBackground P1
+		java_do("callone",[nHandle,"paintTabbedPaneTabAreaBackground",P1])
 		return self
 
-	Func paintTabbedPaneTabAreaBackground P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintTabbedPaneTabAreaBackground",P1,P2,P3,P4,P5,P6])
+	Func paintTabbedPaneTabAreaBorder P1
+		java_do("callone",[nHandle,"paintTabbedPaneTabAreaBorder",P1])
 		return self
 
-	Func paintTabbedPaneTabAreaBackground_6 P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintTabbedPaneTabAreaBackground",P1,P2,P3,P4,P5,P6])
+	Func paintTabbedPaneTabBackground P1
+		java_do("callone",[nHandle,"paintTabbedPaneTabBackground",P1])
 		return self
 
-	Func paintTabbedPaneTabAreaBackground_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"paintTabbedPaneTabAreaBackground",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func paintTabbedPaneTabAreaBorder_1 P1
-		java_do("call",[nHandle,"paintTabbedPaneTabAreaBorder",P1])
-		return self
-
-	Func paintTabbedPaneTabAreaBorder P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintTabbedPaneTabAreaBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintTabbedPaneTabAreaBorder_6 P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintTabbedPaneTabAreaBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintTabbedPaneTabAreaBorder_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"paintTabbedPaneTabAreaBorder",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func paintTabbedPaneTabBackground_1 P1
-		java_do("call",[nHandle,"paintTabbedPaneTabBackground",P1])
-		return self
-
-	Func paintTabbedPaneTabBackground P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"paintTabbedPaneTabBackground",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func paintTabbedPaneTabBackground_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"paintTabbedPaneTabBackground",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func paintTabbedPaneTabBackground_8 P1,P2,P3,P4,P5,P6,P7,P8
-		java_do("call",[nHandle,"paintTabbedPaneTabBackground",P1,P2,P3,P4,P5,P6,P7,P8])
-		return self
-
-	Func paintTabbedPaneTabBorder_1 P1
-		java_do("call",[nHandle,"paintTabbedPaneTabBorder",P1])
-		return self
-
-	Func paintTabbedPaneTabBorder P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"paintTabbedPaneTabBorder",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func paintTabbedPaneTabBorder_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"paintTabbedPaneTabBorder",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func paintTabbedPaneTabBorder_8 P1,P2,P3,P4,P5,P6,P7,P8
-		java_do("call",[nHandle,"paintTabbedPaneTabBorder",P1,P2,P3,P4,P5,P6,P7,P8])
-		return self
-
-	Func paintTableBackground_1 P1
-		java_do("call",[nHandle,"paintTableBackground",P1])
+	Func paintTabbedPaneTabBorder P1
+		java_do("callone",[nHandle,"paintTabbedPaneTabBorder",P1])
 		return self
 
 	Func paintTableBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintTableBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintTableBorder_1 P1
-		java_do("call",[nHandle,"paintTableBorder",P1])
-		return self
-
 	Func paintTableBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintTableBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintTableHeaderBackground_1 P1
-		java_do("call",[nHandle,"paintTableHeaderBackground",P1])
 		return self
 
 	Func paintTableHeaderBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintTableHeaderBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintTableHeaderBorder_1 P1
-		java_do("call",[nHandle,"paintTableHeaderBorder",P1])
-		return self
-
 	Func paintTableHeaderBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintTableHeaderBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintTextAreaBackground_1 P1
-		java_do("call",[nHandle,"paintTextAreaBackground",P1])
 		return self
 
 	Func paintTextAreaBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintTextAreaBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintTextAreaBorder_1 P1
-		java_do("call",[nHandle,"paintTextAreaBorder",P1])
-		return self
-
 	Func paintTextAreaBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintTextAreaBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintTextFieldBackground_1 P1
-		java_do("call",[nHandle,"paintTextFieldBackground",P1])
 		return self
 
 	Func paintTextFieldBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintTextFieldBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintTextFieldBorder_1 P1
-		java_do("call",[nHandle,"paintTextFieldBorder",P1])
-		return self
-
 	Func paintTextFieldBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintTextFieldBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintTextPaneBackground_1 P1
-		java_do("call",[nHandle,"paintTextPaneBackground",P1])
 		return self
 
 	Func paintTextPaneBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintTextPaneBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintTextPaneBorder_1 P1
-		java_do("call",[nHandle,"paintTextPaneBorder",P1])
-		return self
-
 	Func paintTextPaneBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintTextPaneBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintToggleButtonBackground_1 P1
-		java_do("call",[nHandle,"paintToggleButtonBackground",P1])
 		return self
 
 	Func paintToggleButtonBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintToggleButtonBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintToggleButtonBorder_1 P1
-		java_do("call",[nHandle,"paintToggleButtonBorder",P1])
-		return self
-
 	Func paintToggleButtonBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintToggleButtonBorder",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintToolBarBackground_1 P1
-		java_do("call",[nHandle,"paintToolBarBackground",P1])
+	Func paintToolBarBackground P1
+		java_do("callone",[nHandle,"paintToolBarBackground",P1])
 		return self
 
-	Func paintToolBarBackground P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintToolBarBackground",P1,P2,P3,P4,P5,P6])
+	Func paintToolBarBorder P1
+		java_do("callone",[nHandle,"paintToolBarBorder",P1])
 		return self
 
-	Func paintToolBarBackground_6 P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintToolBarBackground",P1,P2,P3,P4,P5,P6])
+	Func paintToolBarContentBackground P1
+		java_do("callone",[nHandle,"paintToolBarContentBackground",P1])
 		return self
 
-	Func paintToolBarBackground_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"paintToolBarBackground",P1,P2,P3,P4,P5,P6,P7])
+	Func paintToolBarContentBorder P1
+		java_do("callone",[nHandle,"paintToolBarContentBorder",P1])
 		return self
 
-	Func paintToolBarBorder_1 P1
-		java_do("call",[nHandle,"paintToolBarBorder",P1])
+	Func paintToolBarDragWindowBackground P1
+		java_do("callone",[nHandle,"paintToolBarDragWindowBackground",P1])
 		return self
 
-	Func paintToolBarBorder P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintToolBarBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintToolBarBorder_6 P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintToolBarBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintToolBarBorder_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"paintToolBarBorder",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func paintToolBarContentBackground_1 P1
-		java_do("call",[nHandle,"paintToolBarContentBackground",P1])
-		return self
-
-	Func paintToolBarContentBackground P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintToolBarContentBackground",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintToolBarContentBackground_6 P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintToolBarContentBackground",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintToolBarContentBackground_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"paintToolBarContentBackground",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func paintToolBarContentBorder_1 P1
-		java_do("call",[nHandle,"paintToolBarContentBorder",P1])
-		return self
-
-	Func paintToolBarContentBorder P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintToolBarContentBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintToolBarContentBorder_6 P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintToolBarContentBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintToolBarContentBorder_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"paintToolBarContentBorder",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func paintToolBarDragWindowBackground_1 P1
-		java_do("call",[nHandle,"paintToolBarDragWindowBackground",P1])
-		return self
-
-	Func paintToolBarDragWindowBackground P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintToolBarDragWindowBackground",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintToolBarDragWindowBackground_6 P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintToolBarDragWindowBackground",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintToolBarDragWindowBackground_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"paintToolBarDragWindowBackground",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func paintToolBarDragWindowBorder_1 P1
-		java_do("call",[nHandle,"paintToolBarDragWindowBorder",P1])
-		return self
-
-	Func paintToolBarDragWindowBorder P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintToolBarDragWindowBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintToolBarDragWindowBorder_6 P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"paintToolBarDragWindowBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintToolBarDragWindowBorder_7 P1,P2,P3,P4,P5,P6,P7
-		java_do("call",[nHandle,"paintToolBarDragWindowBorder",P1,P2,P3,P4,P5,P6,P7])
-		return self
-
-	Func paintToolTipBackground_1 P1
-		java_do("call",[nHandle,"paintToolTipBackground",P1])
+	Func paintToolBarDragWindowBorder P1
+		java_do("callone",[nHandle,"paintToolBarDragWindowBorder",P1])
 		return self
 
 	Func paintToolTipBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintToolTipBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintToolTipBorder_1 P1
-		java_do("call",[nHandle,"paintToolTipBorder",P1])
-		return self
-
 	Func paintToolTipBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintToolTipBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintTreeBackground_1 P1
-		java_do("call",[nHandle,"paintTreeBackground",P1])
 		return self
 
 	Func paintTreeBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintTreeBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintTreeBorder_1 P1
-		java_do("call",[nHandle,"paintTreeBorder",P1])
-		return self
-
 	Func paintTreeBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintTreeBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintTreeCellBackground_1 P1
-		java_do("call",[nHandle,"paintTreeCellBackground",P1])
 		return self
 
 	Func paintTreeCellBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintTreeCellBackground",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintTreeCellBorder_1 P1
-		java_do("call",[nHandle,"paintTreeCellBorder",P1])
-		return self
-
 	Func paintTreeCellBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintTreeCellBorder",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintTreeCellFocus_1 P1
-		java_do("call",[nHandle,"paintTreeCellFocus",P1])
 		return self
 
 	Func paintTreeCellFocus P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintTreeCellFocus",P1,P2,P3,P4,P5,P6])
 		return self
 
-	Func paintViewportBackground_1 P1
-		java_do("call",[nHandle,"paintViewportBackground",P1])
-		return self
-
 	Func paintViewportBackground P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintViewportBackground",P1,P2,P3,P4,P5,P6])
-		return self
-
-	Func paintViewportBorder_1 P1
-		java_do("call",[nHandle,"paintViewportBorder",P1])
 		return self
 
 	Func paintViewportBorder P1,P2,P3,P4,P5,P6
@@ -2945,10 +2169,6 @@ Class SynthPanelUI from BasicPanelUI
 
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
-
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
 
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
@@ -3031,10 +2251,6 @@ Class SynthPopupMenuUI from BasicPopupMenuUI
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
 
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
-
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
 		return self
@@ -3094,10 +2310,6 @@ Class SynthProgressBarUI from BasicProgressBarUI
 
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
-
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
 
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
@@ -3180,10 +2392,6 @@ Class SynthRootPaneUI from BasicRootPaneUI
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
 
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
-
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
 		return self
@@ -3239,10 +2447,6 @@ Class SynthScrollBarUI from BasicScrollBarUI
 
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
-
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
 
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
@@ -3303,10 +2507,6 @@ Class SynthScrollPaneUI from BasicScrollPaneUI
 
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
-
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
 
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
@@ -3374,10 +2574,6 @@ Class SynthSeparatorUI from SeparatorUI
 
 	Func installListeners P1
 		java_do("call",[nHandle,"installListeners",P1])
-		return self
-
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
 		return self
 
 	Func paintBorder P1,P2,P3,P4,P5,P6
@@ -3448,10 +2644,6 @@ Class SynthSliderUI from BasicSliderUI
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
 
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
-
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
 		return self
@@ -3511,10 +2703,6 @@ Class SynthSpinnerUI from BasicSpinnerUI
 
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
-
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
 
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
@@ -3576,10 +2764,6 @@ Class SynthSplitPaneUI from BasicSplitPaneUI
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
 
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
-
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
 		return self
@@ -3630,20 +2814,11 @@ Class SynthStyle from Object
 	Func init
 		return self
 
-	Func @get_1 P1
-		return jFinish(java_do("call",[nHandle,"get",P1]))
-
 	Func @get P1,P2
 		return jFinish(java_do("call",[nHandle,"get",P1,P2]))
 
-	Func getBoolean_1 P1
-		return java_do("call",[nHandle,"getBoolean",P1])
-
 	Func getBoolean P1,P2,P3
 		return java_do("call",[nHandle,"getBoolean",P1,P2,P3])
-
-	Func getColor_1 P1
-		return jFinish(java_do("call",[nHandle,"getColor",P1]))
 
 	Func getColor P1,P2
 		return jFinish(java_do("call",[nHandle,"getColor",P1,P2]))
@@ -3654,29 +2829,17 @@ Class SynthStyle from Object
 	Func getGraphicsUtils P1
 		return jFinish(java_do("call",[nHandle,"getGraphicsUtils",P1]))
 
-	Func getIcon_1 P1
-		return jFinish(java_do("call",[nHandle,"getIcon",P1]))
-
 	Func getIcon P1,P2
 		return jFinish(java_do("call",[nHandle,"getIcon",P1,P2]))
 
-	Func getInsets_1 P1
-		return jFinish(java_do("call",[nHandle,"getInsets",P1]))
-
 	Func getInsets P1,P2
 		return jFinish(java_do("call",[nHandle,"getInsets",P1,P2]))
-
-	Func getInt_1 P1
-		return java_do("call",[nHandle,"getInt",P1])
 
 	Func getInt P1,P2,P3
 		return java_do("call",[nHandle,"getInt",P1,P2,P3])
 
 	Func getPainter P1
 		return jFinish(java_do("call",[nHandle,"getPainter",P1]))
-
-	Func getString_1 P1
-		return jFinish(java_do("call",[nHandle,"getString",P1]))
 
 	Func getString P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getString",P1,P2,P3]))
@@ -3713,9 +2876,6 @@ Class SynthStyleFactory from Object
 	Func init
 		return self
 
-	Func getStyle_1 P1
-		return jFinish(java_do("call",[nHandle,"getStyle",P1]))
-
 	Func getStyle P1,P2
 		return jFinish(java_do("call",[nHandle,"getStyle",P1,P2]))
 
@@ -3749,10 +2909,6 @@ Class SynthTabbedPaneUI from BasicTabbedPaneUI
 
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
-
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
 
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
@@ -3814,10 +2970,6 @@ Class SynthTableHeaderUI from BasicTableHeaderUI
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
 
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
-
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
 		return self
@@ -3878,10 +3030,6 @@ Class SynthTableUI from BasicTableUI
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
 
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
-
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
 		return self
@@ -3941,10 +3089,6 @@ Class SynthTextAreaUI from BasicTextAreaUI
 
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
-
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
 
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
@@ -4023,10 +3167,6 @@ Class SynthToolBarUI from BasicToolBarUI
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
 
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
-
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
 		return self
@@ -4086,10 +3226,6 @@ Class SynthToolTipUI from BasicToolTipUI
 
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
-
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
 
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
@@ -4151,10 +3287,6 @@ Class SynthTreeUI from BasicTreeUI
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
 
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
-
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
 		return self
@@ -4215,10 +3347,6 @@ Class SynthUI from JavaObject
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
 
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
-
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])
 		return self
@@ -4274,10 +3402,6 @@ Class SynthViewportUI from ViewportUI
 
 	Func getContext P1
 		return jFinish(java_do("call",[nHandle,"getContext",P1]))
-
-	Func paintBorder_1 P1
-		java_do("call",[nHandle,"paintBorder",P1])
-		return self
 
 	Func paintBorder P1,P2,P3,P4,P5,P6
 		java_do("call",[nHandle,"paintBorder",P1,P2,P3,P4,P5,P6])

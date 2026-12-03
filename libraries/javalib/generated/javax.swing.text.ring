@@ -548,33 +548,14 @@ Class AbstractDocument from Object
 	Func getStartPosition
 		return jFinish(java_do("call",[nHandle,"getStartPosition"]))
 
-	Func getText_1 P1
-		java_do("call",[nHandle,"getText",P1])
-		return self
-
-	Func getText P1,P2
-		return jFinish(java_do("call",[nHandle,"getText",P1,P2]))
-
-	Func getText_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getText",P1,P2]))
-
-	Func getText_3 P1,P2,P3
-		java_do("call",[nHandle,"getText",P1,P2,P3])
-		return self
+	Func getText P1
+		return jFinish(java_do("callone",[nHandle,"getText",P1]))
 
 	Func getUndoableEditListeners
 		return jFinish(java_do("call",[nHandle,"getUndoableEditListeners"]))
 
-	Func insertString_1 P1
-		java_do("call",[nHandle,"insertString",P1])
-		return self
-
 	Func insertString P1,P2,P3
 		java_do("call",[nHandle,"insertString",P1,P2,P3])
-		return self
-
-	Func putProperty_1 P1
-		java_do("call",[nHandle,"putProperty",P1])
 		return self
 
 	Func putProperty P1,P2
@@ -587,10 +568,6 @@ Class AbstractDocument from Object
 
 	Func readUnlock
 		java_do("call",[nHandle,"readUnlock"])
-		return self
-
-	Func remove_1 P1
-		java_do("call",[nHandle,"remove",P1])
 		return self
 
 	Func remove P1,P2
@@ -607,10 +584,6 @@ Class AbstractDocument from Object
 
 	Func render P1
 		java_do("call",[nHandle,"render",P1])
-		return self
-
-	Func replace_1 P1
-		java_do("call",[nHandle,"replace",P1])
 		return self
 
 	Func replace P1,P2,P3,P4
@@ -674,31 +647,18 @@ Class AbstractDocumentContent from JavaObject
 	Func createPosition P1
 		return jFinish(java_do("call",[nHandle,"createPosition",P1]))
 
-	Func getChars_1 P1
-		java_do("call",[nHandle,"getChars",P1])
-		return self
-
 	Func getChars P1,P2,P3
 		java_do("call",[nHandle,"getChars",P1,P2,P3])
 		return self
 
-	Func getString_1 P1
-		return jFinish(java_do("call",[nHandle,"getString",P1]))
-
 	Func getString P1,P2
 		return jFinish(java_do("call",[nHandle,"getString",P1,P2]))
-
-	Func insertString_1 P1
-		return jFinish(java_do("call",[nHandle,"insertString",P1]))
 
 	Func insertString P1,P2
 		return jFinish(java_do("call",[nHandle,"insertString",P1,P2]))
 
 	Func length
 		return java_do("call",[nHandle,"length"])
-
-	Func remove_1 P1
-		return jFinish(java_do("call",[nHandle,"remove",P1]))
 
 	Func remove P1,P2
 		return jFinish(java_do("call",[nHandle,"remove",P1,P2]))
@@ -724,14 +684,8 @@ Class AbstractDocumentAttributeContext from JavaObject
 	Func init
 		return self
 
-	Func addAttribute_1 P1
-		return jFinish(java_do("call",[nHandle,"addAttribute",P1]))
-
 	Func addAttribute P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"addAttribute",P1,P2,P3]))
-
-	Func addAttributes_1 P1
-		return jFinish(java_do("call",[nHandle,"addAttributes",P1]))
 
 	Func addAttributes P1,P2
 		return jFinish(java_do("call",[nHandle,"addAttributes",P1,P2]))
@@ -743,14 +697,8 @@ Class AbstractDocumentAttributeContext from JavaObject
 		java_do("call",[nHandle,"reclaim",P1])
 		return self
 
-	Func removeAttribute_1 P1
-		return jFinish(java_do("call",[nHandle,"removeAttribute",P1]))
-
 	Func removeAttribute P1,P2
 		return jFinish(java_do("call",[nHandle,"removeAttribute",P1,P2]))
-
-	Func removeAttributes_1 P1
-		return jFinish(java_do("call",[nHandle,"removeAttributes",P1]))
 
 	Func removeAttributes P1,P2
 		return jFinish(java_do("call",[nHandle,"removeAttributes",P1,P2]))
@@ -778,10 +726,6 @@ Class AbstractDocumentAbstractElement from Object
 	Func init
 		return self
 
-	Func addAttribute_1 P1
-		java_do("call",[nHandle,"addAttribute",P1])
-		return self
-
 	Func addAttribute P1,P2
 		java_do("call",[nHandle,"addAttribute",P1,P2])
 		return self
@@ -793,9 +737,6 @@ Class AbstractDocumentAbstractElement from Object
 	Func children
 		return jFinish(java_do("call",[nHandle,"children"]))
 
-	Func containsAttribute_1 P1
-		return java_do("call",[nHandle,"containsAttribute",P1])
-
 	Func containsAttribute P1,P2
 		return java_do("call",[nHandle,"containsAttribute",P1,P2])
 
@@ -804,10 +745,6 @@ Class AbstractDocumentAbstractElement from Object
 
 	Func copyAttributes
 		return jFinish(java_do("call",[nHandle,"copyAttributes"]))
-
-	Func dump_1 P1
-		java_do("call",[nHandle,"dump",P1])
-		return self
 
 	Func dump P1,P2
 		java_do("call",[nHandle,"dump",P1,P2])
@@ -918,10 +855,6 @@ Class AbstractDocumentBranchElement from AbstractDocumentAbstractElement
 
 	Func positionToElement P1
 		return jFinish(java_do("call",[nHandle,"positionToElement",P1]))
-
-	Func replace_1 P1
-		java_do("call",[nHandle,"replace",P1])
-		return self
 
 	Func replace P1,P2,P3
 		java_do("call",[nHandle,"replace",P1,P2,P3])
@@ -1104,22 +1037,12 @@ Class View from Object
 		java_do("call",[nHandle,"append",P1])
 		return self
 
-	Func breakView_1 P1
-		return jFinish(java_do("call",[nHandle,"breakView",P1]))
-
 	Func breakView P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"breakView",P1,P2,P3,P4]))
-
-	Func changedUpdate_1 P1
-		java_do("call",[nHandle,"changedUpdate",P1])
-		return self
 
 	Func changedUpdate P1,P2,P3
 		java_do("call",[nHandle,"changedUpdate",P1,P2,P3])
 		return self
-
-	Func createFragment_1 P1
-		return jFinish(java_do("call",[nHandle,"createFragment",P1]))
 
 	Func createFragment P1,P2
 		return jFinish(java_do("call",[nHandle,"createFragment",P1,P2]))
@@ -1130,14 +1053,8 @@ Class View from Object
 	Func getAttributes
 		return jFinish(java_do("call",[nHandle,"getAttributes"]))
 
-	Func getBreakWeight_1 P1
-		return java_do("call",[nHandle,"getBreakWeight",P1])
-
 	Func getBreakWeight P1,P2,P3
 		return java_do("call",[nHandle,"getBreakWeight",P1,P2,P3])
-
-	Func getChildAllocation_1 P1
-		return jFinish(java_do("call",[nHandle,"getChildAllocation",P1]))
 
 	Func getChildAllocation P1,P2
 		return jFinish(java_do("call",[nHandle,"getChildAllocation",P1,P2]))
@@ -1163,9 +1080,6 @@ Class View from Object
 	Func getMinimumSpan P1
 		return java_do("call",[nHandle,"getMinimumSpan",P1])
 
-	Func getNextVisualPositionFrom_1 P1
-		return java_do("call",[nHandle,"getNextVisualPositionFrom",P1])
-
 	Func getNextVisualPositionFrom P1,P2,P3,P4,P5
 		return java_do("call",[nHandle,"getNextVisualPositionFrom",P1,P2,P3,P4,P5])
 
@@ -1181,9 +1095,6 @@ Class View from Object
 	Func getStartOffset
 		return java_do("call",[nHandle,"getStartOffset"])
 
-	Func getToolTipText_1 P1
-		return jFinish(java_do("call",[nHandle,"getToolTipText",P1]))
-
 	Func getToolTipText P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getToolTipText",P1,P2,P3]))
 
@@ -1196,28 +1107,11 @@ Class View from Object
 	Func getViewFactory
 		return jFinish(java_do("call",[nHandle,"getViewFactory"]))
 
-	Func getViewIndex_1 P1
-		return java_do("call",[nHandle,"getViewIndex",P1])
-
-	Func getViewIndex P1,P2
-		return java_do("call",[nHandle,"getViewIndex",P1,P2])
-
-	Func getViewIndex_2 P1,P2
-		return java_do("call",[nHandle,"getViewIndex",P1,P2])
-
-	Func getViewIndex_3 P1,P2,P3
-		return java_do("call",[nHandle,"getViewIndex",P1,P2,P3])
-
-	Func insert_1 P1
-		java_do("call",[nHandle,"insert",P1])
-		return self
+	Func getViewIndex P1
+		return java_do("callone",[nHandle,"getViewIndex",P1])
 
 	Func insert P1,P2
 		java_do("call",[nHandle,"insert",P1,P2])
-		return self
-
-	Func insertUpdate_1 P1
-		java_do("call",[nHandle,"insertUpdate",P1])
 		return self
 
 	Func insertUpdate P1,P2,P3
@@ -1227,31 +1121,11 @@ Class View from Object
 	Func isVisible
 		return java_do("call",[nHandle,"isVisible"])
 
-	Func modelToView_1 P1
-		return jFinish(java_do("call",[nHandle,"modelToView",P1]))
-
-	Func modelToView P1,P2
-		return jFinish(java_do("call",[nHandle,"modelToView",P1,P2]))
-
-	Func modelToView_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"modelToView",P1,P2]))
-
-	Func modelToView_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"modelToView",P1,P2,P3]))
-
-	Func modelToView_5 P1,P2,P3,P4,P5
-		return jFinish(java_do("call",[nHandle,"modelToView",P1,P2,P3,P4,P5]))
-
-	Func paint_1 P1
-		java_do("call",[nHandle,"paint",P1])
-		return self
+	Func modelToView P1
+		return jFinish(java_do("callone",[nHandle,"modelToView",P1]))
 
 	Func paint P1,P2
 		java_do("call",[nHandle,"paint",P1,P2])
-		return self
-
-	Func preferenceChanged_1 P1
-		java_do("call",[nHandle,"preferenceChanged",P1])
 		return self
 
 	Func preferenceChanged P1,P2,P3
@@ -1266,16 +1140,8 @@ Class View from Object
 		java_do("call",[nHandle,"removeAll"])
 		return self
 
-	Func removeUpdate_1 P1
-		java_do("call",[nHandle,"removeUpdate",P1])
-		return self
-
 	Func removeUpdate P1,P2,P3
 		java_do("call",[nHandle,"removeUpdate",P1,P2,P3])
-		return self
-
-	Func replace_1 P1
-		java_do("call",[nHandle,"replace",P1])
 		return self
 
 	Func replace P1,P2,P3
@@ -1286,25 +1152,12 @@ Class View from Object
 		java_do("call",[nHandle,"setParent",P1])
 		return self
 
-	Func setSize_1 P1
-		java_do("call",[nHandle,"setSize",P1])
-		return self
-
 	Func setSize P1,P2
 		java_do("call",[nHandle,"setSize",P1,P2])
 		return self
 
-	Func viewToModel_1 P1
-		return java_do("call",[nHandle,"viewToModel",P1])
-
-	Func viewToModel P1,P2,P3
-		return java_do("call",[nHandle,"viewToModel",P1,P2,P3])
-
-	Func viewToModel_3 P1,P2,P3
-		return java_do("call",[nHandle,"viewToModel",P1,P2,P3])
-
-	Func viewToModel_4 P1,P2,P3,P4
-		return java_do("call",[nHandle,"viewToModel",P1,P2,P3,P4])
+	Func viewToModel P1
+		return java_do("callone",[nHandle,"viewToModel",P1])
 
 	Func GetBadBreakWeight
 		return java_do("sget",["javax.swing.text.View","BadBreakWeight"])
@@ -1463,14 +1316,8 @@ Class AsyncBoxViewChildLocator from Object
 		java_do("call",[nHandle,"childChanged",P1])
 		return self
 
-	Func getChildAllocation_1 P1
-		return jFinish(java_do("call",[nHandle,"getChildAllocation",P1]))
-
 	Func getChildAllocation P1,P2
 		return jFinish(java_do("call",[nHandle,"getChildAllocation",P1,P2]))
-
-	Func getViewIndexAtPoint_1 P1
-		return java_do("call",[nHandle,"getViewIndexAtPoint",P1])
 
 	Func getViewIndexAtPoint P1,P2,P3
 		return java_do("call",[nHandle,"getViewIndexAtPoint",P1,P2,P3])
@@ -1519,10 +1366,6 @@ Class AsyncBoxViewChildState from Object
 	Func isLayoutValid
 		return java_do("call",[nHandle,"isLayoutValid"])
 
-	Func preferenceChanged_1 P1
-		java_do("call",[nHandle,"preferenceChanged",P1])
-		return self
-
 	Func preferenceChanged P1,P2
 		java_do("call",[nHandle,"preferenceChanged",P1,P2])
 		return self
@@ -1557,9 +1400,6 @@ Class TextAttributeSet from JavaObject
 
 	Func init
 		return self
-
-	Func containsAttribute_1 P1
-		return java_do("call",[nHandle,"containsAttribute",P1])
 
 	Func containsAttribute P1,P2
 		return java_do("call",[nHandle,"containsAttribute",P1,P2])
@@ -2128,15 +1968,7 @@ Class DefaultCaret from Rectangle
 		return self
 
 	Func moveDot P1
-		java_do("call",[nHandle,"moveDot",P1])
-		return self
-
-	Func moveDot_1 P1
-		java_do("call",[nHandle,"moveDot",P1])
-		return self
-
-	Func moveDot_2 P1,P2
-		java_do("call",[nHandle,"moveDot",P1,P2])
+		java_do("callone",[nHandle,"moveDot",P1])
 		return self
 
 	Func paint P1
@@ -2152,15 +1984,7 @@ Class DefaultCaret from Rectangle
 		return self
 
 	Func setDot P1
-		java_do("call",[nHandle,"setDot",P1])
-		return self
-
-	Func setDot_1 P1
-		java_do("call",[nHandle,"setDot",P1])
-		return self
-
-	Func setDot_2 P1,P2
-		java_do("call",[nHandle,"setDot",P1,P2])
+		java_do("callone",[nHandle,"setDot",P1])
 		return self
 
 	Func setMagicCaretPosition P1
@@ -2235,16 +2059,8 @@ Class EditorKit from Object
 		java_do("call",[nHandle,"install",P1])
 		return self
 
-	Func read_1 P1
-		java_do("call",[nHandle,"read",P1])
-		return self
-
 	Func read P1,P2,P3
 		java_do("call",[nHandle,"read",P1,P2,P3])
-		return self
-
-	Func write_1 P1
-		java_do("call",[nHandle,"write",P1])
 		return self
 
 	Func write P1,P2,P3,P4
@@ -2497,9 +2313,6 @@ Class TextAction from AbstractAction
 	Func init
 		return self
 
-	Func augmentList_1 P1
-		return jFinish(java_do("scall",["javax.swing.text.TextAction","augmentList",P1]))
-
 	Func augmentList P1,P2
 		return jFinish(java_do("scall",["javax.swing.text.TextAction","augmentList",P1,P2]))
 
@@ -2742,15 +2555,8 @@ Class LayeredHighlighter from Object
 	Func init
 		return self
 
-	Func addHighlight_1 P1
-		return jFinish(java_do("call",[nHandle,"addHighlight",P1]))
-
 	Func addHighlight P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"addHighlight",P1,P2,P3]))
-
-	Func changeHighlight_1 P1
-		java_do("call",[nHandle,"changeHighlight",P1])
-		return self
 
 	Func changeHighlight P1,P2,P3
 		java_do("call",[nHandle,"changeHighlight",P1,P2,P3])
@@ -2769,10 +2575,6 @@ Class LayeredHighlighter from Object
 
 	Func paint P1
 		java_do("call",[nHandle,"paint",P1])
-		return self
-
-	Func paintLayeredHighlights_1 P1
-		java_do("call",[nHandle,"paintLayeredHighlights",P1])
 		return self
 
 	Func paintLayeredHighlights P1,P2,P3,P4,P5,P6
@@ -2840,16 +2642,9 @@ Class LayeredHighlighterLayerPainter from Object
 	Func init
 		return self
 
-	Func paint_1 P1
-		java_do("call",[nHandle,"paint",P1])
-		return self
-
 	Func paint P1,P2,P3,P4,P5
 		java_do("call",[nHandle,"paint",P1,P2,P3,P4,P5])
 		return self
-
-	Func paintLayer_1 P1
-		return jFinish(java_do("call",[nHandle,"paintLayer",P1]))
 
 	Func paintLayer P1,P2,P3,P4,P5,P6
 		return jFinish(java_do("call",[nHandle,"paintLayer",P1,P2,P3,P4,P5,P6]))
@@ -2902,9 +2697,6 @@ Class DefaultStyledDocument from AbstractDocument
 		jvReplace(java_do("new",["javax.swing.text.DefaultStyledDocument",P1])[2])
 		return self
 
-	Func addStyle_1 P1
-		return jFinish(java_do("call",[nHandle,"addStyle",P1]))
-
 	Func addStyle P1,P2
 		return jFinish(java_do("call",[nHandle,"addStyle",P1,P2]))
 
@@ -2937,24 +2729,12 @@ Class DefaultStyledDocument from AbstractDocument
 		java_do("call",[nHandle,"removeStyle",P1])
 		return self
 
-	Func setCharacterAttributes_1 P1
-		java_do("call",[nHandle,"setCharacterAttributes",P1])
-		return self
-
 	Func setCharacterAttributes P1,P2,P3,P4
 		java_do("call",[nHandle,"setCharacterAttributes",P1,P2,P3,P4])
 		return self
 
-	Func setLogicalStyle_1 P1
-		java_do("call",[nHandle,"setLogicalStyle",P1])
-		return self
-
 	Func setLogicalStyle P1,P2
 		java_do("call",[nHandle,"setLogicalStyle",P1,P2])
-		return self
-
-	Func setParagraphAttributes_1 P1
-		java_do("call",[nHandle,"setParagraphAttributes",P1])
 		return self
 
 	Func setParagraphAttributes P1,P2,P3,P4
@@ -2986,16 +2766,9 @@ Class DefaultStyledDocumentElementBuffer from Object
 		jvReplace(java_do("new",["javax.swing.text.DefaultStyledDocument$ElementBuffer",P1,P2])[2])
 		return self
 
-	Func change_1 P1
-		java_do("call",[nHandle,"change",P1])
-		return self
-
 	Func change P1,P2,P3
 		java_do("call",[nHandle,"change",P1,P2,P3])
 		return self
-
-	Func clone_1 P1
-		return jFinish(java_do("call",[nHandle,"clone",P1]))
 
 	Func clone P1,P2
 		return jFinish(java_do("call",[nHandle,"clone",P1,P2]))
@@ -3003,16 +2776,8 @@ Class DefaultStyledDocumentElementBuffer from Object
 	Func getRootElement
 		return jFinish(java_do("call",[nHandle,"getRootElement"]))
 
-	Func insert_1 P1
-		java_do("call",[nHandle,"insert",P1])
-		return self
-
 	Func insert P1,P2,P3,P4
 		java_do("call",[nHandle,"insert",P1,P2,P3,P4])
-		return self
-
-	Func remove_1 P1
-		java_do("call",[nHandle,"remove",P1])
 		return self
 
 	Func remove P1,P2,P3
@@ -3190,38 +2955,15 @@ Class TextDocument from JavaObject
 	Func getStartPosition
 		return jFinish(java_do("call",[nHandle,"getStartPosition"]))
 
-	Func getText_1 P1
-		java_do("call",[nHandle,"getText",P1])
-		return self
-
-	Func getText P1,P2
-		return jFinish(java_do("call",[nHandle,"getText",P1,P2]))
-
-	Func getText_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getText",P1,P2]))
-
-	Func getText_3 P1,P2,P3
-		java_do("call",[nHandle,"getText",P1,P2,P3])
-		return self
-
-	Func insertString_1 P1
-		java_do("call",[nHandle,"insertString",P1])
-		return self
+	Func getText P1
+		return jFinish(java_do("callone",[nHandle,"getText",P1]))
 
 	Func insertString P1,P2,P3
 		java_do("call",[nHandle,"insertString",P1,P2,P3])
 		return self
 
-	Func putProperty_1 P1
-		java_do("call",[nHandle,"putProperty",P1])
-		return self
-
 	Func putProperty P1,P2
 		java_do("call",[nHandle,"putProperty",P1,P2])
-		return self
-
-	Func remove_1 P1
-		java_do("call",[nHandle,"remove",P1])
 		return self
 
 	Func remove P1,P2
@@ -3267,24 +3009,12 @@ Class DocumentFilter from Object
 	Func init
 		return self
 
-	Func insertString_1 P1
-		java_do("call",[nHandle,"insertString",P1])
-		return self
-
 	Func insertString P1,P2,P3,P4
 		java_do("call",[nHandle,"insertString",P1,P2,P3,P4])
 		return self
 
-	Func remove_1 P1
-		java_do("call",[nHandle,"remove",P1])
-		return self
-
 	Func remove P1,P2,P3
 		java_do("call",[nHandle,"remove",P1,P2,P3])
-		return self
-
-	Func replace_1 P1
-		java_do("call",[nHandle,"replace",P1])
 		return self
 
 	Func replace P1,P2,P3,P4,P5
@@ -3315,24 +3045,12 @@ Class DocumentFilterFilterBypass from Object
 	Func getDocument
 		return jFinish(java_do("call",[nHandle,"getDocument"]))
 
-	Func insertString_1 P1
-		java_do("call",[nHandle,"insertString",P1])
-		return self
-
 	Func insertString P1,P2,P3
 		java_do("call",[nHandle,"insertString",P1,P2,P3])
 		return self
 
-	Func remove_1 P1
-		java_do("call",[nHandle,"remove",P1])
-		return self
-
 	Func remove P1,P2
 		java_do("call",[nHandle,"remove",P1,P2])
-		return self
-
-	Func replace_1 P1
-		java_do("call",[nHandle,"replace",P1])
 		return self
 
 	Func replace P1,P2,P3,P4
@@ -3452,9 +3170,6 @@ Class PlainView from View
 		jvReplace(java_do("new",["javax.swing.text.PlainView",P1])[2])
 		return self
 
-	Func nextTabStop_1 P1
-		return java_do("call",[nHandle,"nextTabStop",P1])
-
 	Func nextTabStop P1,P2
 		return java_do("call",[nHandle,"nextTabStop",P1,P2])
 
@@ -3531,16 +3246,8 @@ Class FlowViewFlowStrategy from Object
 	Func init
 		return self
 
-	Func changedUpdate_1 P1
-		java_do("call",[nHandle,"changedUpdate",P1])
-		return self
-
 	Func changedUpdate P1,P2,P3
 		java_do("call",[nHandle,"changedUpdate",P1,P2,P3])
-		return self
-
-	Func insertUpdate_1 P1
-		java_do("call",[nHandle,"insertUpdate",P1])
 		return self
 
 	Func insertUpdate P1,P2,P3
@@ -3549,10 +3256,6 @@ Class FlowViewFlowStrategy from Object
 
 	Func layout P1
 		java_do("call",[nHandle,"layout",P1])
-		return self
-
-	Func removeUpdate_1 P1
-		java_do("call",[nHandle,"removeUpdate",P1])
 		return self
 
 	Func removeUpdate P1,P2,P3
@@ -3584,31 +3287,18 @@ Class GapContent from Object
 	Func createPosition P1
 		return jFinish(java_do("call",[nHandle,"createPosition",P1]))
 
-	Func getChars_1 P1
-		java_do("call",[nHandle,"getChars",P1])
-		return self
-
 	Func getChars P1,P2,P3
 		java_do("call",[nHandle,"getChars",P1,P2,P3])
 		return self
 
-	Func getString_1 P1
-		return jFinish(java_do("call",[nHandle,"getString",P1]))
-
 	Func getString P1,P2
 		return jFinish(java_do("call",[nHandle,"getString",P1,P2]))
-
-	Func insertString_1 P1
-		return jFinish(java_do("call",[nHandle,"insertString",P1]))
 
 	Func insertString P1,P2
 		return jFinish(java_do("call",[nHandle,"insertString",P1,P2]))
 
 	Func length
 		return java_do("call",[nHandle,"length"])
-
-	Func remove_1 P1
-		return jFinish(java_do("call",[nHandle,"remove",P1]))
 
 	Func remove P1,P2
 		return jFinish(java_do("call",[nHandle,"remove",P1,P2]))
@@ -3647,23 +3337,14 @@ Class GlyphView from View
 	Func getGlyphPainter
 		return jFinish(java_do("call",[nHandle,"getGlyphPainter"]))
 
-	Func getPartialSpan_1 P1
-		return java_do("call",[nHandle,"getPartialSpan",P1])
-
 	Func getPartialSpan P1,P2
 		return java_do("call",[nHandle,"getPartialSpan",P1,P2])
-
-	Func getTabbedSpan_1 P1
-		return java_do("call",[nHandle,"getTabbedSpan",P1])
 
 	Func getTabbedSpan P1,P2
 		return java_do("call",[nHandle,"getTabbedSpan",P1,P2])
 
 	Func getTabExpander
 		return jFinish(java_do("call",[nHandle,"getTabExpander"]))
-
-	Func getText_1 P1
-		return jFinish(java_do("call",[nHandle,"getText",P1]))
 
 	Func getText P1,P2
 		return jFinish(java_do("call",[nHandle,"getText",P1,P2]))
@@ -3708,9 +3389,6 @@ Class GlyphViewGlyphPainter from Object
 	Func getAscent P1
 		return java_do("call",[nHandle,"getAscent",P1])
 
-	Func getBoundedPosition_1 P1
-		return java_do("call",[nHandle,"getBoundedPosition",P1])
-
 	Func getBoundedPosition P1,P2,P3,P4
 		return java_do("call",[nHandle,"getBoundedPosition",P1,P2,P3,P4])
 
@@ -3720,40 +3398,21 @@ Class GlyphViewGlyphPainter from Object
 	Func getHeight P1
 		return java_do("call",[nHandle,"getHeight",P1])
 
-	Func getNextVisualPositionFrom_1 P1
-		return java_do("call",[nHandle,"getNextVisualPositionFrom",P1])
-
 	Func getNextVisualPositionFrom P1,P2,P3,P4,P5,P6
 		return java_do("call",[nHandle,"getNextVisualPositionFrom",P1,P2,P3,P4,P5,P6])
-
-	Func getPainter_1 P1
-		return jFinish(java_do("call",[nHandle,"getPainter",P1]))
 
 	Func getPainter P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getPainter",P1,P2,P3]))
 
-	Func getSpan_1 P1
-		return java_do("call",[nHandle,"getSpan",P1])
-
 	Func getSpan P1,P2,P3,P4,P5
 		return java_do("call",[nHandle,"getSpan",P1,P2,P3,P4,P5])
-
-	Func modelToView_1 P1
-		return jFinish(java_do("call",[nHandle,"modelToView",P1]))
 
 	Func modelToView P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"modelToView",P1,P2,P3,P4]))
 
-	Func paint_1 P1
-		java_do("call",[nHandle,"paint",P1])
-		return self
-
 	Func paint P1,P2,P3,P4,P5
 		java_do("call",[nHandle,"paint",P1,P2,P3,P4,P5])
 		return self
-
-	Func viewToModel_1 P1
-		return java_do("call",[nHandle,"viewToModel",P1])
 
 	Func viewToModel P1,P2,P3,P4,P5
 		return java_do("call",[nHandle,"viewToModel",P1,P2,P3,P4,P5])
@@ -3779,15 +3438,8 @@ Class Highlighter from JavaObject
 	Func init
 		return self
 
-	Func addHighlight_1 P1
-		return jFinish(java_do("call",[nHandle,"addHighlight",P1]))
-
 	Func addHighlight P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"addHighlight",P1,P2,P3]))
-
-	Func changeHighlight_1 P1
-		java_do("call",[nHandle,"changeHighlight",P1])
-		return self
 
 	Func changeHighlight P1,P2,P3
 		java_do("call",[nHandle,"changeHighlight",P1,P2,P3])
@@ -3867,10 +3519,6 @@ Class HighlighterHighlightPainter from JavaObject
 	Func init
 		return self
 
-	Func paint_1 P1
-		java_do("call",[nHandle,"paint",P1])
-		return self
-
 	Func paint P1,P2,P3,P4,P5
 		java_do("call",[nHandle,"paint",P1,P2,P3,P4,P5])
 		return self
@@ -3924,9 +3572,6 @@ Class JTextComponent from JComponent
 		java_do("call",[nHandle,"addCaretListener",P1])
 		return self
 
-	Func addKeymap_1 P1
-		return jFinish(java_do("scall",["javax.swing.text.JTextComponent","addKeymap",P1]))
-
 	Func addKeymap P1,P2
 		return jFinish(java_do("scall",["javax.swing.text.JTextComponent","addKeymap",P1,P2]))
 
@@ -3974,14 +3619,11 @@ Class JTextComponent from JComponent
 	Func getHighlighter
 		return jFinish(java_do("call",[nHandle,"getHighlighter"]))
 
-	Func getKeymap
-		return jFinish(java_do("call",[nHandle,"getKeymap"]))
-
-	Func getKeymap_0
-		return jFinish(java_do("call",[nHandle,"getKeymap"]))
-
-	Func getKeymap_1 P1
-		return jFinish(java_do("scall",["javax.swing.text.JTextComponent","getKeymap",P1]))
+	Func getKeymap P1
+		if nHandle = 0
+			return jFinish(java_do("scallone",["javax.swing.text.JTextComponent","getKeymap",P1]))
+		ok
+		return jFinish(java_do("callone",[nHandle,"getKeymap",P1]))
 
 	Func getMargin
 		return jFinish(java_do("call",[nHandle,"getMargin"]))
@@ -3992,14 +3634,8 @@ Class JTextComponent from JComponent
 	Func getPreferredScrollableViewportSize
 		return jFinish(java_do("call",[nHandle,"getPreferredScrollableViewportSize"]))
 
-	Func getPrintable_1 P1
-		return jFinish(java_do("call",[nHandle,"getPrintable",P1]))
-
 	Func getPrintable P1,P2
 		return jFinish(java_do("call",[nHandle,"getPrintable",P1,P2]))
-
-	Func getScrollableBlockIncrement_1 P1
-		return java_do("call",[nHandle,"getScrollableBlockIncrement",P1])
 
 	Func getScrollableBlockIncrement P1,P2,P3
 		return java_do("call",[nHandle,"getScrollableBlockIncrement",P1,P2,P3])
@@ -4009,9 +3645,6 @@ Class JTextComponent from JComponent
 
 	Func getScrollableTracksViewportWidth
 		return java_do("call",[nHandle,"getScrollableTracksViewportWidth"])
-
-	Func getScrollableUnitIncrement_1 P1
-		return java_do("call",[nHandle,"getScrollableUnitIncrement",P1])
 
 	Func getScrollableUnitIncrement P1,P2,P3
 		return java_do("call",[nHandle,"getScrollableUnitIncrement",P1,P2,P3])
@@ -4031,24 +3664,11 @@ Class JTextComponent from JComponent
 	Func getSelectionStart
 		return java_do("call",[nHandle,"getSelectionStart"])
 
-	Func getText_1 P1
-		return jFinish(java_do("call",[nHandle,"getText",P1]))
-
-	Func getText
-		return jFinish(java_do("call",[nHandle,"getText"]))
-
-	Func getText_0
-		return jFinish(java_do("call",[nHandle,"getText"]))
-
-	Func getText_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getText",P1,P2]))
+	Func getText P1
+		return jFinish(java_do("callone",[nHandle,"getText",P1]))
 
 	Func isEditable
 		return java_do("call",[nHandle,"isEditable"])
-
-	Func loadKeymap_1 P1
-		java_do("scall",["javax.swing.text.JTextComponent","loadKeymap",P1])
-		return 1
 
 	Func loadKeymap P1,P2,P3
 		java_do("scall",["javax.swing.text.JTextComponent","loadKeymap",P1,P2,P3])
@@ -4068,23 +3688,6 @@ Class JTextComponent from JComponent
 		java_do("call",[nHandle,"paste"])
 		return self
 
-	Func print_0
-		return java_do("call",[nHandle,"print"])
-
-	Func print_1 P1
-		java_do("call",[nHandle,"print",P1])
-		return self
-
-	Func print_2 P1,P2
-		return java_do("call",[nHandle,"print",P1,P2])
-
-	Func print_6 P1,P2,P3,P4,P5,P6
-		return java_do("call",[nHandle,"print",P1,P2,P3,P4,P5,P6])
-
-	Func read_1 P1
-		java_do("call",[nHandle,"read",P1])
-		return self
-
 	Func read P1,P2
 		java_do("call",[nHandle,"read",P1,P2])
 		return self
@@ -4098,10 +3701,6 @@ Class JTextComponent from JComponent
 
 	Func replaceSelection P1
 		java_do("call",[nHandle,"replaceSelection",P1])
-		return self
-
-	Func select_1 P1
-		java_do("call",[nHandle,"select",P1])
 		return self
 
 	Func select P1,P2
@@ -4244,16 +3843,8 @@ Class JTextComponentAccessibleJTextComponent from JComponentAccessibleJComponent
 		java_do("call",[nHandle,"changedUpdate",P1])
 		return self
 
-	Func cut_1 P1
-		java_do("call",[nHandle,"cut",P1])
-		return self
-
 	Func cut P1,P2
 		java_do("call",[nHandle,"cut",P1,P2])
-		return self
-
-	Func delete_1 P1
-		java_do("call",[nHandle,"delete",P1])
 		return self
 
 	Func delete P1,P2
@@ -4269,20 +3860,11 @@ Class JTextComponentAccessibleJTextComponent from JComponentAccessibleJComponent
 	Func getAccessibleActionDescription P1
 		return jFinish(java_do("call",[nHandle,"getAccessibleActionDescription",P1]))
 
-	Func getAfterIndex_1 P1
-		return jFinish(java_do("call",[nHandle,"getAfterIndex",P1]))
-
 	Func getAfterIndex P1,P2
 		return jFinish(java_do("call",[nHandle,"getAfterIndex",P1,P2]))
 
-	Func getAtIndex_1 P1
-		return jFinish(java_do("call",[nHandle,"getAtIndex",P1]))
-
 	Func getAtIndex P1,P2
 		return jFinish(java_do("call",[nHandle,"getAtIndex",P1,P2]))
-
-	Func getBeforeIndex_1 P1
-		return jFinish(java_do("call",[nHandle,"getBeforeIndex",P1]))
 
 	Func getBeforeIndex P1,P2
 		return jFinish(java_do("call",[nHandle,"getBeforeIndex",P1,P2]))
@@ -4311,39 +3893,20 @@ Class JTextComponentAccessibleJTextComponent from JComponentAccessibleJComponent
 	Func getSelectionStart
 		return java_do("call",[nHandle,"getSelectionStart"])
 
-	Func getTextBounds_1 P1
-		return jFinish(java_do("call",[nHandle,"getTextBounds",P1]))
-
 	Func getTextBounds P1,P2
 		return jFinish(java_do("call",[nHandle,"getTextBounds",P1,P2]))
-
-	Func getTextRange_1 P1
-		return jFinish(java_do("call",[nHandle,"getTextRange",P1]))
 
 	Func getTextRange P1,P2
 		return jFinish(java_do("call",[nHandle,"getTextRange",P1,P2]))
 
-	Func getTextSequenceAfter_1 P1
-		return jFinish(java_do("call",[nHandle,"getTextSequenceAfter",P1]))
-
 	Func getTextSequenceAfter P1,P2
 		return jFinish(java_do("call",[nHandle,"getTextSequenceAfter",P1,P2]))
-
-	Func getTextSequenceAt_1 P1
-		return jFinish(java_do("call",[nHandle,"getTextSequenceAt",P1]))
 
 	Func getTextSequenceAt P1,P2
 		return jFinish(java_do("call",[nHandle,"getTextSequenceAt",P1,P2]))
 
-	Func getTextSequenceBefore_1 P1
-		return jFinish(java_do("call",[nHandle,"getTextSequenceBefore",P1]))
-
 	Func getTextSequenceBefore P1,P2
 		return jFinish(java_do("call",[nHandle,"getTextSequenceBefore",P1,P2]))
-
-	Func insertTextAtIndex_1 P1
-		java_do("call",[nHandle,"insertTextAtIndex",P1])
-		return self
 
 	Func insertTextAtIndex P1,P2
 		java_do("call",[nHandle,"insertTextAtIndex",P1,P2])
@@ -4361,24 +3924,12 @@ Class JTextComponentAccessibleJTextComponent from JComponentAccessibleJComponent
 		java_do("call",[nHandle,"removeUpdate",P1])
 		return self
 
-	Func replaceText_1 P1
-		java_do("call",[nHandle,"replaceText",P1])
-		return self
-
 	Func replaceText P1,P2,P3
 		java_do("call",[nHandle,"replaceText",P1,P2,P3])
 		return self
 
-	Func selectText_1 P1
-		java_do("call",[nHandle,"selectText",P1])
-		return self
-
 	Func selectText P1,P2
 		java_do("call",[nHandle,"selectText",P1,P2])
-		return self
-
-	Func setAttributes_1 P1
-		java_do("call",[nHandle,"setAttributes",P1])
 		return self
 
 	Func setAttributes P1,P2,P3
@@ -4501,10 +4052,6 @@ Class Keymap from JavaObject
 	ok
 
 	Func init
-		return self
-
-	Func addActionForKeyStroke_1 P1
-		java_do("call",[nHandle,"addActionForKeyStroke",P1])
 		return self
 
 	Func addActionForKeyStroke P1,P2
@@ -4692,10 +4239,6 @@ Class MutableAttributeSet from JavaObject
 	Func init
 		return self
 
-	Func addAttribute_1 P1
-		java_do("call",[nHandle,"addAttribute",P1])
-		return self
-
 	Func addAttribute P1,P2
 		java_do("call",[nHandle,"addAttribute",P1,P2])
 		return self
@@ -4703,9 +4246,6 @@ Class MutableAttributeSet from JavaObject
 	Func addAttributes P1
 		java_do("call",[nHandle,"addAttributes",P1])
 		return self
-
-	Func containsAttribute_1 P1
-		return java_do("call",[nHandle,"containsAttribute",P1])
 
 	Func containsAttribute P1,P2
 		return java_do("call",[nHandle,"containsAttribute",P1,P2])
@@ -4773,22 +4313,11 @@ Class NavigationFilter from Object
 	Func init
 		return self
 
-	Func getNextVisualPositionFrom_1 P1
-		return java_do("call",[nHandle,"getNextVisualPositionFrom",P1])
-
 	Func getNextVisualPositionFrom P1,P2,P3,P4,P5
 		return java_do("call",[nHandle,"getNextVisualPositionFrom",P1,P2,P3,P4,P5])
 
-	Func moveDot_1 P1
-		java_do("call",[nHandle,"moveDot",P1])
-		return self
-
 	Func moveDot P1,P2,P3
 		java_do("call",[nHandle,"moveDot",P1,P2,P3])
-		return self
-
-	Func setDot_1 P1
-		java_do("call",[nHandle,"setDot",P1])
 		return self
 
 	Func setDot P1,P2,P3
@@ -4819,16 +4348,8 @@ Class NavigationFilterFilterBypass from Object
 	Func getCaret
 		return jFinish(java_do("call",[nHandle,"getCaret"]))
 
-	Func moveDot_1 P1
-		java_do("call",[nHandle,"moveDot",P1])
-		return self
-
 	Func moveDot P1,P2
 		java_do("call",[nHandle,"moveDot",P1,P2])
-		return self
-
-	Func setDot_1 P1
-		java_do("call",[nHandle,"setDot",P1])
 		return self
 
 	Func setDot P1,P2
@@ -4879,26 +4400,11 @@ Class ParagraphView from FlowView
 		jvReplace(java_do("new",["javax.swing.text.ParagraphView",P1])[2])
 		return self
 
-	Func breakView P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"breakView",P1,P2,P3]))
+	Func breakView P1
+		return jFinish(java_do("callone",[nHandle,"breakView",P1]))
 
-	Func breakView_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"breakView",P1,P2,P3]))
-
-	Func breakView_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"breakView",P1,P2,P3,P4]))
-
-	Func getBreakWeight P1,P2
-		return java_do("call",[nHandle,"getBreakWeight",P1,P2])
-
-	Func getBreakWeight_2 P1,P2
-		return java_do("call",[nHandle,"getBreakWeight",P1,P2])
-
-	Func getBreakWeight_3 P1,P2,P3
-		return java_do("call",[nHandle,"getBreakWeight",P1,P2,P3])
-
-	Func nextTabStop_1 P1
-		return java_do("call",[nHandle,"nextTabStop",P1])
+	Func getBreakWeight P1
+		return java_do("callone",[nHandle,"getBreakWeight",P1])
 
 	Func nextTabStop P1,P2
 		return java_do("call",[nHandle,"nextTabStop",P1,P2])
@@ -5055,10 +4561,6 @@ Class Segment from Object
 	Func getBeginIndex
 		return java_do("call",[nHandle,"getBeginIndex"])
 
-	Func getChars_1 P1
-		java_do("call",[nHandle,"getChars",P1])
-		return self
-
 	Func getChars P1,P2,P3,P4
 		java_do("call",[nHandle,"getChars",P1,P2,P3,P4])
 		return self
@@ -5093,9 +4595,6 @@ Class Segment from Object
 	Func setPartialReturn P1
 		java_do("call",[nHandle,"setPartialReturn",P1])
 		return self
-
-	Func subSequence_1 P1
-		return jFinish(java_do("call",[nHandle,"subSequence",P1]))
 
 	Func subSequence P1,P2
 		return jFinish(java_do("call",[nHandle,"subSequence",P1,P2]))
@@ -5146,10 +4645,6 @@ Class SimpleAttributeSet from Object
 		jvReplace(java_do("new",["javax.swing.text.SimpleAttributeSet",P1])[2])
 		return self
 
-	Func addAttribute_1 P1
-		java_do("call",[nHandle,"addAttribute",P1])
-		return self
-
 	Func addAttribute P1,P2
 		java_do("call",[nHandle,"addAttribute",P1,P2])
 		return self
@@ -5160,9 +4655,6 @@ Class SimpleAttributeSet from Object
 
 	Func clone
 		return jFinish(java_do("call",[nHandle,"clone"]))
-
-	Func containsAttribute_1 P1
-		return java_do("call",[nHandle,"containsAttribute",P1])
 
 	Func containsAttribute P1,P2
 		return java_do("call",[nHandle,"containsAttribute",P1,P2])
@@ -5240,31 +4732,18 @@ Class StringContent from Object
 	Func createPosition P1
 		return jFinish(java_do("call",[nHandle,"createPosition",P1]))
 
-	Func getChars_1 P1
-		java_do("call",[nHandle,"getChars",P1])
-		return self
-
 	Func getChars P1,P2,P3
 		java_do("call",[nHandle,"getChars",P1,P2,P3])
 		return self
 
-	Func getString_1 P1
-		return jFinish(java_do("call",[nHandle,"getString",P1]))
-
 	Func getString P1,P2
 		return jFinish(java_do("call",[nHandle,"getString",P1,P2]))
-
-	Func insertString_1 P1
-		return jFinish(java_do("call",[nHandle,"insertString",P1]))
 
 	Func insertString P1,P2
 		return jFinish(java_do("call",[nHandle,"insertString",P1,P2]))
 
 	Func length
 		return java_do("call",[nHandle,"length"])
-
-	Func remove_1 P1
-		return jFinish(java_do("call",[nHandle,"remove",P1]))
 
 	Func remove P1,P2
 		return jFinish(java_do("call",[nHandle,"remove",P1,P2]))
@@ -5292,10 +4771,6 @@ Class Style from JavaObject
 	Func init
 		return self
 
-	Func addAttribute_1 P1
-		java_do("call",[nHandle,"addAttribute",P1])
-		return self
-
 	Func addAttribute P1,P2
 		java_do("call",[nHandle,"addAttribute",P1,P2])
 		return self
@@ -5307,9 +4782,6 @@ Class Style from JavaObject
 	Func addChangeListener P1
 		java_do("call",[nHandle,"addChangeListener",P1])
 		return self
-
-	Func containsAttribute_1 P1
-		return java_do("call",[nHandle,"containsAttribute",P1])
 
 	Func containsAttribute P1,P2
 		return java_do("call",[nHandle,"containsAttribute",P1,P2])
@@ -5468,168 +4940,84 @@ Class StyleConstants from Object
 	Func isUnderline P1
 		return java_do("scall",["javax.swing.text.StyleConstants","isUnderline",P1])
 
-	Func setAlignment_1 P1
-		java_do("scall",["javax.swing.text.StyleConstants","setAlignment",P1])
-		return 1
-
 	Func setAlignment P1,P2
 		java_do("scall",["javax.swing.text.StyleConstants","setAlignment",P1,P2])
-		return 1
-
-	Func setBackground_1 P1
-		java_do("scall",["javax.swing.text.StyleConstants","setBackground",P1])
 		return 1
 
 	Func setBackground P1,P2
 		java_do("scall",["javax.swing.text.StyleConstants","setBackground",P1,P2])
 		return 1
 
-	Func setBidiLevel_1 P1
-		java_do("scall",["javax.swing.text.StyleConstants","setBidiLevel",P1])
-		return 1
-
 	Func setBidiLevel P1,P2
 		java_do("scall",["javax.swing.text.StyleConstants","setBidiLevel",P1,P2])
-		return 1
-
-	Func setBold_1 P1
-		java_do("scall",["javax.swing.text.StyleConstants","setBold",P1])
 		return 1
 
 	Func setBold P1,P2
 		java_do("scall",["javax.swing.text.StyleConstants","setBold",P1,P2])
 		return 1
 
-	Func setComponent_1 P1
-		java_do("scall",["javax.swing.text.StyleConstants","setComponent",P1])
-		return 1
-
 	Func setComponent P1,P2
 		java_do("scall",["javax.swing.text.StyleConstants","setComponent",P1,P2])
-		return 1
-
-	Func setFirstLineIndent_1 P1
-		java_do("scall",["javax.swing.text.StyleConstants","setFirstLineIndent",P1])
 		return 1
 
 	Func setFirstLineIndent P1,P2
 		java_do("scall",["javax.swing.text.StyleConstants","setFirstLineIndent",P1,P2])
 		return 1
 
-	Func setFontFamily_1 P1
-		java_do("scall",["javax.swing.text.StyleConstants","setFontFamily",P1])
-		return 1
-
 	Func setFontFamily P1,P2
 		java_do("scall",["javax.swing.text.StyleConstants","setFontFamily",P1,P2])
-		return 1
-
-	Func setFontSize_1 P1
-		java_do("scall",["javax.swing.text.StyleConstants","setFontSize",P1])
 		return 1
 
 	Func setFontSize P1,P2
 		java_do("scall",["javax.swing.text.StyleConstants","setFontSize",P1,P2])
 		return 1
 
-	Func setForeground_1 P1
-		java_do("scall",["javax.swing.text.StyleConstants","setForeground",P1])
-		return 1
-
 	Func setForeground P1,P2
 		java_do("scall",["javax.swing.text.StyleConstants","setForeground",P1,P2])
-		return 1
-
-	Func setIcon_1 P1
-		java_do("scall",["javax.swing.text.StyleConstants","setIcon",P1])
 		return 1
 
 	Func setIcon P1,P2
 		java_do("scall",["javax.swing.text.StyleConstants","setIcon",P1,P2])
 		return 1
 
-	Func setItalic_1 P1
-		java_do("scall",["javax.swing.text.StyleConstants","setItalic",P1])
-		return 1
-
 	Func setItalic P1,P2
 		java_do("scall",["javax.swing.text.StyleConstants","setItalic",P1,P2])
-		return 1
-
-	Func setLeftIndent_1 P1
-		java_do("scall",["javax.swing.text.StyleConstants","setLeftIndent",P1])
 		return 1
 
 	Func setLeftIndent P1,P2
 		java_do("scall",["javax.swing.text.StyleConstants","setLeftIndent",P1,P2])
 		return 1
 
-	Func setLineSpacing_1 P1
-		java_do("scall",["javax.swing.text.StyleConstants","setLineSpacing",P1])
-		return 1
-
 	Func setLineSpacing P1,P2
 		java_do("scall",["javax.swing.text.StyleConstants","setLineSpacing",P1,P2])
-		return 1
-
-	Func setRightIndent_1 P1
-		java_do("scall",["javax.swing.text.StyleConstants","setRightIndent",P1])
 		return 1
 
 	Func setRightIndent P1,P2
 		java_do("scall",["javax.swing.text.StyleConstants","setRightIndent",P1,P2])
 		return 1
 
-	Func setSpaceAbove_1 P1
-		java_do("scall",["javax.swing.text.StyleConstants","setSpaceAbove",P1])
-		return 1
-
 	Func setSpaceAbove P1,P2
 		java_do("scall",["javax.swing.text.StyleConstants","setSpaceAbove",P1,P2])
-		return 1
-
-	Func setSpaceBelow_1 P1
-		java_do("scall",["javax.swing.text.StyleConstants","setSpaceBelow",P1])
 		return 1
 
 	Func setSpaceBelow P1,P2
 		java_do("scall",["javax.swing.text.StyleConstants","setSpaceBelow",P1,P2])
 		return 1
 
-	Func setStrikeThrough_1 P1
-		java_do("scall",["javax.swing.text.StyleConstants","setStrikeThrough",P1])
-		return 1
-
 	Func setStrikeThrough P1,P2
 		java_do("scall",["javax.swing.text.StyleConstants","setStrikeThrough",P1,P2])
-		return 1
-
-	Func setSubscript_1 P1
-		java_do("scall",["javax.swing.text.StyleConstants","setSubscript",P1])
 		return 1
 
 	Func setSubscript P1,P2
 		java_do("scall",["javax.swing.text.StyleConstants","setSubscript",P1,P2])
 		return 1
 
-	Func setSuperscript_1 P1
-		java_do("scall",["javax.swing.text.StyleConstants","setSuperscript",P1])
-		return 1
-
 	Func setSuperscript P1,P2
 		java_do("scall",["javax.swing.text.StyleConstants","setSuperscript",P1,P2])
 		return 1
 
-	Func setTabSet_1 P1
-		java_do("scall",["javax.swing.text.StyleConstants","setTabSet",P1])
-		return 1
-
 	Func setTabSet P1,P2
 		java_do("scall",["javax.swing.text.StyleConstants","setTabSet",P1,P2])
-		return 1
-
-	Func setUnderline_1 P1
-		java_do("scall",["javax.swing.text.StyleConstants","setUnderline",P1])
 		return 1
 
 	Func setUnderline P1,P2
@@ -5805,14 +5193,8 @@ Class StyleContext from Object
 	Func init
 		return self
 
-	Func addAttribute_1 P1
-		return jFinish(java_do("call",[nHandle,"addAttribute",P1]))
-
 	Func addAttribute P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"addAttribute",P1,P2,P3]))
-
-	Func addAttributes_1 P1
-		return jFinish(java_do("call",[nHandle,"addAttributes",P1]))
 
 	Func addAttributes P1,P2
 		return jFinish(java_do("call",[nHandle,"addAttributes",P1,P2]))
@@ -5820,9 +5202,6 @@ Class StyleContext from Object
 	Func addChangeListener P1
 		java_do("call",[nHandle,"addChangeListener",P1])
 		return self
-
-	Func addStyle_1 P1
-		return jFinish(java_do("call",[nHandle,"addStyle",P1]))
 
 	Func addStyle P1,P2
 		return jFinish(java_do("call",[nHandle,"addStyle",P1,P2]))
@@ -5840,13 +5219,7 @@ Class StyleContext from Object
 		return jFinish(java_do("call",[nHandle,"getEmptySet"]))
 
 	Func getFont P1
-		return jFinish(java_do("call",[nHandle,"getFont",P1]))
-
-	Func getFont_1 P1
-		return jFinish(java_do("call",[nHandle,"getFont",P1]))
-
-	Func getFont_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"getFont",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"getFont",P1]))
 
 	Func getFontMetrics P1
 		return jFinish(java_do("call",[nHandle,"getFontMetrics",P1]))
@@ -5866,17 +5239,9 @@ Class StyleContext from Object
 	Func getStyleNames
 		return jFinish(java_do("call",[nHandle,"getStyleNames"]))
 
-	Func readAttributes_1 P1
-		java_do("call",[nHandle,"readAttributes",P1])
-		return self
-
 	Func readAttributes P1,P2
 		java_do("call",[nHandle,"readAttributes",P1,P2])
 		return self
-
-	Func readAttributeSet_1 P1
-		java_do("scall",["javax.swing.text.StyleContext","readAttributeSet",P1])
-		return 1
 
 	Func readAttributeSet P1,P2
 		java_do("scall",["javax.swing.text.StyleContext","readAttributeSet",P1,P2])
@@ -5890,14 +5255,8 @@ Class StyleContext from Object
 		java_do("scall",["javax.swing.text.StyleContext","registerStaticAttributeKey",P1])
 		return 1
 
-	Func removeAttribute_1 P1
-		return jFinish(java_do("call",[nHandle,"removeAttribute",P1]))
-
 	Func removeAttribute P1,P2
 		return jFinish(java_do("call",[nHandle,"removeAttribute",P1,P2]))
-
-	Func removeAttributes_1 P1
-		return jFinish(java_do("call",[nHandle,"removeAttributes",P1]))
 
 	Func removeAttributes P1,P2
 		return jFinish(java_do("call",[nHandle,"removeAttributes",P1,P2]))
@@ -5910,17 +5269,9 @@ Class StyleContext from Object
 		java_do("call",[nHandle,"removeStyle",P1])
 		return self
 
-	Func writeAttributes_1 P1
-		java_do("call",[nHandle,"writeAttributes",P1])
-		return self
-
 	Func writeAttributes P1,P2
 		java_do("call",[nHandle,"writeAttributes",P1,P2])
 		return self
-
-	Func writeAttributeSet_1 P1
-		java_do("scall",["javax.swing.text.StyleContext","writeAttributeSet",P1])
-		return 1
 
 	Func writeAttributeSet P1,P2
 		java_do("scall",["javax.swing.text.StyleContext","writeAttributeSet",P1,P2])
@@ -5953,10 +5304,6 @@ Class StyleContextNamedStyle from Object
 		jvReplace(java_do("new",["javax.swing.text.StyleContext$NamedStyle",P1])[2])
 		return self
 
-	Func addAttribute_1 P1
-		java_do("call",[nHandle,"addAttribute",P1])
-		return self
-
 	Func addAttribute P1,P2
 		java_do("call",[nHandle,"addAttribute",P1,P2])
 		return self
@@ -5968,9 +5315,6 @@ Class StyleContextNamedStyle from Object
 	Func addChangeListener P1
 		java_do("call",[nHandle,"addChangeListener",P1])
 		return self
-
-	Func containsAttribute_1 P1
-		return java_do("call",[nHandle,"containsAttribute",P1])
 
 	Func containsAttribute P1,P2
 		return java_do("call",[nHandle,"containsAttribute",P1,P2])
@@ -6061,9 +5405,6 @@ Class StyleContextSmallAttributeSet from Object
 	Func clone
 		return jFinish(java_do("call",[nHandle,"clone"]))
 
-	Func containsAttribute_1 P1
-		return java_do("call",[nHandle,"containsAttribute",P1])
-
 	Func containsAttribute P1,P2
 		return java_do("call",[nHandle,"containsAttribute",P1,P2])
 
@@ -6124,9 +5465,6 @@ Class StyledDocument from JavaObject
 		java_do("call",[nHandle,"addDocumentListener",P1])
 		return self
 
-	Func addStyle_1 P1
-		return jFinish(java_do("call",[nHandle,"addStyle",P1]))
-
 	Func addStyle P1,P2
 		return jFinish(java_do("call",[nHandle,"addStyle",P1,P2]))
 
@@ -6176,38 +5514,15 @@ Class StyledDocument from JavaObject
 	Func getStyle P1
 		return jFinish(java_do("call",[nHandle,"getStyle",P1]))
 
-	Func getText_1 P1
-		java_do("call",[nHandle,"getText",P1])
-		return self
-
-	Func getText P1,P2
-		return jFinish(java_do("call",[nHandle,"getText",P1,P2]))
-
-	Func getText_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getText",P1,P2]))
-
-	Func getText_3 P1,P2,P3
-		java_do("call",[nHandle,"getText",P1,P2,P3])
-		return self
-
-	Func insertString_1 P1
-		java_do("call",[nHandle,"insertString",P1])
-		return self
+	Func getText P1
+		return jFinish(java_do("callone",[nHandle,"getText",P1]))
 
 	Func insertString P1,P2,P3
 		java_do("call",[nHandle,"insertString",P1,P2,P3])
 		return self
 
-	Func putProperty_1 P1
-		java_do("call",[nHandle,"putProperty",P1])
-		return self
-
 	Func putProperty P1,P2
 		java_do("call",[nHandle,"putProperty",P1,P2])
-		return self
-
-	Func remove_1 P1
-		java_do("call",[nHandle,"remove",P1])
 		return self
 
 	Func remove P1,P2
@@ -6230,24 +5545,12 @@ Class StyledDocument from JavaObject
 		java_do("call",[nHandle,"render",P1])
 		return self
 
-	Func setCharacterAttributes_1 P1
-		java_do("call",[nHandle,"setCharacterAttributes",P1])
-		return self
-
 	Func setCharacterAttributes P1,P2,P3,P4
 		java_do("call",[nHandle,"setCharacterAttributes",P1,P2,P3,P4])
 		return self
 
-	Func setLogicalStyle_1 P1
-		java_do("call",[nHandle,"setLogicalStyle",P1])
-		return self
-
 	Func setLogicalStyle P1,P2
 		java_do("call",[nHandle,"setLogicalStyle",P1,P2])
-		return self
-
-	Func setParagraphAttributes_1 P1
-		java_do("call",[nHandle,"setParagraphAttributes",P1])
 		return self
 
 	Func setParagraphAttributes P1,P2,P3,P4
@@ -6480,9 +5783,6 @@ Class TabExpander from JavaObject
 	Func init
 		return self
 
-	Func nextTabStop_1 P1
-		return java_do("call",[nHandle,"nextTabStop",P1])
-
 	Func nextTabStop P1,P2
 		return java_do("call",[nHandle,"nextTabStop",P1,P2])
 
@@ -6619,14 +5919,8 @@ Class TabableView from JavaObject
 	Func init
 		return self
 
-	Func getPartialSpan_1 P1
-		return java_do("call",[nHandle,"getPartialSpan",P1])
-
 	Func getPartialSpan P1,P2
 		return java_do("call",[nHandle,"getPartialSpan",P1,P2])
-
-	Func getTabbedSpan_1 P1
-		return java_do("call",[nHandle,"getTabbedSpan",P1])
 
 	Func getTabbedSpan P1,P2
 		return java_do("call",[nHandle,"getTabbedSpan",P1,P2])
@@ -6708,10 +6002,6 @@ Class TableViewTableCell from BoxView
 	Func getRowCount
 		return java_do("call",[nHandle,"getRowCount"])
 
-	Func setGridLocation_1 P1
-		java_do("call",[nHandle,"setGridLocation",P1])
-		return self
-
 	Func setGridLocation P1,P2
 		java_do("call",[nHandle,"setGridLocation",P1,P2])
 		return self
@@ -6737,86 +6027,41 @@ Class Utilities from Object
 	Func init
 		return self
 
-	Func drawTabbedText_1 P1
-		return java_do("scall",["javax.swing.text.Utilities","drawTabbedText",P1])
-
 	Func drawTabbedText P1,P2,P3,P4,P5,P6
 		return java_do("scall",["javax.swing.text.Utilities","drawTabbedText",P1,P2,P3,P4,P5,P6])
-
-	Func getBreakLocation_1 P1
-		return java_do("scall",["javax.swing.text.Utilities","getBreakLocation",P1])
 
 	Func getBreakLocation P1,P2,P3,P4,P5,P6
 		return java_do("scall",["javax.swing.text.Utilities","getBreakLocation",P1,P2,P3,P4,P5,P6])
 
-	Func getNextWord_1 P1
-		return java_do("scall",["javax.swing.text.Utilities","getNextWord",P1])
-
 	Func getNextWord P1,P2
 		return java_do("scall",["javax.swing.text.Utilities","getNextWord",P1,P2])
-
-	Func getParagraphElement_1 P1
-		return jFinish(java_do("scall",["javax.swing.text.Utilities","getParagraphElement",P1]))
 
 	Func getParagraphElement P1,P2
 		return jFinish(java_do("scall",["javax.swing.text.Utilities","getParagraphElement",P1,P2]))
 
-	Func getPositionAbove_1 P1
-		return java_do("scall",["javax.swing.text.Utilities","getPositionAbove",P1])
-
 	Func getPositionAbove P1,P2,P3
 		return java_do("scall",["javax.swing.text.Utilities","getPositionAbove",P1,P2,P3])
-
-	Func getPositionBelow_1 P1
-		return java_do("scall",["javax.swing.text.Utilities","getPositionBelow",P1])
 
 	Func getPositionBelow P1,P2,P3
 		return java_do("scall",["javax.swing.text.Utilities","getPositionBelow",P1,P2,P3])
 
-	Func getPreviousWord_1 P1
-		return java_do("scall",["javax.swing.text.Utilities","getPreviousWord",P1])
-
 	Func getPreviousWord P1,P2
 		return java_do("scall",["javax.swing.text.Utilities","getPreviousWord",P1,P2])
-
-	Func getRowEnd_1 P1
-		return java_do("scall",["javax.swing.text.Utilities","getRowEnd",P1])
 
 	Func getRowEnd P1,P2
 		return java_do("scall",["javax.swing.text.Utilities","getRowEnd",P1,P2])
 
-	Func getRowStart_1 P1
-		return java_do("scall",["javax.swing.text.Utilities","getRowStart",P1])
-
 	Func getRowStart P1,P2
 		return java_do("scall",["javax.swing.text.Utilities","getRowStart",P1,P2])
 
-	Func getTabbedTextOffset_1 P1
-		return java_do("scall",["javax.swing.text.Utilities","getTabbedTextOffset",P1])
-
-	Func getTabbedTextOffset P1,P2,P3,P4,P5,P6
-		return java_do("scall",["javax.swing.text.Utilities","getTabbedTextOffset",P1,P2,P3,P4,P5,P6])
-
-	Func getTabbedTextOffset_6 P1,P2,P3,P4,P5,P6
-		return java_do("scall",["javax.swing.text.Utilities","getTabbedTextOffset",P1,P2,P3,P4,P5,P6])
-
-	Func getTabbedTextOffset_7 P1,P2,P3,P4,P5,P6,P7
-		return java_do("scall",["javax.swing.text.Utilities","getTabbedTextOffset",P1,P2,P3,P4,P5,P6,P7])
-
-	Func getTabbedTextWidth_1 P1
-		return java_do("scall",["javax.swing.text.Utilities","getTabbedTextWidth",P1])
+	Func getTabbedTextOffset P1
+		return java_do("scallone",["javax.swing.text.Utilities","getTabbedTextOffset",P1])
 
 	Func getTabbedTextWidth P1,P2,P3,P4,P5
 		return java_do("scall",["javax.swing.text.Utilities","getTabbedTextWidth",P1,P2,P3,P4,P5])
 
-	Func getWordEnd_1 P1
-		return java_do("scall",["javax.swing.text.Utilities","getWordEnd",P1])
-
 	Func getWordEnd P1,P2
 		return java_do("scall",["javax.swing.text.Utilities","getWordEnd",P1,P2])
-
-	Func getWordStart_1 P1
-		return java_do("scall",["javax.swing.text.Utilities","getWordStart",P1])
 
 	Func getWordStart P1,P2
 		return java_do("scall",["javax.swing.text.Utilities","getWordStart",P1,P2])
@@ -6866,9 +6111,6 @@ Class WrappedPlainView from BoxView
 	Func init P1
 		jvReplace(java_do("new",["javax.swing.text.WrappedPlainView",P1])[2])
 		return self
-
-	Func nextTabStop_1 P1
-		return java_do("call",[nHandle,"nextTabStop",P1])
 
 	Func nextTabStop P1,P2
 		return java_do("call",[nHandle,"nextTabStop",P1,P2])

@@ -30,9 +30,6 @@ Class SslRMIClientSocketFactory from Object
 	Func init
 		return self
 
-	Func createSocket_1 P1
-		return jFinish(java_do("call",[nHandle,"createSocket",P1]))
-
 	Func createSocket P1,P2
 		return jFinish(java_do("call",[nHandle,"createSocket",P1,P2]))
 

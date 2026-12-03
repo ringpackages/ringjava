@@ -211,10 +211,6 @@ Class ErrorManager from Object
 	Func init
 		return self
 
-	Func error_1 P1
-		java_do("call",[nHandle,"error",P1])
-		return self
-
 	Func error P1,P2,P3
 		java_do("call",[nHandle,"error",P1,P2,P3])
 		return self
@@ -435,16 +431,8 @@ Class LogManager from Object
 	Func getProperty P1
 		return jFinish(java_do("call",[nHandle,"getProperty",P1]))
 
-	Func readConfiguration
-		java_do("call",[nHandle,"readConfiguration"])
-		return self
-
-	Func readConfiguration_0
-		java_do("call",[nHandle,"readConfiguration"])
-		return self
-
-	Func readConfiguration_1 P1
-		java_do("call",[nHandle,"readConfiguration",P1])
+	Func readConfiguration P1
+		java_do("callone",[nHandle,"readConfiguration",P1])
 		return self
 
 	Func removeConfigurationListener P1
@@ -456,15 +444,7 @@ Class LogManager from Object
 		return self
 
 	Func updateConfiguration P1
-		java_do("call",[nHandle,"updateConfiguration",P1])
-		return self
-
-	Func updateConfiguration_1 P1
-		java_do("call",[nHandle,"updateConfiguration",P1])
-		return self
-
-	Func updateConfiguration_2 P1,P2
-		java_do("call",[nHandle,"updateConfiguration",P1,P2])
+		java_do("callone",[nHandle,"updateConfiguration",P1])
 		return self
 
 	Func GetLOGGING_MXBEAN_NAME
@@ -619,36 +599,12 @@ Class Logger from Object
 		java_do("call",[nHandle,"config",P1])
 		return self
 
-	Func entering_1 P1
-		java_do("call",[nHandle,"entering",P1])
+	Func entering P1
+		java_do("callone",[nHandle,"entering",P1])
 		return self
 
-	Func entering P1,P2
-		java_do("call",[nHandle,"entering",P1,P2])
-		return self
-
-	Func entering_2 P1,P2
-		java_do("call",[nHandle,"entering",P1,P2])
-		return self
-
-	Func entering_3 P1,P2,P3
-		java_do("call",[nHandle,"entering",P1,P2,P3])
-		return self
-
-	Func exiting_1 P1
-		java_do("call",[nHandle,"exiting",P1])
-		return self
-
-	Func exiting P1,P2
-		java_do("call",[nHandle,"exiting",P1,P2])
-		return self
-
-	Func exiting_2 P1,P2
-		java_do("call",[nHandle,"exiting",P1,P2])
-		return self
-
-	Func exiting_3 P1,P2,P3
-		java_do("call",[nHandle,"exiting",P1,P2,P3])
+	Func exiting P1
+		java_do("callone",[nHandle,"exiting",P1])
 		return self
 
 	Func fine P1
@@ -663,14 +619,8 @@ Class Logger from Object
 		java_do("call",[nHandle,"finest",P1])
 		return self
 
-	Func getAnonymousLogger
-		return jFinish(java_do("scall",["java.util.logging.Logger","getAnonymousLogger"]))
-
-	Func getAnonymousLogger_0
-		return jFinish(java_do("scall",["java.util.logging.Logger","getAnonymousLogger"]))
-
-	Func getAnonymousLogger_1 P1
-		return jFinish(java_do("scall",["java.util.logging.Logger","getAnonymousLogger",P1]))
+	Func getAnonymousLogger P1
+		return jFinish(java_do("scallone",["java.util.logging.Logger","getAnonymousLogger",P1]))
 
 	Func getFilter
 		return jFinish(java_do("call",[nHandle,"getFilter"]))
@@ -685,13 +635,7 @@ Class Logger from Object
 		return jFinish(java_do("call",[nHandle,"getLevel"]))
 
 	Func getLogger P1
-		return jFinish(java_do("scall",["java.util.logging.Logger","getLogger",P1]))
-
-	Func getLogger_1 P1
-		return jFinish(java_do("scall",["java.util.logging.Logger","getLogger",P1]))
-
-	Func getLogger_2 P1,P2
-		return jFinish(java_do("scall",["java.util.logging.Logger","getLogger",P1,P2]))
+		return jFinish(java_do("scallone",["java.util.logging.Logger","getLogger",P1]))
 
 	Func getName
 		return jFinish(java_do("call",[nHandle,"getName"]))
@@ -716,55 +660,15 @@ Class Logger from Object
 		return java_do("call",[nHandle,"isLoggable",P1])
 
 	Func log P1
-		java_do("call",[nHandle,"log",P1])
+		java_do("callone",[nHandle,"log",P1])
 		return self
 
-	Func log_1 P1
-		java_do("call",[nHandle,"log",P1])
+	Func logp P1
+		java_do("callone",[nHandle,"logp",P1])
 		return self
 
-	Func log_2 P1,P2
-		java_do("call",[nHandle,"log",P1,P2])
-		return self
-
-	Func log_3 P1,P2,P3
-		java_do("call",[nHandle,"log",P1,P2,P3])
-		return self
-
-	Func logp_1 P1
-		java_do("call",[nHandle,"logp",P1])
-		return self
-
-	Func logp P1,P2,P3,P4
-		java_do("call",[nHandle,"logp",P1,P2,P3,P4])
-		return self
-
-	Func logp_4 P1,P2,P3,P4
-		java_do("call",[nHandle,"logp",P1,P2,P3,P4])
-		return self
-
-	Func logp_5 P1,P2,P3,P4,P5
-		java_do("call",[nHandle,"logp",P1,P2,P3,P4,P5])
-		return self
-
-	Func logrb_1 P1
-		java_do("call",[nHandle,"logrb",P1])
-		return self
-
-	Func logrb P1,P2,P3,P4
-		java_do("call",[nHandle,"logrb",P1,P2,P3,P4])
-		return self
-
-	Func logrb_4 P1,P2,P3,P4
-		java_do("call",[nHandle,"logrb",P1,P2,P3,P4])
-		return self
-
-	Func logrb_5 P1,P2,P3,P4,P5
-		java_do("call",[nHandle,"logrb",P1,P2,P3,P4,P5])
-		return self
-
-	Func logrb_6 P1,P2,P3,P4,P5,P6
-		java_do("call",[nHandle,"logrb",P1,P2,P3,P4,P5,P6])
+	Func logrb P1
+		java_do("callone",[nHandle,"logrb",P1])
 		return self
 
 	Func removeHandler P1
@@ -793,10 +697,6 @@ Class Logger from Object
 
 	Func severe P1
 		java_do("call",[nHandle,"severe",P1])
-		return self
-
-	Func throwing_1 P1
-		java_do("call",[nHandle,"throwing",P1])
 		return self
 
 	Func throwing P1,P2,P3
@@ -839,10 +739,6 @@ Class LoggingMXBean from JavaObject
 
 	Func getParentLoggerName P1
 		return jFinish(java_do("call",[nHandle,"getParentLoggerName",P1]))
-
-	Func setLoggerLevel_1 P1
-		java_do("call",[nHandle,"setLoggerLevel",P1])
-		return self
 
 	Func setLoggerLevel P1,P2
 		java_do("call",[nHandle,"setLoggerLevel",P1,P2])

@@ -347,9 +347,6 @@ Class AbstractExecutorService from Object
 	Func init
 		return self
 
-	Func awaitTermination_1 P1
-		return java_do("call",[nHandle,"awaitTermination",P1])
-
 	Func awaitTermination P1,P2
 		return java_do("call",[nHandle,"awaitTermination",P1,P2])
 
@@ -362,22 +359,10 @@ Class AbstractExecutorService from Object
 		return self
 
 	Func invokeAll P1
-		return jFinish(java_do("call",[nHandle,"invokeAll",P1]))
-
-	Func invokeAll_1 P1
-		return jFinish(java_do("call",[nHandle,"invokeAll",P1]))
-
-	Func invokeAll_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"invokeAll",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"invokeAll",P1]))
 
 	Func invokeAny P1
-		return jFinish(java_do("call",[nHandle,"invokeAny",P1]))
-
-	Func invokeAny_1 P1
-		return jFinish(java_do("call",[nHandle,"invokeAny",P1]))
-
-	Func invokeAny_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"invokeAny",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"invokeAny",P1]))
 
 	Func isShutdown
 		return java_do("call",[nHandle,"isShutdown"])
@@ -393,13 +378,7 @@ Class AbstractExecutorService from Object
 		return jFinish(java_do("call",[nHandle,"shutdownNow"]))
 
 	Func submit P1
-		return jFinish(java_do("call",[nHandle,"submit",P1]))
-
-	Func submit_1 P1
-		return jFinish(java_do("call",[nHandle,"submit",P1]))
-
-	Func submit_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"submit",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"submit",P1]))
 
 # java.util.concurrent.ArrayBlockingQueue (class)
 Class ArrayBlockingQueue from AbstractQueue
@@ -424,28 +403,10 @@ Class ArrayBlockingQueue from AbstractQueue
 		return self
 
 	Func drainTo P1
-		return java_do("call",[nHandle,"drainTo",P1])
+		return java_do("callone",[nHandle,"drainTo",P1])
 
-	Func drainTo_1 P1
-		return java_do("call",[nHandle,"drainTo",P1])
-
-	Func drainTo_2 P1,P2
-		return java_do("call",[nHandle,"drainTo",P1,P2])
-
-	Func offer_1 P1
-		return java_do("call",[nHandle,"offer",P1])
-
-	Func offer_3 P1,P2,P3
-		return java_do("call",[nHandle,"offer",P1,P2,P3])
-
-	Func poll_1 P1
-		return jFinish(java_do("call",[nHandle,"poll",P1]))
-
-	Func poll_0
-		return jFinish(java_do("call",[nHandle,"poll"]))
-
-	Func poll_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"poll",P1,P2]))
+	Func poll P1
+		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
 	Func @put P1
 		java_do("call",[nHandle,"put",P1])
@@ -506,13 +467,7 @@ Class BlockingDeque from JavaObject
 		return jFinish(java_do("call",[nHandle,"descendingIterator"]))
 
 	Func drainTo P1
-		return java_do("call",[nHandle,"drainTo",P1])
-
-	Func drainTo_1 P1
-		return java_do("call",[nHandle,"drainTo",P1])
-
-	Func drainTo_2 P1,P2
-		return java_do("call",[nHandle,"drainTo",P1,P2])
+		return java_do("callone",[nHandle,"drainTo",P1])
 
 	Func element
 		return jFinish(java_do("call",[nHandle,"element"]))
@@ -540,31 +495,13 @@ Class BlockingDeque from JavaObject
 		return jFinish(java_do("call",[nHandle,"iterator"]))
 
 	Func offer P1
-		return java_do("call",[nHandle,"offer",P1])
-
-	Func offer_1 P1
-		return java_do("call",[nHandle,"offer",P1])
-
-	Func offer_3 P1,P2,P3
-		return java_do("call",[nHandle,"offer",P1,P2,P3])
+		return java_do("callone",[nHandle,"offer",P1])
 
 	Func offerFirst P1
-		return java_do("call",[nHandle,"offerFirst",P1])
-
-	Func offerFirst_1 P1
-		return java_do("call",[nHandle,"offerFirst",P1])
-
-	Func offerFirst_3 P1,P2,P3
-		return java_do("call",[nHandle,"offerFirst",P1,P2,P3])
+		return java_do("callone",[nHandle,"offerFirst",P1])
 
 	Func offerLast P1
-		return java_do("call",[nHandle,"offerLast",P1])
-
-	Func offerLast_1 P1
-		return java_do("call",[nHandle,"offerLast",P1])
-
-	Func offerLast_3 P1,P2,P3
-		return java_do("call",[nHandle,"offerLast",P1,P2,P3])
+		return java_do("callone",[nHandle,"offerLast",P1])
 
 	Func parallelStream
 		return jFinish(java_do("call",[nHandle,"parallelStream"]))
@@ -578,41 +515,14 @@ Class BlockingDeque from JavaObject
 	Func peekLast
 		return jFinish(java_do("call",[nHandle,"peekLast"]))
 
-	Func poll_1 P1
-		return jFinish(java_do("call",[nHandle,"poll",P1]))
+	Func poll P1
+		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
-	Func poll
-		return jFinish(java_do("call",[nHandle,"poll"]))
+	Func pollFirst P1
+		return jFinish(java_do("callone",[nHandle,"pollFirst",P1]))
 
-	Func poll_0
-		return jFinish(java_do("call",[nHandle,"poll"]))
-
-	Func poll_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"poll",P1,P2]))
-
-	Func pollFirst_1 P1
-		return jFinish(java_do("call",[nHandle,"pollFirst",P1]))
-
-	Func pollFirst
-		return jFinish(java_do("call",[nHandle,"pollFirst"]))
-
-	Func pollFirst_0
-		return jFinish(java_do("call",[nHandle,"pollFirst"]))
-
-	Func pollFirst_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"pollFirst",P1,P2]))
-
-	Func pollLast_1 P1
-		return jFinish(java_do("call",[nHandle,"pollLast",P1]))
-
-	Func pollLast
-		return jFinish(java_do("call",[nHandle,"pollLast"]))
-
-	Func pollLast_0
-		return jFinish(java_do("call",[nHandle,"pollLast"]))
-
-	Func pollLast_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"pollLast",P1,P2]))
+	Func pollLast P1
+		return jFinish(java_do("callone",[nHandle,"pollLast",P1]))
 
 	Func pop
 		return jFinish(java_do("call",[nHandle,"pop"]))
@@ -636,14 +546,8 @@ Class BlockingDeque from JavaObject
 	Func remainingCapacity
 		return java_do("call",[nHandle,"remainingCapacity"])
 
-	Func remove
-		return jFinish(java_do("call",[nHandle,"remove"]))
-
-	Func remove_0
-		return jFinish(java_do("call",[nHandle,"remove"]))
-
-	Func remove_1 P1
-		return java_do("call",[nHandle,"remove",P1])
+	Func remove P1
+		return jFinish(java_do("callone",[nHandle,"remove",P1]))
 
 	Func removeAll P1
 		return java_do("call",[nHandle,"removeAll",P1])
@@ -687,14 +591,8 @@ Class BlockingDeque from JavaObject
 	Func takeLast
 		return jFinish(java_do("call",[nHandle,"takeLast"]))
 
-	Func toArray
-		return jFinish(java_do("call",[nHandle,"toArray"]))
-
-	Func toArray_0
-		return jFinish(java_do("call",[nHandle,"toArray"]))
-
-	Func toArray_1 P1
-		return jFinish(java_do("call",[nHandle,"toArray",P1]))
+	Func toArray P1
+		return jFinish(java_do("callone",[nHandle,"toArray",P1]))
 
 # java.util.concurrent.BlockingQueue (interface)
 Class BlockingQueue from JavaObject
@@ -734,13 +632,7 @@ Class BlockingQueue from JavaObject
 		return java_do("call",[nHandle,"containsAll",P1])
 
 	Func drainTo P1
-		return java_do("call",[nHandle,"drainTo",P1])
-
-	Func drainTo_1 P1
-		return java_do("call",[nHandle,"drainTo",P1])
-
-	Func drainTo_2 P1,P2
-		return java_do("call",[nHandle,"drainTo",P1,P2])
+		return java_do("callone",[nHandle,"drainTo",P1])
 
 	Func element
 		return jFinish(java_do("call",[nHandle,"element"]))
@@ -762,13 +654,7 @@ Class BlockingQueue from JavaObject
 		return jFinish(java_do("call",[nHandle,"iterator"]))
 
 	Func offer P1
-		return java_do("call",[nHandle,"offer",P1])
-
-	Func offer_1 P1
-		return java_do("call",[nHandle,"offer",P1])
-
-	Func offer_3 P1,P2,P3
-		return java_do("call",[nHandle,"offer",P1,P2,P3])
+		return java_do("callone",[nHandle,"offer",P1])
 
 	Func parallelStream
 		return jFinish(java_do("call",[nHandle,"parallelStream"]))
@@ -776,17 +662,8 @@ Class BlockingQueue from JavaObject
 	Func peek
 		return jFinish(java_do("call",[nHandle,"peek"]))
 
-	Func poll_1 P1
-		return jFinish(java_do("call",[nHandle,"poll",P1]))
-
-	Func poll
-		return jFinish(java_do("call",[nHandle,"poll"]))
-
-	Func poll_0
-		return jFinish(java_do("call",[nHandle,"poll"]))
-
-	Func poll_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"poll",P1,P2]))
+	Func poll P1
+		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
 	Func @put P1
 		java_do("call",[nHandle,"put",P1])
@@ -795,14 +672,8 @@ Class BlockingQueue from JavaObject
 	Func remainingCapacity
 		return java_do("call",[nHandle,"remainingCapacity"])
 
-	Func remove
-		return jFinish(java_do("call",[nHandle,"remove"]))
-
-	Func remove_0
-		return jFinish(java_do("call",[nHandle,"remove"]))
-
-	Func remove_1 P1
-		return java_do("call",[nHandle,"remove",P1])
+	Func remove P1
+		return jFinish(java_do("callone",[nHandle,"remove",P1]))
 
 	Func removeAll P1
 		return java_do("call",[nHandle,"removeAll",P1])
@@ -825,14 +696,8 @@ Class BlockingQueue from JavaObject
 	Func take
 		return jFinish(java_do("call",[nHandle,"take"]))
 
-	Func toArray
-		return jFinish(java_do("call",[nHandle,"toArray"]))
-
-	Func toArray_0
-		return jFinish(java_do("call",[nHandle,"toArray"]))
-
-	Func toArray_1 P1
-		return jFinish(java_do("call",[nHandle,"toArray",P1]))
+	Func toArray P1
+		return jFinish(java_do("callone",[nHandle,"toArray",P1]))
 
 # java.util.concurrent.BrokenBarrierException (class)
 Class BrokenBarrierException from Exception
@@ -923,23 +788,11 @@ Class CompletableFuture from Object
 	Func init
 		return self
 
-	Func acceptEither_1 P1
-		return jFinish(java_do("call",[nHandle,"acceptEither",P1]))
-
 	Func acceptEither P1,P2
 		return jFinish(java_do("call",[nHandle,"acceptEither",P1,P2]))
 
-	Func acceptEitherAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"acceptEitherAsync",P1]))
-
-	Func acceptEitherAsync P1,P2
-		return jFinish(java_do("call",[nHandle,"acceptEitherAsync",P1,P2]))
-
-	Func acceptEitherAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"acceptEitherAsync",P1,P2]))
-
-	Func acceptEitherAsync_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"acceptEitherAsync",P1,P2,P3]))
+	Func acceptEitherAsync P1
+		return jFinish(java_do("callone",[nHandle,"acceptEitherAsync",P1]))
 
 	Func allOf P1
 		return jFinish(java_do("scall",["java.util.concurrent.CompletableFuture","allOf",P1]))
@@ -947,23 +800,11 @@ Class CompletableFuture from Object
 	Func anyOf P1
 		return jFinish(java_do("scall",["java.util.concurrent.CompletableFuture","anyOf",P1]))
 
-	Func applyToEither_1 P1
-		return jFinish(java_do("call",[nHandle,"applyToEither",P1]))
-
 	Func applyToEither P1,P2
 		return jFinish(java_do("call",[nHandle,"applyToEither",P1,P2]))
 
-	Func applyToEitherAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"applyToEitherAsync",P1]))
-
-	Func applyToEitherAsync P1,P2
-		return jFinish(java_do("call",[nHandle,"applyToEitherAsync",P1,P2]))
-
-	Func applyToEitherAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"applyToEitherAsync",P1,P2]))
-
-	Func applyToEitherAsync_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"applyToEitherAsync",P1,P2,P3]))
+	Func applyToEitherAsync P1
+		return jFinish(java_do("callone",[nHandle,"applyToEitherAsync",P1]))
 
 	Func cancel P1
 		return java_do("call",[nHandle,"cancel",P1])
@@ -972,13 +813,7 @@ Class CompletableFuture from Object
 		return java_do("call",[nHandle,"complete",P1])
 
 	Func completeAsync P1
-		return jFinish(java_do("call",[nHandle,"completeAsync",P1]))
-
-	Func completeAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"completeAsync",P1]))
-
-	Func completeAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"completeAsync",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"completeAsync",P1]))
 
 	Func completedFuture P1
 		return jFinish(java_do("scall",["java.util.concurrent.CompletableFuture","completedFuture",P1]))
@@ -989,9 +824,6 @@ Class CompletableFuture from Object
 	Func completeExceptionally P1
 		return java_do("call",[nHandle,"completeExceptionally",P1])
 
-	Func completeOnTimeout_1 P1
-		return jFinish(java_do("call",[nHandle,"completeOnTimeout",P1]))
-
 	Func completeOnTimeout P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"completeOnTimeout",P1,P2,P3]))
 
@@ -1001,41 +833,20 @@ Class CompletableFuture from Object
 	Func defaultExecutor
 		return jFinish(java_do("call",[nHandle,"defaultExecutor"]))
 
-	Func delayedExecutor_1 P1
-		return jFinish(java_do("scall",["java.util.concurrent.CompletableFuture","delayedExecutor",P1]))
-
-	Func delayedExecutor P1,P2
-		return jFinish(java_do("scall",["java.util.concurrent.CompletableFuture","delayedExecutor",P1,P2]))
-
-	Func delayedExecutor_2 P1,P2
-		return jFinish(java_do("scall",["java.util.concurrent.CompletableFuture","delayedExecutor",P1,P2]))
-
-	Func delayedExecutor_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.util.concurrent.CompletableFuture","delayedExecutor",P1,P2,P3]))
+	Func delayedExecutor P1
+		return jFinish(java_do("scallone",["java.util.concurrent.CompletableFuture","delayedExecutor",P1]))
 
 	Func exceptionally P1
 		return jFinish(java_do("call",[nHandle,"exceptionally",P1]))
 
 	Func exceptionallyAsync P1
-		return jFinish(java_do("call",[nHandle,"exceptionallyAsync",P1]))
-
-	Func exceptionallyAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"exceptionallyAsync",P1]))
-
-	Func exceptionallyAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"exceptionallyAsync",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"exceptionallyAsync",P1]))
 
 	Func exceptionallyCompose P1
 		return jFinish(java_do("call",[nHandle,"exceptionallyCompose",P1]))
 
 	Func exceptionallyComposeAsync P1
-		return jFinish(java_do("call",[nHandle,"exceptionallyComposeAsync",P1]))
-
-	Func exceptionallyComposeAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"exceptionallyComposeAsync",P1]))
-
-	Func exceptionallyComposeAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"exceptionallyComposeAsync",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"exceptionallyComposeAsync",P1]))
 
 	Func exceptionNow
 		return jFinish(java_do("call",[nHandle,"exceptionNow"]))
@@ -1046,17 +857,8 @@ Class CompletableFuture from Object
 	Func failedStage P1
 		return jFinish(java_do("scall",["java.util.concurrent.CompletableFuture","failedStage",P1]))
 
-	Func @get_1 P1
-		return jFinish(java_do("call",[nHandle,"get",P1]))
-
-	Func @get
-		return jFinish(java_do("call",[nHandle,"get"]))
-
-	Func @get_0
-		return jFinish(java_do("call",[nHandle,"get"]))
-
-	Func @get_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"get",P1,P2]))
+	Func @get P1
+		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func getNow P1
 		return jFinish(java_do("call",[nHandle,"getNow",P1]))
@@ -1068,13 +870,7 @@ Class CompletableFuture from Object
 		return jFinish(java_do("call",[nHandle,"handle",P1]))
 
 	Func handleAsync P1
-		return jFinish(java_do("call",[nHandle,"handleAsync",P1]))
-
-	Func handleAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"handleAsync",P1]))
-
-	Func handleAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"handleAsync",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"handleAsync",P1]))
 
 	Func isCancelled
 		return java_do("call",[nHandle,"isCancelled"])
@@ -1102,155 +898,68 @@ Class CompletableFuture from Object
 		java_do("call",[nHandle,"obtrudeValue",P1])
 		return self
 
-	Func orTimeout_1 P1
-		return jFinish(java_do("call",[nHandle,"orTimeout",P1]))
-
 	Func orTimeout P1,P2
 		return jFinish(java_do("call",[nHandle,"orTimeout",P1,P2]))
 
 	Func resultNow
 		return jFinish(java_do("call",[nHandle,"resultNow"]))
 
-	Func runAfterBoth_1 P1
-		return jFinish(java_do("call",[nHandle,"runAfterBoth",P1]))
-
 	Func runAfterBoth P1,P2
 		return jFinish(java_do("call",[nHandle,"runAfterBoth",P1,P2]))
 
-	Func runAfterBothAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"runAfterBothAsync",P1]))
-
-	Func runAfterBothAsync P1,P2
-		return jFinish(java_do("call",[nHandle,"runAfterBothAsync",P1,P2]))
-
-	Func runAfterBothAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"runAfterBothAsync",P1,P2]))
-
-	Func runAfterBothAsync_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"runAfterBothAsync",P1,P2,P3]))
-
-	Func runAfterEither_1 P1
-		return jFinish(java_do("call",[nHandle,"runAfterEither",P1]))
+	Func runAfterBothAsync P1
+		return jFinish(java_do("callone",[nHandle,"runAfterBothAsync",P1]))
 
 	Func runAfterEither P1,P2
 		return jFinish(java_do("call",[nHandle,"runAfterEither",P1,P2]))
 
-	Func runAfterEitherAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"runAfterEitherAsync",P1]))
-
-	Func runAfterEitherAsync P1,P2
-		return jFinish(java_do("call",[nHandle,"runAfterEitherAsync",P1,P2]))
-
-	Func runAfterEitherAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"runAfterEitherAsync",P1,P2]))
-
-	Func runAfterEitherAsync_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"runAfterEitherAsync",P1,P2,P3]))
+	Func runAfterEitherAsync P1
+		return jFinish(java_do("callone",[nHandle,"runAfterEitherAsync",P1]))
 
 	Func runAsync P1
-		return jFinish(java_do("scall",["java.util.concurrent.CompletableFuture","runAsync",P1]))
-
-	Func runAsync_1 P1
-		return jFinish(java_do("scall",["java.util.concurrent.CompletableFuture","runAsync",P1]))
-
-	Func runAsync_2 P1,P2
-		return jFinish(java_do("scall",["java.util.concurrent.CompletableFuture","runAsync",P1,P2]))
+		return jFinish(java_do("scallone",["java.util.concurrent.CompletableFuture","runAsync",P1]))
 
 	Func state
 		return jFinish(java_do("call",[nHandle,"state"]))
 
 	Func supplyAsync P1
-		return jFinish(java_do("scall",["java.util.concurrent.CompletableFuture","supplyAsync",P1]))
-
-	Func supplyAsync_1 P1
-		return jFinish(java_do("scall",["java.util.concurrent.CompletableFuture","supplyAsync",P1]))
-
-	Func supplyAsync_2 P1,P2
-		return jFinish(java_do("scall",["java.util.concurrent.CompletableFuture","supplyAsync",P1,P2]))
+		return jFinish(java_do("scallone",["java.util.concurrent.CompletableFuture","supplyAsync",P1]))
 
 	Func thenAccept P1
 		return jFinish(java_do("call",[nHandle,"thenAccept",P1]))
 
 	Func thenAcceptAsync P1
-		return jFinish(java_do("call",[nHandle,"thenAcceptAsync",P1]))
-
-	Func thenAcceptAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"thenAcceptAsync",P1]))
-
-	Func thenAcceptAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"thenAcceptAsync",P1,P2]))
-
-	Func thenAcceptBoth_1 P1
-		return jFinish(java_do("call",[nHandle,"thenAcceptBoth",P1]))
+		return jFinish(java_do("callone",[nHandle,"thenAcceptAsync",P1]))
 
 	Func thenAcceptBoth P1,P2
 		return jFinish(java_do("call",[nHandle,"thenAcceptBoth",P1,P2]))
 
-	Func thenAcceptBothAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"thenAcceptBothAsync",P1]))
-
-	Func thenAcceptBothAsync P1,P2
-		return jFinish(java_do("call",[nHandle,"thenAcceptBothAsync",P1,P2]))
-
-	Func thenAcceptBothAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"thenAcceptBothAsync",P1,P2]))
-
-	Func thenAcceptBothAsync_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"thenAcceptBothAsync",P1,P2,P3]))
+	Func thenAcceptBothAsync P1
+		return jFinish(java_do("callone",[nHandle,"thenAcceptBothAsync",P1]))
 
 	Func thenApply P1
 		return jFinish(java_do("call",[nHandle,"thenApply",P1]))
 
 	Func thenApplyAsync P1
-		return jFinish(java_do("call",[nHandle,"thenApplyAsync",P1]))
-
-	Func thenApplyAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"thenApplyAsync",P1]))
-
-	Func thenApplyAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"thenApplyAsync",P1,P2]))
-
-	Func thenCombine_1 P1
-		return jFinish(java_do("call",[nHandle,"thenCombine",P1]))
+		return jFinish(java_do("callone",[nHandle,"thenApplyAsync",P1]))
 
 	Func thenCombine P1,P2
 		return jFinish(java_do("call",[nHandle,"thenCombine",P1,P2]))
 
-	Func thenCombineAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"thenCombineAsync",P1]))
-
-	Func thenCombineAsync P1,P2
-		return jFinish(java_do("call",[nHandle,"thenCombineAsync",P1,P2]))
-
-	Func thenCombineAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"thenCombineAsync",P1,P2]))
-
-	Func thenCombineAsync_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"thenCombineAsync",P1,P2,P3]))
+	Func thenCombineAsync P1
+		return jFinish(java_do("callone",[nHandle,"thenCombineAsync",P1]))
 
 	Func thenCompose P1
 		return jFinish(java_do("call",[nHandle,"thenCompose",P1]))
 
 	Func thenComposeAsync P1
-		return jFinish(java_do("call",[nHandle,"thenComposeAsync",P1]))
-
-	Func thenComposeAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"thenComposeAsync",P1]))
-
-	Func thenComposeAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"thenComposeAsync",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"thenComposeAsync",P1]))
 
 	Func thenRun P1
 		return jFinish(java_do("call",[nHandle,"thenRun",P1]))
 
 	Func thenRunAsync P1
-		return jFinish(java_do("call",[nHandle,"thenRunAsync",P1]))
-
-	Func thenRunAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"thenRunAsync",P1]))
-
-	Func thenRunAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"thenRunAsync",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"thenRunAsync",P1]))
 
 	Func toCompletableFuture
 		return jFinish(java_do("call",[nHandle,"toCompletableFuture"]))
@@ -1259,13 +968,7 @@ Class CompletableFuture from Object
 		return jFinish(java_do("call",[nHandle,"whenComplete",P1]))
 
 	Func whenCompleteAsync P1
-		return jFinish(java_do("call",[nHandle,"whenCompleteAsync",P1]))
-
-	Func whenCompleteAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"whenCompleteAsync",P1]))
-
-	Func whenCompleteAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"whenCompleteAsync",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"whenCompleteAsync",P1]))
 
 # java.util.concurrent.CompletableFuture$AsynchronousCompletionTask (interface)
 Class CompletableFutureAsynchronousCompletionTask from JavaObject
@@ -1331,26 +1034,11 @@ Class CompletionService from JavaObject
 	Func init
 		return self
 
-	Func poll_1 P1
-		return jFinish(java_do("call",[nHandle,"poll",P1]))
-
-	Func poll
-		return jFinish(java_do("call",[nHandle,"poll"]))
-
-	Func poll_0
-		return jFinish(java_do("call",[nHandle,"poll"]))
-
-	Func poll_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"poll",P1,P2]))
+	Func poll P1
+		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
 	Func submit P1
-		return jFinish(java_do("call",[nHandle,"submit",P1]))
-
-	Func submit_1 P1
-		return jFinish(java_do("call",[nHandle,"submit",P1]))
-
-	Func submit_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"submit",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"submit",P1]))
 
 	Func take
 		return jFinish(java_do("call",[nHandle,"take"]))
@@ -1376,197 +1064,83 @@ Class CompletionStage from JavaObject
 	Func init
 		return self
 
-	Func acceptEither_1 P1
-		return jFinish(java_do("call",[nHandle,"acceptEither",P1]))
-
 	Func acceptEither P1,P2
 		return jFinish(java_do("call",[nHandle,"acceptEither",P1,P2]))
 
-	Func acceptEitherAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"acceptEitherAsync",P1]))
-
-	Func acceptEitherAsync P1,P2
-		return jFinish(java_do("call",[nHandle,"acceptEitherAsync",P1,P2]))
-
-	Func acceptEitherAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"acceptEitherAsync",P1,P2]))
-
-	Func acceptEitherAsync_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"acceptEitherAsync",P1,P2,P3]))
-
-	Func applyToEither_1 P1
-		return jFinish(java_do("call",[nHandle,"applyToEither",P1]))
+	Func acceptEitherAsync P1
+		return jFinish(java_do("callone",[nHandle,"acceptEitherAsync",P1]))
 
 	Func applyToEither P1,P2
 		return jFinish(java_do("call",[nHandle,"applyToEither",P1,P2]))
 
-	Func applyToEitherAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"applyToEitherAsync",P1]))
-
-	Func applyToEitherAsync P1,P2
-		return jFinish(java_do("call",[nHandle,"applyToEitherAsync",P1,P2]))
-
-	Func applyToEitherAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"applyToEitherAsync",P1,P2]))
-
-	Func applyToEitherAsync_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"applyToEitherAsync",P1,P2,P3]))
+	Func applyToEitherAsync P1
+		return jFinish(java_do("callone",[nHandle,"applyToEitherAsync",P1]))
 
 	Func exceptionally P1
 		return jFinish(java_do("call",[nHandle,"exceptionally",P1]))
 
 	Func exceptionallyAsync P1
-		return jFinish(java_do("call",[nHandle,"exceptionallyAsync",P1]))
-
-	Func exceptionallyAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"exceptionallyAsync",P1]))
-
-	Func exceptionallyAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"exceptionallyAsync",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"exceptionallyAsync",P1]))
 
 	Func exceptionallyCompose P1
 		return jFinish(java_do("call",[nHandle,"exceptionallyCompose",P1]))
 
 	Func exceptionallyComposeAsync P1
-		return jFinish(java_do("call",[nHandle,"exceptionallyComposeAsync",P1]))
-
-	Func exceptionallyComposeAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"exceptionallyComposeAsync",P1]))
-
-	Func exceptionallyComposeAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"exceptionallyComposeAsync",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"exceptionallyComposeAsync",P1]))
 
 	Func handle P1
 		return jFinish(java_do("call",[nHandle,"handle",P1]))
 
 	Func handleAsync P1
-		return jFinish(java_do("call",[nHandle,"handleAsync",P1]))
-
-	Func handleAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"handleAsync",P1]))
-
-	Func handleAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"handleAsync",P1,P2]))
-
-	Func runAfterBoth_1 P1
-		return jFinish(java_do("call",[nHandle,"runAfterBoth",P1]))
+		return jFinish(java_do("callone",[nHandle,"handleAsync",P1]))
 
 	Func runAfterBoth P1,P2
 		return jFinish(java_do("call",[nHandle,"runAfterBoth",P1,P2]))
 
-	Func runAfterBothAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"runAfterBothAsync",P1]))
-
-	Func runAfterBothAsync P1,P2
-		return jFinish(java_do("call",[nHandle,"runAfterBothAsync",P1,P2]))
-
-	Func runAfterBothAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"runAfterBothAsync",P1,P2]))
-
-	Func runAfterBothAsync_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"runAfterBothAsync",P1,P2,P3]))
-
-	Func runAfterEither_1 P1
-		return jFinish(java_do("call",[nHandle,"runAfterEither",P1]))
+	Func runAfterBothAsync P1
+		return jFinish(java_do("callone",[nHandle,"runAfterBothAsync",P1]))
 
 	Func runAfterEither P1,P2
 		return jFinish(java_do("call",[nHandle,"runAfterEither",P1,P2]))
 
-	Func runAfterEitherAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"runAfterEitherAsync",P1]))
-
-	Func runAfterEitherAsync P1,P2
-		return jFinish(java_do("call",[nHandle,"runAfterEitherAsync",P1,P2]))
-
-	Func runAfterEitherAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"runAfterEitherAsync",P1,P2]))
-
-	Func runAfterEitherAsync_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"runAfterEitherAsync",P1,P2,P3]))
+	Func runAfterEitherAsync P1
+		return jFinish(java_do("callone",[nHandle,"runAfterEitherAsync",P1]))
 
 	Func thenAccept P1
 		return jFinish(java_do("call",[nHandle,"thenAccept",P1]))
 
 	Func thenAcceptAsync P1
-		return jFinish(java_do("call",[nHandle,"thenAcceptAsync",P1]))
-
-	Func thenAcceptAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"thenAcceptAsync",P1]))
-
-	Func thenAcceptAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"thenAcceptAsync",P1,P2]))
-
-	Func thenAcceptBoth_1 P1
-		return jFinish(java_do("call",[nHandle,"thenAcceptBoth",P1]))
+		return jFinish(java_do("callone",[nHandle,"thenAcceptAsync",P1]))
 
 	Func thenAcceptBoth P1,P2
 		return jFinish(java_do("call",[nHandle,"thenAcceptBoth",P1,P2]))
 
-	Func thenAcceptBothAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"thenAcceptBothAsync",P1]))
-
-	Func thenAcceptBothAsync P1,P2
-		return jFinish(java_do("call",[nHandle,"thenAcceptBothAsync",P1,P2]))
-
-	Func thenAcceptBothAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"thenAcceptBothAsync",P1,P2]))
-
-	Func thenAcceptBothAsync_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"thenAcceptBothAsync",P1,P2,P3]))
+	Func thenAcceptBothAsync P1
+		return jFinish(java_do("callone",[nHandle,"thenAcceptBothAsync",P1]))
 
 	Func thenApply P1
 		return jFinish(java_do("call",[nHandle,"thenApply",P1]))
 
 	Func thenApplyAsync P1
-		return jFinish(java_do("call",[nHandle,"thenApplyAsync",P1]))
-
-	Func thenApplyAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"thenApplyAsync",P1]))
-
-	Func thenApplyAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"thenApplyAsync",P1,P2]))
-
-	Func thenCombine_1 P1
-		return jFinish(java_do("call",[nHandle,"thenCombine",P1]))
+		return jFinish(java_do("callone",[nHandle,"thenApplyAsync",P1]))
 
 	Func thenCombine P1,P2
 		return jFinish(java_do("call",[nHandle,"thenCombine",P1,P2]))
 
-	Func thenCombineAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"thenCombineAsync",P1]))
-
-	Func thenCombineAsync P1,P2
-		return jFinish(java_do("call",[nHandle,"thenCombineAsync",P1,P2]))
-
-	Func thenCombineAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"thenCombineAsync",P1,P2]))
-
-	Func thenCombineAsync_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"thenCombineAsync",P1,P2,P3]))
+	Func thenCombineAsync P1
+		return jFinish(java_do("callone",[nHandle,"thenCombineAsync",P1]))
 
 	Func thenCompose P1
 		return jFinish(java_do("call",[nHandle,"thenCompose",P1]))
 
 	Func thenComposeAsync P1
-		return jFinish(java_do("call",[nHandle,"thenComposeAsync",P1]))
-
-	Func thenComposeAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"thenComposeAsync",P1]))
-
-	Func thenComposeAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"thenComposeAsync",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"thenComposeAsync",P1]))
 
 	Func thenRun P1
 		return jFinish(java_do("call",[nHandle,"thenRun",P1]))
 
 	Func thenRunAsync P1
-		return jFinish(java_do("call",[nHandle,"thenRunAsync",P1]))
-
-	Func thenRunAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"thenRunAsync",P1]))
-
-	Func thenRunAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"thenRunAsync",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"thenRunAsync",P1]))
 
 	Func toCompletableFuture
 		return jFinish(java_do("call",[nHandle,"toCompletableFuture"]))
@@ -1575,13 +1149,7 @@ Class CompletionStage from JavaObject
 		return jFinish(java_do("call",[nHandle,"whenComplete",P1]))
 
 	Func whenCompleteAsync P1
-		return jFinish(java_do("call",[nHandle,"whenCompleteAsync",P1]))
-
-	Func whenCompleteAsync_1 P1
-		return jFinish(java_do("call",[nHandle,"whenCompleteAsync",P1]))
-
-	Func whenCompleteAsync_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"whenCompleteAsync",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"whenCompleteAsync",P1]))
 
 # java.util.concurrent.ConcurrentHashMap (class)
 Class ConcurrentHashMap from AbstractMap
@@ -1611,221 +1179,86 @@ Class ConcurrentHashMap from AbstractMap
 	Func elements
 		return jFinish(java_do("call",[nHandle,"elements"]))
 
-	Func @forEach_1 P1
-		java_do("call",[nHandle,"forEach",P1])
+	Func forEachEntry P1
+		java_do("callone",[nHandle,"forEachEntry",P1])
 		return self
 
-	Func @forEach_2 P1,P2
-		java_do("call",[nHandle,"forEach",P1,P2])
+	Func forEachKey P1
+		java_do("callone",[nHandle,"forEachKey",P1])
 		return self
 
-	Func @forEach_3 P1,P2,P3
-		java_do("call",[nHandle,"forEach",P1,P2,P3])
-		return self
-
-	Func forEachEntry_1 P1
-		java_do("call",[nHandle,"forEachEntry",P1])
-		return self
-
-	Func forEachEntry P1,P2
-		java_do("call",[nHandle,"forEachEntry",P1,P2])
-		return self
-
-	Func forEachEntry_2 P1,P2
-		java_do("call",[nHandle,"forEachEntry",P1,P2])
-		return self
-
-	Func forEachEntry_3 P1,P2,P3
-		java_do("call",[nHandle,"forEachEntry",P1,P2,P3])
-		return self
-
-	Func forEachKey_1 P1
-		java_do("call",[nHandle,"forEachKey",P1])
-		return self
-
-	Func forEachKey P1,P2
-		java_do("call",[nHandle,"forEachKey",P1,P2])
-		return self
-
-	Func forEachKey_2 P1,P2
-		java_do("call",[nHandle,"forEachKey",P1,P2])
-		return self
-
-	Func forEachKey_3 P1,P2,P3
-		java_do("call",[nHandle,"forEachKey",P1,P2,P3])
-		return self
-
-	Func forEachValue_1 P1
-		java_do("call",[nHandle,"forEachValue",P1])
-		return self
-
-	Func forEachValue P1,P2
-		java_do("call",[nHandle,"forEachValue",P1,P2])
-		return self
-
-	Func forEachValue_2 P1,P2
-		java_do("call",[nHandle,"forEachValue",P1,P2])
-		return self
-
-	Func forEachValue_3 P1,P2,P3
-		java_do("call",[nHandle,"forEachValue",P1,P2,P3])
+	Func forEachValue P1
+		java_do("callone",[nHandle,"forEachValue",P1])
 		return self
 
 	Func keys
 		return jFinish(java_do("call",[nHandle,"keys"]))
 
-	Func keySet_0
-		return jFinish(java_do("call",[nHandle,"keySet"]))
-
-	Func keySet_1 P1
-		return jFinish(java_do("call",[nHandle,"keySet",P1]))
+	Func keySet P1
+		return jFinish(java_do("callone",[nHandle,"keySet",P1]))
 
 	Func mappingCount
 		return java_do("call",[nHandle,"mappingCount"])
 
-	Func newKeySet
-		return jFinish(java_do("scall",["java.util.concurrent.ConcurrentHashMap","newKeySet"]))
-
-	Func newKeySet_0
-		return jFinish(java_do("scall",["java.util.concurrent.ConcurrentHashMap","newKeySet"]))
-
-	Func newKeySet_1 P1
-		return jFinish(java_do("scall",["java.util.concurrent.ConcurrentHashMap","newKeySet",P1]))
-
-	Func reduce_1 P1
-		return jFinish(java_do("call",[nHandle,"reduce",P1]))
+	Func newKeySet P1
+		return jFinish(java_do("scallone",["java.util.concurrent.ConcurrentHashMap","newKeySet",P1]))
 
 	Func reduce P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"reduce",P1,P2,P3]))
 
-	Func reduceEntries_1 P1
-		return jFinish(java_do("call",[nHandle,"reduceEntries",P1]))
-
-	Func reduceEntries P1,P2
-		return jFinish(java_do("call",[nHandle,"reduceEntries",P1,P2]))
-
-	Func reduceEntries_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"reduceEntries",P1,P2]))
-
-	Func reduceEntries_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"reduceEntries",P1,P2,P3]))
-
-	Func reduceEntriesToDouble_1 P1
-		return java_do("call",[nHandle,"reduceEntriesToDouble",P1])
+	Func reduceEntries P1
+		return jFinish(java_do("callone",[nHandle,"reduceEntries",P1]))
 
 	Func reduceEntriesToDouble P1,P2,P3,P4
 		return java_do("call",[nHandle,"reduceEntriesToDouble",P1,P2,P3,P4])
 
-	Func reduceEntriesToInt_1 P1
-		return java_do("call",[nHandle,"reduceEntriesToInt",P1])
-
 	Func reduceEntriesToInt P1,P2,P3,P4
 		return java_do("call",[nHandle,"reduceEntriesToInt",P1,P2,P3,P4])
-
-	Func reduceEntriesToLong_1 P1
-		return java_do("call",[nHandle,"reduceEntriesToLong",P1])
 
 	Func reduceEntriesToLong P1,P2,P3,P4
 		return java_do("call",[nHandle,"reduceEntriesToLong",P1,P2,P3,P4])
 
-	Func reduceKeys_1 P1
-		return jFinish(java_do("call",[nHandle,"reduceKeys",P1]))
-
-	Func reduceKeys P1,P2
-		return jFinish(java_do("call",[nHandle,"reduceKeys",P1,P2]))
-
-	Func reduceKeys_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"reduceKeys",P1,P2]))
-
-	Func reduceKeys_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"reduceKeys",P1,P2,P3]))
-
-	Func reduceKeysToDouble_1 P1
-		return java_do("call",[nHandle,"reduceKeysToDouble",P1])
+	Func reduceKeys P1
+		return jFinish(java_do("callone",[nHandle,"reduceKeys",P1]))
 
 	Func reduceKeysToDouble P1,P2,P3,P4
 		return java_do("call",[nHandle,"reduceKeysToDouble",P1,P2,P3,P4])
 
-	Func reduceKeysToInt_1 P1
-		return java_do("call",[nHandle,"reduceKeysToInt",P1])
-
 	Func reduceKeysToInt P1,P2,P3,P4
 		return java_do("call",[nHandle,"reduceKeysToInt",P1,P2,P3,P4])
-
-	Func reduceKeysToLong_1 P1
-		return java_do("call",[nHandle,"reduceKeysToLong",P1])
 
 	Func reduceKeysToLong P1,P2,P3,P4
 		return java_do("call",[nHandle,"reduceKeysToLong",P1,P2,P3,P4])
 
-	Func reduceToDouble_1 P1
-		return java_do("call",[nHandle,"reduceToDouble",P1])
-
 	Func reduceToDouble P1,P2,P3,P4
 		return java_do("call",[nHandle,"reduceToDouble",P1,P2,P3,P4])
-
-	Func reduceToInt_1 P1
-		return java_do("call",[nHandle,"reduceToInt",P1])
 
 	Func reduceToInt P1,P2,P3,P4
 		return java_do("call",[nHandle,"reduceToInt",P1,P2,P3,P4])
 
-	Func reduceToLong_1 P1
-		return java_do("call",[nHandle,"reduceToLong",P1])
-
 	Func reduceToLong P1,P2,P3,P4
 		return java_do("call",[nHandle,"reduceToLong",P1,P2,P3,P4])
 
-	Func reduceValues_1 P1
-		return jFinish(java_do("call",[nHandle,"reduceValues",P1]))
-
-	Func reduceValues P1,P2
-		return jFinish(java_do("call",[nHandle,"reduceValues",P1,P2]))
-
-	Func reduceValues_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"reduceValues",P1,P2]))
-
-	Func reduceValues_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"reduceValues",P1,P2,P3]))
-
-	Func reduceValuesToDouble_1 P1
-		return java_do("call",[nHandle,"reduceValuesToDouble",P1])
+	Func reduceValues P1
+		return jFinish(java_do("callone",[nHandle,"reduceValues",P1]))
 
 	Func reduceValuesToDouble P1,P2,P3,P4
 		return java_do("call",[nHandle,"reduceValuesToDouble",P1,P2,P3,P4])
 
-	Func reduceValuesToInt_1 P1
-		return java_do("call",[nHandle,"reduceValuesToInt",P1])
-
 	Func reduceValuesToInt P1,P2,P3,P4
 		return java_do("call",[nHandle,"reduceValuesToInt",P1,P2,P3,P4])
-
-	Func reduceValuesToLong_1 P1
-		return java_do("call",[nHandle,"reduceValuesToLong",P1])
 
 	Func reduceValuesToLong P1,P2,P3,P4
 		return java_do("call",[nHandle,"reduceValuesToLong",P1,P2,P3,P4])
 
-	Func search_1 P1
-		return jFinish(java_do("call",[nHandle,"search",P1]))
-
 	Func search P1,P2
 		return jFinish(java_do("call",[nHandle,"search",P1,P2]))
-
-	Func searchEntries_1 P1
-		return jFinish(java_do("call",[nHandle,"searchEntries",P1]))
 
 	Func searchEntries P1,P2
 		return jFinish(java_do("call",[nHandle,"searchEntries",P1,P2]))
 
-	Func searchKeys_1 P1
-		return jFinish(java_do("call",[nHandle,"searchKeys",P1]))
-
 	Func searchKeys P1,P2
 		return jFinish(java_do("call",[nHandle,"searchKeys",P1,P2]))
-
-	Func searchValues_1 P1
-		return jFinish(java_do("call",[nHandle,"searchValues",P1]))
 
 	Func searchValues P1,P2
 		return jFinish(java_do("call",[nHandle,"searchValues",P1,P2]))
@@ -1907,14 +1340,8 @@ Class ConcurrentHashMapKeySetView from Object
 	Func stream
 		return jFinish(java_do("call",[nHandle,"stream"]))
 
-	Func toArray
-		return jFinish(java_do("call",[nHandle,"toArray"]))
-
-	Func toArray_0
-		return jFinish(java_do("call",[nHandle,"toArray"]))
-
-	Func toArray_1 P1
-		return jFinish(java_do("call",[nHandle,"toArray",P1]))
+	Func toArray P1
+		return jFinish(java_do("callone",[nHandle,"toArray",P1]))
 
 # java.util.concurrent.ConcurrentLinkedDeque (class)
 Class ConcurrentLinkedDeque from AbstractCollection
@@ -1992,15 +1419,6 @@ Class ConcurrentLinkedDeque from AbstractCollection
 		java_do("call",[nHandle,"push",P1])
 		return self
 
-	Func remove
-		return jFinish(java_do("call",[nHandle,"remove"]))
-
-	Func remove_0
-		return jFinish(java_do("call",[nHandle,"remove"]))
-
-	Func remove_1 P1
-		return java_do("call",[nHandle,"remove",P1])
-
 	Func removeFirst
 		return jFinish(java_do("call",[nHandle,"removeFirst"]))
 
@@ -2063,20 +1481,11 @@ Class ConcurrentMap from JavaObject
 		java_do("call",[nHandle,"clear"])
 		return self
 
-	Func compute_1 P1
-		return jFinish(java_do("call",[nHandle,"compute",P1]))
-
 	Func compute P1,P2
 		return jFinish(java_do("call",[nHandle,"compute",P1,P2]))
 
-	Func computeIfAbsent_1 P1
-		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1]))
-
 	Func computeIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1,P2]))
-
-	Func computeIfPresent_1 P1
-		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1]))
 
 	Func computeIfPresent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1,P2]))
@@ -2100,9 +1509,6 @@ Class ConcurrentMap from JavaObject
 	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
-	Func getOrDefault_1 P1
-		return jFinish(java_do("call",[nHandle,"getOrDefault",P1]))
-
 	Func getOrDefault P1,P2
 		return jFinish(java_do("call",[nHandle,"getOrDefault",P1,P2]))
 
@@ -2115,14 +1521,8 @@ Class ConcurrentMap from JavaObject
 	Func keySet
 		return jFinish(java_do("call",[nHandle,"keySet"]))
 
-	Func merge_1 P1
-		return jFinish(java_do("call",[nHandle,"merge",P1]))
-
 	Func merge P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"merge",P1,P2,P3]))
-
-	Func @put_1 P1
-		return jFinish(java_do("call",[nHandle,"put",P1]))
 
 	Func @put P1,P2
 		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
@@ -2131,32 +1531,14 @@ Class ConcurrentMap from JavaObject
 		java_do("call",[nHandle,"putAll",P1])
 		return self
 
-	Func putIfAbsent_1 P1
-		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1]))
-
 	Func putIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1,P2]))
 
 	Func remove P1
-		return jFinish(java_do("call",[nHandle,"remove",P1]))
+		return jFinish(java_do("callone",[nHandle,"remove",P1]))
 
-	Func remove_1 P1
-		return jFinish(java_do("call",[nHandle,"remove",P1]))
-
-	Func remove_2 P1,P2
-		return java_do("call",[nHandle,"remove",P1,P2])
-
-	Func replace_1 P1
-		return java_do("call",[nHandle,"replace",P1])
-
-	Func replace P1,P2
-		return jFinish(java_do("call",[nHandle,"replace",P1,P2]))
-
-	Func replace_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"replace",P1,P2]))
-
-	Func replace_3 P1,P2,P3
-		return java_do("call",[nHandle,"replace",P1,P2,P3])
+	Func replace P1
+		return jFinish(java_do("callone",[nHandle,"replace",P1]))
 
 	Func replaceAll P1
 		java_do("call",[nHandle,"replaceAll",P1])
@@ -2202,20 +1584,11 @@ Class ConcurrentNavigableMap from JavaObject
 	Func comparator
 		return jFinish(java_do("call",[nHandle,"comparator"]))
 
-	Func compute_1 P1
-		return jFinish(java_do("call",[nHandle,"compute",P1]))
-
 	Func compute P1,P2
 		return jFinish(java_do("call",[nHandle,"compute",P1,P2]))
 
-	Func computeIfAbsent_1 P1
-		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1]))
-
 	Func computeIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfAbsent",P1,P2]))
-
-	Func computeIfPresent_1 P1
-		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1]))
 
 	Func computeIfPresent P1,P2
 		return jFinish(java_do("call",[nHandle,"computeIfPresent",P1,P2]))
@@ -2257,9 +1630,6 @@ Class ConcurrentNavigableMap from JavaObject
 	Func @get P1
 		return jFinish(java_do("call",[nHandle,"get",P1]))
 
-	Func getOrDefault_1 P1
-		return jFinish(java_do("call",[nHandle,"getOrDefault",P1]))
-
 	Func getOrDefault P1,P2
 		return jFinish(java_do("call",[nHandle,"getOrDefault",P1,P2]))
 
@@ -2267,13 +1637,7 @@ Class ConcurrentNavigableMap from JavaObject
 		return java_do("call",[nHandle,"hashCode"])
 
 	Func headMap P1
-		return jFinish(java_do("call",[nHandle,"headMap",P1]))
-
-	Func headMap_1 P1
-		return jFinish(java_do("call",[nHandle,"headMap",P1]))
-
-	Func headMap_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"headMap",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"headMap",P1]))
 
 	Func higherEntry P1
 		return jFinish(java_do("call",[nHandle,"higherEntry",P1]))
@@ -2299,9 +1663,6 @@ Class ConcurrentNavigableMap from JavaObject
 	Func lowerKey P1
 		return jFinish(java_do("call",[nHandle,"lowerKey",P1]))
 
-	Func merge_1 P1
-		return jFinish(java_do("call",[nHandle,"merge",P1]))
-
 	Func merge P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"merge",P1,P2,P3]))
 
@@ -2314,9 +1675,6 @@ Class ConcurrentNavigableMap from JavaObject
 	Func pollLastEntry
 		return jFinish(java_do("call",[nHandle,"pollLastEntry"]))
 
-	Func @put_1 P1
-		return jFinish(java_do("call",[nHandle,"put",P1]))
-
 	Func @put P1,P2
 		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
 
@@ -2324,44 +1682,20 @@ Class ConcurrentNavigableMap from JavaObject
 		java_do("call",[nHandle,"putAll",P1])
 		return self
 
-	Func putFirst_1 P1
-		return jFinish(java_do("call",[nHandle,"putFirst",P1]))
-
 	Func putFirst P1,P2
 		return jFinish(java_do("call",[nHandle,"putFirst",P1,P2]))
 
-	Func putIfAbsent_1 P1
-		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1]))
-
 	Func putIfAbsent P1,P2
 		return jFinish(java_do("call",[nHandle,"putIfAbsent",P1,P2]))
-
-	Func putLast_1 P1
-		return jFinish(java_do("call",[nHandle,"putLast",P1]))
 
 	Func putLast P1,P2
 		return jFinish(java_do("call",[nHandle,"putLast",P1,P2]))
 
 	Func remove P1
-		return jFinish(java_do("call",[nHandle,"remove",P1]))
+		return jFinish(java_do("callone",[nHandle,"remove",P1]))
 
-	Func remove_1 P1
-		return jFinish(java_do("call",[nHandle,"remove",P1]))
-
-	Func remove_2 P1,P2
-		return java_do("call",[nHandle,"remove",P1,P2])
-
-	Func replace_1 P1
-		return java_do("call",[nHandle,"replace",P1])
-
-	Func replace P1,P2
-		return jFinish(java_do("call",[nHandle,"replace",P1,P2]))
-
-	Func replace_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"replace",P1,P2]))
-
-	Func replace_3 P1,P2,P3
-		return java_do("call",[nHandle,"replace",P1,P2,P3])
+	Func replace P1
+		return jFinish(java_do("callone",[nHandle,"replace",P1]))
 
 	Func replaceAll P1
 		java_do("call",[nHandle,"replaceAll",P1])
@@ -2382,26 +1716,11 @@ Class ConcurrentNavigableMap from JavaObject
 	Func size
 		return java_do("call",[nHandle,"size"])
 
-	Func subMap_1 P1
-		return jFinish(java_do("call",[nHandle,"subMap",P1]))
-
-	Func subMap P1,P2
-		return jFinish(java_do("call",[nHandle,"subMap",P1,P2]))
-
-	Func subMap_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"subMap",P1,P2]))
-
-	Func subMap_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"subMap",P1,P2,P3,P4]))
+	Func subMap P1
+		return jFinish(java_do("callone",[nHandle,"subMap",P1]))
 
 	Func tailMap P1
-		return jFinish(java_do("call",[nHandle,"tailMap",P1]))
-
-	Func tailMap_1 P1
-		return jFinish(java_do("call",[nHandle,"tailMap",P1]))
-
-	Func tailMap_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"tailMap",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"tailMap",P1]))
 
 	Func values
 		return jFinish(java_do("call",[nHandle,"values"]))
@@ -2459,13 +1778,7 @@ Class ConcurrentSkipListMap from AbstractMap
 		return jFinish(java_do("call",[nHandle,"floorKey",P1]))
 
 	Func headMap P1
-		return jFinish(java_do("call",[nHandle,"headMap",P1]))
-
-	Func headMap_1 P1
-		return jFinish(java_do("call",[nHandle,"headMap",P1]))
-
-	Func headMap_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"headMap",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"headMap",P1]))
 
 	Func higherEntry P1
 		return jFinish(java_do("call",[nHandle,"higherEntry",P1]))
@@ -2494,14 +1807,8 @@ Class ConcurrentSkipListMap from AbstractMap
 	Func pollLastEntry
 		return jFinish(java_do("call",[nHandle,"pollLastEntry"]))
 
-	Func putFirst_1 P1
-		return jFinish(java_do("call",[nHandle,"putFirst",P1]))
-
 	Func putFirst P1,P2
 		return jFinish(java_do("call",[nHandle,"putFirst",P1,P2]))
-
-	Func putLast_1 P1
-		return jFinish(java_do("call",[nHandle,"putLast",P1]))
 
 	Func putLast P1,P2
 		return jFinish(java_do("call",[nHandle,"putLast",P1,P2]))
@@ -2518,26 +1825,11 @@ Class ConcurrentSkipListMap from AbstractMap
 	Func sequencedValues
 		return jFinish(java_do("call",[nHandle,"sequencedValues"]))
 
-	Func subMap_1 P1
-		return jFinish(java_do("call",[nHandle,"subMap",P1]))
-
-	Func subMap P1,P2
-		return jFinish(java_do("call",[nHandle,"subMap",P1,P2]))
-
-	Func subMap_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"subMap",P1,P2]))
-
-	Func subMap_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"subMap",P1,P2,P3,P4]))
+	Func subMap P1
+		return jFinish(java_do("callone",[nHandle,"subMap",P1]))
 
 	Func tailMap P1
-		return jFinish(java_do("call",[nHandle,"tailMap",P1]))
-
-	Func tailMap_1 P1
-		return jFinish(java_do("call",[nHandle,"tailMap",P1]))
-
-	Func tailMap_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"tailMap",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"tailMap",P1]))
 
 # java.util.concurrent.ConcurrentSkipListSet (class)
 Class ConcurrentSkipListSet from AbstractSet
@@ -2597,13 +1889,7 @@ Class ConcurrentSkipListSet from AbstractSet
 		return jFinish(java_do("call",[nHandle,"getLast"]))
 
 	Func headSet P1
-		return jFinish(java_do("call",[nHandle,"headSet",P1]))
-
-	Func headSet_1 P1
-		return jFinish(java_do("call",[nHandle,"headSet",P1]))
-
-	Func headSet_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"headSet",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"headSet",P1]))
 
 	Func higher P1
 		return jFinish(java_do("call",[nHandle,"higher",P1]))
@@ -2629,26 +1915,11 @@ Class ConcurrentSkipListSet from AbstractSet
 	Func reversed
 		return jFinish(java_do("call",[nHandle,"reversed"]))
 
-	Func subSet_1 P1
-		return jFinish(java_do("call",[nHandle,"subSet",P1]))
-
-	Func subSet P1,P2
-		return jFinish(java_do("call",[nHandle,"subSet",P1,P2]))
-
-	Func subSet_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"subSet",P1,P2]))
-
-	Func subSet_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"subSet",P1,P2,P3,P4]))
+	Func subSet P1
+		return jFinish(java_do("callone",[nHandle,"subSet",P1]))
 
 	Func tailSet P1
-		return jFinish(java_do("call",[nHandle,"tailSet",P1]))
-
-	Func tailSet_1 P1
-		return jFinish(java_do("call",[nHandle,"tailSet",P1]))
-
-	Func tailSet_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"tailSet",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"tailSet",P1]))
 
 # java.util.concurrent.CopyOnWriteArrayList (class)
 Class CopyOnWriteArrayList from Object
@@ -2673,23 +1944,10 @@ Class CopyOnWriteArrayList from Object
 		return self
 
 	Func add P1
-		return java_do("call",[nHandle,"add",P1])
-
-	Func add_1 P1
-		return java_do("call",[nHandle,"add",P1])
-
-	Func add_2 P1,P2
-		java_do("call",[nHandle,"add",P1,P2])
-		return self
+		return java_do("callone",[nHandle,"add",P1])
 
 	Func addAll P1
-		return java_do("call",[nHandle,"addAll",P1])
-
-	Func addAll_1 P1
-		return java_do("call",[nHandle,"addAll",P1])
-
-	Func addAll_2 P1,P2
-		return java_do("call",[nHandle,"addAll",P1,P2])
+		return java_do("callone",[nHandle,"addAll",P1])
 
 	Func addAllAbsent P1
 		return java_do("call",[nHandle,"addAllAbsent",P1])
@@ -2732,13 +1990,7 @@ Class CopyOnWriteArrayList from Object
 		return jFinish(java_do("call",[nHandle,"getLast"]))
 
 	Func indexOf P1
-		return java_do("call",[nHandle,"indexOf",P1])
-
-	Func indexOf_1 P1
-		return java_do("call",[nHandle,"indexOf",P1])
-
-	Func indexOf_2 P1,P2
-		return java_do("call",[nHandle,"indexOf",P1,P2])
+		return java_do("callone",[nHandle,"indexOf",P1])
 
 	Func isEmpty
 		return java_do("call",[nHandle,"isEmpty"])
@@ -2747,22 +1999,10 @@ Class CopyOnWriteArrayList from Object
 		return jFinish(java_do("call",[nHandle,"iterator"]))
 
 	Func lastIndexOf P1
-		return java_do("call",[nHandle,"lastIndexOf",P1])
+		return java_do("callone",[nHandle,"lastIndexOf",P1])
 
-	Func lastIndexOf_1 P1
-		return java_do("call",[nHandle,"lastIndexOf",P1])
-
-	Func lastIndexOf_2 P1,P2
-		return java_do("call",[nHandle,"lastIndexOf",P1,P2])
-
-	Func listIterator
-		return jFinish(java_do("call",[nHandle,"listIterator"]))
-
-	Func listIterator_0
-		return jFinish(java_do("call",[nHandle,"listIterator"]))
-
-	Func listIterator_1 P1
-		return jFinish(java_do("call",[nHandle,"listIterator",P1]))
+	Func listIterator P1
+		return jFinish(java_do("callone",[nHandle,"listIterator",P1]))
 
 	Func parallelStream
 		return jFinish(java_do("call",[nHandle,"parallelStream"]))
@@ -2792,9 +2032,6 @@ Class CopyOnWriteArrayList from Object
 	Func reversed
 		return jFinish(java_do("call",[nHandle,"reversed"]))
 
-	Func set_1 P1
-		return jFinish(java_do("call",[nHandle,"set",P1]))
-
 	Func set P1,P2
 		return jFinish(java_do("call",[nHandle,"set",P1,P2]))
 
@@ -2811,20 +2048,11 @@ Class CopyOnWriteArrayList from Object
 	Func stream
 		return jFinish(java_do("call",[nHandle,"stream"]))
 
-	Func subList_1 P1
-		return jFinish(java_do("call",[nHandle,"subList",P1]))
-
 	Func subList P1,P2
 		return jFinish(java_do("call",[nHandle,"subList",P1,P2]))
 
-	Func toArray
-		return jFinish(java_do("call",[nHandle,"toArray"]))
-
-	Func toArray_0
-		return jFinish(java_do("call",[nHandle,"toArray"]))
-
-	Func toArray_1 P1
-		return jFinish(java_do("call",[nHandle,"toArray",P1]))
+	Func toArray P1
+		return jFinish(java_do("callone",[nHandle,"toArray",P1]))
 
 # java.util.concurrent.CopyOnWriteArraySet (class)
 Class CopyOnWriteArraySet from AbstractSet
@@ -2870,19 +2098,8 @@ Class CountDownLatch from Object
 		jvReplace(java_do("new",["java.util.concurrent.CountDownLatch",P1])[2])
 		return self
 
-	Func await_1 P1
-		return java_do("call",[nHandle,"await",P1])
-
-	Func await
-		java_do("call",[nHandle,"await"])
-		return self
-
-	Func await_0
-		java_do("call",[nHandle,"await"])
-		return self
-
-	Func await_2 P1,P2
-		return java_do("call",[nHandle,"await",P1,P2])
+	Func await P1
+		return java_do("callone",[nHandle,"await",P1])
 
 	Func countDown
 		java_do("call",[nHandle,"countDown"])
@@ -2913,28 +2130,13 @@ Class ForkJoinTask from Object
 		return self
 
 	Func adapt P1
-		return jFinish(java_do("scall",["java.util.concurrent.ForkJoinTask","adapt",P1]))
-
-	Func adapt_1 P1
-		return jFinish(java_do("scall",["java.util.concurrent.ForkJoinTask","adapt",P1]))
-
-	Func adapt_2 P1,P2
-		return jFinish(java_do("scall",["java.util.concurrent.ForkJoinTask","adapt",P1,P2]))
+		return jFinish(java_do("scallone",["java.util.concurrent.ForkJoinTask","adapt",P1]))
 
 	Func adaptInterruptible P1
-		return jFinish(java_do("scall",["java.util.concurrent.ForkJoinTask","adaptInterruptible",P1]))
-
-	Func adaptInterruptible_1 P1
-		return jFinish(java_do("scall",["java.util.concurrent.ForkJoinTask","adaptInterruptible",P1]))
-
-	Func adaptInterruptible_2 P1,P2
-		return jFinish(java_do("scall",["java.util.concurrent.ForkJoinTask","adaptInterruptible",P1,P2]))
+		return jFinish(java_do("scallone",["java.util.concurrent.ForkJoinTask","adaptInterruptible",P1]))
 
 	Func cancel P1
 		return java_do("call",[nHandle,"cancel",P1])
-
-	Func compareAndSetForkJoinTaskTag_1 P1
-		return java_do("call",[nHandle,"compareAndSetForkJoinTaskTag",P1])
 
 	Func compareAndSetForkJoinTaskTag P1,P2
 		return java_do("call",[nHandle,"compareAndSetForkJoinTaskTag",P1,P2])
@@ -2953,17 +2155,8 @@ Class ForkJoinTask from Object
 	Func fork
 		return jFinish(java_do("call",[nHandle,"fork"]))
 
-	Func @get_1 P1
-		return jFinish(java_do("call",[nHandle,"get",P1]))
-
-	Func @get
-		return jFinish(java_do("call",[nHandle,"get"]))
-
-	Func @get_0
-		return jFinish(java_do("call",[nHandle,"get"]))
-
-	Func @get_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"get",P1,P2]))
+	Func @get P1
+		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func getException
 		return jFinish(java_do("call",[nHandle,"getException"]))
@@ -2994,14 +2187,7 @@ Class ForkJoinTask from Object
 		return jFinish(java_do("call",[nHandle,"invoke"]))
 
 	Func invokeAll P1
-		return jFinish(java_do("scall",["java.util.concurrent.ForkJoinTask","invokeAll",P1]))
-
-	Func invokeAll_1 P1
-		return jFinish(java_do("scall",["java.util.concurrent.ForkJoinTask","invokeAll",P1]))
-
-	Func invokeAll_2 P1,P2
-		java_do("scall",["java.util.concurrent.ForkJoinTask","invokeAll",P1,P2])
-		return 1
+		return jFinish(java_do("scallone",["java.util.concurrent.ForkJoinTask","invokeAll",P1]))
 
 	Func isCancelled
 		return java_do("call",[nHandle,"isCancelled"])
@@ -3026,22 +2212,8 @@ Class ForkJoinTask from Object
 		java_do("call",[nHandle,"quietlyInvoke"])
 		return self
 
-	Func quietlyJoin_1 P1
-		return java_do("call",[nHandle,"quietlyJoin",P1])
-
-	Func quietlyJoin
-		java_do("call",[nHandle,"quietlyJoin"])
-		return self
-
-	Func quietlyJoin_0
-		java_do("call",[nHandle,"quietlyJoin"])
-		return self
-
-	Func quietlyJoin_2 P1,P2
-		return java_do("call",[nHandle,"quietlyJoin",P1,P2])
-
-	Func quietlyJoinUninterruptibly_1 P1
-		return java_do("call",[nHandle,"quietlyJoinUninterruptibly",P1])
+	Func quietlyJoin P1
+		return java_do("callone",[nHandle,"quietlyJoin",P1])
 
 	Func quietlyJoinUninterruptibly P1,P2
 		return java_do("call",[nHandle,"quietlyJoinUninterruptibly",P1,P2])
@@ -3087,9 +2259,6 @@ Class CountedCompleter from ForkJoinTask
 		java_do("call",[nHandle,"addToPendingCount",P1])
 		return self
 
-	Func compareAndSetPendingCount_1 P1
-		return java_do("call",[nHandle,"compareAndSetPendingCount",P1])
-
 	Func compareAndSetPendingCount P1,P2
 		return java_do("call",[nHandle,"compareAndSetPendingCount",P1,P2])
 
@@ -3122,9 +2291,6 @@ Class CountedCompleter from ForkJoinTask
 	Func onCompletion P1
 		java_do("call",[nHandle,"onCompletion",P1])
 		return self
-
-	Func onExceptionalCompletion_1 P1
-		return java_do("call",[nHandle,"onExceptionalCompletion",P1])
 
 	Func onExceptionalCompletion P1,P2
 		return java_do("call",[nHandle,"onExceptionalCompletion",P1,P2])
@@ -3167,17 +2333,8 @@ Class CyclicBarrier from Object
 		jvReplace(java_do("new",["java.util.concurrent.CyclicBarrier",P1])[2])
 		return self
 
-	Func await_1 P1
-		return java_do("call",[nHandle,"await",P1])
-
-	Func await
-		return java_do("call",[nHandle,"await"])
-
-	Func await_0
-		return java_do("call",[nHandle,"await"])
-
-	Func await_2 P1,P2
-		return java_do("call",[nHandle,"await",P1,P2])
+	Func await P1
+		return java_do("callone",[nHandle,"await",P1])
 
 	Func getNumberWaiting
 		return java_do("call",[nHandle,"getNumberWaiting"])
@@ -3215,28 +2372,10 @@ Class DelayQueue from AbstractQueue
 		return self
 
 	Func drainTo P1
-		return java_do("call",[nHandle,"drainTo",P1])
+		return java_do("callone",[nHandle,"drainTo",P1])
 
-	Func drainTo_1 P1
-		return java_do("call",[nHandle,"drainTo",P1])
-
-	Func drainTo_2 P1,P2
-		return java_do("call",[nHandle,"drainTo",P1,P2])
-
-	Func offer_1 P1
-		return java_do("call",[nHandle,"offer",P1])
-
-	Func offer_3 P1,P2,P3
-		return java_do("call",[nHandle,"offer",P1,P2,P3])
-
-	Func poll_1 P1
-		return jFinish(java_do("call",[nHandle,"poll",P1]))
-
-	Func poll_0
-		return jFinish(java_do("call",[nHandle,"poll"]))
-
-	Func poll_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"poll",P1,P2]))
+	Func poll P1
+		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
 	Func @put P1
 		java_do("call",[nHandle,"put",P1])
@@ -3297,13 +2436,7 @@ Class Exchanger from Object
 		return self
 
 	Func exchange P1
-		return jFinish(java_do("call",[nHandle,"exchange",P1]))
-
-	Func exchange_1 P1
-		return jFinish(java_do("call",[nHandle,"exchange",P1]))
-
-	Func exchange_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"exchange",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"exchange",P1]))
 
 # java.util.concurrent.ExecutionException (class)
 Class ExecutionException from Exception
@@ -3374,26 +2507,11 @@ Class ExecutorCompletionService from Object
 		jvReplace(java_do("new",["java.util.concurrent.ExecutorCompletionService",P1])[2])
 		return self
 
-	Func poll_1 P1
-		return jFinish(java_do("call",[nHandle,"poll",P1]))
-
-	Func poll
-		return jFinish(java_do("call",[nHandle,"poll"]))
-
-	Func poll_0
-		return jFinish(java_do("call",[nHandle,"poll"]))
-
-	Func poll_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"poll",P1,P2]))
+	Func poll P1
+		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
 	Func submit P1
-		return jFinish(java_do("call",[nHandle,"submit",P1]))
-
-	Func submit_1 P1
-		return jFinish(java_do("call",[nHandle,"submit",P1]))
-
-	Func submit_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"submit",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"submit",P1]))
 
 	Func take
 		return jFinish(java_do("call",[nHandle,"take"]))
@@ -3419,9 +2537,6 @@ Class ExecutorService from JavaObject
 	Func init
 		return self
 
-	Func awaitTermination_1 P1
-		return java_do("call",[nHandle,"awaitTermination",P1])
-
 	Func awaitTermination P1,P2
 		return java_do("call",[nHandle,"awaitTermination",P1,P2])
 
@@ -3434,22 +2549,10 @@ Class ExecutorService from JavaObject
 		return self
 
 	Func invokeAll P1
-		return jFinish(java_do("call",[nHandle,"invokeAll",P1]))
-
-	Func invokeAll_1 P1
-		return jFinish(java_do("call",[nHandle,"invokeAll",P1]))
-
-	Func invokeAll_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"invokeAll",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"invokeAll",P1]))
 
 	Func invokeAny P1
-		return jFinish(java_do("call",[nHandle,"invokeAny",P1]))
-
-	Func invokeAny_1 P1
-		return jFinish(java_do("call",[nHandle,"invokeAny",P1]))
-
-	Func invokeAny_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"invokeAny",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"invokeAny",P1]))
 
 	Func isShutdown
 		return java_do("call",[nHandle,"isShutdown"])
@@ -3465,13 +2568,7 @@ Class ExecutorService from JavaObject
 		return jFinish(java_do("call",[nHandle,"shutdownNow"]))
 
 	Func submit P1
-		return jFinish(java_do("call",[nHandle,"submit",P1]))
-
-	Func submit_1 P1
-		return jFinish(java_do("call",[nHandle,"submit",P1]))
-
-	Func submit_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"submit",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"submit",P1]))
 
 # java.util.concurrent.Executors (class)
 Class Executors from Object
@@ -3495,61 +2592,25 @@ Class Executors from Object
 		return self
 
 	Func callable P1
-		return jFinish(java_do("scall",["java.util.concurrent.Executors","callable",P1]))
-
-	Func callable_1 P1
-		return jFinish(java_do("scall",["java.util.concurrent.Executors","callable",P1]))
-
-	Func callable_2 P1,P2
-		return jFinish(java_do("scall",["java.util.concurrent.Executors","callable",P1,P2]))
+		return jFinish(java_do("scallone",["java.util.concurrent.Executors","callable",P1]))
 
 	Func defaultThreadFactory
 		return jFinish(java_do("scall",["java.util.concurrent.Executors","defaultThreadFactory"]))
 
-	Func newCachedThreadPool
-		return jFinish(java_do("scall",["java.util.concurrent.Executors","newCachedThreadPool"]))
-
-	Func newCachedThreadPool_0
-		return jFinish(java_do("scall",["java.util.concurrent.Executors","newCachedThreadPool"]))
-
-	Func newCachedThreadPool_1 P1
-		return jFinish(java_do("scall",["java.util.concurrent.Executors","newCachedThreadPool",P1]))
+	Func newCachedThreadPool P1
+		return jFinish(java_do("scallone",["java.util.concurrent.Executors","newCachedThreadPool",P1]))
 
 	Func newFixedThreadPool P1
-		return jFinish(java_do("scall",["java.util.concurrent.Executors","newFixedThreadPool",P1]))
-
-	Func newFixedThreadPool_1 P1
-		return jFinish(java_do("scall",["java.util.concurrent.Executors","newFixedThreadPool",P1]))
-
-	Func newFixedThreadPool_2 P1,P2
-		return jFinish(java_do("scall",["java.util.concurrent.Executors","newFixedThreadPool",P1,P2]))
+		return jFinish(java_do("scallone",["java.util.concurrent.Executors","newFixedThreadPool",P1]))
 
 	Func newScheduledThreadPool P1
-		return jFinish(java_do("scall",["java.util.concurrent.Executors","newScheduledThreadPool",P1]))
+		return jFinish(java_do("scallone",["java.util.concurrent.Executors","newScheduledThreadPool",P1]))
 
-	Func newScheduledThreadPool_1 P1
-		return jFinish(java_do("scall",["java.util.concurrent.Executors","newScheduledThreadPool",P1]))
+	Func newSingleThreadExecutor P1
+		return jFinish(java_do("scallone",["java.util.concurrent.Executors","newSingleThreadExecutor",P1]))
 
-	Func newScheduledThreadPool_2 P1,P2
-		return jFinish(java_do("scall",["java.util.concurrent.Executors","newScheduledThreadPool",P1,P2]))
-
-	Func newSingleThreadExecutor
-		return jFinish(java_do("scall",["java.util.concurrent.Executors","newSingleThreadExecutor"]))
-
-	Func newSingleThreadExecutor_0
-		return jFinish(java_do("scall",["java.util.concurrent.Executors","newSingleThreadExecutor"]))
-
-	Func newSingleThreadExecutor_1 P1
-		return jFinish(java_do("scall",["java.util.concurrent.Executors","newSingleThreadExecutor",P1]))
-
-	Func newSingleThreadScheduledExecutor
-		return jFinish(java_do("scall",["java.util.concurrent.Executors","newSingleThreadScheduledExecutor"]))
-
-	Func newSingleThreadScheduledExecutor_0
-		return jFinish(java_do("scall",["java.util.concurrent.Executors","newSingleThreadScheduledExecutor"]))
-
-	Func newSingleThreadScheduledExecutor_1 P1
-		return jFinish(java_do("scall",["java.util.concurrent.Executors","newSingleThreadScheduledExecutor",P1]))
+	Func newSingleThreadScheduledExecutor P1
+		return jFinish(java_do("scallone",["java.util.concurrent.Executors","newSingleThreadScheduledExecutor",P1]))
 
 	Func newThreadPerTaskExecutor P1
 		return jFinish(java_do("scall",["java.util.concurrent.Executors","newThreadPerTaskExecutor",P1]))
@@ -3557,14 +2618,8 @@ Class Executors from Object
 	Func newVirtualThreadPerTaskExecutor
 		return jFinish(java_do("scall",["java.util.concurrent.Executors","newVirtualThreadPerTaskExecutor"]))
 
-	Func newWorkStealingPool
-		return jFinish(java_do("scall",["java.util.concurrent.Executors","newWorkStealingPool"]))
-
-	Func newWorkStealingPool_0
-		return jFinish(java_do("scall",["java.util.concurrent.Executors","newWorkStealingPool"]))
-
-	Func newWorkStealingPool_1 P1
-		return jFinish(java_do("scall",["java.util.concurrent.Executors","newWorkStealingPool",P1]))
+	Func newWorkStealingPool P1
+		return jFinish(java_do("scallone",["java.util.concurrent.Executors","newWorkStealingPool",P1]))
 
 	Func privilegedCallable P1
 		return jFinish(java_do("scall",["java.util.concurrent.Executors","privilegedCallable",P1]))
@@ -3760,9 +2815,6 @@ Class ForkJoinPool from AbstractExecutorService
 		jvReplace(java_do("new",["java.util.concurrent.ForkJoinPool",P1])[2])
 		return self
 
-	Func awaitQuiescence_1 P1
-		return java_do("call",[nHandle,"awaitQuiescence",P1])
-
 	Func awaitQuiescence P1,P2
 		return java_do("call",[nHandle,"awaitQuiescence",P1,P2])
 
@@ -3834,29 +2886,17 @@ Class ForkJoinPool from AbstractExecutorService
 		java_do("scall",["java.util.concurrent.ForkJoinPool","managedBlock",P1])
 		return 1
 
-	Func schedule_1 P1
-		return jFinish(java_do("call",[nHandle,"schedule",P1]))
-
 	Func schedule P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"schedule",P1,P2,P3]))
 
-	Func scheduleAtFixedRate_1 P1
-		return jFinish(java_do("call",[nHandle,"scheduleAtFixedRate",P1]))
-
 	Func scheduleAtFixedRate P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"scheduleAtFixedRate",P1,P2,P3,P4]))
-
-	Func scheduleWithFixedDelay_1 P1
-		return jFinish(java_do("call",[nHandle,"scheduleWithFixedDelay",P1]))
 
 	Func scheduleWithFixedDelay P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"scheduleWithFixedDelay",P1,P2,P3,P4]))
 
 	Func setParallelism P1
 		return java_do("call",[nHandle,"setParallelism",P1])
-
-	Func submitWithTimeout_1 P1
-		return jFinish(java_do("call",[nHandle,"submitWithTimeout",P1]))
 
 	Func submitWithTimeout P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"submitWithTimeout",P1,P2,P3,P4]))
@@ -3972,17 +3012,8 @@ Class Future from JavaObject
 	Func exceptionNow
 		return jFinish(java_do("call",[nHandle,"exceptionNow"]))
 
-	Func @get_1 P1
-		return jFinish(java_do("call",[nHandle,"get",P1]))
-
-	Func @get
-		return jFinish(java_do("call",[nHandle,"get"]))
-
-	Func @get_0
-		return jFinish(java_do("call",[nHandle,"get"]))
-
-	Func @get_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"get",P1,P2]))
+	Func @get P1
+		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func isCancelled
 		return java_do("call",[nHandle,"isCancelled"])
@@ -4022,10 +3053,7 @@ Class FutureState from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.util.concurrent.Future$State","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.util.concurrent.Future$State","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.util.concurrent.Future$State","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.util.concurrent.Future$State","values"]))
@@ -4070,17 +3098,8 @@ Class FutureTask from Object
 	Func exceptionNow
 		return jFinish(java_do("call",[nHandle,"exceptionNow"]))
 
-	Func @get_1 P1
-		return jFinish(java_do("call",[nHandle,"get",P1]))
-
-	Func @get
-		return jFinish(java_do("call",[nHandle,"get"]))
-
-	Func @get_0
-		return jFinish(java_do("call",[nHandle,"get"]))
-
-	Func @get_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"get",P1,P2]))
+	Func @get P1
+		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func isCancelled
 		return java_do("call",[nHandle,"isCancelled"])
@@ -4132,13 +3151,7 @@ Class LinkedBlockingDeque from AbstractQueue
 		return jFinish(java_do("call",[nHandle,"descendingIterator"]))
 
 	Func drainTo P1
-		return java_do("call",[nHandle,"drainTo",P1])
-
-	Func drainTo_1 P1
-		return java_do("call",[nHandle,"drainTo",P1])
-
-	Func drainTo_2 P1,P2
-		return java_do("call",[nHandle,"drainTo",P1,P2])
+		return java_do("callone",[nHandle,"drainTo",P1])
 
 	Func getFirst
 		return jFinish(java_do("call",[nHandle,"getFirst"]))
@@ -4146,29 +3159,11 @@ Class LinkedBlockingDeque from AbstractQueue
 	Func getLast
 		return jFinish(java_do("call",[nHandle,"getLast"]))
 
-	Func offer_1 P1
-		return java_do("call",[nHandle,"offer",P1])
-
-	Func offer_3 P1,P2,P3
-		return java_do("call",[nHandle,"offer",P1,P2,P3])
-
 	Func offerFirst P1
-		return java_do("call",[nHandle,"offerFirst",P1])
-
-	Func offerFirst_1 P1
-		return java_do("call",[nHandle,"offerFirst",P1])
-
-	Func offerFirst_3 P1,P2,P3
-		return java_do("call",[nHandle,"offerFirst",P1,P2,P3])
+		return java_do("callone",[nHandle,"offerFirst",P1])
 
 	Func offerLast P1
-		return java_do("call",[nHandle,"offerLast",P1])
-
-	Func offerLast_1 P1
-		return java_do("call",[nHandle,"offerLast",P1])
-
-	Func offerLast_3 P1,P2,P3
-		return java_do("call",[nHandle,"offerLast",P1,P2,P3])
+		return java_do("callone",[nHandle,"offerLast",P1])
 
 	Func peekFirst
 		return jFinish(java_do("call",[nHandle,"peekFirst"]))
@@ -4176,38 +3171,14 @@ Class LinkedBlockingDeque from AbstractQueue
 	Func peekLast
 		return jFinish(java_do("call",[nHandle,"peekLast"]))
 
-	Func poll_1 P1
-		return jFinish(java_do("call",[nHandle,"poll",P1]))
+	Func poll P1
+		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
-	Func poll_0
-		return jFinish(java_do("call",[nHandle,"poll"]))
+	Func pollFirst P1
+		return jFinish(java_do("callone",[nHandle,"pollFirst",P1]))
 
-	Func poll_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"poll",P1,P2]))
-
-	Func pollFirst_1 P1
-		return jFinish(java_do("call",[nHandle,"pollFirst",P1]))
-
-	Func pollFirst
-		return jFinish(java_do("call",[nHandle,"pollFirst"]))
-
-	Func pollFirst_0
-		return jFinish(java_do("call",[nHandle,"pollFirst"]))
-
-	Func pollFirst_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"pollFirst",P1,P2]))
-
-	Func pollLast_1 P1
-		return jFinish(java_do("call",[nHandle,"pollLast",P1]))
-
-	Func pollLast
-		return jFinish(java_do("call",[nHandle,"pollLast"]))
-
-	Func pollLast_0
-		return jFinish(java_do("call",[nHandle,"pollLast"]))
-
-	Func pollLast_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"pollLast",P1,P2]))
+	Func pollLast P1
+		return jFinish(java_do("callone",[nHandle,"pollLast",P1]))
 
 	Func pop
 		return jFinish(java_do("call",[nHandle,"pop"]))
@@ -4278,28 +3249,10 @@ Class LinkedBlockingQueue from AbstractQueue
 		return self
 
 	Func drainTo P1
-		return java_do("call",[nHandle,"drainTo",P1])
+		return java_do("callone",[nHandle,"drainTo",P1])
 
-	Func drainTo_1 P1
-		return java_do("call",[nHandle,"drainTo",P1])
-
-	Func drainTo_2 P1,P2
-		return java_do("call",[nHandle,"drainTo",P1,P2])
-
-	Func offer_1 P1
-		return java_do("call",[nHandle,"offer",P1])
-
-	Func offer_3 P1,P2,P3
-		return java_do("call",[nHandle,"offer",P1,P2,P3])
-
-	Func poll_1 P1
-		return jFinish(java_do("call",[nHandle,"poll",P1]))
-
-	Func poll_0
-		return jFinish(java_do("call",[nHandle,"poll"]))
-
-	Func poll_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"poll",P1,P2]))
+	Func poll P1
+		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
 	Func @put P1
 		java_do("call",[nHandle,"put",P1])
@@ -4334,13 +3287,7 @@ Class LinkedTransferQueue from AbstractQueue
 		return self
 
 	Func drainTo P1
-		return java_do("call",[nHandle,"drainTo",P1])
-
-	Func drainTo_1 P1
-		return java_do("call",[nHandle,"drainTo",P1])
-
-	Func drainTo_2 P1,P2
-		return java_do("call",[nHandle,"drainTo",P1,P2])
+		return java_do("callone",[nHandle,"drainTo",P1])
 
 	Func getWaitingConsumerCount
 		return java_do("call",[nHandle,"getWaitingConsumerCount"])
@@ -4348,20 +3295,8 @@ Class LinkedTransferQueue from AbstractQueue
 	Func hasWaitingConsumer
 		return java_do("call",[nHandle,"hasWaitingConsumer"])
 
-	Func offer_1 P1
-		return java_do("call",[nHandle,"offer",P1])
-
-	Func offer_3 P1,P2,P3
-		return java_do("call",[nHandle,"offer",P1,P2,P3])
-
-	Func poll_1 P1
-		return jFinish(java_do("call",[nHandle,"poll",P1]))
-
-	Func poll_0
-		return jFinish(java_do("call",[nHandle,"poll"]))
-
-	Func poll_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"poll",P1,P2]))
+	Func poll P1
+		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
 	Func @put P1
 		java_do("call",[nHandle,"put",P1])
@@ -4378,13 +3313,7 @@ Class LinkedTransferQueue from AbstractQueue
 		return self
 
 	Func tryTransfer P1
-		return java_do("call",[nHandle,"tryTransfer",P1])
-
-	Func tryTransfer_1 P1
-		return java_do("call",[nHandle,"tryTransfer",P1])
-
-	Func tryTransfer_3 P1,P2,P3
-		return java_do("call",[nHandle,"tryTransfer",P1,P2,P3])
+		return java_do("callone",[nHandle,"tryTransfer",P1])
 
 # java.util.concurrent.Phaser (class)
 Class Phaser from Object
@@ -4421,13 +3350,7 @@ Class Phaser from Object
 		return java_do("call",[nHandle,"awaitAdvance",P1])
 
 	Func awaitAdvanceInterruptibly P1
-		return java_do("call",[nHandle,"awaitAdvanceInterruptibly",P1])
-
-	Func awaitAdvanceInterruptibly_1 P1
-		return java_do("call",[nHandle,"awaitAdvanceInterruptibly",P1])
-
-	Func awaitAdvanceInterruptibly_3 P1,P2,P3
-		return java_do("call",[nHandle,"awaitAdvanceInterruptibly",P1,P2,P3])
+		return java_do("callone",[nHandle,"awaitAdvanceInterruptibly",P1])
 
 	Func bulkRegister P1
 		return java_do("call",[nHandle,"bulkRegister",P1])
@@ -4486,28 +3409,10 @@ Class PriorityBlockingQueue from AbstractQueue
 		return jFinish(java_do("call",[nHandle,"comparator"]))
 
 	Func drainTo P1
-		return java_do("call",[nHandle,"drainTo",P1])
+		return java_do("callone",[nHandle,"drainTo",P1])
 
-	Func drainTo_1 P1
-		return java_do("call",[nHandle,"drainTo",P1])
-
-	Func drainTo_2 P1,P2
-		return java_do("call",[nHandle,"drainTo",P1,P2])
-
-	Func offer_1 P1
-		return java_do("call",[nHandle,"offer",P1])
-
-	Func offer_3 P1,P2,P3
-		return java_do("call",[nHandle,"offer",P1,P2,P3])
-
-	Func poll_1 P1
-		return jFinish(java_do("call",[nHandle,"poll",P1]))
-
-	Func poll_0
-		return jFinish(java_do("call",[nHandle,"poll"]))
-
-	Func poll_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"poll",P1,P2]))
+	Func poll P1
+		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
 	Func @put P1
 		java_do("call",[nHandle,"put",P1])
@@ -4604,10 +3509,6 @@ Class RejectedExecutionHandler from JavaObject
 	Func init
 		return self
 
-	Func rejectedExecution_1 P1
-		java_do("call",[nHandle,"rejectedExecution",P1])
-		return self
-
 	Func rejectedExecution P1,P2
 		java_do("call",[nHandle,"rejectedExecution",P1,P2])
 		return self
@@ -4639,17 +3540,8 @@ Class RunnableFuture from JavaObject
 	Func exceptionNow
 		return jFinish(java_do("call",[nHandle,"exceptionNow"]))
 
-	Func @get_1 P1
-		return jFinish(java_do("call",[nHandle,"get",P1]))
-
-	Func @get
-		return jFinish(java_do("call",[nHandle,"get"]))
-
-	Func @get_0
-		return jFinish(java_do("call",[nHandle,"get"]))
-
-	Func @get_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"get",P1,P2]))
+	Func @get P1
+		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func isCancelled
 		return java_do("call",[nHandle,"isCancelled"])
@@ -4697,17 +3589,8 @@ Class RunnableScheduledFuture from JavaObject
 	Func exceptionNow
 		return jFinish(java_do("call",[nHandle,"exceptionNow"]))
 
-	Func @get_1 P1
-		return jFinish(java_do("call",[nHandle,"get",P1]))
-
-	Func @get
-		return jFinish(java_do("call",[nHandle,"get"]))
-
-	Func @get_0
-		return jFinish(java_do("call",[nHandle,"get"]))
-
-	Func @get_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"get",P1,P2]))
+	Func @get P1
+		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func getDelay P1
 		return java_do("call",[nHandle,"getDelay",P1])
@@ -4752,9 +3635,6 @@ Class ScheduledExecutorService from JavaObject
 	Func init
 		return self
 
-	Func awaitTermination_1 P1
-		return java_do("call",[nHandle,"awaitTermination",P1])
-
 	Func awaitTermination P1,P2
 		return java_do("call",[nHandle,"awaitTermination",P1,P2])
 
@@ -4767,22 +3647,10 @@ Class ScheduledExecutorService from JavaObject
 		return self
 
 	Func invokeAll P1
-		return jFinish(java_do("call",[nHandle,"invokeAll",P1]))
-
-	Func invokeAll_1 P1
-		return jFinish(java_do("call",[nHandle,"invokeAll",P1]))
-
-	Func invokeAll_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"invokeAll",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"invokeAll",P1]))
 
 	Func invokeAny P1
-		return jFinish(java_do("call",[nHandle,"invokeAny",P1]))
-
-	Func invokeAny_1 P1
-		return jFinish(java_do("call",[nHandle,"invokeAny",P1]))
-
-	Func invokeAny_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"invokeAny",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"invokeAny",P1]))
 
 	Func isShutdown
 		return java_do("call",[nHandle,"isShutdown"])
@@ -4790,20 +3658,11 @@ Class ScheduledExecutorService from JavaObject
 	Func isTerminated
 		return java_do("call",[nHandle,"isTerminated"])
 
-	Func schedule_1 P1
-		return jFinish(java_do("call",[nHandle,"schedule",P1]))
-
 	Func schedule P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"schedule",P1,P2,P3]))
 
-	Func scheduleAtFixedRate_1 P1
-		return jFinish(java_do("call",[nHandle,"scheduleAtFixedRate",P1]))
-
 	Func scheduleAtFixedRate P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"scheduleAtFixedRate",P1,P2,P3,P4]))
-
-	Func scheduleWithFixedDelay_1 P1
-		return jFinish(java_do("call",[nHandle,"scheduleWithFixedDelay",P1]))
 
 	Func scheduleWithFixedDelay P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"scheduleWithFixedDelay",P1,P2,P3,P4]))
@@ -4816,13 +3675,7 @@ Class ScheduledExecutorService from JavaObject
 		return jFinish(java_do("call",[nHandle,"shutdownNow"]))
 
 	Func submit P1
-		return jFinish(java_do("call",[nHandle,"submit",P1]))
-
-	Func submit_1 P1
-		return jFinish(java_do("call",[nHandle,"submit",P1]))
-
-	Func submit_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"submit",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"submit",P1]))
 
 # java.util.concurrent.ScheduledFuture (interface)
 Class ScheduledFuture from JavaObject
@@ -4854,17 +3707,8 @@ Class ScheduledFuture from JavaObject
 	Func exceptionNow
 		return jFinish(java_do("call",[nHandle,"exceptionNow"]))
 
-	Func @get_1 P1
-		return jFinish(java_do("call",[nHandle,"get",P1]))
-
-	Func @get
-		return jFinish(java_do("call",[nHandle,"get"]))
-
-	Func @get_0
-		return jFinish(java_do("call",[nHandle,"get"]))
-
-	Func @get_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"get",P1,P2]))
+	Func @get P1
+		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func getDelay P1
 		return java_do("call",[nHandle,"getDelay",P1])
@@ -4963,10 +3807,6 @@ Class ThreadPoolExecutor from AbstractExecutorService
 		java_do("call",[nHandle,"setCorePoolSize",P1])
 		return self
 
-	Func setKeepAliveTime_1 P1
-		java_do("call",[nHandle,"setKeepAliveTime",P1])
-		return self
-
 	Func setKeepAliveTime P1,P2
 		java_do("call",[nHandle,"setKeepAliveTime",P1,P2])
 		return self
@@ -5014,20 +3854,11 @@ Class ScheduledThreadPoolExecutor from ThreadPoolExecutor
 	Func getRemoveOnCancelPolicy
 		return java_do("call",[nHandle,"getRemoveOnCancelPolicy"])
 
-	Func schedule_1 P1
-		return jFinish(java_do("call",[nHandle,"schedule",P1]))
-
 	Func schedule P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"schedule",P1,P2,P3]))
 
-	Func scheduleAtFixedRate_1 P1
-		return jFinish(java_do("call",[nHandle,"scheduleAtFixedRate",P1]))
-
 	Func scheduleAtFixedRate P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"scheduleAtFixedRate",P1,P2,P3,P4]))
-
-	Func scheduleWithFixedDelay_1 P1
-		return jFinish(java_do("call",[nHandle,"scheduleWithFixedDelay",P1]))
 
 	Func scheduleWithFixedDelay P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"scheduleWithFixedDelay",P1,P2,P3,P4]))
@@ -5066,28 +3897,12 @@ Class Semaphore from Object
 		jvReplace(java_do("new",["java.util.concurrent.Semaphore",P1])[2])
 		return self
 
-	Func acquire
-		java_do("call",[nHandle,"acquire"])
+	Func acquire P1
+		java_do("callone",[nHandle,"acquire",P1])
 		return self
 
-	Func acquire_0
-		java_do("call",[nHandle,"acquire"])
-		return self
-
-	Func acquire_1 P1
-		java_do("call",[nHandle,"acquire",P1])
-		return self
-
-	Func acquireUninterruptibly
-		java_do("call",[nHandle,"acquireUninterruptibly"])
-		return self
-
-	Func acquireUninterruptibly_0
-		java_do("call",[nHandle,"acquireUninterruptibly"])
-		return self
-
-	Func acquireUninterruptibly_1 P1
-		java_do("call",[nHandle,"acquireUninterruptibly",P1])
+	Func acquireUninterruptibly P1
+		java_do("callone",[nHandle,"acquireUninterruptibly",P1])
 		return self
 
 	Func availablePermits
@@ -5105,32 +3920,12 @@ Class Semaphore from Object
 	Func isFair
 		return java_do("call",[nHandle,"isFair"])
 
-	Func release
-		java_do("call",[nHandle,"release"])
+	Func release P1
+		java_do("callone",[nHandle,"release",P1])
 		return self
 
-	Func release_0
-		java_do("call",[nHandle,"release"])
-		return self
-
-	Func release_1 P1
-		java_do("call",[nHandle,"release",P1])
-		return self
-
-	Func tryAcquire
-		return java_do("call",[nHandle,"tryAcquire"])
-
-	Func tryAcquire_0
-		return java_do("call",[nHandle,"tryAcquire"])
-
-	Func tryAcquire_1 P1
-		return java_do("call",[nHandle,"tryAcquire",P1])
-
-	Func tryAcquire_2 P1,P2
-		return java_do("call",[nHandle,"tryAcquire",P1,P2])
-
-	Func tryAcquire_3 P1,P2,P3
-		return java_do("call",[nHandle,"tryAcquire",P1,P2,P3])
+	Func tryAcquire P1
+		return java_do("callone",[nHandle,"tryAcquire",P1])
 
 # java.util.concurrent.StructureViolationException (class)
 Class StructureViolationException from RuntimeException
@@ -5188,17 +3983,8 @@ Class StructuredTaskScope from JavaObject
 	Func join
 		return jFinish(java_do("call",[nHandle,"join"]))
 
-	Func open
-		return jFinish(java_do("scall",["java.util.concurrent.StructuredTaskScope","open"]))
-
-	Func open_0
-		return jFinish(java_do("scall",["java.util.concurrent.StructuredTaskScope","open"]))
-
-	Func open_1 P1
-		return jFinish(java_do("scall",["java.util.concurrent.StructuredTaskScope","open",P1]))
-
-	Func open_2 P1,P2
-		return jFinish(java_do("scall",["java.util.concurrent.StructuredTaskScope","open",P1,P2]))
+	Func open P1
+		return jFinish(java_do("scallone",["java.util.concurrent.StructuredTaskScope","open",P1]))
 
 # java.util.concurrent.StructuredTaskScope$Joiner (interface)
 Class StructuredTaskScopeJoiner from JavaObject
@@ -5372,10 +4158,7 @@ Class StructuredTaskScopeSubtaskState from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.util.concurrent.StructuredTaskScope$Subtask$State","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.util.concurrent.StructuredTaskScope$Subtask$State","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.util.concurrent.StructuredTaskScope$Subtask$State","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.util.concurrent.StructuredTaskScope$Subtask$State","values"]))
@@ -5452,17 +4235,8 @@ Class SubmissionPublisher from Object
 	Func isSubscribed P1
 		return java_do("call",[nHandle,"isSubscribed",P1])
 
-	Func offer_1 P1
-		return java_do("call",[nHandle,"offer",P1])
-
-	Func offer P1,P2
-		return java_do("call",[nHandle,"offer",P1,P2])
-
-	Func offer_2 P1,P2
-		return java_do("call",[nHandle,"offer",P1,P2])
-
-	Func offer_4 P1,P2,P3,P4
-		return java_do("call",[nHandle,"offer",P1,P2,P3,P4])
+	Func offer P1
+		return java_do("callone",[nHandle,"offer",P1])
 
 	Func submit P1
 		return java_do("call",[nHandle,"submit",P1])
@@ -5494,28 +4268,10 @@ Class SynchronousQueue from AbstractQueue
 		return self
 
 	Func drainTo P1
-		return java_do("call",[nHandle,"drainTo",P1])
+		return java_do("callone",[nHandle,"drainTo",P1])
 
-	Func drainTo_1 P1
-		return java_do("call",[nHandle,"drainTo",P1])
-
-	Func drainTo_2 P1,P2
-		return java_do("call",[nHandle,"drainTo",P1,P2])
-
-	Func offer_1 P1
-		return java_do("call",[nHandle,"offer",P1])
-
-	Func offer_3 P1,P2,P3
-		return java_do("call",[nHandle,"offer",P1,P2,P3])
-
-	Func poll_1 P1
-		return jFinish(java_do("call",[nHandle,"poll",P1]))
-
-	Func poll_0
-		return jFinish(java_do("call",[nHandle,"poll"]))
-
-	Func poll_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"poll",P1,P2]))
+	Func poll P1
+		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
 	Func @put P1
 		java_do("call",[nHandle,"put",P1])
@@ -5596,10 +4352,6 @@ Class ThreadPoolExecutorAbortPolicy from Object
 	Func init
 		return self
 
-	Func rejectedExecution_1 P1
-		java_do("call",[nHandle,"rejectedExecution",P1])
-		return self
-
 	Func rejectedExecution P1,P2
 		java_do("call",[nHandle,"rejectedExecution",P1,P2])
 		return self
@@ -5623,10 +4375,6 @@ Class ThreadPoolExecutorDiscardOldestPolicy from Object
 	ok
 
 	Func init
-		return self
-
-	Func rejectedExecution_1 P1
-		java_do("call",[nHandle,"rejectedExecution",P1])
 		return self
 
 	Func rejectedExecution P1,P2
@@ -5654,10 +4402,6 @@ Class ThreadPoolExecutorDiscardPolicy from Object
 	Func init
 		return self
 
-	Func rejectedExecution_1 P1
-		java_do("call",[nHandle,"rejectedExecution",P1])
-		return self
-
 	Func rejectedExecution P1,P2
 		java_do("call",[nHandle,"rejectedExecution",P1,P2])
 		return self
@@ -5681,10 +4425,6 @@ Class ThreadPoolExecutorCallerRunsPolicy from Object
 	ok
 
 	Func init
-		return self
-
-	Func rejectedExecution_1 P1
-		java_do("call",[nHandle,"rejectedExecution",P1])
 		return self
 
 	Func rejectedExecution P1,P2
@@ -5720,13 +4460,7 @@ Class TimeUnit from Enum
 		return self
 
 	Func convert P1
-		return java_do("call",[nHandle,"convert",P1])
-
-	Func convert_1 P1
-		return java_do("call",[nHandle,"convert",P1])
-
-	Func convert_2 P1,P2
-		return java_do("call",[nHandle,"convert",P1,P2])
+		return java_do("callone",[nHandle,"convert",P1])
 
 	Func of P1
 		return jFinish(java_do("scall",["java.util.concurrent.TimeUnit","of",P1]))
@@ -5735,16 +4469,8 @@ Class TimeUnit from Enum
 		java_do("call",[nHandle,"sleep",P1])
 		return self
 
-	Func timedJoin_1 P1
-		java_do("call",[nHandle,"timedJoin",P1])
-		return self
-
 	Func timedJoin P1,P2
 		java_do("call",[nHandle,"timedJoin",P1,P2])
-		return self
-
-	Func timedWait_1 P1
-		java_do("call",[nHandle,"timedWait",P1])
 		return self
 
 	Func timedWait P1,P2
@@ -5776,10 +4502,7 @@ Class TimeUnit from Enum
 		return java_do("call",[nHandle,"toSeconds",P1])
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.util.concurrent.TimeUnit","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.util.concurrent.TimeUnit","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.util.concurrent.TimeUnit","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.util.concurrent.TimeUnit","values"]))
@@ -5865,13 +4588,7 @@ Class TransferQueue from JavaObject
 		return java_do("call",[nHandle,"containsAll",P1])
 
 	Func drainTo P1
-		return java_do("call",[nHandle,"drainTo",P1])
-
-	Func drainTo_1 P1
-		return java_do("call",[nHandle,"drainTo",P1])
-
-	Func drainTo_2 P1,P2
-		return java_do("call",[nHandle,"drainTo",P1,P2])
+		return java_do("callone",[nHandle,"drainTo",P1])
 
 	Func element
 		return jFinish(java_do("call",[nHandle,"element"]))
@@ -5899,13 +4616,7 @@ Class TransferQueue from JavaObject
 		return jFinish(java_do("call",[nHandle,"iterator"]))
 
 	Func offer P1
-		return java_do("call",[nHandle,"offer",P1])
-
-	Func offer_1 P1
-		return java_do("call",[nHandle,"offer",P1])
-
-	Func offer_3 P1,P2,P3
-		return java_do("call",[nHandle,"offer",P1,P2,P3])
+		return java_do("callone",[nHandle,"offer",P1])
 
 	Func parallelStream
 		return jFinish(java_do("call",[nHandle,"parallelStream"]))
@@ -5913,17 +4624,8 @@ Class TransferQueue from JavaObject
 	Func peek
 		return jFinish(java_do("call",[nHandle,"peek"]))
 
-	Func poll_1 P1
-		return jFinish(java_do("call",[nHandle,"poll",P1]))
-
-	Func poll
-		return jFinish(java_do("call",[nHandle,"poll"]))
-
-	Func poll_0
-		return jFinish(java_do("call",[nHandle,"poll"]))
-
-	Func poll_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"poll",P1,P2]))
+	Func poll P1
+		return jFinish(java_do("callone",[nHandle,"poll",P1]))
 
 	Func @put P1
 		java_do("call",[nHandle,"put",P1])
@@ -5932,14 +4634,8 @@ Class TransferQueue from JavaObject
 	Func remainingCapacity
 		return java_do("call",[nHandle,"remainingCapacity"])
 
-	Func remove
-		return jFinish(java_do("call",[nHandle,"remove"]))
-
-	Func remove_0
-		return jFinish(java_do("call",[nHandle,"remove"]))
-
-	Func remove_1 P1
-		return java_do("call",[nHandle,"remove",P1])
+	Func remove P1
+		return jFinish(java_do("callone",[nHandle,"remove",P1]))
 
 	Func removeAll P1
 		return java_do("call",[nHandle,"removeAll",P1])
@@ -5962,25 +4658,13 @@ Class TransferQueue from JavaObject
 	Func take
 		return jFinish(java_do("call",[nHandle,"take"]))
 
-	Func toArray
-		return jFinish(java_do("call",[nHandle,"toArray"]))
-
-	Func toArray_0
-		return jFinish(java_do("call",[nHandle,"toArray"]))
-
-	Func toArray_1 P1
-		return jFinish(java_do("call",[nHandle,"toArray",P1]))
+	Func toArray P1
+		return jFinish(java_do("callone",[nHandle,"toArray",P1]))
 
 	Func transfer P1
 		java_do("call",[nHandle,"transfer",P1])
 		return self
 
 	Func tryTransfer P1
-		return java_do("call",[nHandle,"tryTransfer",P1])
-
-	Func tryTransfer_1 P1
-		return java_do("call",[nHandle,"tryTransfer",P1])
-
-	Func tryTransfer_3 P1,P2,P3
-		return java_do("call",[nHandle,"tryTransfer",P1,P2,P3])
+		return java_do("callone",[nHandle,"tryTransfer",P1])
 

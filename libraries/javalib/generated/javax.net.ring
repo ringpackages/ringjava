@@ -30,20 +30,8 @@ Class ServerSocketFactory from Object
 	Func init
 		return self
 
-	Func createServerSocket
-		return jFinish(java_do("call",[nHandle,"createServerSocket"]))
-
-	Func createServerSocket_0
-		return jFinish(java_do("call",[nHandle,"createServerSocket"]))
-
-	Func createServerSocket_1 P1
-		return jFinish(java_do("call",[nHandle,"createServerSocket",P1]))
-
-	Func createServerSocket_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"createServerSocket",P1,P2]))
-
-	Func createServerSocket_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"createServerSocket",P1,P2,P3]))
+	Func createServerSocket P1
+		return jFinish(java_do("callone",[nHandle,"createServerSocket",P1]))
 
 	Func getDefault
 		return jFinish(java_do("scall",["javax.net.ServerSocketFactory","getDefault"]))
@@ -69,20 +57,8 @@ Class SocketFactory from Object
 	Func init
 		return self
 
-	Func createSocket_1 P1
-		return jFinish(java_do("call",[nHandle,"createSocket",P1]))
-
-	Func createSocket
-		return jFinish(java_do("call",[nHandle,"createSocket"]))
-
-	Func createSocket_0
-		return jFinish(java_do("call",[nHandle,"createSocket"]))
-
-	Func createSocket_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"createSocket",P1,P2]))
-
-	Func createSocket_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"createSocket",P1,P2,P3,P4]))
+	Func createSocket P1
+		return jFinish(java_do("callone",[nHandle,"createSocket",P1]))
 
 	Func getDefault
 		return jFinish(java_do("scall",["javax.net.SocketFactory","getDefault"]))

@@ -484,13 +484,7 @@ Class ConstantPool from JavaObject
 		return jFinish(java_do("call",[nHandle,"bootstrapMethodEntry",P1]))
 
 	Func entryByIndex P1
-		return jFinish(java_do("call",[nHandle,"entryByIndex",P1]))
-
-	Func entryByIndex_1 P1
-		return jFinish(java_do("call",[nHandle,"entryByIndex",P1]))
-
-	Func entryByIndex_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"entryByIndex",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"entryByIndex",P1]))
 
 	Func @forEach P1
 		java_do("call",[nHandle,"forEach",P1])
@@ -532,9 +526,6 @@ Class ConstantPoolBuilder from JavaObject
 	Func bootstrapMethodEntry P1
 		return jFinish(java_do("call",[nHandle,"bootstrapMethodEntry",P1]))
 
-	Func bsmEntry_1 P1
-		return jFinish(java_do("call",[nHandle,"bsmEntry",P1]))
-
 	Func bsmEntry P1,P2
 		return jFinish(java_do("call",[nHandle,"bsmEntry",P1,P2]))
 
@@ -545,13 +536,7 @@ Class ConstantPoolBuilder from JavaObject
 		return jFinish(java_do("call",[nHandle,"classEntry",P1]))
 
 	Func constantDynamicEntry P1
-		return jFinish(java_do("call",[nHandle,"constantDynamicEntry",P1]))
-
-	Func constantDynamicEntry_1 P1
-		return jFinish(java_do("call",[nHandle,"constantDynamicEntry",P1]))
-
-	Func constantDynamicEntry_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"constantDynamicEntry",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"constantDynamicEntry",P1]))
 
 	Func constantValueEntry P1
 		return jFinish(java_do("call",[nHandle,"constantValueEntry",P1]))
@@ -560,25 +545,10 @@ Class ConstantPoolBuilder from JavaObject
 		return jFinish(java_do("call",[nHandle,"doubleEntry",P1]))
 
 	Func entryByIndex P1
-		return jFinish(java_do("call",[nHandle,"entryByIndex",P1]))
+		return jFinish(java_do("callone",[nHandle,"entryByIndex",P1]))
 
-	Func entryByIndex_1 P1
-		return jFinish(java_do("call",[nHandle,"entryByIndex",P1]))
-
-	Func entryByIndex_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"entryByIndex",P1,P2]))
-
-	Func fieldRefEntry_1 P1
-		return jFinish(java_do("call",[nHandle,"fieldRefEntry",P1]))
-
-	Func fieldRefEntry P1,P2
-		return jFinish(java_do("call",[nHandle,"fieldRefEntry",P1,P2]))
-
-	Func fieldRefEntry_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"fieldRefEntry",P1,P2]))
-
-	Func fieldRefEntry_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"fieldRefEntry",P1,P2,P3]))
+	Func fieldRefEntry P1
+		return jFinish(java_do("callone",[nHandle,"fieldRefEntry",P1]))
 
 	Func floatEntry P1
 		return jFinish(java_do("call",[nHandle,"floatEntry",P1]))
@@ -590,26 +560,11 @@ Class ConstantPoolBuilder from JavaObject
 	Func intEntry P1
 		return jFinish(java_do("call",[nHandle,"intEntry",P1]))
 
-	Func interfaceMethodRefEntry_1 P1
-		return jFinish(java_do("call",[nHandle,"interfaceMethodRefEntry",P1]))
-
-	Func interfaceMethodRefEntry P1,P2
-		return jFinish(java_do("call",[nHandle,"interfaceMethodRefEntry",P1,P2]))
-
-	Func interfaceMethodRefEntry_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"interfaceMethodRefEntry",P1,P2]))
-
-	Func interfaceMethodRefEntry_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"interfaceMethodRefEntry",P1,P2,P3]))
+	Func interfaceMethodRefEntry P1
+		return jFinish(java_do("callone",[nHandle,"interfaceMethodRefEntry",P1]))
 
 	Func invokeDynamicEntry P1
-		return jFinish(java_do("call",[nHandle,"invokeDynamicEntry",P1]))
-
-	Func invokeDynamicEntry_1 P1
-		return jFinish(java_do("call",[nHandle,"invokeDynamicEntry",P1]))
-
-	Func invokeDynamicEntry_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"invokeDynamicEntry",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"invokeDynamicEntry",P1]))
 
 	Func iterator
 		return jFinish(java_do("call",[nHandle,"iterator"]))
@@ -621,25 +576,10 @@ Class ConstantPoolBuilder from JavaObject
 		return jFinish(java_do("call",[nHandle,"longEntry",P1]))
 
 	Func methodHandleEntry P1
-		return jFinish(java_do("call",[nHandle,"methodHandleEntry",P1]))
+		return jFinish(java_do("callone",[nHandle,"methodHandleEntry",P1]))
 
-	Func methodHandleEntry_1 P1
-		return jFinish(java_do("call",[nHandle,"methodHandleEntry",P1]))
-
-	Func methodHandleEntry_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"methodHandleEntry",P1,P2]))
-
-	Func methodRefEntry_1 P1
-		return jFinish(java_do("call",[nHandle,"methodRefEntry",P1]))
-
-	Func methodRefEntry P1,P2
-		return jFinish(java_do("call",[nHandle,"methodRefEntry",P1,P2]))
-
-	Func methodRefEntry_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"methodRefEntry",P1,P2]))
-
-	Func methodRefEntry_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"methodRefEntry",P1,P2,P3]))
+	Func methodRefEntry P1
+		return jFinish(java_do("callone",[nHandle,"methodRefEntry",P1]))
 
 	Func methodTypeEntry P1
 		return jFinish(java_do("call",[nHandle,"methodTypeEntry",P1]))
@@ -647,20 +587,11 @@ Class ConstantPoolBuilder from JavaObject
 	Func moduleEntry P1
 		return jFinish(java_do("call",[nHandle,"moduleEntry",P1]))
 
-	Func nameAndTypeEntry_1 P1
-		return jFinish(java_do("call",[nHandle,"nameAndTypeEntry",P1]))
-
 	Func nameAndTypeEntry P1,P2
 		return jFinish(java_do("call",[nHandle,"nameAndTypeEntry",P1,P2]))
 
-	Func of_0
-		return jFinish(java_do("scall",["java.lang.classfile.constantpool.ConstantPoolBuilder","of"]))
-
 	Func of P1
-		return jFinish(java_do("scall",["java.lang.classfile.constantpool.ConstantPoolBuilder","of",P1]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.constantpool.ConstantPoolBuilder","of",P1]))
+		return jFinish(java_do("scallone",["java.lang.classfile.constantpool.ConstantPoolBuilder","of",P1]))
 
 	Func packageEntry P1
 		return jFinish(java_do("call",[nHandle,"packageEntry",P1]))
@@ -2884,10 +2815,6 @@ Class Utf8Entry from JavaObject
 	Func equalsString P1
 		return java_do("call",[nHandle,"equalsString",P1])
 
-	Func getChars_1 P1
-		java_do("call",[nHandle,"getChars",P1])
-		return self
-
 	Func getChars P1,P2,P3,P4
 		java_do("call",[nHandle,"getChars",P1,P2,P3,P4])
 		return self
@@ -2910,17 +2837,11 @@ Class Utf8Entry from JavaObject
 	Func stringValue
 		return jFinish(java_do("call",[nHandle,"stringValue"]))
 
-	Func subSequence_1 P1
-		return jFinish(java_do("call",[nHandle,"subSequence",P1]))
-
 	Func subSequence P1,P2
 		return jFinish(java_do("call",[nHandle,"subSequence",P1,P2]))
 
 	Func tag
 		return java_do("call",[nHandle,"tag"])
-
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
 
 	Func width
 		return java_do("call",[nHandle,"width"])

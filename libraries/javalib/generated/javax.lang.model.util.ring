@@ -259,94 +259,46 @@ Class AbstractAnnotationValueVisitor6 from Object
 		return self
 
 	Func visit P1
-		return jFinish(java_do("call",[nHandle,"visit",P1]))
-
-	Func visit_1 P1
-		return jFinish(java_do("call",[nHandle,"visit",P1]))
-
-	Func visit_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"visit",P1,P2]))
-
-	Func visitAnnotation_1 P1
-		return jFinish(java_do("call",[nHandle,"visitAnnotation",P1]))
+		return jFinish(java_do("callone",[nHandle,"visit",P1]))
 
 	Func visitAnnotation P1,P2
 		return jFinish(java_do("call",[nHandle,"visitAnnotation",P1,P2]))
 
-	Func visitArray_1 P1
-		return jFinish(java_do("call",[nHandle,"visitArray",P1]))
-
 	Func visitArray P1,P2
 		return jFinish(java_do("call",[nHandle,"visitArray",P1,P2]))
-
-	Func visitBoolean_1 P1
-		return jFinish(java_do("call",[nHandle,"visitBoolean",P1]))
 
 	Func visitBoolean P1,P2
 		return jFinish(java_do("call",[nHandle,"visitBoolean",P1,P2]))
 
-	Func visitByte_1 P1
-		return jFinish(java_do("call",[nHandle,"visitByte",P1]))
-
 	Func visitByte P1,P2
 		return jFinish(java_do("call",[nHandle,"visitByte",P1,P2]))
-
-	Func visitChar_1 P1
-		return jFinish(java_do("call",[nHandle,"visitChar",P1]))
 
 	Func visitChar P1,P2
 		return jFinish(java_do("call",[nHandle,"visitChar",P1,P2]))
 
-	Func visitDouble_1 P1
-		return jFinish(java_do("call",[nHandle,"visitDouble",P1]))
-
 	Func visitDouble P1,P2
 		return jFinish(java_do("call",[nHandle,"visitDouble",P1,P2]))
-
-	Func visitEnumConstant_1 P1
-		return jFinish(java_do("call",[nHandle,"visitEnumConstant",P1]))
 
 	Func visitEnumConstant P1,P2
 		return jFinish(java_do("call",[nHandle,"visitEnumConstant",P1,P2]))
 
-	Func visitFloat_1 P1
-		return jFinish(java_do("call",[nHandle,"visitFloat",P1]))
-
 	Func visitFloat P1,P2
 		return jFinish(java_do("call",[nHandle,"visitFloat",P1,P2]))
-
-	Func visitInt_1 P1
-		return jFinish(java_do("call",[nHandle,"visitInt",P1]))
 
 	Func visitInt P1,P2
 		return jFinish(java_do("call",[nHandle,"visitInt",P1,P2]))
 
-	Func visitLong_1 P1
-		return jFinish(java_do("call",[nHandle,"visitLong",P1]))
-
 	Func visitLong P1,P2
 		return jFinish(java_do("call",[nHandle,"visitLong",P1,P2]))
-
-	Func visitShort_1 P1
-		return jFinish(java_do("call",[nHandle,"visitShort",P1]))
 
 	Func visitShort P1,P2
 		return jFinish(java_do("call",[nHandle,"visitShort",P1,P2]))
 
-	Func visitString_1 P1
-		return jFinish(java_do("call",[nHandle,"visitString",P1]))
-
 	Func visitString P1,P2
 		return jFinish(java_do("call",[nHandle,"visitString",P1,P2]))
 
-	Func visitType_1 P1
-		return jFinish(java_do("call",[nHandle,"visitType",P1]))
-
 	Func visitType P1,P2
 		return jFinish(java_do("call",[nHandle,"visitType",P1,P2]))
-
-	Func visitUnknown_1 P1
-		return jFinish(java_do("call",[nHandle,"visitUnknown",P1]))
 
 	Func visitUnknown P1,P2
 		return jFinish(java_do("call",[nHandle,"visitUnknown",P1,P2]))
@@ -478,58 +430,28 @@ Class AbstractElementVisitor6 from Object
 		return self
 
 	Func visit P1
-		return jFinish(java_do("call",[nHandle,"visit",P1]))
-
-	Func visit_1 P1
-		return jFinish(java_do("call",[nHandle,"visit",P1]))
-
-	Func visit_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"visit",P1,P2]))
-
-	Func visitExecutable_1 P1
-		return jFinish(java_do("call",[nHandle,"visitExecutable",P1]))
+		return jFinish(java_do("callone",[nHandle,"visit",P1]))
 
 	Func visitExecutable P1,P2
 		return jFinish(java_do("call",[nHandle,"visitExecutable",P1,P2]))
 
-	Func visitModule_1 P1
-		return jFinish(java_do("call",[nHandle,"visitModule",P1]))
-
 	Func visitModule P1,P2
 		return jFinish(java_do("call",[nHandle,"visitModule",P1,P2]))
-
-	Func visitPackage_1 P1
-		return jFinish(java_do("call",[nHandle,"visitPackage",P1]))
 
 	Func visitPackage P1,P2
 		return jFinish(java_do("call",[nHandle,"visitPackage",P1,P2]))
 
-	Func visitRecordComponent_1 P1
-		return jFinish(java_do("call",[nHandle,"visitRecordComponent",P1]))
-
 	Func visitRecordComponent P1,P2
 		return jFinish(java_do("call",[nHandle,"visitRecordComponent",P1,P2]))
-
-	Func visitType_1 P1
-		return jFinish(java_do("call",[nHandle,"visitType",P1]))
 
 	Func visitType P1,P2
 		return jFinish(java_do("call",[nHandle,"visitType",P1,P2]))
 
-	Func visitTypeParameter_1 P1
-		return jFinish(java_do("call",[nHandle,"visitTypeParameter",P1]))
-
 	Func visitTypeParameter P1,P2
 		return jFinish(java_do("call",[nHandle,"visitTypeParameter",P1,P2]))
 
-	Func visitUnknown_1 P1
-		return jFinish(java_do("call",[nHandle,"visitUnknown",P1]))
-
 	Func visitUnknown P1,P2
 		return jFinish(java_do("call",[nHandle,"visitUnknown",P1,P2]))
-
-	Func visitVariable_1 P1
-		return jFinish(java_do("call",[nHandle,"visitVariable",P1]))
 
 	Func visitVariable P1,P2
 		return jFinish(java_do("call",[nHandle,"visitVariable",P1,P2]))
@@ -661,82 +583,40 @@ Class AbstractTypeVisitor6 from Object
 		return self
 
 	Func visit P1
-		return jFinish(java_do("call",[nHandle,"visit",P1]))
-
-	Func visit_1 P1
-		return jFinish(java_do("call",[nHandle,"visit",P1]))
-
-	Func visit_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"visit",P1,P2]))
-
-	Func visitArray_1 P1
-		return jFinish(java_do("call",[nHandle,"visitArray",P1]))
+		return jFinish(java_do("callone",[nHandle,"visit",P1]))
 
 	Func visitArray P1,P2
 		return jFinish(java_do("call",[nHandle,"visitArray",P1,P2]))
 
-	Func visitDeclared_1 P1
-		return jFinish(java_do("call",[nHandle,"visitDeclared",P1]))
-
 	Func visitDeclared P1,P2
 		return jFinish(java_do("call",[nHandle,"visitDeclared",P1,P2]))
-
-	Func visitError_1 P1
-		return jFinish(java_do("call",[nHandle,"visitError",P1]))
 
 	Func visitError P1,P2
 		return jFinish(java_do("call",[nHandle,"visitError",P1,P2]))
 
-	Func visitExecutable_1 P1
-		return jFinish(java_do("call",[nHandle,"visitExecutable",P1]))
-
 	Func visitExecutable P1,P2
 		return jFinish(java_do("call",[nHandle,"visitExecutable",P1,P2]))
-
-	Func visitIntersection_1 P1
-		return jFinish(java_do("call",[nHandle,"visitIntersection",P1]))
 
 	Func visitIntersection P1,P2
 		return jFinish(java_do("call",[nHandle,"visitIntersection",P1,P2]))
 
-	Func visitNoType_1 P1
-		return jFinish(java_do("call",[nHandle,"visitNoType",P1]))
-
 	Func visitNoType P1,P2
 		return jFinish(java_do("call",[nHandle,"visitNoType",P1,P2]))
-
-	Func visitNull_1 P1
-		return jFinish(java_do("call",[nHandle,"visitNull",P1]))
 
 	Func visitNull P1,P2
 		return jFinish(java_do("call",[nHandle,"visitNull",P1,P2]))
 
-	Func visitPrimitive_1 P1
-		return jFinish(java_do("call",[nHandle,"visitPrimitive",P1]))
-
 	Func visitPrimitive P1,P2
 		return jFinish(java_do("call",[nHandle,"visitPrimitive",P1,P2]))
-
-	Func visitTypeVariable_1 P1
-		return jFinish(java_do("call",[nHandle,"visitTypeVariable",P1]))
 
 	Func visitTypeVariable P1,P2
 		return jFinish(java_do("call",[nHandle,"visitTypeVariable",P1,P2]))
 
-	Func visitUnion_1 P1
-		return jFinish(java_do("call",[nHandle,"visitUnion",P1]))
-
 	Func visitUnion P1,P2
 		return jFinish(java_do("call",[nHandle,"visitUnion",P1,P2]))
 
-	Func visitUnknown_1 P1
-		return jFinish(java_do("call",[nHandle,"visitUnknown",P1]))
-
 	Func visitUnknown P1,P2
 		return jFinish(java_do("call",[nHandle,"visitUnknown",P1,P2]))
-
-	Func visitWildcard_1 P1
-		return jFinish(java_do("call",[nHandle,"visitWildcard",P1]))
 
 	Func visitWildcard P1,P2
 		return jFinish(java_do("call",[nHandle,"visitWildcard",P1,P2]))
@@ -945,98 +825,50 @@ Class ElementKindVisitor6 from SimpleElementVisitor6
 	Func init
 		return self
 
-	Func visitExecutableAsConstructor_1 P1
-		return jFinish(java_do("call",[nHandle,"visitExecutableAsConstructor",P1]))
-
 	Func visitExecutableAsConstructor P1,P2
 		return jFinish(java_do("call",[nHandle,"visitExecutableAsConstructor",P1,P2]))
-
-	Func visitExecutableAsInstanceInit_1 P1
-		return jFinish(java_do("call",[nHandle,"visitExecutableAsInstanceInit",P1]))
 
 	Func visitExecutableAsInstanceInit P1,P2
 		return jFinish(java_do("call",[nHandle,"visitExecutableAsInstanceInit",P1,P2]))
 
-	Func visitExecutableAsMethod_1 P1
-		return jFinish(java_do("call",[nHandle,"visitExecutableAsMethod",P1]))
-
 	Func visitExecutableAsMethod P1,P2
 		return jFinish(java_do("call",[nHandle,"visitExecutableAsMethod",P1,P2]))
-
-	Func visitExecutableAsStaticInit_1 P1
-		return jFinish(java_do("call",[nHandle,"visitExecutableAsStaticInit",P1]))
 
 	Func visitExecutableAsStaticInit P1,P2
 		return jFinish(java_do("call",[nHandle,"visitExecutableAsStaticInit",P1,P2]))
 
-	Func visitTypeAsAnnotationType_1 P1
-		return jFinish(java_do("call",[nHandle,"visitTypeAsAnnotationType",P1]))
-
 	Func visitTypeAsAnnotationType P1,P2
 		return jFinish(java_do("call",[nHandle,"visitTypeAsAnnotationType",P1,P2]))
-
-	Func visitTypeAsClass_1 P1
-		return jFinish(java_do("call",[nHandle,"visitTypeAsClass",P1]))
 
 	Func visitTypeAsClass P1,P2
 		return jFinish(java_do("call",[nHandle,"visitTypeAsClass",P1,P2]))
 
-	Func visitTypeAsEnum_1 P1
-		return jFinish(java_do("call",[nHandle,"visitTypeAsEnum",P1]))
-
 	Func visitTypeAsEnum P1,P2
 		return jFinish(java_do("call",[nHandle,"visitTypeAsEnum",P1,P2]))
-
-	Func visitTypeAsInterface_1 P1
-		return jFinish(java_do("call",[nHandle,"visitTypeAsInterface",P1]))
 
 	Func visitTypeAsInterface P1,P2
 		return jFinish(java_do("call",[nHandle,"visitTypeAsInterface",P1,P2]))
 
-	Func visitTypeAsRecord_1 P1
-		return jFinish(java_do("call",[nHandle,"visitTypeAsRecord",P1]))
-
 	Func visitTypeAsRecord P1,P2
 		return jFinish(java_do("call",[nHandle,"visitTypeAsRecord",P1,P2]))
-
-	Func visitVariableAsBindingVariable_1 P1
-		return jFinish(java_do("call",[nHandle,"visitVariableAsBindingVariable",P1]))
 
 	Func visitVariableAsBindingVariable P1,P2
 		return jFinish(java_do("call",[nHandle,"visitVariableAsBindingVariable",P1,P2]))
 
-	Func visitVariableAsEnumConstant_1 P1
-		return jFinish(java_do("call",[nHandle,"visitVariableAsEnumConstant",P1]))
-
 	Func visitVariableAsEnumConstant P1,P2
 		return jFinish(java_do("call",[nHandle,"visitVariableAsEnumConstant",P1,P2]))
-
-	Func visitVariableAsExceptionParameter_1 P1
-		return jFinish(java_do("call",[nHandle,"visitVariableAsExceptionParameter",P1]))
 
 	Func visitVariableAsExceptionParameter P1,P2
 		return jFinish(java_do("call",[nHandle,"visitVariableAsExceptionParameter",P1,P2]))
 
-	Func visitVariableAsField_1 P1
-		return jFinish(java_do("call",[nHandle,"visitVariableAsField",P1]))
-
 	Func visitVariableAsField P1,P2
 		return jFinish(java_do("call",[nHandle,"visitVariableAsField",P1,P2]))
-
-	Func visitVariableAsLocalVariable_1 P1
-		return jFinish(java_do("call",[nHandle,"visitVariableAsLocalVariable",P1]))
 
 	Func visitVariableAsLocalVariable P1,P2
 		return jFinish(java_do("call",[nHandle,"visitVariableAsLocalVariable",P1,P2]))
 
-	Func visitVariableAsParameter_1 P1
-		return jFinish(java_do("call",[nHandle,"visitVariableAsParameter",P1]))
-
 	Func visitVariableAsParameter P1,P2
 		return jFinish(java_do("call",[nHandle,"visitVariableAsParameter",P1,P2]))
-
-	Func visitVariableAsResourceVariable_1 P1
-		return jFinish(java_do("call",[nHandle,"visitVariableAsResourceVariable",P1]))
 
 	Func visitVariableAsResourceVariable P1,P2
 		return jFinish(java_do("call",[nHandle,"visitVariableAsResourceVariable",P1,P2]))
@@ -1168,13 +1000,7 @@ Class ElementScanner6 from AbstractElementVisitor6
 		return self
 
 	Func scan P1
-		return jFinish(java_do("call",[nHandle,"scan",P1]))
-
-	Func scan_1 P1
-		return jFinish(java_do("call",[nHandle,"scan",P1]))
-
-	Func scan_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"scan",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"scan",P1]))
 
 # javax.lang.model.util.ElementScanner7 (class)
 Class ElementScanner7 from ElementScanner6
@@ -1348,40 +1174,19 @@ Class Elements from JavaObject
 		return jFinish(java_do("call",[nHandle,"getName",P1]))
 
 	Func getOrigin P1
-		return jFinish(java_do("call",[nHandle,"getOrigin",P1]))
-
-	Func getOrigin_1 P1
-		return jFinish(java_do("call",[nHandle,"getOrigin",P1]))
-
-	Func getOrigin_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getOrigin",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"getOrigin",P1]))
 
 	Func getOutermostTypeElement P1
 		return jFinish(java_do("call",[nHandle,"getOutermostTypeElement",P1]))
 
 	Func getPackageElement P1
-		return jFinish(java_do("call",[nHandle,"getPackageElement",P1]))
-
-	Func getPackageElement_1 P1
-		return jFinish(java_do("call",[nHandle,"getPackageElement",P1]))
-
-	Func getPackageElement_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getPackageElement",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"getPackageElement",P1]))
 
 	Func getPackageOf P1
 		return jFinish(java_do("call",[nHandle,"getPackageOf",P1]))
 
 	Func getTypeElement P1
-		return jFinish(java_do("call",[nHandle,"getTypeElement",P1]))
-
-	Func getTypeElement_1 P1
-		return jFinish(java_do("call",[nHandle,"getTypeElement",P1]))
-
-	Func getTypeElement_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getTypeElement",P1,P2]))
-
-	Func hides_1 P1
-		return java_do("call",[nHandle,"hides",P1])
+		return jFinish(java_do("callone",[nHandle,"getTypeElement",P1]))
 
 	Func hides P1,P2
 		return java_do("call",[nHandle,"hides",P1,P2])
@@ -1404,15 +1209,8 @@ Class Elements from JavaObject
 	Func isFunctionalInterface P1
 		return java_do("call",[nHandle,"isFunctionalInterface",P1])
 
-	Func overrides_1 P1
-		return java_do("call",[nHandle,"overrides",P1])
-
 	Func overrides P1,P2,P3
 		return java_do("call",[nHandle,"overrides",P1,P2,P3])
-
-	Func printElements_1 P1
-		java_do("call",[nHandle,"printElements",P1])
-		return self
 
 	Func printElements P1,P2
 		java_do("call",[nHandle,"printElements",P1,P2])
@@ -1449,10 +1247,7 @@ Class ElementsOrigin from Enum
 		return java_do("call",[nHandle,"isDeclared"])
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["javax.lang.model.util.Elements$Origin","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["javax.lang.model.util.Elements$Origin","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["javax.lang.model.util.Elements$Origin","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["javax.lang.model.util.Elements$Origin","values"]))
@@ -1490,10 +1285,7 @@ Class ElementsDocCommentKind from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["javax.lang.model.util.Elements$DocCommentKind","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["javax.lang.model.util.Elements$DocCommentKind","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["javax.lang.model.util.Elements$DocCommentKind","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["javax.lang.model.util.Elements$DocCommentKind","values"]))
@@ -1882,74 +1674,38 @@ Class TypeKindVisitor6 from SimpleTypeVisitor6
 	Func init
 		return self
 
-	Func visitNoTypeAsModule_1 P1
-		return jFinish(java_do("call",[nHandle,"visitNoTypeAsModule",P1]))
-
 	Func visitNoTypeAsModule P1,P2
 		return jFinish(java_do("call",[nHandle,"visitNoTypeAsModule",P1,P2]))
-
-	Func visitNoTypeAsNone_1 P1
-		return jFinish(java_do("call",[nHandle,"visitNoTypeAsNone",P1]))
 
 	Func visitNoTypeAsNone P1,P2
 		return jFinish(java_do("call",[nHandle,"visitNoTypeAsNone",P1,P2]))
 
-	Func visitNoTypeAsPackage_1 P1
-		return jFinish(java_do("call",[nHandle,"visitNoTypeAsPackage",P1]))
-
 	Func visitNoTypeAsPackage P1,P2
 		return jFinish(java_do("call",[nHandle,"visitNoTypeAsPackage",P1,P2]))
-
-	Func visitNoTypeAsVoid_1 P1
-		return jFinish(java_do("call",[nHandle,"visitNoTypeAsVoid",P1]))
 
 	Func visitNoTypeAsVoid P1,P2
 		return jFinish(java_do("call",[nHandle,"visitNoTypeAsVoid",P1,P2]))
 
-	Func visitPrimitiveAsBoolean_1 P1
-		return jFinish(java_do("call",[nHandle,"visitPrimitiveAsBoolean",P1]))
-
 	Func visitPrimitiveAsBoolean P1,P2
 		return jFinish(java_do("call",[nHandle,"visitPrimitiveAsBoolean",P1,P2]))
-
-	Func visitPrimitiveAsByte_1 P1
-		return jFinish(java_do("call",[nHandle,"visitPrimitiveAsByte",P1]))
 
 	Func visitPrimitiveAsByte P1,P2
 		return jFinish(java_do("call",[nHandle,"visitPrimitiveAsByte",P1,P2]))
 
-	Func visitPrimitiveAsChar_1 P1
-		return jFinish(java_do("call",[nHandle,"visitPrimitiveAsChar",P1]))
-
 	Func visitPrimitiveAsChar P1,P2
 		return jFinish(java_do("call",[nHandle,"visitPrimitiveAsChar",P1,P2]))
-
-	Func visitPrimitiveAsDouble_1 P1
-		return jFinish(java_do("call",[nHandle,"visitPrimitiveAsDouble",P1]))
 
 	Func visitPrimitiveAsDouble P1,P2
 		return jFinish(java_do("call",[nHandle,"visitPrimitiveAsDouble",P1,P2]))
 
-	Func visitPrimitiveAsFloat_1 P1
-		return jFinish(java_do("call",[nHandle,"visitPrimitiveAsFloat",P1]))
-
 	Func visitPrimitiveAsFloat P1,P2
 		return jFinish(java_do("call",[nHandle,"visitPrimitiveAsFloat",P1,P2]))
-
-	Func visitPrimitiveAsInt_1 P1
-		return jFinish(java_do("call",[nHandle,"visitPrimitiveAsInt",P1]))
 
 	Func visitPrimitiveAsInt P1,P2
 		return jFinish(java_do("call",[nHandle,"visitPrimitiveAsInt",P1,P2]))
 
-	Func visitPrimitiveAsLong_1 P1
-		return jFinish(java_do("call",[nHandle,"visitPrimitiveAsLong",P1]))
-
 	Func visitPrimitiveAsLong P1,P2
 		return jFinish(java_do("call",[nHandle,"visitPrimitiveAsLong",P1,P2]))
-
-	Func visitPrimitiveAsShort_1 P1
-		return jFinish(java_do("call",[nHandle,"visitPrimitiveAsShort",P1]))
 
 	Func visitPrimitiveAsShort P1,P2
 		return jFinish(java_do("call",[nHandle,"visitPrimitiveAsShort",P1,P2]))
@@ -2083,9 +1839,6 @@ Class UtilTypes from JavaObject
 	Func asElement P1
 		return jFinish(java_do("call",[nHandle,"asElement",P1]))
 
-	Func asMemberOf_1 P1
-		return jFinish(java_do("call",[nHandle,"asMemberOf",P1]))
-
 	Func asMemberOf P1,P2
 		return jFinish(java_do("call",[nHandle,"asMemberOf",P1,P2]))
 
@@ -2094,9 +1847,6 @@ Class UtilTypes from JavaObject
 
 	Func capture P1
 		return jFinish(java_do("call",[nHandle,"capture",P1]))
-
-	Func contains_1 P1
-		return java_do("call",[nHandle,"contains",P1])
 
 	Func contains P1,P2
 		return java_do("call",[nHandle,"contains",P1,P2])
@@ -2110,17 +1860,8 @@ Class UtilTypes from JavaObject
 	Func getArrayType P1
 		return jFinish(java_do("call",[nHandle,"getArrayType",P1]))
 
-	Func getDeclaredType_1 P1
-		return jFinish(java_do("call",[nHandle,"getDeclaredType",P1]))
-
-	Func getDeclaredType P1,P2
-		return jFinish(java_do("call",[nHandle,"getDeclaredType",P1,P2]))
-
-	Func getDeclaredType_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getDeclaredType",P1,P2]))
-
-	Func getDeclaredType_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"getDeclaredType",P1,P2,P3]))
+	Func getDeclaredType P1
+		return jFinish(java_do("callone",[nHandle,"getDeclaredType",P1]))
 
 	Func getNoType P1
 		return jFinish(java_do("call",[nHandle,"getNoType",P1]))
@@ -2131,32 +1872,17 @@ Class UtilTypes from JavaObject
 	Func getPrimitiveType P1
 		return jFinish(java_do("call",[nHandle,"getPrimitiveType",P1]))
 
-	Func getWildcardType_1 P1
-		return jFinish(java_do("call",[nHandle,"getWildcardType",P1]))
-
 	Func getWildcardType P1,P2
 		return jFinish(java_do("call",[nHandle,"getWildcardType",P1,P2]))
-
-	Func isAssignable_1 P1
-		return java_do("call",[nHandle,"isAssignable",P1])
 
 	Func isAssignable P1,P2
 		return java_do("call",[nHandle,"isAssignable",P1,P2])
 
-	Func isSameType_1 P1
-		return java_do("call",[nHandle,"isSameType",P1])
-
 	Func isSameType P1,P2
 		return java_do("call",[nHandle,"isSameType",P1,P2])
 
-	Func isSubsignature_1 P1
-		return java_do("call",[nHandle,"isSubsignature",P1])
-
 	Func isSubsignature P1,P2
 		return java_do("call",[nHandle,"isSubsignature",P1,P2])
-
-	Func isSubtype_1 P1
-		return java_do("call",[nHandle,"isSubtype",P1])
 
 	Func isSubtype P1,P2
 		return java_do("call",[nHandle,"isSubtype",P1,P2])

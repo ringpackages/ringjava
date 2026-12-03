@@ -206,53 +206,26 @@ Class Subject from Object
 		jvReplace(java_do("new",["javax.security.auth.Subject",P1,P2,P3,P4])[2])
 		return self
 
-	Func callAs_1 P1
-		return jFinish(java_do("scall",["javax.security.auth.Subject","callAs",P1]))
-
 	Func callAs P1,P2
 		return jFinish(java_do("scall",["javax.security.auth.Subject","callAs",P1,P2]))
 
 	Func current
 		return jFinish(java_do("scall",["javax.security.auth.Subject","current"]))
 
-	Func doAs_1 P1
-		return jFinish(java_do("scall",["javax.security.auth.Subject","doAs",P1]))
-
 	Func doAs P1,P2
 		return jFinish(java_do("scall",["javax.security.auth.Subject","doAs",P1,P2]))
-
-	Func doAsPrivileged_1 P1
-		return jFinish(java_do("scall",["javax.security.auth.Subject","doAsPrivileged",P1]))
 
 	Func doAsPrivileged P1,P2,P3
 		return jFinish(java_do("scall",["javax.security.auth.Subject","doAsPrivileged",P1,P2,P3]))
 
-	Func getPrincipals
-		return jFinish(java_do("call",[nHandle,"getPrincipals"]))
+	Func getPrincipals P1
+		return jFinish(java_do("callone",[nHandle,"getPrincipals",P1]))
 
-	Func getPrincipals_0
-		return jFinish(java_do("call",[nHandle,"getPrincipals"]))
+	Func getPrivateCredentials P1
+		return jFinish(java_do("callone",[nHandle,"getPrivateCredentials",P1]))
 
-	Func getPrincipals_1 P1
-		return jFinish(java_do("call",[nHandle,"getPrincipals",P1]))
-
-	Func getPrivateCredentials
-		return jFinish(java_do("call",[nHandle,"getPrivateCredentials"]))
-
-	Func getPrivateCredentials_0
-		return jFinish(java_do("call",[nHandle,"getPrivateCredentials"]))
-
-	Func getPrivateCredentials_1 P1
-		return jFinish(java_do("call",[nHandle,"getPrivateCredentials",P1]))
-
-	Func getPublicCredentials
-		return jFinish(java_do("call",[nHandle,"getPublicCredentials"]))
-
-	Func getPublicCredentials_0
-		return jFinish(java_do("call",[nHandle,"getPublicCredentials"]))
-
-	Func getPublicCredentials_1 P1
-		return jFinish(java_do("call",[nHandle,"getPublicCredentials",P1]))
+	Func getPublicCredentials P1
+		return jFinish(java_do("callone",[nHandle,"getPublicCredentials",P1]))
 
 	Func getSubject P1
 		return jFinish(java_do("scall",["javax.security.auth.Subject","getSubject",P1]))
@@ -285,9 +258,6 @@ Class SubjectDomainCombiner from Object
 	Func init P1
 		jvReplace(java_do("new",["javax.security.auth.SubjectDomainCombiner",P1])[2])
 		return self
-
-	Func combine_1 P1
-		return jFinish(java_do("call",[nHandle,"combine",P1]))
 
 	Func combine P1,P2
 		return jFinish(java_do("call",[nHandle,"combine",P1,P2]))

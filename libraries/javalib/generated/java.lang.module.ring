@@ -110,29 +110,17 @@ Class Configuration from Object
 	Func parents
 		return jFinish(java_do("call",[nHandle,"parents"]))
 
-	Func resolve_1 P1
-		return jFinish(java_do("scall",["java.lang.module.Configuration","resolve",P1]))
+	Func resolve P1
+		if nHandle = 0
+			return jFinish(java_do("scallone",["java.lang.module.Configuration","resolve",P1]))
+		ok
+		return jFinish(java_do("callone",[nHandle,"resolve",P1]))
 
-	Func resolve P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"resolve",P1,P2,P3]))
-
-	Func resolve_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"resolve",P1,P2,P3]))
-
-	Func resolve_4 P1,P2,P3,P4
-		return jFinish(java_do("scall",["java.lang.module.Configuration","resolve",P1,P2,P3,P4]))
-
-	Func resolveAndBind_1 P1
-		return jFinish(java_do("scall",["java.lang.module.Configuration","resolveAndBind",P1]))
-
-	Func resolveAndBind P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"resolveAndBind",P1,P2,P3]))
-
-	Func resolveAndBind_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"resolveAndBind",P1,P2,P3]))
-
-	Func resolveAndBind_4 P1,P2,P3,P4
-		return jFinish(java_do("scall",["java.lang.module.Configuration","resolveAndBind",P1,P2,P3,P4]))
+	Func resolveAndBind P1
+		if nHandle = 0
+			return jFinish(java_do("scallone",["java.lang.module.Configuration","resolveAndBind",P1]))
+		ok
+		return jFinish(java_do("callone",[nHandle,"resolveAndBind",P1]))
 
 # java.lang.module.FindException (class)
 Class FindException from RuntimeException
@@ -227,13 +215,7 @@ Class ModuleDescriptor from Object
 		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor","newAutomaticModule",P1]))
 
 	Func newModule P1
-		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor","newModule",P1]))
-
-	Func newModule_1 P1
-		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor","newModule",P1]))
-
-	Func newModule_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor","newModule",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.module.ModuleDescriptor","newModule",P1]))
 
 	Func newOpenModule P1
 		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor","newOpenModule",P1]))
@@ -251,13 +233,7 @@ Class ModuleDescriptor from Object
 		return jFinish(java_do("call",[nHandle,"rawVersion"]))
 
 	Func read P1
-		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor","read",P1]))
-
-	Func read_1 P1
-		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor","read",P1]))
-
-	Func read_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor","read",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.module.ModuleDescriptor","read",P1]))
 
 	Func requires
 		return jFinish(java_do("call",[nHandle,"requires"]))
@@ -324,10 +300,7 @@ Class ModuleDescriptorModifier from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor$Modifier","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor$Modifier","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.module.ModuleDescriptor$Modifier","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor$Modifier","values"]))
@@ -369,55 +342,22 @@ Class ModuleDescriptorBuilder from Object
 		return jFinish(java_do("call",[nHandle,"build"]))
 
 	Func exports P1
-		return jFinish(java_do("call",[nHandle,"exports",P1]))
-
-	Func exports_1 P1
-		return jFinish(java_do("call",[nHandle,"exports",P1]))
-
-	Func exports_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"exports",P1,P2]))
-
-	Func exports_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"exports",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"exports",P1]))
 
 	Func mainClass P1
 		return jFinish(java_do("call",[nHandle,"mainClass",P1]))
 
 	Func opens P1
-		return jFinish(java_do("call",[nHandle,"opens",P1]))
-
-	Func opens_1 P1
-		return jFinish(java_do("call",[nHandle,"opens",P1]))
-
-	Func opens_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"opens",P1,P2]))
-
-	Func opens_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"opens",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"opens",P1]))
 
 	Func packages P1
 		return jFinish(java_do("call",[nHandle,"packages",P1]))
 
 	Func provides P1
-		return jFinish(java_do("call",[nHandle,"provides",P1]))
-
-	Func provides_1 P1
-		return jFinish(java_do("call",[nHandle,"provides",P1]))
-
-	Func provides_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"provides",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"provides",P1]))
 
 	Func requires P1
-		return jFinish(java_do("call",[nHandle,"requires",P1]))
-
-	Func requires_1 P1
-		return jFinish(java_do("call",[nHandle,"requires",P1]))
-
-	Func requires_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"requires",P1,P2]))
-
-	Func requires_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"requires",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"requires",P1]))
 
 	Func uses P1
 		return jFinish(java_do("call",[nHandle,"uses",P1]))
@@ -518,10 +458,7 @@ Class ModuleDescriptorOpensModifier from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor$Opens$Modifier","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor$Opens$Modifier","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.module.ModuleDescriptor$Opens$Modifier","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor$Opens$Modifier","values"]))
@@ -595,10 +532,7 @@ Class ModuleDescriptorExportsModifier from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor$Exports$Modifier","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor$Exports$Modifier","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.module.ModuleDescriptor$Exports$Modifier","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor$Exports$Modifier","values"]))
@@ -674,10 +608,7 @@ Class ModuleDescriptorRequiresModifier from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor$Requires$Modifier","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor$Requires$Modifier","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.module.ModuleDescriptor$Requires$Modifier","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.module.ModuleDescriptor$Requires$Modifier","values"]))

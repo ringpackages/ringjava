@@ -143,14 +143,8 @@ Class DESKeySpec from Object
 	Func getKey
 		return jFinish(java_do("call",[nHandle,"getKey"]))
 
-	Func isParityAdjusted_1 P1
-		return java_do("scall",["javax.crypto.spec.DESKeySpec","isParityAdjusted",P1])
-
 	Func isParityAdjusted P1,P2
 		return java_do("scall",["javax.crypto.spec.DESKeySpec","isParityAdjusted",P1,P2])
-
-	Func isWeak_1 P1
-		return java_do("scall",["javax.crypto.spec.DESKeySpec","isWeak",P1])
 
 	Func isWeak P1,P2
 		return java_do("scall",["javax.crypto.spec.DESKeySpec","isWeak",P1,P2])
@@ -183,9 +177,6 @@ Class DESedeKeySpec from Object
 
 	Func getKey
 		return jFinish(java_do("call",[nHandle,"getKey"]))
-
-	Func isParityAdjusted_1 P1
-		return java_do("scall",["javax.crypto.spec.DESedeKeySpec","isParityAdjusted",P1])
 
 	Func isParityAdjusted P1,P2
 		return java_do("scall",["javax.crypto.spec.DESedeKeySpec","isParityAdjusted",P1,P2])
@@ -363,9 +354,6 @@ Class HKDFParameterSpec from JavaObject
 	Func init
 		return self
 
-	Func expandOnly_1 P1
-		return jFinish(java_do("scall",["javax.crypto.spec.HKDFParameterSpec","expandOnly",P1]))
-
 	Func expandOnly P1,P2,P3
 		return jFinish(java_do("scall",["javax.crypto.spec.HKDFParameterSpec","expandOnly",P1,P2,P3]))
 
@@ -401,9 +389,6 @@ Class HKDFParameterSpecBuilder from Object
 
 	Func extractOnly
 		return jFinish(java_do("call",[nHandle,"extractOnly"]))
-
-	Func thenExpand_1 P1
-		return jFinish(java_do("call",[nHandle,"thenExpand",P1]))
 
 	Func thenExpand P1,P2
 		return jFinish(java_do("call",[nHandle,"thenExpand",P1,P2]))

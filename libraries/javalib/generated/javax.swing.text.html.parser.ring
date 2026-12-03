@@ -259,14 +259,8 @@ Class ContentModel from Object
 	Func empty
 		return java_do("call",[nHandle,"empty"])
 
-	Func first
-		return jFinish(java_do("call",[nHandle,"first"]))
-
-	Func first_0
-		return jFinish(java_do("call",[nHandle,"first"]))
-
-	Func first_1 P1
-		return java_do("call",[nHandle,"first",P1])
+	Func first P1
+		return jFinish(java_do("callone",[nHandle,"first",P1]))
 
 	Func getElements P1
 		java_do("call",[nHandle,"getElements",P1])
@@ -359,28 +353,15 @@ Class ParserDTD from Object
 	Func init
 		return self
 
-	Func defEntity_1 P1
-		return jFinish(java_do("call",[nHandle,"defEntity",P1]))
-
 	Func defEntity P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"defEntity",P1,P2,P3]))
-
-	Func defineAttributes_1 P1
-		java_do("call",[nHandle,"defineAttributes",P1])
-		return self
 
 	Func defineAttributes P1,P2
 		java_do("call",[nHandle,"defineAttributes",P1,P2])
 		return self
 
-	Func defineElement_1 P1
-		return jFinish(java_do("call",[nHandle,"defineElement",P1]))
-
 	Func defineElement P1,P2,P3,P4,P5,P6,P7,P8
 		return jFinish(java_do("call",[nHandle,"defineElement",P1,P2,P3,P4,P5,P6,P7,P8]))
-
-	Func defineEntity_1 P1
-		return jFinish(java_do("call",[nHandle,"defineEntity",P1]))
 
 	Func defineEntity P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"defineEntity",P1,P2,P3]))
@@ -396,10 +377,6 @@ Class ParserDTD from Object
 
 	Func getName
 		return jFinish(java_do("call",[nHandle,"getName"]))
-
-	Func putDTDHash_1 P1
-		java_do("scall",["javax.swing.text.html.parser.DTD","putDTDHash",P1])
-		return 1
 
 	Func putDTDHash P1,P2
 		java_do("scall",["javax.swing.text.html.parser.DTD","putDTDHash",P1,P2])
@@ -912,14 +889,6 @@ Class DocumentParser from ParserParser
 
 	Func init P1
 		jvReplace(java_do("new",["javax.swing.text.html.parser.DocumentParser",P1])[2])
-		return self
-
-	Func parse_1 P1
-		java_do("call",[nHandle,"parse",P1])
-		return self
-
-	Func parse_3 P1,P2,P3
-		java_do("call",[nHandle,"parse",P1,P2,P3])
 		return self
 
 # javax.swing.text.html.parser.Element (class)

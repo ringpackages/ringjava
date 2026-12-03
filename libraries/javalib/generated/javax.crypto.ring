@@ -215,26 +215,8 @@ Class Cipher from Object
 	Func init
 		return self
 
-	Func doFinal
-		return jFinish(java_do("call",[nHandle,"doFinal"]))
-
-	Func doFinal_0
-		return jFinish(java_do("call",[nHandle,"doFinal"]))
-
-	Func doFinal_1 P1
-		return jFinish(java_do("call",[nHandle,"doFinal",P1]))
-
-	Func doFinal_2 P1,P2
-		return java_do("call",[nHandle,"doFinal",P1,P2])
-
-	Func doFinal_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"doFinal",P1,P2,P3]))
-
-	Func doFinal_4 P1,P2,P3,P4
-		return java_do("call",[nHandle,"doFinal",P1,P2,P3,P4])
-
-	Func doFinal_5 P1,P2,P3,P4,P5
-		return java_do("call",[nHandle,"doFinal",P1,P2,P3,P4,P5])
+	Func doFinal P1
+		return jFinish(java_do("callone",[nHandle,"doFinal",P1]))
 
 	Func getAlgorithm
 		return jFinish(java_do("call",[nHandle,"getAlgorithm"]))
@@ -246,13 +228,7 @@ Class Cipher from Object
 		return jFinish(java_do("call",[nHandle,"getExemptionMechanism"]))
 
 	Func getInstance P1
-		return jFinish(java_do("scall",["javax.crypto.Cipher","getInstance",P1]))
-
-	Func getInstance_1 P1
-		return jFinish(java_do("scall",["javax.crypto.Cipher","getInstance",P1]))
-
-	Func getInstance_2 P1,P2
-		return jFinish(java_do("scall",["javax.crypto.Cipher","getInstance",P1,P2]))
+		return jFinish(java_do("scallone",["javax.crypto.Cipher","getInstance",P1]))
 
 	Func getIV
 		return jFinish(java_do("call",[nHandle,"getIV"]))
@@ -272,60 +248,18 @@ Class Cipher from Object
 	Func getProvider
 		return jFinish(java_do("call",[nHandle,"getProvider"]))
 
-	Func @init_1 P1
-		java_do("call",[nHandle,"init",P1])
+	Func @init P1
+		java_do("callone",[nHandle,"init",P1])
 		return self
-
-	Func @init P1,P2
-		java_do("call",[nHandle,"init",P1,P2])
-		return self
-
-	Func @init_2 P1,P2
-		java_do("call",[nHandle,"init",P1,P2])
-		return self
-
-	Func @init_3 P1,P2,P3
-		java_do("call",[nHandle,"init",P1,P2,P3])
-		return self
-
-	Func @init_4 P1,P2,P3,P4
-		java_do("call",[nHandle,"init",P1,P2,P3,P4])
-		return self
-
-	Func unwrap_1 P1
-		return jFinish(java_do("call",[nHandle,"unwrap",P1]))
 
 	Func unwrap P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"unwrap",P1,P2,P3]))
 
 	Func update P1
-		return jFinish(java_do("call",[nHandle,"update",P1]))
-
-	Func update_1 P1
-		return jFinish(java_do("call",[nHandle,"update",P1]))
-
-	Func update_2 P1,P2
-		return java_do("call",[nHandle,"update",P1,P2])
-
-	Func update_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"update",P1,P2,P3]))
-
-	Func update_4 P1,P2,P3,P4
-		return java_do("call",[nHandle,"update",P1,P2,P3,P4])
-
-	Func update_5 P1,P2,P3,P4,P5
-		return java_do("call",[nHandle,"update",P1,P2,P3,P4,P5])
+		return jFinish(java_do("callone",[nHandle,"update",P1]))
 
 	Func updateAAD P1
-		java_do("call",[nHandle,"updateAAD",P1])
-		return self
-
-	Func updateAAD_1 P1
-		java_do("call",[nHandle,"updateAAD",P1])
-		return self
-
-	Func updateAAD_3 P1,P2,P3
-		java_do("call",[nHandle,"updateAAD",P1,P2,P3])
+		java_do("callone",[nHandle,"updateAAD",P1])
 		return self
 
 	Func wrap P1
@@ -461,20 +395,8 @@ Class EncryptedPrivateKeyInfo from Object
 		jvReplace(java_do("new",["javax.crypto.EncryptedPrivateKeyInfo",P1])[2])
 		return self
 
-	Func encryptKey_1 P1
-		return jFinish(java_do("scall",["javax.crypto.EncryptedPrivateKeyInfo","encryptKey",P1]))
-
-	Func encryptKey P1,P2
-		return jFinish(java_do("scall",["javax.crypto.EncryptedPrivateKeyInfo","encryptKey",P1,P2]))
-
-	Func encryptKey_2 P1,P2
-		return jFinish(java_do("scall",["javax.crypto.EncryptedPrivateKeyInfo","encryptKey",P1,P2]))
-
-	Func encryptKey_5 P1,P2,P3,P4,P5
-		return jFinish(java_do("scall",["javax.crypto.EncryptedPrivateKeyInfo","encryptKey",P1,P2,P3,P4,P5]))
-
-	Func encryptKey_6 P1,P2,P3,P4,P5,P6
-		return jFinish(java_do("scall",["javax.crypto.EncryptedPrivateKeyInfo","encryptKey",P1,P2,P3,P4,P5,P6]))
+	Func encryptKey P1
+		return jFinish(java_do("scallone",["javax.crypto.EncryptedPrivateKeyInfo","encryptKey",P1]))
 
 	Func getAlgName
 		return jFinish(java_do("call",[nHandle,"getAlgName"]))
@@ -489,22 +411,10 @@ Class EncryptedPrivateKeyInfo from Object
 		return jFinish(java_do("call",[nHandle,"getEncryptedData"]))
 
 	Func getKey P1
-		return jFinish(java_do("call",[nHandle,"getKey",P1]))
-
-	Func getKey_1 P1
-		return jFinish(java_do("call",[nHandle,"getKey",P1]))
-
-	Func getKey_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getKey",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"getKey",P1]))
 
 	Func getKeySpec P1
-		return jFinish(java_do("call",[nHandle,"getKeySpec",P1]))
-
-	Func getKeySpec_1 P1
-		return jFinish(java_do("call",[nHandle,"getKeySpec",P1]))
-
-	Func getKeySpec_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getKeySpec",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"getKeySpec",P1]))
 
 # javax.crypto.ExemptionMechanism (class)
 Class ExemptionMechanism from Object
@@ -527,26 +437,11 @@ Class ExemptionMechanism from Object
 	Func init
 		return self
 
-	Func genExemptionBlob
-		return jFinish(java_do("call",[nHandle,"genExemptionBlob"]))
-
-	Func genExemptionBlob_0
-		return jFinish(java_do("call",[nHandle,"genExemptionBlob"]))
-
-	Func genExemptionBlob_1 P1
-		return java_do("call",[nHandle,"genExemptionBlob",P1])
-
-	Func genExemptionBlob_2 P1,P2
-		return java_do("call",[nHandle,"genExemptionBlob",P1,P2])
+	Func genExemptionBlob P1
+		return jFinish(java_do("callone",[nHandle,"genExemptionBlob",P1]))
 
 	Func getInstance P1
-		return jFinish(java_do("scall",["javax.crypto.ExemptionMechanism","getInstance",P1]))
-
-	Func getInstance_1 P1
-		return jFinish(java_do("scall",["javax.crypto.ExemptionMechanism","getInstance",P1]))
-
-	Func getInstance_2 P1,P2
-		return jFinish(java_do("scall",["javax.crypto.ExemptionMechanism","getInstance",P1,P2]))
+		return jFinish(java_do("scallone",["javax.crypto.ExemptionMechanism","getInstance",P1]))
 
 	Func getName
 		return jFinish(java_do("call",[nHandle,"getName"]))
@@ -558,15 +453,7 @@ Class ExemptionMechanism from Object
 		return jFinish(java_do("call",[nHandle,"getProvider"]))
 
 	Func @init P1
-		java_do("call",[nHandle,"init",P1])
-		return self
-
-	Func @init_1 P1
-		java_do("call",[nHandle,"init",P1])
-		return self
-
-	Func @init_2 P1,P2
-		java_do("call",[nHandle,"init",P1,P2])
+		java_do("callone",[nHandle,"init",P1])
 		return self
 
 	Func isCryptoAllowed P1
@@ -661,9 +548,6 @@ Class KDF from Object
 	Func deriveData P1
 		return jFinish(java_do("call",[nHandle,"deriveData",P1]))
 
-	Func deriveKey_1 P1
-		return jFinish(java_do("call",[nHandle,"deriveKey",P1]))
-
 	Func deriveKey P1,P2
 		return jFinish(java_do("call",[nHandle,"deriveKey",P1,P2]))
 
@@ -671,16 +555,7 @@ Class KDF from Object
 		return jFinish(java_do("call",[nHandle,"getAlgorithm"]))
 
 	Func getInstance P1
-		return jFinish(java_do("scall",["javax.crypto.KDF","getInstance",P1]))
-
-	Func getInstance_1 P1
-		return jFinish(java_do("scall",["javax.crypto.KDF","getInstance",P1]))
-
-	Func getInstance_2 P1,P2
-		return jFinish(java_do("scall",["javax.crypto.KDF","getInstance",P1,P2]))
-
-	Func getInstance_3 P1,P2,P3
-		return jFinish(java_do("scall",["javax.crypto.KDF","getInstance",P1,P2,P3]))
+		return jFinish(java_do("scallone",["javax.crypto.KDF","getInstance",P1]))
 
 	Func getParameters
 		return jFinish(java_do("call",[nHandle,"getParameters"]))
@@ -755,34 +630,13 @@ Class KEM from Object
 		return jFinish(java_do("call",[nHandle,"getAlgorithm"]))
 
 	Func getInstance P1
-		return jFinish(java_do("scall",["javax.crypto.KEM","getInstance",P1]))
-
-	Func getInstance_1 P1
-		return jFinish(java_do("scall",["javax.crypto.KEM","getInstance",P1]))
-
-	Func getInstance_2 P1,P2
-		return jFinish(java_do("scall",["javax.crypto.KEM","getInstance",P1,P2]))
+		return jFinish(java_do("scallone",["javax.crypto.KEM","getInstance",P1]))
 
 	Func newDecapsulator P1
-		return jFinish(java_do("call",[nHandle,"newDecapsulator",P1]))
-
-	Func newDecapsulator_1 P1
-		return jFinish(java_do("call",[nHandle,"newDecapsulator",P1]))
-
-	Func newDecapsulator_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"newDecapsulator",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"newDecapsulator",P1]))
 
 	Func newEncapsulator P1
-		return jFinish(java_do("call",[nHandle,"newEncapsulator",P1]))
-
-	Func newEncapsulator_1 P1
-		return jFinish(java_do("call",[nHandle,"newEncapsulator",P1]))
-
-	Func newEncapsulator_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"newEncapsulator",P1,P2]))
-
-	Func newEncapsulator_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"newEncapsulator",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"newEncapsulator",P1]))
 
 # javax.crypto.KEM$Encapsulator (class)
 Class KEMEncapsulator from Object
@@ -805,17 +659,8 @@ Class KEMEncapsulator from Object
 	Func init
 		return self
 
-	Func encapsulate_1 P1
-		return jFinish(java_do("call",[nHandle,"encapsulate",P1]))
-
-	Func encapsulate
-		return jFinish(java_do("call",[nHandle,"encapsulate"]))
-
-	Func encapsulate_0
-		return jFinish(java_do("call",[nHandle,"encapsulate"]))
-
-	Func encapsulate_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"encapsulate",P1,P2,P3]))
+	Func encapsulate P1
+		return jFinish(java_do("callone",[nHandle,"encapsulate",P1]))
 
 	Func encapsulationSize
 		return java_do("call",[nHandle,"encapsulationSize"])
@@ -848,13 +693,7 @@ Class KEMDecapsulator from Object
 		return self
 
 	Func decapsulate P1
-		return jFinish(java_do("call",[nHandle,"decapsulate",P1]))
-
-	Func decapsulate_1 P1
-		return jFinish(java_do("call",[nHandle,"decapsulate",P1]))
-
-	Func decapsulate_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"decapsulate",P1,P2,P3,P4]))
+		return jFinish(java_do("callone",[nHandle,"decapsulate",P1]))
 
 	Func encapsulationSize
 		return java_do("call",[nHandle,"encapsulationSize"])
@@ -917,14 +756,8 @@ Class KEMSpi from JavaObject
 	Func init
 		return self
 
-	Func engineNewDecapsulator_1 P1
-		return jFinish(java_do("call",[nHandle,"engineNewDecapsulator",P1]))
-
 	Func engineNewDecapsulator P1,P2
 		return jFinish(java_do("call",[nHandle,"engineNewDecapsulator",P1,P2]))
-
-	Func engineNewEncapsulator_1 P1
-		return jFinish(java_do("call",[nHandle,"engineNewEncapsulator",P1]))
 
 	Func engineNewEncapsulator P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"engineNewEncapsulator",P1,P2,P3]))
@@ -949,9 +782,6 @@ Class KEMSpiDecapsulatorSpi from JavaObject
 
 	Func init
 		return self
-
-	Func engineDecapsulate_1 P1
-		return jFinish(java_do("call",[nHandle,"engineDecapsulate",P1]))
 
 	Func engineDecapsulate P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"engineDecapsulate",P1,P2,P3,P4]))
@@ -983,9 +813,6 @@ Class KEMSpiEncapsulatorSpi from JavaObject
 	Func init
 		return self
 
-	Func engineEncapsulate_1 P1
-		return jFinish(java_do("call",[nHandle,"engineEncapsulate",P1]))
-
 	Func engineEncapsulate P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"engineEncapsulate",P1,P2,P3]))
 
@@ -1016,53 +843,23 @@ Class KeyAgreement from Object
 	Func init
 		return self
 
-	Func doPhase_1 P1
-		return jFinish(java_do("call",[nHandle,"doPhase",P1]))
-
 	Func doPhase P1,P2
 		return jFinish(java_do("call",[nHandle,"doPhase",P1,P2]))
 
-	Func generateSecret
-		return jFinish(java_do("call",[nHandle,"generateSecret"]))
-
-	Func generateSecret_0
-		return jFinish(java_do("call",[nHandle,"generateSecret"]))
-
-	Func generateSecret_1 P1
-		return jFinish(java_do("call",[nHandle,"generateSecret",P1]))
-
-	Func generateSecret_2 P1,P2
-		return java_do("call",[nHandle,"generateSecret",P1,P2])
+	Func generateSecret P1
+		return jFinish(java_do("callone",[nHandle,"generateSecret",P1]))
 
 	Func getAlgorithm
 		return jFinish(java_do("call",[nHandle,"getAlgorithm"]))
 
 	Func getInstance P1
-		return jFinish(java_do("scall",["javax.crypto.KeyAgreement","getInstance",P1]))
-
-	Func getInstance_1 P1
-		return jFinish(java_do("scall",["javax.crypto.KeyAgreement","getInstance",P1]))
-
-	Func getInstance_2 P1,P2
-		return jFinish(java_do("scall",["javax.crypto.KeyAgreement","getInstance",P1,P2]))
+		return jFinish(java_do("scallone",["javax.crypto.KeyAgreement","getInstance",P1]))
 
 	Func getProvider
 		return jFinish(java_do("call",[nHandle,"getProvider"]))
 
 	Func @init P1
-		java_do("call",[nHandle,"init",P1])
-		return self
-
-	Func @init_1 P1
-		java_do("call",[nHandle,"init",P1])
-		return self
-
-	Func @init_2 P1,P2
-		java_do("call",[nHandle,"init",P1,P2])
-		return self
-
-	Func @init_3 P1,P2,P3
-		java_do("call",[nHandle,"init",P1,P2,P3])
+		java_do("callone",[nHandle,"init",P1])
 		return self
 
 # javax.crypto.KeyAgreementSpi (abstract)
@@ -1114,27 +911,13 @@ Class KeyGenerator from Object
 		return jFinish(java_do("call",[nHandle,"getAlgorithm"]))
 
 	Func getInstance P1
-		return jFinish(java_do("scall",["javax.crypto.KeyGenerator","getInstance",P1]))
-
-	Func getInstance_1 P1
-		return jFinish(java_do("scall",["javax.crypto.KeyGenerator","getInstance",P1]))
-
-	Func getInstance_2 P1,P2
-		return jFinish(java_do("scall",["javax.crypto.KeyGenerator","getInstance",P1,P2]))
+		return jFinish(java_do("scallone",["javax.crypto.KeyGenerator","getInstance",P1]))
 
 	Func getProvider
 		return jFinish(java_do("call",[nHandle,"getProvider"]))
 
 	Func @init P1
-		java_do("call",[nHandle,"init",P1])
-		return self
-
-	Func @init_1 P1
-		java_do("call",[nHandle,"init",P1])
-		return self
-
-	Func @init_2 P1,P2
-		java_do("call",[nHandle,"init",P1,P2])
+		java_do("callone",[nHandle,"init",P1])
 		return self
 
 # javax.crypto.KeyGeneratorSpi (abstract)
@@ -1182,30 +965,14 @@ Class Mac from Object
 	Func clone
 		return jFinish(java_do("call",[nHandle,"clone"]))
 
-	Func doFinal
-		return jFinish(java_do("call",[nHandle,"doFinal"]))
-
-	Func doFinal_0
-		return jFinish(java_do("call",[nHandle,"doFinal"]))
-
-	Func doFinal_1 P1
-		return jFinish(java_do("call",[nHandle,"doFinal",P1]))
-
-	Func doFinal_2 P1,P2
-		java_do("call",[nHandle,"doFinal",P1,P2])
-		return self
+	Func doFinal P1
+		return jFinish(java_do("callone",[nHandle,"doFinal",P1]))
 
 	Func getAlgorithm
 		return jFinish(java_do("call",[nHandle,"getAlgorithm"]))
 
 	Func getInstance P1
-		return jFinish(java_do("scall",["javax.crypto.Mac","getInstance",P1]))
-
-	Func getInstance_1 P1
-		return jFinish(java_do("scall",["javax.crypto.Mac","getInstance",P1]))
-
-	Func getInstance_2 P1,P2
-		return jFinish(java_do("scall",["javax.crypto.Mac","getInstance",P1,P2]))
+		return jFinish(java_do("scallone",["javax.crypto.Mac","getInstance",P1]))
 
 	Func getMacLength
 		return java_do("call",[nHandle,"getMacLength"])
@@ -1214,15 +981,7 @@ Class Mac from Object
 		return jFinish(java_do("call",[nHandle,"getProvider"]))
 
 	Func @init P1
-		java_do("call",[nHandle,"init",P1])
-		return self
-
-	Func @init_1 P1
-		java_do("call",[nHandle,"init",P1])
-		return self
-
-	Func @init_2 P1,P2
-		java_do("call",[nHandle,"init",P1,P2])
+		java_do("callone",[nHandle,"init",P1])
 		return self
 
 	Func reset
@@ -1230,15 +989,7 @@ Class Mac from Object
 		return self
 
 	Func update P1
-		java_do("call",[nHandle,"update",P1])
-		return self
-
-	Func update_1 P1
-		java_do("call",[nHandle,"update",P1])
-		return self
-
-	Func update_3 P1,P2,P3
-		java_do("call",[nHandle,"update",P1,P2,P3])
+		java_do("callone",[nHandle,"update",P1])
 		return self
 
 # javax.crypto.MacSpi (abstract)
@@ -1334,13 +1085,7 @@ Class SealedObject from Object
 		return jFinish(java_do("call",[nHandle,"getAlgorithm"]))
 
 	Func getObject P1
-		return jFinish(java_do("call",[nHandle,"getObject",P1]))
-
-	Func getObject_1 P1
-		return jFinish(java_do("call",[nHandle,"getObject",P1]))
-
-	Func getObject_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getObject",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"getObject",P1]))
 
 # javax.crypto.SecretKey (interface)
 Class SecretKey from JavaObject
@@ -1411,16 +1156,7 @@ Class SecretKeyFactory from Object
 		return jFinish(java_do("call",[nHandle,"getAlgorithm"]))
 
 	Func getInstance P1
-		return jFinish(java_do("scall",["javax.crypto.SecretKeyFactory","getInstance",P1]))
-
-	Func getInstance_1 P1
-		return jFinish(java_do("scall",["javax.crypto.SecretKeyFactory","getInstance",P1]))
-
-	Func getInstance_2 P1,P2
-		return jFinish(java_do("scall",["javax.crypto.SecretKeyFactory","getInstance",P1,P2]))
-
-	Func getKeySpec_1 P1
-		return jFinish(java_do("call",[nHandle,"getKeySpec",P1]))
+		return jFinish(java_do("scallone",["javax.crypto.SecretKeyFactory","getInstance",P1]))
 
 	Func getKeySpec P1,P2
 		return jFinish(java_do("call",[nHandle,"getKeySpec",P1,P2]))

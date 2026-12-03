@@ -113,26 +113,14 @@ Class Charset from Object
 	Func defaultCharset
 		return jFinish(java_do("scall",["java.nio.charset.Charset","defaultCharset"]))
 
-	Func displayName
-		return jFinish(java_do("call",[nHandle,"displayName"]))
-
-	Func displayName_0
-		return jFinish(java_do("call",[nHandle,"displayName"]))
-
-	Func displayName_1 P1
-		return jFinish(java_do("call",[nHandle,"displayName",P1]))
+	Func displayName P1
+		return jFinish(java_do("callone",[nHandle,"displayName",P1]))
 
 	Func encode P1
 		return jFinish(java_do("call",[nHandle,"encode",P1]))
 
 	Func forName P1
-		return jFinish(java_do("scall",["java.nio.charset.Charset","forName",P1]))
-
-	Func forName_1 P1
-		return jFinish(java_do("scall",["java.nio.charset.Charset","forName",P1]))
-
-	Func forName_2 P1,P2
-		return jFinish(java_do("scall",["java.nio.charset.Charset","forName",P1,P2]))
+		return jFinish(java_do("scallone",["java.nio.charset.Charset","forName",P1]))
 
 	Func isRegistered
 		return java_do("call",[nHandle,"isRegistered"])
@@ -177,13 +165,7 @@ Class CharsetDecoder from Object
 		return jFinish(java_do("call",[nHandle,"charset"]))
 
 	Func decode P1
-		return jFinish(java_do("call",[nHandle,"decode",P1]))
-
-	Func decode_1 P1
-		return jFinish(java_do("call",[nHandle,"decode",P1]))
-
-	Func decode_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"decode",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"decode",P1]))
 
 	Func detectedCharset
 		return jFinish(java_do("call",[nHandle,"detectedCharset"]))
@@ -252,13 +234,7 @@ Class CharsetEncoder from Object
 		return jFinish(java_do("call",[nHandle,"charset"]))
 
 	Func encode P1
-		return jFinish(java_do("call",[nHandle,"encode",P1]))
-
-	Func encode_1 P1
-		return jFinish(java_do("call",[nHandle,"encode",P1]))
-
-	Func encode_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"encode",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"encode",P1]))
 
 	Func flush P1
 		return jFinish(java_do("call",[nHandle,"flush",P1]))

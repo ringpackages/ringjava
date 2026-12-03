@@ -106,17 +106,8 @@ Class ImageInputStreamImpl from Object
 		java_do("call",[nHandle,"mark"])
 		return self
 
-	Func read
-		return java_do("call",[nHandle,"read"])
-
-	Func read_0
-		return java_do("call",[nHandle,"read"])
-
-	Func read_1 P1
-		return java_do("call",[nHandle,"read",P1])
-
-	Func read_3 P1,P2,P3
-		return java_do("call",[nHandle,"read",P1,P2,P3])
+	Func read P1
+		return java_do("callone",[nHandle,"read",P1])
 
 	Func readBit
 		return java_do("call",[nHandle,"readBit"])
@@ -129,10 +120,6 @@ Class ImageInputStreamImpl from Object
 
 	Func readByte
 		return java_do("call",[nHandle,"readByte"])
-
-	Func readBytes_1 P1
-		java_do("call",[nHandle,"readBytes",P1])
-		return self
 
 	Func readBytes P1,P2
 		java_do("call",[nHandle,"readBytes",P1,P2])
@@ -148,15 +135,7 @@ Class ImageInputStreamImpl from Object
 		return java_do("call",[nHandle,"readFloat"])
 
 	Func readFully P1
-		java_do("call",[nHandle,"readFully",P1])
-		return self
-
-	Func readFully_1 P1
-		java_do("call",[nHandle,"readFully",P1])
-		return self
-
-	Func readFully_3 P1,P2,P3
-		java_do("call",[nHandle,"readFully",P1,P2,P3])
+		java_do("callone",[nHandle,"readFully",P1])
 		return self
 
 	Func readInt
@@ -246,23 +225,11 @@ Class ImageOutputStreamImpl from ImageInputStreamImpl
 		return self
 
 	Func write P1
-		java_do("call",[nHandle,"write",P1])
-		return self
-
-	Func write_1 P1
-		java_do("call",[nHandle,"write",P1])
-		return self
-
-	Func write_3 P1,P2,P3
-		java_do("call",[nHandle,"write",P1,P2,P3])
+		java_do("callone",[nHandle,"write",P1])
 		return self
 
 	Func writeBit P1
 		java_do("call",[nHandle,"writeBit",P1])
-		return self
-
-	Func writeBits_1 P1
-		java_do("call",[nHandle,"writeBits",P1])
 		return self
 
 	Func writeBits P1,P2
@@ -286,23 +253,11 @@ Class ImageOutputStreamImpl from ImageInputStreamImpl
 		return self
 
 	Func writeChars P1
-		java_do("call",[nHandle,"writeChars",P1])
-		return self
-
-	Func writeChars_1 P1
-		java_do("call",[nHandle,"writeChars",P1])
-		return self
-
-	Func writeChars_3 P1,P2,P3
-		java_do("call",[nHandle,"writeChars",P1,P2,P3])
+		java_do("callone",[nHandle,"writeChars",P1])
 		return self
 
 	Func writeDouble P1
 		java_do("call",[nHandle,"writeDouble",P1])
-		return self
-
-	Func writeDoubles_1 P1
-		java_do("call",[nHandle,"writeDoubles",P1])
 		return self
 
 	Func writeDoubles P1,P2,P3
@@ -313,20 +268,12 @@ Class ImageOutputStreamImpl from ImageInputStreamImpl
 		java_do("call",[nHandle,"writeFloat",P1])
 		return self
 
-	Func writeFloats_1 P1
-		java_do("call",[nHandle,"writeFloats",P1])
-		return self
-
 	Func writeFloats P1,P2,P3
 		java_do("call",[nHandle,"writeFloats",P1,P2,P3])
 		return self
 
 	Func writeInt P1
 		java_do("call",[nHandle,"writeInt",P1])
-		return self
-
-	Func writeInts_1 P1
-		java_do("call",[nHandle,"writeInts",P1])
 		return self
 
 	Func writeInts P1,P2,P3
@@ -337,20 +284,12 @@ Class ImageOutputStreamImpl from ImageInputStreamImpl
 		java_do("call",[nHandle,"writeLong",P1])
 		return self
 
-	Func writeLongs_1 P1
-		java_do("call",[nHandle,"writeLongs",P1])
-		return self
-
 	Func writeLongs P1,P2,P3
 		java_do("call",[nHandle,"writeLongs",P1,P2,P3])
 		return self
 
 	Func writeShort P1
 		java_do("call",[nHandle,"writeShort",P1])
-		return self
-
-	Func writeShorts_1 P1
-		java_do("call",[nHandle,"writeShorts",P1])
 		return self
 
 	Func writeShorts P1,P2,P3
@@ -531,17 +470,8 @@ Class ImageInputStream from JavaObject
 		java_do("call",[nHandle,"mark"])
 		return self
 
-	Func read
-		return java_do("call",[nHandle,"read"])
-
-	Func read_0
-		return java_do("call",[nHandle,"read"])
-
-	Func read_1 P1
-		return java_do("call",[nHandle,"read",P1])
-
-	Func read_3 P1,P2,P3
-		return java_do("call",[nHandle,"read",P1,P2,P3])
+	Func read P1
+		return java_do("callone",[nHandle,"read",P1])
 
 	Func readBit
 		return java_do("call",[nHandle,"readBit"])
@@ -554,10 +484,6 @@ Class ImageInputStream from JavaObject
 
 	Func readByte
 		return java_do("call",[nHandle,"readByte"])
-
-	Func readBytes_1 P1
-		java_do("call",[nHandle,"readBytes",P1])
-		return self
 
 	Func readBytes P1,P2
 		java_do("call",[nHandle,"readBytes",P1,P2])
@@ -573,15 +499,7 @@ Class ImageInputStream from JavaObject
 		return java_do("call",[nHandle,"readFloat"])
 
 	Func readFully P1
-		java_do("call",[nHandle,"readFully",P1])
-		return self
-
-	Func readFully_1 P1
-		java_do("call",[nHandle,"readFully",P1])
-		return self
-
-	Func readFully_3 P1,P2,P3
-		java_do("call",[nHandle,"readFully",P1,P2,P3])
+		java_do("callone",[nHandle,"readFully",P1])
 		return self
 
 	Func readInt
@@ -688,17 +606,8 @@ Class ImageOutputStream from JavaObject
 		java_do("call",[nHandle,"mark"])
 		return self
 
-	Func read
-		return java_do("call",[nHandle,"read"])
-
-	Func read_0
-		return java_do("call",[nHandle,"read"])
-
-	Func read_1 P1
-		return java_do("call",[nHandle,"read",P1])
-
-	Func read_3 P1,P2,P3
-		return java_do("call",[nHandle,"read",P1,P2,P3])
+	Func read P1
+		return java_do("callone",[nHandle,"read",P1])
 
 	Func readBit
 		return java_do("call",[nHandle,"readBit"])
@@ -711,10 +620,6 @@ Class ImageOutputStream from JavaObject
 
 	Func readByte
 		return java_do("call",[nHandle,"readByte"])
-
-	Func readBytes_1 P1
-		java_do("call",[nHandle,"readBytes",P1])
-		return self
 
 	Func readBytes P1,P2
 		java_do("call",[nHandle,"readBytes",P1,P2])
@@ -730,15 +635,7 @@ Class ImageOutputStream from JavaObject
 		return java_do("call",[nHandle,"readFloat"])
 
 	Func readFully P1
-		java_do("call",[nHandle,"readFully",P1])
-		return self
-
-	Func readFully_1 P1
-		java_do("call",[nHandle,"readFully",P1])
-		return self
-
-	Func readFully_3 P1,P2,P3
-		java_do("call",[nHandle,"readFully",P1,P2,P3])
+		java_do("callone",[nHandle,"readFully",P1])
 		return self
 
 	Func readInt
@@ -785,23 +682,11 @@ Class ImageOutputStream from JavaObject
 		return java_do("call",[nHandle,"skipBytes",P1])
 
 	Func write P1
-		java_do("call",[nHandle,"write",P1])
-		return self
-
-	Func write_1 P1
-		java_do("call",[nHandle,"write",P1])
-		return self
-
-	Func write_3 P1,P2,P3
-		java_do("call",[nHandle,"write",P1,P2,P3])
+		java_do("callone",[nHandle,"write",P1])
 		return self
 
 	Func writeBit P1
 		java_do("call",[nHandle,"writeBit",P1])
-		return self
-
-	Func writeBits_1 P1
-		java_do("call",[nHandle,"writeBits",P1])
 		return self
 
 	Func writeBits P1,P2
@@ -825,23 +710,11 @@ Class ImageOutputStream from JavaObject
 		return self
 
 	Func writeChars P1
-		java_do("call",[nHandle,"writeChars",P1])
-		return self
-
-	Func writeChars_1 P1
-		java_do("call",[nHandle,"writeChars",P1])
-		return self
-
-	Func writeChars_3 P1,P2,P3
-		java_do("call",[nHandle,"writeChars",P1,P2,P3])
+		java_do("callone",[nHandle,"writeChars",P1])
 		return self
 
 	Func writeDouble P1
 		java_do("call",[nHandle,"writeDouble",P1])
-		return self
-
-	Func writeDoubles_1 P1
-		java_do("call",[nHandle,"writeDoubles",P1])
 		return self
 
 	Func writeDoubles P1,P2,P3
@@ -852,20 +725,12 @@ Class ImageOutputStream from JavaObject
 		java_do("call",[nHandle,"writeFloat",P1])
 		return self
 
-	Func writeFloats_1 P1
-		java_do("call",[nHandle,"writeFloats",P1])
-		return self
-
 	Func writeFloats P1,P2,P3
 		java_do("call",[nHandle,"writeFloats",P1,P2,P3])
 		return self
 
 	Func writeInt P1
 		java_do("call",[nHandle,"writeInt",P1])
-		return self
-
-	Func writeInts_1 P1
-		java_do("call",[nHandle,"writeInts",P1])
 		return self
 
 	Func writeInts P1,P2,P3
@@ -876,20 +741,12 @@ Class ImageOutputStream from JavaObject
 		java_do("call",[nHandle,"writeLong",P1])
 		return self
 
-	Func writeLongs_1 P1
-		java_do("call",[nHandle,"writeLongs",P1])
-		return self
-
 	Func writeLongs P1,P2,P3
 		java_do("call",[nHandle,"writeLongs",P1,P2,P3])
 		return self
 
 	Func writeShort P1
 		java_do("call",[nHandle,"writeShort",P1])
-		return self
-
-	Func writeShorts_1 P1
-		java_do("call",[nHandle,"writeShorts",P1])
 		return self
 
 	Func writeShorts P1,P2,P3

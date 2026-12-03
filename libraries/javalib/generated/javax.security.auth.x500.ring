@@ -37,17 +37,8 @@ Class X500Principal from Object
 	Func getEncoded
 		return jFinish(java_do("call",[nHandle,"getEncoded"]))
 
-	Func getName
-		return jFinish(java_do("call",[nHandle,"getName"]))
-
-	Func getName_0
-		return jFinish(java_do("call",[nHandle,"getName"]))
-
-	Func getName_1 P1
-		return jFinish(java_do("call",[nHandle,"getName",P1]))
-
-	Func getName_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"getName",P1,P2]))
+	Func getName P1
+		return jFinish(java_do("callone",[nHandle,"getName",P1]))
 
 	Func implies P1
 		return java_do("call",[nHandle,"implies",P1])

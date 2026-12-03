@@ -81,29 +81,11 @@ Class XPath from JavaObject
 	Func compile P1
 		return jFinish(java_do("call",[nHandle,"compile",P1]))
 
-	Func evaluate_1 P1
-		return jFinish(java_do("call",[nHandle,"evaluate",P1]))
+	Func evaluate P1
+		return jFinish(java_do("callone",[nHandle,"evaluate",P1]))
 
-	Func evaluate P1,P2
-		return jFinish(java_do("call",[nHandle,"evaluate",P1,P2]))
-
-	Func evaluate_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"evaluate",P1,P2]))
-
-	Func evaluate_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"evaluate",P1,P2,P3]))
-
-	Func evaluateExpression_1 P1
-		return jFinish(java_do("call",[nHandle,"evaluateExpression",P1]))
-
-	Func evaluateExpression P1,P2
-		return jFinish(java_do("call",[nHandle,"evaluateExpression",P1,P2]))
-
-	Func evaluateExpression_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"evaluateExpression",P1,P2]))
-
-	Func evaluateExpression_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"evaluateExpression",P1,P2,P3]))
+	Func evaluateExpression P1
+		return jFinish(java_do("callone",[nHandle,"evaluateExpression",P1]))
 
 	Func getNamespaceContext
 		return jFinish(java_do("call",[nHandle,"getNamespaceContext"]))
@@ -233,10 +215,7 @@ Class XPathEvaluationResultXPathResultType from Enum
 		return jFinish(java_do("scall",["javax.xml.xpath.XPathEvaluationResult$XPathResultType","getQNameType",P1]))
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["javax.xml.xpath.XPathEvaluationResult$XPathResultType","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["javax.xml.xpath.XPathEvaluationResult$XPathResultType","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["javax.xml.xpath.XPathEvaluationResult$XPathResultType","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["javax.xml.xpath.XPathEvaluationResult$XPathResultType","values"]))
@@ -303,22 +282,10 @@ Class XPathExpression from JavaObject
 		return self
 
 	Func evaluate P1
-		return jFinish(java_do("call",[nHandle,"evaluate",P1]))
-
-	Func evaluate_1 P1
-		return jFinish(java_do("call",[nHandle,"evaluate",P1]))
-
-	Func evaluate_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"evaluate",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"evaluate",P1]))
 
 	Func evaluateExpression P1
-		return jFinish(java_do("call",[nHandle,"evaluateExpression",P1]))
-
-	Func evaluateExpression_1 P1
-		return jFinish(java_do("call",[nHandle,"evaluateExpression",P1]))
-
-	Func evaluateExpression_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"evaluateExpression",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"evaluateExpression",P1]))
 
 # javax.xml.xpath.XPathExpressionException (class)
 Class XPathExpressionException from XPathException
@@ -377,31 +344,14 @@ Class XPathFactory from Object
 	Func newDefaultInstance
 		return jFinish(java_do("scall",["javax.xml.xpath.XPathFactory","newDefaultInstance"]))
 
-	Func newInstance
-		return jFinish(java_do("scall",["javax.xml.xpath.XPathFactory","newInstance"]))
-
-	Func newInstance_0
-		return jFinish(java_do("scall",["javax.xml.xpath.XPathFactory","newInstance"]))
-
-	Func newInstance_1 P1
-		return jFinish(java_do("scall",["javax.xml.xpath.XPathFactory","newInstance",P1]))
-
-	Func newInstance_3 P1,P2,P3
-		return jFinish(java_do("scall",["javax.xml.xpath.XPathFactory","newInstance",P1,P2,P3]))
+	Func newInstance P1
+		return jFinish(java_do("scallone",["javax.xml.xpath.XPathFactory","newInstance",P1]))
 
 	Func newXPath
 		return jFinish(java_do("call",[nHandle,"newXPath"]))
 
-	Func setFeature_1 P1
-		java_do("call",[nHandle,"setFeature",P1])
-		return self
-
 	Func setFeature P1,P2
 		java_do("call",[nHandle,"setFeature",P1,P2])
-		return self
-
-	Func setProperty_1 P1
-		java_do("call",[nHandle,"setProperty",P1])
 		return self
 
 	Func setProperty P1,P2
@@ -510,9 +460,6 @@ Class XPathFunctionResolver from JavaObject
 
 	Func init
 		return self
-
-	Func resolveFunction_1 P1
-		return jFinish(java_do("call",[nHandle,"resolveFunction",P1]))
 
 	Func resolveFunction P1,P2
 		return jFinish(java_do("call",[nHandle,"resolveFunction",P1,P2]))

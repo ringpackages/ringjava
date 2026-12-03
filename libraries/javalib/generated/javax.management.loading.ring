@@ -37,14 +37,8 @@ Class ClassLoaderRepository from JavaObject
 	Func loadClass P1
 		return jFinish(java_do("call",[nHandle,"loadClass",P1]))
 
-	Func loadClassBefore_1 P1
-		return jFinish(java_do("call",[nHandle,"loadClassBefore",P1]))
-
 	Func loadClassBefore P1,P2
 		return jFinish(java_do("call",[nHandle,"loadClassBefore",P1,P2]))
-
-	Func loadClassWithout_1 P1
-		return jFinish(java_do("call",[nHandle,"loadClassWithout",P1]))
 
 	Func loadClassWithout P1,P2
 		return jFinish(java_do("call",[nHandle,"loadClassWithout",P1,P2]))
@@ -72,9 +66,6 @@ Class LoadingDefaultLoaderRepository from Object
 
 	Func loadClass P1
 		return jFinish(java_do("scall",["javax.management.loading.DefaultLoaderRepository","loadClass",P1]))
-
-	Func loadClassWithout_1 P1
-		return jFinish(java_do("scall",["javax.management.loading.DefaultLoaderRepository","loadClassWithout",P1]))
 
 	Func loadClassWithout P1,P2
 		return jFinish(java_do("scall",["javax.management.loading.DefaultLoaderRepository","loadClassWithout",P1,P2]))

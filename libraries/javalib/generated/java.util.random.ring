@@ -50,23 +50,8 @@ Class RandomGenerator from JavaObject
 	Func init
 		return self
 
-	Func doubles
-		return jFinish(java_do("call",[nHandle,"doubles"]))
-
-	Func doubles_0
-		return jFinish(java_do("call",[nHandle,"doubles"]))
-
-	Func doubles_1 P1
-		return jFinish(java_do("call",[nHandle,"doubles",P1]))
-
-	Func doubles_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"doubles",P1,P2]))
-
-	Func doubles_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"doubles",P1,P2,P3]))
-
-	Func equiDoubles_1 P1
-		return jFinish(java_do("call",[nHandle,"equiDoubles",P1]))
+	Func doubles P1
+		return jFinish(java_do("callone",[nHandle,"doubles",P1]))
 
 	Func equiDoubles P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"equiDoubles",P1,P2,P3,P4]))
@@ -74,38 +59,14 @@ Class RandomGenerator from JavaObject
 	Func getDefault
 		return jFinish(java_do("scall",["java.util.random.RandomGenerator","getDefault"]))
 
-	Func ints
-		return jFinish(java_do("call",[nHandle,"ints"]))
-
-	Func ints_0
-		return jFinish(java_do("call",[nHandle,"ints"]))
-
-	Func ints_1 P1
-		return jFinish(java_do("call",[nHandle,"ints",P1]))
-
-	Func ints_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"ints",P1,P2]))
-
-	Func ints_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"ints",P1,P2,P3]))
+	Func ints P1
+		return jFinish(java_do("callone",[nHandle,"ints",P1]))
 
 	Func isDeprecated
 		return java_do("call",[nHandle,"isDeprecated"])
 
-	Func longs
-		return jFinish(java_do("call",[nHandle,"longs"]))
-
-	Func longs_0
-		return jFinish(java_do("call",[nHandle,"longs"]))
-
-	Func longs_1 P1
-		return jFinish(java_do("call",[nHandle,"longs",P1]))
-
-	Func longs_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"longs",P1,P2]))
-
-	Func longs_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"longs",P1,P2,P3]))
+	Func longs P1
+		return jFinish(java_do("callone",[nHandle,"longs",P1]))
 
 	Func nextBoolean
 		return java_do("call",[nHandle,"nextBoolean"])
@@ -114,68 +75,23 @@ Class RandomGenerator from JavaObject
 		java_do("call",[nHandle,"nextBytes",P1])
 		return self
 
-	Func nextDouble_0
-		return java_do("call",[nHandle,"nextDouble"])
-
 	Func nextDouble P1
-		return java_do("call",[nHandle,"nextDouble",P1])
-
-	Func nextDouble_1 P1
-		return java_do("call",[nHandle,"nextDouble",P1])
-
-	Func nextDouble_2 P1,P2
-		return java_do("call",[nHandle,"nextDouble",P1,P2])
+		return java_do("callone",[nHandle,"nextDouble",P1])
 
 	Func nextExponential
 		return java_do("call",[nHandle,"nextExponential"])
 
-	Func nextFloat_0
-		return java_do("call",[nHandle,"nextFloat"])
-
 	Func nextFloat P1
-		return java_do("call",[nHandle,"nextFloat",P1])
+		return java_do("callone",[nHandle,"nextFloat",P1])
 
-	Func nextFloat_1 P1
-		return java_do("call",[nHandle,"nextFloat",P1])
-
-	Func nextFloat_2 P1,P2
-		return java_do("call",[nHandle,"nextFloat",P1,P2])
-
-	Func nextGaussian_1 P1
-		return java_do("call",[nHandle,"nextGaussian",P1])
-
-	Func nextGaussian
-		return java_do("call",[nHandle,"nextGaussian"])
-
-	Func nextGaussian_0
-		return java_do("call",[nHandle,"nextGaussian"])
-
-	Func nextGaussian_2 P1,P2
-		return java_do("call",[nHandle,"nextGaussian",P1,P2])
-
-	Func nextInt_0
-		return java_do("call",[nHandle,"nextInt"])
+	Func nextGaussian P1
+		return java_do("callone",[nHandle,"nextGaussian",P1])
 
 	Func nextInt P1
-		return java_do("call",[nHandle,"nextInt",P1])
-
-	Func nextInt_1 P1
-		return java_do("call",[nHandle,"nextInt",P1])
-
-	Func nextInt_2 P1,P2
-		return java_do("call",[nHandle,"nextInt",P1,P2])
-
-	Func nextLong_0
-		return java_do("call",[nHandle,"nextLong"])
+		return java_do("callone",[nHandle,"nextInt",P1])
 
 	Func nextLong P1
-		return java_do("call",[nHandle,"nextLong",P1])
-
-	Func nextLong_1 P1
-		return java_do("call",[nHandle,"nextLong",P1])
-
-	Func nextLong_2 P1,P2
-		return java_do("call",[nHandle,"nextLong",P1,P2])
+		return java_do("callone",[nHandle,"nextLong",P1])
 
 	Func of P1
 		return jFinish(java_do("scall",["java.util.random.RandomGenerator","of",P1]))
@@ -204,67 +120,26 @@ Class RandomGeneratorArbitrarilyJumpableGenerator from JavaObject
 	Func copy
 		return jFinish(java_do("call",[nHandle,"copy"]))
 
-	Func copyAndJump
-		return jFinish(java_do("call",[nHandle,"copyAndJump"]))
-
-	Func copyAndJump_0
-		return jFinish(java_do("call",[nHandle,"copyAndJump"]))
-
-	Func copyAndJump_1 P1
-		return jFinish(java_do("call",[nHandle,"copyAndJump",P1]))
+	Func copyAndJump P1
+		return jFinish(java_do("callone",[nHandle,"copyAndJump",P1]))
 
 	Func copyAndLeap
 		return jFinish(java_do("call",[nHandle,"copyAndLeap"]))
 
-	Func doubles
-		return jFinish(java_do("call",[nHandle,"doubles"]))
-
-	Func doubles_0
-		return jFinish(java_do("call",[nHandle,"doubles"]))
-
-	Func doubles_1 P1
-		return jFinish(java_do("call",[nHandle,"doubles",P1]))
-
-	Func doubles_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"doubles",P1,P2]))
-
-	Func doubles_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"doubles",P1,P2,P3]))
-
-	Func equiDoubles_1 P1
-		return jFinish(java_do("call",[nHandle,"equiDoubles",P1]))
+	Func doubles P1
+		return jFinish(java_do("callone",[nHandle,"doubles",P1]))
 
 	Func equiDoubles P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"equiDoubles",P1,P2,P3,P4]))
 
-	Func ints
-		return jFinish(java_do("call",[nHandle,"ints"]))
-
-	Func ints_0
-		return jFinish(java_do("call",[nHandle,"ints"]))
-
-	Func ints_1 P1
-		return jFinish(java_do("call",[nHandle,"ints",P1]))
-
-	Func ints_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"ints",P1,P2]))
-
-	Func ints_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"ints",P1,P2,P3]))
+	Func ints P1
+		return jFinish(java_do("callone",[nHandle,"ints",P1]))
 
 	Func isDeprecated
 		return java_do("call",[nHandle,"isDeprecated"])
 
-	Func jump
-		java_do("call",[nHandle,"jump"])
-		return self
-
-	Func jump_0
-		java_do("call",[nHandle,"jump"])
-		return self
-
-	Func jump_1 P1
-		java_do("call",[nHandle,"jump",P1])
+	Func jump P1
+		java_do("callone",[nHandle,"jump",P1])
 		return self
 
 	Func jumpDistance
@@ -274,17 +149,8 @@ Class RandomGeneratorArbitrarilyJumpableGenerator from JavaObject
 		java_do("call",[nHandle,"jumpPowerOfTwo",P1])
 		return self
 
-	Func jumps
-		return jFinish(java_do("call",[nHandle,"jumps"]))
-
-	Func jumps_0
-		return jFinish(java_do("call",[nHandle,"jumps"]))
-
-	Func jumps_1 P1
-		return jFinish(java_do("call",[nHandle,"jumps",P1]))
-
-	Func jumps_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"jumps",P1,P2]))
+	Func jumps P1
+		return jFinish(java_do("callone",[nHandle,"jumps",P1]))
 
 	Func leap
 		java_do("call",[nHandle,"leap"])
@@ -293,29 +159,11 @@ Class RandomGeneratorArbitrarilyJumpableGenerator from JavaObject
 	Func leapDistance
 		return java_do("call",[nHandle,"leapDistance"])
 
-	Func leaps
-		return jFinish(java_do("call",[nHandle,"leaps"]))
+	Func leaps P1
+		return jFinish(java_do("callone",[nHandle,"leaps",P1]))
 
-	Func leaps_0
-		return jFinish(java_do("call",[nHandle,"leaps"]))
-
-	Func leaps_1 P1
-		return jFinish(java_do("call",[nHandle,"leaps",P1]))
-
-	Func longs
-		return jFinish(java_do("call",[nHandle,"longs"]))
-
-	Func longs_0
-		return jFinish(java_do("call",[nHandle,"longs"]))
-
-	Func longs_1 P1
-		return jFinish(java_do("call",[nHandle,"longs",P1]))
-
-	Func longs_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"longs",P1,P2]))
-
-	Func longs_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"longs",P1,P2,P3]))
+	Func longs P1
+		return jFinish(java_do("callone",[nHandle,"longs",P1]))
 
 	Func nextBoolean
 		return java_do("call",[nHandle,"nextBoolean"])
@@ -324,80 +172,29 @@ Class RandomGeneratorArbitrarilyJumpableGenerator from JavaObject
 		java_do("call",[nHandle,"nextBytes",P1])
 		return self
 
-	Func nextDouble_0
-		return java_do("call",[nHandle,"nextDouble"])
-
 	Func nextDouble P1
-		return java_do("call",[nHandle,"nextDouble",P1])
-
-	Func nextDouble_1 P1
-		return java_do("call",[nHandle,"nextDouble",P1])
-
-	Func nextDouble_2 P1,P2
-		return java_do("call",[nHandle,"nextDouble",P1,P2])
+		return java_do("callone",[nHandle,"nextDouble",P1])
 
 	Func nextExponential
 		return java_do("call",[nHandle,"nextExponential"])
 
-	Func nextFloat_0
-		return java_do("call",[nHandle,"nextFloat"])
-
 	Func nextFloat P1
-		return java_do("call",[nHandle,"nextFloat",P1])
+		return java_do("callone",[nHandle,"nextFloat",P1])
 
-	Func nextFloat_1 P1
-		return java_do("call",[nHandle,"nextFloat",P1])
-
-	Func nextFloat_2 P1,P2
-		return java_do("call",[nHandle,"nextFloat",P1,P2])
-
-	Func nextGaussian_1 P1
-		return java_do("call",[nHandle,"nextGaussian",P1])
-
-	Func nextGaussian
-		return java_do("call",[nHandle,"nextGaussian"])
-
-	Func nextGaussian_0
-		return java_do("call",[nHandle,"nextGaussian"])
-
-	Func nextGaussian_2 P1,P2
-		return java_do("call",[nHandle,"nextGaussian",P1,P2])
-
-	Func nextInt_0
-		return java_do("call",[nHandle,"nextInt"])
+	Func nextGaussian P1
+		return java_do("callone",[nHandle,"nextGaussian",P1])
 
 	Func nextInt P1
-		return java_do("call",[nHandle,"nextInt",P1])
-
-	Func nextInt_1 P1
-		return java_do("call",[nHandle,"nextInt",P1])
-
-	Func nextInt_2 P1,P2
-		return java_do("call",[nHandle,"nextInt",P1,P2])
-
-	Func nextLong_0
-		return java_do("call",[nHandle,"nextLong"])
+		return java_do("callone",[nHandle,"nextInt",P1])
 
 	Func nextLong P1
-		return java_do("call",[nHandle,"nextLong",P1])
-
-	Func nextLong_1 P1
-		return java_do("call",[nHandle,"nextLong",P1])
-
-	Func nextLong_2 P1,P2
-		return java_do("call",[nHandle,"nextLong",P1,P2])
+		return java_do("callone",[nHandle,"nextLong",P1])
 
 	Func of P1
 		return jFinish(java_do("scall",["java.util.random.RandomGenerator$ArbitrarilyJumpableGenerator","of",P1]))
 
-	Func rngs
-		return jFinish(java_do("call",[nHandle,"rngs"]))
-
-	Func rngs_0
-		return jFinish(java_do("call",[nHandle,"rngs"]))
-
-	Func rngs_1 P1
-		return jFinish(java_do("call",[nHandle,"rngs",P1]))
+	Func rngs P1
+		return jFinish(java_do("callone",[nHandle,"rngs",P1]))
 
 # java.util.random.RandomGenerator$LeapableGenerator (interface)
 Class RandomGeneratorLeapableGenerator from JavaObject
@@ -429,41 +226,14 @@ Class RandomGeneratorLeapableGenerator from JavaObject
 	Func copyAndLeap
 		return jFinish(java_do("call",[nHandle,"copyAndLeap"]))
 
-	Func doubles
-		return jFinish(java_do("call",[nHandle,"doubles"]))
-
-	Func doubles_0
-		return jFinish(java_do("call",[nHandle,"doubles"]))
-
-	Func doubles_1 P1
-		return jFinish(java_do("call",[nHandle,"doubles",P1]))
-
-	Func doubles_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"doubles",P1,P2]))
-
-	Func doubles_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"doubles",P1,P2,P3]))
-
-	Func equiDoubles_1 P1
-		return jFinish(java_do("call",[nHandle,"equiDoubles",P1]))
+	Func doubles P1
+		return jFinish(java_do("callone",[nHandle,"doubles",P1]))
 
 	Func equiDoubles P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"equiDoubles",P1,P2,P3,P4]))
 
-	Func ints
-		return jFinish(java_do("call",[nHandle,"ints"]))
-
-	Func ints_0
-		return jFinish(java_do("call",[nHandle,"ints"]))
-
-	Func ints_1 P1
-		return jFinish(java_do("call",[nHandle,"ints",P1]))
-
-	Func ints_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"ints",P1,P2]))
-
-	Func ints_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"ints",P1,P2,P3]))
+	Func ints P1
+		return jFinish(java_do("callone",[nHandle,"ints",P1]))
 
 	Func isDeprecated
 		return java_do("call",[nHandle,"isDeprecated"])
@@ -475,14 +245,8 @@ Class RandomGeneratorLeapableGenerator from JavaObject
 	Func jumpDistance
 		return java_do("call",[nHandle,"jumpDistance"])
 
-	Func jumps
-		return jFinish(java_do("call",[nHandle,"jumps"]))
-
-	Func jumps_0
-		return jFinish(java_do("call",[nHandle,"jumps"]))
-
-	Func jumps_1 P1
-		return jFinish(java_do("call",[nHandle,"jumps",P1]))
+	Func jumps P1
+		return jFinish(java_do("callone",[nHandle,"jumps",P1]))
 
 	Func leap
 		java_do("call",[nHandle,"leap"])
@@ -491,29 +255,11 @@ Class RandomGeneratorLeapableGenerator from JavaObject
 	Func leapDistance
 		return java_do("call",[nHandle,"leapDistance"])
 
-	Func leaps
-		return jFinish(java_do("call",[nHandle,"leaps"]))
+	Func leaps P1
+		return jFinish(java_do("callone",[nHandle,"leaps",P1]))
 
-	Func leaps_0
-		return jFinish(java_do("call",[nHandle,"leaps"]))
-
-	Func leaps_1 P1
-		return jFinish(java_do("call",[nHandle,"leaps",P1]))
-
-	Func longs
-		return jFinish(java_do("call",[nHandle,"longs"]))
-
-	Func longs_0
-		return jFinish(java_do("call",[nHandle,"longs"]))
-
-	Func longs_1 P1
-		return jFinish(java_do("call",[nHandle,"longs",P1]))
-
-	Func longs_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"longs",P1,P2]))
-
-	Func longs_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"longs",P1,P2,P3]))
+	Func longs P1
+		return jFinish(java_do("callone",[nHandle,"longs",P1]))
 
 	Func nextBoolean
 		return java_do("call",[nHandle,"nextBoolean"])
@@ -522,80 +268,29 @@ Class RandomGeneratorLeapableGenerator from JavaObject
 		java_do("call",[nHandle,"nextBytes",P1])
 		return self
 
-	Func nextDouble_0
-		return java_do("call",[nHandle,"nextDouble"])
-
 	Func nextDouble P1
-		return java_do("call",[nHandle,"nextDouble",P1])
-
-	Func nextDouble_1 P1
-		return java_do("call",[nHandle,"nextDouble",P1])
-
-	Func nextDouble_2 P1,P2
-		return java_do("call",[nHandle,"nextDouble",P1,P2])
+		return java_do("callone",[nHandle,"nextDouble",P1])
 
 	Func nextExponential
 		return java_do("call",[nHandle,"nextExponential"])
 
-	Func nextFloat_0
-		return java_do("call",[nHandle,"nextFloat"])
-
 	Func nextFloat P1
-		return java_do("call",[nHandle,"nextFloat",P1])
+		return java_do("callone",[nHandle,"nextFloat",P1])
 
-	Func nextFloat_1 P1
-		return java_do("call",[nHandle,"nextFloat",P1])
-
-	Func nextFloat_2 P1,P2
-		return java_do("call",[nHandle,"nextFloat",P1,P2])
-
-	Func nextGaussian_1 P1
-		return java_do("call",[nHandle,"nextGaussian",P1])
-
-	Func nextGaussian
-		return java_do("call",[nHandle,"nextGaussian"])
-
-	Func nextGaussian_0
-		return java_do("call",[nHandle,"nextGaussian"])
-
-	Func nextGaussian_2 P1,P2
-		return java_do("call",[nHandle,"nextGaussian",P1,P2])
-
-	Func nextInt_0
-		return java_do("call",[nHandle,"nextInt"])
+	Func nextGaussian P1
+		return java_do("callone",[nHandle,"nextGaussian",P1])
 
 	Func nextInt P1
-		return java_do("call",[nHandle,"nextInt",P1])
-
-	Func nextInt_1 P1
-		return java_do("call",[nHandle,"nextInt",P1])
-
-	Func nextInt_2 P1,P2
-		return java_do("call",[nHandle,"nextInt",P1,P2])
-
-	Func nextLong_0
-		return java_do("call",[nHandle,"nextLong"])
+		return java_do("callone",[nHandle,"nextInt",P1])
 
 	Func nextLong P1
-		return java_do("call",[nHandle,"nextLong",P1])
-
-	Func nextLong_1 P1
-		return java_do("call",[nHandle,"nextLong",P1])
-
-	Func nextLong_2 P1,P2
-		return java_do("call",[nHandle,"nextLong",P1,P2])
+		return java_do("callone",[nHandle,"nextLong",P1])
 
 	Func of P1
 		return jFinish(java_do("scall",["java.util.random.RandomGenerator$LeapableGenerator","of",P1]))
 
-	Func rngs
-		return jFinish(java_do("call",[nHandle,"rngs"]))
-
-	Func rngs_0
-		return jFinish(java_do("call",[nHandle,"rngs"]))
-
-	Func rngs_1 P1
-		return jFinish(java_do("call",[nHandle,"rngs",P1]))
+	Func rngs P1
+		return jFinish(java_do("callone",[nHandle,"rngs",P1]))
 
 # java.util.random.RandomGenerator$JumpableGenerator (interface)
 Class RandomGeneratorJumpableGenerator from JavaObject
@@ -624,41 +319,14 @@ Class RandomGeneratorJumpableGenerator from JavaObject
 	Func copyAndJump
 		return jFinish(java_do("call",[nHandle,"copyAndJump"]))
 
-	Func doubles
-		return jFinish(java_do("call",[nHandle,"doubles"]))
-
-	Func doubles_0
-		return jFinish(java_do("call",[nHandle,"doubles"]))
-
-	Func doubles_1 P1
-		return jFinish(java_do("call",[nHandle,"doubles",P1]))
-
-	Func doubles_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"doubles",P1,P2]))
-
-	Func doubles_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"doubles",P1,P2,P3]))
-
-	Func equiDoubles_1 P1
-		return jFinish(java_do("call",[nHandle,"equiDoubles",P1]))
+	Func doubles P1
+		return jFinish(java_do("callone",[nHandle,"doubles",P1]))
 
 	Func equiDoubles P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"equiDoubles",P1,P2,P3,P4]))
 
-	Func ints
-		return jFinish(java_do("call",[nHandle,"ints"]))
-
-	Func ints_0
-		return jFinish(java_do("call",[nHandle,"ints"]))
-
-	Func ints_1 P1
-		return jFinish(java_do("call",[nHandle,"ints",P1]))
-
-	Func ints_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"ints",P1,P2]))
-
-	Func ints_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"ints",P1,P2,P3]))
+	Func ints P1
+		return jFinish(java_do("callone",[nHandle,"ints",P1]))
 
 	Func isDeprecated
 		return java_do("call",[nHandle,"isDeprecated"])
@@ -670,29 +338,11 @@ Class RandomGeneratorJumpableGenerator from JavaObject
 	Func jumpDistance
 		return java_do("call",[nHandle,"jumpDistance"])
 
-	Func jumps
-		return jFinish(java_do("call",[nHandle,"jumps"]))
+	Func jumps P1
+		return jFinish(java_do("callone",[nHandle,"jumps",P1]))
 
-	Func jumps_0
-		return jFinish(java_do("call",[nHandle,"jumps"]))
-
-	Func jumps_1 P1
-		return jFinish(java_do("call",[nHandle,"jumps",P1]))
-
-	Func longs
-		return jFinish(java_do("call",[nHandle,"longs"]))
-
-	Func longs_0
-		return jFinish(java_do("call",[nHandle,"longs"]))
-
-	Func longs_1 P1
-		return jFinish(java_do("call",[nHandle,"longs",P1]))
-
-	Func longs_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"longs",P1,P2]))
-
-	Func longs_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"longs",P1,P2,P3]))
+	Func longs P1
+		return jFinish(java_do("callone",[nHandle,"longs",P1]))
 
 	Func nextBoolean
 		return java_do("call",[nHandle,"nextBoolean"])
@@ -701,80 +351,29 @@ Class RandomGeneratorJumpableGenerator from JavaObject
 		java_do("call",[nHandle,"nextBytes",P1])
 		return self
 
-	Func nextDouble_0
-		return java_do("call",[nHandle,"nextDouble"])
-
 	Func nextDouble P1
-		return java_do("call",[nHandle,"nextDouble",P1])
-
-	Func nextDouble_1 P1
-		return java_do("call",[nHandle,"nextDouble",P1])
-
-	Func nextDouble_2 P1,P2
-		return java_do("call",[nHandle,"nextDouble",P1,P2])
+		return java_do("callone",[nHandle,"nextDouble",P1])
 
 	Func nextExponential
 		return java_do("call",[nHandle,"nextExponential"])
 
-	Func nextFloat_0
-		return java_do("call",[nHandle,"nextFloat"])
-
 	Func nextFloat P1
-		return java_do("call",[nHandle,"nextFloat",P1])
+		return java_do("callone",[nHandle,"nextFloat",P1])
 
-	Func nextFloat_1 P1
-		return java_do("call",[nHandle,"nextFloat",P1])
-
-	Func nextFloat_2 P1,P2
-		return java_do("call",[nHandle,"nextFloat",P1,P2])
-
-	Func nextGaussian_1 P1
-		return java_do("call",[nHandle,"nextGaussian",P1])
-
-	Func nextGaussian
-		return java_do("call",[nHandle,"nextGaussian"])
-
-	Func nextGaussian_0
-		return java_do("call",[nHandle,"nextGaussian"])
-
-	Func nextGaussian_2 P1,P2
-		return java_do("call",[nHandle,"nextGaussian",P1,P2])
-
-	Func nextInt_0
-		return java_do("call",[nHandle,"nextInt"])
+	Func nextGaussian P1
+		return java_do("callone",[nHandle,"nextGaussian",P1])
 
 	Func nextInt P1
-		return java_do("call",[nHandle,"nextInt",P1])
-
-	Func nextInt_1 P1
-		return java_do("call",[nHandle,"nextInt",P1])
-
-	Func nextInt_2 P1,P2
-		return java_do("call",[nHandle,"nextInt",P1,P2])
-
-	Func nextLong_0
-		return java_do("call",[nHandle,"nextLong"])
+		return java_do("callone",[nHandle,"nextInt",P1])
 
 	Func nextLong P1
-		return java_do("call",[nHandle,"nextLong",P1])
-
-	Func nextLong_1 P1
-		return java_do("call",[nHandle,"nextLong",P1])
-
-	Func nextLong_2 P1,P2
-		return java_do("call",[nHandle,"nextLong",P1,P2])
+		return java_do("callone",[nHandle,"nextLong",P1])
 
 	Func of P1
 		return jFinish(java_do("scall",["java.util.random.RandomGenerator$JumpableGenerator","of",P1]))
 
-	Func rngs
-		return jFinish(java_do("call",[nHandle,"rngs"]))
-
-	Func rngs_0
-		return jFinish(java_do("call",[nHandle,"rngs"]))
-
-	Func rngs_1 P1
-		return jFinish(java_do("call",[nHandle,"rngs",P1]))
+	Func rngs P1
+		return jFinish(java_do("callone",[nHandle,"rngs",P1]))
 
 # java.util.random.RandomGenerator$SplittableGenerator (interface)
 Class RandomGeneratorSplittableGenerator from JavaObject
@@ -797,59 +396,20 @@ Class RandomGeneratorSplittableGenerator from JavaObject
 	Func init
 		return self
 
-	Func doubles
-		return jFinish(java_do("call",[nHandle,"doubles"]))
-
-	Func doubles_0
-		return jFinish(java_do("call",[nHandle,"doubles"]))
-
-	Func doubles_1 P1
-		return jFinish(java_do("call",[nHandle,"doubles",P1]))
-
-	Func doubles_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"doubles",P1,P2]))
-
-	Func doubles_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"doubles",P1,P2,P3]))
-
-	Func equiDoubles_1 P1
-		return jFinish(java_do("call",[nHandle,"equiDoubles",P1]))
+	Func doubles P1
+		return jFinish(java_do("callone",[nHandle,"doubles",P1]))
 
 	Func equiDoubles P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"equiDoubles",P1,P2,P3,P4]))
 
-	Func ints
-		return jFinish(java_do("call",[nHandle,"ints"]))
-
-	Func ints_0
-		return jFinish(java_do("call",[nHandle,"ints"]))
-
-	Func ints_1 P1
-		return jFinish(java_do("call",[nHandle,"ints",P1]))
-
-	Func ints_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"ints",P1,P2]))
-
-	Func ints_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"ints",P1,P2,P3]))
+	Func ints P1
+		return jFinish(java_do("callone",[nHandle,"ints",P1]))
 
 	Func isDeprecated
 		return java_do("call",[nHandle,"isDeprecated"])
 
-	Func longs
-		return jFinish(java_do("call",[nHandle,"longs"]))
-
-	Func longs_0
-		return jFinish(java_do("call",[nHandle,"longs"]))
-
-	Func longs_1 P1
-		return jFinish(java_do("call",[nHandle,"longs",P1]))
-
-	Func longs_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"longs",P1,P2]))
-
-	Func longs_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"longs",P1,P2,P3]))
+	Func longs P1
+		return jFinish(java_do("callone",[nHandle,"longs",P1]))
 
 	Func nextBoolean
 		return java_do("call",[nHandle,"nextBoolean"])
@@ -858,101 +418,35 @@ Class RandomGeneratorSplittableGenerator from JavaObject
 		java_do("call",[nHandle,"nextBytes",P1])
 		return self
 
-	Func nextDouble_0
-		return java_do("call",[nHandle,"nextDouble"])
-
 	Func nextDouble P1
-		return java_do("call",[nHandle,"nextDouble",P1])
-
-	Func nextDouble_1 P1
-		return java_do("call",[nHandle,"nextDouble",P1])
-
-	Func nextDouble_2 P1,P2
-		return java_do("call",[nHandle,"nextDouble",P1,P2])
+		return java_do("callone",[nHandle,"nextDouble",P1])
 
 	Func nextExponential
 		return java_do("call",[nHandle,"nextExponential"])
 
-	Func nextFloat_0
-		return java_do("call",[nHandle,"nextFloat"])
-
 	Func nextFloat P1
-		return java_do("call",[nHandle,"nextFloat",P1])
+		return java_do("callone",[nHandle,"nextFloat",P1])
 
-	Func nextFloat_1 P1
-		return java_do("call",[nHandle,"nextFloat",P1])
-
-	Func nextFloat_2 P1,P2
-		return java_do("call",[nHandle,"nextFloat",P1,P2])
-
-	Func nextGaussian_1 P1
-		return java_do("call",[nHandle,"nextGaussian",P1])
-
-	Func nextGaussian
-		return java_do("call",[nHandle,"nextGaussian"])
-
-	Func nextGaussian_0
-		return java_do("call",[nHandle,"nextGaussian"])
-
-	Func nextGaussian_2 P1,P2
-		return java_do("call",[nHandle,"nextGaussian",P1,P2])
-
-	Func nextInt_0
-		return java_do("call",[nHandle,"nextInt"])
+	Func nextGaussian P1
+		return java_do("callone",[nHandle,"nextGaussian",P1])
 
 	Func nextInt P1
-		return java_do("call",[nHandle,"nextInt",P1])
-
-	Func nextInt_1 P1
-		return java_do("call",[nHandle,"nextInt",P1])
-
-	Func nextInt_2 P1,P2
-		return java_do("call",[nHandle,"nextInt",P1,P2])
-
-	Func nextLong_0
-		return java_do("call",[nHandle,"nextLong"])
+		return java_do("callone",[nHandle,"nextInt",P1])
 
 	Func nextLong P1
-		return java_do("call",[nHandle,"nextLong",P1])
-
-	Func nextLong_1 P1
-		return java_do("call",[nHandle,"nextLong",P1])
-
-	Func nextLong_2 P1,P2
-		return java_do("call",[nHandle,"nextLong",P1,P2])
+		return java_do("callone",[nHandle,"nextLong",P1])
 
 	Func of P1
 		return jFinish(java_do("scall",["java.util.random.RandomGenerator$SplittableGenerator","of",P1]))
 
-	Func rngs
-		return jFinish(java_do("call",[nHandle,"rngs"]))
+	Func rngs P1
+		return jFinish(java_do("callone",[nHandle,"rngs",P1]))
 
-	Func rngs_0
-		return jFinish(java_do("call",[nHandle,"rngs"]))
+	Func split P1
+		return jFinish(java_do("callone",[nHandle,"split",P1]))
 
-	Func rngs_1 P1
-		return jFinish(java_do("call",[nHandle,"rngs",P1]))
-
-	Func split
-		return jFinish(java_do("call",[nHandle,"split"]))
-
-	Func split_0
-		return jFinish(java_do("call",[nHandle,"split"]))
-
-	Func split_1 P1
-		return jFinish(java_do("call",[nHandle,"split",P1]))
-
-	Func splits
-		return jFinish(java_do("call",[nHandle,"splits"]))
-
-	Func splits_0
-		return jFinish(java_do("call",[nHandle,"splits"]))
-
-	Func splits_1 P1
-		return jFinish(java_do("call",[nHandle,"splits",P1]))
-
-	Func splits_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"splits",P1,P2]))
+	Func splits P1
+		return jFinish(java_do("callone",[nHandle,"splits",P1]))
 
 # java.util.random.RandomGenerator$StreamableGenerator (interface)
 Class RandomGeneratorStreamableGenerator from JavaObject
@@ -975,59 +469,20 @@ Class RandomGeneratorStreamableGenerator from JavaObject
 	Func init
 		return self
 
-	Func doubles
-		return jFinish(java_do("call",[nHandle,"doubles"]))
-
-	Func doubles_0
-		return jFinish(java_do("call",[nHandle,"doubles"]))
-
-	Func doubles_1 P1
-		return jFinish(java_do("call",[nHandle,"doubles",P1]))
-
-	Func doubles_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"doubles",P1,P2]))
-
-	Func doubles_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"doubles",P1,P2,P3]))
-
-	Func equiDoubles_1 P1
-		return jFinish(java_do("call",[nHandle,"equiDoubles",P1]))
+	Func doubles P1
+		return jFinish(java_do("callone",[nHandle,"doubles",P1]))
 
 	Func equiDoubles P1,P2,P3,P4
 		return jFinish(java_do("call",[nHandle,"equiDoubles",P1,P2,P3,P4]))
 
-	Func ints
-		return jFinish(java_do("call",[nHandle,"ints"]))
-
-	Func ints_0
-		return jFinish(java_do("call",[nHandle,"ints"]))
-
-	Func ints_1 P1
-		return jFinish(java_do("call",[nHandle,"ints",P1]))
-
-	Func ints_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"ints",P1,P2]))
-
-	Func ints_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"ints",P1,P2,P3]))
+	Func ints P1
+		return jFinish(java_do("callone",[nHandle,"ints",P1]))
 
 	Func isDeprecated
 		return java_do("call",[nHandle,"isDeprecated"])
 
-	Func longs
-		return jFinish(java_do("call",[nHandle,"longs"]))
-
-	Func longs_0
-		return jFinish(java_do("call",[nHandle,"longs"]))
-
-	Func longs_1 P1
-		return jFinish(java_do("call",[nHandle,"longs",P1]))
-
-	Func longs_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"longs",P1,P2]))
-
-	Func longs_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"longs",P1,P2,P3]))
+	Func longs P1
+		return jFinish(java_do("callone",[nHandle,"longs",P1]))
 
 	Func nextBoolean
 		return java_do("call",[nHandle,"nextBoolean"])
@@ -1036,80 +491,29 @@ Class RandomGeneratorStreamableGenerator from JavaObject
 		java_do("call",[nHandle,"nextBytes",P1])
 		return self
 
-	Func nextDouble_0
-		return java_do("call",[nHandle,"nextDouble"])
-
 	Func nextDouble P1
-		return java_do("call",[nHandle,"nextDouble",P1])
-
-	Func nextDouble_1 P1
-		return java_do("call",[nHandle,"nextDouble",P1])
-
-	Func nextDouble_2 P1,P2
-		return java_do("call",[nHandle,"nextDouble",P1,P2])
+		return java_do("callone",[nHandle,"nextDouble",P1])
 
 	Func nextExponential
 		return java_do("call",[nHandle,"nextExponential"])
 
-	Func nextFloat_0
-		return java_do("call",[nHandle,"nextFloat"])
-
 	Func nextFloat P1
-		return java_do("call",[nHandle,"nextFloat",P1])
+		return java_do("callone",[nHandle,"nextFloat",P1])
 
-	Func nextFloat_1 P1
-		return java_do("call",[nHandle,"nextFloat",P1])
-
-	Func nextFloat_2 P1,P2
-		return java_do("call",[nHandle,"nextFloat",P1,P2])
-
-	Func nextGaussian_1 P1
-		return java_do("call",[nHandle,"nextGaussian",P1])
-
-	Func nextGaussian
-		return java_do("call",[nHandle,"nextGaussian"])
-
-	Func nextGaussian_0
-		return java_do("call",[nHandle,"nextGaussian"])
-
-	Func nextGaussian_2 P1,P2
-		return java_do("call",[nHandle,"nextGaussian",P1,P2])
-
-	Func nextInt_0
-		return java_do("call",[nHandle,"nextInt"])
+	Func nextGaussian P1
+		return java_do("callone",[nHandle,"nextGaussian",P1])
 
 	Func nextInt P1
-		return java_do("call",[nHandle,"nextInt",P1])
-
-	Func nextInt_1 P1
-		return java_do("call",[nHandle,"nextInt",P1])
-
-	Func nextInt_2 P1,P2
-		return java_do("call",[nHandle,"nextInt",P1,P2])
-
-	Func nextLong_0
-		return java_do("call",[nHandle,"nextLong"])
+		return java_do("callone",[nHandle,"nextInt",P1])
 
 	Func nextLong P1
-		return java_do("call",[nHandle,"nextLong",P1])
-
-	Func nextLong_1 P1
-		return java_do("call",[nHandle,"nextLong",P1])
-
-	Func nextLong_2 P1,P2
-		return java_do("call",[nHandle,"nextLong",P1,P2])
+		return java_do("callone",[nHandle,"nextLong",P1])
 
 	Func of P1
 		return jFinish(java_do("scall",["java.util.random.RandomGenerator$StreamableGenerator","of",P1]))
 
-	Func rngs
-		return jFinish(java_do("call",[nHandle,"rngs"]))
-
-	Func rngs_0
-		return jFinish(java_do("call",[nHandle,"rngs"]))
-
-	Func rngs_1 P1
-		return jFinish(java_do("call",[nHandle,"rngs",P1]))
+	Func rngs P1
+		return jFinish(java_do("callone",[nHandle,"rngs",P1]))
 
 # java.util.random.RandomGeneratorFactory (class)
 Class RandomGeneratorFactory from Object
@@ -1135,14 +539,8 @@ Class RandomGeneratorFactory from Object
 	Func all
 		return jFinish(java_do("scall",["java.util.random.RandomGeneratorFactory","all"]))
 
-	Func create
-		return jFinish(java_do("call",[nHandle,"create"]))
-
-	Func create_0
-		return jFinish(java_do("call",[nHandle,"create"]))
-
-	Func create_1 P1
-		return jFinish(java_do("call",[nHandle,"create",P1]))
+	Func create P1
+		return jFinish(java_do("callone",[nHandle,"create",P1]))
 
 	Func equidistribution
 		return java_do("call",[nHandle,"equidistribution"])

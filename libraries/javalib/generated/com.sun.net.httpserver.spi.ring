@@ -26,14 +26,8 @@ Class HttpServerProvider from Object
 	Func init
 		return self
 
-	Func createHttpServer_1 P1
-		return jFinish(java_do("call",[nHandle,"createHttpServer",P1]))
-
 	Func createHttpServer P1,P2
 		return jFinish(java_do("call",[nHandle,"createHttpServer",P1,P2]))
-
-	Func createHttpsServer_1 P1
-		return jFinish(java_do("call",[nHandle,"createHttpsServer",P1]))
 
 	Func createHttpsServer P1,P2
 		return jFinish(java_do("call",[nHandle,"createHttpsServer",P1,P2]))

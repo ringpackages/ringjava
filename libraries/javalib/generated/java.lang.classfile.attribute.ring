@@ -320,9 +320,6 @@ Class CharacterRangeInfo from JavaObject
 	Func flags
 		return java_do("call",[nHandle,"flags"])
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.attribute.CharacterRangeInfo","of",P1]))
-
 	Func of P1,P2,P3,P4,P5
 		return jFinish(java_do("scall",["java.lang.classfile.attribute.CharacterRangeInfo","of",P1,P2,P3,P4,P5]))
 
@@ -576,17 +573,8 @@ Class EnclosingMethodAttribute from JavaObject
 	Func enclosingMethodTypeSymbol
 		return jFinish(java_do("call",[nHandle,"enclosingMethodTypeSymbol"]))
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.attribute.EnclosingMethodAttribute","of",P1]))
-
-	Func of P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.attribute.EnclosingMethodAttribute","of",P1,P2]))
-
-	Func of_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.attribute.EnclosingMethodAttribute","of",P1,P2]))
-
-	Func of_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.lang.classfile.attribute.EnclosingMethodAttribute","of",P1,P2,P3]))
+	Func of P1
+		return jFinish(java_do("scallone",["java.lang.classfile.attribute.EnclosingMethodAttribute","of",P1]))
 
 # java.lang.classfile.attribute.ExceptionsAttribute (interface)
 Class ExceptionsAttribute from JavaObject
@@ -660,9 +648,6 @@ Class InnerClassInfo from JavaObject
 	Func innerName
 		return jFinish(java_do("call",[nHandle,"innerName"]))
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.attribute.InnerClassInfo","of",P1]))
-
 	Func of P1,P2,P3,P4
 		return jFinish(java_do("scall",["java.lang.classfile.attribute.InnerClassInfo","of",P1,P2,P3,P4]))
 
@@ -725,9 +710,6 @@ Class LineNumberInfo from JavaObject
 
 	Func lineNumber
 		return java_do("call",[nHandle,"lineNumber"])
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.attribute.LineNumberInfo","of",P1]))
 
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.attribute.LineNumberInfo","of",P1,P2]))
@@ -942,14 +924,8 @@ Class MethodParameterInfo from JavaObject
 	Func name
 		return jFinish(java_do("call",[nHandle,"name"]))
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.attribute.MethodParameterInfo","of",P1]))
-
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.attribute.MethodParameterInfo","of",P1,P2]))
-
-	Func ofParameter_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.attribute.MethodParameterInfo","ofParameter",P1]))
 
 	Func ofParameter P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.attribute.MethodParameterInfo","ofParameter",P1,P2]))
@@ -1032,17 +1008,8 @@ Class ModuleAttribute from JavaObject
 	Func moduleVersion
 		return jFinish(java_do("call",[nHandle,"moduleVersion"]))
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.attribute.ModuleAttribute","of",P1]))
-
-	Func of P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.attribute.ModuleAttribute","of",P1,P2]))
-
-	Func of_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.attribute.ModuleAttribute","of",P1,P2]))
-
-	Func of_8 P1,P2,P3,P4,P5,P6,P7,P8
-		return jFinish(java_do("scall",["java.lang.classfile.attribute.ModuleAttribute","of",P1,P2,P3,P4,P5,P6,P7,P8]))
+	Func of P1
+		return jFinish(java_do("scallone",["java.lang.classfile.attribute.ModuleAttribute","of",P1]))
 
 	Func opens
 		return jFinish(java_do("call",[nHandle,"opens"]))
@@ -1078,13 +1045,7 @@ Class ModuleAttributeModuleAttributeBuilder from JavaObject
 		return self
 
 	Func exports P1
-		return jFinish(java_do("call",[nHandle,"exports",P1]))
-
-	Func exports_1 P1
-		return jFinish(java_do("call",[nHandle,"exports",P1]))
-
-	Func exports_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"exports",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"exports",P1]))
 
 	Func moduleFlags P1
 		return jFinish(java_do("call",[nHandle,"moduleFlags",P1]))
@@ -1096,31 +1057,13 @@ Class ModuleAttributeModuleAttributeBuilder from JavaObject
 		return jFinish(java_do("call",[nHandle,"moduleVersion",P1]))
 
 	Func opens P1
-		return jFinish(java_do("call",[nHandle,"opens",P1]))
-
-	Func opens_1 P1
-		return jFinish(java_do("call",[nHandle,"opens",P1]))
-
-	Func opens_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"opens",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"opens",P1]))
 
 	Func provides P1
-		return jFinish(java_do("call",[nHandle,"provides",P1]))
-
-	Func provides_1 P1
-		return jFinish(java_do("call",[nHandle,"provides",P1]))
-
-	Func provides_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"provides",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"provides",P1]))
 
 	Func requires P1
-		return jFinish(java_do("call",[nHandle,"requires",P1]))
-
-	Func requires_1 P1
-		return jFinish(java_do("call",[nHandle,"requires",P1]))
-
-	Func requires_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"requires",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"requires",P1]))
 
 	Func uses P1
 		return jFinish(java_do("call",[nHandle,"uses",P1]))
@@ -1161,9 +1104,6 @@ Class ModuleExportInfo from JavaObject
 	Func has P1
 		return java_do("call",[nHandle,"has",P1])
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.attribute.ModuleExportInfo","of",P1]))
-
 	Func of P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.classfile.attribute.ModuleExportInfo","of",P1,P2,P3]))
 
@@ -1193,9 +1133,6 @@ Class ModuleHashInfo from JavaObject
 
 	Func moduleName
 		return jFinish(java_do("call",[nHandle,"moduleName"]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.attribute.ModuleHashInfo","of",P1]))
 
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.attribute.ModuleHashInfo","of",P1,P2]))
@@ -1232,9 +1169,6 @@ Class ModuleHashesAttribute from JavaObject
 
 	Func hashes
 		return jFinish(java_do("call",[nHandle,"hashes"]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.attribute.ModuleHashesAttribute","of",P1]))
 
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.attribute.ModuleHashesAttribute","of",P1,P2]))
@@ -1295,9 +1229,6 @@ Class ModuleOpenInfo from JavaObject
 
 	Func has P1
 		return java_do("call",[nHandle,"has",P1])
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.attribute.ModuleOpenInfo","of",P1]))
 
 	Func of P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.classfile.attribute.ModuleOpenInfo","of",P1,P2,P3]))
@@ -1371,9 +1302,6 @@ Class ModuleProvideInfo from JavaObject
 	Func init
 		return self
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.attribute.ModuleProvideInfo","of",P1]))
-
 	Func of P1,P2
 		return jFinish(java_do("scall",["java.lang.classfile.attribute.ModuleProvideInfo","of",P1,P2]))
 
@@ -1406,9 +1334,6 @@ Class ModuleRequireInfo from JavaObject
 
 	Func has P1
 		return java_do("call",[nHandle,"has",P1])
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.attribute.ModuleRequireInfo","of",P1]))
 
 	Func of P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.classfile.attribute.ModuleRequireInfo","of",P1,P2,P3]))
@@ -1667,9 +1592,6 @@ Class RecordComponentInfo from JavaObject
 
 	Func name
 		return jFinish(java_do("call",[nHandle,"name"]))
-
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.attribute.RecordComponentInfo","of",P1]))
 
 	Func of P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.classfile.attribute.RecordComponentInfo","of",P1,P2,P3]))
@@ -2040,9 +1962,6 @@ Class StackMapFrameInfo from JavaObject
 	Func locals
 		return jFinish(java_do("call",[nHandle,"locals"]))
 
-	Func of_1 P1
-		return jFinish(java_do("scall",["java.lang.classfile.attribute.StackMapFrameInfo","of",P1]))
-
 	Func of P1,P2,P3
 		return jFinish(java_do("scall",["java.lang.classfile.attribute.StackMapFrameInfo","of",P1,P2,P3]))
 
@@ -2228,10 +2147,7 @@ Class StackMapFrameInfoSimpleVerificationTypeInfo from Enum
 		return java_do("call",[nHandle,"tag"])
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.lang.classfile.attribute.StackMapFrameInfo$SimpleVerificationTypeInfo","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.lang.classfile.attribute.StackMapFrameInfo$SimpleVerificationTypeInfo","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.lang.classfile.attribute.StackMapFrameInfo$SimpleVerificationTypeInfo","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.lang.classfile.attribute.StackMapFrameInfo$SimpleVerificationTypeInfo","values"]))

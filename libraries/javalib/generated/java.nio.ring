@@ -108,26 +108,14 @@ Class Buffer from Object
 	Func isReadOnly
 		return java_do("call",[nHandle,"isReadOnly"])
 
-	Func limit
-		return java_do("call",[nHandle,"limit"])
-
-	Func limit_0
-		return java_do("call",[nHandle,"limit"])
-
-	Func limit_1 P1
-		return jFinish(java_do("call",[nHandle,"limit",P1]))
+	Func limit P1
+		return jFinish(java_do("callone",[nHandle,"limit",P1]))
 
 	Func mark
 		return jFinish(java_do("call",[nHandle,"mark"]))
 
-	Func position
-		return java_do("call",[nHandle,"position"])
-
-	Func position_0
-		return java_do("call",[nHandle,"position"])
-
-	Func position_1 P1
-		return jFinish(java_do("call",[nHandle,"position",P1]))
+	Func position P1
+		return jFinish(java_do("callone",[nHandle,"position",P1]))
 
 	Func remaining
 		return java_do("call",[nHandle,"remaining"])
@@ -138,17 +126,8 @@ Class Buffer from Object
 	Func rewind
 		return jFinish(java_do("call",[nHandle,"rewind"]))
 
-	Func slice_1 P1
-		return jFinish(java_do("call",[nHandle,"slice",P1]))
-
-	Func slice
-		return jFinish(java_do("call",[nHandle,"slice"]))
-
-	Func slice_0
-		return jFinish(java_do("call",[nHandle,"slice"]))
-
-	Func slice_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"slice",P1,P2]))
+	Func slice P1
+		return jFinish(java_do("callone",[nHandle,"slice",P1]))
 
 # java.nio.BufferOverflowException (class)
 Class BufferOverflowException from RuntimeException
@@ -216,9 +195,6 @@ Class ByteBuffer from Buffer
 	Func alignedSlice P1
 		return jFinish(java_do("call",[nHandle,"alignedSlice",P1]))
 
-	Func alignmentOffset_1 P1
-		return java_do("call",[nHandle,"alignmentOffset",P1])
-
 	Func alignmentOffset P1,P2
 		return java_do("call",[nHandle,"alignmentOffset",P1,P2])
 
@@ -255,167 +231,56 @@ Class ByteBuffer from Buffer
 	Func compareTo P1
 		return java_do("call",[nHandle,"compareTo",P1])
 
-	Func @get
-		return java_do("call",[nHandle,"get"])
+	Func @get P1
+		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
-	Func @get_0
-		return java_do("call",[nHandle,"get"])
+	Func getChar P1
+		return java_do("callone",[nHandle,"getChar",P1])
 
-	Func @get_1 P1
-		return jFinish(java_do("call",[nHandle,"get",P1]))
+	Func getDouble P1
+		return java_do("callone",[nHandle,"getDouble",P1])
 
-	Func @get_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"get",P1,P2]))
+	Func getFloat P1
+		return java_do("callone",[nHandle,"getFloat",P1])
 
-	Func @get_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"get",P1,P2,P3]))
+	Func getInt P1
+		return java_do("callone",[nHandle,"getInt",P1])
 
-	Func @get_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"get",P1,P2,P3,P4]))
+	Func getLong P1
+		return java_do("callone",[nHandle,"getLong",P1])
 
-	Func getChar
-		return java_do("call",[nHandle,"getChar"])
-
-	Func getChar_0
-		return java_do("call",[nHandle,"getChar"])
-
-	Func getChar_1 P1
-		return java_do("call",[nHandle,"getChar",P1])
-
-	Func getDouble
-		return java_do("call",[nHandle,"getDouble"])
-
-	Func getDouble_0
-		return java_do("call",[nHandle,"getDouble"])
-
-	Func getDouble_1 P1
-		return java_do("call",[nHandle,"getDouble",P1])
-
-	Func getFloat
-		return java_do("call",[nHandle,"getFloat"])
-
-	Func getFloat_0
-		return java_do("call",[nHandle,"getFloat"])
-
-	Func getFloat_1 P1
-		return java_do("call",[nHandle,"getFloat",P1])
-
-	Func getInt
-		return java_do("call",[nHandle,"getInt"])
-
-	Func getInt_0
-		return java_do("call",[nHandle,"getInt"])
-
-	Func getInt_1 P1
-		return java_do("call",[nHandle,"getInt",P1])
-
-	Func getLong
-		return java_do("call",[nHandle,"getLong"])
-
-	Func getLong_0
-		return java_do("call",[nHandle,"getLong"])
-
-	Func getLong_1 P1
-		return java_do("call",[nHandle,"getLong",P1])
-
-	Func getShort
-		return java_do("call",[nHandle,"getShort"])
-
-	Func getShort_0
-		return java_do("call",[nHandle,"getShort"])
-
-	Func getShort_1 P1
-		return java_do("call",[nHandle,"getShort",P1])
+	Func getShort P1
+		return java_do("callone",[nHandle,"getShort",P1])
 
 	Func mismatch P1
 		return java_do("call",[nHandle,"mismatch",P1])
 
-	Func order
-		return jFinish(java_do("call",[nHandle,"order"]))
-
-	Func order_0
-		return jFinish(java_do("call",[nHandle,"order"]))
-
-	Func order_1 P1
-		return jFinish(java_do("call",[nHandle,"order",P1]))
+	Func order P1
+		return jFinish(java_do("callone",[nHandle,"order",P1]))
 
 	Func @put P1
-		return jFinish(java_do("call",[nHandle,"put",P1]))
-
-	Func @put_1 P1
-		return jFinish(java_do("call",[nHandle,"put",P1]))
-
-	Func @put_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
-
-	Func @put_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"put",P1,P2,P3]))
-
-	Func @put_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"put",P1,P2,P3,P4]))
+		return jFinish(java_do("callone",[nHandle,"put",P1]))
 
 	Func putChar P1
-		return jFinish(java_do("call",[nHandle,"putChar",P1]))
-
-	Func putChar_1 P1
-		return jFinish(java_do("call",[nHandle,"putChar",P1]))
-
-	Func putChar_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"putChar",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"putChar",P1]))
 
 	Func putDouble P1
-		return jFinish(java_do("call",[nHandle,"putDouble",P1]))
-
-	Func putDouble_1 P1
-		return jFinish(java_do("call",[nHandle,"putDouble",P1]))
-
-	Func putDouble_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"putDouble",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"putDouble",P1]))
 
 	Func putFloat P1
-		return jFinish(java_do("call",[nHandle,"putFloat",P1]))
-
-	Func putFloat_1 P1
-		return jFinish(java_do("call",[nHandle,"putFloat",P1]))
-
-	Func putFloat_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"putFloat",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"putFloat",P1]))
 
 	Func putInt P1
-		return jFinish(java_do("call",[nHandle,"putInt",P1]))
-
-	Func putInt_1 P1
-		return jFinish(java_do("call",[nHandle,"putInt",P1]))
-
-	Func putInt_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"putInt",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"putInt",P1]))
 
 	Func putLong P1
-		return jFinish(java_do("call",[nHandle,"putLong",P1]))
-
-	Func putLong_1 P1
-		return jFinish(java_do("call",[nHandle,"putLong",P1]))
-
-	Func putLong_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"putLong",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"putLong",P1]))
 
 	Func putShort P1
-		return jFinish(java_do("call",[nHandle,"putShort",P1]))
-
-	Func putShort_1 P1
-		return jFinish(java_do("call",[nHandle,"putShort",P1]))
-
-	Func putShort_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"putShort",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"putShort",P1]))
 
 	Func wrap P1
-		return jFinish(java_do("scall",["java.nio.ByteBuffer","wrap",P1]))
-
-	Func wrap_1 P1
-		return jFinish(java_do("scall",["java.nio.ByteBuffer","wrap",P1]))
-
-	Func wrap_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.nio.ByteBuffer","wrap",P1,P2,P3]))
+		return jFinish(java_do("scallone",["java.nio.ByteBuffer","wrap",P1]))
 
 # java.nio.ByteOrder (class)
 Class ByteOrder from Object
@@ -474,13 +339,7 @@ Class CharBuffer from Buffer
 		return jFinish(java_do("scall",["java.nio.CharBuffer","allocate",P1]))
 
 	Func append P1
-		return jFinish(java_do("call",[nHandle,"append",P1]))
-
-	Func append_1 P1
-		return jFinish(java_do("call",[nHandle,"append",P1]))
-
-	Func append_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"append",P1,P2,P3]))
+		return jFinish(java_do("callone",[nHandle,"append",P1]))
 
 	Func asReadOnlyBuffer
 		return jFinish(java_do("call",[nHandle,"asReadOnlyBuffer"]))
@@ -500,27 +359,8 @@ Class CharBuffer from Buffer
 	Func compareTo P1
 		return java_do("call",[nHandle,"compareTo",P1])
 
-	Func @get
-		return java_do("call",[nHandle,"get"])
-
-	Func @get_0
-		return java_do("call",[nHandle,"get"])
-
-	Func @get_1 P1
-		return jFinish(java_do("call",[nHandle,"get",P1]))
-
-	Func @get_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"get",P1,P2]))
-
-	Func @get_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"get",P1,P2,P3]))
-
-	Func @get_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"get",P1,P2,P3,P4]))
-
-	Func getChars_1 P1
-		java_do("call",[nHandle,"getChars",P1])
-		return self
+	Func @get P1
+		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func getChars P1,P2,P3,P4
 		java_do("call",[nHandle,"getChars",P1,P2,P3,P4])
@@ -539,37 +379,16 @@ Class CharBuffer from Buffer
 		return jFinish(java_do("call",[nHandle,"order"]))
 
 	Func @put P1
-		return jFinish(java_do("call",[nHandle,"put",P1]))
-
-	Func @put_1 P1
-		return jFinish(java_do("call",[nHandle,"put",P1]))
-
-	Func @put_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
-
-	Func @put_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"put",P1,P2,P3]))
-
-	Func @put_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"put",P1,P2,P3,P4]))
+		return jFinish(java_do("callone",[nHandle,"put",P1]))
 
 	Func read P1
 		return java_do("call",[nHandle,"read",P1])
-
-	Func subSequence_1 P1
-		return jFinish(java_do("call",[nHandle,"subSequence",P1]))
 
 	Func subSequence P1,P2
 		return jFinish(java_do("call",[nHandle,"subSequence",P1,P2]))
 
 	Func wrap P1
-		return jFinish(java_do("scall",["java.nio.CharBuffer","wrap",P1]))
-
-	Func wrap_1 P1
-		return jFinish(java_do("scall",["java.nio.CharBuffer","wrap",P1]))
-
-	Func wrap_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.nio.CharBuffer","wrap",P1,P2,P3]))
+		return jFinish(java_do("scallone",["java.nio.CharBuffer","wrap",P1]))
 
 # java.nio.DoubleBuffer (abstract)
 Class DoubleBuffer from Buffer
@@ -604,23 +423,8 @@ Class DoubleBuffer from Buffer
 	Func compareTo P1
 		return java_do("call",[nHandle,"compareTo",P1])
 
-	Func @get
-		return java_do("call",[nHandle,"get"])
-
-	Func @get_0
-		return java_do("call",[nHandle,"get"])
-
-	Func @get_1 P1
-		return jFinish(java_do("call",[nHandle,"get",P1]))
-
-	Func @get_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"get",P1,P2]))
-
-	Func @get_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"get",P1,P2,P3]))
-
-	Func @get_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"get",P1,P2,P3,P4]))
+	Func @get P1
+		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func mismatch P1
 		return java_do("call",[nHandle,"mismatch",P1])
@@ -629,28 +433,10 @@ Class DoubleBuffer from Buffer
 		return jFinish(java_do("call",[nHandle,"order"]))
 
 	Func @put P1
-		return jFinish(java_do("call",[nHandle,"put",P1]))
-
-	Func @put_1 P1
-		return jFinish(java_do("call",[nHandle,"put",P1]))
-
-	Func @put_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
-
-	Func @put_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"put",P1,P2,P3]))
-
-	Func @put_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"put",P1,P2,P3,P4]))
+		return jFinish(java_do("callone",[nHandle,"put",P1]))
 
 	Func wrap P1
-		return jFinish(java_do("scall",["java.nio.DoubleBuffer","wrap",P1]))
-
-	Func wrap_1 P1
-		return jFinish(java_do("scall",["java.nio.DoubleBuffer","wrap",P1]))
-
-	Func wrap_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.nio.DoubleBuffer","wrap",P1,P2,P3]))
+		return jFinish(java_do("scallone",["java.nio.DoubleBuffer","wrap",P1]))
 
 # java.nio.FloatBuffer (abstract)
 Class FloatBuffer from Buffer
@@ -685,23 +471,8 @@ Class FloatBuffer from Buffer
 	Func compareTo P1
 		return java_do("call",[nHandle,"compareTo",P1])
 
-	Func @get
-		return java_do("call",[nHandle,"get"])
-
-	Func @get_0
-		return java_do("call",[nHandle,"get"])
-
-	Func @get_1 P1
-		return jFinish(java_do("call",[nHandle,"get",P1]))
-
-	Func @get_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"get",P1,P2]))
-
-	Func @get_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"get",P1,P2,P3]))
-
-	Func @get_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"get",P1,P2,P3,P4]))
+	Func @get P1
+		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func mismatch P1
 		return java_do("call",[nHandle,"mismatch",P1])
@@ -710,28 +481,10 @@ Class FloatBuffer from Buffer
 		return jFinish(java_do("call",[nHandle,"order"]))
 
 	Func @put P1
-		return jFinish(java_do("call",[nHandle,"put",P1]))
-
-	Func @put_1 P1
-		return jFinish(java_do("call",[nHandle,"put",P1]))
-
-	Func @put_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
-
-	Func @put_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"put",P1,P2,P3]))
-
-	Func @put_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"put",P1,P2,P3,P4]))
+		return jFinish(java_do("callone",[nHandle,"put",P1]))
 
 	Func wrap P1
-		return jFinish(java_do("scall",["java.nio.FloatBuffer","wrap",P1]))
-
-	Func wrap_1 P1
-		return jFinish(java_do("scall",["java.nio.FloatBuffer","wrap",P1]))
-
-	Func wrap_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.nio.FloatBuffer","wrap",P1,P2,P3]))
+		return jFinish(java_do("scallone",["java.nio.FloatBuffer","wrap",P1]))
 
 # java.nio.IntBuffer (abstract)
 Class IntBuffer from Buffer
@@ -766,23 +519,8 @@ Class IntBuffer from Buffer
 	Func compareTo P1
 		return java_do("call",[nHandle,"compareTo",P1])
 
-	Func @get
-		return java_do("call",[nHandle,"get"])
-
-	Func @get_0
-		return java_do("call",[nHandle,"get"])
-
-	Func @get_1 P1
-		return jFinish(java_do("call",[nHandle,"get",P1]))
-
-	Func @get_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"get",P1,P2]))
-
-	Func @get_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"get",P1,P2,P3]))
-
-	Func @get_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"get",P1,P2,P3,P4]))
+	Func @get P1
+		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func mismatch P1
 		return java_do("call",[nHandle,"mismatch",P1])
@@ -791,28 +529,10 @@ Class IntBuffer from Buffer
 		return jFinish(java_do("call",[nHandle,"order"]))
 
 	Func @put P1
-		return jFinish(java_do("call",[nHandle,"put",P1]))
-
-	Func @put_1 P1
-		return jFinish(java_do("call",[nHandle,"put",P1]))
-
-	Func @put_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
-
-	Func @put_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"put",P1,P2,P3]))
-
-	Func @put_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"put",P1,P2,P3,P4]))
+		return jFinish(java_do("callone",[nHandle,"put",P1]))
 
 	Func wrap P1
-		return jFinish(java_do("scall",["java.nio.IntBuffer","wrap",P1]))
-
-	Func wrap_1 P1
-		return jFinish(java_do("scall",["java.nio.IntBuffer","wrap",P1]))
-
-	Func wrap_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.nio.IntBuffer","wrap",P1,P2,P3]))
+		return jFinish(java_do("scallone",["java.nio.IntBuffer","wrap",P1]))
 
 # java.nio.InvalidMarkException (class)
 Class InvalidMarkException from IllegalStateException
@@ -868,23 +588,8 @@ Class LongBuffer from Buffer
 	Func compareTo P1
 		return java_do("call",[nHandle,"compareTo",P1])
 
-	Func @get
-		return java_do("call",[nHandle,"get"])
-
-	Func @get_0
-		return java_do("call",[nHandle,"get"])
-
-	Func @get_1 P1
-		return jFinish(java_do("call",[nHandle,"get",P1]))
-
-	Func @get_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"get",P1,P2]))
-
-	Func @get_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"get",P1,P2,P3]))
-
-	Func @get_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"get",P1,P2,P3,P4]))
+	Func @get P1
+		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func mismatch P1
 		return java_do("call",[nHandle,"mismatch",P1])
@@ -893,28 +598,10 @@ Class LongBuffer from Buffer
 		return jFinish(java_do("call",[nHandle,"order"]))
 
 	Func @put P1
-		return jFinish(java_do("call",[nHandle,"put",P1]))
-
-	Func @put_1 P1
-		return jFinish(java_do("call",[nHandle,"put",P1]))
-
-	Func @put_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
-
-	Func @put_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"put",P1,P2,P3]))
-
-	Func @put_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"put",P1,P2,P3,P4]))
+		return jFinish(java_do("callone",[nHandle,"put",P1]))
 
 	Func wrap P1
-		return jFinish(java_do("scall",["java.nio.LongBuffer","wrap",P1]))
-
-	Func wrap_1 P1
-		return jFinish(java_do("scall",["java.nio.LongBuffer","wrap",P1]))
-
-	Func wrap_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.nio.LongBuffer","wrap",P1,P2,P3]))
+		return jFinish(java_do("scallone",["java.nio.LongBuffer","wrap",P1]))
 
 # java.nio.MappedByteBuffer (abstract)
 Class MappedByteBuffer from ByteBuffer
@@ -937,17 +624,8 @@ Class MappedByteBuffer from ByteBuffer
 	Func init
 		return self
 
-	Func force_1 P1
-		return jFinish(java_do("call",[nHandle,"force",P1]))
-
-	Func force
-		return jFinish(java_do("call",[nHandle,"force"]))
-
-	Func force_0
-		return jFinish(java_do("call",[nHandle,"force"]))
-
-	Func force_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"force",P1,P2]))
+	Func force P1
+		return jFinish(java_do("callone",[nHandle,"force",P1]))
 
 	Func isLoaded
 		return java_do("call",[nHandle,"isLoaded"])
@@ -1009,23 +687,8 @@ Class ShortBuffer from Buffer
 	Func compareTo P1
 		return java_do("call",[nHandle,"compareTo",P1])
 
-	Func @get
-		return java_do("call",[nHandle,"get"])
-
-	Func @get_0
-		return java_do("call",[nHandle,"get"])
-
-	Func @get_1 P1
-		return jFinish(java_do("call",[nHandle,"get",P1]))
-
-	Func @get_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"get",P1,P2]))
-
-	Func @get_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"get",P1,P2,P3]))
-
-	Func @get_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"get",P1,P2,P3,P4]))
+	Func @get P1
+		return jFinish(java_do("callone",[nHandle,"get",P1]))
 
 	Func mismatch P1
 		return java_do("call",[nHandle,"mismatch",P1])
@@ -1034,26 +697,8 @@ Class ShortBuffer from Buffer
 		return jFinish(java_do("call",[nHandle,"order"]))
 
 	Func @put P1
-		return jFinish(java_do("call",[nHandle,"put",P1]))
-
-	Func @put_1 P1
-		return jFinish(java_do("call",[nHandle,"put",P1]))
-
-	Func @put_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"put",P1,P2]))
-
-	Func @put_3 P1,P2,P3
-		return jFinish(java_do("call",[nHandle,"put",P1,P2,P3]))
-
-	Func @put_4 P1,P2,P3,P4
-		return jFinish(java_do("call",[nHandle,"put",P1,P2,P3,P4]))
+		return jFinish(java_do("callone",[nHandle,"put",P1]))
 
 	Func wrap P1
-		return jFinish(java_do("scall",["java.nio.ShortBuffer","wrap",P1]))
-
-	Func wrap_1 P1
-		return jFinish(java_do("scall",["java.nio.ShortBuffer","wrap",P1]))
-
-	Func wrap_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.nio.ShortBuffer","wrap",P1,P2,P3]))
+		return jFinish(java_do("scallone",["java.nio.ShortBuffer","wrap",P1]))
 

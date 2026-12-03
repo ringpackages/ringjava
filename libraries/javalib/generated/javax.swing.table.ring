@@ -82,10 +82,6 @@ Class AbstractTableModel from Object
 	Func findColumn P1
 		return java_do("call",[nHandle,"findColumn",P1])
 
-	Func fireTableCellUpdated_1 P1
-		java_do("call",[nHandle,"fireTableCellUpdated",P1])
-		return self
-
 	Func fireTableCellUpdated P1,P2
 		java_do("call",[nHandle,"fireTableCellUpdated",P1,P2])
 		return self
@@ -98,24 +94,12 @@ Class AbstractTableModel from Object
 		java_do("call",[nHandle,"fireTableDataChanged"])
 		return self
 
-	Func fireTableRowsDeleted_1 P1
-		java_do("call",[nHandle,"fireTableRowsDeleted",P1])
-		return self
-
 	Func fireTableRowsDeleted P1,P2
 		java_do("call",[nHandle,"fireTableRowsDeleted",P1,P2])
 		return self
 
-	Func fireTableRowsInserted_1 P1
-		java_do("call",[nHandle,"fireTableRowsInserted",P1])
-		return self
-
 	Func fireTableRowsInserted P1,P2
 		java_do("call",[nHandle,"fireTableRowsInserted",P1,P2])
-		return self
-
-	Func fireTableRowsUpdated_1 P1
-		java_do("call",[nHandle,"fireTableRowsUpdated",P1])
 		return self
 
 	Func fireTableRowsUpdated P1,P2
@@ -144,24 +128,14 @@ Class AbstractTableModel from Object
 	Func getTableModelListeners
 		return jFinish(java_do("call",[nHandle,"getTableModelListeners"]))
 
-	Func getValueAt_1 P1
-		return jFinish(java_do("call",[nHandle,"getValueAt",P1]))
-
 	Func getValueAt P1,P2
 		return jFinish(java_do("call",[nHandle,"getValueAt",P1,P2]))
-
-	Func isCellEditable_1 P1
-		return java_do("call",[nHandle,"isCellEditable",P1])
 
 	Func isCellEditable P1,P2
 		return java_do("call",[nHandle,"isCellEditable",P1,P2])
 
 	Func removeTableModelListener P1
 		java_do("call",[nHandle,"removeTableModelListener",P1])
-		return self
-
-	Func setValueAt_1 P1
-		java_do("call",[nHandle,"setValueAt",P1])
 		return self
 
 	Func setValueAt P1,P2,P3
@@ -188,9 +162,6 @@ Class DefaultTableCellRenderer from JLabel
 
 	Func init
 		return self
-
-	Func getTableCellRendererComponent_1 P1
-		return jFinish(java_do("call",[nHandle,"getTableCellRendererComponent",P1]))
 
 	Func getTableCellRendererComponent P1,P2,P3,P4,P5,P6
 		return jFinish(java_do("call",[nHandle,"getTableCellRendererComponent",P1,P2,P3,P4,P5,P6]))
@@ -284,10 +255,6 @@ Class DefaultTableColumnModel from Object
 	Func getTotalColumnWidth
 		return java_do("call",[nHandle,"getTotalColumnWidth"])
 
-	Func moveColumn_1 P1
-		java_do("call",[nHandle,"moveColumn",P1])
-		return self
-
 	Func moveColumn P1,P2
 		java_do("call",[nHandle,"moveColumn",P1,P2])
 		return self
@@ -343,15 +310,7 @@ Class DefaultTableModel from AbstractTableModel
 		return self
 
 	Func addColumn P1
-		java_do("call",[nHandle,"addColumn",P1])
-		return self
-
-	Func addColumn_1 P1
-		java_do("call",[nHandle,"addColumn",P1])
-		return self
-
-	Func addColumn_2 P1,P2
-		java_do("call",[nHandle,"addColumn",P1,P2])
+		java_do("callone",[nHandle,"addColumn",P1])
 		return self
 
 	Func addRow P1
@@ -361,16 +320,8 @@ Class DefaultTableModel from AbstractTableModel
 	Func getDataVector
 		return jFinish(java_do("call",[nHandle,"getDataVector"]))
 
-	Func insertRow_1 P1
-		java_do("call",[nHandle,"insertRow",P1])
-		return self
-
 	Func insertRow P1,P2
 		java_do("call",[nHandle,"insertRow",P1,P2])
-		return self
-
-	Func moveRow_1 P1
-		java_do("call",[nHandle,"moveRow",P1])
 		return self
 
 	Func moveRow P1,P2,P3
@@ -399,10 +350,6 @@ Class DefaultTableModel from AbstractTableModel
 
 	Func setColumnIdentifiers P1
 		java_do("call",[nHandle,"setColumnIdentifiers",P1])
-		return self
-
-	Func setDataVector_1 P1
-		java_do("call",[nHandle,"setDataVector",P1])
 		return self
 
 	Func setDataVector P1,P2
@@ -568,9 +515,6 @@ Class TableCellEditor from JavaObject
 	Func getCellEditorValue
 		return jFinish(java_do("call",[nHandle,"getCellEditorValue"]))
 
-	Func getTableCellEditorComponent_1 P1
-		return jFinish(java_do("call",[nHandle,"getTableCellEditorComponent",P1]))
-
 	Func getTableCellEditorComponent P1,P2,P3,P4,P5
 		return jFinish(java_do("call",[nHandle,"getTableCellEditorComponent",P1,P2,P3,P4,P5]))
 
@@ -607,9 +551,6 @@ Class TableCellRenderer from JavaObject
 
 	Func init
 		return self
-
-	Func getTableCellRendererComponent_1 P1
-		return jFinish(java_do("call",[nHandle,"getTableCellRendererComponent",P1]))
 
 	Func getTableCellRendererComponent P1,P2,P3,P4,P5,P6
 		return jFinish(java_do("call",[nHandle,"getTableCellRendererComponent",P1,P2,P3,P4,P5,P6]))
@@ -814,10 +755,6 @@ Class TableColumnModel from JavaObject
 	Func getTotalColumnWidth
 		return java_do("call",[nHandle,"getTotalColumnWidth"])
 
-	Func moveColumn_1 P1
-		java_do("call",[nHandle,"moveColumn",P1])
-		return self
-
 	Func moveColumn P1,P2
 		java_do("call",[nHandle,"moveColumn",P1,P2])
 		return self
@@ -879,24 +816,14 @@ Class TableModel from JavaObject
 	Func getRowCount
 		return java_do("call",[nHandle,"getRowCount"])
 
-	Func getValueAt_1 P1
-		return jFinish(java_do("call",[nHandle,"getValueAt",P1]))
-
 	Func getValueAt P1,P2
 		return jFinish(java_do("call",[nHandle,"getValueAt",P1,P2]))
-
-	Func isCellEditable_1 P1
-		return java_do("call",[nHandle,"isCellEditable",P1])
 
 	Func isCellEditable P1,P2
 		return java_do("call",[nHandle,"isCellEditable",P1,P2])
 
 	Func removeTableModelListener P1
 		java_do("call",[nHandle,"removeTableModelListener",P1])
-		return self
-
-	Func setValueAt_1 P1
-		java_do("call",[nHandle,"setValueAt",P1])
 		return self
 
 	Func setValueAt P1,P2,P3
@@ -957,12 +884,6 @@ Class TableStringConverter from Object
 	Func init
 		return self
 
-	Func toString_1 P1
-		return jFinish(java_do("call",[nHandle,"toString",P1]))
-
-	Func toString_0
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
-	Func toString_3 P1,P2,P3
+	Func @toString P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"toString",P1,P2,P3]))
 

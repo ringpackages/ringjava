@@ -475,25 +475,10 @@ Class AccessController from Object
 		return 1
 
 	Func doPrivileged P1
-		return jFinish(java_do("scall",["java.security.AccessController","doPrivileged",P1]))
-
-	Func doPrivileged_1 P1
-		return jFinish(java_do("scall",["java.security.AccessController","doPrivileged",P1]))
-
-	Func doPrivileged_2 P1,P2
-		return jFinish(java_do("scall",["java.security.AccessController","doPrivileged",P1,P2]))
-
-	Func doPrivileged_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.security.AccessController","doPrivileged",P1,P2,P3]))
+		return jFinish(java_do("scallone",["java.security.AccessController","doPrivileged",P1]))
 
 	Func doPrivilegedWithCombiner P1
-		return jFinish(java_do("scall",["java.security.AccessController","doPrivilegedWithCombiner",P1]))
-
-	Func doPrivilegedWithCombiner_1 P1
-		return jFinish(java_do("scall",["java.security.AccessController","doPrivilegedWithCombiner",P1]))
-
-	Func doPrivilegedWithCombiner_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.security.AccessController","doPrivilegedWithCombiner",P1,P2,P3]))
+		return jFinish(java_do("scallone",["java.security.AccessController","doPrivilegedWithCombiner",P1]))
 
 	Func getContext
 		return jFinish(java_do("scall",["java.security.AccessController","getContext"]))
@@ -519,20 +504,8 @@ Class AlgorithmConstraints from JavaObject
 	Func init
 		return self
 
-	Func permits_1 P1
-		return java_do("call",[nHandle,"permits",P1])
-
-	Func permits P1,P2
-		return java_do("call",[nHandle,"permits",P1,P2])
-
-	Func permits_2 P1,P2
-		return java_do("call",[nHandle,"permits",P1,P2])
-
-	Func permits_3 P1,P2,P3
-		return java_do("call",[nHandle,"permits",P1,P2,P3])
-
-	Func permits_4 P1,P2,P3,P4
-		return java_do("call",[nHandle,"permits",P1,P2,P3,P4])
+	Func permits P1
+		return java_do("callone",[nHandle,"permits",P1])
 
 # java.security.AlgorithmParameterGenerator (class)
 Class AlgorithmParameterGenerator from Object
@@ -562,27 +535,13 @@ Class AlgorithmParameterGenerator from Object
 		return jFinish(java_do("call",[nHandle,"getAlgorithm"]))
 
 	Func getInstance P1
-		return jFinish(java_do("scall",["java.security.AlgorithmParameterGenerator","getInstance",P1]))
-
-	Func getInstance_1 P1
-		return jFinish(java_do("scall",["java.security.AlgorithmParameterGenerator","getInstance",P1]))
-
-	Func getInstance_2 P1,P2
-		return jFinish(java_do("scall",["java.security.AlgorithmParameterGenerator","getInstance",P1,P2]))
+		return jFinish(java_do("scallone",["java.security.AlgorithmParameterGenerator","getInstance",P1]))
 
 	Func getProvider
 		return jFinish(java_do("call",[nHandle,"getProvider"]))
 
 	Func @init P1
-		java_do("call",[nHandle,"init",P1])
-		return self
-
-	Func @init_1 P1
-		java_do("call",[nHandle,"init",P1])
-		return self
-
-	Func @init_2 P1,P2
-		java_do("call",[nHandle,"init",P1,P2])
+		java_do("callone",[nHandle,"init",P1])
 		return self
 
 # java.security.AlgorithmParameterGeneratorSpi (abstract)
@@ -630,23 +589,11 @@ Class AlgorithmParameters from Object
 	Func getAlgorithm
 		return jFinish(java_do("call",[nHandle,"getAlgorithm"]))
 
-	Func getEncoded
-		return jFinish(java_do("call",[nHandle,"getEncoded"]))
-
-	Func getEncoded_0
-		return jFinish(java_do("call",[nHandle,"getEncoded"]))
-
-	Func getEncoded_1 P1
-		return jFinish(java_do("call",[nHandle,"getEncoded",P1]))
+	Func getEncoded P1
+		return jFinish(java_do("callone",[nHandle,"getEncoded",P1]))
 
 	Func getInstance P1
-		return jFinish(java_do("scall",["java.security.AlgorithmParameters","getInstance",P1]))
-
-	Func getInstance_1 P1
-		return jFinish(java_do("scall",["java.security.AlgorithmParameters","getInstance",P1]))
-
-	Func getInstance_2 P1,P2
-		return jFinish(java_do("scall",["java.security.AlgorithmParameters","getInstance",P1,P2]))
+		return jFinish(java_do("scallone",["java.security.AlgorithmParameters","getInstance",P1]))
 
 	Func getParameterSpec P1
 		return jFinish(java_do("call",[nHandle,"getParameterSpec",P1]))
@@ -655,15 +602,7 @@ Class AlgorithmParameters from Object
 		return jFinish(java_do("call",[nHandle,"getProvider"]))
 
 	Func @init P1
-		java_do("call",[nHandle,"init",P1])
-		return self
-
-	Func @init_1 P1
-		java_do("call",[nHandle,"init",P1])
-		return self
-
-	Func @init_2 P1,P2
-		java_do("call",[nHandle,"init",P1,P2])
+		java_do("callone",[nHandle,"init",P1])
 		return self
 
 # java.security.AlgorithmParametersSpi (abstract)
@@ -813,9 +752,6 @@ Class Provider from Properties
 	Func getName
 		return jFinish(java_do("call",[nHandle,"getName"]))
 
-	Func getService_1 P1
-		return jFinish(java_do("call",[nHandle,"getService",P1]))
-
 	Func getService P1,P2
 		return jFinish(java_do("call",[nHandle,"getService",P1,P2]))
 
@@ -850,10 +786,6 @@ Class AuthProvider from Provider
 	ok
 
 	Func init
-		return self
-
-	Func login_1 P1
-		java_do("call",[nHandle,"login",P1])
 		return self
 
 	Func login P1,P2
@@ -930,7 +862,7 @@ Class Certificate from JavaObject
 	Func getPublicKey
 		return jFinish(java_do("call",[nHandle,"getPublicKey"]))
 
-	Func toString P1
+	Func @toString P1
 		return jFinish(java_do("call",[nHandle,"toString",P1]))
 
 # java.security.CodeSigner (class)
@@ -1027,10 +959,7 @@ Class CryptoPrimitive from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.security.CryptoPrimitive","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.security.CryptoPrimitive","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.security.CryptoPrimitive","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.security.CryptoPrimitive","values"]))
@@ -1217,9 +1146,6 @@ Class DomainCombiner from JavaObject
 	Func init
 		return self
 
-	Func combine_1 P1
-		return jFinish(java_do("call",[nHandle,"combine",P1]))
-
 	Func combine P1,P2
 		return jFinish(java_do("call",[nHandle,"combine",P1,P2]))
 
@@ -1275,20 +1201,11 @@ Class DrbgParameters from Object
 	Func init
 		return self
 
-	Func instantiation_1 P1
-		return jFinish(java_do("scall",["java.security.DrbgParameters","instantiation",P1]))
-
 	Func instantiation P1,P2,P3
 		return jFinish(java_do("scall",["java.security.DrbgParameters","instantiation",P1,P2,P3]))
 
-	Func nextBytes_1 P1
-		return jFinish(java_do("scall",["java.security.DrbgParameters","nextBytes",P1]))
-
 	Func nextBytes P1,P2,P3
 		return jFinish(java_do("scall",["java.security.DrbgParameters","nextBytes",P1,P2,P3]))
-
-	Func reseed_1 P1
-		return jFinish(java_do("scall",["java.security.DrbgParameters","reseed",P1]))
 
 	Func reseed P1,P2
 		return jFinish(java_do("scall",["java.security.DrbgParameters","reseed",P1,P2]))
@@ -1354,10 +1271,7 @@ Class DrbgParametersCapability from Enum
 		return java_do("call",[nHandle,"supportsReseeding"])
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.security.DrbgParameters$Capability","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.security.DrbgParameters$Capability","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.security.DrbgParameters$Capability","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.security.DrbgParameters$Capability","values"]))
@@ -1533,10 +1447,7 @@ Class Identity from Object
 		java_do("call",[nHandle,"setPublicKey",P1])
 		return self
 
-	Func toString_0
-		return jFinish(java_do("call",[nHandle,"toString"]))
-
-	Func toString_1 P1
+	Func @toString P1
 		return jFinish(java_do("call",[nHandle,"toString",P1]))
 
 # java.security.IdentityScope (abstract)
@@ -1733,16 +1644,7 @@ Class KeyFactory from Object
 		return jFinish(java_do("call",[nHandle,"getAlgorithm"]))
 
 	Func getInstance P1
-		return jFinish(java_do("scall",["java.security.KeyFactory","getInstance",P1]))
-
-	Func getInstance_1 P1
-		return jFinish(java_do("scall",["java.security.KeyFactory","getInstance",P1]))
-
-	Func getInstance_2 P1,P2
-		return jFinish(java_do("scall",["java.security.KeyFactory","getInstance",P1,P2]))
-
-	Func getKeySpec_1 P1
-		return jFinish(java_do("call",[nHandle,"getKeySpec",P1]))
+		return jFinish(java_do("scallone",["java.security.KeyFactory","getInstance",P1]))
 
 	Func getKeySpec P1,P2
 		return jFinish(java_do("call",[nHandle,"getKeySpec",P1,P2]))
@@ -1848,10 +1750,6 @@ Class KeyPairGeneratorSpi from Object
 	Func generateKeyPair
 		return jFinish(java_do("call",[nHandle,"generateKeyPair"]))
 
-	Func initialize_1 P1
-		java_do("call",[nHandle,"initialize",P1])
-		return self
-
 	Func initialize P1,P2
 		java_do("call",[nHandle,"initialize",P1,P2])
 		return self
@@ -1884,23 +1782,13 @@ Class KeyPairGenerator from KeyPairGeneratorSpi
 		return jFinish(java_do("call",[nHandle,"getAlgorithm"]))
 
 	Func getInstance P1
-		return jFinish(java_do("scall",["java.security.KeyPairGenerator","getInstance",P1]))
-
-	Func getInstance_1 P1
-		return jFinish(java_do("scall",["java.security.KeyPairGenerator","getInstance",P1]))
-
-	Func getInstance_2 P1,P2
-		return jFinish(java_do("scall",["java.security.KeyPairGenerator","getInstance",P1,P2]))
+		return jFinish(java_do("scallone",["java.security.KeyPairGenerator","getInstance",P1]))
 
 	Func getProvider
 		return jFinish(java_do("call",[nHandle,"getProvider"]))
 
 	Func initialize P1
-		java_do("call",[nHandle,"initialize",P1])
-		return self
-
-	Func initialize_2 P1,P2
-		java_do("call",[nHandle,"initialize",P1,P2])
+		java_do("callone",[nHandle,"initialize",P1])
 		return self
 
 # java.security.KeyRep (class)
@@ -1950,10 +1838,7 @@ Class KeyRepType from Enum
 		return self
 
 	Func valueOf P1
-		return jFinish(java_do("scall",["java.security.KeyRep$Type","valueOf",P1]))
-
-	Func valueOf_2 P1,P2
-		return jFinish(java_do("scall",["java.security.KeyRep$Type","valueOf",P1,P2]))
+		return jFinish(java_do("scallone",["java.security.KeyRep$Type","valueOf",P1]))
 
 	Func values
 		return jFinish(java_do("scall",["java.security.KeyRep$Type","values"]))
@@ -1998,9 +1883,6 @@ Class KeyStore from Object
 		java_do("call",[nHandle,"deleteEntry",P1])
 		return self
 
-	Func entryInstanceOf_1 P1
-		return java_do("call",[nHandle,"entryInstanceOf",P1])
-
 	Func entryInstanceOf P1,P2
 		return java_do("call",[nHandle,"entryInstanceOf",P1,P2])
 
@@ -2022,23 +1904,11 @@ Class KeyStore from Object
 	Func getDefaultType
 		return jFinish(java_do("scall",["java.security.KeyStore","getDefaultType"]))
 
-	Func getEntry_1 P1
-		return jFinish(java_do("call",[nHandle,"getEntry",P1]))
-
 	Func getEntry P1,P2
 		return jFinish(java_do("call",[nHandle,"getEntry",P1,P2]))
 
 	Func getInstance P1
-		return jFinish(java_do("scall",["java.security.KeyStore","getInstance",P1]))
-
-	Func getInstance_1 P1
-		return jFinish(java_do("scall",["java.security.KeyStore","getInstance",P1]))
-
-	Func getInstance_2 P1,P2
-		return jFinish(java_do("scall",["java.security.KeyStore","getInstance",P1,P2]))
-
-	Func getKey_1 P1
-		return jFinish(java_do("call",[nHandle,"getKey",P1]))
+		return jFinish(java_do("scallone",["java.security.KeyStore","getInstance",P1]))
 
 	Func getKey P1,P2
 		return jFinish(java_do("call",[nHandle,"getKey",P1,P2]))
@@ -2056,62 +1926,26 @@ Class KeyStore from Object
 		return java_do("call",[nHandle,"isKeyEntry",P1])
 
 	Func @load P1
-		java_do("call",[nHandle,"load",P1])
-		return self
-
-	Func @load_1 P1
-		java_do("call",[nHandle,"load",P1])
-		return self
-
-	Func @load_2 P1,P2
-		java_do("call",[nHandle,"load",P1,P2])
-		return self
-
-	Func setCertificateEntry_1 P1
-		java_do("call",[nHandle,"setCertificateEntry",P1])
+		java_do("callone",[nHandle,"load",P1])
 		return self
 
 	Func setCertificateEntry P1,P2
 		java_do("call",[nHandle,"setCertificateEntry",P1,P2])
 		return self
 
-	Func setEntry_1 P1
-		java_do("call",[nHandle,"setEntry",P1])
-		return self
-
 	Func setEntry P1,P2,P3
 		java_do("call",[nHandle,"setEntry",P1,P2,P3])
 		return self
 
-	Func setKeyEntry_1 P1
-		java_do("call",[nHandle,"setKeyEntry",P1])
-		return self
-
-	Func setKeyEntry P1,P2,P3
-		java_do("call",[nHandle,"setKeyEntry",P1,P2,P3])
-		return self
-
-	Func setKeyEntry_3 P1,P2,P3
-		java_do("call",[nHandle,"setKeyEntry",P1,P2,P3])
-		return self
-
-	Func setKeyEntry_4 P1,P2,P3,P4
-		java_do("call",[nHandle,"setKeyEntry",P1,P2,P3,P4])
+	Func setKeyEntry P1
+		java_do("callone",[nHandle,"setKeyEntry",P1])
 		return self
 
 	Func size
 		return java_do("call",[nHandle,"size"])
 
 	Func store P1
-		java_do("call",[nHandle,"store",P1])
-		return self
-
-	Func store_1 P1
-		java_do("call",[nHandle,"store",P1])
-		return self
-
-	Func store_2 P1,P2
-		java_do("call",[nHandle,"store",P1,P2])
+		java_do("callone",[nHandle,"store",P1])
 		return self
 
 # java.security.KeyStore$LoadStoreParameter (interface)
@@ -2237,20 +2071,8 @@ Class KeyStoreBuilder from Object
 	Func getProtectionParameter P1
 		return jFinish(java_do("call",[nHandle,"getProtectionParameter",P1]))
 
-	Func newInstance_1 P1
-		return jFinish(java_do("scall",["java.security.KeyStore$Builder","newInstance",P1]))
-
-	Func newInstance P1,P2
-		return jFinish(java_do("scall",["java.security.KeyStore$Builder","newInstance",P1,P2]))
-
-	Func newInstance_2 P1,P2
-		return jFinish(java_do("scall",["java.security.KeyStore$Builder","newInstance",P1,P2]))
-
-	Func newInstance_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.security.KeyStore$Builder","newInstance",P1,P2,P3]))
-
-	Func newInstance_4 P1,P2,P3,P4
-		return jFinish(java_do("scall",["java.security.KeyStore$Builder","newInstance",P1,P2,P3,P4]))
+	Func newInstance P1
+		return jFinish(java_do("scallone",["java.security.KeyStore$Builder","newInstance",P1]))
 
 # java.security.KeyStore$TrustedCertificateEntry (class)
 Class KeyStoreTrustedCertificateEntry from Object
@@ -2458,9 +2280,6 @@ Class KeyStoreSpi from Object
 		java_do("call",[nHandle,"engineDeleteEntry",P1])
 		return self
 
-	Func engineEntryInstanceOf_1 P1
-		return java_do("call",[nHandle,"engineEntryInstanceOf",P1])
-
 	Func engineEntryInstanceOf P1,P2
 		return java_do("call",[nHandle,"engineEntryInstanceOf",P1,P2])
 
@@ -2479,14 +2298,8 @@ Class KeyStoreSpi from Object
 	Func engineGetCreationDate P1
 		return jFinish(java_do("call",[nHandle,"engineGetCreationDate",P1]))
 
-	Func engineGetEntry_1 P1
-		return jFinish(java_do("call",[nHandle,"engineGetEntry",P1]))
-
 	Func engineGetEntry P1,P2
 		return jFinish(java_do("call",[nHandle,"engineGetEntry",P1,P2]))
-
-	Func engineGetKey_1 P1
-		return jFinish(java_do("call",[nHandle,"engineGetKey",P1]))
 
 	Func engineGetKey P1,P2
 		return jFinish(java_do("call",[nHandle,"engineGetKey",P1,P2]))
@@ -2498,65 +2311,29 @@ Class KeyStoreSpi from Object
 		return java_do("call",[nHandle,"engineIsKeyEntry",P1])
 
 	Func engineLoad P1
-		java_do("call",[nHandle,"engineLoad",P1])
-		return self
-
-	Func engineLoad_1 P1
-		java_do("call",[nHandle,"engineLoad",P1])
-		return self
-
-	Func engineLoad_2 P1,P2
-		java_do("call",[nHandle,"engineLoad",P1,P2])
+		java_do("callone",[nHandle,"engineLoad",P1])
 		return self
 
 	Func engineProbe P1
 		return java_do("call",[nHandle,"engineProbe",P1])
 
-	Func engineSetCertificateEntry_1 P1
-		java_do("call",[nHandle,"engineSetCertificateEntry",P1])
-		return self
-
 	Func engineSetCertificateEntry P1,P2
 		java_do("call",[nHandle,"engineSetCertificateEntry",P1,P2])
-		return self
-
-	Func engineSetEntry_1 P1
-		java_do("call",[nHandle,"engineSetEntry",P1])
 		return self
 
 	Func engineSetEntry P1,P2,P3
 		java_do("call",[nHandle,"engineSetEntry",P1,P2,P3])
 		return self
 
-	Func engineSetKeyEntry_1 P1
-		java_do("call",[nHandle,"engineSetKeyEntry",P1])
-		return self
-
-	Func engineSetKeyEntry P1,P2,P3
-		java_do("call",[nHandle,"engineSetKeyEntry",P1,P2,P3])
-		return self
-
-	Func engineSetKeyEntry_3 P1,P2,P3
-		java_do("call",[nHandle,"engineSetKeyEntry",P1,P2,P3])
-		return self
-
-	Func engineSetKeyEntry_4 P1,P2,P3,P4
-		java_do("call",[nHandle,"engineSetKeyEntry",P1,P2,P3,P4])
+	Func engineSetKeyEntry P1
+		java_do("callone",[nHandle,"engineSetKeyEntry",P1])
 		return self
 
 	Func engineSize
 		return java_do("call",[nHandle,"engineSize"])
 
 	Func engineStore P1
-		java_do("call",[nHandle,"engineStore",P1])
-		return self
-
-	Func engineStore_1 P1
-		java_do("call",[nHandle,"engineStore",P1])
-		return self
-
-	Func engineStore_2 P1,P2
-		java_do("call",[nHandle,"engineStore",P1,P2])
+		java_do("callone",[nHandle,"engineStore",P1])
 		return self
 
 # java.security.MessageDigestSpi (abstract)
@@ -2604,17 +2381,8 @@ Class MessageDigest from MessageDigestSpi
 	Func init
 		return self
 
-	Func digest
-		return jFinish(java_do("call",[nHandle,"digest"]))
-
-	Func digest_0
-		return jFinish(java_do("call",[nHandle,"digest"]))
-
-	Func digest_1 P1
-		return jFinish(java_do("call",[nHandle,"digest",P1]))
-
-	Func digest_3 P1,P2,P3
-		return java_do("call",[nHandle,"digest",P1,P2,P3])
+	Func digest P1
+		return jFinish(java_do("callone",[nHandle,"digest",P1]))
 
 	Func getAlgorithm
 		return jFinish(java_do("call",[nHandle,"getAlgorithm"]))
@@ -2623,19 +2391,10 @@ Class MessageDigest from MessageDigestSpi
 		return java_do("call",[nHandle,"getDigestLength"])
 
 	Func getInstance P1
-		return jFinish(java_do("scall",["java.security.MessageDigest","getInstance",P1]))
-
-	Func getInstance_1 P1
-		return jFinish(java_do("scall",["java.security.MessageDigest","getInstance",P1]))
-
-	Func getInstance_2 P1,P2
-		return jFinish(java_do("scall",["java.security.MessageDigest","getInstance",P1,P2]))
+		return jFinish(java_do("scallone",["java.security.MessageDigest","getInstance",P1]))
 
 	Func getProvider
 		return jFinish(java_do("call",[nHandle,"getProvider"]))
-
-	Func isEqual_1 P1
-		return java_do("scall",["java.security.MessageDigest","isEqual",P1])
 
 	Func isEqual P1,P2
 		return java_do("scall",["java.security.MessageDigest","isEqual",P1,P2])
@@ -2645,15 +2404,7 @@ Class MessageDigest from MessageDigestSpi
 		return self
 
 	Func update P1
-		java_do("call",[nHandle,"update",P1])
-		return self
-
-	Func update_1 P1
-		java_do("call",[nHandle,"update",P1])
-		return self
-
-	Func update_3 P1,P2,P3
-		java_do("call",[nHandle,"update",P1,P2,P3])
+		java_do("callone",[nHandle,"update",P1])
 		return self
 
 # java.security.NoSuchAlgorithmException (class)
@@ -2722,13 +2473,7 @@ Class PEMDecoder from Object
 		return self
 
 	Func decode P1
-		return jFinish(java_do("call",[nHandle,"decode",P1]))
-
-	Func decode_1 P1
-		return jFinish(java_do("call",[nHandle,"decode",P1]))
-
-	Func decode_2 P1,P2
-		return jFinish(java_do("call",[nHandle,"decode",P1,P2]))
+		return jFinish(java_do("callone",[nHandle,"decode",P1]))
 
 	Func of
 		return jFinish(java_do("scall",["java.security.PEMDecoder","of"]))
@@ -2918,17 +2663,8 @@ Class Policy from Object
 	Func init
 		return self
 
-	Func getInstance_1 P1
-		return jFinish(java_do("scall",["java.security.Policy","getInstance",P1]))
-
-	Func getInstance P1,P2
-		return jFinish(java_do("scall",["java.security.Policy","getInstance",P1,P2]))
-
-	Func getInstance_2 P1,P2
-		return jFinish(java_do("scall",["java.security.Policy","getInstance",P1,P2]))
-
-	Func getInstance_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.security.Policy","getInstance",P1,P2,P3]))
+	Func getInstance P1
+		return jFinish(java_do("scallone",["java.security.Policy","getInstance",P1]))
 
 	Func getParameters
 		return jFinish(java_do("call",[nHandle,"getParameters"]))
@@ -2944,9 +2680,6 @@ Class Policy from Object
 
 	Func getType
 		return jFinish(java_do("call",[nHandle,"getType"]))
-
-	Func implies_1 P1
-		return java_do("call",[nHandle,"implies",P1])
 
 	Func implies P1,P2
 		return java_do("call",[nHandle,"implies",P1,P2])
@@ -3036,9 +2769,6 @@ Class Principal from JavaObject
 
 	Func implies P1
 		return java_do("call",[nHandle,"implies",P1])
-
-	Func toString
-		return jFinish(java_do("call",[nHandle,"toString"]))
 
 # java.security.PrivateKey (interface)
 Class PrivateKey from JavaObject
@@ -3349,16 +3079,7 @@ Class SecureRandom from Random
 		return jFinish(java_do("call",[nHandle,"getAlgorithm"]))
 
 	Func getInstance P1
-		return jFinish(java_do("scall",["java.security.SecureRandom","getInstance",P1]))
-
-	Func getInstance_1 P1
-		return jFinish(java_do("scall",["java.security.SecureRandom","getInstance",P1]))
-
-	Func getInstance_2 P1,P2
-		return jFinish(java_do("scall",["java.security.SecureRandom","getInstance",P1,P2]))
-
-	Func getInstance_3 P1,P2,P3
-		return jFinish(java_do("scall",["java.security.SecureRandom","getInstance",P1,P2,P3]))
+		return jFinish(java_do("scallone",["java.security.SecureRandom","getInstance",P1]))
 
 	Func getInstanceStrong
 		return jFinish(java_do("scall",["java.security.SecureRandom","getInstanceStrong"]))
@@ -3372,24 +3093,8 @@ Class SecureRandom from Random
 	Func getSeed P1
 		return jFinish(java_do("scall",["java.security.SecureRandom","getSeed",P1]))
 
-	Func nextBytes_1 P1
-		java_do("call",[nHandle,"nextBytes",P1])
-		return self
-
-	Func nextBytes_2 P1,P2
-		java_do("call",[nHandle,"nextBytes",P1,P2])
-		return self
-
-	Func reseed
-		java_do("call",[nHandle,"reseed"])
-		return self
-
-	Func reseed_0
-		java_do("call",[nHandle,"reseed"])
-		return self
-
-	Func reseed_1 P1
-		java_do("call",[nHandle,"reseed",P1])
+	Func reseed P1
+		java_do("callone",[nHandle,"reseed",P1])
 		return self
 
 # java.security.SecureRandomParameters (interface)
@@ -3458,9 +3163,6 @@ Class Security from Object
 	Func addProvider P1
 		return java_do("scall",["java.security.Security","addProvider",P1])
 
-	Func getAlgorithmProperty_1 P1
-		return jFinish(java_do("scall",["java.security.Security","getAlgorithmProperty",P1]))
-
 	Func getAlgorithmProperty P1,P2
 		return jFinish(java_do("scall",["java.security.Security","getAlgorithmProperty",P1,P2]))
 
@@ -3473,27 +3175,14 @@ Class Security from Object
 	Func getProvider P1
 		return jFinish(java_do("scall",["java.security.Security","getProvider",P1]))
 
-	Func getProviders
-		return jFinish(java_do("scall",["java.security.Security","getProviders"]))
-
-	Func getProviders_0
-		return jFinish(java_do("scall",["java.security.Security","getProviders"]))
-
-	Func getProviders_1 P1
-		return jFinish(java_do("scall",["java.security.Security","getProviders",P1]))
-
-	Func insertProviderAt_1 P1
-		return java_do("scall",["java.security.Security","insertProviderAt",P1])
+	Func getProviders P1
+		return jFinish(java_do("scallone",["java.security.Security","getProviders",P1]))
 
 	Func insertProviderAt P1,P2
 		return java_do("scall",["java.security.Security","insertProviderAt",P1,P2])
 
 	Func removeProvider P1
 		java_do("scall",["java.security.Security","removeProvider",P1])
-		return 1
-
-	Func setProperty_1 P1
-		java_do("scall",["java.security.Security","setProperty",P1])
 		return 1
 
 	Func setProperty P1,P2
@@ -3571,13 +3260,7 @@ Class SecuritySignature from SignatureSpi
 		return jFinish(java_do("call",[nHandle,"getAlgorithm"]))
 
 	Func getInstance P1
-		return jFinish(java_do("scall",["java.security.Signature","getInstance",P1]))
-
-	Func getInstance_1 P1
-		return jFinish(java_do("scall",["java.security.Signature","getInstance",P1]))
-
-	Func getInstance_2 P1,P2
-		return jFinish(java_do("scall",["java.security.Signature","getInstance",P1,P2]))
+		return jFinish(java_do("scallone",["java.security.Signature","getInstance",P1]))
 
 	Func getParameter P1
 		return jFinish(java_do("call",[nHandle,"getParameter",P1]))
@@ -3589,15 +3272,7 @@ Class SecuritySignature from SignatureSpi
 		return jFinish(java_do("call",[nHandle,"getProvider"]))
 
 	Func initSign P1
-		java_do("call",[nHandle,"initSign",P1])
-		return self
-
-	Func initSign_1 P1
-		java_do("call",[nHandle,"initSign",P1])
-		return self
-
-	Func initSign_2 P1,P2
-		java_do("call",[nHandle,"initSign",P1,P2])
+		java_do("callone",[nHandle,"initSign",P1])
 		return self
 
 	Func initVerify P1
@@ -3605,49 +3280,18 @@ Class SecuritySignature from SignatureSpi
 		return self
 
 	Func setParameter P1
-		java_do("call",[nHandle,"setParameter",P1])
+		java_do("callone",[nHandle,"setParameter",P1])
 		return self
 
-	Func setParameter_1 P1
-		java_do("call",[nHandle,"setParameter",P1])
-		return self
-
-	Func setParameter_2 P1,P2
-		java_do("call",[nHandle,"setParameter",P1,P2])
-		return self
-
-	Func sign_1 P1
-		return java_do("call",[nHandle,"sign",P1])
-
-	Func sign
-		return jFinish(java_do("call",[nHandle,"sign"]))
-
-	Func sign_0
-		return jFinish(java_do("call",[nHandle,"sign"]))
-
-	Func sign_3 P1,P2,P3
-		return java_do("call",[nHandle,"sign",P1,P2,P3])
+	Func sign P1
+		return jFinish(java_do("callone",[nHandle,"sign",P1]))
 
 	Func update P1
-		java_do("call",[nHandle,"update",P1])
-		return self
-
-	Func update_1 P1
-		java_do("call",[nHandle,"update",P1])
-		return self
-
-	Func update_3 P1,P2,P3
-		java_do("call",[nHandle,"update",P1,P2,P3])
+		java_do("callone",[nHandle,"update",P1])
 		return self
 
 	Func verify P1
-		return java_do("call",[nHandle,"verify",P1])
-
-	Func verify_1 P1
-		return java_do("call",[nHandle,"verify",P1])
-
-	Func verify_3 P1,P2,P3
-		return java_do("call",[nHandle,"verify",P1,P2,P3])
+		return java_do("callone",[nHandle,"verify",P1])
 
 # java.security.SignatureException (class)
 Class SignatureException from GeneralSecurityException
@@ -3701,9 +3345,6 @@ Class SignedObject from Object
 
 	Func getSignature
 		return jFinish(java_do("call",[nHandle,"getSignature"]))
-
-	Func verify_1 P1
-		return java_do("call",[nHandle,"verify",P1])
 
 	Func verify P1,P2
 		return java_do("call",[nHandle,"verify",P1,P2])

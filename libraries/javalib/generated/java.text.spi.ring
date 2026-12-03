@@ -103,20 +103,11 @@ Class DateFormatProvider from LocaleServiceProvider
 	Func init
 		return self
 
-	Func getDateInstance_1 P1
-		return jFinish(java_do("call",[nHandle,"getDateInstance",P1]))
-
 	Func getDateInstance P1,P2
 		return jFinish(java_do("call",[nHandle,"getDateInstance",P1,P2]))
 
-	Func getDateTimeInstance_1 P1
-		return jFinish(java_do("call",[nHandle,"getDateTimeInstance",P1]))
-
 	Func getDateTimeInstance P1,P2,P3
 		return jFinish(java_do("call",[nHandle,"getDateTimeInstance",P1,P2,P3]))
-
-	Func getTimeInstance_1 P1
-		return jFinish(java_do("call",[nHandle,"getTimeInstance",P1]))
 
 	Func getTimeInstance P1,P2
 		return jFinish(java_do("call",[nHandle,"getTimeInstance",P1,P2]))
@@ -189,9 +180,6 @@ Class NumberFormatProvider from LocaleServiceProvider
 
 	Func init
 		return self
-
-	Func getCompactNumberInstance_1 P1
-		return jFinish(java_do("call",[nHandle,"getCompactNumberInstance",P1]))
 
 	Func getCompactNumberInstance P1,P2
 		return jFinish(java_do("call",[nHandle,"getCompactNumberInstance",P1,P2]))
