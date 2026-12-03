@@ -6,6 +6,7 @@ using { "javax.swing" "java.awt" }
 aBoard = list(9)            # "" , "X" or "O"
 cTurn = "X"
 lOver = false
+nMoves = 0
 aButtons = []
 
 oFrame = new JFrame("Tic-tac-toe")
@@ -47,7 +48,8 @@ func onPlay aArgs
 		lOver = true
 		return
 	ok
-	if not find(aBoard,"")
+	nMoves++
+	if nMoves = 9
 		oStatus.setText("A draw")
 		lOver = true
 		return
@@ -66,6 +68,7 @@ func onNew aArgs
 	next
 	cTurn = "X"
 	lOver = false
+	nMoves = 0
 	oStatus.setText("X plays")
 
 # the eight lines of three cells

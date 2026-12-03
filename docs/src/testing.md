@@ -27,6 +27,7 @@ sh samples/UsingJava/tests/run.sh [path/to/ring]
 | `t13_jdbc` | JDBC helpers with a fake driver (`data/fakedb.jar`) |
 | `t14_statics` | the global objects `System`, `Math`, `Integer`, `String` ... and the lazy start of the JVM |
 | `t15_bundle` | `bundle.ring`: the generated classes next to a program made by ring2exe |
+| `t19_apps` | the buttons of the applications do what they say (a copy of the program presses them and prints what it sees) |
 | `t18_speed` | the caches and shortcuts do not change what a call does: the overload for each kind of values, prototype objects, deferred default objects, the release of handles |
 | `t17_mixins` | an object that is several interfaces at once: the combined Ring class (a compiled class that implements `Runnable`, `Comparable` and `Supplier`), `List.of` |
 | `t16_tutorials` | every tutorial and every application runs without an error (the windows close by themselves; needs the package installed and a display) |

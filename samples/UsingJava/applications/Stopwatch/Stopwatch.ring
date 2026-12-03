@@ -45,20 +45,18 @@ func elapsed
 	return nTotal
 
 func format nSeconds
-	nMinutes = floor(nSeconds / 60)
-	nRest = nSeconds - nMinutes * 60
+	nTenths = floor(nSeconds * 10)
+	nMinutes = floor(nTenths / 600)
+	nWhole = floor((nTenths % 600) / 10)
 	cMinutes = "" + nMinutes
 	if nMinutes < 10
 		cMinutes = "0" + cMinutes
 	ok
-	cSeconds = "" + (floor(nRest * 10) / 10)
-	if not substr(cSeconds,".")
-		cSeconds += ".0"
-	ok
-	if nRest < 10
+	cSeconds = "" + nWhole
+	if nWhole < 10
 		cSeconds = "0" + cSeconds
 	ok
-	return cMinutes + ":" + cSeconds
+	return cMinutes + ":" + cSeconds + "." + (nTenths % 10)
 
 func tick aArgs
 	oTime.setText(format(elapsed()))

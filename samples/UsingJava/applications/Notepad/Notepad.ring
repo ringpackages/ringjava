@@ -54,19 +54,25 @@ func onNew aArgs
 func onOpen aArgs
 	oChooser = new JFileChooser
 	if oChooser.showOpenDialog(oFrame) = 0
-		cFile = oChooser.getSelectedFile().getAbsolutePath()
-		oPath = (new File).@New([cFile]).toPath()
-		oText.setText(new String(Files.readAllBytes(oPath),StandardCharsets.UTF_8))
-		lChanged = false
-		title()
+		openFile(oChooser.getSelectedFile().getAbsolutePath())
 	ok
+
+func openFile cPath
+	cFile = cPath
+	oPath = (new File).@New([cFile]).toPath()
+	oText.setText((new String).@New([Files.readAllBytes(oPath),StandardCharsets.UTF_8]).toString())
+	lChanged = false
+	title()
 
 func onSave aArgs
 	if cFile = ""
 		return onSaveAs(aArgs)
 	ok
+	saveFile()
+
+func saveFile
 	oPath = (new File).@New([cFile]).toPath()
-	Files.write(oPath,oText.getText(NULL).getBytes(StandardCharsets.UTF_8),jArray("java.nio.file.OpenOption",[]))
+	Files.write([oPath,(new String(oText.getText(NULL))).getBytes(StandardCharsets.UTF_8),jArray("java.nio.file.OpenOption",[])])
 	lChanged = false
 	oStatus.setText(" Saved " + cFile)
 
@@ -75,7 +81,7 @@ func onSaveAs aArgs
 	if oChooser.showSaveDialog(oFrame) = 0
 		cFile = oChooser.getSelectedFile().getAbsolutePath()
 		title()
-		onSave(NULL)
+		saveFile()
 	ok
 
 func onExit aArgs

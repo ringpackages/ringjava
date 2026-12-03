@@ -140,19 +140,19 @@ oDb.<span class="f">close</span>()
 	oStatus.<span class="f">setText</span>(<span class="s">" "</span> + len(aRows) + <span class="s">" contacts"</span>)
 
 <span class="k">func</span> <span class="f">onSearch</span> aArgs
-	load_rows(oSearch.<span class="f">getText</span>())
+	load_rows(oSearch.<span class="f">getText</span>(<span class="k">NULL</span>))
 
 <span class="k">func</span> <span class="f">onAdd</span> aArgs
-	cName = oName.<span class="f">getText</span>()
+	cName = oName.<span class="f">getText</span>(<span class="k">NULL</span>)
 	<span class="k">if</span> trim(cName) = <span class="s">""</span>
 		oStatus.<span class="f">setText</span>(<span class="s">" The name is required"</span>)
 		<span class="k">return</span>
 	<span class="k">ok</span>
-	jSqlExec(oDb,<span class="s">"insert into contact (name, phone, city) values (?, ?, ?)"</span>,[cName,oPhone.<span class="f">getText</span>(),oCity.<span class="f">getText</span>()])
+	jSqlExec(oDb,<span class="s">"insert into contact (name, phone, city) values (?, ?, ?)"</span>,[cName,oPhone.<span class="f">getText</span>(<span class="k">NULL</span>),oCity.<span class="f">getText</span>(<span class="k">NULL</span>)])
 	oName.<span class="f">setText</span>(<span class="s">""</span>)
 	oPhone.<span class="f">setText</span>(<span class="s">""</span>)
 	oCity.<span class="f">setText</span>(<span class="s">""</span>)
-	load_rows(oSearch.<span class="f">getText</span>())
+	load_rows(oSearch.<span class="f">getText</span>(<span class="k">NULL</span>))
 
 <span class="k">func</span> <span class="f">onDelete</span> aArgs
 	nRow = oTable.<span class="f">getSelectedRow</span>()
@@ -162,7 +162,7 @@ oDb.<span class="f">close</span>()
 	<span class="k">ok</span>
 	nId = oModel.<span class="f">getValueAt</span>(oTable.<span class="f">convertRowIndexToModel</span>(nRow),<span class="n">0</span>)
 	jSqlExec(oDb,<span class="s">"delete from contact where id = ?"</span>,[nId])
-	load_rows(oSearch.<span class="f">getText</span>())</code></pre></div></details></div></div><div class="item" id="color-mixer"><div class="pic"><img src="img/shots/app-ColorMixer.png" alt="Color Mixer" loading="lazy"></div><div class="info"><h3>Color Mixer</h3><p>A color mixer: three sliders make a color; the page shows the color, its hex code and the name of the nearest basic color.</p><div class="run"><code>cd samples/UsingJava/applications/ColorMixer  then  ring ColorMixer.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A color mixer: three sliders make a color; the page shows the color, its hex code and the name of the nearest basic color.</span>
+	load_rows(oSearch.<span class="f">getText</span>(<span class="k">NULL</span>))</code></pre></div></details></div></div><div class="item" id="color-mixer"><div class="pic"><img src="img/shots/app-ColorMixer.png" alt="Color Mixer" loading="lazy"></div><div class="info"><h3>Color Mixer</h3><p>A color mixer: three sliders make a color; the page shows the color, its hex code and the name of the nearest basic color.</p><div class="run"><code>cd samples/UsingJava/applications/ColorMixer  then  ring ColorMixer.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A color mixer: three sliders make a color; the page shows the color, its hex code and the name of the nearest basic color.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
 using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> }
@@ -600,19 +600,25 @@ jMainLoop()
 <span class="k">func</span> <span class="f">onOpen</span> aArgs
 	oChooser = <span class="k">new</span> <span class="t">JFileChooser</span>
 	<span class="k">if</span> oChooser.<span class="f">showOpenDialog</span>(oFrame) = <span class="n">0</span>
-		cFile = oChooser.<span class="f">getSelectedFile</span>().<span class="f">getAbsolutePath</span>()
-		oPath = (<span class="k">new</span> <span class="t">File</span>).@<span class="k">New</span>([<span class="t">cFile</span>]).<span class="f">toPath</span>()
-		oText.<span class="f">setText</span>(<span class="k">new</span> <span class="t">String</span>(Files.<span class="f">readAllBytes</span>(oPath),StandardCharsets.UTF_8))
-		lChanged = <span class="k">false</span>
-		title()
+		openFile(oChooser.<span class="f">getSelectedFile</span>().<span class="f">getAbsolutePath</span>())
 	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">openFile</span> cPath
+	cFile = cPath
+	oPath = (<span class="k">new</span> <span class="t">File</span>).@<span class="k">New</span>([<span class="t">cFile</span>]).<span class="f">toPath</span>()
+	oText.<span class="f">setText</span>((<span class="k">new</span> <span class="t">String</span>).@<span class="k">New</span>([<span class="t">Files</span>.<span class="f">readAllBytes</span>(oPath),StandardCharsets.UTF_8]).<span class="f">toString</span>())
+	lChanged = <span class="k">false</span>
+	title()
 
 <span class="k">func</span> <span class="f">onSave</span> aArgs
 	<span class="k">if</span> cFile = <span class="s">""</span>
 		<span class="k">return</span> onSaveAs(aArgs)
 	<span class="k">ok</span>
+	saveFile()
+
+<span class="k">func</span> <span class="f">saveFile</span>
 	oPath = (<span class="k">new</span> <span class="t">File</span>).@<span class="k">New</span>([<span class="t">cFile</span>]).<span class="f">toPath</span>()
-	Files.<span class="f">write</span>(oPath,oText.<span class="f">getText</span>(<span class="k">NULL</span>).<span class="f">getBytes</span>(StandardCharsets.UTF_8),jArray(<span class="s">"java.nio.file.OpenOption"</span>,[]))
+	Files.<span class="f">write</span>([oPath,(<span class="k">new</span> <span class="t">String</span>(oText.<span class="f">getText</span>(<span class="k">NULL</span>))).<span class="f">getBytes</span>(StandardCharsets.UTF_8),jArray(<span class="s">"java.nio.file.OpenOption"</span>,[])])
 	lChanged = <span class="k">false</span>
 	oStatus.<span class="f">setText</span>(<span class="s">" Saved "</span> + cFile)
 
@@ -621,7 +627,7 @@ jMainLoop()
 	<span class="k">if</span> oChooser.<span class="f">showSaveDialog</span>(oFrame) = <span class="n">0</span>
 		cFile = oChooser.<span class="f">getSelectedFile</span>().<span class="f">getAbsolutePath</span>()
 		title()
-		onSave(<span class="k">NULL</span>)
+		saveFile()
 	<span class="k">ok</span>
 
 <span class="k">func</span> <span class="f">onExit</span> aArgs
@@ -700,7 +706,7 @@ jMainLoop()
 
 <span class="k">func</span> <span class="f">onCopy</span> aArgs
 	oClipboard = jStatic(<span class="s">"java.awt.Toolkit"</span>,<span class="s">"getDefaultToolkit"</span>,[]).<span class="f">getSystemClipboard</span>()
-	oClipboard.<span class="f">setContents</span>([(<span class="k">new</span> <span class="t">StringSelection</span>).@<span class="k">New</span>([<span class="t">oPassword</span>.<span class="f">getText</span>(<span class="k">NULL</span>)]),<span class="k">NULL</span>])</code></pre></div></details></div></div><div class="item" id="snake-game"><div class="pic"><img src="img/shots/app-SnakeGame.png" alt="Snake Game" loading="lazy"></div><div class="info"><h3>Snake Game</h3><p>Snake: arrow keys steer, a timer moves the snake, the board is a picture that the timer draws again.</p><div class="run"><code>cd samples/UsingJava/applications/SnakeGame  then  ring SnakeGame.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Snake: arrow keys steer, a timer moves the snake, the board is a picture that the timer draws again.</span>
+	oClipboard.<span class="f">setContents</span>(<span class="k">new</span> <span class="t">StringSelection</span>(oPassword.<span class="f">getText</span>(<span class="k">NULL</span>)),<span class="k">NULL</span>)</code></pre></div></details></div></div><div class="item" id="snake-game"><div class="pic"><img src="img/shots/app-SnakeGame.png" alt="Snake Game" loading="lazy"></div><div class="info"><h3>Snake Game</h3><p>Snake: arrow keys steer, a timer moves the snake, the board is a picture that the timer draws again.</p><div class="run"><code>cd samples/UsingJava/applications/SnakeGame  then  ring SnakeGame.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Snake: arrow keys steer, a timer moves the snake, the board is a picture that the timer draws again.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
 using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> <span class="s">"java.awt.image"</span> <span class="s">"java.awt.event"</span> }
@@ -869,20 +875,18 @@ oTimer.<span class="f">stop</span>()
 	<span class="k">return</span> nTotal
 
 <span class="k">func</span> <span class="f">format</span> nSeconds
-	nMinutes = floor(nSeconds / <span class="n">60</span>)
-	nRest = nSeconds - nMinutes * <span class="n">60</span>
+	nTenths = floor(nSeconds * <span class="n">10</span>)
+	nMinutes = floor(nTenths / <span class="n">600</span>)
+	nWhole = floor((nTenths % <span class="n">600</span>) / <span class="n">10</span>)
 	cMinutes = <span class="s">""</span> + nMinutes
 	<span class="k">if</span> nMinutes &lt; <span class="n">10</span>
 		cMinutes = <span class="s">"0"</span> + cMinutes
 	<span class="k">ok</span>
-	cSeconds = <span class="s">""</span> + (floor(nRest * <span class="n">10</span>) / <span class="n">10</span>)
-	<span class="k">if</span> <span class="k">not</span> substr(cSeconds,<span class="s">"."</span>)
-		cSeconds += <span class="s">".0"</span>
-	<span class="k">ok</span>
-	<span class="k">if</span> nRest &lt; <span class="n">10</span>
+	cSeconds = <span class="s">""</span> + nWhole
+	<span class="k">if</span> nWhole &lt; <span class="n">10</span>
 		cSeconds = <span class="s">"0"</span> + cSeconds
 	<span class="k">ok</span>
-	<span class="k">return</span> cMinutes + <span class="s">":"</span> + cSeconds
+	<span class="k">return</span> cMinutes + <span class="s">":"</span> + cSeconds + <span class="s">"."</span> + (nTenths % <span class="n">10</span>)
 
 <span class="k">func</span> <span class="f">tick</span> aArgs
 	oTime.<span class="f">setText</span>(format(elapsed()))
@@ -916,6 +920,7 @@ using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> }
 aBoard = list(<span class="n">9</span>)            <span class="c"># "" , "X" or "O"</span>
 cTurn = <span class="s">"X"</span>
 lOver = <span class="k">false</span>
+nMoves = <span class="n">0</span>
 aButtons = []
 
 oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Tic-tac-toe"</span>)
@@ -957,7 +962,8 @@ jMainLoop()
 		lOver = <span class="k">true</span>
 		<span class="k">return</span>
 	<span class="k">ok</span>
-	<span class="k">if</span> <span class="k">not</span> find(aBoard,<span class="s">""</span>)
+	nMoves++
+	<span class="k">if</span> nMoves = <span class="n">9</span>
 		oStatus.<span class="f">setText</span>(<span class="s">"A draw"</span>)
 		lOver = <span class="k">true</span>
 		<span class="k">return</span>
@@ -976,6 +982,7 @@ jMainLoop()
 	<span class="k">next</span>
 	cTurn = <span class="s">"X"</span>
 	lOver = <span class="k">false</span>
+	nMoves = <span class="n">0</span>
 	oStatus.<span class="f">setText</span>(<span class="s">"X plays"</span>)
 
 <span class="c"># the eight lines of three cells</span>
@@ -1055,7 +1062,7 @@ jMainLoop()
 		<span class="k">return</span>
 	<span class="k">ok</span>
 	cText = trim(oValue.<span class="f">getText</span>(<span class="k">NULL</span>))
-	<span class="k">if</span> cText = <span class="s">""</span> <span class="k">or</span> <span class="k">not</span> isNumber(cText)
+	<span class="k">if</span> <span class="k">not</span> isNumeric(cText)
 		oResult.<span class="f">setText</span>(<span class="s">"-"</span>)
 		<span class="k">return</span>
 	<span class="k">ok</span>
@@ -1066,7 +1073,37 @@ jMainLoop()
 		aUnits = aKinds[nKind][<span class="n">2</span>]
 		nResult = nValue * aUnits[nFrom][<span class="n">2</span>] / aUnits[nTo][<span class="n">2</span>]
 	<span class="k">ok</span>
-	oResult.<span class="f">setText</span>(<span class="s">""</span> + (floor(nResult * <span class="n">10000</span> + <span class="n">0.5</span>) / <span class="n">10000</span>))
+	oResult.<span class="f">setText</span>(nice(floor(nResult * <span class="n">10000</span> + <span class="n">0.5</span>) / <span class="n">10000</span>))
+
+<span class="c"># a number as text with up to four decimals and no zeros at the end</span>
+<span class="k">func</span> <span class="f">nice</span> nNumber
+	decimals(<span class="n">4</span>)
+	cText = <span class="s">""</span> + nNumber
+	<span class="k">if</span> substr(cText,<span class="s">"."</span>)
+		<span class="k">while</span> right(cText,<span class="n">1</span>) = <span class="s">"0"</span>
+			cText = left(cText,len(cText) - <span class="n">1</span>)
+		<span class="k">end</span>
+		<span class="k">if</span> right(cText,<span class="n">1</span>) = <span class="s">"."</span>
+			cText = left(cText,len(cText) - <span class="n">1</span>)
+		<span class="k">ok</span>
+	<span class="k">ok</span>
+	<span class="k">return</span> cText
+
+<span class="c"># a number as text: an optional minus, digits and at most one point</span>
+<span class="k">func</span> <span class="f">isNumeric</span> cText
+	nPoints = <span class="n">0</span>
+	<span class="k">if</span> cText = <span class="s">""</span>
+		<span class="k">return</span> <span class="k">false</span>
+	<span class="k">ok</span>
+	<span class="k">for</span> nI = <span class="n">1</span> <span class="k">to</span> len(cText)
+		cChar = cText[nI]
+		<span class="k">if</span> cChar = <span class="s">"."</span>
+			nPoints++
+		<span class="k">but</span> <span class="k">not</span> (isdigit(cChar) <span class="k">or</span> (cChar = <span class="s">"-"</span> <span class="k">and</span> nI = <span class="n">1</span> <span class="k">and</span> len(cText) &gt; <span class="n">1</span>))
+			<span class="k">return</span> <span class="k">false</span>
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	<span class="k">return</span> nPoints &lt;= <span class="n">1</span> <span class="k">and</span> cText != <span class="s">"."</span> <span class="k">and</span> cText != <span class="s">"-"</span>
 
 <span class="c"># 1 = Celsius, 2 = Fahrenheit, 3 = Kelvin: through Celsius</span>
 <span class="k">func</span> <span class="f">convertTemperature</span> nValue,nFrom,nTo

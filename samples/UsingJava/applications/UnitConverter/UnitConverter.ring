@@ -67,7 +67,7 @@ func onConvert aArgs
 		return
 	ok
 	cText = trim(oValue.getText(NULL))
-	if cText = "" or not isNumber(cText)
+	if not isNumeric(cText)
 		oResult.setText("-")
 		return
 	ok
@@ -78,7 +78,37 @@ func onConvert aArgs
 		aUnits = aKinds[nKind][2]
 		nResult = nValue * aUnits[nFrom][2] / aUnits[nTo][2]
 	ok
-	oResult.setText("" + (floor(nResult * 10000 + 0.5) / 10000))
+	oResult.setText(nice(floor(nResult * 10000 + 0.5) / 10000))
+
+# a number as text with up to four decimals and no zeros at the end
+func nice nNumber
+	decimals(4)
+	cText = "" + nNumber
+	if substr(cText,".")
+		while right(cText,1) = "0"
+			cText = left(cText,len(cText) - 1)
+		end
+		if right(cText,1) = "."
+			cText = left(cText,len(cText) - 1)
+		ok
+	ok
+	return cText
+
+# a number as text: an optional minus, digits and at most one point
+func isNumeric cText
+	nPoints = 0
+	if cText = ""
+		return false
+	ok
+	for nI = 1 to len(cText)
+		cChar = cText[nI]
+		if cChar = "."
+			nPoints++
+		but not (isdigit(cChar) or (cChar = "-" and nI = 1 and len(cText) > 1))
+			return false
+		ok
+	next
+	return nPoints <= 1 and cText != "." and cText != "-"
 
 # 1 = Celsius, 2 = Fahrenheit, 3 = Kelvin: through Celsius
 func convertTemperature nValue,nFrom,nTo

@@ -63,19 +63,19 @@ func load_rows cFilter
 	oStatus.setText(" " + len(aRows) + " contacts")
 
 func onSearch aArgs
-	load_rows(oSearch.getText())
+	load_rows(oSearch.getText(NULL))
 
 func onAdd aArgs
-	cName = oName.getText()
+	cName = oName.getText(NULL)
 	if trim(cName) = ""
 		oStatus.setText(" The name is required")
 		return
 	ok
-	jSqlExec(oDb,"insert into contact (name, phone, city) values (?, ?, ?)",[cName,oPhone.getText(),oCity.getText()])
+	jSqlExec(oDb,"insert into contact (name, phone, city) values (?, ?, ?)",[cName,oPhone.getText(NULL),oCity.getText(NULL)])
 	oName.setText("")
 	oPhone.setText("")
 	oCity.setText("")
-	load_rows(oSearch.getText())
+	load_rows(oSearch.getText(NULL))
 
 func onDelete aArgs
 	nRow = oTable.getSelectedRow()
@@ -85,4 +85,4 @@ func onDelete aArgs
 	ok
 	nId = oModel.getValueAt(oTable.convertRowIndexToModel(nRow),0)
 	jSqlExec(oDb,"delete from contact where id = ?",[nId])
-	load_rows(oSearch.getText())
+	load_rows(oSearch.getText(NULL))

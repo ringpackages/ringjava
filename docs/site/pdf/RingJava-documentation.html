@@ -652,19 +652,19 @@ oDb.<span class="f">close</span>()
 	oStatus.<span class="f">setText</span>(<span class="s">" "</span> + len(aRows) + <span class="s">" contacts"</span>)
 
 <span class="k">func</span> <span class="f">onSearch</span> aArgs
-	load_rows(oSearch.<span class="f">getText</span>())
+	load_rows(oSearch.<span class="f">getText</span>(<span class="k">NULL</span>))
 
 <span class="k">func</span> <span class="f">onAdd</span> aArgs
-	cName = oName.<span class="f">getText</span>()
+	cName = oName.<span class="f">getText</span>(<span class="k">NULL</span>)
 	<span class="k">if</span> trim(cName) = <span class="s">""</span>
 		oStatus.<span class="f">setText</span>(<span class="s">" The name is required"</span>)
 		<span class="k">return</span>
 	<span class="k">ok</span>
-	jSqlExec(oDb,<span class="s">"insert into contact (name, phone, city) values (?, ?, ?)"</span>,[cName,oPhone.<span class="f">getText</span>(),oCity.<span class="f">getText</span>()])
+	jSqlExec(oDb,<span class="s">"insert into contact (name, phone, city) values (?, ?, ?)"</span>,[cName,oPhone.<span class="f">getText</span>(<span class="k">NULL</span>),oCity.<span class="f">getText</span>(<span class="k">NULL</span>)])
 	oName.<span class="f">setText</span>(<span class="s">""</span>)
 	oPhone.<span class="f">setText</span>(<span class="s">""</span>)
 	oCity.<span class="f">setText</span>(<span class="s">""</span>)
-	load_rows(oSearch.<span class="f">getText</span>())
+	load_rows(oSearch.<span class="f">getText</span>(<span class="k">NULL</span>))
 
 <span class="k">func</span> <span class="f">onDelete</span> aArgs
 	nRow = oTable.<span class="f">getSelectedRow</span>()
@@ -674,7 +674,7 @@ oDb.<span class="f">close</span>()
 	<span class="k">ok</span>
 	nId = oModel.<span class="f">getValueAt</span>(oTable.<span class="f">convertRowIndexToModel</span>(nRow),<span class="n">0</span>)
 	jSqlExec(oDb,<span class="s">"delete from contact where id = ?"</span>,[nId])
-	load_rows(oSearch.<span class="f">getText</span>())</code></pre></div></details></div></div><div class="item" id="p-applications-color-mixer"><div class="pic"><img src="img/shots/app-ColorMixer.png" alt="Color Mixer"></div><div class="info"><h3>Color Mixer</h3><p>A color mixer: three sliders make a color; the page shows the color, its hex code and the name of the nearest basic color.</p><div class="run"><code>cd samples/UsingJava/applications/ColorMixer  then  ring ColorMixer.ring</code></div><details open><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A color mixer: three sliders make a color; the page shows the color, its hex code and the name of the nearest basic color.</span>
+	load_rows(oSearch.<span class="f">getText</span>(<span class="k">NULL</span>))</code></pre></div></details></div></div><div class="item" id="p-applications-color-mixer"><div class="pic"><img src="img/shots/app-ColorMixer.png" alt="Color Mixer"></div><div class="info"><h3>Color Mixer</h3><p>A color mixer: three sliders make a color; the page shows the color, its hex code and the name of the nearest basic color.</p><div class="run"><code>cd samples/UsingJava/applications/ColorMixer  then  ring ColorMixer.ring</code></div><details open><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A color mixer: three sliders make a color; the page shows the color, its hex code and the name of the nearest basic color.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
 using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> }
@@ -1112,19 +1112,25 @@ jMainLoop()
 <span class="k">func</span> <span class="f">onOpen</span> aArgs
 	oChooser = <span class="k">new</span> <span class="t">JFileChooser</span>
 	<span class="k">if</span> oChooser.<span class="f">showOpenDialog</span>(oFrame) = <span class="n">0</span>
-		cFile = oChooser.<span class="f">getSelectedFile</span>().<span class="f">getAbsolutePath</span>()
-		oPath = (<span class="k">new</span> <span class="t">File</span>).@<span class="k">New</span>([<span class="t">cFile</span>]).<span class="f">toPath</span>()
-		oText.<span class="f">setText</span>(<span class="k">new</span> <span class="t">String</span>(Files.<span class="f">readAllBytes</span>(oPath),StandardCharsets.UTF_8))
-		lChanged = <span class="k">false</span>
-		title()
+		openFile(oChooser.<span class="f">getSelectedFile</span>().<span class="f">getAbsolutePath</span>())
 	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">openFile</span> cPath
+	cFile = cPath
+	oPath = (<span class="k">new</span> <span class="t">File</span>).@<span class="k">New</span>([<span class="t">cFile</span>]).<span class="f">toPath</span>()
+	oText.<span class="f">setText</span>((<span class="k">new</span> <span class="t">String</span>).@<span class="k">New</span>([<span class="t">Files</span>.<span class="f">readAllBytes</span>(oPath),StandardCharsets.UTF_8]).<span class="f">toString</span>())
+	lChanged = <span class="k">false</span>
+	title()
 
 <span class="k">func</span> <span class="f">onSave</span> aArgs
 	<span class="k">if</span> cFile = <span class="s">""</span>
 		<span class="k">return</span> onSaveAs(aArgs)
 	<span class="k">ok</span>
+	saveFile()
+
+<span class="k">func</span> <span class="f">saveFile</span>
 	oPath = (<span class="k">new</span> <span class="t">File</span>).@<span class="k">New</span>([<span class="t">cFile</span>]).<span class="f">toPath</span>()
-	Files.<span class="f">write</span>(oPath,oText.<span class="f">getText</span>(<span class="k">NULL</span>).<span class="f">getBytes</span>(StandardCharsets.UTF_8),jArray(<span class="s">"java.nio.file.OpenOption"</span>,[]))
+	Files.<span class="f">write</span>([oPath,(<span class="k">new</span> <span class="t">String</span>(oText.<span class="f">getText</span>(<span class="k">NULL</span>))).<span class="f">getBytes</span>(StandardCharsets.UTF_8),jArray(<span class="s">"java.nio.file.OpenOption"</span>,[])])
 	lChanged = <span class="k">false</span>
 	oStatus.<span class="f">setText</span>(<span class="s">" Saved "</span> + cFile)
 
@@ -1133,7 +1139,7 @@ jMainLoop()
 	<span class="k">if</span> oChooser.<span class="f">showSaveDialog</span>(oFrame) = <span class="n">0</span>
 		cFile = oChooser.<span class="f">getSelectedFile</span>().<span class="f">getAbsolutePath</span>()
 		title()
-		onSave(<span class="k">NULL</span>)
+		saveFile()
 	<span class="k">ok</span>
 
 <span class="k">func</span> <span class="f">onExit</span> aArgs
@@ -1212,7 +1218,7 @@ jMainLoop()
 
 <span class="k">func</span> <span class="f">onCopy</span> aArgs
 	oClipboard = jStatic(<span class="s">"java.awt.Toolkit"</span>,<span class="s">"getDefaultToolkit"</span>,[]).<span class="f">getSystemClipboard</span>()
-	oClipboard.<span class="f">setContents</span>([(<span class="k">new</span> <span class="t">StringSelection</span>).@<span class="k">New</span>([<span class="t">oPassword</span>.<span class="f">getText</span>(<span class="k">NULL</span>)]),<span class="k">NULL</span>])</code></pre></div></details></div></div><div class="item" id="p-applications-snake-game"><div class="pic"><img src="img/shots/app-SnakeGame.png" alt="Snake Game"></div><div class="info"><h3>Snake Game</h3><p>Snake: arrow keys steer, a timer moves the snake, the board is a picture that the timer draws again.</p><div class="run"><code>cd samples/UsingJava/applications/SnakeGame  then  ring SnakeGame.ring</code></div><details open><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Snake: arrow keys steer, a timer moves the snake, the board is a picture that the timer draws again.</span>
+	oClipboard.<span class="f">setContents</span>(<span class="k">new</span> <span class="t">StringSelection</span>(oPassword.<span class="f">getText</span>(<span class="k">NULL</span>)),<span class="k">NULL</span>)</code></pre></div></details></div></div><div class="item" id="p-applications-snake-game"><div class="pic"><img src="img/shots/app-SnakeGame.png" alt="Snake Game"></div><div class="info"><h3>Snake Game</h3><p>Snake: arrow keys steer, a timer moves the snake, the board is a picture that the timer draws again.</p><div class="run"><code>cd samples/UsingJava/applications/SnakeGame  then  ring SnakeGame.ring</code></div><details open><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Snake: arrow keys steer, a timer moves the snake, the board is a picture that the timer draws again.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
 using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> <span class="s">"java.awt.image"</span> <span class="s">"java.awt.event"</span> }
@@ -1381,20 +1387,18 @@ oTimer.<span class="f">stop</span>()
 	<span class="k">return</span> nTotal
 
 <span class="k">func</span> <span class="f">format</span> nSeconds
-	nMinutes = floor(nSeconds / <span class="n">60</span>)
-	nRest = nSeconds - nMinutes * <span class="n">60</span>
+	nTenths = floor(nSeconds * <span class="n">10</span>)
+	nMinutes = floor(nTenths / <span class="n">600</span>)
+	nWhole = floor((nTenths % <span class="n">600</span>) / <span class="n">10</span>)
 	cMinutes = <span class="s">""</span> + nMinutes
 	<span class="k">if</span> nMinutes &lt; <span class="n">10</span>
 		cMinutes = <span class="s">"0"</span> + cMinutes
 	<span class="k">ok</span>
-	cSeconds = <span class="s">""</span> + (floor(nRest * <span class="n">10</span>) / <span class="n">10</span>)
-	<span class="k">if</span> <span class="k">not</span> substr(cSeconds,<span class="s">"."</span>)
-		cSeconds += <span class="s">".0"</span>
-	<span class="k">ok</span>
-	<span class="k">if</span> nRest &lt; <span class="n">10</span>
+	cSeconds = <span class="s">""</span> + nWhole
+	<span class="k">if</span> nWhole &lt; <span class="n">10</span>
 		cSeconds = <span class="s">"0"</span> + cSeconds
 	<span class="k">ok</span>
-	<span class="k">return</span> cMinutes + <span class="s">":"</span> + cSeconds
+	<span class="k">return</span> cMinutes + <span class="s">":"</span> + cSeconds + <span class="s">"."</span> + (nTenths % <span class="n">10</span>)
 
 <span class="k">func</span> <span class="f">tick</span> aArgs
 	oTime.<span class="f">setText</span>(format(elapsed()))
@@ -1428,6 +1432,7 @@ using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> }
 aBoard = list(<span class="n">9</span>)            <span class="c"># "" , "X" or "O"</span>
 cTurn = <span class="s">"X"</span>
 lOver = <span class="k">false</span>
+nMoves = <span class="n">0</span>
 aButtons = []
 
 oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Tic-tac-toe"</span>)
@@ -1469,7 +1474,8 @@ jMainLoop()
 		lOver = <span class="k">true</span>
 		<span class="k">return</span>
 	<span class="k">ok</span>
-	<span class="k">if</span> <span class="k">not</span> find(aBoard,<span class="s">""</span>)
+	nMoves++
+	<span class="k">if</span> nMoves = <span class="n">9</span>
 		oStatus.<span class="f">setText</span>(<span class="s">"A draw"</span>)
 		lOver = <span class="k">true</span>
 		<span class="k">return</span>
@@ -1488,6 +1494,7 @@ jMainLoop()
 	<span class="k">next</span>
 	cTurn = <span class="s">"X"</span>
 	lOver = <span class="k">false</span>
+	nMoves = <span class="n">0</span>
 	oStatus.<span class="f">setText</span>(<span class="s">"X plays"</span>)
 
 <span class="c"># the eight lines of three cells</span>
@@ -1567,7 +1574,7 @@ jMainLoop()
 		<span class="k">return</span>
 	<span class="k">ok</span>
 	cText = trim(oValue.<span class="f">getText</span>(<span class="k">NULL</span>))
-	<span class="k">if</span> cText = <span class="s">""</span> <span class="k">or</span> <span class="k">not</span> isNumber(cText)
+	<span class="k">if</span> <span class="k">not</span> isNumeric(cText)
 		oResult.<span class="f">setText</span>(<span class="s">"-"</span>)
 		<span class="k">return</span>
 	<span class="k">ok</span>
@@ -1578,7 +1585,37 @@ jMainLoop()
 		aUnits = aKinds[nKind][<span class="n">2</span>]
 		nResult = nValue * aUnits[nFrom][<span class="n">2</span>] / aUnits[nTo][<span class="n">2</span>]
 	<span class="k">ok</span>
-	oResult.<span class="f">setText</span>(<span class="s">""</span> + (floor(nResult * <span class="n">10000</span> + <span class="n">0.5</span>) / <span class="n">10000</span>))
+	oResult.<span class="f">setText</span>(nice(floor(nResult * <span class="n">10000</span> + <span class="n">0.5</span>) / <span class="n">10000</span>))
+
+<span class="c"># a number as text with up to four decimals and no zeros at the end</span>
+<span class="k">func</span> <span class="f">nice</span> nNumber
+	decimals(<span class="n">4</span>)
+	cText = <span class="s">""</span> + nNumber
+	<span class="k">if</span> substr(cText,<span class="s">"."</span>)
+		<span class="k">while</span> right(cText,<span class="n">1</span>) = <span class="s">"0"</span>
+			cText = left(cText,len(cText) - <span class="n">1</span>)
+		<span class="k">end</span>
+		<span class="k">if</span> right(cText,<span class="n">1</span>) = <span class="s">"."</span>
+			cText = left(cText,len(cText) - <span class="n">1</span>)
+		<span class="k">ok</span>
+	<span class="k">ok</span>
+	<span class="k">return</span> cText
+
+<span class="c"># a number as text: an optional minus, digits and at most one point</span>
+<span class="k">func</span> <span class="f">isNumeric</span> cText
+	nPoints = <span class="n">0</span>
+	<span class="k">if</span> cText = <span class="s">""</span>
+		<span class="k">return</span> <span class="k">false</span>
+	<span class="k">ok</span>
+	<span class="k">for</span> nI = <span class="n">1</span> <span class="k">to</span> len(cText)
+		cChar = cText[nI]
+		<span class="k">if</span> cChar = <span class="s">"."</span>
+			nPoints++
+		<span class="k">but</span> <span class="k">not</span> (isdigit(cChar) <span class="k">or</span> (cChar = <span class="s">"-"</span> <span class="k">and</span> nI = <span class="n">1</span> <span class="k">and</span> len(cText) &gt; <span class="n">1</span>))
+			<span class="k">return</span> <span class="k">false</span>
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	<span class="k">return</span> nPoints &lt;= <span class="n">1</span> <span class="k">and</span> cText != <span class="s">"."</span> <span class="k">and</span> cText != <span class="s">"-"</span>
 
 <span class="c"># 1 = Celsius, 2 = Fahrenheit, 3 = Kelvin: through Celsius</span>
 <span class="k">func</span> <span class="f">convertTemperature</span> nValue,nFrom,nTo
@@ -1851,7 +1888,7 @@ oReader.<span class="f">close</span>()
 
 oFiles.<span class="f">delete</span>(oPath)
 ? oFiles.<span class="f">exists</span>(oPath,[])                   <span class="c"># 0</span></code></pre></div></details>
-<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>temp file: ringjava8336812162039717640.txt
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>temp file: ringjava14204401730486204298.txt
 33
 first line
 second line
@@ -2780,7 +2817,7 @@ ring checkgenerated.ring                                                        
 <p><code>samples/UsingJava/tests</code> has the automated tests. A test file is a Ring program that loads <code>testlib.ring</code> and calls <code>jtCheck("name", actual, expected)</code>, <code>jtRaises(code, words)</code> and <code>jtSummary()</code>.</p>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>powershell samples/UsingJava/tests/run.ps1 [-Ring path\to\ring.exe] [-JavaHome C:\PL\Java\jdk-25.0.5.1]
 sh samples/UsingJava/tests/run.sh [path/to/ring]</code></pre></div>
-<div class="tablewrap"><table><thead><tr><th>File</th><th>What it tests</th></tr></thead><tbody><tr><td><code>t01_basics</code></td><td>static methods and fields, <code>StringBuilder</code>, <code>String</code>, Unicode, <code>Random</code></td></tr><tr><td><code>t02_collections</code></td><td><code>ArrayList</code>, <code>HashMap</code>, <code>TreeMap</code>, <code>TreeSet</code>, <code>ArrayDeque</code>, iterators, Ring lists as Java collections</td></tr><tr><td><code>t03_conversions</code></td><td>typed values, arrays, bytes, varargs, enums by name, null, <code>instanceof</code></td></tr><tr><td><code>t04_callbacks</code></td><td><code>Comparator</code>, streams, a thread, the other methods of an interface, errors in a callback, an executor</td></tr><tr><td><code>t05_errors</code></td><td>Java exceptions as Ring errors, the messages, <code>jLastException()</code></td></tr><tr><td><code>t06_time_io</code></td><td><code>java.time</code>, files, readers and writers, regex, <code>BigDecimal</code>, <code>BigInteger</code>, system properties</td></tr><tr><td><code>t07_dynamic</code></td><td><code>jNew</code>, <code>jStatic</code>, <code>jClass</code>, fields, boxing, automatic import</td></tr><tr><td><code>t08_memory</code></td><td>the release of Java objects when Ring drops them</td></tr><tr><td><code>t09_classpath</code></td><td><code>jClasspath</code> with a jar of your own, its interface as a callback, the classes made by the generator for the jar</td></tr><tr><td><code>t10_named</code></td><td>named values, <code>NULL</code>, a list of values, <code>@New</code>, <code>@toString</code></td></tr><tr><td><code>t11_gui</code></td><td>Swing without a display (headless): listeners, events inside calls, models, timers, <code>jInvokeLater</code></td></tr><tr><td><code>t12_maven</code></td><td>the Maven resolver on an offline repository: POM parents, BOMs, profiles, exclusions, ranges, cache</td></tr><tr><td><code>t13_jdbc</code></td><td>JDBC helpers with a fake driver (<code>data/fakedb.jar</code>)</td></tr><tr><td><code>t14_statics</code></td><td>the global objects <code>System</code>, <code>Math</code>, <code>Integer</code>, <code>String</code> ... and the lazy start of the JVM</td></tr><tr><td><code>t15_bundle</code></td><td><code>bundle.ring</code>: the generated classes next to a program made by ring2exe</td></tr><tr><td><code>t18_speed</code></td><td>the caches and shortcuts do not change what a call does: the overload for each kind of values, prototype objects, deferred default objects, the release of handles</td></tr><tr><td><code>t17_mixins</code></td><td>an object that is several interfaces at once: the combined Ring class (a compiled class that implements <code>Runnable</code>, <code>Comparable</code> and <code>Supplier</code>), <code>List.of</code></td></tr><tr><td><code>t16_tutorials</code></td><td>every tutorial and every application runs without an error (the windows close by themselves; needs the package installed and a display)</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>File</th><th>What it tests</th></tr></thead><tbody><tr><td><code>t01_basics</code></td><td>static methods and fields, <code>StringBuilder</code>, <code>String</code>, Unicode, <code>Random</code></td></tr><tr><td><code>t02_collections</code></td><td><code>ArrayList</code>, <code>HashMap</code>, <code>TreeMap</code>, <code>TreeSet</code>, <code>ArrayDeque</code>, iterators, Ring lists as Java collections</td></tr><tr><td><code>t03_conversions</code></td><td>typed values, arrays, bytes, varargs, enums by name, null, <code>instanceof</code></td></tr><tr><td><code>t04_callbacks</code></td><td><code>Comparator</code>, streams, a thread, the other methods of an interface, errors in a callback, an executor</td></tr><tr><td><code>t05_errors</code></td><td>Java exceptions as Ring errors, the messages, <code>jLastException()</code></td></tr><tr><td><code>t06_time_io</code></td><td><code>java.time</code>, files, readers and writers, regex, <code>BigDecimal</code>, <code>BigInteger</code>, system properties</td></tr><tr><td><code>t07_dynamic</code></td><td><code>jNew</code>, <code>jStatic</code>, <code>jClass</code>, fields, boxing, automatic import</td></tr><tr><td><code>t08_memory</code></td><td>the release of Java objects when Ring drops them</td></tr><tr><td><code>t09_classpath</code></td><td><code>jClasspath</code> with a jar of your own, its interface as a callback, the classes made by the generator for the jar</td></tr><tr><td><code>t10_named</code></td><td>named values, <code>NULL</code>, a list of values, <code>@New</code>, <code>@toString</code></td></tr><tr><td><code>t11_gui</code></td><td>Swing without a display (headless): listeners, events inside calls, models, timers, <code>jInvokeLater</code></td></tr><tr><td><code>t12_maven</code></td><td>the Maven resolver on an offline repository: POM parents, BOMs, profiles, exclusions, ranges, cache</td></tr><tr><td><code>t13_jdbc</code></td><td>JDBC helpers with a fake driver (<code>data/fakedb.jar</code>)</td></tr><tr><td><code>t14_statics</code></td><td>the global objects <code>System</code>, <code>Math</code>, <code>Integer</code>, <code>String</code> ... and the lazy start of the JVM</td></tr><tr><td><code>t15_bundle</code></td><td><code>bundle.ring</code>: the generated classes next to a program made by ring2exe</td></tr><tr><td><code>t19_apps</code></td><td>the buttons of the applications do what they say (a copy of the program presses them and prints what it sees)</td></tr><tr><td><code>t18_speed</code></td><td>the caches and shortcuts do not change what a call does: the overload for each kind of values, prototype objects, deferred default objects, the release of handles</td></tr><tr><td><code>t17_mixins</code></td><td>an object that is several interfaces at once: the combined Ring class (a compiled class that implements <code>Runnable</code>, <code>Comparable</code> and <code>Supplier</code>), <code>List.of</code></td></tr><tr><td><code>t16_tutorials</code></td><td>every tutorial and every application runs without an error (the windows close by themselves; needs the package installed and a display)</td></tr></tbody></table></div>
 <p>The windows of the samples are checked by <code>samples/UsingJava/gui/run_all.ps1</code> (needs a display; each window closes by itself).</p>
 <p>The generator is checked by <code>tools/javatools/checkgenerated.ring</code>, which loads every generated package.</p>
 <h2 id="p-testing-samples-and-tests">Samples and tests<a class="anchor" href="#p-testing-samples-and-tests">#</a></h2>

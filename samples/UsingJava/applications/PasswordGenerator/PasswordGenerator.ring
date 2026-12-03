@@ -73,4 +73,4 @@ func onGenerate aArgs
 
 func onCopy aArgs
 	oClipboard = jStatic("java.awt.Toolkit","getDefaultToolkit",[]).getSystemClipboard()
-	oClipboard.setContents([(new StringSelection).@New([oPassword.getText(NULL)]),NULL])
+	oClipboard.setContents(new StringSelection(oPassword.getText(NULL)),NULL)
