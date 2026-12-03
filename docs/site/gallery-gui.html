@@ -37,6 +37,7 @@
 <a href="callbacks-threads.html">Callbacks and threads</a>
 <a href="gui.html">Windows and events</a>
 <a href="builders.html">Window builders</a>
+<a href="charts.html">Charts and drawing</a>
 <h4>Tutorials</h4>
 <a href="tutorials.html">Tutorials home</a>
 <a href="tut-01-first-look.html">A first look</a>
@@ -957,7 +958,178 @@ oTimer.<span class="f">stop</span>()
 	oCanvas.<span class="f">setPixels</span>(<span class="n">0</span>,<span class="n">0</span>,nWidth,nHeight,cPixels)
 	oCanvas.<span class="f">update</span>()
 	oStatus.<span class="f">setText</span>(<span class="s">"Frame "</span> + nFrame + <span class="s">": computed in "</span> + floor(nComputed - nStart) + <span class="s">" ms, drawn in "</span> + floor(java_now() - nComputed) + <span class="s">" ms"</span>)
-	lBusy = <span class="k">false</span></code></pre></div></details></div></div></div>
+	lBusy = <span class="k">false</span></code></pre></div></details></div></div><div class="item" id="julia"><div class="pic"><img src="img/shots/gui-16_julia.png" alt="Julia" loading="lazy"></div><div class="info"><h3>Julia</h3><p>A Julia set: the same formula as the Mandelbrot set, z = z * z + c, but c is fixed for the whole picture and z starts at the pixel. Press and drag the mouse over the small Mandelbrot picture (left) to choose c: the Julia set of that point is drawn on the right, in one setPixels() call.</p><div class="run"><code>ring samples/UsingJava/gui/16_julia.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A Julia set: the same formula as the Mandelbrot set, z = z * z + c, but c is fixed for the whole picture and z starts at the pixel.</span>
+<span class="c"># Press and drag the mouse over the small Mandelbrot picture (left) to choose c: the Julia set of that point is drawn on the right, in one setPixels() call.</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+nWidth = <span class="n">240</span>                   <span class="c"># the size of each of the two pictures</span>
+nHeight = <span class="n">180</span>
+nMaxSteps = <span class="n">40</span>
+nCr = -<span class="n">0.8</span>                     <span class="c"># the point c</span>
+nCi = <span class="n">0.156</span>
+lBusy = <span class="k">false</span>
+aPalette = []
+
+oWin = jWindow(<span class="s">"Julia set"</span>,nWidth * <span class="n">2</span> + <span class="n">50</span>,nHeight + <span class="n">100</span>)
+oMap = <span class="k">new</span> <span class="t">JCanvas</span>(nWidth,nHeight)           <span class="c"># the Mandelbrot set: the places where c can be chosen</span>
+oJulia = <span class="k">new</span> <span class="t">JCanvas</span>(nWidth,nHeight)
+oStatus = jLabel(<span class="s">" "</span>)
+oWin.<span class="f">add</span>([jBorder(jRow([oMap.<span class="f">component</span>(),oJulia.<span class="f">component</span>()],<span class="n">10</span>),<span class="k">NULL</span>,jPad(oStatus,<span class="n">8</span>),<span class="k">NULL</span>,<span class="k">NULL</span>),<span class="s">"Center"</span>])
+oMap.<span class="f">onPress</span>(<span class="s">"onChoose"</span>)
+oMap.<span class="f">onDrag</span>(<span class="s">"onChoose"</span>)
+makePalette()
+oMap.<span class="f">setPixels</span>(<span class="n">0</span>,<span class="n">0</span>,nWidth,nHeight,computeMap())
+oMap.<span class="f">update</span>()
+jShow(oWin)
+drawJulia()
+jAutoClose()
+jMainLoop()
+
+<span class="c"># The mouse over the small picture: the point under it is c (x from -2.2 to 1, y from 1.2 to -1.2)</span>
+<span class="k">func</span> <span class="f">onChoose</span> nX, nY
+	<span class="k">if</span> lBusy <span class="k">or</span> nX &lt; <span class="n">0</span> <span class="k">or</span> nY &lt; <span class="n">0</span> <span class="k">or</span> nX &gt;= nWidth <span class="k">or</span> nY &gt;= nHeight
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	nCr = -<span class="n">2.2</span> + nX * <span class="n">3.2</span> / nWidth
+	nCi = <span class="n">1.2</span> - nY * <span class="n">2.4</span> / nHeight
+	drawJulia()
+
+<span class="k">func</span> <span class="f">drawJulia</span>
+	lBusy = <span class="k">true</span>
+	nStart = java_now()
+	cPixels = computeJulia()
+	nComputeTime = java_now() - nStart
+	nStart = java_now()
+	oJulia.<span class="f">setPixels</span>(<span class="n">0</span>,<span class="n">0</span>,nWidth,nHeight,cPixels)
+	oJulia.<span class="f">update</span>()
+	oStatus.<span class="f">setText</span>(<span class="s">"c = "</span> + floor(nCr * <span class="n">1000</span>) / <span class="n">1000</span> + <span class="s">" + "</span> + floor(nCi * <span class="n">1000</span>) / <span class="n">1000</span> + <span class="s">"i: computed in "</span> + floor(nComputeTime) + <span class="s">" ms, drawn in "</span> + floor(java_now() - nStart) + <span class="s">" ms"</span>)
+	lBusy = <span class="k">false</span>
+
+<span class="c"># The colors of the Julia set of c, row after row: z starts at the point of the pixel (x from -1.6 to 1.6, y from 1.2 to -1.2)</span>
+<span class="k">func</span> <span class="f">computeJulia</span>
+	cPixels = <span class="s">""</span>
+	cBlack = char(<span class="n">0</span>) + char(<span class="n">0</span>) + char(<span class="n">0</span>)
+	nStepX = <span class="n">3.2</span> / nWidth
+	nStepY = <span class="n">2.4</span> / nHeight
+	<span class="k">for</span> nRow = <span class="n">1</span> <span class="k">to</span> nHeight
+		nY = <span class="n">1.2</span> - (nRow - <span class="n">0.5</span>) * nStepY
+		cLine = <span class="s">""</span>
+		<span class="k">for</span> nCol = <span class="n">1</span> <span class="k">to</span> nWidth
+			nZr = -<span class="n">1.6</span> + (nCol - <span class="n">0.5</span>) * nStepX
+			nZi = nY
+			nStep = <span class="n">0</span>
+			<span class="k">while</span> nStep &lt; nMaxSteps
+				nZr2 = nZr * nZr
+				nZi2 = nZi * nZi
+				<span class="k">if</span> nZr2 + nZi2 &gt; <span class="n">4</span>
+					<span class="k">exit</span>
+				<span class="k">ok</span>
+				nZi = <span class="n">2</span> * nZr * nZi + nCi
+				nZr = nZr2 - nZi2 + nCr
+				nStep++
+			<span class="k">end</span>
+			<span class="k">if</span> nStep &gt;= nMaxSteps
+				cLine += cBlack
+			<span class="k">else</span>
+				cLine += aPalette[nStep + <span class="n">1</span>]
+			<span class="k">ok</span>
+		<span class="k">next</span>
+		cPixels += cLine
+	<span class="k">next</span>
+	<span class="k">return</span> cPixels
+
+<span class="c"># The small Mandelbrot picture (the same colors, fewer steps)</span>
+<span class="k">func</span> <span class="f">computeMap</span>
+	cPixels = <span class="s">""</span>
+	cBlack = char(<span class="n">0</span>) + char(<span class="n">0</span>) + char(<span class="n">0</span>)
+	nStepX = <span class="n">3.2</span> / nWidth
+	nStepY = <span class="n">2.4</span> / nHeight
+	<span class="k">for</span> nRow = <span class="n">1</span> <span class="k">to</span> nHeight
+		nY = <span class="n">1.2</span> - (nRow - <span class="n">0.5</span>) * nStepY
+		cLine = <span class="s">""</span>
+		<span class="k">for</span> nCol = <span class="n">1</span> <span class="k">to</span> nWidth
+			nX = -<span class="n">2.2</span> + (nCol - <span class="n">0.5</span>) * nStepX
+			nZr = <span class="n">0</span>
+			nZi = <span class="n">0</span>
+			nStep = <span class="n">0</span>
+			<span class="k">while</span> nStep &lt; nMaxSteps
+				nZr2 = nZr * nZr
+				nZi2 = nZi * nZi
+				<span class="k">if</span> nZr2 + nZi2 &gt; <span class="n">4</span>
+					<span class="k">exit</span>
+				<span class="k">ok</span>
+				nZi = <span class="n">2</span> * nZr * nZi + nY
+				nZr = nZr2 - nZi2 + nX
+				nStep++
+			<span class="k">end</span>
+			<span class="k">if</span> nStep &gt;= nMaxSteps
+				cLine += cBlack
+			<span class="k">else</span>
+				cLine += aPalette[nStep + <span class="n">1</span>]
+			<span class="k">ok</span>
+		<span class="k">next</span>
+		cPixels += cLine
+	<span class="k">next</span>
+	<span class="k">return</span> cPixels
+
+<span class="k">func</span> <span class="f">makePalette</span>
+	aPalette = []
+	<span class="k">for</span> nSteps = <span class="n">0</span> <span class="k">to</span> nMaxSteps - <span class="n">1</span>
+		nHue = (<span class="n">0.6</span> + nSteps * <span class="n">0.035</span>) % <span class="n">1</span>
+		nSector = floor(nHue * <span class="n">6</span>)
+		nFraction = nHue * <span class="n">6</span> - nSector
+		nP = <span class="n">38</span>
+		nQ = floor((<span class="n">1</span> - <span class="n">0.85</span> * nFraction) * <span class="n">255</span> + <span class="n">0.5</span>)
+		nT = floor((<span class="n">1</span> - <span class="n">0.85</span> * (<span class="n">1</span> - nFraction)) * <span class="n">255</span> + <span class="n">0.5</span>)
+		<span class="k">switch</span> nSector % <span class="n">6</span>
+		<span class="k">on</span> <span class="n">0</span>
+			aPalette + (char(<span class="n">255</span>) + char(nT) + char(nP))
+		<span class="k">on</span> <span class="n">1</span>
+			aPalette + (char(nQ) + char(<span class="n">255</span>) + char(nP))
+		<span class="k">on</span> <span class="n">2</span>
+			aPalette + (char(nP) + char(<span class="n">255</span>) + char(nT))
+		<span class="k">on</span> <span class="n">3</span>
+			aPalette + (char(nP) + char(nQ) + char(<span class="n">255</span>))
+		<span class="k">on</span> <span class="n">4</span>
+			aPalette + (char(nT) + char(nP) + char(<span class="n">255</span>))
+		<span class="k">other</span>
+			aPalette + (char(<span class="n">255</span>) + char(nP) + char(nQ))
+		<span class="k">off</span>
+	<span class="k">next</span></code></pre></div></details></div></div><div class="item" id="charts"><div class="pic"><img src="img/shots/gui-17_charts.png" alt="Charts" loading="lazy"></div><div class="info"><h3>Charts</h3><p>JChart: a bar chart, a line chart, a scatter plot and a pie, one on each tab. The data are lists; JChart draws the axes, the grid and the legend.</p><div class="run"><code>ring samples/UsingJava/gui/17_charts.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># JChart: a bar chart, a line chart, a scatter plot and a pie, one on each tab. The data are lists; JChart draws the axes, the grid and the legend.</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+aMonths = [<span class="s">"Jan"</span>,<span class="s">"Feb"</span>,<span class="s">"Mar"</span>,<span class="s">"Apr"</span>,<span class="s">"May"</span>,<span class="s">"Jun"</span>]
+
+oBars = <span class="k">new</span> <span class="t">JChart</span>(<span class="n">520</span>,<span class="n">320</span>)
+oBars.<span class="f">title</span>(<span class="s">"Sales by month"</span>).<span class="f">axisTitles</span>(<span class="s">"Month"</span>,<span class="s">"Units"</span>).<span class="f">showValues</span>(<span class="k">true</span>)
+oBars.<span class="f">bars</span>(aMonths,[ [<span class="s">"2025"</span>,[<span class="n">120</span>,<span class="n">150</span>,<span class="n">90</span>,<span class="n">180</span>,<span class="n">210</span>,<span class="n">160</span>]], [<span class="s">"2026"</span>,[<span class="n">140</span>,<span class="n">170</span>,<span class="n">130</span>,<span class="n">200</span>,<span class="n">190</span>,<span class="n">240</span>]] ])
+
+oLines = <span class="k">new</span> <span class="t">JChart</span>(<span class="n">520</span>,<span class="n">320</span>)
+oLines.<span class="f">title</span>(<span class="s">"Temperature"</span>).<span class="f">axisTitles</span>(<span class="s">"Month"</span>,<span class="s">"Degrees"</span>)
+oLines.<span class="f">lines</span>(aMonths,[ [<span class="s">"Cairo"</span>,[<span class="n">14</span>,<span class="n">16</span>,<span class="n">19</span>,<span class="n">24</span>,<span class="n">28</span>,<span class="n">31</span>]], [<span class="s">"London"</span>,[<span class="n">5</span>,<span class="n">5</span>,<span class="n">8</span>,<span class="n">11</span>,<span class="n">15</span>,<span class="n">18</span>]], [<span class="s">"Moscow"</span>,[-<span class="n">6</span>,-<span class="n">5</span>,<span class="n">0</span>,<span class="n">8</span>,<span class="n">15</span>,<span class="n">19</span>]] ])
+
+aPoints = []
+<span class="k">for</span> n = <span class="n">1</span> <span class="k">to</span> <span class="n">40</span>
+	aPoints + [n / <span class="n">4</span>,sin(n / <span class="n">4</span>) * <span class="n">3</span> + n / <span class="n">5</span>]
+<span class="k">next</span>
+oScatter = <span class="k">new</span> <span class="t">JChart</span>(<span class="n">520</span>,<span class="n">320</span>)
+oScatter.<span class="f">title</span>(<span class="s">"A sine wave and a slope"</span>)
+oScatter.<span class="f">scatter</span>([ [<span class="s">"sin(x) * 3 + x / 5"</span>,aPoints] ])
+
+oPie = <span class="k">new</span> <span class="t">JChart</span>(<span class="n">520</span>,<span class="n">320</span>)
+oPie.<span class="f">title</span>(<span class="s">"Where the time goes"</span>).<span class="f">showValues</span>(<span class="k">true</span>)
+oPie.<span class="f">pie</span>([<span class="s">"Work"</span>,<span class="s">"Sleep"</span>,<span class="s">"Meals"</span>,<span class="s">"Travel"</span>,<span class="s">"Free"</span>],[<span class="n">8</span>,<span class="n">7</span>,<span class="n">2</span>,<span class="n">1.5</span>,<span class="n">5.5</span>])
+
+oWin = jWindow(<span class="s">"Charts"</span>,<span class="n">560</span>,<span class="n">400</span>)
+oTabs = <span class="k">new</span> <span class="t">JTabbedPane</span>
+oTabs.<span class="f">addTab</span>([<span class="s">"Bars"</span>,oBars.<span class="f">component</span>()])
+oTabs.<span class="f">addTab</span>([<span class="s">"Lines"</span>,oLines.<span class="f">component</span>()])
+oTabs.<span class="f">addTab</span>([<span class="s">"Scatter"</span>,oScatter.<span class="f">component</span>()])
+oTabs.<span class="f">addTab</span>([<span class="s">"Pie"</span>,oPie.<span class="f">component</span>()])
+oWin.<span class="f">add</span>([oTabs,<span class="s">"Center"</span>])
+jShow(oWin)
+jAutoClose()
+jMainLoop()</code></pre></div></details></div></div></div>
 <div class="pager"><a href="gallery.html"><small>Previous</small>Gallery</a><a class="next" href="gallery-javafx.html"><small>Next</small>JavaFX sample</a></div>
 <footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
 </article>

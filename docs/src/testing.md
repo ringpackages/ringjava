@@ -33,6 +33,7 @@ sh samples/UsingJava/tests/run.sh [path/to/ring]
 | `t20_query` | `jQuery`: every operator, stable and multi-key sorts, Java collections, arrays, maps and streams as sources, objects by `equals` and `compareTo`, the errors |
 | `t21_swing` | the window builders without a display: controls and handlers, layouts, menus, colours, `JCanvas` drawing, pixels in bulk, saving and the mouse |
 | `t22_data` | `JavaDatabase` on H2 and on SQLite: the model, keys, parameters, queries as data, aggregates, relations, transactions, the errors |
+| `t26_charts` | the shapes of `JCanvas` (arcs, polygons, round rectangles), the axis scale, and each kind of `JChart` by counting the pixels of its colors |
 | `t23_web` | `JavaWebServer` with `jHttpGet` and `jHttpPost` in one program: routes, parameters, forms, JSON, errors, headers |
 | `t24_maven_central` | ten packages of Maven Central (Gson, Guava, commons-io, ...) downloaded and called; skipped when offline |
 | `t25_selftest` | every application started with `--selftest`: its own checks pass and its status is 0 |
@@ -42,7 +43,7 @@ The windows of the samples are checked by `samples/UsingJava/gui/run_all.ps1` or
 
 ## Linux
 
-The same tests run on Linux (tried on Ubuntu with Ring 1.28 and JDK 21: 25 files, all checks pass, about two minutes). `JAVA_HOME` names the JDK, and `libring.so` (and `libring_java.so`) must be found by the loader when Ring is built as a shared library:
+The same tests run on Linux (tried on Ubuntu with Ring 1.28 and JDK 21: 26 files, all checks pass, about two minutes). `JAVA_HOME` names the JDK, and `libring.so` (and `libring_java.so`) must be found by the loader when Ring is built as a shared library:
 
 ```
 export JAVA_HOME=$HOME/jdk/jdk-21

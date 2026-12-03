@@ -313,6 +313,14 @@ func jvCanvasMouse  j_cFunc, j_cWanted
 	call j_cFunc(j_oEvent.getX(),j_oEvent.getY())
 	return true
 
+# The x (nIndex 1) or y (nIndex 2) of each point of a list of points, as a list of whole numbers
+func jvCanvasCoordinates  j_aPoints, j_nIndex
+	j_aValues = []
+	for j_aPoint in j_aPoints
+		j_aValues + floor(j_aPoint[j_nIndex] + 0.5)
+	next
+	return j_aValues
+
 # A surface to draw on with lines, rectangles, ovals and text. Draw, then call update() to show the picture; add component() to a window.
 #
 #	oCanvas = new JCanvas(400,300)
@@ -405,6 +413,49 @@ class JCanvas
 	func fillOval  nX, nY, nW, nH
 		cv_oGraphics.fillOval(nX,nY,nW,nH)
 		return self
+
+	# The outline of an arc of the oval in the rectangle: the start angle in degrees (0 is at 3 o'clock, positive is counter-clockwise) and the sweep
+	func arc  nX, nY, nW, nH, nStart, nSweep
+		cv_oGraphics.drawArc(nX,nY,nW,nH,nStart,nSweep)
+		return self
+
+	# A filled slice of the oval in the rectangle (a piece of a pie): the angles as in arc()
+	func fillArc  nX, nY, nW, nH, nStart, nSweep
+		cv_oGraphics.fillArc(nX,nY,nW,nH,nStart,nSweep)
+		return self
+
+	# The outline of a rectangle with round corners (nArc is the diameter of the corners)
+	func roundRect  nX, nY, nW, nH, nArc
+		cv_oGraphics.drawRoundRect(nX,nY,nW,nH,nArc,nArc)
+		return self
+
+	# A filled rectangle with round corners
+	func fillRoundRect  nX, nY, nW, nH, nArc
+		cv_oGraphics.fillRoundRect(nX,nY,nW,nH,nArc,nArc)
+		return self
+
+	# The outline of a polygon: a list of points [ [x1,y1], [x2,y2], ... ] (the last point is joined to the first one)
+	func polygon  aPoints
+		cv_oGraphics.drawPolygon([jArray("int",jvCanvasCoordinates(aPoints,1)),jArray("int",jvCanvasCoordinates(aPoints,2)),len(aPoints)])
+		return self
+
+	# A filled polygon
+	func fillPolygon  aPoints
+		cv_oGraphics.fillPolygon([jArray("int",jvCanvasCoordinates(aPoints,1)),jArray("int",jvCanvasCoordinates(aPoints,2)),len(aPoints)])
+		return self
+
+	# The lines that join the points one after the other (the last point is not joined to the first one)
+	func polyline  aPoints
+		cv_oGraphics.drawPolyline(jArray("int",jvCanvasCoordinates(aPoints,1)),jArray("int",jvCanvasCoordinates(aPoints,2)),len(aPoints))
+		return self
+
+	# The width of a text in pixels, in the current font
+	func textWidth  cText
+		return cv_oGraphics.getFontMetrics(NULL).stringWidth(cText)
+
+	# The height of a line of text in pixels, in the current font
+	func textHeight
+		return cv_oGraphics.getFontMetrics(NULL).getHeight()
 
 	# A text with its base line at nY
 	func text  cText, nX, nY

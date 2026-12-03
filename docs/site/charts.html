@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charts and drawing · RingJava</title>
+<meta name="description" content="JChart draws bar, line, scatter and pie charts on a JCanvas, and the shapes of JCanvas draw anything else.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="ring-intro.html">Quick introduction to Ring</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="reference.html">Function index</a>
+<a href="queries.html">Queries</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<a href="builders.html">Window builders</a>
+<a href="charts.html" class="cur">Charts and drawing</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<a href="tut-22-queries.html">Queries</a>
+<a href="tut-23-builders.html">Window builders</a>
+<a href="tut-24-javadatabase.html">JavaDatabase</a>
+<a href="tut-25-webserver.html">A web server</a>
+<a href="tut-26-csv-report.html">A CSV report</a>
+<a href="tut-27-images.html">Images</a>
+<a href="tut-28-json-api.html">A JSON API</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery.html">Gallery</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="maven-audit.html">Maven packages tried</a>
+<a href="jdbc.html">Databases</a>
+<a href="web.html">Web server</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>Charts and drawing</h1><p class="lead">JChart draws bar, line, scatter and pie charts on a JCanvas, and the shapes of JCanvas draw anything else.</p>
+<p><code>JChart</code> makes a chart from lists: it draws the axes, the grid, the labels, the legend and the title. The chart is a <code>JCanvas</code> (see <a href="builders.html">Window builders</a>), so you can draw more on it, save it as a picture, or put it in a window.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"java.ring"</span>
+
+oChart = <span class="k">new</span> <span class="t">JChart</span>(<span class="n">520</span>,<span class="n">320</span>)
+oChart.<span class="f">title</span>(<span class="s">"Sales by month"</span>).<span class="f">axisTitles</span>(<span class="s">"Month"</span>,<span class="s">"Units"</span>)
+oChart.<span class="f">bars</span>([<span class="s">"Jan"</span>,<span class="s">"Feb"</span>,<span class="s">"Mar"</span>],[ [<span class="s">"2025"</span>,[<span class="n">120</span>,<span class="n">150</span>,<span class="n">90</span>]], [<span class="s">"2026"</span>,[<span class="n">140</span>,<span class="n">170</span>,<span class="n">130</span>]] ])
+
+oWin = jWindow(<span class="s">"Sales"</span>,<span class="n">560</span>,<span class="n">400</span>)
+oWin.<span class="f">add</span>([oChart.<span class="f">component</span>(),<span class="s">"Center"</span>])
+jShow(oWin)
+jMainLoop()</code></pre></div>
+<p>A series is <code>[name, values]</code>. For one series the list of values is enough: <code>oChart.bars(["A","B","C"],[10,20,30])</code>. The scale of the axis is chosen for you (1, 2 or 5 times a power of ten, about five steps, with the zero when there are bars).</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Chart</th></tr></thead><tbody><tr><td><code>bars(labels, series)</code></td><td>one group of bars for each label, one bar of each series in a group (negative values go under the axis)</td></tr><tr><td><code>lines(labels, series)</code></td><td>the values of each series joined by a line, with a dot at each value</td></tr><tr><td><code>scatter(series)</code></td><td>each series is <code>[name, [ [x,y], [x,y], ... ]]</code>; both axes are numbers</td></tr><tr><td><code>pie(labels, values)</code></td><td>a slice for each label, as large as its value, and a legend with the shares</td></tr><tr><td><code>title(text)</code>, <code>axisTitles(x, y)</code>, <code>showValues(true)</code></td><td>the title, the titles of the axes, the value written over each bar and in the legend of a pie</td></tr><tr><td><code>canvas()</code>, <code>component()</code>, <code>save(file)</code></td><td>the <code>JCanvas</code> under the chart; the Swing control; save the picture</td></tr></tbody></table></div>
+<p>The methods give the chart back, so <code>oChart.title("A").showValues(true).bars(...)</code> is one statement. The colors of the series are the ten colors of <code>jvChartColor</code>; a chart with more than one series has a legend under the title.</p>
+<h2 id="more-shapes-on-jcanvas">More shapes on JCanvas<a class="anchor" href="#more-shapes-on-jcanvas">#</a></h2>
+<p>The shapes that a chart is made of are methods of <code>JCanvas</code> too:</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Meaning</th></tr></thead><tbody><tr><td><code>arc(x,y,w,h,start,sweep)</code>, <code>fillArc(...)</code></td><td>an arc and a slice of the oval in the rectangle; angles in degrees, 0 at 3 o'clock, positive is counter-clockwise</td></tr><tr><td><code>roundRect(x,y,w,h,arc)</code>, <code>fillRoundRect(...)</code></td><td>a rectangle with round corners</td></tr><tr><td><code>polygon(points)</code>, <code>fillPolygon(points)</code>, <code>polyline(points)</code></td><td>points are <code>[ [x1,y1], [x2,y2], ... ]</code>; a polyline is not closed</td></tr><tr><td><code>textWidth(text)</code>, <code>textHeight()</code></td><td>the size of a text in the current font, to center or align it</td></tr></tbody></table></div>
+<h2 id="drawing-pixel-by-pixel">Drawing pixel by pixel<a class="anchor" href="#drawing-pixel-by-pixel">#</a></h2>
+<p><code>setPixels</code> draws a picture that a formula makes (see <a href="builders.html">Window builders</a>); <code>16_julia.ring</code> draws a Julia set while the mouse moves over a small Mandelbrot picture, 43,000 pixels in about 120 milliseconds of Ring and 3 of Java.</p>
+<details class="src"><summary>samples/UsingJava/gui/16_julia.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/gui/16_julia.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A Julia set: the same formula as the Mandelbrot set, z = z * z + c, but c is fixed for the whole picture and z starts at the pixel.</span>
+<span class="c"># Press and drag the mouse over the small Mandelbrot picture (left) to choose c: the Julia set of that point is drawn on the right, in one setPixels() call.</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+nWidth = <span class="n">240</span>                   <span class="c"># the size of each of the two pictures</span>
+nHeight = <span class="n">180</span>
+nMaxSteps = <span class="n">40</span>
+nCr = -<span class="n">0.8</span>                     <span class="c"># the point c</span>
+nCi = <span class="n">0.156</span>
+lBusy = <span class="k">false</span>
+aPalette = []
+
+oWin = jWindow(<span class="s">"Julia set"</span>,nWidth * <span class="n">2</span> + <span class="n">50</span>,nHeight + <span class="n">100</span>)
+oMap = <span class="k">new</span> <span class="t">JCanvas</span>(nWidth,nHeight)           <span class="c"># the Mandelbrot set: the places where c can be chosen</span>
+oJulia = <span class="k">new</span> <span class="t">JCanvas</span>(nWidth,nHeight)
+oStatus = jLabel(<span class="s">" "</span>)
+oWin.<span class="f">add</span>([jBorder(jRow([oMap.<span class="f">component</span>(),oJulia.<span class="f">component</span>()],<span class="n">10</span>),<span class="k">NULL</span>,jPad(oStatus,<span class="n">8</span>),<span class="k">NULL</span>,<span class="k">NULL</span>),<span class="s">"Center"</span>])
+oMap.<span class="f">onPress</span>(<span class="s">"onChoose"</span>)
+oMap.<span class="f">onDrag</span>(<span class="s">"onChoose"</span>)
+makePalette()
+oMap.<span class="f">setPixels</span>(<span class="n">0</span>,<span class="n">0</span>,nWidth,nHeight,computeMap())
+oMap.<span class="f">update</span>()
+jShow(oWin)
+drawJulia()
+jAutoClose()
+jMainLoop()
+
+<span class="c"># The mouse over the small picture: the point under it is c (x from -2.2 to 1, y from 1.2 to -1.2)</span>
+<span class="k">func</span> <span class="f">onChoose</span> nX, nY
+	<span class="k">if</span> lBusy <span class="k">or</span> nX &lt; <span class="n">0</span> <span class="k">or</span> nY &lt; <span class="n">0</span> <span class="k">or</span> nX &gt;= nWidth <span class="k">or</span> nY &gt;= nHeight
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	nCr = -<span class="n">2.2</span> + nX * <span class="n">3.2</span> / nWidth
+	nCi = <span class="n">1.2</span> - nY * <span class="n">2.4</span> / nHeight
+	drawJulia()
+
+<span class="k">func</span> <span class="f">drawJulia</span>
+	lBusy = <span class="k">true</span>
+	nStart = java_now()
+	cPixels = computeJulia()
+	nComputeTime = java_now() - nStart
+	nStart = java_now()
+	oJulia.<span class="f">setPixels</span>(<span class="n">0</span>,<span class="n">0</span>,nWidth,nHeight,cPixels)
+	oJulia.<span class="f">update</span>()
+	oStatus.<span class="f">setText</span>(<span class="s">"c = "</span> + floor(nCr * <span class="n">1000</span>) / <span class="n">1000</span> + <span class="s">" + "</span> + floor(nCi * <span class="n">1000</span>) / <span class="n">1000</span> + <span class="s">"i: computed in "</span> + floor(nComputeTime) + <span class="s">" ms, drawn in "</span> + floor(java_now() - nStart) + <span class="s">" ms"</span>)
+	lBusy = <span class="k">false</span>
+
+<span class="c"># The colors of the Julia set of c, row after row: z starts at the point of the pixel (x from -1.6 to 1.6, y from 1.2 to -1.2)</span>
+<span class="k">func</span> <span class="f">computeJulia</span>
+	cPixels = <span class="s">""</span>
+	cBlack = char(<span class="n">0</span>) + char(<span class="n">0</span>) + char(<span class="n">0</span>)
+	nStepX = <span class="n">3.2</span> / nWidth
+	nStepY = <span class="n">2.4</span> / nHeight
+	<span class="k">for</span> nRow = <span class="n">1</span> <span class="k">to</span> nHeight
+		nY = <span class="n">1.2</span> - (nRow - <span class="n">0.5</span>) * nStepY
+		cLine = <span class="s">""</span>
+		<span class="k">for</span> nCol = <span class="n">1</span> <span class="k">to</span> nWidth
+			nZr = -<span class="n">1.6</span> + (nCol - <span class="n">0.5</span>) * nStepX
+			nZi = nY
+			nStep = <span class="n">0</span>
+			<span class="k">while</span> nStep &lt; nMaxSteps
+				nZr2 = nZr * nZr
+				nZi2 = nZi * nZi
+				<span class="k">if</span> nZr2 + nZi2 &gt; <span class="n">4</span>
+					<span class="k">exit</span>
+				<span class="k">ok</span>
+				nZi = <span class="n">2</span> * nZr * nZi + nCi
+				nZr = nZr2 - nZi2 + nCr
+				nStep++
+			<span class="k">end</span>
+			<span class="k">if</span> nStep &gt;= nMaxSteps
+				cLine += cBlack
+			<span class="k">else</span>
+				cLine += aPalette[nStep + <span class="n">1</span>]
+			<span class="k">ok</span>
+		<span class="k">next</span>
+		cPixels += cLine
+	<span class="k">next</span>
+	<span class="k">return</span> cPixels
+
+<span class="c"># The small Mandelbrot picture (the same colors, fewer steps)</span>
+<span class="k">func</span> <span class="f">computeMap</span>
+	cPixels = <span class="s">""</span>
+	cBlack = char(<span class="n">0</span>) + char(<span class="n">0</span>) + char(<span class="n">0</span>)
+	nStepX = <span class="n">3.2</span> / nWidth
+	nStepY = <span class="n">2.4</span> / nHeight
+	<span class="k">for</span> nRow = <span class="n">1</span> <span class="k">to</span> nHeight
+		nY = <span class="n">1.2</span> - (nRow - <span class="n">0.5</span>) * nStepY
+		cLine = <span class="s">""</span>
+		<span class="k">for</span> nCol = <span class="n">1</span> <span class="k">to</span> nWidth
+			nX = -<span class="n">2.2</span> + (nCol - <span class="n">0.5</span>) * nStepX
+			nZr = <span class="n">0</span>
+			nZi = <span class="n">0</span>
+			nStep = <span class="n">0</span>
+			<span class="k">while</span> nStep &lt; nMaxSteps
+				nZr2 = nZr * nZr
+				nZi2 = nZi * nZi
+				<span class="k">if</span> nZr2 + nZi2 &gt; <span class="n">4</span>
+					<span class="k">exit</span>
+				<span class="k">ok</span>
+				nZi = <span class="n">2</span> * nZr * nZi + nY
+				nZr = nZr2 - nZi2 + nX
+				nStep++
+			<span class="k">end</span>
+			<span class="k">if</span> nStep &gt;= nMaxSteps
+				cLine += cBlack
+			<span class="k">else</span>
+				cLine += aPalette[nStep + <span class="n">1</span>]
+			<span class="k">ok</span>
+		<span class="k">next</span>
+		cPixels += cLine
+	<span class="k">next</span>
+	<span class="k">return</span> cPixels
+
+<span class="k">func</span> <span class="f">makePalette</span>
+	aPalette = []
+	<span class="k">for</span> nSteps = <span class="n">0</span> <span class="k">to</span> nMaxSteps - <span class="n">1</span>
+		nHue = (<span class="n">0.6</span> + nSteps * <span class="n">0.035</span>) % <span class="n">1</span>
+		nSector = floor(nHue * <span class="n">6</span>)
+		nFraction = nHue * <span class="n">6</span> - nSector
+		nP = <span class="n">38</span>
+		nQ = floor((<span class="n">1</span> - <span class="n">0.85</span> * nFraction) * <span class="n">255</span> + <span class="n">0.5</span>)
+		nT = floor((<span class="n">1</span> - <span class="n">0.85</span> * (<span class="n">1</span> - nFraction)) * <span class="n">255</span> + <span class="n">0.5</span>)
+		<span class="k">switch</span> nSector % <span class="n">6</span>
+		<span class="k">on</span> <span class="n">0</span>
+			aPalette + (char(<span class="n">255</span>) + char(nT) + char(nP))
+		<span class="k">on</span> <span class="n">1</span>
+			aPalette + (char(nQ) + char(<span class="n">255</span>) + char(nP))
+		<span class="k">on</span> <span class="n">2</span>
+			aPalette + (char(nP) + char(<span class="n">255</span>) + char(nT))
+		<span class="k">on</span> <span class="n">3</span>
+			aPalette + (char(nP) + char(nQ) + char(<span class="n">255</span>))
+		<span class="k">on</span> <span class="n">4</span>
+			aPalette + (char(nT) + char(nP) + char(<span class="n">255</span>))
+		<span class="k">other</span>
+			aPalette + (char(<span class="n">255</span>) + char(nP) + char(nQ))
+		<span class="k">off</span>
+	<span class="k">next</span></code></pre></div></details>
+<h2 id="chart-sample">Chart sample<a class="anchor" href="#chart-sample">#</a></h2>
+<p><code>17_charts.ring</code> shows the four kinds of chart in a tabbed window.</p>
+<details class="src"><summary>samples/UsingJava/gui/17_charts.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/gui/17_charts.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># JChart: a bar chart, a line chart, a scatter plot and a pie, one on each tab. The data are lists; JChart draws the axes, the grid and the legend.</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+aMonths = [<span class="s">"Jan"</span>,<span class="s">"Feb"</span>,<span class="s">"Mar"</span>,<span class="s">"Apr"</span>,<span class="s">"May"</span>,<span class="s">"Jun"</span>]
+
+oBars = <span class="k">new</span> <span class="t">JChart</span>(<span class="n">520</span>,<span class="n">320</span>)
+oBars.<span class="f">title</span>(<span class="s">"Sales by month"</span>).<span class="f">axisTitles</span>(<span class="s">"Month"</span>,<span class="s">"Units"</span>).<span class="f">showValues</span>(<span class="k">true</span>)
+oBars.<span class="f">bars</span>(aMonths,[ [<span class="s">"2025"</span>,[<span class="n">120</span>,<span class="n">150</span>,<span class="n">90</span>,<span class="n">180</span>,<span class="n">210</span>,<span class="n">160</span>]], [<span class="s">"2026"</span>,[<span class="n">140</span>,<span class="n">170</span>,<span class="n">130</span>,<span class="n">200</span>,<span class="n">190</span>,<span class="n">240</span>]] ])
+
+oLines = <span class="k">new</span> <span class="t">JChart</span>(<span class="n">520</span>,<span class="n">320</span>)
+oLines.<span class="f">title</span>(<span class="s">"Temperature"</span>).<span class="f">axisTitles</span>(<span class="s">"Month"</span>,<span class="s">"Degrees"</span>)
+oLines.<span class="f">lines</span>(aMonths,[ [<span class="s">"Cairo"</span>,[<span class="n">14</span>,<span class="n">16</span>,<span class="n">19</span>,<span class="n">24</span>,<span class="n">28</span>,<span class="n">31</span>]], [<span class="s">"London"</span>,[<span class="n">5</span>,<span class="n">5</span>,<span class="n">8</span>,<span class="n">11</span>,<span class="n">15</span>,<span class="n">18</span>]], [<span class="s">"Moscow"</span>,[-<span class="n">6</span>,-<span class="n">5</span>,<span class="n">0</span>,<span class="n">8</span>,<span class="n">15</span>,<span class="n">19</span>]] ])
+
+aPoints = []
+<span class="k">for</span> n = <span class="n">1</span> <span class="k">to</span> <span class="n">40</span>
+	aPoints + [n / <span class="n">4</span>,sin(n / <span class="n">4</span>) * <span class="n">3</span> + n / <span class="n">5</span>]
+<span class="k">next</span>
+oScatter = <span class="k">new</span> <span class="t">JChart</span>(<span class="n">520</span>,<span class="n">320</span>)
+oScatter.<span class="f">title</span>(<span class="s">"A sine wave and a slope"</span>)
+oScatter.<span class="f">scatter</span>([ [<span class="s">"sin(x) * 3 + x / 5"</span>,aPoints] ])
+
+oPie = <span class="k">new</span> <span class="t">JChart</span>(<span class="n">520</span>,<span class="n">320</span>)
+oPie.<span class="f">title</span>(<span class="s">"Where the time goes"</span>).<span class="f">showValues</span>(<span class="k">true</span>)
+oPie.<span class="f">pie</span>([<span class="s">"Work"</span>,<span class="s">"Sleep"</span>,<span class="s">"Meals"</span>,<span class="s">"Travel"</span>,<span class="s">"Free"</span>],[<span class="n">8</span>,<span class="n">7</span>,<span class="n">2</span>,<span class="n">1.5</span>,<span class="n">5.5</span>])
+
+oWin = jWindow(<span class="s">"Charts"</span>,<span class="n">560</span>,<span class="n">400</span>)
+oTabs = <span class="k">new</span> <span class="t">JTabbedPane</span>
+oTabs.<span class="f">addTab</span>([<span class="s">"Bars"</span>,oBars.<span class="f">component</span>()])
+oTabs.<span class="f">addTab</span>([<span class="s">"Lines"</span>,oLines.<span class="f">component</span>()])
+oTabs.<span class="f">addTab</span>([<span class="s">"Scatter"</span>,oScatter.<span class="f">component</span>()])
+oTabs.<span class="f">addTab</span>([<span class="s">"Pie"</span>,oPie.<span class="f">component</span>()])
+oWin.<span class="f">add</span>([oTabs,<span class="s">"Center"</span>])
+jShow(oWin)
+jAutoClose()
+jMainLoop()</code></pre></div></details>
+<div class="pager"><a href="builders.html"><small>Previous</small>Window builders</a><a class="next" href="tutorials.html"><small>Next</small>Tutorials home</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

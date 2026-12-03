@@ -11,10 +11,17 @@ aJavaFiles = dir("../libraries/javalib")
 for cJavaFile in aJavaFiles
 	if not cJavaFile[2] and right(cJavaFile[1],5) = ".ring"
 		aJavaLines = str2list(substr(read("../libraries/javalib/" + cJavaFile[1]),char(13),""))
+		cJavaClass = ""
 		for cJavaLine in aJavaLines
-			if left(cJavaLine,7) = "func jv"
+			if left(cJavaLine,6) = "class "
+				cJavaClass = str2list(substr(trim(cJavaLine)," ",nl))[2]
+			ok
+			if left(trim(cJavaLine),7) = "func jv"
 				cJavaWords = str2list(substr(trim(cJavaLine)," ",nl))
 				aJavaHide + cJavaWords[2]
+				if cJavaClass != "" and left(cJavaLine,1) = char(9)
+					aJavaHide + (cJavaClass + "." + cJavaWords[2])
+				ok
 			ok
 		next
 	ok
@@ -53,6 +60,7 @@ aDocProject = [
 		["callbacks-threads","Callbacks and threads","Using Java"],
 		["gui","Windows and events","Using Java"],
 		["builders","Window builders","Using Java"],
+		["charts","Charts and drawing","Using Java"],
 		["tutorials","Tutorials home","Tutorials"],
 		["tut-01-first-look","A first look","Tutorials"],
 		["tut-02-text","Text","Tutorials"],

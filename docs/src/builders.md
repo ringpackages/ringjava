@@ -84,6 +84,7 @@ Wherever a colour is wanted you can give a Java `Color`, `[r,g,b]`, `[r,g,b,a]`,
 | `clear(c)` | fill the surface (the drawing colour is kept) |
 | `line(x1,y1,x2,y2)`, `rect(x,y,w,h)`, `fillRect(...)`, `oval(...)`, `fillOval(...)` | shapes |
 | `text(text, x, y)` | a text with its base line at `y` |
+| `arc`, `fillArc`, `roundRect`, `fillRoundRect`, `polygon`, `fillPolygon`, `polyline`, `textWidth`, `textHeight` | more shapes and the size of a text (see [Charts and drawing](charts.html)) |
 | `pixel(x, y)` | the colour of a point as a number (`0xRRGGBB`) |
 | `setPixel(x, y, red, green, blue)` | one pixel (parts 0 to 255): a call into Java for each pixel, about 30 microseconds |
 | `setPixels(x, y, w, h, rgb)` | a rectangle of pixels from one text of 3 bytes for each pixel, row after row, in **one call** (see below) |

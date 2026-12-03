@@ -31,6 +31,7 @@ oList.add("Java")
 | [Core API](core-api.html) | the `j...` functions and the `JavaObject` methods |
 | [Queries](queries.html) | `jQuery`: filter, sort, group and total a list or a Java collection |
 | [Window builders](builders.html) | `jWindow`, `jButton`, `jRow`, `jGrid`, `jMenuBar` and `JCanvas`: Swing windows in a few lines |
+| [Charts and drawing](charts.html) | `JChart`: bar, line, scatter and pie charts; arcs, polygons and round rectangles on `JCanvas` |
 | [Callbacks and threads](callbacks-threads.html) | Ring code that Java runs, `jPump`, `jJoin`, executors |
 | [Windows and events](gui.html) | Swing and AWT: `jGui`, `jMainLoop`, listeners, timers, dialogs |
 | [Maven packages](maven.html) | `jMaven`: any package of Maven Central, with its dependencies |
