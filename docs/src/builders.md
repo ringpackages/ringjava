@@ -85,10 +85,30 @@ Wherever a colour is wanted you can give a Java `Color`, `[r,g,b]`, `[r,g,b,a]`,
 | `line(x1,y1,x2,y2)`, `rect(x,y,w,h)`, `fillRect(...)`, `oval(...)`, `fillOval(...)` | shapes |
 | `text(text, x, y)` | a text with its base line at `y` |
 | `pixel(x, y)` | the colour of a point as a number (`0xRRGGBB`) |
+| `setPixel(x, y, red, green, blue)` | one pixel (parts 0 to 255): a call into Java for each pixel, about 30 microseconds |
+| `setPixels(x, y, w, h, rgb)` | a rectangle of pixels from one text of 3 bytes for each pixel, row after row, in **one call** (see below) |
+| `getPixels(x, y, w, h)` | a rectangle of pixels as the same kind of text |
 | `update()` | show what has been drawn |
 | `save(file)` | save the picture; the extension is the format (`png`, `jpg`, `bmp`, `gif`) |
 | `onPress(h)`, `onRelease(h)`, `onMove(h)`, `onDrag(h)` | mouse handlers: a Ring function `func name nX, nY` with the position in the picture |
 | `component()`, `width()`, `height()`, `finish()` | the control; the size; release the drawing resources |
+
+### Drawing pixel by pixel
+
+For a picture that a formula makes (a fractal, a colour wheel, a plasma), let Ring compute the colour of every pixel and give them all to `setPixels` in **one call**. A call from Ring into Java costs some microseconds, so `setPixel` for each pixel is slow: about 30 microseconds each, which is 2.3 seconds for a picture of 320 x 240 pixels. One text of 3 bytes for each pixel (`char(red) + char(green) + char(blue)`, row after row) goes to Java as it is and is copied into the picture in a single step: about 8 milliseconds for the same picture, and most of that is the text itself.
+
+```ring
+cPixels = ""                                   # 3 bytes for each pixel, row after row
+for nRow = 1 to nHeight
+	for nCol = 1 to nWidth
+		cPixels += char(nRed) + char(nGreen) + char(nBlue)       # the colour of the pixel nCol, nRow
+	next
+next
+oCanvas.setPixels(0,0,nWidth,nHeight,cPixels)     # the whole picture, one call
+oCanvas.update()
+```
+
+Make the colour of a pixel as a text, not as a list (a list for each pixel is the slowest part of a Ring program), and look up a table (`aPalette[n]` holds the 3 bytes of a colour) instead of computing the colour again. The plasma sample does this: 76,800 pixels, 24 pictures a second, 24 ms of Ring and 1 ms of Java for each picture.
 
 ## Samples
 
@@ -97,3 +117,13 @@ Wherever a colour is wanted you can give a Java `Color`, `[r,g,b]`, `[r,g,b,a]`,
 {{source:samples/UsingJava/gui/11_builders.ring}}
 
 {{source:samples/UsingJava/gui/12_canvas.ring}}
+
+## Pictures made pixel by pixel
+
+`13_color_wheel.ring`, `14_mandelbrot.ring` (click the picture to zoom in) and `15_plasma.ring` (an animation) draw with `setPixels`. The colour wheel (90,000 pixels) takes about 0.3 seconds of Ring and 10 milliseconds of Java; the Mandelbrot set (480 x 320, with the main cardioid skipped) about 0.6 seconds and 13 milliseconds.
+
+{{source:samples/UsingJava/gui/13_color_wheel.ring}}
+
+{{source:samples/UsingJava/gui/14_mandelbrot.ring}}
+
+{{source:samples/UsingJava/gui/15_plasma.ring}}

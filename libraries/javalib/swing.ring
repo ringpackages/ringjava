@@ -415,6 +415,21 @@ class JCanvas
 	func pixel  nX, nY
 		return cv_oImage.getRGB([nX,nY]) & 16777215
 
+	# One pixel from its red, green and blue parts (0 to 255). For many pixels use setPixels(): every call into Java costs some microseconds
+	func setPixel  nX, nY, nRed, nGreen, nBlue
+		cv_oImage.setRGB([nX,nY,nRed * 65536 + nGreen * 256 + nBlue])
+		return self
+
+	# A rectangle of pixels in one call, from one text of 3 bytes for each pixel (char(red) + char(green) + char(blue)), row after row:
+	# for a picture that a formula makes (a fractal, a colour wheel). 70,000 pixels take about a millisecond, setPixel() for each pixel takes seconds
+	func setPixels  nX, nY, nW, nH, cRgb
+		jStatic("ringjava.Pixels","set",[cv_oImage,nX,nY,nW,nH,cRgb])
+		return self
+
+	# A rectangle of pixels as one text of 3 bytes for each pixel (see setPixels)
+	func getPixels  nX, nY, nW, nH
+		return jStatic("ringjava.Pixels","get",[cv_oImage,nX,nY,nW,nH])
+
 	# Show what has been drawn
 	func update
 		cv_oLabel.repaint(NULL)

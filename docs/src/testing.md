@@ -31,7 +31,7 @@ sh samples/UsingJava/tests/run.sh [path/to/ring]
 | `t18_speed` | the caches and shortcuts do not change what a call does: the overload for each kind of values, prototype objects, deferred default objects, the release of handles |
 | `t17_mixins` | an object that is several interfaces at once: the combined Ring class (a compiled class that implements `Runnable`, `Comparable` and `Supplier`), `List.of` |
 | `t20_query` | `jQuery`: every operator, stable and multi-key sorts, Java collections, arrays, maps and streams as sources, objects by `equals` and `compareTo`, the errors |
-| `t21_swing` | the window builders without a display: controls and handlers, layouts, menus, colours, `JCanvas` drawing, saving and the mouse |
+| `t21_swing` | the window builders without a display: controls and handlers, layouts, menus, colours, `JCanvas` drawing, pixels in bulk, saving and the mouse |
 | `t22_data` | `JavaDatabase` on H2 and on SQLite: the model, keys, parameters, queries as data, aggregates, relations, transactions, the errors |
 | `t23_web` | `JavaWebServer` with `jHttpGet` and `jHttpPost` in one program: routes, parameters, forms, JSON, errors, headers |
 | `t24_maven_central` | ten packages of Maven Central (Gson, Guava, commons-io, ...) downloaded and called; skipped when offline |

@@ -126,7 +126,18 @@ jMainLoop()
 <p>Wherever a colour is wanted you can give a Java <code>Color</code>, <code>[r,g,b]</code>, <code>[r,g,b,a]</code>, <code>"#rrggbb"</code> or a name: <code>red</code>, <code>green</code>, <code>blue</code>, <code>black</code>, <code>white</code>, <code>gray</code>, <code>yellow</code>, <code>orange</code>, <code>pink</code>, <code>cyan</code>, <code>magenta</code>.</p>
 <h2 id="jcanvas-a-surface-to-draw-on">JCanvas: a surface to draw on<a class="anchor" href="#jcanvas-a-surface-to-draw-on">#</a></h2>
 <p><code>new JCanvas(width, height)</code> is a picture (a <code>BufferedImage</code> with anti-aliasing) shown in a label. Draw with the methods below, call <code>update()</code> to show the result, and add <code>component()</code> to a window. Every method gives the canvas back, so calls can be chained: <code>oCanvas.color("red").fillRect(10,10,50,20)</code>.</p>
-<div class="tablewrap"><table><thead><tr><th>Method</th><th>Meaning</th></tr></thead><tbody><tr><td><code>color(c)</code>, <code>lineWidth(n)</code>, <code>font(name, size, lBold)</code></td><td>the state of the drawing</td></tr><tr><td><code>clear(c)</code></td><td>fill the surface (the drawing colour is kept)</td></tr><tr><td><code>line(x1,y1,x2,y2)</code>, <code>rect(x,y,w,h)</code>, <code>fillRect(...)</code>, <code>oval(...)</code>, <code>fillOval(...)</code></td><td>shapes</td></tr><tr><td><code>text(text, x, y)</code></td><td>a text with its base line at <code>y</code></td></tr><tr><td><code>pixel(x, y)</code></td><td>the colour of a point as a number (<code>0xRRGGBB</code>)</td></tr><tr><td><code>update()</code></td><td>show what has been drawn</td></tr><tr><td><code>save(file)</code></td><td>save the picture; the extension is the format (<code>png</code>, <code>jpg</code>, <code>bmp</code>, <code>gif</code>)</td></tr><tr><td><code>onPress(h)</code>, <code>onRelease(h)</code>, <code>onMove(h)</code>, <code>onDrag(h)</code></td><td>mouse handlers: a Ring function <code>func name nX, nY</code> with the position in the picture</td></tr><tr><td><code>component()</code>, <code>width()</code>, <code>height()</code>, <code>finish()</code></td><td>the control; the size; release the drawing resources</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Meaning</th></tr></thead><tbody><tr><td><code>color(c)</code>, <code>lineWidth(n)</code>, <code>font(name, size, lBold)</code></td><td>the state of the drawing</td></tr><tr><td><code>clear(c)</code></td><td>fill the surface (the drawing colour is kept)</td></tr><tr><td><code>line(x1,y1,x2,y2)</code>, <code>rect(x,y,w,h)</code>, <code>fillRect(...)</code>, <code>oval(...)</code>, <code>fillOval(...)</code></td><td>shapes</td></tr><tr><td><code>text(text, x, y)</code></td><td>a text with its base line at <code>y</code></td></tr><tr><td><code>pixel(x, y)</code></td><td>the colour of a point as a number (<code>0xRRGGBB</code>)</td></tr><tr><td><code>setPixel(x, y, red, green, blue)</code></td><td>one pixel (parts 0 to 255): a call into Java for each pixel, about 30 microseconds</td></tr><tr><td><code>setPixels(x, y, w, h, rgb)</code></td><td>a rectangle of pixels from one text of 3 bytes for each pixel, row after row, in <strong>one call</strong> (see below)</td></tr><tr><td><code>getPixels(x, y, w, h)</code></td><td>a rectangle of pixels as the same kind of text</td></tr><tr><td><code>update()</code></td><td>show what has been drawn</td></tr><tr><td><code>save(file)</code></td><td>save the picture; the extension is the format (<code>png</code>, <code>jpg</code>, <code>bmp</code>, <code>gif</code>)</td></tr><tr><td><code>onPress(h)</code>, <code>onRelease(h)</code>, <code>onMove(h)</code>, <code>onDrag(h)</code></td><td>mouse handlers: a Ring function <code>func name nX, nY</code> with the position in the picture</td></tr><tr><td><code>component()</code>, <code>width()</code>, <code>height()</code>, <code>finish()</code></td><td>the control; the size; release the drawing resources</td></tr></tbody></table></div>
+<h3 id="drawing-pixel-by-pixel">Drawing pixel by pixel<a class="anchor" href="#drawing-pixel-by-pixel">#</a></h3>
+<p>For a picture that a formula makes (a fractal, a colour wheel, a plasma), let Ring compute the colour of every pixel and give them all to <code>setPixels</code> in <strong>one call</strong>. A call from Ring into Java costs some microseconds, so <code>setPixel</code> for each pixel is slow: about 30 microseconds each, which is 2.3 seconds for a picture of 320 x 240 pixels. One text of 3 bytes for each pixel (<code>char(red) + char(green) + char(blue)</code>, row after row) goes to Java as it is and is copied into the picture in a single step: about 8 milliseconds for the same picture, and most of that is the text itself.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>cPixels = <span class="s">""</span>                                   <span class="c"># 3 bytes for each pixel, row after row</span>
+<span class="k">for</span> nRow = <span class="n">1</span> <span class="k">to</span> nHeight
+	<span class="k">for</span> nCol = <span class="n">1</span> <span class="k">to</span> nWidth
+		cPixels += char(nRed) + char(nGreen) + char(nBlue)       <span class="c"># the colour of the pixel nCol, nRow</span>
+	<span class="k">next</span>
+<span class="k">next</span>
+oCanvas.<span class="f">setPixels</span>(<span class="n">0</span>,<span class="n">0</span>,nWidth,nHeight,cPixels)     <span class="c"># the whole picture, one call</span>
+oCanvas.<span class="f">update</span>()</code></pre></div>
+<p>Make the colour of a pixel as a text, not as a list (a list for each pixel is the slowest part of a Ring program), and look up a table (<code>aPalette[n]</code> holds the 3 bytes of a colour) instead of computing the colour again. The plasma sample does this: 76,800 pixels, 24 pictures a second, 24 ms of Ring and 1 ms of Java for each picture.</p>
 <h2 id="samples">Samples<a class="anchor" href="#samples">#</a></h2>
 <p><code>samples/UsingJava/gui/11_builders.ring</code> is an order form built with <code>jForm</code>, <code>jColumn</code>, <code>jBorder</code> and a menu; <code>12_canvas.ring</code> is a small paint program with <code>JCanvas</code>.</p>
 <details class="src"><summary>samples/UsingJava/gui/11_builders.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/gui/11_builders.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A window built with the helpers of RingJava: no layout code, no classes to import</span>
@@ -245,6 +256,284 @@ jMainLoop()
 
 <span class="k">func</span> <span class="f">onRelease</span> nX, nY
 	nLastX = -<span class="n">1</span></code></pre></div></details>
+<h2 id="pictures-made-pixel-by-pixel">Pictures made pixel by pixel<a class="anchor" href="#pictures-made-pixel-by-pixel">#</a></h2>
+<p><code>13_color_wheel.ring</code>, <code>14_mandelbrot.ring</code> (click the picture to zoom in) and <code>15_plasma.ring</code> (an animation) draw with <code>setPixels</code>. The colour wheel (90,000 pixels) takes about 0.3 seconds of Ring and 10 milliseconds of Java; the Mandelbrot set (480 x 320, with the main cardioid skipped) about 0.6 seconds and 13 milliseconds.</p>
+<details class="src"><summary>samples/UsingJava/gui/13_color_wheel.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/gui/13_color_wheel.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A color wheel drawn pixel by pixel: the hue of a pixel is its angle around the center, the saturation is its distance from it.</span>
+<span class="c"># A call from Ring into Java costs some microseconds, so the picture is not drawn with one call for each pixel: Ring computes the color of every pixel</span>
+<span class="c"># (a text of 3 bytes for each pixel) and JCanvas.setPixels() gives the whole picture to Java in one call.</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+nSize = <span class="n">300</span>                    <span class="c"># the picture is nSize x nSize pixels</span>
+nRadius = nSize / <span class="n">2</span>
+nPi = <span class="n">3.14159265359</span>
+nComputeTime = <span class="n">0</span>
+nDrawTime = <span class="n">0</span>
+
+oWin = jWindow(<span class="s">"Color wheel"</span>,nSize + <span class="n">40</span>,nSize + <span class="n">110</span>)
+oCanvas = <span class="k">new</span> <span class="t">JCanvas</span>(nSize,nSize)
+oStatus = jLabel(<span class="s">" "</span>)
+oDraw = jButton(<span class="s">"Draw again"</span>,<span class="s">"onDraw"</span>)
+oWin.<span class="f">add</span>([jBorder(oCanvas.<span class="f">component</span>(),<span class="k">NULL</span>,jPad(jColumn([oDraw,oStatus],<span class="n">6</span>),<span class="n">8</span>),<span class="k">NULL</span>,<span class="k">NULL</span>),<span class="s">"Center"</span>])
+jShow(oWin)
+onDraw(<span class="k">NULL</span>)
+jAutoClose()
+jMainLoop()
+
+<span class="c"># The button: compute the color of every pixel, then draw them all in one call</span>
+<span class="k">func</span> <span class="f">onDraw</span> aArgs
+	oCanvas.<span class="f">clear</span>(<span class="s">"white"</span>)
+	nStart = java_now()
+	cPixels = computeWheel()
+	nComputeTime = java_now() - nStart
+	nStart = java_now()
+	oCanvas.<span class="f">setPixels</span>(<span class="n">0</span>,<span class="n">0</span>,nSize,nSize,cPixels)
+	oCanvas.<span class="f">update</span>()
+	nDrawTime = java_now() - nStart
+	oStatus.<span class="f">setText</span>(<span class="s">"Computed in "</span> + floor(nComputeTime) + <span class="s">" ms, drawn in "</span> + floor(nDrawTime) + <span class="s">" ms"</span>)
+
+<span class="c"># The colors of the pixels, row after row. A pixel outside of the wheel is white.</span>
+<span class="k">func</span> <span class="f">computeWheel</span>
+	cPixels = <span class="s">""</span>
+	cWhite = char(<span class="n">255</span>) + char(<span class="n">255</span>) + char(<span class="n">255</span>)
+	<span class="k">for</span> nRow = <span class="n">1</span> <span class="k">to</span> nSize
+		nY = nRow - nRadius
+		nYSquared = nY * nY
+		cLine = <span class="s">""</span>
+		<span class="k">for</span> nCol = <span class="n">1</span> <span class="k">to</span> nSize
+			nX = nCol - nRadius
+			nSaturation = sqrt(nX * nX + nYSquared) / nRadius
+			<span class="k">if</span> nSaturation &lt;= <span class="n">1</span>
+				nHue = (atan2(nX,nY) + nPi) / (<span class="n">2</span> * nPi)
+				cLine += hsvToBytes(nHue,nSaturation)
+			<span class="k">else</span>
+				cLine += cWhite
+			<span class="k">ok</span>
+		<span class="k">next</span>
+		cPixels += cLine
+	<span class="k">next</span>
+	<span class="k">return</span> cPixels
+
+<span class="c"># The color of a hue and a saturation (0 to 1) at full brightness, as the 3 bytes red, green, blue (a text, not a list: no list is made for each pixel)</span>
+<span class="k">func</span> <span class="f">hsvToBytes</span> nHue, nSaturation
+	nSector = floor(nHue * <span class="n">6</span>)
+	nFraction = nHue * <span class="n">6</span> - nSector
+	nP = floor((<span class="n">1</span> - nSaturation) * <span class="n">255</span> + <span class="n">0.5</span>)
+	nQ = floor((<span class="n">1</span> - nSaturation * nFraction) * <span class="n">255</span> + <span class="n">0.5</span>)
+	nT = floor((<span class="n">1</span> - nSaturation * (<span class="n">1</span> - nFraction)) * <span class="n">255</span> + <span class="n">0.5</span>)
+	<span class="k">switch</span> nSector % <span class="n">6</span>
+	<span class="k">on</span> <span class="n">0</span>
+		<span class="k">return</span> char(<span class="n">255</span>) + char(nT) + char(nP)
+	<span class="k">on</span> <span class="n">1</span>
+		<span class="k">return</span> char(nQ) + char(<span class="n">255</span>) + char(nP)
+	<span class="k">on</span> <span class="n">2</span>
+		<span class="k">return</span> char(nP) + char(<span class="n">255</span>) + char(nT)
+	<span class="k">on</span> <span class="n">3</span>
+		<span class="k">return</span> char(nP) + char(nQ) + char(<span class="n">255</span>)
+	<span class="k">on</span> <span class="n">4</span>
+		<span class="k">return</span> char(nT) + char(nP) + char(<span class="n">255</span>)
+	<span class="k">off</span>
+	<span class="k">return</span> char(<span class="n">255</span>) + char(nP) + char(nQ)</code></pre></div></details>
+<details class="src"><summary>samples/UsingJava/gui/14_mandelbrot.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/gui/14_mandelbrot.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The Mandelbrot set: each pixel is a point c of the complex plane, and its color is the number of steps that z = z * z + c takes to leave the circle of</span>
+<span class="c"># radius 2 (black for a point that never does). Click the picture to zoom in on that point; the button goes back to the whole set.</span>
+<span class="c"># The colors are computed in Ring, then JCanvas.setPixels() draws the whole picture in one call.</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+nWidth = <span class="n">480</span>                   <span class="c"># the picture is nWidth x nHeight pixels</span>
+nHeight = <span class="n">320</span>
+nCenterX = -<span class="n">0.7</span>                <span class="c"># the point at the center of the picture and the width of the part of the plane that it shows</span>
+nCenterY = <span class="n">0</span>
+nSpan = <span class="n">3.4</span>
+nMaxSteps = <span class="n">80</span>                 <span class="c"># a point that has not left the circle after this many steps is in the set</span>
+aPalette = []                  <span class="c"># the 3 bytes (red, green, blue) of each number of steps</span>
+
+oWin = jWindow(<span class="s">"Mandelbrot"</span>,nWidth + <span class="n">40</span>,nHeight + <span class="n">120</span>)
+oCanvas = <span class="k">new</span> <span class="t">JCanvas</span>(nWidth,nHeight)
+oStatus = jLabel(<span class="s">" "</span>)
+oReset = jButton(<span class="s">"Whole set"</span>,<span class="s">"onReset"</span>)
+oWin.<span class="f">add</span>([jBorder(oCanvas.<span class="f">component</span>(),<span class="k">NULL</span>,jPad(jColumn([oReset,oStatus],<span class="n">6</span>),<span class="n">8</span>),<span class="k">NULL</span>,<span class="k">NULL</span>),<span class="s">"Center"</span>])
+oCanvas.<span class="f">onPress</span>(<span class="s">"onClick"</span>)
+makePalette()
+jShow(oWin)
+draw()
+jAutoClose()
+jMainLoop()
+
+<span class="k">func</span> <span class="f">onReset</span> aArgs
+	nCenterX = -<span class="n">0.7</span>
+	nCenterY = <span class="n">0</span>
+	nSpan = <span class="n">3.4</span>
+	draw()
+
+<span class="c"># A click: the point under the mouse becomes the center, and the picture shows a third of the width</span>
+<span class="k">func</span> <span class="f">onClick</span> nX, nY
+	nCenterX = nCenterX + (nX - nWidth / <span class="n">2</span>) * nSpan / nWidth
+	nCenterY = nCenterY - (nY - nHeight / <span class="n">2</span>) * nSpan / nWidth
+	nSpan = nSpan / <span class="n">3</span>
+	draw()
+
+<span class="k">func</span> <span class="f">draw</span>
+	nMaxSteps = <span class="n">80</span> + floor(<span class="n">30</span> * log(<span class="n">3.4</span> / nSpan))      <span class="c"># a deeper view needs more steps</span>
+	makePalette()
+	nStart = java_now()
+	cPixels = computeMandelbrot()
+	nComputeTime = java_now() - nStart
+	nStart = java_now()
+	oCanvas.<span class="f">setPixels</span>(<span class="n">0</span>,<span class="n">0</span>,nWidth,nHeight,cPixels)
+	oCanvas.<span class="f">update</span>()
+	nDrawTime = java_now() - nStart
+	oStatus.<span class="f">setText</span>(<span class="s">"Computed in "</span> + floor(nComputeTime) + <span class="s">" ms, drawn in "</span> + floor(nDrawTime) + <span class="s">" ms (width "</span> + nSpan + <span class="s">")"</span>)
+
+<span class="c"># The colors of the pixels, row after row</span>
+<span class="k">func</span> <span class="f">computeMandelbrot</span>
+	cPixels = <span class="s">""</span>
+	nStep = nSpan / nWidth
+	nLeft = nCenterX - nSpan / <span class="n">2</span>
+	nTop = nCenterY + nStep * nHeight / <span class="n">2</span>
+	cBlack = char(<span class="n">0</span>) + char(<span class="n">0</span>) + char(<span class="n">0</span>)
+	<span class="k">for</span> nRow = <span class="n">1</span> <span class="k">to</span> nHeight
+		nY = nTop - (nRow - <span class="n">0.5</span>) * nStep
+		nYSquared = nY * nY
+		cLine = <span class="s">""</span>
+		<span class="k">for</span> nCol = <span class="n">1</span> <span class="k">to</span> nWidth
+			nX = nLeft + (nCol - <span class="n">0.5</span>) * nStep
+			<span class="c"># the main cardioid and the disc on its left are in the set: they need no steps (most of the work of the picture would be there)</span>
+			nQ = (nX - <span class="n">0.25</span>) * (nX - <span class="n">0.25</span>) + nYSquared
+			<span class="k">if</span> nQ * (nQ + (nX - <span class="n">0.25</span>)) &lt; <span class="n">0.25</span> * nYSquared <span class="k">or</span> (nX + <span class="n">1</span>) * (nX + <span class="n">1</span>) + nYSquared &lt; <span class="n">0.0625</span>
+				nSteps = nMaxSteps
+			<span class="k">else</span>
+				nSteps = escapeSteps(nX,nY)
+			<span class="k">ok</span>
+			<span class="k">if</span> nSteps &gt;= nMaxSteps
+				cLine += cBlack
+			<span class="k">else</span>
+				cLine += aPalette[nSteps + <span class="n">1</span>]
+			<span class="k">ok</span>
+		<span class="k">next</span>
+		cPixels += cLine
+	<span class="k">next</span>
+	<span class="k">return</span> cPixels
+
+<span class="c"># The number of steps of z = z * z + c before z leaves the circle of radius 2 (nMaxSteps when it does not)</span>
+<span class="k">func</span> <span class="f">escapeSteps</span> nCr, nCi
+	nZr = <span class="n">0</span>
+	nZi = <span class="n">0</span>
+	<span class="k">for</span> nStep = <span class="n">0</span> <span class="k">to</span> nMaxSteps - <span class="n">1</span>
+		nZr2 = nZr * nZr
+		nZi2 = nZi * nZi
+		<span class="k">if</span> nZr2 + nZi2 &gt; <span class="n">4</span>
+			<span class="k">return</span> nStep
+		<span class="k">ok</span>
+		nZi = <span class="n">2</span> * nZr * nZi + nCi
+		nZr = nZr2 - nZi2 + nCr
+	<span class="k">next</span>
+	<span class="k">return</span> nMaxSteps
+
+<span class="c"># The colors for 0 to nMaxSteps - 1 steps: the hue goes round the color wheel as the number of steps grows</span>
+<span class="k">func</span> <span class="f">makePalette</span>
+	aPalette = []
+	<span class="k">for</span> nSteps = <span class="n">0</span> <span class="k">to</span> nMaxSteps - <span class="n">1</span>
+		nHue = (<span class="n">0.6</span> + nSteps * <span class="n">0.035</span>) % <span class="n">1</span>
+		aPalette + hsvToBytes(nHue,<span class="n">0.85</span>)
+	<span class="k">next</span>
+
+<span class="c"># The color of a hue and a saturation (0 to 1) at full brightness, as the 3 bytes red, green, blue</span>
+<span class="k">func</span> <span class="f">hsvToBytes</span> nHue, nSaturation
+	nSector = floor(nHue * <span class="n">6</span>)
+	nFraction = nHue * <span class="n">6</span> - nSector
+	nP = floor((<span class="n">1</span> - nSaturation) * <span class="n">255</span> + <span class="n">0.5</span>)
+	nQ = floor((<span class="n">1</span> - nSaturation * nFraction) * <span class="n">255</span> + <span class="n">0.5</span>)
+	nT = floor((<span class="n">1</span> - nSaturation * (<span class="n">1</span> - nFraction)) * <span class="n">255</span> + <span class="n">0.5</span>)
+	<span class="k">switch</span> nSector % <span class="n">6</span>
+	<span class="k">on</span> <span class="n">0</span>
+		<span class="k">return</span> char(<span class="n">255</span>) + char(nT) + char(nP)
+	<span class="k">on</span> <span class="n">1</span>
+		<span class="k">return</span> char(nQ) + char(<span class="n">255</span>) + char(nP)
+	<span class="k">on</span> <span class="n">2</span>
+		<span class="k">return</span> char(nP) + char(<span class="n">255</span>) + char(nT)
+	<span class="k">on</span> <span class="n">3</span>
+		<span class="k">return</span> char(nP) + char(nQ) + char(<span class="n">255</span>)
+	<span class="k">on</span> <span class="n">4</span>
+		<span class="k">return</span> char(nT) + char(nP) + char(<span class="n">255</span>)
+	<span class="k">off</span>
+	<span class="k">return</span> char(<span class="n">255</span>) + char(nP) + char(nQ)</code></pre></div></details>
+<details class="src"><summary>samples/UsingJava/gui/15_plasma.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/gui/15_plasma.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># An animated plasma: a timer computes a new picture 25 times a second, and each picture goes to Java in one call (JCanvas.setPixels).</span>
+<span class="c"># Ring does the arithmetic; the palette (256 colors made once) turns a number into the 3 bytes of a color.</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+nWidth = <span class="n">320</span>                   <span class="c"># the picture is nWidth x nHeight pixels</span>
+nHeight = <span class="n">240</span>
+nFrame = <span class="n">0</span>
+lBusy = <span class="k">false</span>
+nPi = <span class="n">3.14159265359</span>
+aPalette = []
+aSine = []                     <span class="c"># the sine of a table index: the formula looks sines up instead of calling sin() for each pixel</span>
+aRowSine = []
+
+oWin = jWindow(<span class="s">"Plasma"</span>,nWidth + <span class="n">40</span>,nHeight + <span class="n">90</span>)
+oCanvas = <span class="k">new</span> <span class="t">JCanvas</span>(nWidth,nHeight)
+oStatus = jLabel(<span class="s">" "</span>)
+oWin.<span class="f">add</span>([jBorder(oCanvas.<span class="f">component</span>(),<span class="k">NULL</span>,jPad(oStatus,<span class="n">8</span>),<span class="k">NULL</span>,<span class="k">NULL</span>),<span class="s">"Center"</span>])
+makeTables()
+jShow(oWin)
+oTimer = jTimer(<span class="n">40</span>,<span class="s">"onFrame"</span>)
+oTimer.<span class="f">start</span>()
+jAutoClose()
+jMainLoop()
+oTimer.<span class="f">stop</span>()
+
+<span class="c"># The sine of the angle n (0 to 255 are the angles 0 to 2 pi), and 256 colors that go round the wheel</span>
+<span class="k">func</span> <span class="f">makeTables</span>
+	aSine = list(<span class="n">256</span>)
+	<span class="k">for</span> n = <span class="n">1</span> <span class="k">to</span> <span class="n">256</span>
+		aSine[n] = floor(<span class="n">127.5</span> + <span class="n">127.5</span> * sin((n - <span class="n">1</span>) * <span class="n">2</span> * nPi / <span class="n">256</span>))
+	<span class="k">next</span>
+	aPalette = list(<span class="n">256</span>)
+	<span class="k">for</span> n = <span class="n">0</span> <span class="k">to</span> <span class="n">255</span>
+		nHue = n / <span class="n">256</span>
+		nSector = floor(nHue * <span class="n">6</span>)
+		nFraction = nHue * <span class="n">6</span> - nSector
+		nQ = floor((<span class="n">1</span> - nFraction) * <span class="n">255</span>)
+		nT = floor(nFraction * <span class="n">255</span>)
+		<span class="k">switch</span> nSector % <span class="n">6</span>
+		<span class="k">on</span> <span class="n">0</span>
+			aPalette[n + <span class="n">1</span>] = char(<span class="n">255</span>) + char(nT) + char(<span class="n">0</span>)
+		<span class="k">on</span> <span class="n">1</span>
+			aPalette[n + <span class="n">1</span>] = char(nQ) + char(<span class="n">255</span>) + char(<span class="n">0</span>)
+		<span class="k">on</span> <span class="n">2</span>
+			aPalette[n + <span class="n">1</span>] = char(<span class="n">0</span>) + char(<span class="n">255</span>) + char(nT)
+		<span class="k">on</span> <span class="n">3</span>
+			aPalette[n + <span class="n">1</span>] = char(<span class="n">0</span>) + char(nQ) + char(<span class="n">255</span>)
+		<span class="k">on</span> <span class="n">4</span>
+			aPalette[n + <span class="n">1</span>] = char(nT) + char(<span class="n">0</span>) + char(<span class="n">255</span>)
+		<span class="k">other</span>
+			aPalette[n + <span class="n">1</span>] = char(<span class="n">255</span>) + char(<span class="n">0</span>) + char(nQ)
+		<span class="k">off</span>
+	<span class="k">next</span>
+
+<span class="c"># A frame that takes longer than the timer interval must not start another one inside itself (Java calls can run the next tick of the timer)</span>
+<span class="k">func</span> <span class="f">onFrame</span> aArgs
+	<span class="k">if</span> lBusy
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	lBusy = <span class="k">true</span>
+	nStart = java_now()
+	nFrame++
+	cPixels = <span class="s">""</span>
+	nShift = nFrame * <span class="n">3</span>
+	<span class="k">for</span> nRow = <span class="n">0</span> <span class="k">to</span> nHeight - <span class="n">1</span>
+		nRowValue = aSine[<span class="n">1</span> + (nRow * <span class="n">3</span> + nShift) % <span class="n">256</span>] + aSine[<span class="n">1</span> + (nRow * <span class="n">2</span> - nShift * <span class="n">2</span> + <span class="n">1024</span>) % <span class="n">256</span>]
+		cLine = <span class="s">""</span>
+		<span class="k">for</span> nCol = <span class="n">0</span> <span class="k">to</span> nWidth - <span class="n">1</span>
+			nValue = nRowValue + aSine[<span class="n">1</span> + (nCol * <span class="n">2</span> + nShift) % <span class="n">256</span>] + aSine[<span class="n">1</span> + ((nCol + nRow) * <span class="n">2</span> + nShift) % <span class="n">256</span>]
+			cLine += aPalette[<span class="n">1</span> + nValue % <span class="n">256</span>]
+		<span class="k">next</span>
+		cPixels += cLine
+	<span class="k">next</span>
+	nComputed = java_now()
+	oCanvas.<span class="f">setPixels</span>(<span class="n">0</span>,<span class="n">0</span>,nWidth,nHeight,cPixels)
+	oCanvas.<span class="f">update</span>()
+	oStatus.<span class="f">setText</span>(<span class="s">"Frame "</span> + nFrame + <span class="s">": computed in "</span> + floor(nComputed - nStart) + <span class="s">" ms, drawn in "</span> + floor(java_now() - nComputed) + <span class="s">" ms"</span>)
+	lBusy = <span class="k">false</span></code></pre></div></details>
 <div class="pager"><a href="gui.html"><small>Previous</small>Windows and events</a><a class="next" href="tutorials.html"><small>Next</small>Tutorials home</a></div>
 <footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
 </article>
