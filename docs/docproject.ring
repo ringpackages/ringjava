@@ -33,6 +33,7 @@ aDocProject = [
 		["queries","Queries","Using Java"],
 		["callbacks-threads","Callbacks and threads","Using Java"],
 		["gui","Windows and events","Using Java"],
+		["builders","Window builders","Using Java"],
 		["tutorials","Tutorials home","Tutorials"],
 		["tut-01-first-look","A first look","Tutorials"],
 		["tut-02-text","Text","Tutorials"],

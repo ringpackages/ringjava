@@ -50,3 +50,6 @@ nJavaAutoCloseAt = 0
 # The functions that jQuery makes from the Ring code of its operators (query.ring): the code and the name of the function
 aJavaLambdaKeys = []
 aJavaLambdaNames = []
+
+# The Swing classes were loaded by the builders (swing.ring)
+lJavaSwingReady = false

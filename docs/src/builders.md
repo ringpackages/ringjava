@@ -1,0 +1,99 @@
+---
+title: Window builders
+lead: A window, the usual controls, layouts, menus and a drawing surface in one line each (libraries/javalib/swing.ring).
+---
+
+The helpers return the objects of Swing (`JFrame`, `JPanel`, `JButton` ...), so every Swing method still works on them. They load the Swing classes and switch the program to GUI mode by themselves: a program that only uses the helpers needs no `using { }`.
+
+```ring
+load "java.ring"
+
+oWin = jWindow("Hello",320,160)
+oName = jField("",16,"")
+oWin.add([jBorder(
+		jPad(jRow([jLabel("Name"),oName],8),12),
+		NULL,
+		jPad(jButton("Hello","onHello"),8),
+		NULL,
+		NULL
+	),"Center"])
+jShow(oWin)
+jMainLoop()
+
+func onHello aArgs
+	jMessage("Hello " + oName.getText(NULL),"Hello")
+```
+
+A **handler** is the name of a Ring function that gets the Java event in `aArgs` (as in `oButton.addActionListener("name")`), or `""` for none.
+
+## Windows and controls
+
+| Function | Meaning |
+| --- | --- |
+| `jWindow(title, width, height)` | a `JFrame`, centred, that closes itself (not the program) when the user closes it; size `0` leaves the size to `jPack()` |
+| `jPack(oWindow)`, `jShow(oWindow)` | fit the window to its contents; show it |
+| `jLabel(text)` | a label |
+| `jButton(text, handler)` | a button |
+| `jField(text, columns, handler)` | a text field; the handler runs on Enter |
+| `jTextArea(text, rows, columns)` | a text area (put it in `jScroll()`) |
+| `jCheck(text, lOn, handler)` | a check box |
+| `jCombo(items, handler)` | a drop-down list of texts; the handler runs when the choice changes |
+| `jListBox(items)` | a list of texts |
+| `jSlider(min, max, value, handler)` | a slider; the handler runs when the value changes |
+
+## Layouts
+
+| Function | Meaning |
+| --- | --- |
+| `jRow(items, gap)` | side by side |
+| `jColumn(items, gap)` | one below the other, left aligned |
+| `jGrid(rows, cols, items, gap)` | equal cells; `0` rows or columns means as many as needed |
+| `jForm(pairs, gap)` | a list of `[label text, control]` in two columns |
+| `jBorder(center, north, south, west, east)` | the five areas of a window; `NULL` for an area that is not used |
+| `jPad(item, size)` | space around a control |
+| `jTitled(item, title)` | a border with a title |
+| `jScroll(item)` | scroll bars |
+
+## Menus and dialogs
+
+`jMenuBar(oWindow, menus)` makes the menu bar from a list of `[title, items]`. An item is `[text, handler]` or `[text, handler, shortcut]` (`"ctrl O"`), and `"-"` is a separator:
+
+```ring
+jMenuBar(oWin,[
+	["File",[
+		["Open","onOpen","ctrl O"],
+		"-",
+		["Exit","onExit"]
+	]]
+])
+```
+
+`jOpenFile(title)` and `jSaveFile(title)` give the path chosen by the user (or `""`), and `jChooseColor(title, colour)` a Java `Color` (or `NULL`). `jMessage`, `jConfirm` and `jInput` are in [Windows and events](gui.html).
+
+## Colours
+
+Wherever a colour is wanted you can give a Java `Color`, `[r,g,b]`, `[r,g,b,a]`, `"#rrggbb"` or a name: `red`, `green`, `blue`, `black`, `white`, `gray`, `yellow`, `orange`, `pink`, `cyan`, `magenta`.
+
+## JCanvas: a surface to draw on
+
+`new JCanvas(width, height)` is a picture (a `BufferedImage` with anti-aliasing) shown in a label. Draw with the methods below, call `update()` to show the result, and add `component()` to a window. Every method gives the canvas back, so calls can be chained: `oCanvas.color("red").fillRect(10,10,50,20)`.
+
+| Method | Meaning |
+| --- | --- |
+| `color(c)`, `lineWidth(n)`, `font(name, size, lBold)` | the state of the drawing |
+| `clear(c)` | fill the surface (the drawing colour is kept) |
+| `line(x1,y1,x2,y2)`, `rect(x,y,w,h)`, `fillRect(...)`, `oval(...)`, `fillOval(...)` | shapes |
+| `text(text, x, y)` | a text with its base line at `y` |
+| `pixel(x, y)` | the colour of a point as a number (`0xRRGGBB`) |
+| `update()` | show what has been drawn |
+| `save(file)` | save the picture; the extension is the format (`png`, `jpg`, `bmp`, `gif`) |
+| `onPress(h)`, `onRelease(h)`, `onMove(h)`, `onDrag(h)` | mouse handlers: a Ring function `func name nX, nY` with the position in the picture |
+| `component()`, `width()`, `height()`, `finish()` | the control; the size; release the drawing resources |
+
+## Samples
+
+`samples/UsingJava/gui/11_builders.ring` is an order form built with `jForm`, `jColumn`, `jBorder` and a menu; `12_canvas.ring` is a small paint program with `JCanvas`.
+
+{{source:samples/UsingJava/gui/11_builders.ring}}
+
+{{source:samples/UsingJava/gui/12_canvas.ring}}

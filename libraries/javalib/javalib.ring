@@ -21,6 +21,7 @@
 		statics.ring      the global objects System, Math, Integer, String ... for static methods and constants
 		classes.ring      JavaObject (the reference to a Java object), JavaClass, JavaTyped, JavaCallback
 		query.ring        jQuery(source): filter, map, sortBy, groupBy ... on a Ring list or a Java collection
+		swing.ring        jWindow, jButton, jRow, jGrid, jMenuBar ... builders of Swing windows, and JCanvas, a drawing surface
 		using.ring        using { } (imports packages)
 		generated/        the Ring classes of the Java packages (made by tools/javatools/GenRing.java: do not edit them)
 */
@@ -37,6 +38,7 @@ load "maven.ring"
 load "jdbc.ring"
 load "javafx.ring"
 load "query.ring"
+load "swing.ring"
 load "using.ring"
 
 # Keep only the folder (with a trailing "/") of the path above

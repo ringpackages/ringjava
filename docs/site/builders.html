@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Window builders · RingJava</title>
+<meta name="description" content="A window, the usual controls, layouts, menus and a drawing surface in one line each (libraries/javalib/swing.ring).">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="queries.html">Queries</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<a href="builders.html" class="cur">Window builders</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>Window builders</h1><p class="lead">A window, the usual controls, layouts, menus and a drawing surface in one line each (libraries/javalib/swing.ring).</p>
+<p>The helpers return the objects of Swing (<code>JFrame</code>, <code>JPanel</code>, <code>JButton</code> ...), so every Swing method still works on them. They load the Swing classes and switch the program to GUI mode by themselves: a program that only uses the helpers needs no <code>using { }</code>.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"java.ring"</span>
+
+oWin = jWindow(<span class="s">"Hello"</span>,<span class="n">320</span>,<span class="n">160</span>)
+oName = jField(<span class="s">""</span>,<span class="n">16</span>,<span class="s">""</span>)
+oWin.<span class="f">add</span>([jBorder(
+		jPad(jRow([jLabel(<span class="s">"Name"</span>),oName],<span class="n">8</span>),<span class="n">12</span>),
+		<span class="k">NULL</span>,
+		jPad(jButton(<span class="s">"Hello"</span>,<span class="s">"onHello"</span>),<span class="n">8</span>),
+		<span class="k">NULL</span>,
+		<span class="k">NULL</span>
+	),<span class="s">"Center"</span>])
+jShow(oWin)
+jMainLoop()
+
+<span class="k">func</span> <span class="f">onHello</span> aArgs
+	jMessage(<span class="s">"Hello "</span> + oName.<span class="f">getText</span>(<span class="k">NULL</span>),<span class="s">"Hello"</span>)</code></pre></div>
+<p>A <strong>handler</strong> is the name of a Ring function that gets the Java event in <code>aArgs</code> (as in <code>oButton.addActionListener("name")</code>), or <code>""</code> for none.</p>
+<h2 id="windows-and-controls">Windows and controls<a class="anchor" href="#windows-and-controls">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Meaning</th></tr></thead><tbody><tr><td><code>jWindow(title, width, height)</code></td><td>a <code>JFrame</code>, centred, that closes itself (not the program) when the user closes it; size <code>0</code> leaves the size to <code>jPack()</code></td></tr><tr><td><code>jPack(oWindow)</code>, <code>jShow(oWindow)</code></td><td>fit the window to its contents; show it</td></tr><tr><td><code>jLabel(text)</code></td><td>a label</td></tr><tr><td><code>jButton(text, handler)</code></td><td>a button</td></tr><tr><td><code>jField(text, columns, handler)</code></td><td>a text field; the handler runs on Enter</td></tr><tr><td><code>jTextArea(text, rows, columns)</code></td><td>a text area (put it in <code>jScroll()</code>)</td></tr><tr><td><code>jCheck(text, lOn, handler)</code></td><td>a check box</td></tr><tr><td><code>jCombo(items, handler)</code></td><td>a drop-down list of texts; the handler runs when the choice changes</td></tr><tr><td><code>jListBox(items)</code></td><td>a list of texts</td></tr><tr><td><code>jSlider(min, max, value, handler)</code></td><td>a slider; the handler runs when the value changes</td></tr></tbody></table></div>
+<h2 id="layouts">Layouts<a class="anchor" href="#layouts">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Meaning</th></tr></thead><tbody><tr><td><code>jRow(items, gap)</code></td><td>side by side</td></tr><tr><td><code>jColumn(items, gap)</code></td><td>one below the other, left aligned</td></tr><tr><td><code>jGrid(rows, cols, items, gap)</code></td><td>equal cells; <code>0</code> rows or columns means as many as needed</td></tr><tr><td><code>jForm(pairs, gap)</code></td><td>a list of <code>[label text, control]</code> in two columns</td></tr><tr><td><code>jBorder(center, north, south, west, east)</code></td><td>the five areas of a window; <code>NULL</code> for an area that is not used</td></tr><tr><td><code>jPad(item, size)</code></td><td>space around a control</td></tr><tr><td><code>jTitled(item, title)</code></td><td>a border with a title</td></tr><tr><td><code>jScroll(item)</code></td><td>scroll bars</td></tr></tbody></table></div>
+<h2 id="menus-and-dialogs">Menus and dialogs<a class="anchor" href="#menus-and-dialogs">#</a></h2>
+<p><code>jMenuBar(oWindow, menus)</code> makes the menu bar from a list of <code>[title, items]</code>. An item is <code>[text, handler]</code> or <code>[text, handler, shortcut]</code> (<code>"ctrl O"</code>), and <code>"-"</code> is a separator:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>jMenuBar(oWin,[
+	[<span class="s">"File"</span>,[
+		[<span class="s">"Open"</span>,<span class="s">"onOpen"</span>,<span class="s">"ctrl O"</span>],
+		<span class="s">"-"</span>,
+		[<span class="s">"Exit"</span>,<span class="s">"onExit"</span>]
+	]]
+])</code></pre></div>
+<p><code>jOpenFile(title)</code> and <code>jSaveFile(title)</code> give the path chosen by the user (or <code>""</code>), and <code>jChooseColor(title, colour)</code> a Java <code>Color</code> (or <code>NULL</code>). <code>jMessage</code>, <code>jConfirm</code> and <code>jInput</code> are in <a href="gui.html">Windows and events</a>.</p>
+<h2 id="colours">Colours<a class="anchor" href="#colours">#</a></h2>
+<p>Wherever a colour is wanted you can give a Java <code>Color</code>, <code>[r,g,b]</code>, <code>[r,g,b,a]</code>, <code>"#rrggbb"</code> or a name: <code>red</code>, <code>green</code>, <code>blue</code>, <code>black</code>, <code>white</code>, <code>gray</code>, <code>yellow</code>, <code>orange</code>, <code>pink</code>, <code>cyan</code>, <code>magenta</code>.</p>
+<h2 id="jcanvas-a-surface-to-draw-on">JCanvas: a surface to draw on<a class="anchor" href="#jcanvas-a-surface-to-draw-on">#</a></h2>
+<p><code>new JCanvas(width, height)</code> is a picture (a <code>BufferedImage</code> with anti-aliasing) shown in a label. Draw with the methods below, call <code>update()</code> to show the result, and add <code>component()</code> to a window. Every method gives the canvas back, so calls can be chained: <code>oCanvas.color("red").fillRect(10,10,50,20)</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>Method</th><th>Meaning</th></tr></thead><tbody><tr><td><code>color(c)</code>, <code>lineWidth(n)</code>, <code>font(name, size, lBold)</code></td><td>the state of the drawing</td></tr><tr><td><code>clear(c)</code></td><td>fill the surface (the drawing colour is kept)</td></tr><tr><td><code>line(x1,y1,x2,y2)</code>, <code>rect(x,y,w,h)</code>, <code>fillRect(...)</code>, <code>oval(...)</code>, <code>fillOval(...)</code></td><td>shapes</td></tr><tr><td><code>text(text, x, y)</code></td><td>a text with its base line at <code>y</code></td></tr><tr><td><code>pixel(x, y)</code></td><td>the colour of a point as a number (<code>0xRRGGBB</code>)</td></tr><tr><td><code>update()</code></td><td>show what has been drawn</td></tr><tr><td><code>save(file)</code></td><td>save the picture; the extension is the format (<code>png</code>, <code>jpg</code>, <code>bmp</code>, <code>gif</code>)</td></tr><tr><td><code>onPress(h)</code>, <code>onRelease(h)</code>, <code>onMove(h)</code>, <code>onDrag(h)</code></td><td>mouse handlers: a Ring function <code>func name nX, nY</code> with the position in the picture</td></tr><tr><td><code>component()</code>, <code>width()</code>, <code>height()</code>, <code>finish()</code></td><td>the control; the size; release the drawing resources</td></tr></tbody></table></div>
+<h2 id="samples">Samples<a class="anchor" href="#samples">#</a></h2>
+<p><code>samples/UsingJava/gui/11_builders.ring</code> is an order form built with <code>jForm</code>, <code>jColumn</code>, <code>jBorder</code> and a menu; <code>12_canvas.ring</code> is a small paint program with <code>JCanvas</code>.</p>
+<details class="src"><summary>samples/UsingJava/gui/11_builders.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/gui/11_builders.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A window built with the helpers of RingJava: no layout code, no classes to import</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+oWin = jWindow(<span class="s">"Order"</span>,<span class="n">420</span>,<span class="n">300</span>)
+
+oName = jField(<span class="s">""</span>,<span class="n">16</span>,<span class="s">""</span>)
+oSize = jCombo([<span class="s">"Small"</span>,<span class="s">"Medium"</span>,<span class="s">"Large"</span>],<span class="s">"onChange"</span>)
+oExtra = jCheck(<span class="s">"Extra cheese"</span>,<span class="k">false</span>,<span class="s">"onChange"</span>)
+oQuantity = jSlider(<span class="n">1</span>,<span class="n">10</span>,<span class="n">1</span>,<span class="s">"onChange"</span>)
+oSummary = jLabel(<span class="s">""</span>)
+
+oForm = jForm([
+	[<span class="s">"Name"</span>,oName],
+	[<span class="s">"Size"</span>,oSize],
+	[<span class="s">""</span>,oExtra],
+	[<span class="s">"Quantity"</span>,oQuantity]
+],<span class="n">8</span>)
+
+oButtons = jRow([
+	jButton(<span class="s">"Order"</span>,<span class="s">"onOrder"</span>),
+	jButton(<span class="s">"Clear"</span>,<span class="s">"onClear"</span>)
+],<span class="n">8</span>)
+
+oWin.<span class="f">add</span>([jBorder(
+		jPad(jColumn([oForm,oSummary],<span class="n">12</span>),<span class="n">12</span>),
+		<span class="k">NULL</span>,
+		jPad(oButtons,<span class="n">8</span>),
+		<span class="k">NULL</span>,
+		<span class="k">NULL</span>
+	),<span class="s">"Center"</span>])
+
+jMenuBar(oWin,[
+	[<span class="s">"File"</span>,[
+		[<span class="s">"Order"</span>,<span class="s">"onOrder"</span>,<span class="s">"ctrl O"</span>],
+		<span class="s">"-"</span>,
+		[<span class="s">"Close"</span>,<span class="s">"onClose"</span>]
+	]]
+])
+
+onChange([])
+jShow(oWin)
+jAutoClose()
+jMainLoop()
+
+<span class="k">func</span> <span class="f">onChange</span> aArgs
+	aPrices = [<span class="n">8</span>,<span class="n">10</span>,<span class="n">12</span>]
+	nPrice = aPrices[oSize.<span class="f">getSelectedIndex</span>() + <span class="n">1</span>]
+	<span class="k">if</span> oExtra.<span class="f">isSelected</span>()
+		nPrice += <span class="n">2</span>
+	<span class="k">ok</span>
+	nCount = oQuantity.<span class="f">getValue</span>()
+	oSummary.<span class="f">setText</span>(string(nCount) + <span class="s">" x "</span> + oSize.<span class="f">getSelectedItem</span>() + <span class="s">" = "</span> + string(nPrice * nCount))
+
+<span class="k">func</span> <span class="f">onOrder</span> aArgs
+	<span class="k">if</span> oName.<span class="f">getText</span>(<span class="k">NULL</span>) = <span class="s">""</span>
+		jMessage(<span class="s">"Please type a name"</span>,<span class="s">"Order"</span>)
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	jMessage(<span class="s">"Thank you "</span> + oName.<span class="f">getText</span>(<span class="k">NULL</span>) + <span class="s">": "</span> + oSummary.<span class="f">getText</span>(),<span class="s">"Order"</span>)
+
+<span class="k">func</span> <span class="f">onClear</span> aArgs
+	oName.<span class="f">setText</span>(<span class="s">""</span>)
+	oQuantity.<span class="f">setValue</span>(<span class="n">1</span>)
+	oExtra.<span class="f">setSelected</span>(<span class="k">false</span>)
+	oSize.<span class="f">setSelectedIndex</span>(<span class="n">0</span>)
+
+<span class="k">func</span> <span class="f">onClose</span> aArgs
+	jStopLoop()</code></pre></div></details>
+<details class="src"><summary>samples/UsingJava/gui/12_canvas.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/gui/12_canvas.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A small paint program with JCanvas: drag the mouse to draw, the buttons change the colour</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+oWin = jWindow(<span class="s">"Paint"</span>,<span class="n">520</span>,<span class="n">420</span>)
+oCanvas = <span class="k">new</span> <span class="t">JCanvas</span>(<span class="n">500</span>,<span class="n">340</span>)
+oCanvas.<span class="f">lineWidth</span>(<span class="n">4</span>)
+oCanvas.<span class="f">text</span>(<span class="s">"Drag the mouse here"</span>,<span class="n">20</span>,<span class="n">30</span>)
+oCanvas.<span class="f">update</span>()
+nLastX = -<span class="n">1</span>
+nLastY = -<span class="n">1</span>
+
+aColours = [<span class="s">"black"</span>,<span class="s">"red"</span>,<span class="s">"green"</span>,<span class="s">"blue"</span>,<span class="s">"orange"</span>]
+aButtons = []
+<span class="k">for</span> cColour <span class="k">in</span> aColours
+	aButtons + jButton(cColour,<span class="s">"onColour"</span>)
+<span class="k">next</span>
+aButtons + jButton(<span class="s">"Clear"</span>,<span class="s">"onClear"</span>)
+
+oWin.<span class="f">add</span>([jBorder(jScroll(oCanvas.<span class="f">component</span>()),jPad(jRow(aButtons,<span class="n">6</span>),<span class="n">6</span>),<span class="k">NULL</span>,<span class="k">NULL</span>,<span class="k">NULL</span>),<span class="s">"Center"</span>])
+
+oCanvas.<span class="f">onPress</span>(<span class="s">"onPress"</span>)
+oCanvas.<span class="f">onDrag</span>(<span class="s">"onDrag"</span>)
+oCanvas.<span class="f">onRelease</span>(<span class="s">"onRelease"</span>)
+jShow(oWin)
+jAutoClose()
+jMainLoop()
+
+<span class="k">func</span> <span class="f">onColour</span> aArgs
+	oCanvas.<span class="f">color</span>(aArgs[<span class="n">1</span>].<span class="f">getActionCommand</span>())
+
+<span class="k">func</span> <span class="f">onClear</span> aArgs
+	oCanvas.<span class="f">clear</span>(<span class="s">"white"</span>)
+	oCanvas.<span class="f">update</span>()
+
+<span class="k">func</span> <span class="f">onPress</span> nX, nY
+	nLastX = nX
+	nLastY = nY
+	oCanvas.<span class="f">fillOval</span>(nX - <span class="n">2</span>,nY - <span class="n">2</span>,<span class="n">4</span>,<span class="n">4</span>)
+	oCanvas.<span class="f">update</span>()
+
+<span class="k">func</span> <span class="f">onDrag</span> nX, nY
+	oCanvas.<span class="f">line</span>(nLastX,nLastY,nX,nY)
+	nLastX = nX
+	nLastY = nY
+	oCanvas.<span class="f">update</span>()
+
+<span class="k">func</span> <span class="f">onRelease</span> nX, nY
+	nLastX = -<span class="n">1</span></code></pre></div></details>
+<div class="pager"><a href="gui.html"><small>Previous</small>Windows and events</a><a class="next" href="tutorials.html"><small>Next</small>Tutorials home</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

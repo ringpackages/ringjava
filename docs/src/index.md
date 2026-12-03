@@ -27,6 +27,7 @@ oList.add("Java")
 | [Rules and limits](rules-and-limits.html) | what Ring cannot do and how RingJava works around it (read this once) |
 | [Core API](core-api.html) | the `j...` functions and the `JavaObject` methods |
 | [Queries](queries.html) | `jQuery`: filter, sort, group and total a list or a Java collection |
+| [Window builders](builders.html) | `jWindow`, `jButton`, `jRow`, `jGrid`, `jMenuBar` and `JCanvas`: Swing windows in a few lines |
 | [Callbacks and threads](callbacks-threads.html) | Ring code that Java runs, `jPump`, `jJoin`, executors |
 | [Windows and events](gui.html) | Swing and AWT: `jGui`, `jMainLoop`, listeners, timers, dialogs |
 | [Maven packages](maven.html) | `jMaven`: any package of Maven Central, with its dependencies |
