@@ -65,7 +65,8 @@ func JOptionPane_confirm cQuestion
 	return jStatic("javax.swing.JOptionPane","showConfirmDialog",[oFrame,cQuestion,"Notes",0])
 
 func closeDialogs aArgs
-	for oWindow in jStatic("java.awt.Window","getWindows",[]).toList()
+	aWindows = jStatic("java.awt.Window","getWindows",[]).toList()
+	for oWindow in aWindows
 		if jInstanceOf(oWindow,"javax.swing.JDialog")
 			oWindow.dispose()
 		ok

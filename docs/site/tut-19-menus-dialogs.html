@@ -145,7 +145,8 @@ jMainLoop()
 	<span class="k">return</span> jStatic(<span class="s">"javax.swing.JOptionPane"</span>,<span class="s">"showConfirmDialog"</span>,[oFrame,cQuestion,<span class="s">"Notes"</span>,<span class="n">0</span>])
 
 <span class="k">func</span> <span class="f">closeDialogs</span> aArgs
-	<span class="k">for</span> oWindow <span class="k">in</span> jStatic(<span class="s">"java.awt.Window"</span>,<span class="s">"getWindows"</span>,[]).<span class="f">toList</span>()
+	aWindows = jStatic(<span class="s">"java.awt.Window"</span>,<span class="s">"getWindows"</span>,[]).<span class="f">toList</span>()
+	<span class="k">for</span> oWindow <span class="k">in</span> aWindows
 		<span class="k">if</span> jInstanceOf(oWindow,<span class="s">"javax.swing.JDialog"</span>)
 			oWindow.<span class="f">dispose</span>()
 		<span class="k">ok</span>

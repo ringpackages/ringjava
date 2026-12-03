@@ -19,7 +19,7 @@ All commands start from `extensions/ringjava` unless a path says otherwise. Set 
   clang --target=x86_64-pc-windows-msvc -shared -O2 -D_CRT_SECURE_NO_WARNINGS -I<ring>/language/include -I<jdk>/include -I<jdk>/include/win32 ring_java.c <ring>/lib/ring.lib -o ../../bin/ring_java.dll
   ```
 
-- Linux: `sh buildgcc.sh` (writes `libring_java.so` and `ringjava.jar` to `ring/lib`; not tried yet).
+- Linux: `sh buildgcc.sh` (writes `libring_java.so`, `ringjava.jar` and `paramnames.txt` to `ring/lib`; needs `JAVA_HOME` and gcc). Tried on Ubuntu (WSL, Ring 1.28, Temurin JDK 21): the whole test suite passes, and the tutorials and applications run in a window (WSLg). At run time `libjvm.so` must be found: the extension loads it from `JAVA_HOME` or from `bin/ringjava.cfg`.
 - macOS: `sh buildclang.sh` (writes `libring_java.dylib` and `ringjava.jar` to `ring/lib`; not tried yet).
 
 The JVM library is not linked: the extension loads `jvm.dll` / `libjvm.so` from the JDK at run time, so the same `ring_java` works with any JDK 17+.

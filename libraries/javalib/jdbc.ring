@@ -5,7 +5,8 @@
 	oDb = jSqlConnect("jdbc:h2:mem:test")                   a connection (java.sql.Connection)
 	jSqlExec(oDb,"create table t(id int, name varchar(40))",[])
 	jSqlExec(oDb,"insert into t values (?,?)",[1,"Ring"])
-	for aRow in jSqlQuery(oDb,"select * from t where id > ?",[0])
+	j_aLoop8 = jSqlQuery(oDb,"select * from t where id > ?",[0])
+	for aRow in j_aLoop8
 		? aRow[:name]                                       # the columns are read by name (lower case)
 	next
 	oDb.close()

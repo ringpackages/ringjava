@@ -169,7 +169,8 @@ oMap.@<span class="k">put</span>(<span class="s">"one"</span>,<span class="n">1<
 oMap.@<span class="k">put</span>(<span class="s">"two"</span>,<span class="n">2</span>)
 ? oMap.@<span class="k">get</span>(<span class="s">"two"</span>)                          <span class="c"># 2</span>
 ? oMap.<span class="f">containsKey</span>(<span class="s">"one"</span>)                   <span class="c"># 1</span>
-<span class="k">for</span> aPair <span class="k">in</span> oMap.<span class="f">toList</span>()                  <span class="c"># a list of [key, value]</span>
+aPairs = oMap.<span class="f">toList</span>()                  <span class="c"># a list of [key, value]</span>
+<span class="k">for</span> aPair <span class="k">in</span> aPairs
 	? aPair[<span class="n">1</span>] + <span class="s">" = "</span> + aPair[<span class="n">2</span>]
 <span class="k">next</span>
 
@@ -177,7 +178,8 @@ oSet = <span class="k">new</span> <span class="t">TreeSet</span>([<span class="n
 ? oSet.<span class="f">toString</span>()                           <span class="c"># [1, 3, 5]</span>
 
 <span class="c"># an object can be used in a for loop with toList()</span>
-<span class="k">for</span> x <span class="k">in</span> <span class="k">new</span> <span class="t">ArrayList</span>([<span class="s">"x"</span>,<span class="s">"y"</span>]).<span class="f">toList</span>()
+aLetters = <span class="k">new</span> <span class="t">ArrayList</span>([<span class="s">"x"</span>,<span class="s">"y"</span>]).<span class="f">toList</span>()
+<span class="k">for</span> x <span class="k">in</span> aLetters
 	? x
 <span class="k">next</span></code></pre></div></details>
 <div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>[apple, fig, pear]
@@ -248,7 +250,8 @@ oFiles.<span class="f">writeString</span>([oPath,<span class="s">"first line"</s
 ? oFiles.<span class="f">size</span>(oPath)
 ? oFiles.<span class="f">readString</span>(oPath)
 
-<span class="k">for</span> cLine <span class="k">in</span> oFiles.<span class="f">readAllLines</span>(oPath).<span class="f">toList</span>()
+aLines = oFiles.<span class="f">readAllLines</span>(oPath).<span class="f">toList</span>()
+<span class="k">for</span> cLine <span class="k">in</span> aLines
 	? <span class="s">"&gt; "</span> + cLine
 <span class="k">next</span>
 
@@ -371,7 +374,8 @@ oMath = jClass(<span class="s">"java.lang.Math"</span>)            <span class="
 ? oMath.<span class="f">getStatic</span>(<span class="s">"PI"</span>)
 
 <span class="c"># the members of a class</span>
-<span class="k">for</span> cMember <span class="k">in</span> jDescribe(<span class="s">"java.lang.Math"</span>)
+aMembers = jDescribe(<span class="s">"java.lang.Math"</span>)
+<span class="k">for</span> cMember <span class="k">in</span> aMembers
 	<span class="k">if</span> substr(cMember,<span class="s">"static method public static double java.lang.Math.s"</span>) &gt; <span class="n">0</span>
 		? cMember
 	<span class="k">ok</span>
@@ -413,7 +417,8 @@ jSqlScript(oDb,"
 ")
 
 ? <span class="s">"Languages older than 2000:"</span>
-<span class="k">for</span> aRow <span class="k">in</span> jSqlQuery(oDb,<span class="s">"select * from language where released &lt; ? order by released"</span>,[<span class="n">2000</span>])
+aRows = jSqlQuery(oDb,<span class="s">"select * from language where released &lt; ? order by released"</span>,[<span class="n">2000</span>])
+<span class="k">for</span> aRow <span class="k">in</span> aRows
 	? <span class="s">"  "</span> + aRow[:id] + <span class="s">"  "</span> + aRow[:name] + <span class="s">"  "</span> + aRow[:released]
 <span class="k">next</span>
 
@@ -442,7 +447,8 @@ cJson = <span class="s">'{ "name": "RingJava", "tags": ["ring", "java"], "versio
 oTree = oMapper.<span class="f">readTree</span>(cJson)
 ? oTree.@<span class="k">get</span>(<span class="s">"name"</span>).<span class="f">asText</span>(<span class="k">NULL</span>)
 ? oTree.@<span class="k">get</span>(<span class="s">"version"</span>).@<span class="k">get</span>(<span class="s">"minor"</span>).<span class="f">asInt</span>(<span class="k">NULL</span>)
-<span class="k">for</span> oTag <span class="k">in</span> oTree.@<span class="k">get</span>(<span class="s">"tags"</span>).<span class="f">toList</span>()
+aTags = oTree.@<span class="k">get</span>(<span class="s">"tags"</span>).<span class="f">toList</span>()
+<span class="k">for</span> oTag <span class="k">in</span> aTags
 	? <span class="s">"tag: "</span> + oTag.<span class="f">asText</span>(<span class="k">NULL</span>)
 <span class="k">next</span>
 
@@ -477,7 +483,8 @@ using {
 
 oDoc = (<span class="k">new</span> <span class="t">Jsoup</span>).<span class="f">parse</span>(<span class="s">"&lt;html&gt;&lt;body&gt;&lt;h1&gt;Title&lt;/h1&gt;&lt;a href='/one'&gt;One&lt;/a&gt;&lt;a href='/two'&gt;Two&lt;/a&gt;&lt;/body&gt;&lt;/html&gt;"</span>)
 ? oDoc.<span class="f">select</span>(<span class="s">"h1"</span>).<span class="f">text</span>()
-<span class="k">for</span> oLink <span class="k">in</span> oDoc.<span class="f">select</span>(<span class="s">"a"</span>).<span class="f">toList</span>()
+aLinks = oDoc.<span class="f">select</span>(<span class="s">"a"</span>).<span class="f">toList</span>()
+<span class="k">for</span> oLink <span class="k">in</span> aLinks
 	? oLink.<span class="f">text</span>(<span class="k">NULL</span>) + <span class="s">" -&gt; "</span> + oLink.<span class="f">attr</span>(<span class="s">"href"</span>)
 <span class="k">next</span></code></pre></div></details>
 <div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>Ring and java
@@ -517,7 +524,8 @@ jSqlExec(oDb,<span class="s">"create table if not exists note (id integer primar
 jSqlExec(oDb,<span class="s">"delete from note"</span>,[])
 jSqlExec(oDb,<span class="s">"insert into note (title, stars) values (?, ?)"</span>,[<span class="s">"First note"</span>,<span class="n">4.5</span>])
 jSqlExec(oDb,<span class="s">"insert into note (title, stars) values (?, ?)"</span>,[<span class="s">"Second note"</span>,<span class="n">3</span>])
-<span class="k">for</span> aRow <span class="k">in</span> jSqlQuery(oDb,<span class="s">"select * from note order by id"</span>,[])
+aRows = jSqlQuery(oDb,<span class="s">"select * from note order by id"</span>,[])
+<span class="k">for</span> aRow <span class="k">in</span> aRows
 	? <span class="s">""</span> + aRow[:id] + <span class="s">" "</span> + aRow[:title] + <span class="s">" "</span> + aRow[:stars]
 <span class="k">next</span>
 ? <span class="s">"average: "</span> + jSqlValue(oDb,<span class="s">"select avg(stars) from note"</span>,[])

@@ -98,7 +98,8 @@ Collections.<span class="f">sort</span>(oNames)
 oNames.<span class="f">add</span>([ :index = <span class="n">0</span> , :element = <span class="s">"cherry"</span> ])
 ? oNames.<span class="f">indexOf</span>(<span class="s">"fig"</span>)
 ? oNames.<span class="f">contains</span>(<span class="s">"apple"</span>)
-<span class="k">for</span> cName <span class="k">in</span> oNames.<span class="f">toList</span>()
+aNames = oNames.<span class="f">toList</span>()
+<span class="k">for</span> cName <span class="k">in</span> aNames
 	<span class="k">see</span> cName + <span class="s">" "</span>
 <span class="k">next</span>
 ? <span class="s">""</span>
@@ -110,7 +111,8 @@ oAges.@<span class="k">put</span>(<span class="s">"Bob"</span>,<span class="n">2
 oAges.@<span class="k">put</span>(<span class="s">"Cy"</span>,<span class="n">45</span>)
 ? oAges.@<span class="k">get</span>(<span class="s">"Bob"</span>)
 ? oAges.<span class="f">getOrDefault</span>(<span class="s">"Dee"</span>,<span class="n">0</span>)
-<span class="k">for</span> aPair <span class="k">in</span> oAges.<span class="f">toList</span>()
+aPairs = oAges.<span class="f">toList</span>()
+<span class="k">for</span> aPair <span class="k">in</span> aPairs
 	? aPair[<span class="n">1</span>] + <span class="s">" is "</span> + aPair[<span class="n">2</span>]
 <span class="k">next</span>
 ? oAges.<span class="f">keySet</span>().<span class="f">toString</span>()

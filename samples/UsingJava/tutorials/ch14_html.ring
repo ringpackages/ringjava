@@ -27,7 +27,8 @@ oDoc = Jsoup.parse(cHtml)
 ? oDoc.select("h1").text()
 
 # CSS selectors: the same ones that a browser uses
-for oBook in oDoc.select("li.book").toList()
+aBooks = oDoc.select("li.book").toList()
+for oBook in aBooks
 	? oBook.select("a").text() + " -> " + oBook.select("a").attr("href") + " : " + oBook.select(".price").text()
 next
 ? oDoc.select("li").size()
@@ -35,7 +36,8 @@ next
 
 # the sum of the prices
 nTotal = 0
-for oPrice in oDoc.select("span.price").toList()
+aPrices = oDoc.select("span.price").toList()
+for oPrice in aPrices
 	nTotal += 0 + oPrice.text(NULL)
 next
 ? nTotal

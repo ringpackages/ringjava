@@ -21,7 +21,8 @@ oMap.@put("one",1)
 oMap.@put("two",2)
 ? oMap.@get("two")                          # 2
 ? oMap.containsKey("one")                   # 1
-for aPair in oMap.toList()                  # a list of [key, value]
+aPairs = oMap.toList()                  # a list of [key, value]
+for aPair in aPairs
 	? aPair[1] + " = " + aPair[2]
 next
 
@@ -29,6 +30,7 @@ oSet = new TreeSet([5,1,3,1,5])             # a Ring list becomes a Java collect
 ? oSet.toString()                           # [1, 3, 5]
 
 # an object can be used in a for loop with toList()
-for x in new ArrayList(["x","y"]).toList()
+aLetters = new ArrayList(["x","y"]).toList()
+for x in aLetters
 	? x
 next

@@ -18,7 +18,8 @@ oFile = oFolder.resolve("notes.txt")
 Files.writeString([oFile,"first line" + nl + "second line" + nl + "third: مرحبا",[]])
 ? Files.size(oFile)
 ? Files.readString(oFile)
-for cLine in Files.readAllLines(oFile).toList()
+aLines = Files.readAllLines(oFile).toList()
+for cLine in aLines
 	? "> " + cLine
 next
 
@@ -33,7 +34,8 @@ Files.writeString([oFolder.resolve("b.log"),"B",[]])
 Files.createDirectory(oFolder.resolve("sub"),[])
 oStream = Files.list(oFolder)
 aNames = []
-for oItem in oStream.toList()
+aItems = oStream.toList()
+for oItem in aItems
 	aNames + oItem.getFileName().toString()
 next
 oStream.close()
@@ -57,7 +59,8 @@ oReader = new BufferedReader(new FileReader(oFolder.resolve("old.txt").toString(
 oReader.close()
 
 # clean up: delete the files, then the folder
-for oItem in Files.list(oFolder).toList()
+aItemList = Files.list(oFolder).toList()
+for oItem in aItemList
 	Files.delete(oItem)
 next
 Files.delete(oFolder)

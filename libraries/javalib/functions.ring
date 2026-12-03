@@ -192,7 +192,8 @@ func jvMakeMix  j_cMix, j_aClasses
 	j_aHave = jvClassAttributes(j_aClasses[1])
 	j_cExtra = ""
 	for j_x = 2 to len(j_aClasses)
-		for j_cAttribute in jvClassAttributes(j_aClasses[j_x])
+		j_aLoop195 = jvClassAttributes(j_aClasses[j_x])
+		for j_cAttribute in j_aLoop195
 			if find(j_aHave,j_cAttribute) = 0
 				j_aHave + j_cAttribute
 				if j_cExtra != ""
@@ -295,7 +296,8 @@ func jvCheckNames  j_cIndexFile, j_cPackage
 	if not fexists(j_cIndexFile)
 		return true
 	ok
-	for j_cLine in str2list(read(j_cIndexFile))
+	j_aLoop298 = str2list(read(j_cIndexFile))
+	for j_cLine in j_aLoop298
 		j_aField = str2list(substr(j_cLine,"|",nl))
 		if len(j_aField) > 2 and j_aField[3] = j_cPackage
 			j_cOther = aJavaNameMap[lower(j_aField[2])]
@@ -542,8 +544,8 @@ func jPump  j_nMillis
 
 # Wait n milliseconds and run the callbacks of other Java threads meanwhile (a Ring sleep that does not block callbacks)
 func jSleep  j_nMillis
-	j_nEnd = clock() + j_nMillis * clockspersecond() / 1000
-	while clock() < j_nEnd
+	j_nEnd = java_now() + j_nMillis
+	while java_now() < j_nEnd
 		java_pump(10)
 	end
 
@@ -557,8 +559,8 @@ func jJoin  j_oThread
 # Wait until a Ring function returns true (it is called with no values), running the callbacks of other threads meanwhile. Gives false after
 # n milliseconds when the function did not return true.
 func jWaitUntil  j_cFunction, j_nMillis
-	j_nEnd = clock() + j_nMillis * clockspersecond() / 1000
-	while clock() < j_nEnd
+	j_nEnd = java_now() + j_nMillis
+	while java_now() < j_nEnd
 		if call j_cFunction()
 			return true
 		ok

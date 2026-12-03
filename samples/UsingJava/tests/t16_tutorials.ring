@@ -25,7 +25,7 @@ for cFolder in aFolders
 			cCommand = 'set RINGJAVA_AUTOCLOSE=1500&& ' + substr(cCommand,"/","\")
 			cCommand = substr(cCommand,"\\","\")
 		else
-			cCommand = 'RINGJAVA_AUTOCLOSE=1500 ' + cCommand
+			cCommand = 'export RINGJAVA_AUTOCLOSE=1500 && ' + cCommand        # (the variable before cd would not reach ring)
 		ok
 		system(cCommand)
 		cText = read(cOutFile)

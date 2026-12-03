@@ -8,3 +8,4 @@ find "$HERE/java" -name '*.java' > "$CLS/../sources.txt"
 echo "$HERE/../../tools/javatools/GenRing.java" >> "$CLS/../sources.txt"
 "$JAVA_HOME/bin/javac" --release 17 -encoding UTF-8 -Xlint:-options -d "$CLS" @"$CLS/../sources.txt" || exit 1
 "$JAVA_HOME/bin/jar" --create --file "$OUT/ringjava.jar" -C "$CLS" .
+[ -f "$HERE/../../bin/paramnames.txt" ] && cp "$HERE/../../bin/paramnames.txt" "$OUT/"

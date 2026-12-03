@@ -17,6 +17,7 @@ using {
 
 oDoc = (new Jsoup).parse("<html><body><h1>Title</h1><a href='/one'>One</a><a href='/two'>Two</a></body></html>")
 ? oDoc.select("h1").text()
-for oLink in oDoc.select("a").toList()
+aLinks = oDoc.select("a").toList()
+for oLink in aLinks
 	? oLink.text(NULL) + " -> " + oLink.attr("href")
 next

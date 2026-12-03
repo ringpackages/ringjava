@@ -19,7 +19,8 @@ oTree = oMapper.readTree(cJson)
 ? oTree.@get("version").@get("minor").asInt(NULL)
 ? oTree.@get("stable").asBoolean(NULL)
 ? oTree.has("missing")
-for oTag in oTree.@get("tags").toList()
+aTags = oTree.@get("tags").toList()
+for oTag in aTags
 	? "tag: " + oTag.asText(NULL)
 next
 

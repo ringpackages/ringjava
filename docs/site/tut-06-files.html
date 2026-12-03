@@ -98,7 +98,8 @@ oFile = oFolder.<span class="f">resolve</span>(<span class="s">"notes.txt"</span
 Files.<span class="f">writeString</span>([oFile,<span class="s">"first line"</span> + nl + <span class="s">"second line"</span> + nl + <span class="s">"third: مرحبا"</span>,[]])
 ? Files.<span class="f">size</span>(oFile)
 ? Files.<span class="f">readString</span>(oFile)
-<span class="k">for</span> cLine <span class="k">in</span> Files.<span class="f">readAllLines</span>(oFile).<span class="f">toList</span>()
+aLines = Files.<span class="f">readAllLines</span>(oFile).<span class="f">toList</span>()
+<span class="k">for</span> cLine <span class="k">in</span> aLines
 	? <span class="s">"&gt; "</span> + cLine
 <span class="k">next</span>
 
@@ -113,7 +114,8 @@ Files.<span class="f">writeString</span>([oFolder.<span class="f">resolve</span>
 Files.<span class="f">createDirectory</span>(oFolder.<span class="f">resolve</span>(<span class="s">"sub"</span>),[])
 oStream = Files.<span class="f">list</span>(oFolder)
 aNames = []
-<span class="k">for</span> oItem <span class="k">in</span> oStream.<span class="f">toList</span>()
+aItems = oStream.<span class="f">toList</span>()
+<span class="k">for</span> oItem <span class="k">in</span> aItems
 	aNames + oItem.<span class="f">getFileName</span>().<span class="f">toString</span>()
 <span class="k">next</span>
 oStream.<span class="f">close</span>()
@@ -137,7 +139,8 @@ oReader = <span class="k">new</span> <span class="t">BufferedReader</span>(<span
 oReader.<span class="f">close</span>()
 
 <span class="c"># clean up: delete the files, then the folder</span>
-<span class="k">for</span> oItem <span class="k">in</span> Files.<span class="f">list</span>(oFolder).<span class="f">toList</span>()
+aItemList = Files.<span class="f">list</span>(oFolder).<span class="f">toList</span>()
+<span class="k">for</span> oItem <span class="k">in</span> aItemList
 	Files.<span class="f">delete</span>(oItem)
 <span class="k">next</span>
 Files.<span class="f">delete</span>(oFolder)

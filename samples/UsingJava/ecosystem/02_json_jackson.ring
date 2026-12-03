@@ -12,7 +12,8 @@ cJson = '{ "name": "RingJava", "tags": ["ring", "java"], "version": { "major": 1
 oTree = oMapper.readTree(cJson)
 ? oTree.@get("name").asText(NULL)
 ? oTree.@get("version").@get("minor").asInt(NULL)
-for oTag in oTree.@get("tags").toList()
+aTags = oTree.@get("tags").toList()
+for oTag in aTags
 	? "tag: " + oTag.asText(NULL)
 next
 

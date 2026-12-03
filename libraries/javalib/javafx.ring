@@ -58,7 +58,8 @@ func jJavaFXClasses  j_cVersion
 		next
 	next
 	for j_cJar in j_aJars
-		for j_cPackage in jFinish(java_do("jarpackages",[j_cJar]))
+		j_aLoop61 = jFinish(java_do("jarpackages",[j_cJar]))
+		for j_cPackage in j_aLoop61
 			if left(j_cPackage,7) = "javafx." and not substr(j_cPackage,"internal") > 0 and find(j_aPackages,j_cPackage) = 0
 				j_aPackages + j_cPackage
 			ok

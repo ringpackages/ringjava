@@ -27,7 +27,7 @@ next
 timeit("1000 items to a Ring list (toList), 100 times",100,"for k = 1 to 100 a = oBig.toList() next")
 
 func timeit cName, nRuns, cCode
-	nStart = clock()
+	nStart = java_now()
 	eval(cCode)
-	nMs = (clock() - nStart) / clockspersecond() * 1000
+	nMs = (java_now() - nStart)
 	? cName + ": " + (floor(nMs * 1000 / nRuns * 100) / 100) + " us"

@@ -12,7 +12,8 @@ jSqlScript(oDb,"
 ")
 
 ? "Languages older than 2000:"
-for aRow in jSqlQuery(oDb,"select * from language where released < ? order by released",[2000])
+aRows = jSqlQuery(oDb,"select * from language where released < ? order by released",[2000])
+for aRow in aRows
 	? "  " + aRow[:id] + "  " + aRow[:name] + "  " + aRow[:released]
 next
 

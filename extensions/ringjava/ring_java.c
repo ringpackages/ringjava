@@ -20,11 +20,17 @@
 **    java_callbackrequest(), java_callbackresult(cResult)
 **                                            the request of a Ring callback that Java runs, and its result
 **    java_isnamed(xValue)                    1 for a list of [name, value] pairs
+**    java_now()                              milliseconds of wall clock time (clock() is the time of the processor on Linux)
 */
 
 #ifdef _WIN32
 	#ifndef _WIN32_WINNT
 		#define _WIN32_WINNT 0x0601
+	#endif
+#endif
+#ifndef _WIN32
+	#ifndef _GNU_SOURCE
+		#define _GNU_SOURCE        /* dladdr, Dl_info */
 	#endif
 #endif
 #include "ring.h"
@@ -34,6 +40,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
+#include <time.h>
 #include <stdarg.h>
 
 #ifdef _WIN32
@@ -414,6 +421,19 @@ static JvLock g_oQueueLock ;
 static JvCond g_oQueueCond ;
 static int g_nQueueReady = 0 ;
 static unsigned long g_nCallbackTimeout = 30000 ;
+static volatile int g_nInCallback = 0 ;      /* threads of Java inside jv_callback (not the Ring thread) */
+static volatile int g_nCallbackThreads = 0 ;  /* how many threads of Java asked for a callback (ever) */
+
+/* When the Ring program ends, a thread of Java can still be inside a callback or just leaving it: the process must not end under it (on Linux it ended
+   with the exit code 1). The waiting threads get the timeout answer at once, and the others are given a moment to leave. */
+static void jv_atexit ( void )
+{
+	int nWait = 0 ;
+	if ( g_nCallbackThreads == 0 ) { return ; }
+	g_nCallbackTimeout = 0 ;
+	while ( g_nInCallback > 0 && nWait < 1000 ) { JV_SLEEP_MS(5); nWait += 5 ; }
+	JV_SLEEP_MS(100);
+}
 
 /* an error item "e<length>:<message>" for Java, in a buffer of at most 256 characters */
 static int jv_erroritem ( char *cOut, const char *cMessage )
@@ -468,6 +488,8 @@ static jbyteArray JNICALL jv_callback ( JNIEnv *pEnv, jclass oClass, jbyteArray 
 	} else {
 		JvQueued *pItem = (JvQueued *) calloc(1,sizeof(JvQueued)) ;
 		unsigned long nWaited = 0 ;
+		g_nInCallback++ ;
+		g_nCallbackThreads = 1 ;
 		const char *pResult ;
 		int nResultSize ;
 		pItem->pRequest = pCopy ;
@@ -486,6 +508,7 @@ static jbyteArray JNICALL jv_callback ( JNIEnv *pEnv, jclass oClass, jbyteArray 
 			JV_UNLOCK(&g_oQueueLock);
 			aOut = (*pEnv)->NewByteArray(pEnv,3);
 			if ( aOut ) { (*pEnv)->SetByteArrayRegion(pEnv,aOut,0,3,(const jbyte *) cNone); }
+			g_nInCallback-- ;
 			return aOut ;
 		}
 		JV_LOCK(&g_oQueueLock);
@@ -519,6 +542,7 @@ static jbyteArray JNICALL jv_callback ( JNIEnv *pEnv, jclass oClass, jbyteArray 
 		free(pItem->pRequest);
 		free(pItem->pResult);
 		free(pItem);
+		g_nInCallback-- ;
 		return aOut ;
 	}
 }
@@ -599,6 +623,7 @@ static int jv_start ( const char *cHome, List *pOptions, const char *cJar )
 		sprintf(g_cError,"Java Error: the JVM could not start (JNI error %d). Check the options and that the JDK in %s is a 64 bit JDK like Ring",(int) nStatus,g_cJavaHome);
 		return 0 ;
 	}
+	atexit(jv_atexit);
 	g_oBridge = (*g_pEnv)->FindClass(g_pEnv,JV_BRIDGE_CLASS);
 	if ( ! g_oBridge ) {
 		(*g_pEnv)->ExceptionClear(g_pEnv);
@@ -1188,6 +1213,22 @@ static unsigned long jv_serve ( unsigned long nMillis )
 	return nRan ;
 }
 
+/* java_now(): the time in milliseconds that has passed (wall clock, from any start). The Ring function clock() is the time of the processor on Linux and
+   macOS, which does not move while the program waits. */
+RING_FUNC(ring_java_now)
+{
+#ifdef _WIN32
+	LARGE_INTEGER nFreq, nCount ;
+	QueryPerformanceFrequency(&nFreq);
+	QueryPerformanceCounter(&nCount);
+	RING_API_RETNUMBER((double) nCount.QuadPart * 1000.0 / (double) nFreq.QuadPart);
+#else
+	struct timespec oTime ;
+	clock_gettime(CLOCK_MONOTONIC,&oTime);
+	RING_API_RETNUMBER((double) oTime.tv_sec * 1000.0 + (double) oTime.tv_nsec / 1000000.0);
+#endif
+}
+
 RING_FUNC(ring_java_pump)
 {
 	unsigned long nMillis ;
@@ -1251,6 +1292,7 @@ RING_LIBINIT
 	RING_API_REGISTER("java_unpack",ring_java_unpack);
 	RING_API_REGISTER("java_lastobjects",ring_java_lastobjects);
 	RING_API_REGISTER("java_isnamed",ring_java_isnamed);
+	RING_API_REGISTER("java_now",ring_java_now);
 	RING_API_REGISTER("java_gui",ring_java_gui);
 	RING_API_REGISTER("java_guard",ring_java_guard);
 	RING_API_REGISTER("java_unguard",ring_java_unguard);

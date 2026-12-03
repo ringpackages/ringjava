@@ -25,7 +25,8 @@ if oTimer != NULL
 ok
 
 func closeDialogs aArgs
-	for oWindow in jStatic("java.awt.Window","getWindows",[]).toList()
+	aWindows = jStatic("java.awt.Window","getWindows",[]).toList()
+	for oWindow in aWindows
 		if oWindow.isShowing()
 			oWindow.dispose()
 		ok

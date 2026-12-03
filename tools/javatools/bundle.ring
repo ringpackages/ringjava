@@ -9,8 +9,6 @@
 # The packages of a program are the ones named in using { } (java.lang is always needed).
 # The classes of Maven packages are made at run time in ~/.ringjava/maven (jMavenClasses) on the computer that runs the program.
 
-load "stdlib.ring"
-
 func main
 
 	cHere = substr(filename(),"\","/")
@@ -31,7 +29,8 @@ func main
 	next
 	aFiles = []
 	if len(aWanted) = 0
-		for aFile in dir(cSource)
+		aLoop32 = dir(cSource)
+		for aFile in aLoop32
 			if right(aFile[1],5) = ".ring" or aFile[1] = "classindex.txt"
 				aFiles + aFile[1]
 			ok
@@ -65,7 +64,8 @@ func addPackage cPackage,cSource,aFiles,aDone
 		return
 	ok
 	aFiles + cFile
-	for cLine in str2list(read(cSource + cFile))
+	aLoop66 = str2list(read(cSource + cFile))
+	for cLine in aLoop66
 		cLine = trim(cLine)
 		if left(cLine,9) = 'jImport("'
 			addPackage(substr(cLine,10,len(cLine) - 11),cSource,aFiles,aDone)

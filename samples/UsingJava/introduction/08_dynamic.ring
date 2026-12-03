@@ -14,7 +14,8 @@ oMath = jClass("java.lang.Math")            # a class: its static methods and fi
 ? oMath.getStatic("PI")
 
 # the members of a class
-for cMember in jDescribe("java.lang.Math")
+aMembers = jDescribe("java.lang.Math")
+for cMember in aMembers
 	if substr(cMember,"static method public static double java.lang.Math.s") > 0
 		? cMember
 	ok

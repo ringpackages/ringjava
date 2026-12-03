@@ -95,7 +95,8 @@ jSqlScript(oDb,"
 ")
 
 <span class="c"># 3. a query: a list of rows, each row is a list of [name, value] pairs; aRow[:name] finds a column</span>
-<span class="k">for</span> aRow <span class="k">in</span> jSqlQuery(oDb,<span class="s">"select * from product order by price"</span>,[])
+aRows = jSqlQuery(oDb,<span class="s">"select * from product order by price"</span>,[])
+<span class="k">for</span> aRow <span class="k">in</span> aRows
 	? <span class="s">""</span> + aRow[:id] + <span class="s">"  "</span> + aRow[:name] + <span class="s">"  "</span> + aRow[:price] + <span class="s">"  "</span> + aRow[:stock]
 <span class="k">next</span>
 

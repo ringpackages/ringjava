@@ -15,7 +15,8 @@ jSqlScript(oDb,"
 ")
 
 # 3. a query: a list of rows, each row is a list of [name, value] pairs; aRow[:name] finds a column
-for aRow in jSqlQuery(oDb,"select * from product order by price",[])
+aRows = jSqlQuery(oDb,"select * from product order by price",[])
+for aRow in aRows
 	? "" + aRow[:id] + "  " + aRow[:name] + "  " + aRow[:price] + "  " + aRow[:stock]
 next
 

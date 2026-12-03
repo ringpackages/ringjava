@@ -351,7 +351,8 @@ cName = jInput(<span class="s">"What is your name?"</span>,<span class="s">"Inpu
 <span class="k">ok</span>
 
 <span class="k">func</span> <span class="f">closeDialogs</span> aArgs
-	<span class="k">for</span> oWindow <span class="k">in</span> jStatic(<span class="s">"java.awt.Window"</span>,<span class="s">"getWindows"</span>,[]).<span class="f">toList</span>()
+	aWindows = jStatic(<span class="s">"java.awt.Window"</span>,<span class="s">"getWindows"</span>,[]).<span class="f">toList</span>()
+	<span class="k">for</span> oWindow <span class="k">in</span> aWindows
 		<span class="k">if</span> oWindow.<span class="f">isShowing</span>()
 			oWindow.<span class="f">dispose</span>()
 		<span class="k">ok</span>

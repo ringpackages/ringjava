@@ -52,7 +52,7 @@ func jMainLoop
 	j_nEmpty = 0
 	while not lJavaLoopStop
 		java_pump(30)
-		if nJavaAutoCloseAt > 0 and clock() > nJavaAutoCloseAt
+		if nJavaAutoCloseAt > 0 and java_now() > nJavaAutoCloseAt
 			nJavaAutoCloseAt = 0
 			jvAutoCloseNow([])
 		ok
@@ -113,18 +113,20 @@ func jAutoClose
 	if j_cMillis = "" or not isdigit(j_cMillis[1])
 		return false
 	ok
-	nJavaAutoCloseAt = clock() + (0 + j_cMillis) * clockspersecond() / 1000
+	nJavaAutoCloseAt = java_now() + (0 + j_cMillis)
 	return true
 
 func jvAutoCloseNow  j_aArgs
 	if nJavaGuiKind = 2
-		for j_oWindow in jStatic("javafx.stage.Window","getWindows",[]).toList()
+		j_aLoop121 = jStatic("javafx.stage.Window","getWindows",[]).toList()
+		for j_oWindow in j_aLoop121
 			if j_oWindow.isShowing()
 				j_oWindow.hide()
 			ok
 		next
 		return
 	ok
-	for j_oWindow in jStatic("java.awt.Window","getWindows",[]).toList()
+	j_aLoop128 = jStatic("java.awt.Window","getWindows",[]).toList()
+	for j_oWindow in j_aLoop128
 		j_oWindow.dispose()
 	next

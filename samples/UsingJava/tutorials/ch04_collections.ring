@@ -18,7 +18,8 @@ Collections.sort(oNames)
 oNames.add([ :index = 0 , :element = "cherry" ])
 ? oNames.indexOf("fig")
 ? oNames.contains("apple")
-for cName in oNames.toList()
+aNames = oNames.toList()
+for cName in aNames
 	see cName + " "
 next
 ? ""
@@ -30,7 +31,8 @@ oAges.@put("Bob",27)
 oAges.@put("Cy",45)
 ? oAges.@get("Bob")
 ? oAges.getOrDefault("Dee",0)
-for aPair in oAges.toList()
+aPairs = oAges.toList()
+for aPair in aPairs
 	? aPair[1] + " is " + aPair[2]
 next
 ? oAges.keySet().toString()

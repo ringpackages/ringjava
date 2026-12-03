@@ -15,7 +15,8 @@ oFiles.writeString([oPath,"first line" + nl + "second line" + nl + "third line",
 ? oFiles.size(oPath)
 ? oFiles.readString(oPath)
 
-for cLine in oFiles.readAllLines(oPath).toList()
+aLines = oFiles.readAllLines(oPath).toList()
+for cLine in aLines
 	? "> " + cLine
 next
 

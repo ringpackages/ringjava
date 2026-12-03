@@ -30,7 +30,8 @@ func main
 	OSDeleteFolder("extensions/ringjava")
 	OSDeleteFolder("tools/javatools")
 	# the folders that the package made and that are empty now; a folder that still has files stays
-	for cFolder in emptyFolders(aFiles)
+	aLoop33 = emptyFolders(aFiles)
+	for cFolder in aLoop33
 		OSDeleteEmptyFolder(cFolder)
 	next
 	chdir(cDir)

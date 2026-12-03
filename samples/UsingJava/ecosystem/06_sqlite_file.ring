@@ -9,7 +9,8 @@ jSqlExec(oDb,"create table if not exists note (id integer primary key, title tex
 jSqlExec(oDb,"delete from note",[])
 jSqlExec(oDb,"insert into note (title, stars) values (?, ?)",["First note",4.5])
 jSqlExec(oDb,"insert into note (title, stars) values (?, ?)",["Second note",3])
-for aRow in jSqlQuery(oDb,"select * from note order by id",[])
+aRows = jSqlQuery(oDb,"select * from note order by id",[])
+for aRow in aRows
 	? "" + aRow[:id] + " " + aRow[:title] + " " + aRow[:stars]
 next
 ? "average: " + jSqlValue(oDb,"select avg(stars) from note",[])

@@ -107,7 +107,8 @@ oDoc = Jsoup.<span class="f">parse</span>(cHtml)
 ? oDoc.<span class="f">select</span>(<span class="s">"h1"</span>).<span class="f">text</span>()
 
 <span class="c"># CSS selectors: the same ones that a browser uses</span>
-<span class="k">for</span> oBook <span class="k">in</span> oDoc.<span class="f">select</span>(<span class="s">"li.book"</span>).<span class="f">toList</span>()
+aBooks = oDoc.<span class="f">select</span>(<span class="s">"li.book"</span>).<span class="f">toList</span>()
+<span class="k">for</span> oBook <span class="k">in</span> aBooks
 	? oBook.<span class="f">select</span>(<span class="s">"a"</span>).<span class="f">text</span>() + <span class="s">" -&gt; "</span> + oBook.<span class="f">select</span>(<span class="s">"a"</span>).<span class="f">attr</span>(<span class="s">"href"</span>) + <span class="s">" : "</span> + oBook.<span class="f">select</span>(<span class="s">".price"</span>).<span class="f">text</span>()
 <span class="k">next</span>
 ? oDoc.<span class="f">select</span>(<span class="s">"li"</span>).<span class="f">size</span>()
@@ -115,7 +116,8 @@ oDoc = Jsoup.<span class="f">parse</span>(cHtml)
 
 <span class="c"># the sum of the prices</span>
 nTotal = <span class="n">0</span>
-<span class="k">for</span> oPrice <span class="k">in</span> oDoc.<span class="f">select</span>(<span class="s">"span.price"</span>).<span class="f">toList</span>()
+aPrices = oDoc.<span class="f">select</span>(<span class="s">"span.price"</span>).<span class="f">toList</span>()
+<span class="k">for</span> oPrice <span class="k">in</span> aPrices
 	nTotal += <span class="n">0</span> + oPrice.<span class="f">text</span>(<span class="k">NULL</span>)
 <span class="k">next</span>
 ? nTotal

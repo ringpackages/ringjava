@@ -99,7 +99,8 @@ oTree = oMapper.<span class="f">readTree</span>(cJson)
 ? oTree.@<span class="k">get</span>(<span class="s">"version"</span>).@<span class="k">get</span>(<span class="s">"minor"</span>).<span class="f">asInt</span>(<span class="k">NULL</span>)
 ? oTree.@<span class="k">get</span>(<span class="s">"stable"</span>).<span class="f">asBoolean</span>(<span class="k">NULL</span>)
 ? oTree.<span class="f">has</span>(<span class="s">"missing"</span>)
-<span class="k">for</span> oTag <span class="k">in</span> oTree.@<span class="k">get</span>(<span class="s">"tags"</span>).<span class="f">toList</span>()
+aTags = oTree.@<span class="k">get</span>(<span class="s">"tags"</span>).<span class="f">toList</span>()
+<span class="k">for</span> oTag <span class="k">in</span> aTags
 	? <span class="s">"tag: "</span> + oTag.<span class="f">asText</span>(<span class="k">NULL</span>)
 <span class="k">next</span>
 
