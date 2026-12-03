@@ -1,0 +1,447 @@
+/*
+	JavaLib - Functions
+
+	The functions of this file are of two kinds:
+	  - the ones that a program calls: jNew, jStatic, jClass, jImport, jCallback, jInt / jLong / jDouble ..., jNull, jIsNull, jArray, jBox,
+	    jClasspath, jVersion, jUseJDK, jOptions, jStart, jInstanceOf, jDescribe ...
+	  - the ones that the library and the generated classes use: jFinish, jWrap, jvFindFactory, jRegisterClass, jvPackItem ...
+
+	Ring needs every call to have the number of values that the function declares, so the functions that could take an optional value
+	come in pairs (jNew(cClass,aArgs) and jNew0(cClass) ...); see "Rules and limits" in the manual.
+*/
+
+# ---------------------------------------------------------------- the JVM
+
+# The folder of a JDK to use (before the first Java call). Without it: RINGJAVA_HOME, JAVA_HOME, then the java on the PATH
+func jUseJDK  j_cHome
+	cJavaHome = j_cHome
+	java_configure(cJavaHome,aJavaOptions)
+
+# Options of the JVM (before the first Java call): jOptions(["-Xmx1g","-Djava.awt.headless=true"])
+func jOptions  j_aOptions
+	aJavaOptions = j_aOptions
+	java_configure(cJavaHome,aJavaOptions)
+
+# Start the JVM now (it starts by itself at the first Java call)
+func jStart
+	return java_start("",[],"")
+
+# true when the JVM is running
+func jStarted
+	return java_started() = 1
+
+# [the Java home, the JVM library, the bridge jar] that are in use
+func jInfo
+	return java_info()
+
+# The version of Java: "25.0.5.1"
+func jVersion
+	return jFinish(java_do("version",[]))
+
+# A system property of Java: jProperty("java.home")
+func jProperty  j_cName
+	return jFinish(java_do("property",[j_cName]))
+
+# Add a jar, a folder of jars or a folder of classes to the class path of the program
+func jClasspath  j_cPath
+	java_do("classpath",[j_cPath])
+	return true
+
+# Number of Java objects that the bridge holds for the program (it falls when Ring objects are dropped)
+func jHandles
+	java_flush()
+	return java_do("handles",[])
+
+# Run the garbage collector of Java and release the Java objects that Ring dropped
+func jGC
+	java_flush()
+	java_do("gc",[])
+	return true
+
+# ---------------------------------------------------------------- requests
+
+# the items of j_aHead followed by the items of j_aArgs (the + of Ring adds a list as one item)
+func jvJoin  j_aHead, j_aArgs
+	for j_x in j_aArgs
+		j_aHead + j_x
+	next
+	return j_aHead
+
+# The answer of the extension as Ring values: a Java object comes as [C_JAVA_MARK, handle, class] and is wrapped in its Ring class
+func jFinish  j_xAnswer
+	if not islist(j_xAnswer)
+		return j_xAnswer
+	ok
+	if java_lastobjects() = 0
+		return j_xAnswer
+	ok
+	return jvFinishList(j_xAnswer)
+
+func jvFinishList  j_aList
+	if len(j_aList) = 3 and isstring(j_aList[1]) and j_aList[1] = C_JAVA_MARK
+		return jWrap(j_aList)
+	ok
+	j_aOut = []
+	for j_x in j_aList
+		if islist(j_x)
+			j_aOut + jvFinishList(j_x)
+		else
+			j_aOut + j_x
+		ok
+	next
+	return j_aOut
+
+# A Java object (handle and class) as a Ring object of the generated class of its Java class
+func jWrap  j_aInfo
+	j_nHandle = j_aInfo[2]
+	if j_nHandle = 0
+		return new JavaObject(0)
+	ok
+	j_cClass = j_aInfo[3]
+	j_cFactory = aJavaWrapCache[j_cClass]
+	if j_cFactory = ""
+		j_cFactory = jvFindFactory(j_cClass)
+		aJavaWrapCache[j_cClass] = j_cFactory
+	ok
+	if j_cFactory = "-"
+		return new JavaOwned(j_nHandle)
+	ok
+	nJavaWrapHandle = j_nHandle
+	call j_cFactory()
+	j_oObject = oJavaNew
+	oJavaNew = ""
+	return j_oObject
+
+# The factory function (JavaNew_<Ring class>) for a Java class: its own class, then the class of its super classes and interfaces (the
+# first super class that is not Object that has a Ring class, then the interfaces, then Object), or "-" when no class is known
+func jvFindFactory  j_cClass
+	j_cRing = jvRingClassOf(j_cClass)
+	if j_cRing != ""
+		return "JavaNew_" + j_cRing
+	ok
+	if left(j_cClass,1) = "["
+		return "-"
+	ok
+	j_aSupers = java_do("supers",[j_cClass])
+	j_cFound = ""
+	for j_cSuper in j_aSupers
+		if j_cSuper != "java.lang.Object"
+			j_cFound = jvRingClassOf(j_cSuper)
+			if j_cFound != ""
+				exit
+			ok
+		ok
+	next
+	if j_cFound = ""
+		j_cFound = jvRingClassOf("java.lang.Object")
+	ok
+	if j_cFound = ""
+		return "-"
+	ok
+	return "JavaNew_" + j_cFound
+
+# The Ring class of a Java class, or "". When the package of the class was not imported, its generated classes are loaded now (a method can
+# return an object of a package that the program did not name in using { })
+func jvRingClassOf  j_cClass
+	j_cRing = aJavaClassMap[j_cClass]
+	if j_cRing != ""
+		return j_cRing
+	ok
+	j_nDot = 0
+	for j_x = len(j_cClass) to 1 step -1
+		if j_cClass[j_x] = "."
+			j_nDot = j_x
+			exit
+		ok
+	next
+	if j_nDot = 0
+		return ""
+	ok
+	j_cPackage = left(j_cClass,j_nDot - 1)
+	if find(aJavaImported,j_cPackage) = 0 and fexists(cJavaLibFolder + "generated/" + j_cPackage + ".ring")
+		jImport(j_cPackage)
+		return aJavaClassMap[j_cClass]
+	ok
+	return ""
+
+# Called by the generated files: the Java class and its Ring class
+func jRegisterClass  j_cJava, j_cRing
+	if aJavaClassMap[j_cJava] = ""
+		aJavaClassMap[j_cJava] = j_cRing
+		if aJavaNameMap[lower(j_cRing)] = ""
+			aJavaNameMap[lower(j_cRing)] = j_cJava
+		ok
+		aJavaWrapCache = []
+	ok
+
+# ---------------------------------------------------------------- packages
+
+# Load the generated Ring classes of a Java package: jImport("java.util")
+func jImport  j_cPackage
+	if find(aJavaImported,j_cPackage) > 0
+		return true
+	ok
+	j_cFile = cJavaLibFolder + "generated/" + j_cPackage + ".ring"
+	if not fexists(j_cFile)
+		raise("Java Error: No generated classes for the package " + j_cPackage + " (see tools/javatools/javamanifest.txt)")
+	ok
+	aJavaImported + j_cPackage
+	eval('load "' + j_cFile + '"')
+	aJavaWrapCache = []
+	return true
+
+# Load the Ring classes made by tools/javatools for your own package: jImportFrom("myclasses/","com.mycompany.tools")
+func jImportFrom  j_cFolder, j_cPackage
+	j_cFile = j_cFolder + j_cPackage + ".ring"
+	if find(aJavaImported,j_cFile) > 0
+		return true
+	but not fexists(j_cFile)
+		raise("Java Error: File not found: " + j_cFile)
+	ok
+	aJavaImported + j_cFile
+	eval('load "' + j_cFile + '"')
+	aJavaWrapCache = []
+	return true
+
+# The folder of a path, with the trailing /
+func jFolderOf  j_cPath
+	j_cPath = substr(j_cPath,"\","/")
+	for j_x = len(j_cPath) to 1 step -1
+		if j_cPath[j_x] = "/"
+			return left(j_cPath,j_x)
+		ok
+	next
+	return ""
+
+# Ring keywords as names: get -> get_
+func jvName  j_cName
+	if find(aJavaKeywords,lower(j_cName)) > 0
+		return j_cName + "_"
+	ok
+	return j_cName
+
+# ---------------------------------------------------------------- the dynamic API (no generated classes needed)
+
+# Make a Java object: jNew("java.util.ArrayList",[]) or jNew("java.lang.StringBuilder",["text"])
+func jNew  j_cClass, j_aArgs
+	return jFinish(java_do("new",jvJoin([j_cClass],j_aArgs)))
+
+# Call a static method: jStatic("java.lang.Math","max",[3,9])
+func jStatic  j_cClass, j_cMethod, j_aArgs
+	return jFinish(java_do("scall",jvJoin([j_cClass,j_cMethod],j_aArgs)))
+
+# Call a method of an object: jCall(oObject,"add",["x"])
+func jCall  j_oObject, j_cMethod, j_aArgs
+	return jFinish(java_do("call",jvJoin([j_oObject.nHandle,j_cMethod],j_aArgs)))
+
+# A static field: jGetStatic("java.lang.Math","PI")
+func jGetStatic  j_cClass, j_cField
+	return jFinish(java_do("sget",[j_cClass,j_cField]))
+
+func jSetStatic  j_cClass, j_cField, j_xValue
+	java_do("sset",[j_cClass,j_cField,j_xValue])
+	return true
+
+# A class: oMath = jClass("java.lang.Math")   oMath.callStatic("max",[3,9])   oMath.getStatic("PI")
+func jClass  j_cClass
+	if not jExists(j_cClass)
+		raise("Java Error: Java class not found: " + j_cClass)
+	ok
+	return new JavaClass(j_cClass)
+
+# true when the Java class exists (on the class path)
+func jExists  j_cClass
+	return java_do("exists",[j_cClass]) = 1
+
+# true when the object is an instance of the Java class (or of a class that extends it or implements it)
+func jInstanceOf  j_oObject, j_cClass
+	return java_do("instanceof",[j_oObject.nHandle,j_cClass]) = 1
+
+# The members of a Java class as a list of texts
+func jDescribe  j_cClass
+	return java_do("describe",[j_cClass])
+
+# The super classes and interfaces of a Java class
+func jSupers  j_cClass
+	return java_do("supers",[j_cClass])
+
+# The null reference
+func jNull
+	return new JavaObject(0)
+
+# true for the null reference (and for the Java null that a method returned)
+func jIsNull  j_xValue
+	if isobject(j_xValue) and isattribute(j_xValue,"nHandle")
+		return j_xValue.nHandle = 0
+	ok
+	return false
+
+# A Java array: jArray("int",5) (5 zeros), jArray("java.lang.String",["a","b"]) (with items)
+func jArray  j_cType, j_xSizeOrItems
+	return jFinish(java_do("newarray",[j_cType,j_xSizeOrItems]))
+
+# The items of a Java array, a collection, an iterable, an iterator or a map (a list of [key, value]) as a Ring list
+func jToList  j_oObject
+	return jFinish(java_do("tolist",[j_oObject.nHandle]))
+
+# A value as an object of a Java class (the Java object, not a Ring number or text): jBox("java.lang.Long",5)
+func jBox  j_cClass, j_xValue
+	return jFinish(java_do("box",[j_cClass,j_xValue]))
+
+# Values of a type that Ring has no word for (the matching of the arguments is by type, so a number is an int, a long or a double by its value):
+#   oList.remove(jInt(1))   Math.abs(jLong(5))   jChar("a")   jFloat(1.5)
+func jInt  j_nValue
+	return new JavaTyped("int",j_nValue)
+func jLong  j_nValue
+	return new JavaTyped("long",j_nValue)
+func jShort  j_nValue
+	return new JavaTyped("short",j_nValue)
+func jByte  j_nValue
+	return new JavaTyped("byte",j_nValue)
+func jFloat  j_nValue
+	return new JavaTyped("float",j_nValue)
+func jDouble  j_nValue
+	return new JavaTyped("double",j_nValue)
+func jChar  j_xValue
+	return new JavaTyped("char",j_xValue)
+func jBool  j_xValue
+	return new JavaTyped("boolean",j_xValue)
+func jBigInteger  j_xValue
+	return new JavaTyped("java.math.BigInteger",j_xValue)
+func jBigDecimal  j_xValue
+	return new JavaTyped("java.math.BigDecimal",j_xValue)
+
+# Ring code that Java can run (an interface of Java is made from it):
+#   jCallback("myFunction")                    the function gets the list of the Java arguments and returns the result
+#   jCallback('xJavaResult = aJavaArgs[1] * 2')  Ring code that reads aJavaArgs and cJavaMethod and sets xJavaResult
+# jCallbackAll("name") also runs the default methods of the interface by the function.
+func jCallback  j_cCode
+	return new JavaCallback(j_cCode)
+
+func jCallbackAll  j_cCode
+	return new JavaCallback("!" + j_cCode)
+
+# The last Java exception (an object), after a try/catch of the error
+func jLastException
+	return jFinish(java_do("lasterror",[]))
+
+# ---------------------------------------------------------------- default object of a generated class
+
+# The object that a generated class makes for "new X" without parentheses: the default object of the class when it has a public constructor
+# without parameters, else nothing (the class is used for its static members)
+func jvDefaultHandle  j_cJava, j_nHasDefault
+	if j_nHasDefault = 0
+		return 0
+	ok
+	return java_do("new",[j_cJava])[2]
+
+# ---------------------------------------------------------------- callbacks
+
+# Pack a Ring value as a wire item (the result of a callback)
+func jvPackItem  j_xValue
+	if isstring(j_xValue)
+		return "s" + len(j_xValue) + ":" + j_xValue
+	but isnumber(j_xValue)
+		if j_xValue = floor(j_xValue) and fabs(j_xValue) < 1000000000000000
+			j_cNumber = string(j_xValue)
+			return "n" + len(j_cNumber) + ":" + j_cNumber
+		ok
+		return "d8:" + double2bytes(j_xValue)
+	but islist(j_xValue)
+		j_cData = ""
+		for j_xItem in j_xValue
+			j_cData += jvPackItem(j_xItem)
+		next
+		return "l" + len(j_cData) + ":" + j_cData
+	but isobject(j_xValue) and isattribute(j_xValue,"nHandle")
+		if j_xValue.nHandle = 0
+			return "z0:"
+		ok
+		j_cHandle = string(j_xValue.nHandle)
+		return "o" + len(j_cHandle) + ":" + j_cHandle
+	but isobject(j_xValue) and isattribute(j_xValue,"cJavaType")
+		j_cText = j_xValue.cJavaType + ":" + j_xValue.cJavaValue
+		return "x" + len(j_cText) + ":" + j_cText
+	ok
+	raise("Java Error: A callback can return texts, numbers, lists and Java objects")
+
+# true for a function name (letters, digits, _): the callback is a function, else it is Ring code
+func jvIsIdentifier  j_cText
+	if j_cText = ""
+		return false
+	ok
+	j_nLength = len(j_cText)
+	for j_x = 1 to j_nLength
+		j_n = ascii(j_cText[j_x])
+		j_lLetter = (j_n >= 65 and j_n <= 90) or (j_n >= 97 and j_n <= 122) or j_n = 95
+		j_lDigit = (j_n >= 48 and j_n <= 57)
+		if not (j_lLetter or (j_x > 1 and j_lDigit))
+			return false
+		ok
+	next
+	return true
+
+# Runs one Ring callback that Java asked for (called by the extension: a program does not call it). The request is
+# [code, method name, arguments...]; the answer is what the function returns, or xJavaResult for Ring code.
+func jDispatchCallback
+	j_aItems = java_unpack(java_callbackrequest())
+	if java_lastobjects() = 1
+		j_aItems = jvFinishList(j_aItems)
+	ok
+	j_cCode = j_aItems[1]
+	cJavaMethod = j_aItems[2]
+	aJavaArgs = []
+	j_nItems = len(j_aItems)
+	for j_x = 3 to j_nItems
+		aJavaArgs + j_aItems[j_x]
+	next
+	try
+		xJavaResult = ""
+		if jvIsIdentifier(j_cCode)
+			xJavaResult = call j_cCode(aJavaArgs)
+		else
+			eval(j_cCode)
+		ok
+		j_cOut = jvPackItem(xJavaResult)
+	catch
+		j_cOut = "e" + len(cCatchError) + ":" + cCatchError
+	done
+	java_callbackresult(j_cOut)
+
+# ---------------------------------------------------------------- other threads of Java
+
+# Java code that runs on its own threads (a Thread, an executor, a timer, a window) can call Ring callbacks only when the Ring program runs them:
+# jPump(n) runs the callbacks that other threads asked for, and waits up to n milliseconds for one when none is waiting.
+# It gives the number of callbacks that ran.
+func jPump  j_nMillis
+	return java_pump(j_nMillis)
+
+# Wait n milliseconds and run the callbacks of other Java threads meanwhile (a Ring sleep that does not block callbacks)
+func jSleep  j_nMillis
+	j_nEnd = clock() + j_nMillis * clockspersecond() / 1000
+	while clock() < j_nEnd
+		java_pump(10)
+	end
+
+# Wait for a Java thread to end, and run its callbacks meanwhile (the Thread.join of Java blocks the Ring program, so a thread that calls a
+# Ring callback could never finish)
+func jJoin  j_oThread
+	while j_oThread.isAlive()
+		java_pump(10)
+	end
+
+# Wait until a Ring function returns true (it is called with no values), running the callbacks of other threads meanwhile. Gives false after
+# n milliseconds when the function did not return true.
+func jWaitUntil  j_cFunction, j_nMillis
+	j_nEnd = clock() + j_nMillis * clockspersecond() / 1000
+	while clock() < j_nEnd
+		if call j_cFunction()
+			return true
+		ok
+		java_pump(10)
+	end
+	return false
+
+# How long (milliseconds) a Java thread waits for the Ring program to run a callback before it gets an error (30000 at the start)
+func jCallbackTimeout  j_nMillis
+	return java_calltimeout(j_nMillis)

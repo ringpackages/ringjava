@@ -1,0 +1,35 @@
+/*
+	JavaLib - Use Java classes and methods from Ring programs (through the RingJava extension)
+
+	load "java.ring"
+	using {
+		"java.util"
+		"java.lang"			# the generated classes of a package are loaded when the package is named
+	}
+
+	oList = new ArrayList
+	oList.add("Ring")
+	? oList.size()
+
+	The files of this library:
+		globals.ring      the global variables (the registers of the classes, the marks of the wire format)
+		functions.ring    the j... functions: jNew, jStatic, jClass, jImport, jCallback, jInt ... and the packing of values
+		classes.ring      JavaObject (the reference to a Java object), JavaClass, JavaTyped, JavaCallback
+		using.ring        using { } (imports packages)
+		generated/        the Ring classes of the Java packages (made by tools/javatools/GenRing.java: do not edit them)
+*/
+
+# Folder of this library (jImport loads the generated classes from its "generated" folder)
+cJavaLibFolder = filename()
+
+load "../../extensions/ringjava/java.ring"
+load "globals.ring"
+load "functions.ring"
+load "classes.ring"
+load "using.ring"
+
+# Keep only the folder (with a trailing "/") of the path above
+cJavaLibFolder = jFolderOf(cJavaLibFolder)
+
+# using { "java.util" "java.io" } imports packages (see using.ring)
+using = new UsingClass

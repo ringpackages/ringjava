@@ -1,0 +1,21 @@
+# The Java packages that tools/javatools/GenRing.java makes Ring classes for (one for each line, or "module <name>" for all the exported
+# packages of a JDK module).
+# Run:  java tools/javatools/GenRing.java libraries/javalib/generated @tools/javatools/javamanifest.txt
+module java.base
+module java.sql
+module java.sql.rowset
+module java.logging
+module java.xml
+module java.xml.crypto
+module java.net.http
+module java.prefs
+module java.scripting
+module java.datatransfer
+module java.desktop
+module java.management
+module java.naming
+module java.compiler
+module java.rmi
+module java.security.sasl
+module java.security.jgss
+module jdk.httpserver

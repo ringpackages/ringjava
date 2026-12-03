@@ -1,0 +1,22 @@
+# Testing
+
+`samples/UsingJava/tests` has the automated tests. A test file is a Ring program that loads `testlib.ring` and calls `jtCheck("name", actual, expected)`, `jtRaises(code, words)` and `jtSummary()`.
+
+```
+powershell samples/UsingJava/tests/run.ps1 [-Ring path\to\ring.exe] [-JavaHome C:\PL\Java\jdk-25.0.5.1]
+sh samples/UsingJava/tests/run.sh [path/to/ring]
+```
+
+| File | What it tests |
+| --- | --- |
+| `t01_basics` | static methods and fields, `StringBuilder`, `String`, Unicode, `Random` |
+| `t02_collections` | `ArrayList`, `HashMap`, `TreeMap`, `TreeSet`, `ArrayDeque`, iterators, Ring lists as Java collections |
+| `t03_conversions` | typed values, arrays, bytes, varargs, enums by name, null, `instanceof` |
+| `t04_callbacks` | `Comparator`, streams, a thread, the other methods of an interface, errors in a callback, an executor |
+| `t05_errors` | Java exceptions as Ring errors, the messages, `jLastException()` |
+| `t06_time_io` | `java.time`, files, readers and writers, regex, `BigDecimal`, `BigInteger`, system properties |
+| `t07_dynamic` | `jNew`, `jStatic`, `jClass`, fields, boxing, automatic import |
+| `t08_memory` | the release of Java objects when Ring drops them |
+| `t09_classpath` | `jClasspath` with a jar of your own, its interface as a callback, the classes made by the generator for the jar |
+
+The generator is checked by `tools/javatools/checkgenerated.ring`, which loads every generated package.

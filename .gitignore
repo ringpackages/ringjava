@@ -1,0 +1,4 @@
+build/
+bin/*.exp
+bin/*.lib
+bin/ringjava.cfg
