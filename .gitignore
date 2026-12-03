@@ -5,3 +5,4 @@ bin/ringjava.cfg
 docs/.ringdoc-cache/
 bin/jre/
 scratch/
+hs_err_pid*.log
