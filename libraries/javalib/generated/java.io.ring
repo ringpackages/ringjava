@@ -2815,6 +2815,9 @@ Class ObjectStreamClass from Object
 	Func forClass
 		return jFinish(java_do("call",[nHandle,"forClass"]))
 
+	Func @getField P1
+		return jFinish(java_do("call",[nHandle,"getField",P1]))
+
 	Func getFields
 		return jFinish(java_do("call",[nHandle,"getFields"]))
 

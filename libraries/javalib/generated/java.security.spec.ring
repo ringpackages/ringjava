@@ -728,6 +728,9 @@ Class EllipticCurve from Object
 	Func getB
 		return jFinish(java_do("call",[nHandle,"getB"]))
 
+	Func @getField
+		return jFinish(java_do("call",[nHandle,"getField"]))
+
 	Func getSeed
 		return jFinish(java_do("call",[nHandle,"getSeed"]))
 

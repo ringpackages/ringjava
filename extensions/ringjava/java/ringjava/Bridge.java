@@ -223,7 +223,7 @@ public final class Bridge {
 
 	static void encodeObject(ByteArrayOutputStream w, Object o) {
 		if (o == null) { item(w, 'z', ""); return; }
-		item(w, 'o', put(o) + "|" + o.getClass().getName());
+		item(w, 'o', put(o) + "|" + wrapName(o.getClass()));
 	}
 
 	static byte[] single(Object o) {
@@ -334,6 +334,14 @@ public final class Bridge {
 		for (Object c : t.getEnumConstants()) if (((Enum<?>) c).name().equals(name)) return c;
 		for (Object c : t.getEnumConstants()) if (((Enum<?>) c).name().equalsIgnoreCase(name)) return c;
 		return null;
+	}
+
+	/** the name of the class that Ring looks up for an object: a hidden class (the lambda of a method) can not be found by name, so its widest interface or super class is used */
+	static String wrapName(Class<?> c) {
+		if (!c.isHidden() && c.getName().indexOf('/') < 0) return c.getName();
+		Object s = Describe.supers(c);
+		if (s instanceof ListResult && !((ListResult) s).items.isEmpty()) return String.valueOf(((ListResult) s).items.get(0));
+		return "java.lang.Object";
 	}
 
 	/** cost of passing the argument to a parameter of type t (lower is better), -1 when it can't be passed */

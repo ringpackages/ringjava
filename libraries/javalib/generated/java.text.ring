@@ -1565,6 +1565,9 @@ Class FieldPosition from Object
 	Func getEndIndex
 		return java_do("call",[nHandle,"getEndIndex"])
 
+	Func @getField
+		return java_do("call",[nHandle,"getField"])
+
 	Func getFieldAttribute
 		return jFinish(java_do("call",[nHandle,"getFieldAttribute"]))
 

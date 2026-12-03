@@ -5079,6 +5079,9 @@ Class Objects from Object
 		ok
 		return java_do("callone",[nHandle,"hashCode",P1])
 
+	Func @isNull P1
+		return java_do("scall",["java.util.Objects","isNull",P1])
+
 	Func nonNull P1
 		return java_do("scall",["java.util.Objects","nonNull",P1])
 

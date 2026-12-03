@@ -6,7 +6,7 @@ The Java class library (java.base, java.sql, java.xml, java.desktop with AWT and
 your own or from the Java ecosystem, can be used from Ring with the same simple syntax.
 
 > Status: the core bridge, the generated Ring classes of the JDK, Swing and AWT windows with events, Maven packages, JDBC, JavaFX,
-> 281 tests and the manual (HTML site and PDF, made with ringdoc).
+> 21 tutorials, 12 applications, 316 tests and the manual (HTML site and PDF, made with ringdoc).
 
 ## Example
 
@@ -60,7 +60,7 @@ func byLength aArgs
 | `libraries/javalib` | the Ring library and `generated/`: the Ring classes of 181 Java packages (4,100+ classes, 233,000 lines) |
 | `bin/` | `ring_java.dll`, `ringjava.jar`, `load/java.ring` (what `load "java.ring"` finds) |
 | `tools/javatools` | the generator `GenRing.java` and its manifest, and `checkgenerated.ring` |
-| `samples/UsingJava` | `introduction` (short programs), `gui` (windows), `ecosystem` (Maven packages, JDBC, JavaFX) and `tests` (the automated tests) |
+| `samples/UsingJava` | `introduction` (short programs), `gui` (windows), `ecosystem` (Maven packages, JDBC, JavaFX), `tutorials` (21 lessons), `applications` (12 programs) and `tests` (the automated tests) |
 | `docs/src` | the manual in Markdown |
 | `docs` | `docproject.ring` and the built manual in `docs/site` (`index.html`, `pdf/RingJava-documentation.pdf`); rebuild with `cd docs; ringdoc build; ringdoc pdf` |
 
@@ -88,8 +88,8 @@ powershell samples/UsingJava/tests/run.ps1          # Windows
 sh samples/UsingJava/tests/run.sh                   # Linux and macOS
 ```
 
-It prints `274 checks passed, 0 failed` (fifteen test files: basics, collections, conversions, callbacks and threads, errors, time and files,
-the dynamic API, memory, jars and the class path, named values, GUI events, Maven, JDBC, the global objects of java.lang).
+It prints `316 checks passed, 0 failed` (sixteen test files: basics, collections, conversions, callbacks and threads, errors, time and files,
+the dynamic API, memory, jars and the class path, named values, GUI events, Maven, JDBC, the global objects of java.lang, the bundle tool, and every tutorial and application).
 
 ## License
 

@@ -3914,6 +3914,9 @@ Class Class_ from Object
 	Func getEnumConstants
 		return jFinish(java_do("call",[nHandle,"getEnumConstants"]))
 
+	Func @getField P1
+		return jFinish(java_do("call",[nHandle,"getField",P1]))
+
 	Func getFields
 		return jFinish(java_do("call",[nHandle,"getFields"]))
 

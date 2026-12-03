@@ -3765,6 +3765,9 @@ Class CodeBuilder from JavaObject
 	Func fsub
 		return jFinish(java_do("call",[nHandle,"fsub"]))
 
+	Func @getfield P1
+		return jFinish(java_do("callone",[nHandle,"getfield",P1]))
+
 	Func getstatic P1
 		return jFinish(java_do("callone",[nHandle,"getstatic",P1]))
 
@@ -3893,6 +3896,9 @@ Class CodeBuilder from JavaObject
 
 	Func ineg
 		return jFinish(java_do("call",[nHandle,"ineg"]))
+
+	Func @instanceOf P1
+		return jFinish(java_do("call",[nHandle,"instanceOf",P1]))
 
 	Func invoke P1
 		return jFinish(java_do("callone",[nHandle,"invoke",P1]))
@@ -4382,6 +4388,9 @@ Class CodeBuilderBlockCodeBuilder from JavaObject
 	Func fsub
 		return jFinish(java_do("call",[nHandle,"fsub"]))
 
+	Func @getfield P1
+		return jFinish(java_do("callone",[nHandle,"getfield",P1]))
+
 	Func getstatic P1
 		return jFinish(java_do("callone",[nHandle,"getstatic",P1]))
 
@@ -4510,6 +4519,9 @@ Class CodeBuilderBlockCodeBuilder from JavaObject
 
 	Func ineg
 		return jFinish(java_do("call",[nHandle,"ineg"]))
+
+	Func @instanceOf P1
+		return jFinish(java_do("call",[nHandle,"instanceOf",P1]))
 
 	Func invoke P1
 		return jFinish(java_do("callone",[nHandle,"invoke",P1]))

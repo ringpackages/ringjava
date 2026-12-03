@@ -302,6 +302,9 @@ Class Collectors from Object
 	Func toConcurrentMap P1
 		return jFinish(java_do("scallone",["java.util.stream.Collectors","toConcurrentMap",P1]))
 
+	Func @toList
+		return jFinish(java_do("scall",["java.util.stream.Collectors","toList"]))
+
 	Func toMap P1
 		return jFinish(java_do("scallone",["java.util.stream.Collectors","toMap",P1]))
 
@@ -1327,6 +1330,9 @@ Class Stream from JavaObject
 
 	Func toArray P1
 		return jFinish(java_do("callone",[nHandle,"toArray",P1]))
+
+	Func @toList
+		return jFinish(java_do("call",[nHandle,"toList"]))
 
 	Func unordered
 		return jFinish(java_do("call",[nHandle,"unordered"]))

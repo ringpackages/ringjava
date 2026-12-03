@@ -323,6 +323,9 @@ Class DatatypeDuration from Object
 	Func getDays
 		return java_do("call",[nHandle,"getDays"])
 
+	Func @getField P1
+		return jFinish(java_do("call",[nHandle,"getField",P1]))
+
 	Func getHours
 		return java_do("call",[nHandle,"getHours"])
 

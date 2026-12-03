@@ -1,0 +1,82 @@
+# Notepad: a menu, a text area, and the open/save dialogs (JFileChooser) with Java file I/O.
+load "java.ring"
+
+using { "javax.swing" "java.awt" "java.awt.event" "java.io" "java.nio.file" "java.nio.charset" }
+
+Files = new Files
+StandardCharsets = new StandardCharsets
+
+cFile = ""
+lChanged = false
+
+oFrame = new JFrame("Notepad - untitled")
+oFrame.setDefaultCloseOperation(2)
+oText = new JTextArea
+oText.setFont((new Font).@New(["Monospaced",0,14]))
+oStatus = new JLabel(" Ready")
+
+oMenuBar = new JMenuBar
+oFile = new JMenu("File")
+for aItem in [["New","onNew"],["Open...","onOpen"],["Save","onSave"],["Save as...","onSaveAs"],["Exit","onExit"]]
+	oItem = new JMenuItem(aItem[1])
+	oItem.addActionListener(aItem[2])
+	oFile.add(oItem)
+next
+oMenuBar.add(oFile)
+oFrame.setJMenuBar(oMenuBar)
+oFrame.add([new JScrollPane(oText),"Center"])
+oFrame.add([oStatus,"South"])
+oFrame.setSize([520,380])
+oFrame.setLocationRelativeTo(NULL)
+oFrame.setVisible(true)
+oText.getDocument().addDocumentListener("onEdit")
+
+jAutoClose()
+jMainLoop()
+
+func onEdit aArgs
+	lChanged = true
+	oStatus.setText(" " + len(oText.getText(NULL)) + " characters, " + oText.getLineCount() + " lines")
+
+func title
+	cName = "untitled"
+	if cFile != ""
+		cName = (new File).@New([cFile]).getName()
+	ok
+	oFrame.setTitle("Notepad - " + cName)
+
+func onNew aArgs
+	oText.setText("")
+	cFile = ""
+	lChanged = false
+	title()
+
+func onOpen aArgs
+	oChooser = new JFileChooser
+	if oChooser.showOpenDialog(oFrame) = 0
+		cFile = oChooser.getSelectedFile().getAbsolutePath()
+		oPath = (new File).@New([cFile]).toPath()
+		oText.setText(new String(Files.readAllBytes(oPath),StandardCharsets.UTF_8))
+		lChanged = false
+		title()
+	ok
+
+func onSave aArgs
+	if cFile = ""
+		return onSaveAs(aArgs)
+	ok
+	oPath = (new File).@New([cFile]).toPath()
+	Files.write(oPath,oText.getText(NULL).getBytes(StandardCharsets.UTF_8),jArray("java.nio.file.OpenOption",[]))
+	lChanged = false
+	oStatus.setText(" Saved " + cFile)
+
+func onSaveAs aArgs
+	oChooser = new JFileChooser
+	if oChooser.showSaveDialog(oFrame) = 0
+		cFile = oChooser.getSelectedFile().getAbsolutePath()
+		title()
+		onSave(NULL)
+	ok
+
+func onExit aArgs
+	oFrame.dispose()

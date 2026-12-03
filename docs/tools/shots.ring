@@ -15,6 +15,13 @@ func javaShots
 		["java",cGui,"08_calculator.ring","gui-08_calculator-result.png",2500,cMarker,"{nl}cEntry = '1234.5'{nl}show(cEntry){nl}",""],
 		["java",cGui,"09_editor.ring","gui-09_editor-text.png",2500,cMarker,"{nl}oArea.setText('RingJava lets Ring use Java.{nl}The window is a JFrame.{nl}The text area is a JTextArea.'){nl}",""],
 		["java",cGui,"10_tree.ring","gui-10_tree-selected.png",2500,cMarker,"{nl}oTree.setSelectionRow(1){nl}",""],
+		["java","samples/UsingJava/tutorials","ch16_window.ring","tut-ch16_window.png",2500,cMarker,"",""],
+		["java","samples/UsingJava/tutorials","ch16_window.ring","tut-ch16_window-greeted.png",2500,cMarker,"{nl}oField.setText('Ann'){nl}oButton.doClick(NULL){nl}",""],
+		["java","samples/UsingJava/tutorials","ch17_controls.ring","tut-ch17_controls.png",2500,cMarker,"",""],
+		["java","samples/UsingJava/tutorials","ch18_layouts.ring","tut-ch18_layouts.png",2500,cMarker,"",""],
+		["java","samples/UsingJava/tutorials","ch19_menus_dialogs.ring","tut-ch19_menus_dialogs.png",2500,cMarker,"",""],
+		["java","samples/UsingJava/tutorials","ch20_painting.ring","tut-ch20_painting.png",2500,cMarker,"",""],
+		["java","samples/UsingJava/tutorials","ch21_animation.ring","tut-ch21_animation.png",2500,cMarker,"",""],
 		["java",cFx,"05_javafx_hello.ring","fx-05_javafx_hello-clicked.png",4000,cMarker,"{nl}oButton.fire(){nl}oButton.fire(){nl}oButton.fire(){nl}",""]
 	]
 	for aShot in aList

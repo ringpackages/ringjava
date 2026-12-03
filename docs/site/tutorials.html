@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutorials · RingJava</title>
+<meta name="description" content="Step-by-step lessons for people who are new to Java. Each one explains the ideas, then shows a small program you can run, with its real output and screenshots.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html" class="cur">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>Tutorials</h1><p class="lead">Step-by-step lessons for people who are new to Java. Each one explains the ideas, then shows a small program you can run, with its real output and screenshots.</p>
+<h2 id="how-to-use-the-tutorials">How to use the tutorials<a class="anchor" href="#how-to-use-the-tutorials">#</a></h2>
+<p>Every tutorial has a program in the folder <code>samples/UsingJava/tutorials</code>. Read the explanation, run the program, change it, and try the <strong>exercises</strong> at the end. The programs are tested together with the rest of the package, so the output you see here is the output you will get.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Shell</span><button class="copy" type="button">Copy</button></div><pre><code>cd samples/UsingJava/tutorials
+ring ch01_first_look.ring            # a console tutorial
+ring ch16_window.ring                # a window</code></pre></div>
+<p>A window stays open until you close it. To close it automatically after a time, set <code>RINGJAVA_AUTOCLOSE</code> to a number of milliseconds first.</p>
+<div class="callout note"><span class="t">Note</span><p>The lessons about databases, JSON and HTML (12 to 14) download a package from Maven Central the first time; after that they run from the cache in <code>~/.ringjava/maven</code>. Lesson 15 compiles a Java class, so it needs a JDK.</p></div>
+<h2 id="the-lessons">The lessons<a class="anchor" href="#the-lessons">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Part</th><th>Lessons</th></tr></thead><tbody><tr><td>The basics</td><td><a href="tut-01-first-look.html">A first look</a>, <a href="tut-02-text.html">Text</a>, <a href="tut-03-numbers.html">Numbers</a>, <a href="tut-04-collections.html">Collections and streams</a>, <a href="tut-05-dates.html">Dates and times</a>, <a href="tut-06-files.html">Files and folders</a>, <a href="tut-07-errors.html">When things go wrong</a></td></tr><tr><td>Java calls Ring</td><td><a href="tut-08-callbacks.html">Ring code that Java runs</a>, <a href="tut-09-threads.html">Threads</a></td></tr><tr><td>Services</td><td><a href="tut-10-http.html">HTTP</a>, <a href="tut-11-security.html">Hashing and encryption</a>, <a href="tut-12-database.html">A database</a></td></tr><tr><td>Packages</td><td><a href="tut-13-json.html">JSON with Jackson</a>, <a href="tut-14-html.html">HTML with jsoup</a>, <a href="tut-15-own-class.html">Your own Java class</a></td></tr><tr><td>Windows</td><td><a href="tut-16-window.html">A first window</a>, <a href="tut-17-controls.html">Controls</a>, <a href="tut-18-layouts.html">Layouts</a>, <a href="tut-19-menus-dialogs.html">Menus and dialogs</a>, <a href="tut-20-painting.html">Drawing and images</a>, <a href="tut-21-animation.html">Animation</a></td></tr></tbody></table></div>
+<p>After the tutorials, <a href="applications.html">Applications</a> shows twelve complete programs.</p>
+<div class="pager"><a href="gui.html"><small>Previous</small>Windows and events</a><a class="next" href="tut-01-first-look.html"><small>Next</small>A first look</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

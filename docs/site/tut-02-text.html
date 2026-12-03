@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working with text · RingJava</title>
+<meta name="description" content="Ring has good text functions of its own. This lesson shows what Java adds: String methods, StringBuilder, String.format, regular expressions and Unicode.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html" class="cur">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>Working with text</h1><p class="lead">Ring has good text functions of its own. This lesson shows what Java adds: String methods, StringBuilder, String.format, regular expressions and Unicode.</p>
+<h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
+<ul><li>which jobs Ring does by itself and which need Java,</li><li><code>String</code> methods and static helpers,</li><li><code>StringBuilder</code> for long texts,</li><li>regular expressions with <code>Pattern</code> and <code>Matcher</code>,</li><li>Unicode: Ring text is UTF-8, Java text is UTF-16, and the conversion is automatic.</li></ul>
+<h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
+<p></p>
+<p>A Ring text becomes a Java <code>String</code> when it goes to a Java method, and a Java <code>String</code> that a method returns is a Ring text. A text is therefore not an object in Ring: use Ring's own <code>trim()</code>, <code>upper()</code>, <code>substr()</code> for the basics. When you need the Java methods of a <code>String</code>, create one with <code>new String("text")</code>; that object has all of them.</p>
+<p><code>String.format("%s has %d items", ...)</code> and <code>String.join(",", list)</code> are static helpers: no object is needed. <code>StringBuilder</code> grows in place, so use it to build a long text in a loop.</p>
+<p>A <em>regular expression</em> is a pattern for text. <code>Pattern.compile("[0-9]+")</code> makes the pattern, <code>matcher(text)</code> searches a text, and <code>find()</code> moves from match to match.</p>
+<h2 id="exercises">Exercises<a class="anchor" href="#exercises">#</a></h2>
+<ol><li>Find every number in <code>"3 cats and 12 fish"</code> with a pattern.</li><li>Use <code>String.format</code> to print <code>Ann is 31 years old</code>.</li><li>Reverse a text with <code>StringBuilder.reverse()</code>.</li></ol>
+<h2 id="next">Next<a class="anchor" href="#next">#</a></h2>
+<p><a href="tut-03-numbers.html">Numbers</a></p>
+<div class="pager"><a href="tut-01-first-look.html"><small>Previous</small>A first look</a><a class="next" href="tut-03-numbers.html"><small>Next</small>Numbers</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

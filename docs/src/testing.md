@@ -25,9 +25,9 @@ sh samples/UsingJava/tests/run.sh [path/to/ring]
 | `t11_gui` | Swing without a display (headless): listeners, events inside calls, models, timers, `jInvokeLater` |
 | `t12_maven` | the Maven resolver on an offline repository: POM parents, BOMs, profiles, exclusions, ranges, cache |
 | `t13_jdbc` | JDBC helpers with a fake driver (`data/fakedb.jar`) |
-
 | `t14_statics` | the global objects `System`, `Math`, `Integer`, `String` ... and the lazy start of the JVM |
 | `t15_bundle` | `bundle.ring`: the generated classes next to a program made by ring2exe |
+| `t16_tutorials` | every tutorial and every application runs without an error (the windows close by themselves; needs the package installed and a display) |
 
 The windows of the samples are checked by `samples/UsingJava/gui/run_all.ps1` (needs a display; each window closes by itself).
 

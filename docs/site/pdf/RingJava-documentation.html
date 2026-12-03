@@ -73,7 +73,7 @@ h1, h2, h3, h4 { overflow-wrap: anywhere; word-break: break-word; }
 .plaincover small { font-size: 13px; color: #aab; }
 </style></head><body>
 <section class="cover"><div class="plaincover"><h1>RingJava</h1><p>for Ring</p><small>Use Java classes and methods from Ring programs</small></div></section>
-<section class="doc-contents"><h1>Contents</h1><h2>Start</h2><ol><li><a href="#p-index">Overview</a></li><li><a href="#p-getting-started">Getting started</a></li><li><a href="#p-distribution">Installing and distributing</a></li><li><a href="#p-concepts">Core concepts</a></li></ol><h2>Using Java</h2><ol><li><a href="#p-core-api">Core API</a></li><li><a href="#p-callbacks-threads">Callbacks and threads</a></li><li><a href="#p-gui">Windows and events</a></li></ol><h2>Samples</h2><ol><li><a href="#p-samples">Samples with their output</a></li><li><a href="#p-gallery-gui">Swing samples</a></li><li><a href="#p-gallery-javafx">JavaFX sample</a></li></ol><h2>The Java ecosystem</h2><ol><li><a href="#p-maven">Maven packages</a></li><li><a href="#p-jdbc">Databases</a></li><li><a href="#p-javafx">JavaFX</a></li></ol><h2>Inside</h2><ol><li><a href="#p-rules-and-limits">Rules and limits</a></li><li><a href="#p-how-it-works">How it works</a></li><li><a href="#p-generator">The generator</a></li><li><a href="#p-testing">Tests</a></li></ol></section>
+<section class="doc-contents"><h1>Contents</h1><h2>Start</h2><ol><li><a href="#p-index">Overview</a></li><li><a href="#p-getting-started">Getting started</a></li><li><a href="#p-distribution">Installing and distributing</a></li><li><a href="#p-concepts">Core concepts</a></li></ol><h2>Using Java</h2><ol><li><a href="#p-core-api">Core API</a></li><li><a href="#p-callbacks-threads">Callbacks and threads</a></li><li><a href="#p-gui">Windows and events</a></li></ol><h2>Tutorials</h2><ol><li><a href="#p-tutorials">Tutorials home</a></li><li><a href="#p-tut-01-first-look">A first look</a></li><li><a href="#p-tut-02-text">Text</a></li><li><a href="#p-tut-03-numbers">Numbers</a></li><li><a href="#p-tut-04-collections">Collections and streams</a></li><li><a href="#p-tut-05-dates">Dates and times</a></li><li><a href="#p-tut-06-files">Files and folders</a></li><li><a href="#p-tut-07-errors">When things go wrong</a></li><li><a href="#p-tut-08-callbacks">Ring code that Java runs</a></li><li><a href="#p-tut-09-threads">Threads</a></li><li><a href="#p-tut-10-http">HTTP</a></li><li><a href="#p-tut-11-security">Hashing and encryption</a></li><li><a href="#p-tut-12-database">A database</a></li><li><a href="#p-tut-13-json">JSON with Jackson</a></li><li><a href="#p-tut-14-html">HTML with jsoup</a></li><li><a href="#p-tut-15-own-class">Your own Java class</a></li><li><a href="#p-tut-16-window">A first window</a></li><li><a href="#p-tut-17-controls">Controls</a></li><li><a href="#p-tut-18-layouts">Layouts</a></li><li><a href="#p-tut-19-menus-dialogs">Menus and dialogs</a></li><li><a href="#p-tut-20-painting">Drawing and images</a></li><li><a href="#p-tut-21-animation">Animation</a></li></ol><h2>Samples</h2><ol><li><a href="#p-applications">Applications</a></li><li><a href="#p-samples">Samples with their output</a></li><li><a href="#p-gallery-gui">Swing samples</a></li><li><a href="#p-gallery-javafx">JavaFX sample</a></li></ol><h2>The Java ecosystem</h2><ol><li><a href="#p-maven">Maven packages</a></li><li><a href="#p-jdbc">Databases</a></li><li><a href="#p-javafx">JavaFX</a></li></ol><h2>Inside</h2><ol><li><a href="#p-rules-and-limits">Rules and limits</a></li><li><a href="#p-how-it-works">How it works</a></li><li><a href="#p-generator">The generator</a></li><li><a href="#p-testing">Tests</a></li></ol></section>
 <main><section class="part" id="p-index"><article>
 
 <p>RingJava lets Ring programs use Java classes and methods: the Java class library, your own jars and the packages of the Java ecosystem. The JVM runs inside the Ring process, so a call costs microseconds and there is no server to start.</p>
@@ -285,7 +285,1383 @@ jMainLoop()                                    <span class="c"># runs the events
 <h2 id="p-gui-samples">Samples<a class="anchor" href="#p-gui-samples">#</a></h2>
 <div class="tablewrap"><table><thead><tr><th>Sample</th><th>Shows</th></tr></thead><tbody><tr><td><code>01_hello_window.ring</code></td><td>frame, label, button, a listener</td></tr><tr><td><code>02_form.ring</code></td><td>grid layout, text fields, combo box, check box, message boxes</td></tr><tr><td><code>03_todo_list.ring</code></td><td><code>JList</code> with a model, Enter in a field, <code>JScrollPane</code></td></tr><tr><td><code>04_table.ring</code></td><td><code>JTable</code> with a <code>DefaultTableModel</code> from Ring data, sorting, selection events</td></tr><tr><td><code>05_clock.ring</code></td><td>a timer that updates a label</td></tr><tr><td><code>06_drawing.ring</code></td><td>Java2D into an image</td></tr><tr><td><code>07_dialogs.ring</code></td><td>message, question and input dialogs</td></tr><tr><td><code>08_calculator.ring</code></td><td>one listener for 17 buttons</td></tr><tr><td><code>09_editor.ring</code></td><td>menu bar, text area, file chooser</td></tr><tr><td><code>10_tree.ring</code></td><td><code>JTree</code> with <code>DefaultMutableTreeNode</code></td></tr></tbody></table></div>
 <p><code>.\run_all.ps1</code> runs them all: each window opens and closes after 2.5 seconds.</p>
-<div class="pager"><a href="#p-callbacks-threads"><small>Previous</small>Callbacks and threads</a><a class="next" href="#p-samples"><small>Next</small>Samples with their output</a></div>
+<div class="pager"><a href="#p-callbacks-threads"><small>Previous</small>Callbacks and threads</a><a class="next" href="#p-tutorials"><small>Next</small>Tutorials home</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-tutorials"><article>
+<h1>Tutorials</h1><p class="lead">Step-by-step lessons for people who are new to Java. Each one explains the ideas, then shows a small program you can run, with its real output and screenshots.</p>
+<h2 id="p-tutorials-how-to-use-the-tutorials">How to use the tutorials<a class="anchor" href="#p-tutorials-how-to-use-the-tutorials">#</a></h2>
+<p>Every tutorial has a program in the folder <code>samples/UsingJava/tutorials</code>. Read the explanation, run the program, change it, and try the <strong>exercises</strong> at the end. The programs are tested together with the rest of the package, so the output you see here is the output you will get.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Shell</span><button class="copy" type="button">Copy</button></div><pre><code>cd samples/UsingJava/tutorials
+ring ch01_first_look.ring            # a console tutorial
+ring ch16_window.ring                # a window</code></pre></div>
+<p>A window stays open until you close it. To close it automatically after a time, set <code>RINGJAVA_AUTOCLOSE</code> to a number of milliseconds first.</p>
+<div class="callout note"><span class="t">Note</span><p>The lessons about databases, JSON and HTML (12 to 14) download a package from Maven Central the first time; after that they run from the cache in <code>~/.ringjava/maven</code>. Lesson 15 compiles a Java class, so it needs a JDK.</p></div>
+<h2 id="p-tutorials-the-lessons">The lessons<a class="anchor" href="#p-tutorials-the-lessons">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Part</th><th>Lessons</th></tr></thead><tbody><tr><td>The basics</td><td><a href="#p-tut-01-first-look">A first look</a>, <a href="#p-tut-02-text">Text</a>, <a href="#p-tut-03-numbers">Numbers</a>, <a href="#p-tut-04-collections">Collections and streams</a>, <a href="#p-tut-05-dates">Dates and times</a>, <a href="#p-tut-06-files">Files and folders</a>, <a href="#p-tut-07-errors">When things go wrong</a></td></tr><tr><td>Java calls Ring</td><td><a href="#p-tut-08-callbacks">Ring code that Java runs</a>, <a href="#p-tut-09-threads">Threads</a></td></tr><tr><td>Services</td><td><a href="#p-tut-10-http">HTTP</a>, <a href="#p-tut-11-security">Hashing and encryption</a>, <a href="#p-tut-12-database">A database</a></td></tr><tr><td>Packages</td><td><a href="#p-tut-13-json">JSON with Jackson</a>, <a href="#p-tut-14-html">HTML with jsoup</a>, <a href="#p-tut-15-own-class">Your own Java class</a></td></tr><tr><td>Windows</td><td><a href="#p-tut-16-window">A first window</a>, <a href="#p-tut-17-controls">Controls</a>, <a href="#p-tut-18-layouts">Layouts</a>, <a href="#p-tut-19-menus-dialogs">Menus and dialogs</a>, <a href="#p-tut-20-painting">Drawing and images</a>, <a href="#p-tut-21-animation">Animation</a></td></tr></tbody></table></div>
+<p>After the tutorials, <a href="#p-applications">Applications</a> shows twelve complete programs.</p>
+<div class="pager"><a href="#p-gui"><small>Previous</small>Windows and events</a><a class="next" href="#p-tut-01-first-look"><small>Next</small>A first look</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-tut-01-first-look"><article>
+<h1>A first look</h1><p class="lead">A Java class is a Ring class. This lesson calls static methods, creates objects, chains calls and asks which Java is running.</p>
+<h2 id="p-tut-01-first-look-what-you-will-learn">What you will learn<a class="anchor" href="#p-tut-01-first-look-what-you-will-learn">#</a></h2>
+<ul><li>how a Java class becomes a Ring class with the same name,</li><li>static methods and constants, called on the class name,</li><li>calling a method on the object that another method returned,</li><li><code>System.out</code> and the Java version of the program.</li></ul>
+<h2 id="p-tut-01-first-look-the-program">The program<a class="anchor" href="#p-tut-01-first-look-the-program">#</a></h2>
+<p></p>
+<h3 id="p-tut-01-first-look-classes-and-objects">Classes and objects<a class="anchor" href="#p-tut-01-first-look-classes-and-objects">#</a></h3>
+<p><code>using { "java.util" }</code> makes the classes of a package available by their short names. <code>new ArrayList</code> creates a Java object; its methods are called like the methods of a Ring object. The classes of <code>java.lang</code> (<code>System</code>, <code>Math</code>, <code>Integer</code>...) are ready-made objects: write <code>Math.max(3,9)</code>, no <code>new</code> needed.</p>
+<h3 id="p-tut-01-first-look-static-members">Static members<a class="anchor" href="#p-tut-01-first-look-static-members">#</a></h3>
+<p>A <em>static</em> method belongs to the class, not to an object: <code>Integer.parseInt("42")</code>. A constant such as <code>Integer.MAX_VALUE</code> is read the same way.</p>
+<h3 id="p-tut-01-first-look-chaining">Chaining<a class="anchor" href="#p-tut-01-first-look-chaining">#</a></h3>
+<p>A method that returns an object lets you call the next method on it: <code>System.getProperty("java.version")</code> gives a text, and <code>Instant.now().toString()</code> gives an object and then a text.</p>
+<h2 id="p-tut-01-first-look-exercises">Exercises<a class="anchor" href="#p-tut-01-first-look-exercises">#</a></h2>
+<ol><li>Print <code>Math.sqrt(2)</code>, <code>Math.PI</code> and <code>Math.pow(2,10)</code>.</li><li>Print the name of your operating system (<code>System.getProperty("os.name")</code>).</li><li>Create a <code>StringBuilder</code>, append two texts and print the result.</li></ol>
+<h2 id="p-tut-01-first-look-next">Next<a class="anchor" href="#p-tut-01-first-look-next">#</a></h2>
+<p><a href="#p-tut-02-text">Working with text</a></p>
+<div class="pager"><a href="#p-tutorials"><small>Previous</small>Tutorials home</a><a class="next" href="#p-tut-02-text"><small>Next</small>Text</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-tut-02-text"><article>
+<h1>Working with text</h1><p class="lead">Ring has good text functions of its own. This lesson shows what Java adds: String methods, StringBuilder, String.format, regular expressions and Unicode.</p>
+<h2 id="p-tut-02-text-what-you-will-learn">What you will learn<a class="anchor" href="#p-tut-02-text-what-you-will-learn">#</a></h2>
+<ul><li>which jobs Ring does by itself and which need Java,</li><li><code>String</code> methods and static helpers,</li><li><code>StringBuilder</code> for long texts,</li><li>regular expressions with <code>Pattern</code> and <code>Matcher</code>,</li><li>Unicode: Ring text is UTF-8, Java text is UTF-16, and the conversion is automatic.</li></ul>
+<h2 id="p-tut-02-text-the-program">The program<a class="anchor" href="#p-tut-02-text-the-program">#</a></h2>
+<p></p>
+<p>A Ring text becomes a Java <code>String</code> when it goes to a Java method, and a Java <code>String</code> that a method returns is a Ring text. A text is therefore not an object in Ring: use Ring's own <code>trim()</code>, <code>upper()</code>, <code>substr()</code> for the basics. When you need the Java methods of a <code>String</code>, create one with <code>new String("text")</code>; that object has all of them.</p>
+<p><code>String.format("%s has %d items", ...)</code> and <code>String.join(",", list)</code> are static helpers: no object is needed. <code>StringBuilder</code> grows in place, so use it to build a long text in a loop.</p>
+<p>A <em>regular expression</em> is a pattern for text. <code>Pattern.compile("[0-9]+")</code> makes the pattern, <code>matcher(text)</code> searches a text, and <code>find()</code> moves from match to match.</p>
+<h2 id="p-tut-02-text-exercises">Exercises<a class="anchor" href="#p-tut-02-text-exercises">#</a></h2>
+<ol><li>Find every number in <code>"3 cats and 12 fish"</code> with a pattern.</li><li>Use <code>String.format</code> to print <code>Ann is 31 years old</code>.</li><li>Reverse a text with <code>StringBuilder.reverse()</code>.</li></ol>
+<h2 id="p-tut-02-text-next">Next<a class="anchor" href="#p-tut-02-text-next">#</a></h2>
+<p><a href="#p-tut-03-numbers">Numbers</a></p>
+<div class="pager"><a href="#p-tut-01-first-look"><small>Previous</small>A first look</a><a class="next" href="#p-tut-03-numbers"><small>Next</small>Numbers</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-tut-03-numbers"><article>
+<h1>Numbers</h1><p class="lead">Ring numbers are doubles. Java has int, long, double, BigDecimal and BigInteger. This lesson shows how they meet.</p>
+<h2 id="p-tut-03-numbers-what-you-will-learn">What you will learn<a class="anchor" href="#p-tut-03-numbers-what-you-will-learn">#</a></h2>
+<ul><li>how a Ring number goes where Java wants <code>int</code>, <code>long</code> or <code>double</code>,</li><li>the limits of the types and <code>jLong</code> for a Java <code>long</code>,</li><li>parsing and formatting numbers,</li><li>exact money with <code>BigDecimal</code>, and <code>BigInteger</code> without a limit.</li></ul>
+<h2 id="p-tut-03-numbers-the-program">The program<a class="anchor" href="#p-tut-03-numbers-the-program">#</a></h2>
+<p></p>
+<p>A Ring number is a double. The bridge converts it to the type that the Java method wants, if it fits. A double is exact for whole numbers up to 9,007,199,254,740,992; for a larger Java <code>long</code> use <code>jLong(text)</code>.</p>
+<p>Never keep money in a double: <code>0.1 + 0.2</code> is not <code>0.3</code>. <code>BigDecimal</code> holds decimal numbers exactly, and <code>BigInteger</code> has no upper limit (30 factorial fits). <code>String.format("%,.2f", x)</code> and <code>DecimalFormat</code> write numbers for people.</p>
+<h2 id="p-tut-03-numbers-exercises">Exercises<a class="anchor" href="#p-tut-03-numbers-exercises">#</a></h2>
+<ol><li>Print 50 factorial with <code>BigInteger</code>.</li><li>Show that <code>0.1 + 0.2</code> differs from <code>0.3</code> in Ring and is equal with <code>BigDecimal</code>.</li><li>Print <code>Integer.MAX_VALUE + 1</code> as a <code>long</code>.</li></ol>
+<h2 id="p-tut-03-numbers-next">Next<a class="anchor" href="#p-tut-03-numbers-next">#</a></h2>
+<p><a href="#p-tut-04-collections">Collections and streams</a></p>
+<div class="pager"><a href="#p-tut-02-text"><small>Previous</small>Text</a><a class="next" href="#p-tut-04-collections"><small>Next</small>Collections and streams</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-tut-04-collections"><article>
+<h1>Collections and streams</h1><p class="lead">Lists, maps and sets of Java, sorting with a Ring function, and streams that filter, map and collect.</p>
+<h2 id="p-tut-04-collections-what-you-will-learn">What you will learn<a class="anchor" href="#p-tut-04-collections-what-you-will-learn">#</a></h2>
+<ul><li><code>ArrayList</code>, <code>HashMap</code>, <code>TreeSet</code> and <code>Collections</code>,</li><li>a Ring list where Java wants a collection, and <code>toList()</code> for the way back,</li><li><code>@put</code> and <code>@get</code>: <code>put</code> and <code>get</code> are words of Ring,</li><li>streams: filter, map, collect.</li></ul>
+<h2 id="p-tut-04-collections-the-program">The program<a class="anchor" href="#p-tut-04-collections-the-program">#</a></h2>
+<p></p>
+<p>A Ring list goes where a Java <code>Collection</code> is expected, and <code>toList()</code> turns a Java collection into a Ring list. <code>put</code> and <code>get</code> are keywords of Ring, so the methods of a Java <code>Map</code> are written <code>@put</code> and <code>@get</code>; the same <code>@</code> prefix is used for every Java name that is a word of Ring.</p>
+<p>A text can be code: <code>oNames.sort("xJavaResult = len(aJavaArgs[1]) - len(aJavaArgs[2])")</code> runs that Ring code for each comparison (a text that is the name of a Ring function works too). A stream pipeline (<code>filter</code>, <code>map</code>, <code>collect</code>) takes Ring code or function names in the same way.</p>
+<h2 id="p-tut-04-collections-exercises">Exercises<a class="anchor" href="#p-tut-04-collections-exercises">#</a></h2>
+<ol><li>Count how often each word occurs in a list, using a <code>HashMap</code>.</li><li>Sort the words by their last letter.</li><li>Keep only the numbers above 10 with a stream.</li></ol>
+<h2 id="p-tut-04-collections-next">Next<a class="anchor" href="#p-tut-04-collections-next">#</a></h2>
+<p><a href="#p-tut-05-dates">Dates and times</a></p>
+<div class="pager"><a href="#p-tut-03-numbers"><small>Previous</small>Numbers</a><a class="next" href="#p-tut-05-dates"><small>Next</small>Dates and times</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-tut-05-dates"><article>
+<h1>Dates and times</h1><p class="lead">The classes of java.time never change: every method gives a new object. Dates, times, formats, differences and the first Sunday of a month.</p>
+<h2 id="p-tut-05-dates-what-you-will-learn">What you will learn<a class="anchor" href="#p-tut-05-dates-what-you-will-learn">#</a></h2>
+<ul><li><code>LocalDate</code>, <code>LocalTime</code>, <code>LocalDateTime</code> and <code>Duration</code>,</li><li>formatting and parsing with a pattern,</li><li>the days between two dates,</li><li>finding the first Sunday of a month.</li></ul>
+<h2 id="p-tut-05-dates-the-program">The program<a class="anchor" href="#p-tut-05-dates-the-program">#</a></h2>
+<p></p>
+<p><code>LocalDate.of(2025, 1, 31)</code> makes a date. <code>plusMonths(1)</code> does not change it, it returns a new date (<code>2025-02-28</code>: the end of the month is respected). <code>DateTimeFormatter.ofPattern("dd/MM/yyyy")</code> formats and parses. <code>ChronoUnit.DAYS.between(a, b)</code> counts days. <code>TemporalAdjusters.firstInMonth(DayOfWeek.SUNDAY)</code> finds a weekday.</p>
+<h2 id="p-tut-05-dates-exercises">Exercises<a class="anchor" href="#p-tut-05-dates-exercises">#</a></h2>
+<ol><li>How many days until the end of this year?</li><li>On which weekday were you born?</li><li>Print the dates of every Monday in a month.</li></ol>
+<h2 id="p-tut-05-dates-next">Next<a class="anchor" href="#p-tut-05-dates-next">#</a></h2>
+<p><a href="#p-tut-06-files">Files and folders</a></p>
+<div class="pager"><a href="#p-tut-04-collections"><small>Previous</small>Collections and streams</a><a class="next" href="#p-tut-06-files"><small>Next</small>Files and folders</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-tut-06-files"><article>
+<h1>Files and folders</h1><p class="lead">Read and write text files, append, list a folder, copy, move and delete with java.nio.file.</p>
+<h2 id="p-tut-06-files-what-you-will-learn">What you will learn<a class="anchor" href="#p-tut-06-files-what-you-will-learn">#</a></h2>
+<ul><li><code>Files.writeString</code>, <code>Files.readString</code> and appending with options,</li><li>creating a folder with files and listing it,</li><li>copying, moving and deleting,</li><li>the older <code>PrintWriter</code> and <code>BufferedReader</code>.</li></ul>
+<h2 id="p-tut-06-files-the-program">The program<a class="anchor" href="#p-tut-06-files-the-program">#</a></h2>
+<p></p>
+<p>A <code>Path</code> names a file; <code>Files</code> has the methods that work on it. The options of a Java method (<code>StandardOpenOption.APPEND</code>) are enum values, and a Java array is made with <code>jArray("type", items)</code>. The program deletes everything it made at the end.</p>
+<h2 id="p-tut-06-files-exercises">Exercises<a class="anchor" href="#p-tut-06-files-exercises">#</a></h2>
+<ol><li>Count the lines of a text file.</li><li>Copy a file to a new name and compare their sizes.</li><li>List the files of a folder, biggest first.</li></ol>
+<h2 id="p-tut-06-files-next">Next<a class="anchor" href="#p-tut-06-files-next">#</a></h2>
+<p><a href="#p-tut-07-errors">When things go wrong</a></p>
+<div class="pager"><a href="#p-tut-05-dates"><small>Previous</small>Dates and times</a><a class="next" href="#p-tut-07-errors"><small>Next</small>When things go wrong</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-tut-07-errors"><article>
+<h1>When things go wrong</h1><p class="lead">A Java exception becomes a Ring error. Catch it with try, ask for the exception object, and validate before the call.</p>
+<h2 id="p-tut-07-errors-what-you-will-learn">What you will learn<a class="anchor" href="#p-tut-07-errors-what-you-will-learn">#</a></h2>
+<ul><li><code>try ... catch</code> around a Java call,</li><li><code>jLastException()</code> and the class of the exception,</li><li>null values and <code>jIsNull()</code>,</li><li>a Ring error inside a callback.</li></ul>
+<h2 id="p-tut-07-errors-the-program">The program<a class="anchor" href="#p-tut-07-errors-the-program">#</a></h2>
+<p></p>
+<p>When a Java method throws, the Ring program stops with the text of the exception, unless the call is inside <code>try</code>. <code>jLastException()</code> returns the exception as an object: ask for <code>getClass().getName()</code> or <code>getMessage()</code>. A method that returns <code>null</code> gives a value that <code>jIsNull()</code> recognises.</p>
+<h2 id="p-tut-07-errors-exercises">Exercises<a class="anchor" href="#p-tut-07-errors-exercises">#</a></h2>
+<ol><li>Parse <code>"12x"</code> with <code>Integer.parseInt</code> and print a friendly message.</li><li>Open a file that does not exist and print the exception class.</li><li>Write a function that returns a default when the exception happens.</li></ol>
+<h2 id="p-tut-07-errors-next">Next<a class="anchor" href="#p-tut-07-errors-next">#</a></h2>
+<p><a href="#p-tut-08-callbacks">Ring code that Java runs</a></p>
+<div class="pager"><a href="#p-tut-06-files"><small>Previous</small>Files and folders</a><a class="next" href="#p-tut-08-callbacks"><small>Next</small>Ring code that Java runs</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-tut-08-callbacks"><article>
+<h1>Ring code that Java runs</h1><p class="lead">Where Java expects a function or a listener, write the name of a Ring function, or a piece of Ring code.</p>
+<h2 id="p-tut-08-callbacks-what-you-will-learn">What you will learn<a class="anchor" href="#p-tut-08-callbacks-what-you-will-learn">#</a></h2>
+<ul><li>a text as a function name or as Ring code,</li><li><code>aJavaArgs</code>, <code>xJavaResult</code> and <code>cJavaMethod</code>,</li><li><code>forEach</code>, streams and a <code>Comparator</code>,</li><li>a <code>Supplier</code> that returns a value to Java.</li></ul>
+<h2 id="p-tut-08-callbacks-the-program">The program<a class="anchor" href="#p-tut-08-callbacks-the-program">#</a></h2>
+<p></p>
+<p>Where Java wants a functional interface (a <code>Runnable</code>, a <code>Comparator</code>, a <code>Function</code>...), write the name of a Ring function as a text: Java calls it. The arguments are in <code>aJavaArgs</code> (or the first parameter), the value for Java is returned, and <code>cJavaMethod</code> tells which method was called when one function serves an interface with several. A text with Ring code is run, and it sets <code>xJavaResult</code>.</p>
+<h2 id="p-tut-08-callbacks-exercises">Exercises<a class="anchor" href="#p-tut-08-callbacks-exercises">#</a></h2>
+<ol><li>Sort a list of words by length with a Ring function.</li><li>Use <code>forEach</code> to print the squares of a list.</li><li>Make a <code>Supplier</code> that returns a counter.</li></ol>
+<h2 id="p-tut-08-callbacks-next">Next<a class="anchor" href="#p-tut-08-callbacks-next">#</a></h2>
+<p><a href="#p-tut-09-threads">Threads</a></p>
+<div class="pager"><a href="#p-tut-07-errors"><small>Previous</small>When things go wrong</a><a class="next" href="#p-tut-09-threads"><small>Next</small>Threads</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-tut-09-threads"><article>
+<h1>Threads</h1><p class="lead">Java threads, executors and futures, with Ring functions that run while the program waits.</p>
+<h2 id="p-tut-09-threads-what-you-will-learn">What you will learn<a class="anchor" href="#p-tut-09-threads-what-you-will-learn">#</a></h2>
+<ul><li><code>new Thread</code> with a Ring function, and <code>jJoin</code>,</li><li>an <code>ExecutorService</code>, <code>Callable</code> and <code>Future</code>,</li><li>atomic values,</li><li><code>jWaitUntil</code> to wait while callbacks are served.</li></ul>
+<h2 id="p-tut-09-threads-the-program">The program<a class="anchor" href="#p-tut-09-threads-the-program">#</a></h2>
+<p></p>
+<p>The Ring program is single-threaded: Ring functions called by other Java threads are queued and run on the Ring thread when the program waits (<code>jJoin</code>, <code>jWaitUntil</code> or <code>jMainLoop</code>). A <code>get()</code> on a future would block the program that has to run the callback, so the lesson waits with <code>jWaitUntil</code>. That means no data of the program is shared between two threads at once. Values shared with pure Java threads (counters) use atomic classes.</p>
+<h2 id="p-tut-09-threads-exercises">Exercises<a class="anchor" href="#p-tut-09-threads-exercises">#</a></h2>
+<ol><li>Run five tasks in a pool of two threads and print which finishes first.</li><li>Add 1000 to an <code>AtomicInteger</code> from four threads.</li><li>Wait until a flag is set with <code>jWaitUntil</code>.</li></ol>
+<h2 id="p-tut-09-threads-next">Next<a class="anchor" href="#p-tut-09-threads-next">#</a></h2>
+<p><a href="#p-tut-10-http">HTTP</a></p>
+<div class="pager"><a href="#p-tut-08-callbacks"><small>Previous</small>Ring code that Java runs</a><a class="next" href="#p-tut-10-http"><small>Next</small>HTTP</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-tut-10-http"><article>
+<h1>HTTP</h1><p class="lead">A web server and a client of the JDK, in one Ring program: the handler is a Ring function.</p>
+<h2 id="p-tut-10-http-what-you-will-learn">What you will learn<a class="anchor" href="#p-tut-10-http-what-you-will-learn">#</a></h2>
+<ul><li><code>HttpServer</code> with a Ring function as the handler,</li><li><code>HttpClient</code> with <code>sendAsync</code>,</li><li>GET and POST, and a 404 answer,</li><li>why the client must not block the program that serves the handler.</li></ul>
+<h2 id="p-tut-10-http-the-program">The program<a class="anchor" href="#p-tut-10-http-the-program">#</a></h2>
+<p></p>
+<p>The server and the client live in the same Ring program. The handler is a Ring function that Java calls for each request, so it runs on the Ring thread. A blocking <code>send()</code> would stop that thread and the handler could never run: use <code>sendAsync</code> and <code>jWaitUntil</code>, which serves the callbacks while it waits.</p>
+<h2 id="p-tut-10-http-exercises">Exercises<a class="anchor" href="#p-tut-10-http-exercises">#</a></h2>
+<ol><li>Add a path <code>/time</code> that answers with the current time.</li><li>Send a header and read it in the handler.</li><li>Count the requests the server got.</li></ol>
+<h2 id="p-tut-10-http-next">Next<a class="anchor" href="#p-tut-10-http-next">#</a></h2>
+<p><a href="#p-tut-11-security">Hashing and encryption</a></p>
+<div class="pager"><a href="#p-tut-09-threads"><small>Previous</small>Threads</a><a class="next" href="#p-tut-11-security"><small>Next</small>Hashing and encryption</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-tut-11-security"><article>
+<h1>Hashing and encryption</h1><p class="lead">SHA-256, Base64, AES, secure random numbers and a salted password hash.</p>
+<h2 id="p-tut-11-security-what-you-will-learn">What you will learn<a class="anchor" href="#p-tut-11-security-what-you-will-learn">#</a></h2>
+<ul><li><code>MessageDigest</code> and hexadecimal text,</li><li><code>Base64</code>,</li><li>AES encryption with <code>Cipher</code> and <code>SecretKeySpec</code>,</li><li><code>SecureRandom</code> and PBKDF2 for passwords.</li></ul>
+<h2 id="p-tut-11-security-the-program">The program<a class="anchor" href="#p-tut-11-security-the-program">#</a></h2>
+<p></p>
+<p>A hash always gives the same bytes for the same text and cannot be reversed. Base64 writes bytes as text. AES uses one key to encrypt and decrypt. A password is never stored as is: a <em>salt</em> (random bytes) and many iterations of PBKDF2 make it expensive to guess.</p>
+<h2 id="p-tut-11-security-exercises">Exercises<a class="anchor" href="#p-tut-11-security-exercises">#</a></h2>
+<ol><li>Hash a file instead of a text.</li><li>Show that the same text with two different salts gives two hashes.</li><li>Encrypt and decrypt a longer text.</li></ol>
+<h2 id="p-tut-11-security-next">Next<a class="anchor" href="#p-tut-11-security-next">#</a></h2>
+<p><a href="#p-tut-12-database">A database</a></p>
+<div class="pager"><a href="#p-tut-10-http"><small>Previous</small>HTTP</a><a class="next" href="#p-tut-12-database"><small>Next</small>A database</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-tut-12-database"><article>
+<h1>A database</h1><p class="lead">JDBC with H2: the jar comes from Maven Central. Queries, parameters, transactions and metadata.</p>
+<h2 id="p-tut-12-database-what-you-will-learn">What you will learn<a class="anchor" href="#p-tut-12-database-what-you-will-learn">#</a></h2>
+<ul><li><code>jMaven</code> to download a package,</li><li><code>jSqlConnect</code>, <code>jSqlScript</code>, <code>jSqlQuery</code>, <code>jSqlValue</code>, <code>jSqlExec</code>,</li><li>parameters (<code>?</code>) instead of text joined into SQL,</li><li>a transaction that rolls back.</li></ul>
+<h2 id="p-tut-12-database-the-program">The program<a class="anchor" href="#p-tut-12-database-the-program">#</a></h2>
+<p></p>
+<p><code>jMaven("com.h2database:h2:2.2.224")</code> downloads the jar and its dependencies the first time and puts them on the class path. A query gives a list of rows, each row a list of <code>[name, value]</code> pairs, so <code>aRow[:name]</code> finds a column. The values always go to the <code>?</code> marks: joining them into the SQL text is how SQL injection happens. In a transaction a failing statement undoes all the changes.</p>
+<h2 id="p-tut-12-database-exercises">Exercises<a class="anchor" href="#p-tut-12-database-exercises">#</a></h2>
+<ol><li>Add a table of customers and join it with the products.</li><li>Print the names of the columns of a table from its metadata.</li><li>Show that a rollback restores the old rows.</li></ol>
+<h2 id="p-tut-12-database-next">Next<a class="anchor" href="#p-tut-12-database-next">#</a></h2>
+<p><a href="#p-tut-13-json">JSON with Jackson</a></p>
+<div class="pager"><a href="#p-tut-11-security"><small>Previous</small>Hashing and encryption</a><a class="next" href="#p-tut-13-json"><small>Next</small>JSON with Jackson</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-tut-13-json"><article>
+<h1>JSON with Jackson</h1><p class="lead">A package of Maven Central used from Ring: read a tree, find a path, write and pretty print.</p>
+<h2 id="p-tut-13-json-what-you-will-learn">What you will learn<a class="anchor" href="#p-tut-13-json-what-you-will-learn">#</a></h2>
+<ul><li><code>jMavenClasses</code> to download a package and make its Ring classes,</li><li><code>ObjectMapper</code>, <code>readTree</code> and a JSON path,</li><li>writing JSON from a Map or a list,</li><li>pretty printing.</li></ul>
+<h2 id="p-tut-13-json-the-program">The program<a class="anchor" href="#p-tut-13-json-the-program">#</a></h2>
+<p></p>
+<p><code>jMavenClasses</code> downloads the package with what it needs and generates the Ring classes of the packages you name, so <code>ObjectMapper</code> works like a class of the JDK. Nodes of the tree have <code>get</code>, <code>path</code> and <code>asText</code>; <code>at("/a/b")</code> finds a value deep in the tree.</p>
+<h2 id="p-tut-13-json-exercises">Exercises<a class="anchor" href="#p-tut-13-json-exercises">#</a></h2>
+<ol><li>Read a JSON text with a list and sum its numbers.</li><li>Convert a Ring list of lists to JSON.</li><li>Print only the keys of an object.</li></ol>
+<h2 id="p-tut-13-json-next">Next<a class="anchor" href="#p-tut-13-json-next">#</a></h2>
+<p><a href="#p-tut-14-html">HTML with jsoup</a></p>
+<div class="pager"><a href="#p-tut-12-database"><small>Previous</small>A database</a><a class="next" href="#p-tut-14-html"><small>Next</small>HTML with jsoup</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-tut-14-html"><article>
+<h1>HTML with jsoup</h1><p class="lead">Another package: parse a page, select with CSS selectors, change it and write it again.</p>
+<h2 id="p-tut-14-html-what-you-will-learn">What you will learn<a class="anchor" href="#p-tut-14-html-what-you-will-learn">#</a></h2>
+<ul><li>parsing HTML text,</li><li>CSS selectors, the same as a browser's,</li><li>reading text and attributes,</li><li>changing the document.</li></ul>
+<h2 id="p-tut-14-html-the-program">The program<a class="anchor" href="#p-tut-14-html-the-program">#</a></h2>
+<p></p>
+<p><code>Jsoup.parse(html)</code> gives a <code>Document</code>. <code>select("li.price")</code> returns the elements that match a CSS selector, and <code>text()</code>, <code>attr("href")</code> read them. <code>text("...")</code> changes an element, <code>remove()</code> deletes the selected ones, and <code>html()</code> writes the document again.</p>
+<h2 id="p-tut-14-html-exercises">Exercises<a class="anchor" href="#p-tut-14-html-exercises">#</a></h2>
+<ol><li>List all the links of a page.</li><li>Add a class to every row of a table.</li><li>Sum a column of prices.</li></ol>
+<h2 id="p-tut-14-html-next">Next<a class="anchor" href="#p-tut-14-html-next">#</a></h2>
+<p><a href="#p-tut-15-own-class">Your own Java class</a></p>
+<div class="pager"><a href="#p-tut-13-json"><small>Previous</small>JSON with Jackson</a><a class="next" href="#p-tut-15-own-class"><small>Next</small>Your own Java class</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-tut-15-own-class"><article>
+<h1>Your own Java class</h1><p class="lead">Write a Java class, compile it from Ring with the compiler in the JDK, and use it like any other class.</p>
+<h2 id="p-tut-15-own-class-what-you-will-learn">What you will learn<a class="anchor" href="#p-tut-15-own-class-what-you-will-learn">#</a></h2>
+<ul><li>the <code>javax.tools</code> compiler,</li><li>adding a folder to the class path with <code>jClasspath</code>,</li><li>using the new class, and a nested interface with a Ring function as the callback.</li></ul>
+<h2 id="p-tut-15-own-class-the-program">The program<a class="anchor" href="#p-tut-15-own-class-the-program">#</a></h2>
+<p></p>
+<p>The program writes the source of a class to a file and compiles it with <code>ToolProvider.getSystemJavaCompiler()</code>: a JDK is needed, not only a JRE. <code>jClasspath</code> adds the folder of the classes, and <code>jNew("demo.Greeter", ["Ring"])</code> creates an object of the new class like one of any other Java class.</p>
+<h2 id="p-tut-15-own-class-exercises">Exercises<a class="anchor" href="#p-tut-15-own-class-exercises">#</a></h2>
+<ol><li>Add a method that takes a list.</li><li>Add a second interface and implement it with a Ring function.</li><li>Put the compiled class in a jar and load the jar.</li></ol>
+<h2 id="p-tut-15-own-class-next">Next<a class="anchor" href="#p-tut-15-own-class-next">#</a></h2>
+<p><a href="#p-tut-16-window">A first window</a></p>
+<div class="pager"><a href="#p-tut-14-html"><small>Previous</small>HTML with jsoup</a><a class="next" href="#p-tut-16-window"><small>Next</small>A first window</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-tut-16-window"><article>
+<h1>A first window</h1><p class="lead">A JFrame with a label, a text field and a button: layout and events.</p>
+<h2 id="p-tut-16-window-what-you-will-learn">What you will learn<a class="anchor" href="#p-tut-16-window-what-you-will-learn">#</a></h2>
+<ul><li><code>using { "javax.swing" }</code>, which switches the program to GUI mode,</li><li><code>JFrame</code>, <code>BorderLayout</code>, <code>JPanel</code>,</li><li>events: the name of a Ring function is a listener,</li><li><code>jMainLoop()</code>.</li></ul>
+<h2 id="p-tut-16-window-the-program">The program<a class="anchor" href="#p-tut-16-window-the-program">#</a></h2>
+<p></p>
+<p><code>using { "javax.swing" }</code> makes the classes available and prepares the GUI: Swing calls run on the event thread, and the events (Ring functions) run on the Ring thread inside <code>jMainLoop()</code>, which ends when the last window closes. A function that is the listener gets the Java event in <code>aArgs[1]</code>.</p>
+<h2 id="p-tut-16-window-exercises">Exercises<a class="anchor" href="#p-tut-16-window-exercises">#</a></h2>
+<ol><li>Make the Enter key in the field do the same as the button.</li><li>Show the number of greetings in the title.</li><li>Add a Clear button.</li></ol>
+<h2 id="p-tut-16-window-next">Next<a class="anchor" href="#p-tut-16-window-next">#</a></h2>
+<p><a href="#p-tut-17-controls">Controls</a></p>
+<div class="pager"><a href="#p-tut-15-own-class"><small>Previous</small>Your own Java class</a><a class="next" href="#p-tut-17-controls"><small>Next</small>Controls</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-tut-17-controls"><article>
+<h1>Controls</h1><p class="lead">Check boxes, radio buttons, a combo box, a slider, a spinner, a list and a progress bar.</p>
+<h2 id="p-tut-17-controls-what-you-will-learn">What you will learn<a class="anchor" href="#p-tut-17-controls-what-you-will-learn">#</a></h2>
+<ul><li>the common Swing controls,</li><li>one function for several kinds of events,</li><li>reading the state of a control.</li></ul>
+<h2 id="p-tut-17-controls-the-program">The program<a class="anchor" href="#p-tut-17-controls-the-program">#</a></h2>
+<p></p>
+<p>Each control has a <code>set...</code> and a <code>get...</code>/<code>is...</code> method for its state and a listener for its change (<code>addChangeListener</code>, <code>addActionListener</code>, <code>addItemListener</code>). <code>cJavaMethod</code> tells which listener method was called when one function serves a listener with several.</p>
+<h2 id="p-tut-17-controls-exercises">Exercises<a class="anchor" href="#p-tut-17-controls-exercises">#</a></h2>
+<ol><li>Show the value of the slider in a label.</li><li>Disable a button until a check box is checked.</li><li>Fill the combo box from a Ring list.</li></ol>
+<h2 id="p-tut-17-controls-next">Next<a class="anchor" href="#p-tut-17-controls-next">#</a></h2>
+<p><a href="#p-tut-18-layouts">Layouts</a></p>
+<div class="pager"><a href="#p-tut-16-window"><small>Previous</small>A first window</a><a class="next" href="#p-tut-18-layouts"><small>Next</small>Layouts</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-tut-18-layouts"><article>
+<h1>Layouts</h1><p class="lead">Tabs, a split pane, a grid of buttons and a table.</p>
+<h2 id="p-tut-18-layouts-what-you-will-learn">What you will learn<a class="anchor" href="#p-tut-18-layouts-what-you-will-learn">#</a></h2>
+<ul><li><code>JTabbedPane</code>, <code>JSplitPane</code>, <code>GridLayout</code>,</li><li><code>JTable</code> with a model,</li><li>selecting in a list to change another control.</li></ul>
+<h2 id="p-tut-18-layouts-the-program">The program<a class="anchor" href="#p-tut-18-layouts-the-program">#</a></h2>
+<p></p>
+<p>A <em>layout</em> decides where the controls go. <code>BorderLayout</code> has five areas, <code>GridLayout</code> is rows and columns, and a split pane divides the space between two components. A table gets its rows from a <code>DefaultTableModel</code>; add a row with <code>addRow</code>.</p>
+<h2 id="p-tut-18-layouts-exercises">Exercises<a class="anchor" href="#p-tut-18-layouts-exercises">#</a></h2>
+<ol><li>Add a fourth tab.</li><li>Sort the table by a column (<code>setAutoCreateRowSorter(true)</code>).</li><li>Put the list and the table in a split pane.</li></ol>
+<h2 id="p-tut-18-layouts-next">Next<a class="anchor" href="#p-tut-18-layouts-next">#</a></h2>
+<p><a href="#p-tut-19-menus-dialogs">Menus and dialogs</a></p>
+<div class="pager"><a href="#p-tut-17-controls"><small>Previous</small>Controls</a><a class="next" href="#p-tut-19-menus-dialogs"><small>Next</small>Menus and dialogs</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-tut-19-menus-dialogs"><article>
+<h1>Menus and dialogs</h1><p class="lead">A menu bar, a message box, a question and an input box.</p>
+<h2 id="p-tut-19-menus-dialogs-what-you-will-learn">What you will learn<a class="anchor" href="#p-tut-19-menus-dialogs-what-you-will-learn">#</a></h2>
+<ul><li><code>JMenuBar</code>, <code>JMenu</code>, <code>JMenuItem</code>,</li><li><code>JOptionPane</code> dialogs,</li><li>how a modal dialog and the events work together.</li></ul>
+<h2 id="p-tut-19-menus-dialogs-the-program">The program<a class="anchor" href="#p-tut-19-menus-dialogs-the-program">#</a></h2>
+<p></p>
+<p>A dialog is modal: the Ring program waits inside it, and its timers and events keep running. The program closes its own dialogs after a moment so that it can run without a person; a real program does not need that.</p>
+<h2 id="p-tut-19-menus-dialogs-exercises">Exercises<a class="anchor" href="#p-tut-19-menus-dialogs-exercises">#</a></h2>
+<ol><li>Ask for confirmation before the Exit item closes the window.</li><li>Add a shortcut key to an item.</li><li>Show the answer of an input box in a label.</li></ol>
+<h2 id="p-tut-19-menus-dialogs-next">Next<a class="anchor" href="#p-tut-19-menus-dialogs-next">#</a></h2>
+<p><a href="#p-tut-20-painting">Drawing and images</a></p>
+<div class="pager"><a href="#p-tut-18-layouts"><small>Previous</small>Layouts</a><a class="next" href="#p-tut-20-painting"><small>Next</small>Drawing and images</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-tut-20-painting"><article>
+<h1>Drawing and images</h1><p class="lead">Java2D on a BufferedImage: shapes, text, a gradient, pixels, a PNG file and a window that shows the picture.</p>
+<h2 id="p-tut-20-painting-what-you-will-learn">What you will learn<a class="anchor" href="#p-tut-20-painting-what-you-will-learn">#</a></h2>
+<ul><li><code>BufferedImage</code> and <code>Graphics2D</code>,</li><li>shapes, colours, a gradient, text,</li><li>saving and reading a PNG with <code>ImageIO</code>,</li><li>showing the picture in a <code>JLabel</code>.</li></ul>
+<h2 id="p-tut-20-painting-the-program">The program<a class="anchor" href="#p-tut-20-painting-the-program">#</a></h2>
+<p></p>
+<p>The origin (0,0) is the top left corner. <code>jColor(r,g,b)</code> makes a colour. A <code>Polygon</code> takes two Java arrays (<code>jArray("int", ...)</code>). The picture is first drawn on an image in memory, so it can be saved, read back and shown in a window in the same program.</p>
+<h2 id="p-tut-20-painting-exercises">Exercises<a class="anchor" href="#p-tut-20-painting-exercises">#</a></h2>
+<ol><li>Draw a face.</li><li>Save the picture as a JPEG.</li><li>Read a file and draw a frame around it.</li></ol>
+<h2 id="p-tut-20-painting-next">Next<a class="anchor" href="#p-tut-20-painting-next">#</a></h2>
+<p><a href="#p-tut-21-animation">Animation</a></p>
+<div class="pager"><a href="#p-tut-19-menus-dialogs"><small>Previous</small>Menus and dialogs</a><a class="next" href="#p-tut-21-animation"><small>Next</small>Animation</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-tut-21-animation"><article>
+<h1>Animation</h1><p class="lead">A timer calls a Ring function that draws the next picture.</p>
+<h2 id="p-tut-21-animation-what-you-will-learn">What you will learn<a class="anchor" href="#p-tut-21-animation-what-you-will-learn">#</a></h2>
+<ul><li><code>jTimer(ms, "function")</code>,</li><li>drawing a frame on an image and repainting a label,</li><li>keeping the state of the animation in global variables.</li></ul>
+<h2 id="p-tut-21-animation-the-program">The program<a class="anchor" href="#p-tut-21-animation-the-program">#</a></h2>
+<p></p>
+<p>The timer runs the function every few milliseconds on the Ring thread. The function changes the variables, draws on the image and calls <code>repaint</code>. The applications in the next chapter use the same idea.</p>
+<h2 id="p-tut-21-animation-exercises">Exercises<a class="anchor" href="#p-tut-21-animation-exercises">#</a></h2>
+<ol><li>Make the ball faster when you click.</li><li>Add a second ball.</li><li>Stop the timer with a button.</li></ol>
+<h2 id="p-tut-21-animation-next">Next<a class="anchor" href="#p-tut-21-animation-next">#</a></h2>
+<p><a href="#p-applications">Applications</a></p>
+<div class="pager"><a href="#p-tut-20-painting"><small>Previous</small>Drawing and images</a><a class="next" href="#p-applications"><small>Next</small>Applications</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article></section><section class="part" id="p-applications"><article>
+<h1>Applications</h1><p class="lead">Twelve complete programs written in Ring with Swing: games, tools and a database application. Each has a screenshot made by the program itself.</p>
+<p>Every application has its own folder: for example <code>cd samples/UsingJava/applications/TicTacToe</code>, then <code>ring TicTacToe.ring</code>. Set <code>RINGJAVA_AUTOCLOSE</code> to a number of milliseconds to close the window by itself.</p>
+<div class="tablewrap"><table><thead><tr><th>Application</th><th>What it shows</th></tr></thead><tbody><tr><td>TicTacToe</td><td>buttons in a grid, the state of a game</td></tr><tr><td>Stopwatch</td><td>a timer, formatting time</td></tr><tr><td>UnitConverter</td><td>combo boxes and a text field</td></tr><tr><td>PasswordGenerator</td><td>secure random numbers, the clipboard</td></tr><tr><td>ColorMixer</td><td>sliders, a painted swatch</td></tr><tr><td>SnakeGame</td><td>key events, a timer, drawing on an image</td></tr><tr><td>GameOfLife</td><td>a grid, mouse events, a timer</td></tr><tr><td>MemoryGame</td><td>a grid of buttons and a timer that turns cards back</td></tr><tr><td>FileExplorer</td><td>a tree that loads folders when you expand them, a table</td></tr><tr><td>AddressBook</td><td>an H2 database, a table, search while typing</td></tr><tr><td>WordCounter</td><td>a document listener and word statistics</td></tr><tr><td>Notepad</td><td>a menu, file dialogs and Java file I/O</td></tr></tbody></table></div>
+<div class="gallery"><div class="item" id="p-applications-address-book"><div class="pic"><img src="img/shots/app-AddressBook.png" alt="Address Book"></div><div class="info"><h3>Address Book</h3><p>Address book: a JTable showing the rows of an H2 database; add and delete contacts, search while typing.</p><div class="run"><code>cd samples/UsingJava/applications/AddressBook  then  ring AddressBook.ring</code></div><details open><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Address book: a JTable showing the rows of an H2 database; add and delete contacts, search while typing.</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"javax.swing"</span> <span class="s">"javax.swing.table"</span> <span class="s">"javax.swing.event"</span> <span class="s">"java.awt"</span> }
+
+jMaven(<span class="s">"com.h2database:h2:2.2.224"</span>)
+oDb = jSqlConnect(<span class="s">"jdbc:h2:mem:addressbook"</span>)
+jSqlScript(oDb,"
+	create table contact (id int auto_increment primary key, name varchar(<span class="n">60</span>), phone varchar(<span class="n">30</span>), city varchar(<span class="n">40</span>));
+	insert into contact (name, phone, city) values (<span class="s">'Mahmoud'</span>, <span class="s">'0100-111'</span>, <span class="s">'Cairo'</span>);
+	insert into contact (name, phone, city) values (<span class="s">'Sara'</span>, <span class="s">'0111-222'</span>, <span class="s">'Alexandria'</span>);
+	insert into contact (name, phone, city) values (<span class="s">'Omar'</span>, <span class="s">'0122-333'</span>, <span class="s">'Giza'</span>);
+	insert into contact (name, phone, city) values (<span class="s">'Layla'</span>, <span class="s">'0155-444'</span>, <span class="s">'Cairo'</span>);
+")
+
+oModel = (<span class="k">new</span> <span class="t">DefaultTableModel</span>).@<span class="k">New</span>([<span class="t">jArray</span>(<span class="s">"java.lang.String"</span>,[<span class="s">"ID"</span>,<span class="s">"Name"</span>,<span class="s">"Phone"</span>,<span class="s">"City"</span>]),<span class="n">0</span>])
+oTable = <span class="k">new</span> <span class="t">JTable</span>(oModel)
+oTable.<span class="f">setAutoCreateRowSorter</span>(<span class="k">true</span>)
+
+oSearch = <span class="k">new</span> <span class="t">JTextField</span>
+oName = <span class="k">new</span> <span class="t">JTextField</span>
+oPhone = <span class="k">new</span> <span class="t">JTextField</span>
+oCity = <span class="k">new</span> <span class="t">JTextField</span>
+oAdd = <span class="k">new</span> <span class="t">JButton</span>(<span class="s">"Add"</span>)
+oDelete = <span class="k">new</span> <span class="t">JButton</span>(<span class="s">"Delete selected"</span>)
+oStatus = <span class="k">new</span> <span class="t">JLabel</span>(<span class="s">" "</span>)
+
+oTop = <span class="k">new</span> <span class="t">JPanel</span>(<span class="k">new</span> <span class="t">BorderLayout</span>)
+oTop.<span class="f">add</span>([<span class="k">new</span> <span class="t">JLabel</span>(<span class="s">" Search: "</span>),<span class="s">"West"</span>])
+oTop.<span class="f">add</span>([oSearch,<span class="s">"Center"</span>])
+oForm = <span class="k">new</span> <span class="t">JPanel</span>((<span class="k">new</span> <span class="t">GridLayout</span>).@<span class="k">New</span>([<span class="n">1</span>,<span class="n">0</span>,<span class="n">4</span>,<span class="n">4</span>]))
+<span class="k">for</span> oItem <span class="k">in</span> [oName,oPhone,oCity,oAdd,oDelete]
+	oForm.<span class="f">add</span>(oItem)
+<span class="k">next</span>
+oSouth = <span class="k">new</span> <span class="t">JPanel</span>(<span class="k">new</span> <span class="t">BorderLayout</span>)
+oSouth.<span class="f">add</span>([oForm,<span class="s">"North"</span>])
+oSouth.<span class="f">add</span>([oStatus,<span class="s">"South"</span>])
+
+oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Address book"</span>)
+oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)
+oFrame.<span class="f">add</span>([oTop,<span class="s">"North"</span>])
+oFrame.<span class="f">add</span>([<span class="k">new</span> <span class="t">JScrollPane</span>(oTable),<span class="s">"Center"</span>])
+oFrame.<span class="f">add</span>([oSouth,<span class="s">"South"</span>])
+oFrame.<span class="f">setSize</span>([<span class="n">620</span>,<span class="n">380</span>])
+oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
+oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
+
+oSearch.<span class="f">getDocument</span>().<span class="f">addDocumentListener</span>(<span class="s">"onSearch"</span>)
+oAdd.<span class="f">addActionListener</span>(<span class="s">"onAdd"</span>)
+oDelete.<span class="f">addActionListener</span>(<span class="s">"onDelete"</span>)
+load_rows(<span class="s">""</span>)
+jAutoClose()
+jMainLoop()
+oDb.<span class="f">close</span>()
+
+<span class="k">func</span> <span class="f">load_rows</span> cFilter
+	oModel.<span class="f">setRowCount</span>(<span class="n">0</span>)
+	cLike = <span class="s">"%"</span> + lower(cFilter) + <span class="s">"%"</span>
+	aRows = jSqlQuery(oDb,<span class="s">"select id, name, phone, city from contact where lower(name) like ? or lower(city) like ? order by name"</span>,[cLike,cLike])
+	<span class="k">for</span> aRow <span class="k">in</span> aRows
+		oModel.<span class="f">addRow</span>(jArray(<span class="s">"java.lang.Object"</span>,[aRow[:id],aRow[:name],aRow[:phone],aRow[:city]]))
+	<span class="k">next</span>
+	oStatus.<span class="f">setText</span>(<span class="s">" "</span> + len(aRows) + <span class="s">" contacts"</span>)
+
+<span class="k">func</span> <span class="f">onSearch</span> aArgs
+	load_rows(oSearch.<span class="f">getText</span>())
+
+<span class="k">func</span> <span class="f">onAdd</span> aArgs
+	cName = oName.<span class="f">getText</span>()
+	<span class="k">if</span> trim(cName) = <span class="s">""</span>
+		oStatus.<span class="f">setText</span>(<span class="s">" The name is required"</span>)
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	jSqlExec(oDb,<span class="s">"insert into contact (name, phone, city) values (?, ?, ?)"</span>,[cName,oPhone.<span class="f">getText</span>(),oCity.<span class="f">getText</span>()])
+	oName.<span class="f">setText</span>(<span class="s">""</span>)
+	oPhone.<span class="f">setText</span>(<span class="s">""</span>)
+	oCity.<span class="f">setText</span>(<span class="s">""</span>)
+	load_rows(oSearch.<span class="f">getText</span>())
+
+<span class="k">func</span> <span class="f">onDelete</span> aArgs
+	nRow = oTable.<span class="f">getSelectedRow</span>()
+	<span class="k">if</span> nRow &lt; <span class="n">0</span>
+		oStatus.<span class="f">setText</span>(<span class="s">" Select a contact first"</span>)
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	nId = oModel.<span class="f">getValueAt</span>(oTable.<span class="f">convertRowIndexToModel</span>(nRow),<span class="n">0</span>)
+	jSqlExec(oDb,<span class="s">"delete from contact where id = ?"</span>,[nId])
+	load_rows(oSearch.<span class="f">getText</span>())</code></pre></div></details></div></div><div class="item" id="p-applications-color-mixer"><div class="pic"><img src="img/shots/app-ColorMixer.png" alt="Color Mixer"></div><div class="info"><h3>Color Mixer</h3><p>A color mixer: three sliders make a color; the page shows the color, its hex code and the name of the nearest basic color.</p><div class="run"><code>cd samples/UsingJava/applications/ColorMixer  then  ring ColorMixer.ring</code></div><details open><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A color mixer: three sliders make a color; the page shows the color, its hex code and the name of the nearest basic color.</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> }
+
+oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Color mixer"</span>)
+oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)
+oFrame.<span class="f">setSize</span>([<span class="n">380</span>,<span class="n">300</span>])
+oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
+
+oSwatch = <span class="k">new</span> <span class="t">JPanel</span>
+oSwatch.<span class="f">setPreferredSize</span>(Dimension_(<span class="n">380</span>,<span class="n">90</span>))
+oControls = <span class="k">new</span> <span class="t">JPanel</span>((<span class="k">new</span> <span class="t">GridLayout</span>).@<span class="k">New</span>([<span class="n">3</span>,<span class="n">2</span>,<span class="n">6</span>,<span class="n">6</span>]))
+oControls.<span class="f">setBorder</span>(jStatic(<span class="s">"javax.swing.BorderFactory"</span>,<span class="s">"createEmptyBorder"</span>,[<span class="n">10</span>,<span class="n">10</span>,<span class="n">10</span>,<span class="n">10</span>]))
+aSliders = []
+aLabels = []
+<span class="k">for</span> cName <span class="k">in</span> [<span class="s">"Red"</span>,<span class="s">"Green"</span>,<span class="s">"Blue"</span>]
+	oLabel = <span class="k">new</span> <span class="t">JLabel</span>(cName + <span class="s">": 0"</span>)
+	oSlider = (<span class="k">new</span> <span class="t">JSlider</span>).@<span class="k">New</span>([<span class="n">0</span>,<span class="n">255</span>])
+	oSlider.<span class="f">setValue</span>(<span class="n">120</span>)
+	oSlider.<span class="f">addChangeListener</span>(<span class="s">"onMix"</span>)
+	aLabels + oLabel
+	aSliders + oSlider
+	oControls.<span class="f">add</span>(oLabel)
+	oControls.<span class="f">add</span>(oSlider)
+<span class="k">next</span>
+oHex = <span class="k">new</span> <span class="t">JLabel</span>(<span class="s">" "</span>)
+oHex.<span class="f">setHorizontalAlignment</span>(<span class="n">0</span>)
+oHex.<span class="f">setFont</span>((<span class="k">new</span> <span class="t">Font</span>).@<span class="k">New</span>([<span class="s">"Monospaced"</span>,<span class="n">1</span>,<span class="n">22</span>]))
+oFrame.<span class="f">add</span>([oSwatch,<span class="s">"North"</span>])
+oFrame.<span class="f">add</span>([oControls,<span class="s">"Center"</span>])
+oFrame.<span class="f">add</span>([oHex,<span class="s">"South"</span>])
+oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
+onMix(<span class="k">NULL</span>)
+jAutoClose()
+jMainLoop()
+
+<span class="k">func</span> <span class="f">Dimension_</span> nW,nH
+	<span class="k">return</span> (<span class="k">new</span> <span class="t">Dimension</span>).@<span class="k">New</span>([<span class="t">nW</span>,nH])
+
+<span class="k">func</span> <span class="f">onMix</span> aArgs
+	nR = aSliders[<span class="n">1</span>].<span class="f">getValue</span>()
+	nG = aSliders[<span class="n">2</span>].<span class="f">getValue</span>()
+	nB = aSliders[<span class="n">3</span>].<span class="f">getValue</span>()
+	oSwatch.<span class="f">setBackground</span>(jColor(nR,nG,nB))
+	aLabels[<span class="n">1</span>].<span class="f">setText</span>(<span class="s">"Red: "</span> + nR)
+	aLabels[<span class="n">2</span>].<span class="f">setText</span>(<span class="s">"Green: "</span> + nG)
+	aLabels[<span class="n">3</span>].<span class="f">setText</span>(<span class="s">"Blue: "</span> + nB)
+	oHex.<span class="f">setText</span>(<span class="s">"#"</span> + hex2(nR) + hex2(nG) + hex2(nB) + <span class="s">"   "</span> + nearest(nR,nG,nB))
+
+<span class="k">func</span> <span class="f">hex2</span> nValue
+	<span class="k">return</span> upper(right(Integer.<span class="f">toHexString</span>(<span class="n">256</span> + nValue),<span class="n">2</span>))
+
+<span class="c"># the nearest of the basic colors, by the distance between the numbers</span>
+<span class="k">func</span> <span class="f">nearest</span> nR,nG,nB
+	aBasic = [[<span class="s">"black"</span>,<span class="n">0</span>,<span class="n">0</span>,<span class="n">0</span>],[<span class="s">"white"</span>,<span class="n">255</span>,<span class="n">255</span>,<span class="n">255</span>],[<span class="s">"red"</span>,<span class="n">255</span>,<span class="n">0</span>,<span class="n">0</span>],[<span class="s">"green"</span>,<span class="n">0</span>,<span class="n">160</span>,<span class="n">0</span>],[<span class="s">"blue"</span>,<span class="n">0</span>,<span class="n">0</span>,<span class="n">255</span>],[<span class="s">"yellow"</span>,<span class="n">255</span>,<span class="n">255</span>,<span class="n">0</span>],[<span class="s">"cyan"</span>,<span class="n">0</span>,<span class="n">255</span>,<span class="n">255</span>],[<span class="s">"magenta"</span>,<span class="n">255</span>,<span class="n">0</span>,<span class="n">255</span>],[<span class="s">"gray"</span>,<span class="n">128</span>,<span class="n">128</span>,<span class="n">128</span>],[<span class="s">"orange"</span>,<span class="n">255</span>,<span class="n">165</span>,<span class="n">0</span>]]
+	nBest = <span class="n">0</span>
+	nDistance = <span class="n">999999</span>
+	<span class="k">for</span> nI = <span class="n">1</span> <span class="k">to</span> len(aBasic)
+		nD = pow(nR - aBasic[nI][<span class="n">2</span>],<span class="n">2</span>) + pow(nG - aBasic[nI][<span class="n">3</span>],<span class="n">2</span>) + pow(nB - aBasic[nI][<span class="n">4</span>],<span class="n">2</span>)
+		<span class="k">if</span> nD &lt; nDistance
+			nDistance = nD
+			nBest = nI
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	<span class="k">return</span> aBasic[nBest][<span class="n">1</span>]</code></pre></div></details></div></div><div class="item" id="p-applications-file-explorer"><div class="pic"><img src="img/shots/app-FileExplorer.png" alt="File Explorer"></div><div class="info"><h3>File Explorer</h3><p>File explorer: a tree of folders on the left, the files of the selected folder in a table on the right.</p><div class="run"><code>cd samples/UsingJava/applications/FileExplorer  then  ring FileExplorer.ring</code></div><details open><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># File explorer: a tree of folders on the left, the files of the selected folder in a table on the right.</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"javax.swing"</span> <span class="s">"javax.swing.tree"</span> <span class="s">"javax.swing.event"</span> <span class="s">"javax.swing.table"</span> <span class="s">"java.awt"</span> <span class="s">"java.io"</span> <span class="s">"java.util"</span> }
+
+cStart = (<span class="k">new</span> <span class="t">File</span>).@<span class="k">New</span>([<span class="t">currentdir</span>() + <span class="s">"/../.."</span>]).<span class="f">getCanonicalPath</span>()
+oPaths = <span class="k">new</span> <span class="t">HashMap</span>                      <span class="c"># the path of each node of the tree (the node shows only the name)</span>
+oRoot = <span class="k">new</span> <span class="t">DefaultMutableTreeNode</span>((<span class="k">new</span> <span class="t">File</span>).@<span class="k">New</span>([<span class="t">cStart</span>]).<span class="f">getName</span>())
+oPaths.@<span class="k">put</span>(oRoot,cStart)
+add_folders(oRoot,cStart)
+oTree = <span class="k">new</span> <span class="t">JTree</span>(oRoot)
+oModel = (<span class="k">new</span> <span class="t">DefaultTableModel</span>).@<span class="k">New</span>([<span class="t">jArray</span>(<span class="s">"java.lang.String"</span>,[<span class="s">"Name"</span>,<span class="s">"Size"</span>,<span class="s">"Kind"</span>]),<span class="n">0</span>])
+oTable = <span class="k">new</span> <span class="t">JTable</span>(oModel)
+oStatus = <span class="k">new</span> <span class="t">JLabel</span>(<span class="s">" "</span>)
+
+oSplit = (<span class="k">new</span> <span class="t">JSplitPane</span>).@<span class="k">New</span>([<span class="n">1</span>,<span class="k">new</span> <span class="t">JScrollPane</span>(oTree),<span class="k">new</span> <span class="t">JScrollPane</span>(oTable)])
+oSplit.<span class="f">setDividerLocation</span>(<span class="n">220</span>)
+oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"File explorer"</span>)
+oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)
+oFrame.<span class="f">add</span>([oSplit,<span class="s">"Center"</span>])
+oFrame.<span class="f">add</span>([oStatus,<span class="s">"South"</span>])
+oFrame.<span class="f">setSize</span>([<span class="n">720</span>,<span class="n">420</span>])
+oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
+oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
+
+oTree.<span class="f">addTreeSelectionListener</span>(<span class="s">"onSelect"</span>)
+oTree.<span class="f">addTreeWillExpandListener</span>(<span class="s">"onExpand"</span>)
+oTree.<span class="f">expandRow</span>(<span class="n">0</span>)
+oTree.<span class="f">setSelectionRow</span>(<span class="n">0</span>)
+jAutoClose()
+jMainLoop()
+
+<span class="k">func</span> <span class="f">add_folders</span> oNode,cPath
+	oDir = <span class="k">new</span> <span class="t">File</span>(cPath)
+	aFiles = jToList(oDir.<span class="f">listFiles</span>(<span class="k">NULL</span>))
+	<span class="k">if</span> isnull(aFiles) <span class="k">or</span> len(aFiles) = <span class="n">0</span>
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	<span class="k">for</span> oFile <span class="k">in</span> aFiles
+		<span class="k">if</span> oFile.<span class="f">isDirectory</span>() <span class="k">and</span> <span class="k">not</span> oFile.<span class="f">isHidden</span>()
+			oChild = <span class="k">new</span> <span class="t">DefaultMutableTreeNode</span>(oFile.<span class="f">getName</span>())
+			oPaths.@<span class="k">put</span>(oChild,oFile.<span class="f">getAbsolutePath</span>())
+			oChild.<span class="f">add</span>(<span class="k">new</span> <span class="t">DefaultMutableTreeNode</span>(<span class="s">"..."</span>))      <span class="c"># placeholder so that the node can expand</span>
+			oNode.<span class="f">add</span>(oChild)
+		<span class="k">ok</span>
+	<span class="k">next</span>
+
+<span class="k">func</span> <span class="f">onExpand</span> aArgs
+	<span class="k">if</span> cJavaMethod != <span class="s">"treeWillExpand"</span>
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	oNode = aArgs[<span class="n">1</span>].<span class="f">getPath</span>().<span class="f">getLastPathComponent</span>()
+	<span class="k">if</span> oNode.<span class="f">getChildCount</span>() = <span class="n">1</span> <span class="k">and</span> oNode.<span class="f">getFirstChild</span>().<span class="f">toString</span>() = <span class="s">"..."</span>
+		oNode.<span class="f">removeAllChildren</span>()
+		add_folders(oNode,oPaths.@<span class="k">get</span>(oNode))
+		oTree.<span class="f">getModel</span>().<span class="f">nodeStructureChanged</span>(oNode)
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">onSelect</span> aArgs
+	oNode = oTree.<span class="f">getLastSelectedPathComponent</span>()
+	<span class="k">if</span> isnull(oNode)
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	oDir = (<span class="k">new</span> <span class="t">File</span>).@<span class="k">New</span>([<span class="t">oPaths</span>.@<span class="k">get</span>(oNode)])
+	oModel.<span class="f">setRowCount</span>(<span class="n">0</span>)
+	aFiles = jToList(oDir.<span class="f">listFiles</span>(<span class="k">NULL</span>))
+	nCount = <span class="n">0</span>
+	<span class="k">if</span> <span class="k">not</span> isnull(aFiles)
+		<span class="k">for</span> oFile <span class="k">in</span> aFiles
+			<span class="k">if</span> oFile.<span class="f">isDirectory</span>()
+				cKind = <span class="s">"Folder"</span>
+				cSize = <span class="s">""</span>
+			<span class="k">else</span>
+				cKind = <span class="s">"File"</span>
+				cSize = <span class="s">""</span> + oFile.<span class="f">length</span>() + <span class="s">" bytes"</span>
+			<span class="k">ok</span>
+			oModel.<span class="f">addRow</span>(jArray(<span class="s">"java.lang.Object"</span>,[oFile.<span class="f">getName</span>(),cSize,cKind]))
+			nCount++
+		<span class="k">next</span>
+	<span class="k">ok</span>
+	oStatus.<span class="f">setText</span>(<span class="s">" "</span> + oDir.<span class="f">getAbsolutePath</span>() + <span class="s">" - "</span> + nCount + <span class="s">" items"</span>)</code></pre></div></details></div></div><div class="item" id="p-applications-game-of-life"><div class="pic"><img src="img/shots/app-GameOfLife.png" alt="Game Of Life"></div><div class="info"><h3>Game Of Life</h3><p>Conway's Game of Life: a grid of cells, a timer makes the next generation; click a cell to flip it.</p><div class="run"><code>cd samples/UsingJava/applications/GameOfLife  then  ring GameOfLife.ring</code></div><details open><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Conway's Game of Life: a grid of cells, a timer makes the next generation; click a cell to flip it.</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> <span class="s">"java.awt.image"</span> <span class="s">"java.awt.event"</span> }
+
+nCols = <span class="n">40</span>
+nRows = <span class="n">28</span>
+nCell = <span class="n">12</span>
+aGrid = []
+<span class="k">for</span> nY = <span class="n">1</span> <span class="k">to</span> nRows
+	aRow = list(nCols)
+	<span class="k">for</span> nX = <span class="n">1</span> <span class="k">to</span> nCols
+		aRow[nX] = <span class="n">0</span>
+	<span class="k">next</span>
+	aGrid + aRow
+<span class="k">next</span>
+nGeneration = <span class="n">0</span>
+lRunning = <span class="k">true</span>
+
+<span class="c"># a glider gun is long: a few gliders and an R-pentomino are enough to watch</span>
+<span class="k">for</span> aCell <span class="k">in</span> [[<span class="n">2</span>,<span class="n">1</span>],[<span class="n">3</span>,<span class="n">2</span>],[<span class="n">1</span>,<span class="n">3</span>],[<span class="n">2</span>,<span class="n">3</span>],[<span class="n">3</span>,<span class="n">3</span>]]
+	aGrid[aCell[<span class="n">2</span>] + <span class="n">2</span>][aCell[<span class="n">1</span>] + <span class="n">2</span>] = <span class="n">1</span>
+<span class="k">next</span>
+<span class="k">for</span> aCell <span class="k">in</span> [[<span class="n">2</span>,<span class="n">1</span>],[<span class="n">3</span>,<span class="n">1</span>],[<span class="n">1</span>,<span class="n">2</span>],[<span class="n">2</span>,<span class="n">2</span>],[<span class="n">2</span>,<span class="n">3</span>]]
+	aGrid[aCell[<span class="n">2</span>] + <span class="n">12</span>][aCell[<span class="n">1</span>] + <span class="n">20</span>] = <span class="n">1</span>
+<span class="k">next</span>
+
+oImage = (<span class="k">new</span> <span class="t">BufferedImage</span>).@<span class="k">New</span>([<span class="t">nCols</span> * nCell,nRows * nCell,<span class="n">1</span>])
+oLabel = <span class="k">new</span> <span class="t">JLabel</span>(<span class="k">new</span> <span class="t">ImageIcon</span>(oImage))
+oInfo = <span class="k">new</span> <span class="t">JLabel</span>(<span class="s">"Generation 0"</span>)
+oPause = <span class="k">new</span> <span class="t">JButton</span>(<span class="s">"Pause"</span>)
+oClear = <span class="k">new</span> <span class="t">JButton</span>(<span class="s">"Clear"</span>)
+oSouth = <span class="k">new</span> <span class="t">JPanel</span>
+oSouth.<span class="f">add</span>(oPause)
+oSouth.<span class="f">add</span>(oClear)
+oSouth.<span class="f">add</span>(oInfo)
+oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Game of Life"</span>)
+oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)
+oFrame.<span class="f">add</span>([oLabel,<span class="s">"Center"</span>])
+oFrame.<span class="f">add</span>([oSouth,<span class="s">"South"</span>])
+oFrame.<span class="f">pack</span>()
+oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
+oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
+
+oPause.<span class="f">addActionListener</span>(<span class="s">"onPause"</span>)
+oClear.<span class="f">addActionListener</span>(<span class="s">"onClear"</span>)
+oLabel.<span class="f">addMouseListener</span>(<span class="s">"onMouse"</span>)
+oTimer = jTimer(<span class="n">150</span>,<span class="s">"onTick"</span>)
+oTimer.<span class="f">start</span>()
+draw()
+jAutoClose()
+jMainLoop()
+oTimer.<span class="f">stop</span>()
+
+<span class="k">func</span> <span class="f">onPause</span> aArgs
+	lRunning = <span class="k">not</span> lRunning
+	<span class="k">if</span> lRunning
+		oPause.<span class="f">setText</span>(<span class="s">"Pause"</span>)
+	<span class="k">else</span>
+		oPause.<span class="f">setText</span>(<span class="s">"Run"</span>)
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">onClear</span> aArgs
+	<span class="k">for</span> nY = <span class="n">1</span> <span class="k">to</span> nRows
+		<span class="k">for</span> nX = <span class="n">1</span> <span class="k">to</span> nCols
+			aGrid[nY][nX] = <span class="n">0</span>
+		<span class="k">next</span>
+	<span class="k">next</span>
+	nGeneration = <span class="n">0</span>
+	draw()
+
+<span class="k">func</span> <span class="f">onMouse</span> aArgs
+	<span class="k">if</span> cJavaMethod != <span class="s">"mousePressed"</span>
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	nX = floor(aArgs[<span class="n">1</span>].<span class="f">getX</span>() / nCell) + <span class="n">1</span>
+	nY = floor(aArgs[<span class="n">1</span>].<span class="f">getY</span>() / nCell) + <span class="n">1</span>
+	<span class="k">if</span> nX &gt;= <span class="n">1</span> <span class="k">and</span> nX &lt;= nCols <span class="k">and</span> nY &gt;= <span class="n">1</span> <span class="k">and</span> nY &lt;= nRows
+		aGrid[nY][nX] = <span class="n">1</span> - aGrid[nY][nX]
+		draw()
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">onTick</span> aArgs
+	<span class="k">if</span> <span class="k">not</span> lRunning
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	aNext = []
+	<span class="k">for</span> nY = <span class="n">1</span> <span class="k">to</span> nRows
+		aRow = list(nCols)
+		<span class="k">for</span> nX = <span class="n">1</span> <span class="k">to</span> nCols
+			nAlive = neighbours(nX,nY)
+			<span class="k">if</span> aGrid[nY][nX] = <span class="n">1</span>
+				<span class="k">if</span> nAlive = <span class="n">2</span> <span class="k">or</span> nAlive = <span class="n">3</span>
+					aRow[nX] = <span class="n">1</span>
+				<span class="k">else</span>
+					aRow[nX] = <span class="n">0</span>
+				<span class="k">ok</span>
+			<span class="k">else</span>
+				<span class="k">if</span> nAlive = <span class="n">3</span>
+					aRow[nX] = <span class="n">1</span>
+				<span class="k">else</span>
+					aRow[nX] = <span class="n">0</span>
+				<span class="k">ok</span>
+			<span class="k">ok</span>
+		<span class="k">next</span>
+		aNext + aRow
+	<span class="k">next</span>
+	aGrid = aNext
+	nGeneration++
+	draw()
+
+<span class="c"># the grid is a torus: the left edge touches the right edge</span>
+<span class="k">func</span> <span class="f">neighbours</span> nX,nY
+	nCount = <span class="n">0</span>
+	<span class="k">for</span> nDY = -<span class="n">1</span> <span class="k">to</span> <span class="n">1</span>
+		<span class="k">for</span> nDX = -<span class="n">1</span> <span class="k">to</span> <span class="n">1</span>
+			<span class="k">if</span> nDX != <span class="n">0</span> <span class="k">or</span> nDY != <span class="n">0</span>
+				nCount += aGrid[<span class="n">1</span> + (nY - <span class="n">1</span> + nDY + nRows) % nRows][<span class="n">1</span> + (nX - <span class="n">1</span> + nDX + nCols) % nCols]
+			<span class="k">ok</span>
+		<span class="k">next</span>
+	<span class="k">next</span>
+	<span class="k">return</span> nCount
+
+<span class="k">func</span> <span class="f">draw</span>
+	g = oImage.<span class="f">createGraphics</span>()
+	g.<span class="f">setColor</span>(jColor(<span class="n">250</span>,<span class="n">250</span>,<span class="n">245</span>))
+	g.<span class="f">fillRect</span>(<span class="n">0</span>,<span class="n">0</span>,nCols * nCell,nRows * nCell)
+	g.<span class="f">setColor</span>(jColor(<span class="n">30</span>,<span class="n">90</span>,<span class="n">160</span>))
+	<span class="k">for</span> nY = <span class="n">1</span> <span class="k">to</span> nRows
+		<span class="k">for</span> nX = <span class="n">1</span> <span class="k">to</span> nCols
+			<span class="k">if</span> aGrid[nY][nX] = <span class="n">1</span>
+				g.<span class="f">fillRect</span>((nX - <span class="n">1</span>) * nCell + <span class="n">1</span>,(nY - <span class="n">1</span>) * nCell + <span class="n">1</span>,nCell - <span class="n">1</span>,nCell - <span class="n">1</span>)
+			<span class="k">ok</span>
+		<span class="k">next</span>
+	<span class="k">next</span>
+	g.<span class="f">dispose</span>()
+	oLabel.<span class="f">repaint</span>(<span class="k">NULL</span>)
+	oInfo.<span class="f">setText</span>(<span class="s">"Generation "</span> + nGeneration)</code></pre></div></details></div></div><div class="item" id="p-applications-memory-game"><div class="pic"><img src="img/shots/app-MemoryGame.png" alt="Memory Game"></div><div class="info"><h3>Memory Game</h3><p>A memory game: find the pairs. A Swing timer turns two different cards back.</p><div class="run"><code>cd samples/UsingJava/applications/MemoryGame  then  ring MemoryGame.ring</code></div><details open><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A memory game: find the pairs. A Swing timer turns two different cards back.</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> }
+
+aSymbols = [<span class="s">"A"</span>,<span class="s">"B"</span>,<span class="s">"C"</span>,<span class="s">"D"</span>,<span class="s">"E"</span>,<span class="s">"F"</span>,<span class="s">"G"</span>,<span class="s">"H"</span>]
+aCards = []                    <span class="c"># the symbol of each card</span>
+aButtons = []
+aOpen = []                     <span class="c"># the cards that are turned now</span>
+nFound = <span class="n">0</span>
+nMoves = <span class="n">0</span>
+lBusy = <span class="k">false</span>
+
+oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Memory"</span>)
+oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)
+oGrid = <span class="k">new</span> <span class="t">JPanel</span>((<span class="k">new</span> <span class="t">GridLayout</span>).@<span class="k">New</span>([<span class="n">4</span>,<span class="n">4</span>,<span class="n">6</span>,<span class="n">6</span>]))
+oGrid.<span class="f">setBorder</span>(jStatic(<span class="s">"javax.swing.BorderFactory"</span>,<span class="s">"createEmptyBorder"</span>,[<span class="n">8</span>,<span class="n">8</span>,<span class="n">8</span>,<span class="n">8</span>]))
+oStatus = <span class="k">new</span> <span class="t">JLabel</span>(<span class="s">"Find the 8 pairs"</span>)
+oStatus.<span class="f">setHorizontalAlignment</span>(<span class="n">0</span>)
+oNew = <span class="k">new</span> <span class="t">JButton</span>(<span class="s">"New game"</span>)
+oNew.<span class="f">addActionListener</span>(<span class="s">"onNew"</span>)
+<span class="k">for</span> nI = <span class="n">1</span> <span class="k">to</span> <span class="n">16</span>
+	oButton = <span class="k">new</span> <span class="t">JButton</span>(<span class="s">"?"</span>)
+	oButton.<span class="f">setFont</span>((<span class="k">new</span> <span class="t">Font</span>).@<span class="k">New</span>([<span class="s">"SansSerif"</span>,<span class="n">1</span>,<span class="n">28</span>]))
+	oButton.<span class="f">setActionCommand</span>(<span class="s">""</span> + nI)
+	oButton.<span class="f">addActionListener</span>(<span class="s">"onCard"</span>)
+	aButtons + oButton
+	oGrid.<span class="f">add</span>(oButton)
+<span class="k">next</span>
+oSouth = <span class="k">new</span> <span class="t">JPanel</span>(<span class="k">new</span> <span class="t">BorderLayout</span>)
+oSouth.<span class="f">add</span>([oStatus,<span class="s">"Center"</span>])
+oSouth.<span class="f">add</span>([oNew,<span class="s">"East"</span>])
+oFrame.<span class="f">add</span>([oGrid,<span class="s">"Center"</span>])
+oFrame.<span class="f">add</span>([oSouth,<span class="s">"South"</span>])
+oFrame.<span class="f">setSize</span>([<span class="n">360</span>,<span class="n">420</span>])
+oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
+oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
+
+oHide = jTimer(<span class="n">700</span>,<span class="s">"onHide"</span>)
+oHide.<span class="f">setRepeats</span>(<span class="k">false</span>)
+shuffleCards()
+jAutoClose()
+jMainLoop()
+
+<span class="k">func</span> <span class="f">shuffleCards</span>
+	aCards = []
+	<span class="k">for</span> cSymbol <span class="k">in</span> aSymbols
+		aCards + cSymbol
+		aCards + cSymbol
+	<span class="k">next</span>
+	<span class="k">for</span> nI = len(aCards) <span class="k">to</span> <span class="n">2</span> <span class="k">step</span> -<span class="n">1</span>               <span class="c"># Fisher-Yates</span>
+		nJ = <span class="n">1</span> + random(nI - <span class="n">1</span>)
+		cTemp = aCards[nI]
+		aCards[nI] = aCards[nJ]
+		aCards[nJ] = cTemp
+	<span class="k">next</span>
+	<span class="k">for</span> oButton <span class="k">in</span> aButtons
+		oButton.<span class="f">setText</span>(<span class="s">"?"</span>)
+		oButton.<span class="f">setEnabled</span>(<span class="k">true</span>)
+	<span class="k">next</span>
+	aOpen = []
+	nFound = <span class="n">0</span>
+	nMoves = <span class="n">0</span>
+	lBusy = <span class="k">false</span>
+	oStatus.<span class="f">setText</span>(<span class="s">"Find the 8 pairs"</span>)
+
+<span class="k">func</span> <span class="f">onNew</span> aArgs
+	shuffleCards()
+
+<span class="k">func</span> <span class="f">onCard</span> aArgs
+	nCard = <span class="n">0</span> + aArgs[<span class="n">1</span>].<span class="f">getActionCommand</span>()
+	<span class="k">if</span> lBusy <span class="k">or</span> find(aOpen,nCard) &gt; <span class="n">0</span>
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	aButtons[nCard].<span class="f">setText</span>(aCards[nCard])
+	aOpen + nCard
+	<span class="k">if</span> len(aOpen) = <span class="n">2</span>
+		nMoves++
+		<span class="k">if</span> aCards[aOpen[<span class="n">1</span>]] = aCards[aOpen[<span class="n">2</span>]]
+			aButtons[aOpen[<span class="n">1</span>]].<span class="f">setEnabled</span>(<span class="k">false</span>)
+			aButtons[aOpen[<span class="n">2</span>]].<span class="f">setEnabled</span>(<span class="k">false</span>)
+			aOpen = []
+			nFound++
+			<span class="k">if</span> nFound = <span class="n">8</span>
+				oStatus.<span class="f">setText</span>(<span class="s">"Done in "</span> + nMoves + <span class="s">" moves!"</span>)
+			<span class="k">else</span>
+				oStatus.<span class="f">setText</span>(<span class="s">"Found "</span> + nFound + <span class="s">" pairs, "</span> + nMoves + <span class="s">" moves"</span>)
+			<span class="k">ok</span>
+		<span class="k">else</span>
+			lBusy = <span class="k">true</span>
+			oHide.<span class="f">start</span>()
+		<span class="k">ok</span>
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">onHide</span> aArgs
+	<span class="k">for</span> nCard <span class="k">in</span> aOpen
+		aButtons[nCard].<span class="f">setText</span>(<span class="s">"?"</span>)
+	<span class="k">next</span>
+	aOpen = []
+	lBusy = <span class="k">false</span>
+	oStatus.<span class="f">setText</span>(<span class="s">"Found "</span> + nFound + <span class="s">" pairs, "</span> + nMoves + <span class="s">" moves"</span>)</code></pre></div></details></div></div><div class="item" id="p-applications-notepad"><div class="pic"><img src="img/shots/app-Notepad.png" alt="Notepad"></div><div class="info"><h3>Notepad</h3><p>Notepad: a menu, a text area, and the open/save dialogs (JFileChooser) with Java file I/O.</p><div class="run"><code>cd samples/UsingJava/applications/Notepad  then  ring Notepad.ring</code></div><details open><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Notepad: a menu, a text area, and the open/save dialogs (JFileChooser) with Java file I/O.</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> <span class="s">"java.awt.event"</span> <span class="s">"java.io"</span> <span class="s">"java.nio.file"</span> <span class="s">"java.nio.charset"</span> }
+
+Files = <span class="k">new</span> <span class="t">Files</span>
+StandardCharsets = <span class="k">new</span> <span class="t">StandardCharsets</span>
+
+cFile = <span class="s">""</span>
+lChanged = <span class="k">false</span>
+
+oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Notepad - untitled"</span>)
+oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)
+oText = <span class="k">new</span> <span class="t">JTextArea</span>
+oText.<span class="f">setFont</span>((<span class="k">new</span> <span class="t">Font</span>).@<span class="k">New</span>([<span class="s">"Monospaced"</span>,<span class="n">0</span>,<span class="n">14</span>]))
+oStatus = <span class="k">new</span> <span class="t">JLabel</span>(<span class="s">" Ready"</span>)
+
+oMenuBar = <span class="k">new</span> <span class="t">JMenuBar</span>
+oFile = <span class="k">new</span> <span class="t">JMenu</span>(<span class="s">"File"</span>)
+<span class="k">for</span> aItem <span class="k">in</span> [[<span class="s">"New"</span>,<span class="s">"onNew"</span>],[<span class="s">"Open..."</span>,<span class="s">"onOpen"</span>],[<span class="s">"Save"</span>,<span class="s">"onSave"</span>],[<span class="s">"Save as..."</span>,<span class="s">"onSaveAs"</span>],[<span class="s">"Exit"</span>,<span class="s">"onExit"</span>]]
+	oItem = <span class="k">new</span> <span class="t">JMenuItem</span>(aItem[<span class="n">1</span>])
+	oItem.<span class="f">addActionListener</span>(aItem[<span class="n">2</span>])
+	oFile.<span class="f">add</span>(oItem)
+<span class="k">next</span>
+oMenuBar.<span class="f">add</span>(oFile)
+oFrame.<span class="f">setJMenuBar</span>(oMenuBar)
+oFrame.<span class="f">add</span>([<span class="k">new</span> <span class="t">JScrollPane</span>(oText),<span class="s">"Center"</span>])
+oFrame.<span class="f">add</span>([oStatus,<span class="s">"South"</span>])
+oFrame.<span class="f">setSize</span>([<span class="n">520</span>,<span class="n">380</span>])
+oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
+oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
+oText.<span class="f">getDocument</span>().<span class="f">addDocumentListener</span>(<span class="s">"onEdit"</span>)
+
+jAutoClose()
+jMainLoop()
+
+<span class="k">func</span> <span class="f">onEdit</span> aArgs
+	lChanged = <span class="k">true</span>
+	oStatus.<span class="f">setText</span>(<span class="s">" "</span> + len(oText.<span class="f">getText</span>(<span class="k">NULL</span>)) + <span class="s">" characters, "</span> + oText.<span class="f">getLineCount</span>() + <span class="s">" lines"</span>)
+
+<span class="k">func</span> <span class="f">title</span>
+	cName = <span class="s">"untitled"</span>
+	<span class="k">if</span> cFile != <span class="s">""</span>
+		cName = (<span class="k">new</span> <span class="t">File</span>).@<span class="k">New</span>([<span class="t">cFile</span>]).<span class="f">getName</span>()
+	<span class="k">ok</span>
+	oFrame.<span class="f">setTitle</span>(<span class="s">"Notepad - "</span> + cName)
+
+<span class="k">func</span> <span class="f">onNew</span> aArgs
+	oText.<span class="f">setText</span>(<span class="s">""</span>)
+	cFile = <span class="s">""</span>
+	lChanged = <span class="k">false</span>
+	title()
+
+<span class="k">func</span> <span class="f">onOpen</span> aArgs
+	oChooser = <span class="k">new</span> <span class="t">JFileChooser</span>
+	<span class="k">if</span> oChooser.<span class="f">showOpenDialog</span>(oFrame) = <span class="n">0</span>
+		cFile = oChooser.<span class="f">getSelectedFile</span>().<span class="f">getAbsolutePath</span>()
+		oPath = (<span class="k">new</span> <span class="t">File</span>).@<span class="k">New</span>([<span class="t">cFile</span>]).<span class="f">toPath</span>()
+		oText.<span class="f">setText</span>(<span class="k">new</span> <span class="t">String</span>(Files.<span class="f">readAllBytes</span>(oPath),StandardCharsets.UTF_8))
+		lChanged = <span class="k">false</span>
+		title()
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">onSave</span> aArgs
+	<span class="k">if</span> cFile = <span class="s">""</span>
+		<span class="k">return</span> onSaveAs(aArgs)
+	<span class="k">ok</span>
+	oPath = (<span class="k">new</span> <span class="t">File</span>).@<span class="k">New</span>([<span class="t">cFile</span>]).<span class="f">toPath</span>()
+	Files.<span class="f">write</span>(oPath,oText.<span class="f">getText</span>(<span class="k">NULL</span>).<span class="f">getBytes</span>(StandardCharsets.UTF_8),jArray(<span class="s">"java.nio.file.OpenOption"</span>,[]))
+	lChanged = <span class="k">false</span>
+	oStatus.<span class="f">setText</span>(<span class="s">" Saved "</span> + cFile)
+
+<span class="k">func</span> <span class="f">onSaveAs</span> aArgs
+	oChooser = <span class="k">new</span> <span class="t">JFileChooser</span>
+	<span class="k">if</span> oChooser.<span class="f">showSaveDialog</span>(oFrame) = <span class="n">0</span>
+		cFile = oChooser.<span class="f">getSelectedFile</span>().<span class="f">getAbsolutePath</span>()
+		title()
+		onSave(<span class="k">NULL</span>)
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">onExit</span> aArgs
+	oFrame.<span class="f">dispose</span>()</code></pre></div></details></div></div><div class="item" id="p-applications-password-generator"><div class="pic"><img src="img/shots/app-PasswordGenerator.png" alt="Password Generator"></div><div class="info"><h3>Password Generator</h3><p>A password generator: SecureRandom picks the characters, a slider the length, check boxes the kinds of characters.</p><div class="run"><code>cd samples/UsingJava/applications/PasswordGenerator  then  ring PasswordGenerator.ring</code></div><details open><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A password generator: SecureRandom picks the characters, a slider the length, check boxes the kinds of characters.</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> <span class="s">"java.awt.datatransfer"</span> <span class="s">"java.security"</span> }
+
+oRandom = <span class="k">new</span> <span class="t">SecureRandom</span>
+
+oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Password generator"</span>)
+oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)
+oPanel = <span class="k">new</span> <span class="t">JPanel</span>
+oPanel.<span class="f">setLayout</span>((<span class="k">new</span> <span class="t">BoxLayout</span>).@<span class="k">New</span>([<span class="t">oPanel</span>,<span class="n">1</span>]))
+oPanel.<span class="f">setBorder</span>(jStatic(<span class="s">"javax.swing.BorderFactory"</span>,<span class="s">"createEmptyBorder"</span>,[<span class="n">12</span>,<span class="n">12</span>,<span class="n">12</span>,<span class="n">12</span>]))
+
+oPassword = <span class="k">new</span> <span class="t">JTextField</span>
+oPassword.<span class="f">setFont</span>((<span class="k">new</span> <span class="t">Font</span>).@<span class="k">New</span>([<span class="s">"Monospaced"</span>,<span class="n">1</span>,<span class="n">18</span>]))
+oPassword.<span class="f">setEditable</span>(<span class="k">false</span>)
+oLength = (<span class="k">new</span> <span class="t">JSlider</span>).@<span class="k">New</span>([<span class="n">6</span>,<span class="n">40</span>])
+oLength.<span class="f">setValue</span>(<span class="n">16</span>)
+oLengthLabel = <span class="k">new</span> <span class="t">JLabel</span>(<span class="s">"Length: 16"</span>)
+oLower = <span class="k">new</span> <span class="t">JCheckBox</span>(<span class="s">"Lower case letters"</span>)
+oUpper = <span class="k">new</span> <span class="t">JCheckBox</span>(<span class="s">"Upper case letters"</span>)
+oDigits = <span class="k">new</span> <span class="t">JCheckBox</span>(<span class="s">"Digits"</span>)
+oSymbols = <span class="k">new</span> <span class="t">JCheckBox</span>(<span class="s">"Symbols"</span>)
+oLower.<span class="f">setSelected</span>(<span class="k">true</span>)
+oUpper.<span class="f">setSelected</span>(<span class="k">true</span>)
+oDigits.<span class="f">setSelected</span>(<span class="k">true</span>)
+oGenerate = <span class="k">new</span> <span class="t">JButton</span>(<span class="s">"Generate"</span>)
+oCopy = <span class="k">new</span> <span class="t">JButton</span>(<span class="s">"Copy"</span>)
+oButtons = <span class="k">new</span> <span class="t">JPanel</span>
+oButtons.<span class="f">add</span>(oGenerate)
+oButtons.<span class="f">add</span>(oCopy)
+<span class="k">for</span> oItem <span class="k">in</span> [oPassword,oLengthLabel,oLength,oLower,oUpper,oDigits,oSymbols,oButtons]
+	oPanel.<span class="f">add</span>(oItem)
+<span class="k">next</span>
+oFrame.<span class="f">add</span>(oPanel)
+oFrame.<span class="f">setSize</span>([<span class="n">380</span>,<span class="n">330</span>])
+oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
+
+oLength.<span class="f">addChangeListener</span>(<span class="s">"onLength"</span>)
+oGenerate.<span class="f">addActionListener</span>(<span class="s">"onGenerate"</span>)
+oCopy.<span class="f">addActionListener</span>(<span class="s">"onCopy"</span>)
+oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
+onGenerate(<span class="k">NULL</span>)
+jAutoClose()
+jMainLoop()
+
+<span class="k">func</span> <span class="f">onLength</span> aArgs
+	oLengthLabel.<span class="f">setText</span>(<span class="s">"Length: "</span> + oLength.<span class="f">getValue</span>())
+
+<span class="k">func</span> <span class="f">onGenerate</span> aArgs
+	cChars = <span class="s">""</span>
+	<span class="k">if</span> oLower.<span class="f">isSelected</span>()
+		cChars += <span class="s">"abcdefghijklmnopqrstuvwxyz"</span>
+	<span class="k">ok</span>
+	<span class="k">if</span> oUpper.<span class="f">isSelected</span>()
+		cChars += <span class="s">"ABCDEFGHIJKLMNOPQRSTUVWXYZ"</span>
+	<span class="k">ok</span>
+	<span class="k">if</span> oDigits.<span class="f">isSelected</span>()
+		cChars += <span class="s">"0123456789"</span>
+	<span class="k">ok</span>
+	<span class="k">if</span> oSymbols.<span class="f">isSelected</span>()
+		cChars += <span class="s">"!@#$%^&amp;*()-_=+[]{};:,.?"</span>
+	<span class="k">ok</span>
+	<span class="k">if</span> cChars = <span class="s">""</span>
+		oPassword.<span class="f">setText</span>(<span class="s">"choose some characters"</span>)
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	cPassword = <span class="s">""</span>
+	<span class="k">for</span> nI = <span class="n">1</span> <span class="k">to</span> oLength.<span class="f">getValue</span>()
+		cPassword += cChars[<span class="n">1</span> + oRandom.<span class="f">nextInt</span>(len(cChars))]
+	<span class="k">next</span>
+	oPassword.<span class="f">setText</span>(cPassword)
+
+<span class="k">func</span> <span class="f">onCopy</span> aArgs
+	oClipboard = jStatic(<span class="s">"java.awt.Toolkit"</span>,<span class="s">"getDefaultToolkit"</span>,[]).<span class="f">getSystemClipboard</span>()
+	oClipboard.<span class="f">setContents</span>([(<span class="k">new</span> <span class="t">StringSelection</span>).@<span class="k">New</span>([<span class="t">oPassword</span>.<span class="f">getText</span>(<span class="k">NULL</span>)]),<span class="k">NULL</span>])</code></pre></div></details></div></div><div class="item" id="p-applications-snake-game"><div class="pic"><img src="img/shots/app-SnakeGame.png" alt="Snake Game"></div><div class="info"><h3>Snake Game</h3><p>Snake: arrow keys steer, a timer moves the snake, the board is a picture that the timer draws again.</p><div class="run"><code>cd samples/UsingJava/applications/SnakeGame  then  ring SnakeGame.ring</code></div><details open><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Snake: arrow keys steer, a timer moves the snake, the board is a picture that the timer draws again.</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> <span class="s">"java.awt.image"</span> <span class="s">"java.awt.event"</span> }
+
+nCells = <span class="n">20</span>
+nSize = <span class="n">16</span>
+aSnake = [[<span class="n">10</span>,<span class="n">10</span>],[<span class="n">9</span>,<span class="n">10</span>],[<span class="n">8</span>,<span class="n">10</span>]]       <span class="c"># the head first</span>
+nDX = <span class="n">0</span>
+nDY = <span class="n">0</span>                                <span class="c"># the snake waits for the first arrow key</span>
+aFood = [<span class="n">15</span>,<span class="n">10</span>]
+nScore = <span class="n">0</span>
+lOver = <span class="k">false</span>
+
+oImage = (<span class="k">new</span> <span class="t">BufferedImage</span>).@<span class="k">New</span>([<span class="t">nCells</span> * nSize,nCells * nSize,<span class="n">1</span>])
+oLabel = <span class="k">new</span> <span class="t">JLabel</span>(<span class="k">new</span> <span class="t">ImageIcon</span>(oImage))
+oLabel.<span class="f">setFocusable</span>(<span class="k">true</span>)
+oStatus = <span class="k">new</span> <span class="t">JLabel</span>(<span class="s">"Press an arrow key (R restarts)"</span>)
+oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Snake"</span>)
+oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)
+oFrame.<span class="f">add</span>([oLabel,<span class="s">"Center"</span>])
+oFrame.<span class="f">add</span>([oStatus,<span class="s">"South"</span>])
+oFrame.<span class="f">pack</span>()
+oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
+oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
+
+oLabel.<span class="f">addKeyListener</span>(<span class="s">"onKey"</span>)
+oLabel.<span class="f">requestFocus</span>(<span class="k">NULL</span>)
+oTimer = jTimer(<span class="n">120</span>,<span class="s">"onTick"</span>)
+oTimer.<span class="f">start</span>()
+draw()
+jAutoClose()
+jMainLoop()
+oTimer.<span class="f">stop</span>()
+
+<span class="k">func</span> <span class="f">onKey</span> aArgs
+	<span class="k">if</span> cJavaMethod != <span class="s">"keyPressed"</span>
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	nCode = aArgs[<span class="n">1</span>].<span class="f">getKeyCode</span>()
+	nHX = aSnake[<span class="n">1</span>][<span class="n">1</span>]                  <span class="c"># the head; the snake cannot turn back into its neck</span>
+	nHY = aSnake[<span class="n">1</span>][<span class="n">2</span>]
+	nNX = aSnake[<span class="n">2</span>][<span class="n">1</span>]
+	nNY = aSnake[<span class="n">2</span>][<span class="n">2</span>]
+	<span class="k">if</span> nCode = <span class="n">37</span> <span class="k">and</span> nNX != nHX - <span class="n">1</span>       <span class="c"># left, up, right, down</span>
+		nDX = -<span class="n">1</span>  nDY = <span class="n">0</span>
+	<span class="k">but</span> nCode = <span class="n">39</span> <span class="k">and</span> nNX != nHX + <span class="n">1</span>
+		nDX = <span class="n">1</span>  nDY = <span class="n">0</span>
+	<span class="k">but</span> nCode = <span class="n">38</span> <span class="k">and</span> nNY != nHY - <span class="n">1</span>
+		nDX = <span class="n">0</span>  nDY = -<span class="n">1</span>
+	<span class="k">but</span> nCode = <span class="n">40</span> <span class="k">and</span> nNY != nHY + <span class="n">1</span>
+		nDX = <span class="n">0</span>  nDY = <span class="n">1</span>
+	<span class="k">but</span> nCode = <span class="n">82</span>
+		restart()
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">restart</span>
+	aSnake = [[<span class="n">10</span>,<span class="n">10</span>],[<span class="n">9</span>,<span class="n">10</span>],[<span class="n">8</span>,<span class="n">10</span>]]
+	nDX = <span class="n">0</span>
+	nDY = <span class="n">0</span>
+	nScore = <span class="n">0</span>
+	lOver = <span class="k">false</span>
+	placeFood()
+	oStatus.<span class="f">setText</span>(<span class="s">"Press an arrow key (R restarts)"</span>)
+
+<span class="k">func</span> <span class="f">placeFood</span>
+	<span class="k">while</span> <span class="k">true</span>
+		aFood = [random(nCells - <span class="n">1</span>),random(nCells - <span class="n">1</span>)]
+		lFree = <span class="k">true</span>
+		<span class="k">for</span> aPart <span class="k">in</span> aSnake
+			<span class="k">if</span> aPart[<span class="n">1</span>] = aFood[<span class="n">1</span>] <span class="k">and</span> aPart[<span class="n">2</span>] = aFood[<span class="n">2</span>]
+				lFree = <span class="k">false</span>
+			<span class="k">ok</span>
+		<span class="k">next</span>
+		<span class="k">if</span> lFree
+			<span class="k">return</span>
+		<span class="k">ok</span>
+	<span class="k">end</span>
+
+<span class="k">func</span> <span class="f">onTick</span> aArgs
+	<span class="k">if</span> lOver <span class="k">or</span> (nDX = <span class="n">0</span> <span class="k">and</span> nDY = <span class="n">0</span>)
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	nX = aSnake[<span class="n">1</span>][<span class="n">1</span>] + nDX
+	nY = aSnake[<span class="n">1</span>][<span class="n">2</span>] + nDY
+	<span class="k">if</span> nX &lt; <span class="n">0</span> <span class="k">or</span> nY &lt; <span class="n">0</span> <span class="k">or</span> nX &gt;= nCells <span class="k">or</span> nY &gt;= nCells
+		<span class="k">return</span> gameOver()
+	<span class="k">ok</span>
+	<span class="k">for</span> aPart <span class="k">in</span> aSnake
+		<span class="k">if</span> aPart[<span class="n">1</span>] = nX <span class="k">and</span> aPart[<span class="n">2</span>] = nY
+			<span class="k">return</span> gameOver()
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	insert(aSnake,<span class="n">0</span>,[nX,nY])
+	<span class="k">if</span> nX = aFood[<span class="n">1</span>] <span class="k">and</span> nY = aFood[<span class="n">2</span>]
+		nScore++
+		oStatus.<span class="f">setText</span>(<span class="s">"Score: "</span> + nScore)
+		placeFood()
+	<span class="k">else</span>
+		del(aSnake,len(aSnake))
+	<span class="k">ok</span>
+	draw()
+
+<span class="k">func</span> <span class="f">gameOver</span>
+	lOver = <span class="k">true</span>
+	oStatus.<span class="f">setText</span>(<span class="s">"Game over - score "</span> + nScore + <span class="s">" (R restarts)"</span>)
+
+<span class="k">func</span> <span class="f">draw</span>
+	g = oImage.<span class="f">createGraphics</span>()
+	g.<span class="f">setColor</span>(jColor(<span class="n">20</span>,<span class="n">30</span>,<span class="n">20</span>))
+	g.<span class="f">fillRect</span>(<span class="n">0</span>,<span class="n">0</span>,nCells * nSize,nCells * nSize)
+	g.<span class="f">setColor</span>(jColor(<span class="n">220</span>,<span class="n">60</span>,<span class="n">60</span>))
+	g.<span class="f">fillOval</span>(aFood[<span class="n">1</span>] * nSize + <span class="n">1</span>,aFood[<span class="n">2</span>] * nSize + <span class="n">1</span>,nSize - <span class="n">2</span>,nSize - <span class="n">2</span>)
+	<span class="k">for</span> nI = <span class="n">1</span> <span class="k">to</span> len(aSnake)
+		<span class="k">if</span> nI = <span class="n">1</span>
+			g.<span class="f">setColor</span>(jColor(<span class="n">140</span>,<span class="n">240</span>,<span class="n">120</span>))
+		<span class="k">else</span>
+			g.<span class="f">setColor</span>(jColor(<span class="n">70</span>,<span class="n">170</span>,<span class="n">70</span>))
+		<span class="k">ok</span>
+		g.<span class="f">fillRect</span>(aSnake[nI][<span class="n">1</span>] * nSize + <span class="n">1</span>,aSnake[nI][<span class="n">2</span>] * nSize + <span class="n">1</span>,nSize - <span class="n">2</span>,nSize - <span class="n">2</span>)
+	<span class="k">next</span>
+	g.<span class="f">dispose</span>()
+	oLabel.<span class="f">repaint</span>(<span class="k">NULL</span>)</code></pre></div></details></div></div><div class="item" id="p-applications-stopwatch"><div class="pic"><img src="img/shots/app-Stopwatch.png" alt="Stopwatch"></div><div class="info"><h3>Stopwatch</h3><p>A stopwatch with laps: a Swing timer updates the time, System.nanoTime measures it.</p><div class="run"><code>cd samples/UsingJava/applications/Stopwatch  then  ring Stopwatch.ring</code></div><details open><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A stopwatch with laps: a Swing timer updates the time, System.nanoTime measures it.</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> }
+
+lRunning = <span class="k">false</span>
+nStart = <span class="n">0</span>
+nBefore = <span class="n">0</span>
+
+oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Stopwatch"</span>)
+oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)
+oTime = <span class="k">new</span> <span class="t">JLabel</span>(<span class="s">"00:00.0"</span>)
+oTime.<span class="f">setHorizontalAlignment</span>(<span class="n">0</span>)
+oTime.<span class="f">setFont</span>((<span class="k">new</span> <span class="t">Font</span>).@<span class="k">New</span>([<span class="s">"Monospaced"</span>,<span class="n">1</span>,<span class="n">44</span>]))
+oStartStop = <span class="k">new</span> <span class="t">JButton</span>(<span class="s">"Start"</span>)
+oLap = <span class="k">new</span> <span class="t">JButton</span>(<span class="s">"Lap"</span>)
+oReset = <span class="k">new</span> <span class="t">JButton</span>(<span class="s">"Reset"</span>)
+oStartStop.<span class="f">addActionListener</span>(<span class="s">"onStartStop"</span>)
+oLap.<span class="f">addActionListener</span>(<span class="s">"onLap"</span>)
+oReset.<span class="f">addActionListener</span>(<span class="s">"onReset"</span>)
+oButtons = <span class="k">new</span> <span class="t">JPanel</span>
+oButtons.<span class="f">add</span>(oStartStop)
+oButtons.<span class="f">add</span>(oLap)
+oButtons.<span class="f">add</span>(oReset)
+oLaps = <span class="k">new</span> <span class="t">DefaultListModel</span>
+oList = <span class="k">new</span> <span class="t">JList</span>(oLaps)
+oFrame.<span class="f">add</span>([oTime,<span class="s">"North"</span>])
+oFrame.<span class="f">add</span>([<span class="k">new</span> <span class="t">JScrollPane</span>(oList),<span class="s">"Center"</span>])
+oFrame.<span class="f">add</span>([oButtons,<span class="s">"South"</span>])
+oFrame.<span class="f">setSize</span>([<span class="n">320</span>,<span class="n">340</span>])
+oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
+oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
+
+oTimer = jTimer(<span class="n">100</span>,<span class="s">"tick"</span>)
+oTimer.<span class="f">start</span>()
+jAutoClose()
+jMainLoop()
+oTimer.<span class="f">stop</span>()
+
+<span class="k">func</span> <span class="f">elapsed</span>
+	nTotal = nBefore
+	<span class="k">if</span> lRunning
+		nTotal += (System.<span class="f">nanoTime</span>() - nStart) / <span class="n">1000000000</span>
+	<span class="k">ok</span>
+	<span class="k">return</span> nTotal
+
+<span class="k">func</span> <span class="f">format</span> nSeconds
+	nMinutes = floor(nSeconds / <span class="n">60</span>)
+	nRest = nSeconds - nMinutes * <span class="n">60</span>
+	cMinutes = <span class="s">""</span> + nMinutes
+	<span class="k">if</span> nMinutes &lt; <span class="n">10</span>
+		cMinutes = <span class="s">"0"</span> + cMinutes
+	<span class="k">ok</span>
+	cSeconds = <span class="s">""</span> + (floor(nRest * <span class="n">10</span>) / <span class="n">10</span>)
+	<span class="k">if</span> <span class="k">not</span> substr(cSeconds,<span class="s">"."</span>)
+		cSeconds += <span class="s">".0"</span>
+	<span class="k">ok</span>
+	<span class="k">if</span> nRest &lt; <span class="n">10</span>
+		cSeconds = <span class="s">"0"</span> + cSeconds
+	<span class="k">ok</span>
+	<span class="k">return</span> cMinutes + <span class="s">":"</span> + cSeconds
+
+<span class="k">func</span> <span class="f">tick</span> aArgs
+	oTime.<span class="f">setText</span>(format(elapsed()))
+
+<span class="k">func</span> <span class="f">onStartStop</span> aArgs
+	<span class="k">if</span> lRunning
+		nBefore = elapsed()
+		lRunning = <span class="k">false</span>
+		oStartStop.<span class="f">setText</span>(<span class="s">"Start"</span>)
+	<span class="k">else</span>
+		nStart = System.<span class="f">nanoTime</span>()
+		lRunning = <span class="k">true</span>
+		oStartStop.<span class="f">setText</span>(<span class="s">"Stop"</span>)
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">onLap</span> aArgs
+	<span class="k">if</span> lRunning
+		oLaps.<span class="f">addElement</span>(<span class="s">"Lap "</span> + (oLaps.<span class="f">size</span>() + <span class="n">1</span>) + <span class="s">"   "</span> + format(elapsed()))
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">onReset</span> aArgs
+	lRunning = <span class="k">false</span>
+	nBefore = <span class="n">0</span>
+	oStartStop.<span class="f">setText</span>(<span class="s">"Start"</span>)
+	oLaps.<span class="f">clear</span>()
+	oTime.<span class="f">setText</span>(<span class="s">"00:00.0"</span>)</code></pre></div></details></div></div><div class="item" id="p-applications-tic-tac-toe"><div class="pic"><img src="img/shots/app-TicTacToe.png" alt="Tic Tac Toe"></div><div class="info"><h3>Tic Tac Toe</h3><p>Tic-tac-toe: two players, nine buttons. A Ring function is the listener of all the buttons.</p><div class="run"><code>cd samples/UsingJava/applications/TicTacToe  then  ring TicTacToe.ring</code></div><details open><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tic-tac-toe: two players, nine buttons. A Ring function is the listener of all the buttons.</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> }
+
+aBoard = list(<span class="n">9</span>)            <span class="c"># "" , "X" or "O"</span>
+cTurn = <span class="s">"X"</span>
+lOver = <span class="k">false</span>
+aButtons = []
+
+oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Tic-tac-toe"</span>)
+oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)
+oFrame.<span class="f">setLayout</span>(<span class="k">new</span> <span class="t">BorderLayout</span>)
+oGrid = <span class="k">new</span> <span class="t">JPanel</span>((<span class="k">new</span> <span class="t">GridLayout</span>).@<span class="k">New</span>([<span class="n">3</span>,<span class="n">3</span>,<span class="n">4</span>,<span class="n">4</span>]))
+<span class="k">for</span> nI = <span class="n">1</span> <span class="k">to</span> <span class="n">9</span>
+	oButton = <span class="k">new</span> <span class="t">JButton</span>(<span class="s">" "</span>)
+	oButton.<span class="f">setFont</span>((<span class="k">new</span> <span class="t">Font</span>).@<span class="k">New</span>([<span class="s">"SansSerif"</span>,<span class="n">1</span>,<span class="n">40</span>]))
+	oButton.<span class="f">setActionCommand</span>(<span class="s">""</span> + nI)
+	oButton.<span class="f">addActionListener</span>(<span class="s">"onPlay"</span>)
+	aButtons + oButton
+	oGrid.<span class="f">add</span>(oButton)
+<span class="k">next</span>
+oStatus = <span class="k">new</span> <span class="t">JLabel</span>(<span class="s">"X plays"</span>)
+oStatus.<span class="f">setHorizontalAlignment</span>(<span class="n">0</span>)
+oNew = <span class="k">new</span> <span class="t">JButton</span>(<span class="s">"New game"</span>)
+oNew.<span class="f">addActionListener</span>(<span class="s">"onNew"</span>)
+oFrame.<span class="f">add</span>([oGrid,<span class="s">"Center"</span>])
+oSouth = <span class="k">new</span> <span class="t">JPanel</span>(<span class="k">new</span> <span class="t">BorderLayout</span>)
+oSouth.<span class="f">add</span>([oStatus,<span class="s">"Center"</span>])
+oSouth.<span class="f">add</span>([oNew,<span class="s">"East"</span>])
+oFrame.<span class="f">add</span>([oSouth,<span class="s">"South"</span>])
+oFrame.<span class="f">setSize</span>([<span class="n">300</span>,<span class="n">360</span>])
+oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
+oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
+jAutoClose()
+jMainLoop()
+
+<span class="k">func</span> <span class="f">onPlay</span> aArgs
+	nCell = <span class="n">0</span> + aArgs[<span class="n">1</span>].<span class="f">getActionCommand</span>()
+	<span class="k">if</span> lOver <span class="k">or</span> aBoard[nCell] != <span class="s">""</span>
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	aBoard[nCell] = cTurn
+	aButtons[nCell].<span class="f">setText</span>(cTurn)
+	<span class="k">if</span> winner(cTurn)
+		oStatus.<span class="f">setText</span>(cTurn + <span class="s">" wins!"</span>)
+		lOver = <span class="k">true</span>
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	<span class="k">if</span> <span class="k">not</span> find(aBoard,<span class="s">""</span>)
+		oStatus.<span class="f">setText</span>(<span class="s">"A draw"</span>)
+		lOver = <span class="k">true</span>
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	<span class="k">if</span> cTurn = <span class="s">"X"</span>
+		cTurn = <span class="s">"O"</span>
+	<span class="k">else</span>
+		cTurn = <span class="s">"X"</span>
+	<span class="k">ok</span>
+	oStatus.<span class="f">setText</span>(cTurn + <span class="s">" plays"</span>)
+
+<span class="k">func</span> <span class="f">onNew</span> aArgs
+	<span class="k">for</span> nI = <span class="n">1</span> <span class="k">to</span> <span class="n">9</span>
+		aBoard[nI] = <span class="s">""</span>
+		aButtons[nI].<span class="f">setText</span>(<span class="s">" "</span>)
+	<span class="k">next</span>
+	cTurn = <span class="s">"X"</span>
+	lOver = <span class="k">false</span>
+	oStatus.<span class="f">setText</span>(<span class="s">"X plays"</span>)
+
+<span class="c"># the eight lines of three cells</span>
+<span class="k">func</span> <span class="f">winner</span> cPlayer
+	aLines = [[<span class="n">1</span>,<span class="n">2</span>,<span class="n">3</span>],[<span class="n">4</span>,<span class="n">5</span>,<span class="n">6</span>],[<span class="n">7</span>,<span class="n">8</span>,<span class="n">9</span>],[<span class="n">1</span>,<span class="n">4</span>,<span class="n">7</span>],[<span class="n">2</span>,<span class="n">5</span>,<span class="n">8</span>],[<span class="n">3</span>,<span class="n">6</span>,<span class="n">9</span>],[<span class="n">1</span>,<span class="n">5</span>,<span class="n">9</span>],[<span class="n">3</span>,<span class="n">5</span>,<span class="n">7</span>]]
+	<span class="k">for</span> aLine <span class="k">in</span> aLines
+		<span class="k">if</span> aBoard[aLine[<span class="n">1</span>]] = cPlayer <span class="k">and</span> aBoard[aLine[<span class="n">2</span>]] = cPlayer <span class="k">and</span> aBoard[aLine[<span class="n">3</span>]] = cPlayer
+			<span class="k">return</span> <span class="k">true</span>
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	<span class="k">return</span> <span class="k">false</span></code></pre></div></details></div></div><div class="item" id="p-applications-unit-converter"><div class="pic"><img src="img/shots/app-UnitConverter.png" alt="Unit Converter"></div><div class="info"><h3>Unit Converter</h3><p>A unit converter: lengths, weights and temperatures. A combo box chooses the kind, two combos the units.</p><div class="run"><code>cd samples/UsingJava/applications/UnitConverter  then  ring UnitConverter.ring</code></div><details open><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A unit converter: lengths, weights and temperatures. A combo box chooses the kind, two combos the units.</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> <span class="s">"java.awt.event"</span> }
+
+<span class="c"># [name, [unit, factor to the base unit]...]; temperatures are a special case</span>
+aKinds = [
+	[<span class="s">"Length"</span>,[[<span class="s">"meter"</span>,<span class="n">1</span>],[<span class="s">"kilometer"</span>,<span class="n">1000</span>],[<span class="s">"centimeter"</span>,<span class="n">0.01</span>],[<span class="s">"mile"</span>,<span class="n">1609.344</span>],[<span class="s">"foot"</span>,<span class="n">0.3048</span>],[<span class="s">"inch"</span>,<span class="n">0.0254</span>]]],
+	[<span class="s">"Weight"</span>,[[<span class="s">"kilogram"</span>,<span class="n">1</span>],[<span class="s">"gram"</span>,<span class="n">0.001</span>],[<span class="s">"pound"</span>,<span class="n">0.45359237</span>],[<span class="s">"ounce"</span>,<span class="n">0.028349523</span>]]],
+	[<span class="s">"Temperature"</span>,[[<span class="s">"Celsius"</span>,<span class="n">1</span>],[<span class="s">"Fahrenheit"</span>,<span class="n">1</span>],[<span class="s">"Kelvin"</span>,<span class="n">1</span>]]]
+]
+
+oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Unit converter"</span>)
+oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)
+oFrame.<span class="f">setLayout</span>(<span class="k">new</span> <span class="t">GridLayout</span>)
+oPanel = <span class="k">new</span> <span class="t">JPanel</span>((<span class="k">new</span> <span class="t">GridLayout</span>).@<span class="k">New</span>([<span class="n">5</span>,<span class="n">2</span>,<span class="n">8</span>,<span class="n">8</span>]))
+oPanel.<span class="f">setBorder</span>(jStatic(<span class="s">"javax.swing.BorderFactory"</span>,<span class="s">"createEmptyBorder"</span>,[<span class="n">12</span>,<span class="n">12</span>,<span class="n">12</span>,<span class="n">12</span>]))
+oKind = <span class="k">new</span> <span class="t">JComboBox</span>
+<span class="k">for</span> aKind <span class="k">in</span> aKinds
+	oKind.<span class="f">addItem</span>(aKind[<span class="n">1</span>])
+<span class="k">next</span>
+oFrom = <span class="k">new</span> <span class="t">JComboBox</span>
+oTo = <span class="k">new</span> <span class="t">JComboBox</span>
+oValue = <span class="k">new</span> <span class="t">JTextField</span>(<span class="s">"1"</span>)
+oResult = <span class="k">new</span> <span class="t">JLabel</span>(<span class="s">""</span>)
+oResult.<span class="f">setFont</span>((<span class="k">new</span> <span class="t">Font</span>).@<span class="k">New</span>([<span class="s">"SansSerif"</span>,<span class="n">1</span>,<span class="n">16</span>]))
+oPanel.<span class="f">add</span>(<span class="k">new</span> <span class="t">JLabel</span>(<span class="s">"Kind"</span>))
+oPanel.<span class="f">add</span>(oKind)
+oPanel.<span class="f">add</span>(<span class="k">new</span> <span class="t">JLabel</span>(<span class="s">"From"</span>))
+oPanel.<span class="f">add</span>(oFrom)
+oPanel.<span class="f">add</span>(<span class="k">new</span> <span class="t">JLabel</span>(<span class="s">"To"</span>))
+oPanel.<span class="f">add</span>(oTo)
+oPanel.<span class="f">add</span>(<span class="k">new</span> <span class="t">JLabel</span>(<span class="s">"Value"</span>))
+oPanel.<span class="f">add</span>(oValue)
+oPanel.<span class="f">add</span>(<span class="k">new</span> <span class="t">JLabel</span>(<span class="s">"Result"</span>))
+oPanel.<span class="f">add</span>(oResult)
+oFrame.<span class="f">add</span>(oPanel)
+oFrame.<span class="f">setSize</span>([<span class="n">360</span>,<span class="n">260</span>])
+oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
+
+oKind.<span class="f">addActionListener</span>(<span class="s">"onKind"</span>)
+oFrom.<span class="f">addActionListener</span>(<span class="s">"onConvert"</span>)
+oTo.<span class="f">addActionListener</span>(<span class="s">"onConvert"</span>)
+oValue.<span class="f">addActionListener</span>(<span class="s">"onConvert"</span>)
+oValue.<span class="f">getDocument</span>().<span class="f">addDocumentListener</span>(<span class="s">"onConvert"</span>)
+oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
+onKind(<span class="k">NULL</span>)
+jAutoClose()
+jMainLoop()
+
+<span class="k">func</span> <span class="f">onKind</span> aArgs
+	nKind = oKind.<span class="f">getSelectedIndex</span>() + <span class="n">1</span>
+	oFrom.<span class="f">removeAllItems</span>()
+	oTo.<span class="f">removeAllItems</span>()
+	<span class="k">for</span> aUnit <span class="k">in</span> aKinds[nKind][<span class="n">2</span>]
+		oFrom.<span class="f">addItem</span>(aUnit[<span class="n">1</span>])
+		oTo.<span class="f">addItem</span>(aUnit[<span class="n">1</span>])
+	<span class="k">next</span>
+	oTo.<span class="f">setSelectedIndex</span>(<span class="n">1</span>)
+	onConvert(<span class="k">NULL</span>)
+
+<span class="k">func</span> <span class="f">onConvert</span> aArgs
+	nKind = oKind.<span class="f">getSelectedIndex</span>() + <span class="n">1</span>
+	nFrom = oFrom.<span class="f">getSelectedIndex</span>() + <span class="n">1</span>
+	nTo = oTo.<span class="f">getSelectedIndex</span>() + <span class="n">1</span>
+	<span class="k">if</span> nFrom &lt; <span class="n">1</span> <span class="k">or</span> nTo &lt; <span class="n">1</span>
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	cText = trim(oValue.<span class="f">getText</span>(<span class="k">NULL</span>))
+	<span class="k">if</span> cText = <span class="s">""</span> <span class="k">or</span> <span class="k">not</span> isNumber(cText)
+		oResult.<span class="f">setText</span>(<span class="s">"-"</span>)
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	nValue = <span class="n">0</span> + cText
+	<span class="k">if</span> nKind = <span class="n">3</span>
+		nResult = convertTemperature(nValue,nFrom,nTo)
+	<span class="k">else</span>
+		aUnits = aKinds[nKind][<span class="n">2</span>]
+		nResult = nValue * aUnits[nFrom][<span class="n">2</span>] / aUnits[nTo][<span class="n">2</span>]
+	<span class="k">ok</span>
+	oResult.<span class="f">setText</span>(<span class="s">""</span> + (floor(nResult * <span class="n">10000</span> + <span class="n">0.5</span>) / <span class="n">10000</span>))
+
+<span class="c"># 1 = Celsius, 2 = Fahrenheit, 3 = Kelvin: through Celsius</span>
+<span class="k">func</span> <span class="f">convertTemperature</span> nValue,nFrom,nTo
+	nCelsius = nValue
+	<span class="k">if</span> nFrom = <span class="n">2</span>
+		nCelsius = (nValue - <span class="n">32</span>) * <span class="n">5</span> / <span class="n">9</span>
+	<span class="k">but</span> nFrom = <span class="n">3</span>
+		nCelsius = nValue - <span class="n">273.15</span>
+	<span class="k">ok</span>
+	<span class="k">if</span> nTo = <span class="n">2</span>
+		<span class="k">return</span> nCelsius * <span class="n">9</span> / <span class="n">5</span> + <span class="n">32</span>
+	<span class="k">but</span> nTo = <span class="n">3</span>
+		<span class="k">return</span> nCelsius + <span class="n">273.15</span>
+	<span class="k">ok</span>
+	<span class="k">return</span> nCelsius</code></pre></div></details></div></div><div class="item" id="p-applications-word-counter"><div class="pic"><img src="img/shots/app-WordCounter.png" alt="Word Counter"></div><div class="info"><h3>Word Counter</h3><p>Word counter: type or paste text, the statistics and the most frequent words update while you type.</p><div class="run"><code>cd samples/UsingJava/applications/WordCounter  then  ring WordCounter.ring</code></div><details open><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Word counter: type or paste text, the statistics and the most frequent words update while you type.</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"javax.swing"</span> <span class="s">"javax.swing.event"</span> <span class="s">"java.awt"</span> }
+
+oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Word counter"</span>)
+oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)
+oText = <span class="k">new</span> <span class="t">JTextArea</span>(<span class="s">"Ring is a simple language. Java is a big platform. Ring can use the Java platform, and the Java platform can run Ring."</span>)
+oText.<span class="f">setLineWrap</span>(<span class="k">true</span>)
+oText.<span class="f">setWrapStyleWord</span>(<span class="k">true</span>)
+oStats = <span class="k">new</span> <span class="t">JLabel</span>(<span class="s">" "</span>)
+oTop = (<span class="k">new</span> <span class="t">JTextArea</span>).@<span class="k">New</span>([<span class="n">8</span>,<span class="n">20</span>])
+oTop.<span class="f">setEditable</span>(<span class="k">false</span>)
+oTop.<span class="f">setFont</span>((<span class="k">new</span> <span class="t">Font</span>).@<span class="k">New</span>([<span class="s">"Monospaced"</span>,<span class="n">0</span>,<span class="n">13</span>]))
+oSplit = (<span class="k">new</span> <span class="t">JSplitPane</span>).@<span class="k">New</span>([<span class="n">0</span>,<span class="k">new</span> <span class="t">JScrollPane</span>(oText),<span class="k">new</span> <span class="t">JScrollPane</span>(oTop)])
+oSplit.<span class="f">setDividerLocation</span>(<span class="n">130</span>)
+oFrame.<span class="f">add</span>([oSplit,<span class="s">"Center"</span>])
+oFrame.<span class="f">add</span>([oStats,<span class="s">"South"</span>])
+oFrame.<span class="f">setSize</span>([<span class="n">460</span>,<span class="n">380</span>])
+oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
+oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
+
+oText.<span class="f">getDocument</span>().<span class="f">addDocumentListener</span>(<span class="s">"onChange"</span>)
+update()
+jAutoClose()
+jMainLoop()
+
+<span class="k">func</span> <span class="f">onChange</span> aArgs
+	update()
+
+<span class="k">func</span> <span class="f">update</span>
+	cText = oText.<span class="f">getText</span>(<span class="k">NULL</span>)
+	aWords = words(cText)
+	aCount = []                                <span class="c"># [word, count] pairs, as a list with a lookup table</span>
+	aIndex = []
+	<span class="k">for</span> cWord <span class="k">in</span> aWords
+		nPos = find(aIndex,cWord)
+		<span class="k">if</span> nPos = <span class="n">0</span>
+			aIndex + cWord
+			aCount + [cWord,<span class="n">1</span>]
+		<span class="k">else</span>
+			aCount[nPos][<span class="n">2</span>]++
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	aCount = sort(aCount,<span class="n">2</span>)                    <span class="c"># by count, the biggest last</span>
+	oStats.<span class="f">setText</span>(<span class="s">" "</span> + len(aWords) + <span class="s">" words, "</span> + len(aIndex) + <span class="s">" different, "</span> + len(cText) + <span class="s">" characters"</span>)
+	cTop = <span class="s">""</span>
+	<span class="k">for</span> nI = len(aCount) <span class="k">to</span> Math.<span class="f">max</span>(<span class="n">1</span>,len(aCount) - <span class="n">9</span>) <span class="k">step</span> -<span class="n">1</span>
+		cTop += aCount[nI][<span class="n">1</span>] + <span class="s">" : "</span> + aCount[nI][<span class="n">2</span>] + nl
+	<span class="k">next</span>
+	oTop.<span class="f">setText</span>(cTop)
+
+<span class="k">func</span> <span class="f">words</span> cText
+	aList = []
+	cWord = <span class="s">""</span>
+	cText = lower(cText) + <span class="s">" "</span>
+	<span class="k">for</span> nI = <span class="n">1</span> <span class="k">to</span> len(cText)
+		cChar = cText[nI]
+		<span class="k">if</span> isalpha(cChar) <span class="k">or</span> cChar = <span class="s">"'"</span>
+			cWord += cChar
+		<span class="k">else</span>
+			<span class="k">if</span> cWord != <span class="s">""</span>
+				aList + cWord
+				cWord = <span class="s">""</span>
+			<span class="k">ok</span>
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	<span class="k">return</span> aList</code></pre></div></details></div></div></div>
+<div class="pager"><a href="#p-tut-21-animation"><small>Previous</small>Animation</a><a class="next" href="#p-samples"><small>Next</small>Samples with their output</a></div>
 <footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
 </article></section><section class="part" id="p-samples"><article>
 <h1>Samples with their output</h1><p class="lead">The console programs of the package: the source, and what each one prints when it runs.</p>
@@ -475,7 +1851,7 @@ oReader.<span class="f">close</span>()
 
 oFiles.<span class="f">delete</span>(oPath)
 ? oFiles.<span class="f">exists</span>(oPath,[])                   <span class="c"># 0</span></code></pre></div></details>
-<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>temp file: ringjava1195311439018509579.txt
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>temp file: ringjava8336812162039717640.txt
 33
 first line
 second line
@@ -737,7 +2113,7 @@ SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further detail
 1 First note 4.50
 2 Second note 3
 average: 3.75</code></pre></div>
-<div class="pager"><a href="#p-gui"><small>Previous</small>Windows and events</a><a class="next" href="#p-gallery-gui"><small>Next</small>Swing samples</a></div>
+<div class="pager"><a href="#p-applications"><small>Previous</small>Applications</a><a class="next" href="#p-gallery-gui"><small>Next</small>Swing samples</a></div>
 <footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
 </article></section><section class="part" id="p-gallery-gui"><article>
 <h1>Swing samples</h1><p class="lead">Ten windows, each with a screenshot made by the program itself, its source and the command that runs it.</p>
@@ -1398,8 +2774,7 @@ ring checkgenerated.ring                                                        
 <p><code>samples/UsingJava/tests</code> has the automated tests. A test file is a Ring program that loads <code>testlib.ring</code> and calls <code>jtCheck("name", actual, expected)</code>, <code>jtRaises(code, words)</code> and <code>jtSummary()</code>.</p>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>powershell samples/UsingJava/tests/run.ps1 [-Ring path\to\ring.exe] [-JavaHome C:\PL\Java\jdk-25.0.5.1]
 sh samples/UsingJava/tests/run.sh [path/to/ring]</code></pre></div>
-<div class="tablewrap"><table><thead><tr><th>File</th><th>What it tests</th></tr></thead><tbody><tr><td><code>t01_basics</code></td><td>static methods and fields, <code>StringBuilder</code>, <code>String</code>, Unicode, <code>Random</code></td></tr><tr><td><code>t02_collections</code></td><td><code>ArrayList</code>, <code>HashMap</code>, <code>TreeMap</code>, <code>TreeSet</code>, <code>ArrayDeque</code>, iterators, Ring lists as Java collections</td></tr><tr><td><code>t03_conversions</code></td><td>typed values, arrays, bytes, varargs, enums by name, null, <code>instanceof</code></td></tr><tr><td><code>t04_callbacks</code></td><td><code>Comparator</code>, streams, a thread, the other methods of an interface, errors in a callback, an executor</td></tr><tr><td><code>t05_errors</code></td><td>Java exceptions as Ring errors, the messages, <code>jLastException()</code></td></tr><tr><td><code>t06_time_io</code></td><td><code>java.time</code>, files, readers and writers, regex, <code>BigDecimal</code>, <code>BigInteger</code>, system properties</td></tr><tr><td><code>t07_dynamic</code></td><td><code>jNew</code>, <code>jStatic</code>, <code>jClass</code>, fields, boxing, automatic import</td></tr><tr><td><code>t08_memory</code></td><td>the release of Java objects when Ring drops them</td></tr><tr><td><code>t09_classpath</code></td><td><code>jClasspath</code> with a jar of your own, its interface as a callback, the classes made by the generator for the jar</td></tr><tr><td><code>t10_named</code></td><td>named values, <code>NULL</code>, a list of values, <code>@New</code>, <code>@toString</code></td></tr><tr><td><code>t11_gui</code></td><td>Swing without a display (headless): listeners, events inside calls, models, timers, <code>jInvokeLater</code></td></tr><tr><td><code>t12_maven</code></td><td>the Maven resolver on an offline repository: POM parents, BOMs, profiles, exclusions, ranges, cache</td></tr><tr><td><code>t13_jdbc</code></td><td>JDBC helpers with a fake driver (<code>data/fakedb.jar</code>)</td></tr></tbody></table></div>
-<div class="tablewrap"><table><thead><tr><th><code>t14_statics</code></th><th>the global objects <code>System</code>, <code>Math</code>, <code>Integer</code>, <code>String</code> ... and the lazy start of the JVM</th></tr></thead><tbody></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>File</th><th>What it tests</th></tr></thead><tbody><tr><td><code>t01_basics</code></td><td>static methods and fields, <code>StringBuilder</code>, <code>String</code>, Unicode, <code>Random</code></td></tr><tr><td><code>t02_collections</code></td><td><code>ArrayList</code>, <code>HashMap</code>, <code>TreeMap</code>, <code>TreeSet</code>, <code>ArrayDeque</code>, iterators, Ring lists as Java collections</td></tr><tr><td><code>t03_conversions</code></td><td>typed values, arrays, bytes, varargs, enums by name, null, <code>instanceof</code></td></tr><tr><td><code>t04_callbacks</code></td><td><code>Comparator</code>, streams, a thread, the other methods of an interface, errors in a callback, an executor</td></tr><tr><td><code>t05_errors</code></td><td>Java exceptions as Ring errors, the messages, <code>jLastException()</code></td></tr><tr><td><code>t06_time_io</code></td><td><code>java.time</code>, files, readers and writers, regex, <code>BigDecimal</code>, <code>BigInteger</code>, system properties</td></tr><tr><td><code>t07_dynamic</code></td><td><code>jNew</code>, <code>jStatic</code>, <code>jClass</code>, fields, boxing, automatic import</td></tr><tr><td><code>t08_memory</code></td><td>the release of Java objects when Ring drops them</td></tr><tr><td><code>t09_classpath</code></td><td><code>jClasspath</code> with a jar of your own, its interface as a callback, the classes made by the generator for the jar</td></tr><tr><td><code>t10_named</code></td><td>named values, <code>NULL</code>, a list of values, <code>@New</code>, <code>@toString</code></td></tr><tr><td><code>t11_gui</code></td><td>Swing without a display (headless): listeners, events inside calls, models, timers, <code>jInvokeLater</code></td></tr><tr><td><code>t12_maven</code></td><td>the Maven resolver on an offline repository: POM parents, BOMs, profiles, exclusions, ranges, cache</td></tr><tr><td><code>t13_jdbc</code></td><td>JDBC helpers with a fake driver (<code>data/fakedb.jar</code>)</td></tr><tr><td><code>t14_statics</code></td><td>the global objects <code>System</code>, <code>Math</code>, <code>Integer</code>, <code>String</code> ... and the lazy start of the JVM</td></tr><tr><td><code>t15_bundle</code></td><td><code>bundle.ring</code>: the generated classes next to a program made by ring2exe</td></tr><tr><td><code>t16_tutorials</code></td><td>every tutorial and every application runs without an error (the windows close by themselves; needs the package installed and a display)</td></tr></tbody></table></div>
 <p>The windows of the samples are checked by <code>samples/UsingJava/gui/run_all.ps1</code> (needs a display; each window closes by itself).</p>
 <p>The generator is checked by <code>tools/javatools/checkgenerated.ring</code>, which loads every generated package.</p>
 <h2 id="p-testing-samples-and-tests">Samples and tests<a class="anchor" href="#p-testing-samples-and-tests">#</a></h2>

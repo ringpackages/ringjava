@@ -94,6 +94,10 @@ Class DescriptorSupport from Object
 		java_do("call",[nHandle,"removeField",P1])
 		return self
 
+	Func @setField P1,P2
+		java_do("call",[nHandle,"setField",P1,P2])
+		return self
+
 	Func setFields P1,P2
 		java_do("call",[nHandle,"setFields",P1,P2])
 		return self

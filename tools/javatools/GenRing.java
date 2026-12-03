@@ -233,7 +233,7 @@ public class GenRing {
 		Map<String, Group> out = new LinkedHashMap<>();
 		for (Map.Entry<String, Map<Integer, Group>> e : byName.entrySet()) {
 			String ring = ringMember(e.getValue().values().iterator().next().javaName);
-			if (RESERVED.contains(ring.toLowerCase())) continue;
+			if (RESERVED.contains(ring.toLowerCase()) && !ring.startsWith("@")) ring = "@" + ring; // a Java method with the name of a JavaObject method (Collectors.toList) is @name
 			if (e.getKey().equals("tostring")) {
 				// toString() is the method of every object; the forms with parameters are @toString(...)
 				e.getValue().remove(0);

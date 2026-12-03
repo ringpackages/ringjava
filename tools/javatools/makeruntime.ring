@@ -1,8 +1,8 @@
 # Makes a small Java runtime for programs that are given to other people (ring2exe -java): ring tools/javatools/makeruntime.ring [folder] [modules]
 #
 # jlink of the JDK builds a runtime with only the modules that the program needs. The folder (default: ring/bin/jre) is found by ring_java next to the library, before JAVA_HOME,
-# so the program runs on a computer that has no Java. The default modules are java.se (all the standard modules, about 60 MB for Windows) and the two that Maven packages
-# often need; a program that uses only java.base and java.desktop can use the modules "java.base,java.desktop,java.logging,java.sql" for a smaller folder.
+# so the program runs on a computer that has no Java. The default modules are java.se (all the standard modules, about 60 MB for Windows), the ones that Maven packages
+# often need, jdk.httpserver (com.sun.net.httpserver) and jdk.compiler (javax.tools: compile Java from Ring); a program that uses only java.base and java.desktop can use the modules "java.base,java.desktop,java.logging,java.sql" for a smaller folder.
 #
 #   ring makeruntime.ring                           bin/jre with java.se
 #   ring makeruntime.ring ../../bin/jre java.base,java.desktop,java.logging
@@ -14,7 +14,7 @@ func main
 	cHere = substr(filename(),"\","/")
 	cHere = left(cHere,len(cHere) - len(lastPart(cHere)))
 	cFolder = cHere + "../../bin/jre"
-	cModules = "java.se,jdk.unsupported,jdk.crypto.ec,jdk.localedata"
+	cModules = "java.se,jdk.unsupported,jdk.crypto.ec,jdk.localedata,jdk.httpserver,jdk.compiler"
 	if len(sysargv) >= 3
 		cFolder = sysargv[3]
 	ok
