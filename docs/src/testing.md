@@ -36,6 +36,7 @@ sh samples/UsingJava/tests/run.sh [path/to/ring]
 | `t26_charts` | the shapes of `JCanvas` (arcs, polygons, round rectangles), the axis scale, and each kind of `JChart` by counting the pixels of its colors |
 | `t23_web` | `JavaWebServer` with `jHttpGet` and `jHttpPost` in one program: routes, parameters, forms, JSON, errors, headers |
 | `t24_maven_central` | ten packages of Maven Central (Gson, Guava, commons-io, ...) downloaded and called; skipped when offline |
+| `t27_maven_central2` | ten more packages of Maven Central (commons-math3, commons-compress, ICU4J, Bouncy Castle, OkHttp, ...) downloaded and called; skipped when offline |
 | `t25_selftest` | every application started with `--selftest`: its own checks pass and its status is 0 |
 | `t16_tutorials` | every tutorial and every application runs without an error (the windows close by themselves; needs the package installed and a display) |
 
@@ -43,7 +44,7 @@ The windows of the samples are checked by `samples/UsingJava/gui/run_all.ps1` or
 
 ## Linux
 
-The same tests run on Linux (tried on Ubuntu with Ring 1.28 and JDK 21: 26 files, all checks pass, about two minutes). `JAVA_HOME` names the JDK, and `libring.so` (and `libring_java.so`) must be found by the loader when Ring is built as a shared library:
+The same tests run on Linux (tried on Ubuntu with Ring 1.28 and JDK 21: 27 files, all checks pass, about two minutes). `JAVA_HOME` names the JDK, and `libring.so` (and `libring_java.so`) must be found by the loader when Ring is built as a shared library:
 
 ```
 export JAVA_HOME=$HOME/jdk/jdk-21

@@ -35,7 +35,7 @@ oList.add("Java")
 | [Applications](applications.html) | 47 complete programs, each with a self test |
 | [Gallery](gallery.html) | every window of the package with its screenshot, source and command |
 | [Maven packages](maven.html) | `jMaven`: any package of Maven Central, with its dependencies |
-| [Maven packages tried](maven-audit.html) | ten packages of Maven Central used for real, and what was found |
+| [Maven packages tried](maven-audit.html) | twenty packages of Maven Central used for real, and what was found |
 | [Databases](jdbc.html) | JDBC: `jSqlConnect`, `jSqlQuery`, `jSqlExec`, and `JavaDatabase` (tables and rows without SQL) |
 | [Web server](web.html) | `JavaWebServer`, `jHttpGet`, `jWebJson`: a web server and a client in Ring |
 | [JavaFX](javafx.html) | `jJavaFX`: JavaFX windows from Ring |
