@@ -8,6 +8,7 @@ using {
 
 nSecret = 0
 nAttempts = 0
+lWon = false		# the number was found: more guesses are ignored
 nBest = 0
 
 oFrame = new JFrame("Guess the number")
@@ -47,11 +48,15 @@ func onGuess aArgs
 func newGame
 	nSecret = random(99) + 1
 	nAttempts = 0
+	lWon = false
 	oHint.setText("Take a guess")
 	oHistory.clear()
 	oGuess.setValue(50)
 
 func guess nNumber
+	if lWon
+		return
+	ok
 	nAttempts++
 	if nNumber < nSecret
 		cResult = "too low"
@@ -62,6 +67,7 @@ func guess nNumber
 	ok
 	oHistory.insertElementAt("" + nAttempts + ". " + nNumber + " is " + cResult,0)
 	if cResult = "correct"
+		lWon = true
 		oHint.setText("Yes! " + nNumber + " in " + nAttempts + " attempts")
 		if nBest = 0 or nAttempts < nBest
 			nBest = nAttempts

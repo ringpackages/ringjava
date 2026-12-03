@@ -47,7 +47,7 @@ func update
 		ok
 	next
 	aCount = sort(aCount,2)                    # by count, the biggest last
-	oStats.setText(" " + len(aWords) + " words, " + len(aIndex) + " different, " + len(cText) + " characters")
+	oStats.setText(" " + len(aWords) + " words, " + len(aIndex) + " different, " + oText.getDocument().getLength() + " characters")
 	cTop = ""
 	for nI = len(aCount) to Math.max(1,len(aCount) - 9) step -1
 		cTop += aCount[nI][1] + " : " + aCount[nI][2] + nl
@@ -60,7 +60,7 @@ func words cText
 	cText = lower(cText) + " "
 	for nI = 1 to len(cText)
 		cChar = cText[nI]
-		if isalpha(cChar) or cChar = "'"
+		if isalpha(cChar) or cChar = "'" or ascii(cChar) > 127	# the bytes of a UTF-8 letter (Arabic, accents) are above 127
 			cWord += cChar
 		else
 			if cWord != ""
@@ -76,4 +76,6 @@ func selfTest
 	aChecks = []
 	oText.setText("a b a")
 	aChecks + ["the statistics",oStats.getText()," 3 words, 2 different, 5 characters"]
+	aArabic = char(216) + char(167) + char(216) + char(168) + " " + char(216) + char(167)
+	aChecks + ["letters that are not ASCII stay in a word",len(words(aArabic)),2]
 	return aChecks

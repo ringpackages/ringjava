@@ -84,6 +84,9 @@ func onChange aArgs
 func typed
 	cTyped = oInput.getText()
 	if cTyped = "" or cTarget = ""
+		if cTyped = ""
+			lStarted = false		# an empty box starts again: the clock runs from the next first key
+		ok
 		return
 	but not lStarted
 		nStartTime = java_now()

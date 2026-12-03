@@ -7,6 +7,7 @@ using {
 }
 
 lUpdating = false
+aLast = ["","",""]		# the text that each box had when it was last converted
 
 oFrame = new JFrame("Temperature converter")
 oFrame.setDefaultCloseOperation(2)
@@ -59,32 +60,41 @@ func formatNumber nValue
 	ok
 	return cText
 
-func show oBox, nValue
+func show oBox, nBox, nValue
 	oBox.setText(formatNumber(nValue))
+	aLast[nBox] = oBox.getText()
+
+# a key that does not change the text (Tab, Shift, the arrows) must not convert again: the other boxes are rounded and would overwrite what was typed
+func changed nBox, cText
+	if aLast[nBox] = cText
+		return false
+	ok
+	aLast[nBox] = cText
+	return true
 
 func fromCelsius
-	if not isValidNumber(oCelsius.getText())
+	if not changed(1,oCelsius.getText()) or not isValidNumber(oCelsius.getText())
 		return
 	ok
 	nValue = number(oCelsius.getText())
-	show(oFahrenheit,nValue * 9 / 5 + 32)
-	show(oKelvin,nValue + 273.15)
+	show(oFahrenheit,2,nValue * 9 / 5 + 32)
+	show(oKelvin,3,nValue + 273.15)
 
 func fromFahrenheit
-	if not isValidNumber(oFahrenheit.getText())
+	if not changed(2,oFahrenheit.getText()) or not isValidNumber(oFahrenheit.getText())
 		return
 	ok
 	nValue = (number(oFahrenheit.getText()) - 32) * 5 / 9
-	show(oCelsius,nValue)
-	show(oKelvin,nValue + 273.15)
+	show(oCelsius,1,nValue)
+	show(oKelvin,3,nValue + 273.15)
 
 func fromKelvin
-	if not isValidNumber(oKelvin.getText())
+	if not changed(3,oKelvin.getText()) or not isValidNumber(oKelvin.getText())
 		return
 	ok
 	nValue = number(oKelvin.getText()) - 273.15
-	show(oCelsius,nValue)
-	show(oFahrenheit,nValue * 9 / 5 + 32)
+	show(oCelsius,1,nValue)
+	show(oFahrenheit,2,nValue * 9 / 5 + 32)
 
 # the checks of --selftest: a list of [name, actual, expected]
 func selfTest

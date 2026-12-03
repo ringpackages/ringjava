@@ -73,6 +73,9 @@ func onFlip aArgs
 func onHalf aArgs
 	nWidth = floor(oImage.getWidth() / 2)
 	nHeight = floor(oImage.getHeight() / 2)
+	if nWidth < 1 or nHeight < 1		# a picture of one pixel cannot get smaller (a size of 0 is an error)
+		return
+	ok
 	oNew = (new BufferedImage).@New([nWidth,nHeight,1])
 	oG = oNew.createGraphics()
 	oG.setRenderingHint(jGetStatic("java.awt.RenderingHints","KEY_INTERPOLATION"),jGetStatic("java.awt.RenderingHints","VALUE_INTERPOLATION_BILINEAR"))

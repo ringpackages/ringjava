@@ -65,7 +65,7 @@ func refresh
 	ok
 	cText = trim(oSearch.getText())
 	if cText != ""
-		oQuery = oQuery.filter("substr(x[4],'" + cText + "') > 0")
+		oQuery = oQuery.filter("substr(x[4],'" + quoted(cText) + "') > 0")
 	ok
 	aShown = oQuery.toList()
 	oModel.setRowCount(0)
@@ -74,6 +74,10 @@ func refresh
 	next
 	aCounts = jQuery(aEntries).groupBy("x[2]").map("x[1] + ' ' + len(x[2])").toList()
 	oSummary.setText(" " + len(aShown) + " of " + len(aEntries) + " lines   (" + jQuery(aCounts).join(", ") + ")")
+
+# a text inside the quotes of a query: a quote in it would end the text early and the query would be an error
+func quoted cText
+	return substr(cText,"'","' + char(39) + '")
 
 func onRefresh aArgs
 	refresh()
@@ -95,4 +99,8 @@ func selfTest
 	refresh()
 	aChecks + ["a search in a level",oModel.getRowCount(),2]
 	aChecks + ["the first entry",aEntries[1][1],"12:00:00"]
+	oSearch.setText("it's")
+	refresh()
+	aChecks + ["a quote in the search is not an error",oModel.getRowCount(),0]
+	oSearch.setText("")
 	return aChecks

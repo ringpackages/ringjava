@@ -88,13 +88,29 @@ func drawChart
 
 func onAdd aArgs
 	cAmount = trim(oAmount.getText())
-	if cAmount = "" or not isnumber(0 + cAmount)
+	if cAmount = "" or not isDecimal(cAmount)
+		oTotal.setText(" The amount must be a number")
 		return
 	ok
 	oDb.insert("Expenses",[["Spent",oDay.getText()],["Category",oCategory.getSelectedItem()],["Amount",0 + cAmount],["Note",oNote.getText()]])
 	oAmount.setText("")
 	oNote.setText("")
 	refresh()
+
+# digits with at most one point: "12", "3.50" (text such as "abc" would become 0 and be stored as an expense of 0)
+func isDecimal cText
+	nPoints = 0
+	nDigits = 0
+	for nPos = 1 to len(cText)
+		if cText[nPos] = "."
+			nPoints++
+		but isdigit(cText[nPos])
+			nDigits++
+		else
+			return false
+		ok
+	next
+	return nPoints <= 1 and nDigits > 0
 
 func onDelete aArgs
 	nRow = oTable.getSelectedRow()
@@ -114,4 +130,9 @@ func selfTest
 	oTable.setRowSelectionInterval(0,0)
 	oDelete.doClick()
 	aChecks + ["Delete",oModel.getRowCount(),5]
+	oAmount.setText("abc")
+	nRowsBefore = oDb.count("Expenses")
+	oAdd.doClick()
+	aChecks + ["text is not an amount",oDb.count("Expenses"),nRowsBefore]
+	aChecks + ["decimal numbers",isDecimal("3.50") and not isDecimal("1.2.3") and not isDecimal(".") and not isDecimal("12a"),true]
 	return aChecks

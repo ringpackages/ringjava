@@ -1700,13 +1700,29 @@ oDb.<span class="f">close</span>()
 
 <span class="k">func</span> <span class="f">onAdd</span> aArgs
 	cAmount = trim(oAmount.<span class="f">getText</span>())
-	<span class="k">if</span> cAmount = <span class="s">""</span> <span class="k">or</span> <span class="k">not</span> isnumber(<span class="n">0</span> + cAmount)
+	<span class="k">if</span> cAmount = <span class="s">""</span> <span class="k">or</span> <span class="k">not</span> isDecimal(cAmount)
+		oTotal.<span class="f">setText</span>(<span class="s">" The amount must be a number"</span>)
 		<span class="k">return</span>
 	<span class="k">ok</span>
 	oDb.<span class="f">insert</span>(<span class="s">"Expenses"</span>,[[<span class="s">"Spent"</span>,oDay.<span class="f">getText</span>()],[<span class="s">"Category"</span>,oCategory.<span class="f">getSelectedItem</span>()],[<span class="s">"Amount"</span>,<span class="n">0</span> + cAmount],[<span class="s">"Note"</span>,oNote.<span class="f">getText</span>()]])
 	oAmount.<span class="f">setText</span>(<span class="s">""</span>)
 	oNote.<span class="f">setText</span>(<span class="s">""</span>)
 	refresh()
+
+<span class="c"># digits with at most one point: "12", "3.50" (text such as "abc" would become 0 and be stored as an expense of 0)</span>
+<span class="k">func</span> <span class="f">isDecimal</span> cText
+	nPoints = <span class="n">0</span>
+	nDigits = <span class="n">0</span>
+	<span class="k">for</span> nPos = <span class="n">1</span> <span class="k">to</span> len(cText)
+		<span class="k">if</span> cText[nPos] = <span class="s">"."</span>
+			nPoints++
+		<span class="k">but</span> isdigit(cText[nPos])
+			nDigits++
+		<span class="k">else</span>
+			<span class="k">return</span> <span class="k">false</span>
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	<span class="k">return</span> nPoints &lt;= <span class="n">1</span> <span class="k">and</span> nDigits &gt; <span class="n">0</span>
 
 <span class="k">func</span> <span class="f">onDelete</span> aArgs
 	nRow = oTable.<span class="f">getSelectedRow</span>()
@@ -1726,6 +1742,11 @@ oDb.<span class="f">close</span>()
 	oTable.<span class="f">setRowSelectionInterval</span>(<span class="n">0</span>,<span class="n">0</span>)
 	oDelete.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"Delete"</span>,oModel.<span class="f">getRowCount</span>(),<span class="n">5</span>]
+	oAmount.<span class="f">setText</span>(<span class="s">"abc"</span>)
+	nRowsBefore = oDb.<span class="f">count</span>(<span class="s">"Expenses"</span>)
+	oAdd.<span class="f">doClick</span>()
+	aChecks + [<span class="s">"text is not an amount"</span>,oDb.<span class="f">count</span>(<span class="s">"Expenses"</span>),nRowsBefore]
+	aChecks + [<span class="s">"decimal numbers"</span>,isDecimal(<span class="s">"3.50"</span>) <span class="k">and</span> <span class="k">not</span> isDecimal(<span class="s">"1.2.3"</span>) <span class="k">and</span> <span class="k">not</span> isDecimal(<span class="s">"."</span>) <span class="k">and</span> <span class="k">not</span> isDecimal(<span class="s">"12a"</span>),<span class="k">true</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="fifteen-puzzle"><div class="pic"><img src="img/shots/app-FifteenPuzzle.png" alt="Fifteen Puzzle" loading="lazy"></div><div class="info"><h3>Fifteen Puzzle</h3><p>Fifteen puzzle: slide the tiles into order. A tile next to the empty cell moves when you click it.</p><div class="run"><code>cd samples/UsingJava/applications/FifteenPuzzle  then  ring FifteenPuzzle.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Fifteen puzzle: slide the tiles into order. A tile next to the empty cell moves when you click it.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
@@ -2562,6 +2583,9 @@ jMainLoop()
 <span class="k">func</span> <span class="f">onHalf</span> aArgs
 	nWidth = floor(oImage.<span class="f">getWidth</span>() / <span class="n">2</span>)
 	nHeight = floor(oImage.<span class="f">getHeight</span>() / <span class="n">2</span>)
+	<span class="k">if</span> nWidth &lt; <span class="n">1</span> <span class="k">or</span> nHeight &lt; <span class="n">1</span>		<span class="c"># a picture of one pixel cannot get smaller (a size of 0 is an error)</span>
+		<span class="k">return</span>
+	<span class="k">ok</span>
 	oNew = (<span class="k">new</span> <span class="t">BufferedImage</span>).@<span class="k">New</span>([<span class="t">nWidth</span>,nHeight,<span class="n">1</span>])
 	oG = oNew.<span class="f">createGraphics</span>()
 	oG.<span class="f">setRenderingHint</span>(jGetStatic(<span class="s">"java.awt.RenderingHints"</span>,<span class="s">"KEY_INTERPOLATION"</span>),jGetStatic(<span class="s">"java.awt.RenderingHints"</span>,<span class="s">"VALUE_INTERPOLATION_BILINEAR"</span>))
@@ -2809,9 +2833,11 @@ jMainLoop()
 
 <span class="k">func</span> <span class="f">newGame</span>
 	aLights = list(C_SIZE * C_SIZE)
-	<span class="k">for</span> nStep = <span class="n">1</span> <span class="k">to</span> <span class="n">12</span>                 <span class="c"># random presses keep the game solvable</span>
-		flip(random(C_SIZE * C_SIZE - <span class="n">1</span>) + <span class="n">1</span>)
-	<span class="k">next</span>
+	<span class="k">while</span> lightsOn() = <span class="n">0</span>                <span class="c"># random presses keep the game solvable; they can cancel each other, so press again</span>
+		<span class="k">for</span> nStep = <span class="n">1</span> <span class="k">to</span> <span class="n">12</span>
+			flip(random(C_SIZE * C_SIZE - <span class="n">1</span>) + <span class="n">1</span>)
+		<span class="k">next</span>
+	<span class="k">end</span>
 	nPresses = <span class="n">0</span>
 	showLights()
 
@@ -3011,7 +3037,7 @@ jMainLoop()
 	<span class="k">ok</span>
 	cText = trim(oSearch.<span class="f">getText</span>())
 	<span class="k">if</span> cText != <span class="s">""</span>
-		oQuery = oQuery.<span class="f">filter</span>(<span class="s">"substr(x[4],'"</span> + cText + <span class="s">"') &gt; 0"</span>)
+		oQuery = oQuery.<span class="f">filter</span>(<span class="s">"substr(x[4],'"</span> + quoted(cText) + <span class="s">"') &gt; 0"</span>)
 	<span class="k">ok</span>
 	aShown = oQuery.<span class="f">toList</span>()
 	oModel.<span class="f">setRowCount</span>(<span class="n">0</span>)
@@ -3020,6 +3046,10 @@ jMainLoop()
 	<span class="k">next</span>
 	aCounts = jQuery(aEntries).<span class="f">groupBy</span>(<span class="s">"x[2]"</span>).<span class="f">map</span>(<span class="s">"x[1] + ' ' + len(x[2])"</span>).<span class="f">toList</span>()
 	oSummary.<span class="f">setText</span>(<span class="s">" "</span> + len(aShown) + <span class="s">" of "</span> + len(aEntries) + <span class="s">" lines   ("</span> + jQuery(aCounts).<span class="f">join</span>(<span class="s">", "</span>) + <span class="s">")"</span>)
+
+<span class="c"># a text inside the quotes of a query: a quote in it would end the text early and the query would be an error</span>
+<span class="k">func</span> <span class="f">quoted</span> cText
+	<span class="k">return</span> substr(cText,<span class="s">"'"</span>,<span class="s">"' + char(39) + '"</span>)
 
 <span class="k">func</span> <span class="f">onRefresh</span> aArgs
 	refresh()
@@ -3041,6 +3071,10 @@ jMainLoop()
 	refresh()
 	aChecks + [<span class="s">"a search in a level"</span>,oModel.<span class="f">getRowCount</span>(),<span class="n">2</span>]
 	aChecks + [<span class="s">"the first entry"</span>,aEntries[<span class="n">1</span>][<span class="n">1</span>],<span class="s">"12:00:00"</span>]
+	oSearch.<span class="f">setText</span>(<span class="s">"it's"</span>)
+	refresh()
+	aChecks + [<span class="s">"a quote in the search is not an error"</span>,oModel.<span class="f">getRowCount</span>(),<span class="n">0</span>]
+	oSearch.<span class="f">setText</span>(<span class="s">""</span>)
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="login-form"><div class="pic"><img src="img/shots/app-LoginForm.png" alt="Login Form" loading="lazy"></div><div class="info"><h3>Login Form</h3><p>Login form: validation, a SHA-256 hash of the password and a limit of three attempts.</p><div class="run"><code>cd samples/UsingJava/applications/LoginForm  then  ring LoginForm.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Login form: validation, a SHA-256 hash of the password and a limit of three attempts.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
@@ -3247,6 +3281,7 @@ jAutoClose()
 jMainLoop()
 
 <span class="k">func</span> <span class="f">shuffleCards</span>
+	oHide.<span class="f">stop</span>()		<span class="c"># a pending turn back must not hide a card of the new game</span>
 	aCards = []
 	<span class="k">for</span> cSymbol <span class="k">in</span> aSymbols
 		aCards + cSymbol
@@ -3528,13 +3563,23 @@ jMainLoop()
 	<span class="k">ok</span>
 	oFrame.<span class="f">setTitle</span>(<span class="s">"Notepad - "</span> + cName)
 
+<span class="c"># true when nothing would be lost: no changes, or the user agrees to drop them</span>
+<span class="k">func</span> <span class="f">discardOk</span>
+	<span class="k">return</span> (<span class="k">not</span> lChanged) <span class="k">or</span> jConfirm(<span class="s">"Discard the changes?"</span>,<span class="s">"Notepad"</span>)
+
 <span class="k">func</span> <span class="f">onNew</span> aArgs
+	<span class="k">if</span> <span class="k">not</span> discardOk()
+		<span class="k">return</span>
+	<span class="k">ok</span>
 	oText.<span class="f">setText</span>(<span class="s">""</span>)
 	cFile = <span class="s">""</span>
 	lChanged = <span class="k">false</span>
 	title()
 
 <span class="k">func</span> <span class="f">onOpen</span> aArgs
+	<span class="k">if</span> <span class="k">not</span> discardOk()
+		<span class="k">return</span>
+	<span class="k">ok</span>
 	oChooser = <span class="k">new</span> <span class="t">JFileChooser</span>
 	<span class="k">if</span> oChooser.<span class="f">showOpenDialog</span>(oFrame) = <span class="n">0</span>
 		openFile(oChooser.<span class="f">getSelectedFile</span>().<span class="f">getAbsolutePath</span>())
@@ -3568,6 +3613,9 @@ jMainLoop()
 	<span class="k">ok</span>
 
 <span class="k">func</span> <span class="f">onExit</span> aArgs
+	<span class="k">if</span> <span class="k">not</span> discardOk()
+		<span class="k">return</span>
+	<span class="k">ok</span>
 	oFrame.<span class="f">dispose</span>()
 
 <span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
@@ -3590,6 +3638,7 @@ using {
 
 nSecret = <span class="n">0</span>
 nAttempts = <span class="n">0</span>
+lWon = <span class="k">false</span>		<span class="c"># the number was found: more guesses are ignored</span>
 nBest = <span class="n">0</span>
 
 oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Guess the number"</span>)
@@ -3629,11 +3678,15 @@ jMainLoop()
 <span class="k">func</span> <span class="f">newGame</span>
 	nSecret = random(<span class="n">99</span>) + <span class="n">1</span>
 	nAttempts = <span class="n">0</span>
+	lWon = <span class="k">false</span>
 	oHint.<span class="f">setText</span>(<span class="s">"Take a guess"</span>)
 	oHistory.<span class="f">clear</span>()
 	oGuess.<span class="f">setValue</span>(<span class="n">50</span>)
 
 <span class="k">func</span> <span class="f">guess</span> nNumber
+	<span class="k">if</span> lWon
+		<span class="k">return</span>
+	<span class="k">ok</span>
 	nAttempts++
 	<span class="k">if</span> nNumber &lt; nSecret
 		cResult = <span class="s">"too low"</span>
@@ -3644,6 +3697,7 @@ jMainLoop()
 	<span class="k">ok</span>
 	oHistory.<span class="f">insertElementAt</span>(<span class="s">""</span> + nAttempts + <span class="s">". "</span> + nNumber + <span class="s">" is "</span> + cResult,<span class="n">0</span>)
 	<span class="k">if</span> cResult = <span class="s">"correct"</span>
+		lWon = <span class="k">true</span>
 		oHint.<span class="f">setText</span>(<span class="s">"Yes! "</span> + nNumber + <span class="s">" in "</span> + nAttempts + <span class="s">" attempts"</span>)
 		<span class="k">if</span> nBest = <span class="n">0</span> <span class="k">or</span> nAttempts &lt; nBest
 			nBest = nAttempts
@@ -3684,6 +3738,7 @@ nStartX = <span class="n">0</span>
 nStartY = <span class="n">0</span>
 nLastX = <span class="n">0</span>
 nLastY = <span class="n">0</span>
+lDown = <span class="k">false</span>		<span class="c"># true between a press and a release</span>
 
 oTool = jCombo([<span class="s">"Pen"</span>,<span class="s">"Line"</span>,<span class="s">"Rectangle"</span>,<span class="s">"Oval"</span>,<span class="s">"Eraser"</span>],<span class="s">""</span>)
 oSize = jSlider(<span class="n">1</span>,<span class="n">20</span>,<span class="n">3</span>,<span class="s">"onSize"</span>)
@@ -3728,12 +3783,17 @@ jMainLoop()
 	<span class="k">ok</span>
 
 <span class="k">func</span> <span class="f">onPress</span> nX, nY
+	lDown = <span class="k">true</span>
 	nStartX = nX
 	nStartY = nY
 	nLastX = nX
 	nLastY = nY
 
 <span class="k">func</span> <span class="f">onDrag</span> nX, nY
+	<span class="k">if</span> <span class="k">not</span> lDown		<span class="c"># a drag whose press was missed (for example the click that activated the window): start the stroke here</span>
+		onPress(nX,nY)
+		<span class="k">return</span>
+	<span class="k">ok</span>
 	cTool = oTool.<span class="f">getSelectedItem</span>()
 	<span class="k">if</span> cTool = <span class="s">"Pen"</span>
 		oCanvas.<span class="f">color</span>(cColour)
@@ -3749,6 +3809,10 @@ jMainLoop()
 	oStatus.<span class="f">setText</span>(<span class="s">" "</span> + nX + <span class="s">", "</span> + nY)
 
 <span class="k">func</span> <span class="f">onRelease</span> nX, nY
+	<span class="k">if</span> <span class="k">not</span> lDown
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	lDown = <span class="k">false</span>
 	cTool = oTool.<span class="f">getSelectedItem</span>()
 	nLeft = smaller(nStartX,nX)
 	nTop = smaller(nStartY,nY)
@@ -3782,6 +3846,17 @@ jMainLoop()
 	aChecks + [<span class="s">"a colour button"</span>,cColour,<span class="s">"red"</span>]
 	oClear.<span class="f">doClick</span>()
 	aChecks + [<span class="s">"Clear"</span>,oCanvas.<span class="f">pixel</span>(<span class="n">10</span>,<span class="n">20</span>),<span class="n">16777215</span>]
+	<span class="c"># a drag without its press (the click that activates the window) draws nothing: no line from the old position</span>
+	oClear.<span class="f">doClick</span>()
+	oTool.<span class="f">setSelectedIndex</span>(<span class="n">0</span>)
+	onRelease(<span class="n">0</span>,<span class="n">0</span>)
+	onDrag(<span class="n">300</span>,<span class="n">300</span>)
+	onDrag(<span class="n">310</span>,<span class="n">300</span>)
+	aChecks + [<span class="s">"no stray line before the first press"</span>,oCanvas.<span class="f">pixel</span>(<span class="n">150</span>,<span class="n">150</span>),<span class="n">16777215</span>]
+	aChecks + [<span class="s">"the stroke starts where the drag is"</span>,oCanvas.<span class="f">pixel</span>(<span class="n">305</span>,<span class="n">300</span>),<span class="n">16711680</span>]
+	onRelease(<span class="n">310</span>,<span class="n">300</span>)
+	onDrag(<span class="n">50</span>,<span class="n">50</span>)
+	aChecks + [<span class="s">"no stroke after the release"</span>,oCanvas.<span class="f">pixel</span>(<span class="n">180</span>,<span class="n">180</span>),<span class="n">16777215</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="password-generator"><div class="pic"><img src="img/shots/app-PasswordGenerator.png" alt="Password Generator" loading="lazy"></div><div class="info"><h3>Password Generator</h3><p>A password generator: SecureRandom picks the characters, a slider the length, check boxes the kinds of characters.</p><div class="run"><code>cd samples/UsingJava/applications/PasswordGenerator  then  ring PasswordGenerator.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A password generator: SecureRandom picks the characters, a slider the length, check boxes the kinds of characters.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
@@ -3907,6 +3982,8 @@ nBallDY = <span class="n">3</span>
 nPlayerScore = <span class="n">0</span>
 nComputerScore = <span class="n">0</span>
 nPlayerMove = <span class="n">0</span>		<span class="c"># -1, 0 or 1 while a key is held</span>
+nUpHeld = <span class="n">0</span>		<span class="c"># 1 while Up or W is held</span>
+nDownHeld = <span class="n">0</span>
 
 oCanvas = <span class="k">new</span> <span class="t">JCanvas</span>(C_WIDTH,C_HEIGHT)
 oScore = <span class="k">new</span> <span class="t">JLabel</span>(<span class="s">""</span>)
@@ -3943,11 +4020,12 @@ oTimer.<span class="f">stop</span>()
 	<span class="k">else</span>
 		<span class="k">return</span>
 	<span class="k">ok</span>
-	<span class="k">if</span> lDown
-		nPlayerMove = nDirection
+	<span class="k">if</span> nDirection = -<span class="n">1</span>		<span class="c"># two keys can be held: releasing one must not stop the other</span>
+		nUpHeld = lDown
 	<span class="k">else</span>
-		nPlayerMove = <span class="n">0</span>
+		nDownHeld = lDown
 	<span class="k">ok</span>
+	nPlayerMove = nDownHeld - nUpHeld
 
 <span class="k">func</span> <span class="f">clampPaddle</span> nY
 	<span class="k">if</span> nY &lt; <span class="n">0</span>
@@ -3956,6 +4034,15 @@ oTimer.<span class="f">stop</span>()
 		<span class="k">return</span> C_HEIGHT - C_PADDLE_HEIGHT
 	<span class="k">ok</span>
 	<span class="k">return</span> nY
+
+<span class="c"># the ball speeds up at every hit; a ball faster than the paddle is thick would pass through it</span>
+<span class="k">func</span> <span class="f">limitSpeed</span>
+	<span class="k">if</span> fabs(nBallDX) &gt; <span class="n">14</span>
+		nBallDX = <span class="n">14</span> * nBallDX / fabs(nBallDX)
+	<span class="k">ok</span>
+	<span class="k">if</span> fabs(nBallDY) &gt; <span class="n">9</span>
+		nBallDY = <span class="n">9</span> * nBallDY / fabs(nBallDY)
+	<span class="k">ok</span>
 
 <span class="k">func</span> <span class="f">serve</span> nDirection
 	nBallX = C_WIDTH / <span class="n">2</span>
@@ -3983,10 +4070,12 @@ oTimer.<span class="f">stop</span>()
 	<span class="k">if</span> nBallDX &lt; <span class="n">0</span> <span class="k">and</span> nBallX &lt; <span class="n">30</span> + C_PADDLE_WIDTH <span class="k">and</span> nBallY &gt;= nPlayerY <span class="k">and</span> nBallY &lt;= nPlayerY + C_PADDLE_HEIGHT
 		nBallDX = -nBallDX * <span class="n">1.05</span>
 		nBallDY += (nBallY - (nPlayerY + C_PADDLE_HEIGHT / <span class="n">2</span>)) / <span class="n">12</span>
+		limitSpeed()
 	<span class="k">ok</span>
 	<span class="k">if</span> nBallDX &gt; <span class="n">0</span> <span class="k">and</span> nBallX &gt; C_WIDTH - <span class="n">30</span> - C_PADDLE_WIDTH <span class="k">and</span> nBallY &gt;= nComputerY <span class="k">and</span> nBallY &lt;= nComputerY + C_PADDLE_HEIGHT
 		nBallDX = -nBallDX * <span class="n">1.05</span>
 		nBallDY += (nBallY - (nComputerY + C_PADDLE_HEIGHT / <span class="n">2</span>)) / <span class="n">12</span>
+		limitSpeed()
 	<span class="k">ok</span>
 	<span class="k">if</span> nBallX &lt; <span class="n">0</span>
 		nComputerScore++
@@ -4041,6 +4130,15 @@ oTimer.<span class="f">stop</span>()
 	tick()
 	aChecks + [<span class="s">"a goal counts"</span>,nPlayerScore,<span class="n">1</span>]
 	aChecks + [<span class="s">"the score text"</span>,trim(oScore.<span class="f">getText</span>()),<span class="s">"You 1  :  0 Computer"</span>]
+	keyChanged(<span class="n">38</span>,<span class="k">true</span>)
+	keyChanged(<span class="n">40</span>,<span class="k">true</span>)
+	keyChanged(<span class="n">38</span>,<span class="k">false</span>)
+	aChecks + [<span class="s">"releasing Up keeps Down"</span>,nPlayerMove,<span class="n">1</span>]
+	keyChanged(<span class="n">40</span>,<span class="k">false</span>)
+	nBallDX = <span class="n">80</span>
+	nBallDY = -<span class="n">50</span>
+	limitSpeed()
+	aChecks + [<span class="s">"the ball speed is limited"</span>,nBallDX * <span class="n">100</span> + nBallDY,<span class="n">1391</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="rock-paper-scissors"><div class="pic"><img src="img/shots/app-RockPaperScissors.png" alt="Rock Paper Scissors" loading="lazy"></div><div class="info"><h3>Rock Paper Scissors</h3><p>Rock, paper, scissors against the computer.</p><div class="run"><code>cd samples/UsingJava/applications/RockPaperScissors  then  ring RockPaperScissors.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Rock, paper, scissors against the computer.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
@@ -4182,7 +4280,7 @@ jMainLoop()
 	<span class="k">ok</span>
 	cText = lower(trim(oSearch.<span class="f">getText</span>()))
 	<span class="k">if</span> cText != <span class="s">""</span>
-		oQuery = oQuery.<span class="f">filter</span>(<span class="s">"substr(lower(x[2]),'"</span> + cText + <span class="s">"') &gt; 0"</span>)
+		oQuery = oQuery.<span class="f">filter</span>(<span class="s">"substr(lower(x[2]),'"</span> + substr(cText,<span class="s">"'"</span>,<span class="s">"' + char(39) + '"</span>) + <span class="s">"') &gt; 0"</span>)
 	<span class="k">ok</span>
 	cSort = oSort.<span class="f">getSelectedItem</span>()
 	<span class="k">if</span> cSort = <span class="s">"Product"</span>
@@ -4219,6 +4317,10 @@ jMainLoop()
 	oRegion.<span class="f">setSelectedIndex</span>(<span class="n">1</span>)
 	refresh()
 	aChecks + [<span class="s">"a product in a region"</span>,oModel.<span class="f">getRowCount</span>(),<span class="n">0</span>]
+	oSearch.<span class="f">setText</span>(<span class="s">"o'brien"</span>)
+	refresh()
+	aChecks + [<span class="s">"a quote in the search is not an error"</span>,oModel.<span class="f">getRowCount</span>(),<span class="n">0</span>]
+	oSearch.<span class="f">setText</span>(<span class="s">""</span>)
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="snake-game"><div class="pic"><img src="img/shots/app-SnakeGame.png" alt="Snake Game" loading="lazy"></div><div class="info"><h3>Snake Game</h3><p>Snake: arrow keys steer, a timer moves the snake, the board is a picture that the timer draws again.</p><div class="run"><code>cd samples/UsingJava/applications/SnakeGame  then  ring SnakeGame.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Snake: arrow keys steer, a timer moves the snake, the board is a picture that the timer draws again.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
@@ -4287,9 +4389,13 @@ oTimer.<span class="f">stop</span>()
 	nScore = <span class="n">0</span>
 	lOver = <span class="k">false</span>
 	placeFood()
+	draw()
 	oStatus.<span class="f">setText</span>(<span class="s">"Press an arrow key (R restarts)"</span>)
 
 <span class="k">func</span> <span class="f">placeFood</span>
+	<span class="k">if</span> len(aSnake) &gt;= nCells * nCells	<span class="c"># the snake fills the board: no free cell to look for</span>
+		<span class="k">return</span>
+	<span class="k">ok</span>
 	<span class="k">while</span> <span class="k">true</span>
 		aFood = [random(nCells - <span class="n">1</span>),random(nCells - <span class="n">1</span>)]
 		lFree = <span class="k">true</span>
@@ -4365,6 +4471,10 @@ oTimer.<span class="f">stop</span>()
 	nDY = <span class="n">0</span>
 	onTick(<span class="k">NULL</span>)
 	aChecks + [<span class="s">"the wall ends the game"</span>,left(oStatus.<span class="f">getText</span>(),<span class="n">9</span>),<span class="s">"Game over"</span>]
+	aSnake = [[<span class="n">3</span>,<span class="n">3</span>],[<span class="n">2</span>,<span class="n">3</span>],[<span class="n">1</span>,<span class="n">3</span>]]
+	aFood = [<span class="n">9</span>,<span class="n">9</span>]
+	restart()
+	aChecks + [<span class="s">"restart draws the board again"</span>,oImage.<span class="f">getRGB</span>([aFood[<span class="n">1</span>] * nSize + <span class="n">8</span>,aFood[<span class="n">2</span>] * nSize + <span class="n">8</span>]) != oImage.<span class="f">getRGB</span>([<span class="n">0</span>,<span class="n">0</span>]),<span class="k">true</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="sokoban"><div class="pic"><img src="img/shots/app-Sokoban.png" alt="Sokoban" loading="lazy"></div><div class="info"><h3>Sokoban</h3><p>Sokoban: push every box onto a target with the arrow keys. The squares are drawn on a JCanvas. # wall   @ player   $ box   . target   * box on a target   + player on a target</p><div class="run"><code>cd samples/UsingJava/applications/Sokoban  then  ring Sokoban.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Sokoban: push every box onto a target with the arrow keys. The squares are drawn on a JCanvas.</span>
 <span class="c">#   # wall   @ player   $ box   . target   * box on a target   + player on a target</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
@@ -4914,6 +5024,7 @@ using {
 }
 
 lUpdating = <span class="k">false</span>
+aLast = [<span class="s">""</span>,<span class="s">""</span>,<span class="s">""</span>]		<span class="c"># the text that each box had when it was last converted</span>
 
 oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Temperature converter"</span>)
 oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)
@@ -4966,32 +5077,41 @@ jMainLoop()
 	<span class="k">ok</span>
 	<span class="k">return</span> cText
 
-<span class="k">func</span> <span class="f">show</span> oBox, nValue
+<span class="k">func</span> <span class="f">show</span> oBox, nBox, nValue
 	oBox.<span class="f">setText</span>(formatNumber(nValue))
+	aLast[nBox] = oBox.<span class="f">getText</span>()
+
+<span class="c"># a key that does not change the text (Tab, Shift, the arrows) must not convert again: the other boxes are rounded and would overwrite what was typed</span>
+<span class="k">func</span> <span class="f">changed</span> nBox, cText
+	<span class="k">if</span> aLast[nBox] = cText
+		<span class="k">return</span> <span class="k">false</span>
+	<span class="k">ok</span>
+	aLast[nBox] = cText
+	<span class="k">return</span> <span class="k">true</span>
 
 <span class="k">func</span> <span class="f">fromCelsius</span>
-	<span class="k">if</span> <span class="k">not</span> isValidNumber(oCelsius.<span class="f">getText</span>())
+	<span class="k">if</span> <span class="k">not</span> changed(<span class="n">1</span>,oCelsius.<span class="f">getText</span>()) <span class="k">or</span> <span class="k">not</span> isValidNumber(oCelsius.<span class="f">getText</span>())
 		<span class="k">return</span>
 	<span class="k">ok</span>
 	nValue = number(oCelsius.<span class="f">getText</span>())
-	show(oFahrenheit,nValue * <span class="n">9</span> / <span class="n">5</span> + <span class="n">32</span>)
-	show(oKelvin,nValue + <span class="n">273.15</span>)
+	show(oFahrenheit,<span class="n">2</span>,nValue * <span class="n">9</span> / <span class="n">5</span> + <span class="n">32</span>)
+	show(oKelvin,<span class="n">3</span>,nValue + <span class="n">273.15</span>)
 
 <span class="k">func</span> <span class="f">fromFahrenheit</span>
-	<span class="k">if</span> <span class="k">not</span> isValidNumber(oFahrenheit.<span class="f">getText</span>())
+	<span class="k">if</span> <span class="k">not</span> changed(<span class="n">2</span>,oFahrenheit.<span class="f">getText</span>()) <span class="k">or</span> <span class="k">not</span> isValidNumber(oFahrenheit.<span class="f">getText</span>())
 		<span class="k">return</span>
 	<span class="k">ok</span>
 	nValue = (number(oFahrenheit.<span class="f">getText</span>()) - <span class="n">32</span>) * <span class="n">5</span> / <span class="n">9</span>
-	show(oCelsius,nValue)
-	show(oKelvin,nValue + <span class="n">273.15</span>)
+	show(oCelsius,<span class="n">1</span>,nValue)
+	show(oKelvin,<span class="n">3</span>,nValue + <span class="n">273.15</span>)
 
 <span class="k">func</span> <span class="f">fromKelvin</span>
-	<span class="k">if</span> <span class="k">not</span> isValidNumber(oKelvin.<span class="f">getText</span>())
+	<span class="k">if</span> <span class="k">not</span> changed(<span class="n">3</span>,oKelvin.<span class="f">getText</span>()) <span class="k">or</span> <span class="k">not</span> isValidNumber(oKelvin.<span class="f">getText</span>())
 		<span class="k">return</span>
 	<span class="k">ok</span>
 	nValue = number(oKelvin.<span class="f">getText</span>()) - <span class="n">273.15</span>
-	show(oCelsius,nValue)
-	show(oFahrenheit,nValue * <span class="n">9</span> / <span class="n">5</span> + <span class="n">32</span>)
+	show(oCelsius,<span class="n">1</span>,nValue)
+	show(oFahrenheit,<span class="n">2</span>,nValue * <span class="n">9</span> / <span class="n">5</span> + <span class="n">32</span>)
 
 <span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
 <span class="k">func</span> <span class="f">selfTest</span>
@@ -5467,6 +5587,7 @@ nHeld = <span class="n">0</span>		<span class="c"># the peg we picked from (0 = 
 nMoves = <span class="n">0</span>
 aPlan = []		<span class="c"># the moves of the solver: [from,to]</span>
 nPlanned = <span class="n">0</span>
+lSolving = <span class="k">false</span>	<span class="c"># true while the solver plays: clicks are ignored</span>
 
 oCanvas = <span class="k">new</span> <span class="t">JCanvas</span>(<span class="n">600</span>,<span class="n">300</span>)
 oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Towers of Hanoi"</span>)
@@ -5506,6 +5627,7 @@ oSolver.<span class="f">stop</span>()
 
 <span class="k">func</span> <span class="f">newGame</span>
 	oSolver.<span class="f">stop</span>()
+	lSolving = <span class="k">false</span>
 	nDisks = floor(<span class="n">0</span> + oCount.<span class="f">getValue</span>())
 	aPegs = [[],[],[]]
 	<span class="k">for</span> nSize = nDisks <span class="k">to</span> <span class="n">1</span> <span class="k">step</span> -<span class="n">1</span>
@@ -5570,6 +5692,9 @@ oSolver.<span class="f">stop</span>()
 	clicked(nMouseX)
 
 <span class="k">func</span> <span class="f">clicked</span> nMouseX
+	<span class="k">if</span> lSolving		<span class="c"># a click would leave a disk in the hand while the solver moves the disks</span>
+		<span class="k">return</span>
+	<span class="k">ok</span>
 	nPeg = floor(nMouseX / <span class="n">200</span>) + <span class="n">1</span>
 	<span class="k">if</span> nPeg &gt; <span class="n">3</span>
 		nPeg = <span class="n">3</span>
@@ -5598,12 +5723,14 @@ oSolver.<span class="f">stop</span>()
 	aPlan = []
 	solve(nDisks,<span class="n">1</span>,<span class="n">3</span>,<span class="n">2</span>)
 	nPlanned = <span class="n">0</span>
+	lSolving = <span class="k">true</span>
 	oSolver.<span class="f">start</span>()
 
 <span class="k">func</span> <span class="f">solverStep</span>
 	nPlanned++
 	<span class="k">if</span> nPlanned &gt; len(aPlan)
 		oSolver.<span class="f">stop</span>()
+		lSolving = <span class="k">false</span>
 		<span class="k">return</span>
 	<span class="k">ok</span>
 	moveDisk(aPlan[nPlanned][<span class="n">1</span>],aPlan[nPlanned][<span class="n">2</span>])
@@ -5634,6 +5761,15 @@ oSolver.<span class="f">stop</span>()
 	aChecks + [<span class="s">"the plan solves it"</span>,isSolved(),<span class="k">true</span>]
 	draw()
 	aChecks + [<span class="s">"the message"</span>,left(oInfo.<span class="f">getText</span>(),<span class="n">9</span>),<span class="s">"Solved in"</span>]
+	<span class="c"># a click during the solver is ignored</span>
+	newGame()
+	startSolver()
+	clicked(<span class="n">100</span>)
+	aChecks + [<span class="s">"no disk in the hand while solving"</span>,nHeld,<span class="n">0</span>]
+	newGame()
+	clicked(<span class="n">100</span>)
+	aChecks + [<span class="s">"clicks work again after New"</span>,nHeld,<span class="n">1</span>]
+	newGame()
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="typing-quiz"><div class="pic"><img src="img/shots/app-TypingQuiz.png" alt="Typing Quiz" loading="lazy"></div><div class="info"><h3>Typing Quiz</h3><p>Typing quiz: type the sentence; the quiz measures the speed and counts the mistakes.</p><div class="run"><code>cd samples/UsingJava/applications/TypingQuiz  then  ring TypingQuiz.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Typing quiz: type the sentence; the quiz measures the speed and counts the mistakes.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
@@ -5720,6 +5856,9 @@ jMainLoop()
 <span class="k">func</span> <span class="f">typed</span>
 	cTyped = oInput.<span class="f">getText</span>()
 	<span class="k">if</span> cTyped = <span class="s">""</span> <span class="k">or</span> cTarget = <span class="s">""</span>
+		<span class="k">if</span> cTyped = <span class="s">""</span>
+			lStarted = <span class="k">false</span>		<span class="c"># an empty box starts again: the clock runs from the next first key</span>
+		<span class="k">ok</span>
 		<span class="k">return</span>
 	<span class="k">but</span> <span class="k">not</span> lStarted
 		nStartTime = java_now()
@@ -6116,7 +6255,7 @@ jMainLoop()
 		<span class="k">ok</span>
 	<span class="k">next</span>
 	aCount = sort(aCount,<span class="n">2</span>)                    <span class="c"># by count, the biggest last</span>
-	oStats.<span class="f">setText</span>(<span class="s">" "</span> + len(aWords) + <span class="s">" words, "</span> + len(aIndex) + <span class="s">" different, "</span> + len(cText) + <span class="s">" characters"</span>)
+	oStats.<span class="f">setText</span>(<span class="s">" "</span> + len(aWords) + <span class="s">" words, "</span> + len(aIndex) + <span class="s">" different, "</span> + oText.<span class="f">getDocument</span>().<span class="f">getLength</span>() + <span class="s">" characters"</span>)
 	cTop = <span class="s">""</span>
 	<span class="k">for</span> nI = len(aCount) <span class="k">to</span> Math.<span class="f">max</span>(<span class="n">1</span>,len(aCount) - <span class="n">9</span>) <span class="k">step</span> -<span class="n">1</span>
 		cTop += aCount[nI][<span class="n">1</span>] + <span class="s">" : "</span> + aCount[nI][<span class="n">2</span>] + nl
@@ -6129,7 +6268,7 @@ jMainLoop()
 	cText = lower(cText) + <span class="s">" "</span>
 	<span class="k">for</span> nI = <span class="n">1</span> <span class="k">to</span> len(cText)
 		cChar = cText[nI]
-		<span class="k">if</span> isalpha(cChar) <span class="k">or</span> cChar = <span class="s">"'"</span>
+		<span class="k">if</span> isalpha(cChar) <span class="k">or</span> cChar = <span class="s">"'"</span> <span class="k">or</span> ascii(cChar) &gt; <span class="n">127</span>	<span class="c"># the bytes of a UTF-8 letter (Arabic, accents) are above 127</span>
 			cWord += cChar
 		<span class="k">else</span>
 			<span class="k">if</span> cWord != <span class="s">""</span>
@@ -6145,6 +6284,8 @@ jMainLoop()
 	aChecks = []
 	oText.<span class="f">setText</span>(<span class="s">"a b a"</span>)
 	aChecks + [<span class="s">"the statistics"</span>,oStats.<span class="f">getText</span>(),<span class="s">" 3 words, 2 different, 5 characters"</span>]
+	aArabic = char(<span class="n">216</span>) + char(<span class="n">167</span>) + char(<span class="n">216</span>) + char(<span class="n">168</span>) + <span class="s">" "</span> + char(<span class="n">216</span>) + char(<span class="n">167</span>)
+	aChecks + [<span class="s">"letters that are not ASCII stay in a word"</span>,len(words(aArabic)),<span class="n">2</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div></div>
 <h2 id="self-test">Self test<a class="anchor" href="#self-test">#</a></h2>
 <p>Every application checks itself: <code>ring TicTacToe.ring --selftest</code> builds the window, presses its buttons, compares what it shows with what it should show, prints a line for each check and ends with status 0 (all passed) or 1.</p>

@@ -52,13 +52,23 @@ func title
 	ok
 	oFrame.setTitle("Notepad - " + cName)
 
+# true when nothing would be lost: no changes, or the user agrees to drop them
+func discardOk
+	return (not lChanged) or jConfirm("Discard the changes?","Notepad")
+
 func onNew aArgs
+	if not discardOk()
+		return
+	ok
 	oText.setText("")
 	cFile = ""
 	lChanged = false
 	title()
 
 func onOpen aArgs
+	if not discardOk()
+		return
+	ok
 	oChooser = new JFileChooser
 	if oChooser.showOpenDialog(oFrame) = 0
 		openFile(oChooser.getSelectedFile().getAbsolutePath())
@@ -92,6 +102,9 @@ func onSaveAs aArgs
 	ok
 
 func onExit aArgs
+	if not discardOk()
+		return
+	ok
 	oFrame.dispose()
 
 # the checks of --selftest: a list of [name, actual, expected]

@@ -84,9 +84,11 @@ func onNew aArgs
 
 func newGame
 	aLights = list(C_SIZE * C_SIZE)
-	for nStep = 1 to 12                 # random presses keep the game solvable
-		flip(random(C_SIZE * C_SIZE - 1) + 1)
-	next
+	while lightsOn() = 0                # random presses keep the game solvable; they can cancel each other, so press again
+		for nStep = 1 to 12
+			flip(random(C_SIZE * C_SIZE - 1) + 1)
+		next
+	end
 	nPresses = 0
 	showLights()
 

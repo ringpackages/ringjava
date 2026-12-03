@@ -45,7 +45,7 @@ func refresh
 	ok
 	cText = lower(trim(oSearch.getText()))
 	if cText != ""
-		oQuery = oQuery.filter("substr(lower(x[2]),'" + cText + "') > 0")
+		oQuery = oQuery.filter("substr(lower(x[2]),'" + substr(cText,"'","' + char(39) + '") + "') > 0")
 	ok
 	cSort = oSort.getSelectedItem()
 	if cSort = "Product"
@@ -82,4 +82,8 @@ func selfTest
 	oRegion.setSelectedIndex(1)
 	refresh()
 	aChecks + ["a product in a region",oModel.getRowCount(),0]
+	oSearch.setText("o'brien")
+	refresh()
+	aChecks + ["a quote in the search is not an error",oModel.getRowCount(),0]
+	oSearch.setText("")
 	return aChecks
