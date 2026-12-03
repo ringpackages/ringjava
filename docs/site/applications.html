@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Applications · RingJava</title>
-<meta name="description" content="Twenty complete programs written in Ring with Swing: games, tools, database and web applications. Each has a screenshot made by the program itself.">
+<meta name="description" content="Twenty-four complete programs written in Ring with Swing: games, tools, database and web applications. Each has a screenshot made by the program itself.">
 <link rel="stylesheet" href="assets/style.css">
 <script>window.SITE_ROOT="";</script>
 <script src="assets/search-index.js"></script>
@@ -90,9 +90,9 @@
 </nav>
 <main>
 <article>
-<h1>Applications</h1><p class="lead">Twenty complete programs written in Ring with Swing: games, tools, database and web applications. Each has a screenshot made by the program itself.</p>
+<h1>Applications</h1><p class="lead">Twenty-four complete programs written in Ring with Swing: games, tools, database and web applications. Each has a screenshot made by the program itself.</p>
 <p>Every application has its own folder: for example <code>cd samples/UsingJava/applications/TicTacToe</code>, then <code>ring TicTacToe.ring</code>. Set <code>RINGJAVA_AUTOCLOSE</code> to a number of milliseconds to close the window by itself.</p>
-<div class="tablewrap"><table><thead><tr><th>Application</th><th>What it shows</th></tr></thead><tbody><tr><td>TicTacToe</td><td>buttons in a grid, the state of a game</td></tr><tr><td>Stopwatch</td><td>a timer, formatting time</td></tr><tr><td>UnitConverter</td><td>combo boxes and a text field</td></tr><tr><td>PasswordGenerator</td><td>secure random numbers, the clipboard</td></tr><tr><td>ColorMixer</td><td>sliders, a painted swatch</td></tr><tr><td>SnakeGame</td><td>key events, a timer, drawing on an image</td></tr><tr><td>GameOfLife</td><td>a grid, mouse events, a timer</td></tr><tr><td>MemoryGame</td><td>a grid of buttons and a timer that turns cards back</td></tr><tr><td>FileExplorer</td><td>a tree that loads folders when you expand them, a table</td></tr><tr><td>AddressBook</td><td>an H2 database, a table, search while typing</td></tr><tr><td>WordCounter</td><td>a document listener and word statistics</td></tr><tr><td>Notepad</td><td>a menu, file dialogs and Java file I/O</td></tr><tr><td>TodoList</td><td><code>JavaDatabase</code> and the window builders</td></tr><tr><td>PaintBoard</td><td><code>JCanvas</code>: tools, colours, mouse events, saving a picture</td></tr><tr><td>SalesExplorer</td><td><code>jQuery</code>: filter, sort, group and total, shown in a table</td></tr><tr><td>WebDashboard</td><td><code>JavaWebServer</code> started and stopped from a window</td></tr><tr><td>ExpenseTracker</td><td><code>JavaDatabase</code>, a table and a bar chart on <code>JCanvas</code></td></tr><tr><td>LogAnalyzer</td><td><code>jQuery</code> over the lines of a log file, a table, an open dialog</td></tr><tr><td>Minesweeper</td><td>a grid of buttons, flood fill, flag mode</td></tr><tr><td>ImageViewer</td><td>Java2D operations on a picture: gray, invert, flip, half size</td></tr></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th>Application</th><th>What it shows</th></tr></thead><tbody><tr><td>TicTacToe</td><td>buttons in a grid, the state of a game</td></tr><tr><td>Stopwatch</td><td>a timer, formatting time</td></tr><tr><td>UnitConverter</td><td>combo boxes and a text field</td></tr><tr><td>PasswordGenerator</td><td>secure random numbers, the clipboard</td></tr><tr><td>ColorMixer</td><td>sliders, a painted swatch</td></tr><tr><td>SnakeGame</td><td>key events, a timer, drawing on an image</td></tr><tr><td>GameOfLife</td><td>a grid, mouse events, a timer</td></tr><tr><td>MemoryGame</td><td>a grid of buttons and a timer that turns cards back</td></tr><tr><td>FileExplorer</td><td>a tree that loads folders when you expand them, a table</td></tr><tr><td>AddressBook</td><td>an H2 database, a table, search while typing</td></tr><tr><td>WordCounter</td><td>a document listener and word statistics</td></tr><tr><td>Notepad</td><td>a menu, file dialogs and Java file I/O</td></tr><tr><td>TodoList</td><td><code>JavaDatabase</code> and the window builders</td></tr><tr><td>PaintBoard</td><td><code>JCanvas</code>: tools, colours, mouse events, saving a picture</td></tr><tr><td>SalesExplorer</td><td><code>jQuery</code>: filter, sort, group and total, shown in a table</td></tr><tr><td>WebDashboard</td><td><code>JavaWebServer</code> started and stopped from a window</td></tr><tr><td>ExpenseTracker</td><td><code>JavaDatabase</code>, a table and a bar chart on <code>JCanvas</code></td></tr><tr><td>LogAnalyzer</td><td><code>jQuery</code> over the lines of a log file, a table, an open dialog</td></tr><tr><td>Minesweeper</td><td>a grid of buttons, flood fill, flag mode</td></tr><tr><td>ImageViewer</td><td>Java2D operations on a picture: gray, invert, flip, half size</td></tr><tr><td>Game2048</td><td>arrow keys, sliding and joining tiles drawn on <code>JCanvas</code></td></tr><tr><td>Tetris</td><td>key events, a falling piece on a timer, full rows that clear</td></tr><tr><td>Pong</td><td>keys held down and released, a ball and two paddles on a fast timer</td></tr><tr><td>AnalogClock</td><td><code>JCanvas</code> lines and circles, the time of <code>java.time.LocalTime</code></td></tr></tbody></table></div>
 <div class="gallery"><div class="item" id="address-book"><div class="pic"><img src="img/shots/app-AddressBook.png" alt="Address Book" loading="lazy"></div><div class="info"><h3>Address Book</h3><p>Address book: a JTable showing the rows of an H2 database; add and delete contacts, search while typing.</p><div class="run"><code>cd samples/UsingJava/applications/AddressBook  then  ring AddressBook.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Address book: a JTable showing the rows of an H2 database; add and delete contacts, search while typing.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
@@ -201,6 +201,99 @@ oDb.<span class="f">close</span>()
 	oTable.<span class="f">setRowSelectionInterval</span>(<span class="n">0</span>,<span class="n">0</span>)
 	oDelete.<span class="f">doClick</span>(<span class="k">NULL</span>)
 	aChecks + [<span class="s">"Delete removes the selected row"</span>,oModel.<span class="f">getRowCount</span>(),<span class="n">4</span>]
+	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="analog-clock"><div class="pic"><img src="img/shots/app-AnalogClock.png" alt="Analog Clock" loading="lazy"></div><div class="info"><h3>Analog Clock</h3><p>An analog clock: a Swing timer draws the hands every second on a JCanvas.</p><div class="run"><code>cd samples/UsingJava/applications/AnalogClock  then  ring AnalogClock.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># An analog clock: a Swing timer draws the hands every second on a JCanvas.</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using {
+	<span class="s">"javax.swing"</span>
+}
+
+C_CENTER = <span class="n">150</span>
+C_PI = <span class="n">3.14159265358979</span>
+
+oCanvas = <span class="k">new</span> <span class="t">JCanvas</span>(<span class="n">300</span>,<span class="n">300</span>)
+oDigital = <span class="k">new</span> <span class="t">JLabel</span>(<span class="s">""</span>)
+oDigital.<span class="f">setHorizontalAlignment</span>(<span class="n">0</span>)
+oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Analog clock"</span>)
+oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)
+oFrame.<span class="f">add</span>([oCanvas.<span class="f">component</span>(),<span class="s">"Center"</span>])
+oFrame.<span class="f">add</span>([oDigital,<span class="s">"South"</span>])
+oFrame.<span class="f">pack</span>()
+oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
+oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
+oTimer = jTimer(<span class="n">1000</span>,<span class="s">"tick"</span>)
+tick(<span class="k">NULL</span>)
+oTimer.<span class="f">start</span>()
+jAutoClose()
+jMainLoop()
+oTimer.<span class="f">stop</span>()
+
+<span class="c"># the end of a hand: nAngle in degrees (0 = 12 o'clock, clockwise)</span>
+<span class="k">func</span> <span class="f">handX</span> nAngle, nLength
+	<span class="k">return</span> floor(C_CENTER + nLength * sin(nAngle * C_PI / <span class="n">180</span>) + <span class="n">0.5</span>)
+
+<span class="k">func</span> <span class="f">handY</span> nAngle, nLength
+	<span class="k">return</span> floor(C_CENTER - nLength * cos(nAngle * C_PI / <span class="n">180</span>) + <span class="n">0.5</span>)
+
+<span class="k">func</span> <span class="f">drawClock</span> nHour, nMinute, nSecond
+	oCanvas.<span class="f">clear</span>(<span class="s">"white"</span>)
+	oCanvas.<span class="f">color</span>(jColor(<span class="n">244</span>,<span class="n">241</span>,<span class="n">232</span>))
+	oCanvas.<span class="f">fillOval</span>(C_CENTER - <span class="n">140</span>,C_CENTER - <span class="n">140</span>,<span class="n">280</span>,<span class="n">280</span>)
+	oCanvas.<span class="f">color</span>(<span class="s">"black"</span>)
+	oCanvas.<span class="f">lineWidth</span>(<span class="n">2</span>)
+	oCanvas.<span class="f">oval</span>(C_CENTER - <span class="n">140</span>,C_CENTER - <span class="n">140</span>,<span class="n">280</span>,<span class="n">280</span>)
+	<span class="k">for</span> nMark = <span class="n">0</span> <span class="k">to</span> <span class="n">59</span>
+		nAngle = nMark * <span class="n">6</span>
+		<span class="k">if</span> nMark % <span class="n">5</span> = <span class="n">0</span>
+			oCanvas.<span class="f">lineWidth</span>(<span class="n">3</span>)
+			oCanvas.<span class="f">color</span>(<span class="s">"black"</span>)
+			oCanvas.<span class="f">line</span>(handX(nAngle,<span class="n">122</span>),handY(nAngle,<span class="n">122</span>),handX(nAngle,<span class="n">136</span>),handY(nAngle,<span class="n">136</span>))
+		<span class="k">else</span>
+			oCanvas.<span class="f">lineWidth</span>(<span class="n">1</span>)
+			oCanvas.<span class="f">color</span>(<span class="s">"gray"</span>)
+			oCanvas.<span class="f">line</span>(handX(nAngle,<span class="n">130</span>),handY(nAngle,<span class="n">130</span>),handX(nAngle,<span class="n">136</span>),handY(nAngle,<span class="n">136</span>))
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	nHourAngle = (nHour % <span class="n">12</span>) * <span class="n">30</span> + nMinute * <span class="n">0.5</span>
+	nMinuteAngle = nMinute * <span class="n">6</span> + nSecond * <span class="n">0.1</span>
+	nSecondAngle = nSecond * <span class="n">6</span>
+	oCanvas.<span class="f">lineWidth</span>(<span class="n">6</span>)
+	oCanvas.<span class="f">color</span>(<span class="s">"black"</span>)
+	oCanvas.<span class="f">line</span>(C_CENTER,C_CENTER,handX(nHourAngle,<span class="n">70</span>),handY(nHourAngle,<span class="n">70</span>))
+	oCanvas.<span class="f">lineWidth</span>(<span class="n">4</span>)
+	oCanvas.<span class="f">color</span>(<span class="s">"blue"</span>)
+	oCanvas.<span class="f">line</span>(C_CENTER,C_CENTER,handX(nMinuteAngle,<span class="n">105</span>),handY(nMinuteAngle,<span class="n">105</span>))
+	oCanvas.<span class="f">lineWidth</span>(<span class="n">2</span>)
+	oCanvas.<span class="f">color</span>(<span class="s">"red"</span>)
+	oCanvas.<span class="f">line</span>(C_CENTER,C_CENTER,handX(nSecondAngle,<span class="n">120</span>),handY(nSecondAngle,<span class="n">120</span>))
+	oCanvas.<span class="f">color</span>(<span class="s">"black"</span>)
+	oCanvas.<span class="f">fillOval</span>(C_CENTER - <span class="n">6</span>,C_CENTER - <span class="n">6</span>,<span class="n">12</span>,<span class="n">12</span>)
+	oCanvas.<span class="f">update</span>()
+
+<span class="k">func</span> <span class="f">twoDigits</span> n
+	cText = <span class="s">""</span> + floor(n)
+	<span class="k">if</span> len(cText) &lt; <span class="n">2</span>
+		cText = <span class="s">"0"</span> + cText
+	<span class="k">ok</span>
+	<span class="k">return</span> cText
+
+<span class="k">func</span> <span class="f">tick</span> aArgs
+	oNow = jStatic(<span class="s">"java.time.LocalTime"</span>,<span class="s">"now"</span>,[])
+	showTime(oNow.<span class="f">getHour</span>(),oNow.<span class="f">getMinute</span>(),oNow.<span class="f">getSecond</span>())
+
+<span class="k">func</span> <span class="f">showTime</span> nHour, nMinute, nSecond
+	drawClock(nHour,nMinute,nSecond)
+	oDigital.<span class="f">setText</span>(twoDigits(nHour) + <span class="s">":"</span> + twoDigits(nMinute) + <span class="s">":"</span> + twoDigits(nSecond))
+
+<span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
+<span class="k">func</span> <span class="f">selfTest</span>
+	aChecks = []
+	aChecks + [<span class="s">"hand at 3 o'clock x"</span>,handX(<span class="n">90</span>,<span class="n">100</span>),<span class="n">250</span>]
+	aChecks + [<span class="s">"hand at 3 o'clock y"</span>,handY(<span class="n">90</span>,<span class="n">100</span>),<span class="n">150</span>]
+	aChecks + [<span class="s">"hand at 12 o'clock y"</span>,handY(<span class="n">0</span>,<span class="n">100</span>),<span class="n">50</span>]
+	aChecks + [<span class="s">"two digits"</span>,twoDigits(<span class="n">7</span>),<span class="s">"07"</span>]
+	showTime(<span class="n">3</span>,<span class="n">15</span>,<span class="n">30</span>)
+	aChecks + [<span class="s">"digital time"</span>,oDigital.<span class="f">getText</span>(),<span class="s">"03:15:30"</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="color-mixer"><div class="pic"><img src="img/shots/app-ColorMixer.png" alt="Color Mixer" loading="lazy"></div><div class="info"><h3>Color Mixer</h3><p>A color mixer: three sliders make a color; the page shows the color, its hex code and the name of the nearest basic color.</p><div class="run"><code>cd samples/UsingJava/applications/ColorMixer  then  ring ColorMixer.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># A color mixer: three sliders make a color; the page shows the color, its hex code and the name of the nearest basic color.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
@@ -495,6 +588,225 @@ jMainLoop()
 	aChecks + [<span class="s">"the start folder is listed"</span>,oModel.<span class="f">getRowCount</span>() &gt; <span class="n">0</span>,<span class="n">1</span>]
 	aChecks + [<span class="s">"the status names the items"</span>,substr(oStatus.<span class="f">getText</span>(),<span class="s">" items"</span>) &gt; <span class="n">0</span>,<span class="n">1</span>]
 	aChecks + [<span class="s">"the root of the tree"</span>,oTree.<span class="f">getRowCount</span>() &gt; <span class="n">0</span>,<span class="n">1</span>]
+	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="game2048"><div class="pic"><img src="img/shots/app-Game2048.png" alt="Game2048" loading="lazy"></div><div class="info"><h3>Game2048</h3><p>2048: the arrow keys slide the tiles, equal tiles that meet are joined. The board is drawn on a JCanvas.</p><div class="run"><code>cd samples/UsingJava/applications/Game2048  then  ring Game2048.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># 2048: the arrow keys slide the tiles, equal tiles that meet are joined. The board is drawn on a JCanvas.</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using {
+	<span class="s">"javax.swing"</span>
+	<span class="s">"java.awt.event"</span>
+}
+
+C_SIZE = <span class="n">4</span>
+C_TILE = <span class="n">80</span>
+aBoard = list(C_SIZE * C_SIZE)       <span class="c"># 0 = empty</span>
+nScore = <span class="n">0</span>
+lGameOver = <span class="k">false</span>
+
+oCanvas = <span class="k">new</span> <span class="t">JCanvas</span>(C_SIZE * C_TILE + <span class="n">10</span>,C_SIZE * C_TILE + <span class="n">10</span>)
+oStatus = <span class="k">new</span> <span class="t">JLabel</span>(<span class="s">"Score: 0 (arrow keys move, R restarts)"</span>)
+oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"2048"</span>)
+oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)
+oFrame.<span class="f">add</span>([oCanvas.<span class="f">component</span>(),<span class="s">"Center"</span>])
+oFrame.<span class="f">add</span>([oStatus,<span class="s">"South"</span>])
+oFrame.<span class="f">pack</span>()
+oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
+oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
+oCanvas.<span class="f">component</span>().<span class="f">setFocusable</span>(<span class="k">true</span>)
+oCanvas.<span class="f">component</span>().<span class="f">addKeyListener</span>(<span class="s">"onKey"</span>)
+oCanvas.<span class="f">component</span>().<span class="f">requestFocus</span>(<span class="k">NULL</span>)
+newGame()
+jAutoClose()
+jMainLoop()
+
+<span class="k">func</span> <span class="f">tileColor</span> nValue
+	<span class="k">switch</span> nValue
+	<span class="k">on</span> <span class="n">0</span>	<span class="k">return</span> jColor(<span class="n">205</span>,<span class="n">193</span>,<span class="n">180</span>)
+	<span class="k">on</span> <span class="n">2</span>	<span class="k">return</span> jColor(<span class="n">238</span>,<span class="n">228</span>,<span class="n">218</span>)
+	<span class="k">on</span> <span class="n">4</span>	<span class="k">return</span> jColor(<span class="n">237</span>,<span class="n">224</span>,<span class="n">200</span>)
+	<span class="k">on</span> <span class="n">8</span>	<span class="k">return</span> jColor(<span class="n">242</span>,<span class="n">177</span>,<span class="n">121</span>)
+	<span class="k">on</span> <span class="n">16</span>	<span class="k">return</span> jColor(<span class="n">245</span>,<span class="n">149</span>,<span class="n">99</span>)
+	<span class="k">on</span> <span class="n">32</span>	<span class="k">return</span> jColor(<span class="n">246</span>,<span class="n">124</span>,<span class="n">95</span>)
+	<span class="k">on</span> <span class="n">64</span>	<span class="k">return</span> jColor(<span class="n">246</span>,<span class="n">94</span>,<span class="n">59</span>)
+	<span class="k">on</span> <span class="n">128</span>	<span class="k">return</span> jColor(<span class="n">237</span>,<span class="n">207</span>,<span class="n">114</span>)
+	<span class="k">on</span> <span class="n">256</span>	<span class="k">return</span> jColor(<span class="n">237</span>,<span class="n">204</span>,<span class="n">97</span>)
+	<span class="k">on</span> <span class="n">512</span>	<span class="k">return</span> jColor(<span class="n">237</span>,<span class="n">200</span>,<span class="n">80</span>)
+	<span class="k">other</span>	<span class="k">return</span> jColor(<span class="n">237</span>,<span class="n">194</span>,<span class="n">46</span>)
+	<span class="k">off</span>
+
+<span class="k">func</span> <span class="f">showBoard</span>
+	oCanvas.<span class="f">clear</span>(jColor(<span class="n">187</span>,<span class="n">173</span>,<span class="n">160</span>))
+	oCanvas.<span class="f">font</span>(<span class="s">"SansSerif"</span>,<span class="n">24</span>,<span class="k">true</span>)
+	<span class="k">for</span> nCell = <span class="n">1</span> <span class="k">to</span> len(aBoard)
+		nX = ((nCell - <span class="n">1</span>) % C_SIZE) * C_TILE + <span class="n">10</span>
+		nY = floor((nCell - <span class="n">1</span>) / C_SIZE) * C_TILE + <span class="n">10</span>
+		oCanvas.<span class="f">color</span>(tileColor(aBoard[nCell]))
+		oCanvas.<span class="f">fillRoundRect</span>(nX,nY,C_TILE - <span class="n">10</span>,C_TILE - <span class="n">10</span>,<span class="n">10</span>)
+		<span class="k">if</span> aBoard[nCell] &gt; <span class="n">0</span>
+			cText = <span class="s">""</span> + aBoard[nCell]
+			<span class="k">if</span> aBoard[nCell] &lt;= <span class="n">4</span>
+				oCanvas.<span class="f">color</span>(jColor(<span class="n">119</span>,<span class="n">110</span>,<span class="n">101</span>))
+			<span class="k">else</span>
+				oCanvas.<span class="f">color</span>(jColor(<span class="n">255</span>,<span class="n">255</span>,<span class="n">255</span>))
+			<span class="k">ok</span>
+			oCanvas.<span class="f">text</span>(cText,nX + floor((C_TILE - <span class="n">10</span> - oCanvas.<span class="f">textWidth</span>(cText)) / <span class="n">2</span>),nY + floor((C_TILE - <span class="n">10</span>) / <span class="n">2</span>) + <span class="n">9</span>)
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	oCanvas.<span class="f">update</span>()
+	oStatus.<span class="f">setText</span>(<span class="s">"Score: "</span> + nScore + <span class="s">" (arrow keys move, R restarts)"</span>)
+
+<span class="c"># slide one line to the left: [new line, points gained]</span>
+<span class="k">func</span> <span class="f">slideLine</span> aLine
+	aKept = []
+	<span class="k">for</span> nValue <span class="k">in</span> aLine
+		<span class="k">if</span> nValue != <span class="n">0</span>
+			aKept + nValue
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	aOut = []
+	nGained = <span class="n">0</span>
+	nIndex = <span class="n">1</span>
+	<span class="k">while</span> nIndex &lt;= len(aKept)
+		<span class="k">if</span> nIndex &lt; len(aKept) <span class="k">and</span> aKept[nIndex] = aKept[nIndex + <span class="n">1</span>]
+			aOut + (aKept[nIndex] * <span class="n">2</span>)
+			nGained += aKept[nIndex] * <span class="n">2</span>
+			nIndex += <span class="n">2</span>
+		<span class="k">else</span>
+			aOut + aKept[nIndex]
+			nIndex++
+		<span class="k">ok</span>
+	<span class="k">end</span>
+	<span class="k">while</span> len(aOut) &lt; len(aLine)
+		aOut + <span class="n">0</span>
+	<span class="k">end</span>
+	<span class="k">return</span> [aOut,nGained]
+
+<span class="c"># move the whole board: "Left" "Right" "Up" "Down"; true when something moved</span>
+<span class="k">func</span> <span class="f">moveBoard</span> cDirection
+	lMoved = <span class="k">false</span>
+	<span class="k">for</span> nLine = <span class="n">1</span> <span class="k">to</span> C_SIZE
+		aLine = []
+		<span class="k">for</span> nStep = <span class="n">1</span> <span class="k">to</span> C_SIZE
+			aLine + aBoard[cellIndex(nLine,nStep,cDirection)]
+		<span class="k">next</span>
+		aResult = slideLine(aLine)
+		<span class="k">for</span> nStep = <span class="n">1</span> <span class="k">to</span> C_SIZE
+			nIndex = cellIndex(nLine,nStep,cDirection)
+			<span class="k">if</span> aBoard[nIndex] != aResult[<span class="n">1</span>][nStep]
+				lMoved = <span class="k">true</span>
+				aBoard[nIndex] = aResult[<span class="n">1</span>][nStep]
+			<span class="k">ok</span>
+		<span class="k">next</span>
+		nScore += aResult[<span class="n">2</span>]
+	<span class="k">next</span>
+	<span class="k">return</span> lMoved
+
+<span class="c"># the cell that is the nStep-th of line nLine when sliding in cDirection (nStep 1 = the cell the tiles slide to)</span>
+<span class="k">func</span> <span class="f">cellIndex</span> nLine, nStep, cDirection
+	<span class="k">switch</span> cDirection
+	<span class="k">on</span> <span class="s">"Left"</span>
+		<span class="k">return</span> (nLine - <span class="n">1</span>) * C_SIZE + nStep
+	<span class="k">on</span> <span class="s">"Right"</span>
+		<span class="k">return</span> (nLine - <span class="n">1</span>) * C_SIZE + (C_SIZE + <span class="n">1</span> - nStep)
+	<span class="k">on</span> <span class="s">"Up"</span>
+		<span class="k">return</span> (nStep - <span class="n">1</span>) * C_SIZE + nLine
+	<span class="k">on</span> <span class="s">"Down"</span>
+		<span class="k">return</span> (C_SIZE - nStep) * C_SIZE + nLine
+	<span class="k">off</span>
+
+<span class="k">func</span> <span class="f">addRandomTile</span>
+	aFree = []
+	<span class="k">for</span> nCell = <span class="n">1</span> <span class="k">to</span> len(aBoard)
+		<span class="k">if</span> aBoard[nCell] = <span class="n">0</span>
+			aFree + nCell
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	<span class="k">if</span> len(aFree) &gt; <span class="n">0</span>
+		<span class="k">if</span> random(<span class="n">9</span>) = <span class="n">0</span>
+			aBoard[aFree[random(len(aFree) - <span class="n">1</span>) + <span class="n">1</span>]] = <span class="n">4</span>
+		<span class="k">else</span>
+			aBoard[aFree[random(len(aFree) - <span class="n">1</span>) + <span class="n">1</span>]] = <span class="n">2</span>
+		<span class="k">ok</span>
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">canMove</span>
+	<span class="k">for</span> cDirection <span class="k">in</span> [<span class="s">"Left"</span>,<span class="s">"Right"</span>,<span class="s">"Up"</span>,<span class="s">"Down"</span>]
+		aSaved = aBoard
+		nSavedScore = nScore
+		lPossible = moveBoard(cDirection)
+		aBoard = aSaved
+		nScore = nSavedScore
+		<span class="k">if</span> lPossible
+			<span class="k">return</span> <span class="k">true</span>
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	<span class="k">return</span> <span class="k">false</span>
+
+<span class="k">func</span> <span class="f">move</span> cDirection
+	<span class="k">if</span> lGameOver
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	<span class="k">if</span> moveBoard(cDirection)
+		addRandomTile()
+		<span class="k">if</span> <span class="k">not</span> canMove()
+			lGameOver = <span class="k">true</span>
+			oStatus.<span class="f">setText</span>(<span class="s">"Game over - score "</span> + nScore + <span class="s">" (R restarts)"</span>)
+		<span class="k">ok</span>
+	<span class="k">ok</span>
+	showBoard()
+	<span class="k">if</span> lGameOver
+		oStatus.<span class="f">setText</span>(<span class="s">"Game over - score "</span> + nScore + <span class="s">" (R restarts)"</span>)
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">onKey</span> aArgs
+	<span class="k">if</span> cJavaMethod != <span class="s">"keyPressed"</span>
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	nCode = aArgs[<span class="n">1</span>].<span class="f">getKeyCode</span>()
+	<span class="k">if</span> nCode = <span class="n">37</span>
+		move(<span class="s">"Left"</span>)
+	<span class="k">but</span> nCode = <span class="n">39</span>
+		move(<span class="s">"Right"</span>)
+	<span class="k">but</span> nCode = <span class="n">38</span>
+		move(<span class="s">"Up"</span>)
+	<span class="k">but</span> nCode = <span class="n">40</span>
+		move(<span class="s">"Down"</span>)
+	<span class="k">but</span> nCode = <span class="n">82</span>
+		newGame()
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">newGame</span>
+	aBoard = list(C_SIZE * C_SIZE)
+	nScore = <span class="n">0</span>
+	lGameOver = <span class="k">false</span>
+	addRandomTile()
+	addRandomTile()
+	showBoard()
+
+<span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
+<span class="k">func</span> <span class="f">selfTest</span>
+	aChecks = []
+	aSlid = slideLine([<span class="n">2</span>,<span class="n">2</span>,<span class="n">4</span>,<span class="n">0</span>])
+	aChecks + [<span class="s">"slide and join"</span>,list2str(aSlid[<span class="n">1</span>]),<span class="s">"4"</span> + nl + <span class="s">"4"</span> + nl + <span class="s">"0"</span> + nl + <span class="s">"0"</span>]
+	aChecks + [<span class="s">"points of a join"</span>,aSlid[<span class="n">2</span>],<span class="n">4</span>]
+	aSlid = slideLine([<span class="n">2</span>,<span class="n">2</span>,<span class="n">2</span>,<span class="n">2</span>])
+	aChecks + [<span class="s">"no double join"</span>,aSlid[<span class="n">1</span>][<span class="n">1</span>] + aSlid[<span class="n">1</span>][<span class="n">2</span>] + aSlid[<span class="n">1</span>][<span class="n">3</span>],<span class="n">8</span>]
+	aChecks + [<span class="s">"points of two joins"</span>,aSlid[<span class="n">2</span>],<span class="n">8</span>]
+	aBoard = [<span class="n">2</span>,<span class="n">0</span>,<span class="n">0</span>,<span class="n">2</span>, <span class="n">0</span>,<span class="n">0</span>,<span class="n">0</span>,<span class="n">0</span>, <span class="n">0</span>,<span class="n">0</span>,<span class="n">0</span>,<span class="n">0</span>, <span class="n">4</span>,<span class="n">4</span>,<span class="n">0</span>,<span class="n">0</span>]
+	nScore = <span class="n">0</span>
+	aChecks + [<span class="s">"move left"</span>,moveBoard(<span class="s">"Left"</span>),<span class="k">true</span>]
+	aChecks + [<span class="s">"row 1"</span>,aBoard[<span class="n">1</span>] * <span class="n">10</span> + aBoard[<span class="n">2</span>],<span class="n">40</span>]
+	aChecks + [<span class="s">"row 4"</span>,aBoard[<span class="n">13</span>] * <span class="n">10</span> + aBoard[<span class="n">14</span>],<span class="n">80</span>]
+	aChecks + [<span class="s">"score"</span>,nScore,<span class="n">12</span>]
+	aBoard = [<span class="n">2</span>,<span class="n">4</span>,<span class="n">2</span>,<span class="n">4</span>, <span class="n">4</span>,<span class="n">2</span>,<span class="n">4</span>,<span class="n">2</span>, <span class="n">2</span>,<span class="n">4</span>,<span class="n">2</span>,<span class="n">4</span>, <span class="n">4</span>,<span class="n">2</span>,<span class="n">4</span>,<span class="n">2</span>]
+	aChecks + [<span class="s">"a full board cannot move"</span>,canMove(),<span class="k">false</span>]
+	newGame()
+	nTiles = <span class="n">0</span>
+	<span class="k">for</span> nValue <span class="k">in</span> aBoard
+		<span class="k">if</span> nValue &gt; <span class="n">0</span>
+			nTiles++
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	aChecks + [<span class="s">"new game has two tiles"</span>,nTiles,<span class="n">2</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="game-of-life"><div class="pic"><img src="img/shots/app-GameOfLife.png" alt="Game Of Life" loading="lazy"></div><div class="info"><h3>Game Of Life</h3><p>Conway's Game of Life: a grid of cells, a timer makes the next generation; click a cell to flip it.</p><div class="run"><code>cd samples/UsingJava/applications/GameOfLife  then  ring GameOfLife.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Conway's Game of Life: a grid of cells, a timer makes the next generation; click a cell to flip it.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
@@ -1481,6 +1793,162 @@ jMainLoop()
 	oDigits.<span class="f">setSelected</span>(<span class="k">false</span>)
 	onGenerate(<span class="k">NULL</span>)
 	aChecks + [<span class="s">"nothing chosen"</span>,oPassword.<span class="f">getText</span>(<span class="k">NULL</span>),<span class="s">"choose some characters"</span>]
+	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="pong"><div class="pic"><img src="img/shots/app-Pong.png" alt="Pong" loading="lazy"></div><div class="info"><h3>Pong</h3><p>Pong: Up/Down (or W/S) move your paddle, the computer plays the other one. A Swing timer moves the ball.</p><div class="run"><code>cd samples/UsingJava/applications/Pong  then  ring Pong.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Pong: Up/Down (or W/S) move your paddle, the computer plays the other one. A Swing timer moves the ball.</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using {
+	<span class="s">"javax.swing"</span>
+	<span class="s">"java.awt.event"</span>
+}
+
+C_WIDTH = <span class="n">600</span>
+C_HEIGHT = <span class="n">400</span>
+C_PADDLE_HEIGHT = <span class="n">80</span>
+C_PADDLE_WIDTH = <span class="n">12</span>
+
+nPlayerY = <span class="n">160</span>		<span class="c"># the top of the paddles</span>
+nComputerY = <span class="n">160</span>
+nBallX = <span class="n">300</span>
+nBallY = <span class="n">200</span>
+nBallDX = <span class="n">5</span>
+nBallDY = <span class="n">3</span>
+nPlayerScore = <span class="n">0</span>
+nComputerScore = <span class="n">0</span>
+nPlayerMove = <span class="n">0</span>		<span class="c"># -1, 0 or 1 while a key is held</span>
+
+oCanvas = <span class="k">new</span> <span class="t">JCanvas</span>(C_WIDTH,C_HEIGHT)
+oScore = <span class="k">new</span> <span class="t">JLabel</span>(<span class="s">""</span>)
+oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Pong"</span>)
+oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)
+oFrame.<span class="f">add</span>([oScore,<span class="s">"North"</span>])
+oFrame.<span class="f">add</span>([oCanvas.<span class="f">component</span>(),<span class="s">"Center"</span>])
+oFrame.<span class="f">pack</span>()
+oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
+oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
+oCanvas.<span class="f">component</span>().<span class="f">setFocusable</span>(<span class="k">true</span>)
+oCanvas.<span class="f">component</span>().<span class="f">addKeyListener</span>(<span class="s">"onKey"</span>)
+oCanvas.<span class="f">component</span>().<span class="f">requestFocus</span>(<span class="k">NULL</span>)
+oTimer = jTimer(<span class="n">20</span>,<span class="s">"onTick"</span>)
+oTimer.<span class="f">start</span>()
+draw()
+jAutoClose()
+jMainLoop()
+oTimer.<span class="f">stop</span>()
+
+<span class="k">func</span> <span class="f">onKey</span> aArgs
+	<span class="k">if</span> cJavaMethod = <span class="s">"keyPressed"</span>
+		keyChanged(aArgs[<span class="n">1</span>].<span class="f">getKeyCode</span>(),<span class="k">true</span>)
+	<span class="k">but</span> cJavaMethod = <span class="s">"keyReleased"</span>
+		keyChanged(aArgs[<span class="n">1</span>].<span class="f">getKeyCode</span>(),<span class="k">false</span>)
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">keyChanged</span> nCode, lDown
+	nDirection = <span class="n">0</span>
+	<span class="k">if</span> nCode = <span class="n">38</span> <span class="k">or</span> nCode = <span class="n">87</span>         <span class="c"># Up, W</span>
+		nDirection = -<span class="n">1</span>
+	<span class="k">but</span> nCode = <span class="n">40</span> <span class="k">or</span> nCode = <span class="n">83</span>        <span class="c"># Down, S</span>
+		nDirection = <span class="n">1</span>
+	<span class="k">else</span>
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	<span class="k">if</span> lDown
+		nPlayerMove = nDirection
+	<span class="k">else</span>
+		nPlayerMove = <span class="n">0</span>
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">clampPaddle</span> nY
+	<span class="k">if</span> nY &lt; <span class="n">0</span>
+		<span class="k">return</span> <span class="n">0</span>
+	<span class="k">but</span> nY &gt; C_HEIGHT - C_PADDLE_HEIGHT
+		<span class="k">return</span> C_HEIGHT - C_PADDLE_HEIGHT
+	<span class="k">ok</span>
+	<span class="k">return</span> nY
+
+<span class="k">func</span> <span class="f">serve</span> nDirection
+	nBallX = C_WIDTH / <span class="n">2</span>
+	nBallY = C_HEIGHT / <span class="n">2</span>
+	nBallDX = <span class="n">5</span> * nDirection
+	nBallDY = <span class="n">3</span>
+
+<span class="k">func</span> <span class="f">onTick</span> aArgs
+	tick()
+
+<span class="c"># one step of the game</span>
+<span class="k">func</span> <span class="f">tick</span>
+	nPlayerY = clampPaddle(nPlayerY + nPlayerMove * <span class="n">7</span>)
+	nTarget = nBallY - C_PADDLE_HEIGHT / <span class="n">2</span>      <span class="c"># the computer follows the ball slowly</span>
+	<span class="k">if</span> nComputerY &lt; nTarget - <span class="n">4</span>
+		nComputerY = clampPaddle(nComputerY + <span class="n">4</span>)
+	<span class="k">but</span> nComputerY &gt; nTarget + <span class="n">4</span>
+		nComputerY = clampPaddle(nComputerY - <span class="n">4</span>)
+	<span class="k">ok</span>
+	nBallX += nBallDX
+	nBallY += nBallDY
+	<span class="k">if</span> nBallY &lt; <span class="n">6</span> <span class="k">or</span> nBallY &gt; C_HEIGHT - <span class="n">6</span>
+		nBallDY = -nBallDY
+	<span class="k">ok</span>
+	<span class="k">if</span> nBallDX &lt; <span class="n">0</span> <span class="k">and</span> nBallX &lt; <span class="n">30</span> + C_PADDLE_WIDTH <span class="k">and</span> nBallY &gt;= nPlayerY <span class="k">and</span> nBallY &lt;= nPlayerY + C_PADDLE_HEIGHT
+		nBallDX = -nBallDX * <span class="n">1.05</span>
+		nBallDY += (nBallY - (nPlayerY + C_PADDLE_HEIGHT / <span class="n">2</span>)) / <span class="n">12</span>
+	<span class="k">ok</span>
+	<span class="k">if</span> nBallDX &gt; <span class="n">0</span> <span class="k">and</span> nBallX &gt; C_WIDTH - <span class="n">30</span> - C_PADDLE_WIDTH <span class="k">and</span> nBallY &gt;= nComputerY <span class="k">and</span> nBallY &lt;= nComputerY + C_PADDLE_HEIGHT
+		nBallDX = -nBallDX * <span class="n">1.05</span>
+		nBallDY += (nBallY - (nComputerY + C_PADDLE_HEIGHT / <span class="n">2</span>)) / <span class="n">12</span>
+	<span class="k">ok</span>
+	<span class="k">if</span> nBallX &lt; <span class="n">0</span>
+		nComputerScore++
+		serve(<span class="n">1</span>)
+	<span class="k">but</span> nBallX &gt; C_WIDTH
+		nPlayerScore++
+		serve(-<span class="n">1</span>)
+	<span class="k">ok</span>
+	draw()
+
+<span class="k">func</span> <span class="f">draw</span>
+	oCanvas.<span class="f">clear</span>(<span class="s">"black"</span>)
+	oCanvas.<span class="f">color</span>(<span class="s">"gray"</span>)
+	<span class="k">for</span> nY = <span class="n">0</span> <span class="k">to</span> C_HEIGHT <span class="k">step</span> <span class="n">24</span>
+		oCanvas.<span class="f">fillRect</span>(C_WIDTH / <span class="n">2</span> - <span class="n">2</span>,nY,<span class="n">4</span>,<span class="n">12</span>)
+	<span class="k">next</span>
+	oCanvas.<span class="f">color</span>(jColor(<span class="n">30</span>,<span class="n">144</span>,<span class="n">255</span>))
+	oCanvas.<span class="f">fillRect</span>(<span class="n">30</span>,floor(nPlayerY),C_PADDLE_WIDTH,C_PADDLE_HEIGHT)
+	oCanvas.<span class="f">color</span>(jColor(<span class="n">255</span>,<span class="n">99</span>,<span class="n">71</span>))
+	oCanvas.<span class="f">fillRect</span>(C_WIDTH - <span class="n">30</span> - C_PADDLE_WIDTH,floor(nComputerY),C_PADDLE_WIDTH,C_PADDLE_HEIGHT)
+	oCanvas.<span class="f">color</span>(<span class="s">"white"</span>)
+	oCanvas.<span class="f">fillOval</span>(floor(nBallX) - <span class="n">7</span>,floor(nBallY) - <span class="n">7</span>,<span class="n">14</span>,<span class="n">14</span>)
+	oScore.<span class="f">setText</span>(<span class="s">"  You "</span> + nPlayerScore + <span class="s">"  :  "</span> + nComputerScore + <span class="s">" Computer"</span>)
+	oCanvas.<span class="f">update</span>()
+
+<span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
+<span class="k">func</span> <span class="f">selfTest</span>
+	aChecks = []
+	oTimer.<span class="f">stop</span>()
+	aChecks + [<span class="s">"paddle stays on top"</span>,clampPaddle(-<span class="n">20</span>),<span class="n">0</span>]
+	aChecks + [<span class="s">"paddle stays at the bottom"</span>,clampPaddle(<span class="n">500</span>),C_HEIGHT - C_PADDLE_HEIGHT]
+	keyChanged(<span class="n">87</span>,<span class="k">true</span>)
+	aChecks + [<span class="s">"W moves up"</span>,nPlayerMove,-<span class="n">1</span>]
+	keyChanged(<span class="n">87</span>,<span class="k">false</span>)
+	aChecks + [<span class="s">"the key up stops it"</span>,nPlayerMove,<span class="n">0</span>]
+	keyChanged(<span class="n">40</span>,<span class="k">true</span>)
+	aChecks + [<span class="s">"Down moves down"</span>,nPlayerMove,<span class="n">1</span>]
+	keyChanged(<span class="n">40</span>,<span class="k">false</span>)
+	nPlayerY = <span class="n">100</span>
+	nComputerY = <span class="n">100</span>
+	nBallX = <span class="n">25</span>
+	nBallY = <span class="n">130</span>
+	nBallDX = -<span class="n">5</span>
+	nBallDY = <span class="n">0</span>
+	tick()
+	aChecks + [<span class="s">"the paddle returns the ball"</span>,nBallDX &gt; <span class="n">0</span>,<span class="k">true</span>]
+	nBallX = C_WIDTH - <span class="n">2</span>
+	nBallY = <span class="n">10</span>
+	nBallDX = <span class="n">5</span>
+	nBallDY = <span class="n">0</span>
+	nPlayerScore = <span class="n">0</span>
+	tick()
+	aChecks + [<span class="s">"a goal counts"</span>,nPlayerScore,<span class="n">1</span>]
+	aChecks + [<span class="s">"the score text"</span>,trim(oScore.<span class="f">getText</span>()),<span class="s">"You 1  :  0 Computer"</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="sales-explorer"><div class="pic"><img src="img/shots/app-SalesExplorer.png" alt="Sales Explorer" loading="lazy"></div><div class="info"><h3>Sales Explorer</h3><p>Explore a list of sales with jQuery: filter by region and product, sort, and see the totals by product. The window is made with the builders.</p><div class="run"><code>cd samples/UsingJava/applications/SalesExplorer  then  ring SalesExplorer.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Explore a list of sales with jQuery: filter by region and product, sort, and see the totals by product. The window is made with the builders.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
@@ -1809,6 +2277,244 @@ oTimer.<span class="f">stop</span>()
 	oReset.<span class="f">doClick</span>(<span class="k">NULL</span>)
 	aChecks + [<span class="s">"Reset clears the time"</span>,oTime.<span class="f">getText</span>(),<span class="s">"00:00.0"</span>]
 	aChecks + [<span class="s">"Reset clears the laps"</span>,oLaps.<span class="f">getSize</span>(),<span class="n">0</span>]
+	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="tetris"><div class="pic"><img src="img/shots/app-Tetris.png" alt="Tetris" loading="lazy"></div><div class="info"><h3>Tetris</h3><p>Tetris: Left/Right move, Up turns, Down drops one row, Space drops all the way, R restarts. A Swing timer lets the piece fall.</p><div class="run"><code>cd samples/UsingJava/applications/Tetris  then  ring Tetris.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tetris: Left/Right move, Up turns, Down drops one row, Space drops all the way, R restarts. A Swing timer lets the piece fall.</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using {
+	<span class="s">"javax.swing"</span>
+	<span class="s">"java.awt"</span>
+	<span class="s">"java.awt.event"</span>
+}
+
+C_COLUMNS = <span class="n">10</span>
+C_ROWS = <span class="n">20</span>
+C_CELL = <span class="n">24</span>
+
+<span class="c"># the 7 pieces: each is a list of [column, row] cells (turned around the first cell)</span>
+aPieces = [
+	[[<span class="n">0</span>,<span class="n">0</span>],[-<span class="n">1</span>,<span class="n">0</span>],[<span class="n">1</span>,<span class="n">0</span>],[<span class="n">2</span>,<span class="n">0</span>]],	<span class="c"># I</span>
+	[[<span class="n">0</span>,<span class="n">0</span>],[<span class="n">1</span>,<span class="n">0</span>],[<span class="n">0</span>,<span class="n">1</span>],[<span class="n">1</span>,<span class="n">1</span>]],	<span class="c"># O</span>
+	[[<span class="n">0</span>,<span class="n">0</span>],[-<span class="n">1</span>,<span class="n">0</span>],[<span class="n">1</span>,<span class="n">0</span>],[<span class="n">0</span>,<span class="n">1</span>]],	<span class="c"># T</span>
+	[[<span class="n">0</span>,<span class="n">0</span>],[-<span class="n">1</span>,<span class="n">0</span>],[<span class="n">1</span>,<span class="n">0</span>],[<span class="n">1</span>,<span class="n">1</span>]],	<span class="c"># L</span>
+	[[<span class="n">0</span>,<span class="n">0</span>],[-<span class="n">1</span>,<span class="n">0</span>],[<span class="n">1</span>,<span class="n">0</span>],[-<span class="n">1</span>,<span class="n">1</span>]],	<span class="c"># J</span>
+	[[<span class="n">0</span>,<span class="n">0</span>],[<span class="n">1</span>,<span class="n">0</span>],[-<span class="n">1</span>,<span class="n">1</span>],[<span class="n">0</span>,<span class="n">1</span>]],	<span class="c"># S</span>
+	[[<span class="n">0</span>,<span class="n">0</span>],[-<span class="n">1</span>,<span class="n">0</span>],[<span class="n">0</span>,<span class="n">1</span>],[<span class="n">1</span>,<span class="n">1</span>]]	<span class="c"># Z</span>
+]
+aColors = [[<span class="n">0</span>,<span class="n">200</span>,<span class="n">220</span>],[<span class="n">240</span>,<span class="n">200</span>,<span class="n">0</span>],[<span class="n">150</span>,<span class="n">50</span>,<span class="n">170</span>],[<span class="n">250</span>,<span class="n">150</span>,<span class="n">0</span>],[<span class="n">60</span>,<span class="n">90</span>,<span class="n">210</span>],[<span class="n">60</span>,<span class="n">200</span>,<span class="n">60</span>],[<span class="n">220</span>,<span class="n">40</span>,<span class="n">40</span>]]
+
+aBoard = list(C_COLUMNS * C_ROWS)	<span class="c"># 0 = empty, otherwise the piece number</span>
+aCurrent = []		<span class="c"># the cells of the falling piece (offsets)</span>
+nPiece = <span class="n">0</span>
+nPieceX = <span class="n">0</span>
+nPieceY = <span class="n">0</span>
+nScore = <span class="n">0</span>
+nLines = <span class="n">0</span>
+lGameOver = <span class="k">false</span>
+
+oCanvas = <span class="k">new</span> <span class="t">JCanvas</span>(C_COLUMNS * C_CELL,C_ROWS * C_CELL)
+oInfo = <span class="k">new</span> <span class="t">JLabel</span>(<span class="s">""</span>)
+oInfo.<span class="f">setPreferredSize</span>((<span class="k">new</span> <span class="t">Dimension</span>).@<span class="k">New</span>([<span class="n">130</span>,<span class="n">100</span>]))
+oInfo.<span class="f">setVerticalAlignment</span>(<span class="n">1</span>)
+oInfo.<span class="f">setBorder</span>(jStatic(<span class="s">"javax.swing.BorderFactory"</span>,<span class="s">"createEmptyBorder"</span>,[<span class="n">12</span>,<span class="n">12</span>,<span class="n">0</span>,<span class="n">0</span>]))
+oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Tetris"</span>)
+oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)
+oFrame.<span class="f">add</span>([oCanvas.<span class="f">component</span>(),<span class="s">"Center"</span>])
+oFrame.<span class="f">add</span>([oInfo,<span class="s">"East"</span>])
+oFrame.<span class="f">pack</span>()
+oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
+oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
+oCanvas.<span class="f">component</span>().<span class="f">setFocusable</span>(<span class="k">true</span>)
+oCanvas.<span class="f">component</span>().<span class="f">addKeyListener</span>(<span class="s">"onKey"</span>)
+oCanvas.<span class="f">component</span>().<span class="f">requestFocus</span>(<span class="k">NULL</span>)
+oTimer = jTimer(<span class="n">500</span>,<span class="s">"onTick"</span>)
+newGame()
+jAutoClose()
+jMainLoop()
+oTimer.<span class="f">stop</span>()
+
+<span class="k">func</span> <span class="f">cellOf</span> nColumn, nRow
+	<span class="k">return</span> nRow * C_COLUMNS + nColumn + <span class="n">1</span>
+
+<span class="c"># does the piece fit at the position</span>
+<span class="k">func</span> <span class="f">fits</span> aCells, nX, nY
+	<span class="k">for</span> aCell <span class="k">in</span> aCells
+		nColumn = nX + aCell[<span class="n">1</span>]
+		nRow = nY + aCell[<span class="n">2</span>]
+		<span class="k">if</span> nColumn &lt; <span class="n">0</span> <span class="k">or</span> nColumn &gt;= C_COLUMNS <span class="k">or</span> nRow &gt;= C_ROWS
+			<span class="k">return</span> <span class="k">false</span>
+		<span class="k">but</span> nRow &gt;= <span class="n">0</span> <span class="k">and</span> aBoard[cellOf(nColumn,nRow)] != <span class="n">0</span>
+			<span class="k">return</span> <span class="k">false</span>
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	<span class="k">return</span> <span class="k">true</span>
+
+<span class="k">func</span> <span class="f">rotated</span> aCells
+	aNew = []
+	<span class="k">for</span> aCell <span class="k">in</span> aCells
+		aNew + [-aCell[<span class="n">2</span>],aCell[<span class="n">1</span>]]
+	<span class="k">next</span>
+	<span class="k">return</span> aNew
+
+<span class="k">func</span> <span class="f">newPiece</span>
+	nPiece = random(len(aPieces) - <span class="n">1</span>) + <span class="n">1</span>
+	aCurrent = aPieces[nPiece]
+	nPieceX = <span class="n">4</span>
+	nPieceY = <span class="n">0</span>
+	<span class="k">if</span> <span class="k">not</span> fits(aCurrent,nPieceX,nPieceY)
+		lGameOver = <span class="k">true</span>
+		oTimer.<span class="f">stop</span>()
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">newGame</span>
+	aBoard = list(C_COLUMNS * C_ROWS)
+	nScore = <span class="n">0</span>
+	nLines = <span class="n">0</span>
+	lGameOver = <span class="k">false</span>
+	newPiece()
+	draw()
+	oTimer.<span class="f">start</span>()
+
+<span class="c"># lock the piece into the board and clear the full rows</span>
+<span class="k">func</span> <span class="f">lockPiece</span>
+	<span class="k">for</span> aCell <span class="k">in</span> aCurrent
+		nColumn = nPieceX + aCell[<span class="n">1</span>]
+		nRow = nPieceY + aCell[<span class="n">2</span>]
+		<span class="k">if</span> nRow &gt;= <span class="n">0</span>
+			aBoard[cellOf(nColumn,nRow)] = nPiece
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	nCleared = clearRows()
+	aPoints = [<span class="n">0</span>,<span class="n">100</span>,<span class="n">300</span>,<span class="n">500</span>,<span class="n">800</span>]
+	nScore += aPoints[nCleared + <span class="n">1</span>]
+	nLines += nCleared
+	newPiece()
+
+<span class="k">func</span> <span class="f">clearRows</span>
+	nCleared = <span class="n">0</span>
+	nRow = C_ROWS - <span class="n">1</span>
+	<span class="k">while</span> nRow &gt;= <span class="n">0</span>
+		lFull = <span class="k">true</span>
+		<span class="k">for</span> nColumn = <span class="n">0</span> <span class="k">to</span> C_COLUMNS - <span class="n">1</span>
+			<span class="k">if</span> aBoard[cellOf(nColumn,nRow)] = <span class="n">0</span>
+				lFull = <span class="k">false</span>
+				<span class="k">exit</span>
+			<span class="k">ok</span>
+		<span class="k">next</span>
+		<span class="k">if</span> lFull
+			<span class="k">for</span> nMove = nRow <span class="k">to</span> <span class="n">1</span> <span class="k">step</span> -<span class="n">1</span>       <span class="c"># everything above moves one row down</span>
+				<span class="k">for</span> nColumn = <span class="n">0</span> <span class="k">to</span> C_COLUMNS - <span class="n">1</span>
+					aBoard[cellOf(nColumn,nMove)] = aBoard[cellOf(nColumn,nMove - <span class="n">1</span>)]
+				<span class="k">next</span>
+			<span class="k">next</span>
+			<span class="k">for</span> nColumn = <span class="n">0</span> <span class="k">to</span> C_COLUMNS - <span class="n">1</span>
+				aBoard[cellOf(nColumn,<span class="n">0</span>)] = <span class="n">0</span>
+			<span class="k">next</span>
+			nCleared++
+		<span class="k">else</span>
+			nRow--
+		<span class="k">ok</span>
+	<span class="k">end</span>
+	<span class="k">return</span> nCleared
+
+<span class="k">func</span> <span class="f">tick</span>
+	<span class="k">if</span> lGameOver
+		<span class="k">return</span>
+	<span class="k">but</span> fits(aCurrent,nPieceX,nPieceY + <span class="n">1</span>)
+		nPieceY++
+	<span class="k">else</span>
+		lockPiece()
+	<span class="k">ok</span>
+	draw()
+
+<span class="k">func</span> <span class="f">onTick</span> aArgs
+	tick()
+
+<span class="k">func</span> <span class="f">onKey</span> aArgs
+	<span class="k">if</span> cJavaMethod != <span class="s">"keyPressed"</span>
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	nCode = aArgs[<span class="n">1</span>].<span class="f">getKeyCode</span>()
+	<span class="k">if</span> nCode = <span class="n">82</span>
+		<span class="k">return</span> newGame()
+	<span class="k">ok</span>
+	<span class="k">if</span> lGameOver
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	<span class="k">if</span> nCode = <span class="n">37</span>
+		<span class="k">if</span> fits(aCurrent,nPieceX - <span class="n">1</span>,nPieceY)
+			nPieceX--
+		<span class="k">ok</span>
+	<span class="k">but</span> nCode = <span class="n">39</span>
+		<span class="k">if</span> fits(aCurrent,nPieceX + <span class="n">1</span>,nPieceY)
+			nPieceX++
+		<span class="k">ok</span>
+	<span class="k">but</span> nCode = <span class="n">38</span>
+		aTurned = rotated(aCurrent)
+		<span class="k">if</span> fits(aTurned,nPieceX,nPieceY)
+			aCurrent = aTurned
+		<span class="k">ok</span>
+	<span class="k">but</span> nCode = <span class="n">40</span>
+		tick()
+	<span class="k">but</span> nCode = <span class="n">32</span>
+		<span class="k">while</span> fits(aCurrent,nPieceX,nPieceY + <span class="n">1</span>)
+			nPieceY++
+		<span class="k">end</span>
+		lockPiece()
+	<span class="k">ok</span>
+	draw()
+
+<span class="k">func</span> <span class="f">drawCell</span> nColumn, nRow, nKind
+	oCanvas.<span class="f">color</span>(jColor(aColors[nKind][<span class="n">1</span>],aColors[nKind][<span class="n">2</span>],aColors[nKind][<span class="n">3</span>]))
+	oCanvas.<span class="f">fillRect</span>(nColumn * C_CELL + <span class="n">1</span>,nRow * C_CELL + <span class="n">1</span>,C_CELL - <span class="n">2</span>,C_CELL - <span class="n">2</span>)
+
+<span class="k">func</span> <span class="f">draw</span>
+	oCanvas.<span class="f">clear</span>(jColor(<span class="n">16</span>,<span class="n">24</span>,<span class="n">32</span>))
+	<span class="k">for</span> nRow = <span class="n">0</span> <span class="k">to</span> C_ROWS - <span class="n">1</span>
+		<span class="k">for</span> nColumn = <span class="n">0</span> <span class="k">to</span> C_COLUMNS - <span class="n">1</span>
+			nValue = aBoard[cellOf(nColumn,nRow)]
+			<span class="k">if</span> nValue &gt; <span class="n">0</span>
+				drawCell(nColumn,nRow,nValue)
+			<span class="k">ok</span>
+		<span class="k">next</span>
+	<span class="k">next</span>
+	<span class="k">if</span> <span class="k">not</span> lGameOver
+		<span class="k">for</span> aCell <span class="k">in</span> aCurrent
+			drawCell(nPieceX + aCell[<span class="n">1</span>],nPieceY + aCell[<span class="n">2</span>],nPiece)
+		<span class="k">next</span>
+	<span class="k">ok</span>
+	cText = <span class="s">"&lt;html&gt;Score "</span> + nScore + <span class="s">"&lt;br&gt;Lines "</span> + nLines
+	<span class="k">if</span> lGameOver
+		cText += <span class="s">"&lt;br&gt;&lt;br&gt;GAME OVER&lt;br&gt;(R restarts)"</span>
+	<span class="k">ok</span>
+	oInfo.<span class="f">setText</span>(cText + <span class="s">"&lt;/html&gt;"</span>)
+	oCanvas.<span class="f">update</span>()
+
+<span class="c"># the checks of --selftest: a list of [name, actual, expected]</span>
+<span class="k">func</span> <span class="f">selfTest</span>
+	aChecks = []
+	oTimer.<span class="f">stop</span>()
+	aBoard = list(C_COLUMNS * C_ROWS)
+	aChecks + [<span class="s">"a piece fits in the middle"</span>,fits(aPieces[<span class="n">2</span>],<span class="n">4</span>,<span class="n">5</span>),<span class="k">true</span>]
+	aChecks + [<span class="s">"next to the left wall"</span>,fits(aPieces[<span class="n">2</span>],<span class="n">1</span>,<span class="n">5</span>),<span class="k">true</span>]
+	aChecks + [<span class="s">"not out of the left wall"</span>,fits(aPieces[<span class="n">1</span>],<span class="n">0</span>,<span class="n">5</span>),<span class="k">false</span>]
+	aChecks + [<span class="s">"not through the floor"</span>,fits(aPieces[<span class="n">2</span>],<span class="n">4</span>,C_ROWS - <span class="n">1</span>),<span class="k">false</span>]
+	aTurned = rotated([[<span class="n">0</span>,<span class="n">0</span>],[<span class="n">1</span>,<span class="n">0</span>]])
+	aChecks + [<span class="s">"a turned cell"</span>,aTurned[<span class="n">2</span>][<span class="n">1</span>] * <span class="n">10</span> + aTurned[<span class="n">2</span>][<span class="n">2</span>],<span class="n">1</span>]
+	<span class="k">for</span> nColumn = <span class="n">0</span> <span class="k">to</span> C_COLUMNS - <span class="n">1</span>
+		aBoard[cellOf(nColumn,C_ROWS - <span class="n">1</span>)] = <span class="n">1</span>
+		aBoard[cellOf(nColumn,C_ROWS - <span class="n">2</span>)] = <span class="n">2</span>
+	<span class="k">next</span>
+	aBoard[cellOf(<span class="n">0</span>,C_ROWS - <span class="n">2</span>)] = <span class="n">0</span>
+	aBoard[cellOf(<span class="n">3</span>,C_ROWS - <span class="n">3</span>)] = <span class="n">3</span>
+	aChecks + [<span class="s">"one row is full"</span>,clearRows(),<span class="n">1</span>]
+	aChecks + [<span class="s">"the rows above fall"</span>,aBoard[cellOf(<span class="n">3</span>,C_ROWS - <span class="n">2</span>)],<span class="n">3</span>]
+	aChecks + [<span class="s">"the incomplete row stays"</span>,aBoard[cellOf(<span class="n">5</span>,C_ROWS - <span class="n">1</span>)],<span class="n">2</span>]
+	newGame()
+	oTimer.<span class="f">stop</span>()
+	nY = nPieceY
+	tick()
+	aChecks + [<span class="s">"the piece falls"</span>,nPieceY,nY + <span class="n">1</span>]
+	aChecks + [<span class="s">"the info text"</span>,left(oInfo.<span class="f">getText</span>(),<span class="n">19</span>),<span class="s">"&lt;html&gt;Score 0&lt;br&gt;Li"</span>]
 	<span class="k">return</span> aChecks</code></pre></div></details></div></div><div class="item" id="tic-tac-toe"><div class="pic"><img src="img/shots/app-TicTacToe.png" alt="Tic Tac Toe" loading="lazy"></div><div class="info"><h3>Tic Tac Toe</h3><p>Tic-tac-toe: two players, nine buttons. A Ring function is the listener of all the buttons.</p><div class="run"><code>cd samples/UsingJava/applications/TicTacToe  then  ring TicTacToe.ring</code></div><details><summary>Source code</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tic-tac-toe: two players, nine buttons. A Ring function is the listener of all the buttons.</span>
 <span class="k">load</span> <span class="s">"java.ring"</span>
 
@@ -2323,7 +3029,7 @@ jMainLoop()
 ok   X completes the line
 ok   New game
 3 passed, 0 failed</code></pre></div>
-<p>The checks are in the function <code>selfTest()</code> at the end of the program: it returns a list of <code>[name, actual, expected]</code>. <code>jAutoClose()</code> (called before <code>jMainLoop()</code>) runs it when the argument <code>--selftest</code> or the variable <code>RINGJAVA_SELFTEST</code> is present, so the same works in an application of your own, and in a program made by ring2exe. The test <code>t25_selftest.ring</code> runs the twenty applications this way.</p>
+<p>The checks are in the function <code>selfTest()</code> at the end of the program: it returns a list of <code>[name, actual, expected]</code>. <code>jAutoClose()</code> (called before <code>jMainLoop()</code>) runs it when the argument <code>--selftest</code> or the variable <code>RINGJAVA_SELFTEST</code> is present, so the same works in an application of your own, and in a program made by ring2exe. The test <code>t25_selftest.ring</code> runs the twenty-four applications this way.</p>
 <div class="pager"><a href="tut-28-json-api.html"><small>Previous</small>A JSON API</a><a class="next" href="samples.html"><small>Next</small>Samples with their output</a></div>
 <footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
 </article>

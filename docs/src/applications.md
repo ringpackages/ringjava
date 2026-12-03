@@ -1,6 +1,6 @@
 ---
 title: Applications
-lead: Twenty complete programs written in Ring with Swing: games, tools, database and web applications. Each has a screenshot made by the program itself.
+lead: Twenty-four complete programs written in Ring with Swing: games, tools, database and web applications. Each has a screenshot made by the program itself.
 ---
 
 Every application has its own folder: for example `cd samples/UsingJava/applications/TicTacToe`, then `ring TicTacToe.ring`. Set `RINGJAVA_AUTOCLOSE` to a number of milliseconds to close the window by itself.
@@ -27,6 +27,10 @@ Every application has its own folder: for example `cd samples/UsingJava/applicat
 | LogAnalyzer | `jQuery` over the lines of a log file, a table, an open dialog |
 | Minesweeper | a grid of buttons, flood fill, flag mode |
 | ImageViewer | Java2D operations on a picture: gray, invert, flip, half size |
+| Game2048 | arrow keys, sliding and joining tiles drawn on `JCanvas` |
+| Tetris | key events, a falling piece on a timer, full rows that clear |
+| Pong | keys held down and released, a ball and two paddles on a fast timer |
+| AnalogClock | `JCanvas` lines and circles, the time of `java.time.LocalTime` |
 
 {{gallery:apps}}
 
@@ -45,4 +49,4 @@ ok   New game
 3 passed, 0 failed
 ```
 
-The checks are in the function `selfTest()` at the end of the program: it returns a list of `[name, actual, expected]`. `jAutoClose()` (called before `jMainLoop()`) runs it when the argument `--selftest` or the variable `RINGJAVA_SELFTEST` is present, so the same works in an application of your own, and in a program made by ring2exe. The test `t25_selftest.ring` runs the twenty applications this way.
+The checks are in the function `selfTest()` at the end of the program: it returns a list of `[name, actual, expected]`. `jAutoClose()` (called before `jMainLoop()`) runs it when the argument `--selftest` or the variable `RINGJAVA_SELFTEST` is present, so the same works in an application of your own, and in a program made by ring2exe. The test `t25_selftest.ring` runs the twenty-four applications this way.
