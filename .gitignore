@@ -3,3 +3,5 @@ bin/*.exp
 bin/*.lib
 bin/ringjava.cfg
 docs/.ringdoc-cache/
+bin/jre/
+scratch/

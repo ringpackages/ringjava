@@ -12,9 +12,10 @@ RingJava looks for the JDK in this order, and the first folder that has the JVM 
 
 1. `jUseJDK("C:/PL/Java/jdk-25.0.5.1")` in the program, before the first Java call;
 2. the environment variable `RINGJAVA_HOME`;
-3. the environment variable `JAVA_HOME`;
-4. the file `ringjava.cfg` next to `ring_java.dll`: its first line is the folder of a JDK;
-5. the `java` program on the `PATH`.
+3. the folder `jre` next to `ring_java.dll`: a runtime made by `tools/javatools/makeruntime.ring` (see [Installing and distributing](distribution.html));
+4. the environment variable `JAVA_HOME`;
+5. the file `ringjava.cfg` next to `ring_java.dll`: its first line is the folder of a JDK;
+6. the `java` program on the `PATH`.
 
 If none is found the first Java call stops with a message that says so.
 

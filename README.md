@@ -6,7 +6,7 @@ The Java class library (java.base, java.sql, java.xml, java.desktop with AWT and
 your own or from the Java ecosystem, can be used from Ring with the same simple syntax.
 
 > Status: the core bridge, the generated Ring classes of the JDK, Swing and AWT windows with events, Maven packages, JDBC, JavaFX,
-> 274 tests and the manual (HTML site and PDF, made with ringdoc).
+> 281 tests and the manual (HTML site and PDF, made with ringdoc).
 
 ## Example
 
@@ -67,8 +67,11 @@ func byLength aArgs
 ## Install and run
 
 You need Ring 1.28 or later (tested with 1.29) and a JDK 17 or later (tested with JDK 21 and 25). RingJava finds the JDK in this order:
-`jUseJDK(cFolder)` in the program, the `RINGJAVA_HOME` or `JAVA_HOME` environment variable, the file `bin/ringjava.cfg` (its first line is the folder of
+`jUseJDK(cFolder)` in the program, the `RINGJAVA_HOME` environment variable, the folder `jre` next to the library, the `JAVA_HOME` environment variable, the file `bin/ringjava.cfg` (its first line is the folder of
 a JDK), the `java` on the `PATH`.
+
+`ringpm install ringjava from ringpackages` installs the package (see [docs/src/distribution.md](docs/src/distribution.md) for Linux and macOS,
+the Java runtime of its own and `ring2exe -java`).
 
 See [Building.md](Building.md) for the steps to build the extension and to regenerate the classes, and
 [docs/src/getting-started.md](docs/src/getting-started.md) for a first program.
@@ -80,7 +83,7 @@ powershell samples/UsingJava/tests/run.ps1          # Windows
 sh samples/UsingJava/tests/run.sh                   # Linux and macOS
 ```
 
-It prints `274 checks passed, 0 failed` (fourteen test files: basics, collections, conversions, callbacks and threads, errors, time and files,
+It prints `274 checks passed, 0 failed` (fifteen test files: basics, collections, conversions, callbacks and threads, errors, time and files,
 the dynamic API, memory, jars and the class path, named values, GUI events, Maven, JDBC, the global objects of java.lang).
 
 ## License

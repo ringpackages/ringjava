@@ -19,14 +19,14 @@ All commands start from `extensions/ringjava` unless a path says otherwise. Set 
   clang --target=x86_64-pc-windows-msvc -shared -O2 -D_CRT_SECURE_NO_WARNINGS -I<ring>/language/include -I<jdk>/include -I<jdk>/include/win32 ring_java.c <ring>/lib/ring.lib -o ../../bin/ring_java.dll
   ```
 
-- Linux: `gcc -shared -fPIC -O2 -I<ring>/language/include -I$JAVA_HOME/include -I$JAVA_HOME/include/linux ring_java.c -L<ring>/lib -lring -ldl -lpthread -o <ring>/lib/libring_java.so`
-- macOS: the same with `clang`, `-I$JAVA_HOME/include/darwin`, and `-o libring_java.dylib` (not tried yet).
+- Linux: `sh buildgcc.sh` (writes `libring_java.so` and `ringjava.jar` to `ring/lib`; not tried yet).
+- macOS: `sh buildclang.sh` (writes `libring_java.dylib` and `ringjava.jar` to `ring/lib`; not tried yet).
 
 The JVM library is not linked: the extension loads `jvm.dll` / `libjvm.so` from the JDK at run time, so the same `ring_java` works with any JDK 17+.
 
 ### 2. Build the Java bridge
 
-`buildjava.bat` compiles `java/ringjava/*.java` with `--release 17` and packs `bin/ringjava.jar`.
+`buildjava.bat` (`buildjava.sh` on Linux and macOS) compiles `java/ringjava/*.java` and `tools/javatools/GenRing.java` with `--release 17` and packs `ringjava.jar`.
 
 ### 3. Regenerate the Ring classes (only after a change)
 
@@ -52,8 +52,13 @@ The classes of a jar of your own: `java GenRing.java <output folder> --jar my.ja
 powershell samples/UsingJava/tests/run.ps1
 ```
 
-Expected: `177 checks passed, 0 failed`.
+Expected: `281 checks passed, 0 failed`.
 
 ## Building the documentation
 
-The manual is written in Markdown in `docs/src/*.md`. The HTML and PDF build (with ringdoc, as for RingDotNet) comes in a later step.
+The manual is written in Markdown in `docs/src/*.md`. The HTML site and the PDF are built with ringdoc (`cd docs; ringdoc shoot; ringdoc build --refresh; ringdoc pdf`, see `docs/src/testing.md`).
+
+## Packaging
+
+`ring tools/javatools/makepackage.ring` makes `extensions/ringjava.zip` from the files that git tracks; `makeruntime.ring` and `bundle.ring` are for the programs that
+are given to other people. See `docs/src/distribution.md`.

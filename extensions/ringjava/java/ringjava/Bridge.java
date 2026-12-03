@@ -350,7 +350,7 @@ public final class Bridge {
 			if (t == Class.class) return 7;
 			if (t.isAssignableFrom(String.class)) return 5;
 			if (s.b.length == 0 && !t.isPrimitive()) return 9; // NULL (an empty text) is the null reference for an object
-			if (isEventType(t)) return 8; // a text where an event or a function is expected is Ring code (or the name of a Ring function)
+			if (isEventType(t)) return returnsValue(t) ? 7 : 8; // a text where an event or a function is expected is Ring code (or the name of a Ring function)
 			return -1;
 		}
 		if (a instanceof IntV) {
@@ -404,7 +404,7 @@ public final class Bridge {
 			return -1;
 		}
 		if (a instanceof Cb) {
-			if (t.isInterface()) return isFunctional(t) ? 0 : 1;
+			if (t.isInterface()) return isFunctional(t) ? (returnsValue(t) ? 0 : 1) : 2;
 			return -1;
 		}
 		if (a instanceof Typed) {
@@ -426,6 +426,13 @@ public final class Bridge {
 			if (Modifier.isAbstract(m.getModifiers()) && !isObjectMethod(m)) { if (m.getReturnType() != void.class) return false; n++; }
 		}
 		return n > 0;
+	}
+
+	/** a functional interface whose method gives a value (Callable, Supplier, Function): preferred to Runnable when both fit (ExecutorService.submit), because the value of the Ring function is kept */
+	private static boolean returnsValue(Class<?> t) {
+		if (!isFunctional(t)) return false;
+		for (Method m : t.getMethods()) if (Modifier.isAbstract(m.getModifiers()) && !isObjectMethod(m)) return m.getReturnType() != void.class;
+		return false;
 	}
 
 	private static boolean isFunctional(Class<?> t) {

@@ -40,6 +40,16 @@ load "using.ring"
 # Keep only the folder (with a trailing "/") of the path above
 cJavaLibFolder = jFolderOf(cJavaLibFolder)
 
+# A program made by ring2exe: the library is inside the program and the generated classes are in the folder javalib/generated next to it
+# (tools/javatools/bundle.ring puts them there)
+if not direxists(cJavaLibFolder + "generated")
+	if direxists(exefolder() + "javalib/generated")
+		cJavaLibFolder = exefolder() + "javalib/"
+	but direxists(currentdir() + "/javalib/generated")
+		cJavaLibFolder = currentdir() + "/javalib/"
+	ok
+ok
+
 # The global objects of the classes of java.lang: System.currentTimeMillis(), Math.max(3,9), Integer.MAX_VALUE (see statics.ring)
 load "statics.ring"
 

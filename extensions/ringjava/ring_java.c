@@ -303,13 +303,21 @@ static int jv_ishome ( const char *cHome )
 	return JvFileExists(cPath) ;
 }
 
-/* find the Java home: the argument, JAVA_HOME, then java on the PATH (the folder above bin) */
+/* find the Java home: the argument, RINGJAVA_HOME, the folder jre next to the library, JAVA_HOME, ringjava.cfg, then java on the PATH (the folder above bin) */
 static int jv_findhome ( const char *cWanted, char *cOut, size_t nSize )
 {
 	const char *cEnv ;
 	if ( jv_ishome(cWanted) ) { JvCat(cOut,nSize,cWanted,NULL); return 1 ; }
 	cEnv = getenv("RINGJAVA_HOME");
 	if ( jv_ishome(cEnv) ) { JvCat(cOut,nSize,cEnv,NULL); return 1 ; }
+	/* a Java runtime made by jlink and put in the folder "jre" next to this library (a program made by ring2exe -java carries one) */
+	{
+		char cJre[JV_PATHSIZE] ;
+		if ( jv_ownfolder(cJre,sizeof(cJre)) ) {
+			JvCat(cJre + strlen(cJre),sizeof(cJre) - strlen(cJre),"jre",NULL);
+			if ( jv_ishome(cJre) ) { JvCat(cOut,nSize,cJre,NULL); return 1 ; }
+		}
+	}
 	cEnv = getenv("JAVA_HOME");
 	if ( jv_ishome(cEnv) ) { JvCat(cOut,nSize,cEnv,NULL); return 1 ; }
 	/* ringjava.cfg next to this library: the first line is the folder of a JDK */

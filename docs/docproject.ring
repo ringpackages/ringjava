@@ -24,6 +24,7 @@ aDocProject = [
 	:pages = [
 		["index","Overview","Start"],
 		["getting-started","Getting started","Start"],
+		["distribution","Installing and distributing","Start"],
 		["concepts","Core concepts","Start"],
 		["rules-and-limits","Rules and limits","Start"],
 		["core-api","Core API","Using Java"],

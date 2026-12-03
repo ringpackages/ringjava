@@ -5,29 +5,32 @@ aPackageInfo = [
 	:developer = "Mahmoud Fayed",
 	:email = "msfclipper@yahoo.com",
 	:license = "MIT License",
-	:version = "0.1.0",
+	:version = "1.0.0",
 	:ringversion = "1.28",
 	:versions = 	[
 		[
-			:version = "0.1.0",
+			:version = "1.0.0",
 			:branch = "master"
 		]
 	],
 	:libs = 	[
-
+		[
+			:name = "ringzip",
+			:version = "1.0",
+			:providerusername = ""
+		]
 	],
 	:files = 	[
 		"main.ring",
 		"README.md",
-		"Building.md"
+		"Building.md",
+		"setup.ring",
+		"uninstall.ring"
 	],
 	:ringfolderfiles = 	[
-		"bin/ring_java.dll",
-		"bin/ringjava.jar",
-		"bin/load/java.ring",
-		"extensions/ringjava",
-		"libraries/javalib",
-		"samples/UsingJava"
+		"extensions/ringjava.zip"
 	],
-	:run = "ring main.ring"
+	:run = "ring main.ring",
+	:setup = "ring setup.ring",
+	:remove = "ring uninstall.ring"
 ]
