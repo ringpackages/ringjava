@@ -26,18 +26,9 @@
 <h4>Start</h4>
 <a href="index.html">Overview</a>
 <a href="getting-started.html">Getting started</a>
-<a href="ring-intro.html">Quick introduction to Ring</a>
 <a href="distribution.html">Installing and distributing</a>
 <a href="concepts.html">Core concepts</a>
-<a href="troubleshooting.html">Troubleshooting</a>
-<h4>Using Java</h4>
-<a href="core-api.html">Core API</a>
-<a href="reference.html">Function index</a>
-<a href="queries.html">Queries</a>
-<a href="callbacks-threads.html">Callbacks and threads</a>
-<a href="gui.html">Windows and events</a>
-<a href="builders.html">Window builders</a>
-<a href="charts.html">Charts and drawing</a>
+<a href="how-it-works.html">How it works</a>
 <h4>Tutorials</h4>
 <a href="tutorials.html">Tutorials home</a>
 <a href="tut-01-first-look.html">A first look</a>
@@ -68,6 +59,13 @@
 <a href="tut-26-csv-report.html">A CSV report</a>
 <a href="tut-27-images.html">Images</a>
 <a href="tut-28-json-api.html">A JSON API</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="queries.html">Queries</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<a href="builders.html">Window builders</a>
+<a href="charts.html">Charts and drawing</a>
 <h4>Samples</h4>
 <a href="applications.html">Applications</a>
 <a href="samples.html">Samples with their output</a>
@@ -80,13 +78,16 @@
 <a href="jdbc.html">Databases</a>
 <a href="web.html">Web server</a>
 <a href="javafx.html">JavaFX</a>
-<h4>Reference</h4>
-<a href="api.html">Class reference</a>
 <h4>Inside</h4>
 <a href="rules-and-limits.html" class="cur">Rules and limits</a>
-<a href="how-it-works.html">How it works</a>
 <a href="generator.html">The generator</a>
 <a href="testing.html">Tests</a>
+<h4>Reference</h4>
+<a href="reference.html">Function index</a>
+<a href="api.html">Class reference</a>
+<h4>Appendix</h4>
+<a href="ring-intro.html">Quick introduction to Ring</a>
+<a href="troubleshooting.html">Troubleshooting</a>
 </nav>
 <main>
 <article>
@@ -113,7 +114,7 @@
 <p>The JVM starts at the first call (or <code>jStart()</code>), cannot be restarted, and the JDK folder and the JVM options (<code>jUseJDK</code>, <code>jOptions</code>) must be set before. A program that starts non-daemon Java threads (a Swing window, an executor that is not shut down) keeps the process alive only if the Ring program waits; when Ring exits, the process exits.</p>
 <h2 id="jdk-modules">JDK modules<a class="anchor" href="#jdk-modules">#</a></h2>
 <p>Java 9+ keeps the internals of the JDK private. The public classes of the exported packages work. Deep reflection into JDK internals fails with <code>InaccessibleObjectException</code>; open a package with <code>jOptions(["--add-opens","java.base/java.lang=ALL-UNNAMED"])</code> when you really need it.</p>
-<div class="pager"><a href="api.html"><small>Previous</small>Class reference</a><a class="next" href="how-it-works.html"><small>Next</small>How it works</a></div>
+<div class="pager"><a href="javafx.html"><small>Previous</small>JavaFX</a><a class="next" href="generator.html"><small>Next</small>The generator</a></div>
 <footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
 </article>
 <aside class="toc" id="toc"></aside>
