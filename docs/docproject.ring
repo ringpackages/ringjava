@@ -88,6 +88,7 @@ aDocProject = [
 		["gallery-gui","Swing samples","Samples"],
 		["gallery-javafx","JavaFX sample","Samples"],
 		["maven","Maven packages","The Java ecosystem"],
+		["maven-audit","Maven packages tried","The Java ecosystem"],
 		["jdbc","Databases","The Java ecosystem"],
 		["web","Web server","The Java ecosystem"],
 		["javafx","JavaFX","The Java ecosystem"],

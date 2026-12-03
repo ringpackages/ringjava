@@ -55,3 +55,5 @@ every class of the jar.
 ## Tests
 
 `t12_maven.ring` resolves from a repository in a folder (`tests/data/mavenrepo`: a parent POM, a BOM, a range, an exclusion, an optional and a test dependency, an OS profile, a wrong SHA-1), so it needs no network.
+
+`t24_maven_central.ring` uses ten real packages of Maven Central (see [Maven packages tried](maven-audit.html)).
