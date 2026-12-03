@@ -12,7 +12,11 @@ lead: SHA-256, Base64, AES, secure random numbers and a salted password hash.
 
 ## The program
 
-{{file:samples/UsingJava/tutorials/ch11_security.ring}}{{output:samples/UsingJava/tutorials/ch11_security.ring}}## How it works
+{{file:samples/UsingJava/tutorials/ch11_security.ring}}
+
+{{output:samples/UsingJava/tutorials/ch11_security.ring}}
+
+## How it works
 
 A hash always gives the same bytes for the same text and cannot be reversed. Base64 writes bytes as text. AES uses one key to encrypt and decrypt. A password is never stored as is: a *salt* (random bytes) and many iterations of PBKDF2 make it expensive to guess.
 

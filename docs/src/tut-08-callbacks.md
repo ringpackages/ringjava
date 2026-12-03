@@ -12,7 +12,11 @@ lead: Where Java expects a function or a listener, write the name of a Ring func
 
 ## The program
 
-{{file:samples/UsingJava/tutorials/ch08_callbacks.ring}}{{output:samples/UsingJava/tutorials/ch08_callbacks.ring}}## How it works
+{{file:samples/UsingJava/tutorials/ch08_callbacks.ring}}
+
+{{output:samples/UsingJava/tutorials/ch08_callbacks.ring}}
+
+## How it works
 
 Where Java wants a functional interface (a `Runnable`, a `Comparator`, a `Function`...), write the name of a Ring function as a text: Java calls it. The arguments are in `aJavaArgs` (or the first parameter), the value for Java is returned, and `cJavaMethod` tells which method was called when one function serves an interface with several. A text with Ring code is run, and it sets `xJavaResult`.
 

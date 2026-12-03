@@ -76,7 +76,65 @@
 <h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
 <ul><li><code>BufferedImage</code> and <code>Graphics2D</code>,</li><li>shapes, colours, a gradient, text,</li><li>saving and reading a PNG with <code>ImageIO</code>,</li><li>showing the picture in a <code>JLabel</code>.</li></ul>
 <h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
-<p></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch20_painting.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 20: drawing and images - Java2D on a BufferedImage, shown in a window and saved as a PNG file</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> <span class="s">"java.awt.image"</span> <span class="s">"javax.imageio"</span> <span class="s">"java.io"</span> }
+
+ImageIO = <span class="k">new</span> <span class="t">ImageIO</span>
+
+nW = <span class="n">400</span>
+nH = <span class="n">260</span>
+oImage = (<span class="k">new</span> <span class="t">BufferedImage</span>).@<span class="k">New</span>([<span class="t">nW</span>,nH,<span class="n">1</span>])        <span class="c"># 1 = TYPE_INT_RGB</span>
+g = oImage.<span class="f">createGraphics</span>()
+g.<span class="f">setRenderingHint</span>(jGetStatic(<span class="s">"java.awt.RenderingHints"</span>,<span class="s">"KEY_ANTIALIASING"</span>),jGetStatic(<span class="s">"java.awt.RenderingHints"</span>,<span class="s">"VALUE_ANTIALIAS_ON"</span>))
+
+<span class="c"># the background: a gradient</span>
+g.<span class="f">setPaint</span>((<span class="k">new</span> <span class="t">GradientPaint</span>).@<span class="k">New</span>([<span class="n">0</span>,<span class="n">0</span>,jColor(<span class="n">20</span>,<span class="n">40</span>,<span class="n">90</span>),<span class="n">0</span>,nH,jColor(<span class="n">110</span>,<span class="n">160</span>,<span class="n">230</span>)]))
+g.<span class="f">fillRect</span>(<span class="n">0</span>,<span class="n">0</span>,nW,nH)
+
+<span class="c"># shapes: the origin (0,0) is the top left corner</span>
+g.<span class="f">setColor</span>(jColor(<span class="n">255</span>,<span class="n">200</span>,<span class="n">40</span>))
+g.<span class="f">fillOval</span>(<span class="n">300</span>,<span class="n">20</span>,<span class="n">70</span>,<span class="n">70</span>)                            <span class="c"># the sun</span>
+g.<span class="f">setColor</span>(jColor(<span class="n">30</span>,<span class="n">110</span>,<span class="n">50</span>))
+g.<span class="f">fillRect</span>(<span class="n">0</span>,<span class="n">200</span>,nW,<span class="n">60</span>)                             <span class="c"># the ground</span>
+g.<span class="f">setColor</span>(jColor(<span class="n">150</span>,<span class="n">60</span>,<span class="n">40</span>))
+g.<span class="f">fillRect</span>(<span class="n">80</span>,<span class="n">130</span>,<span class="n">110</span>,<span class="n">80</span>)                           <span class="c"># a house</span>
+g.<span class="f">setColor</span>(jColor(<span class="n">90</span>,<span class="n">30</span>,<span class="n">20</span>))
+g.<span class="f">fillPolygon</span>([jArray(<span class="s">"int"</span>,[<span class="n">70</span>,<span class="n">135</span>,<span class="n">200</span>]),jArray(<span class="s">"int"</span>,[<span class="n">135</span>,<span class="n">80</span>,<span class="n">135</span>]),<span class="n">3</span>])
+g.<span class="f">setColor</span>(jColor(<span class="n">240</span>,<span class="n">240</span>,<span class="n">240</span>))
+g.<span class="f">fillRect</span>(<span class="n">120</span>,<span class="n">160</span>,<span class="n">30</span>,<span class="n">50</span>)
+
+<span class="c"># lines and text</span>
+g.<span class="f">setStroke</span>((<span class="k">new</span> <span class="t">BasicStroke</span>).@<span class="k">New</span>([<span class="n">3</span>]))
+g.<span class="f">setColor</span>(jColor(<span class="n">255</span>,<span class="n">255</span>,<span class="n">255</span>))
+g.<span class="f">drawLine</span>(<span class="n">220</span>,<span class="n">215</span>,<span class="n">380</span>,<span class="n">185</span>)
+g.<span class="f">setFont</span>((<span class="k">new</span> <span class="t">Font</span>).@<span class="k">New</span>([<span class="s">"SansSerif"</span>,<span class="n">1</span>,<span class="n">22</span>]))
+g.<span class="f">drawString</span>(<span class="s">"Java2D from Ring"</span>,<span class="n">20</span>,<span class="n">35</span>)
+g.<span class="f">dispose</span>()
+
+<span class="c"># pixels can be read back</span>
+? <span class="s">"pixel at 5,5 has a color: "</span> + (oImage.<span class="f">getRGB</span>([<span class="n">5</span>,<span class="n">5</span>]) != <span class="n">0</span>)
+
+<span class="c"># save the image as a PNG file and read it again</span>
+oFile = (<span class="k">new</span> <span class="t">File</span>).@<span class="k">New</span>([ <span class="s">"painting.png"</span> ])
+ImageIO.<span class="f">write</span>(oImage,<span class="s">"png"</span>,oFile)
+? <span class="s">"file written: "</span> + oFile.<span class="f">exists</span>() + <span class="s">", "</span> + (oFile.<span class="f">length</span>() &gt; <span class="n">1000</span>)
+oBack = ImageIO.<span class="f">read</span>(oFile)
+? <span class="s">"size: "</span> + oBack.<span class="f">getWidth</span>(<span class="k">NULL</span>) + <span class="s">" x "</span> + oBack.<span class="f">getHeight</span>(<span class="k">NULL</span>)
+oFile.<span class="f">delete</span>()
+
+<span class="c"># the window shows the image in a label</span>
+oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Painting"</span>)
+oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)
+oFrame.<span class="f">add</span>(<span class="k">new</span> <span class="t">JLabel</span>(<span class="k">new</span> <span class="t">ImageIcon</span>(oImage)))
+oFrame.<span class="f">pack</span>()
+oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
+oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
+jAutoClose()
+jMainLoop()</code></pre></div>
+<figure class="shot"><img src="img/shots/tut-ch20_painting.png" alt="The picture" loading="lazy"><figcaption>ch20_painting.ring</figcaption></figure>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
 <p>The origin (0,0) is the top left corner. <code>jColor(r,g,b)</code> makes a colour. A <code>Polygon</code> takes two Java arrays (<code>jArray("int", ...)</code>). The picture is first drawn on an image in memory, so it can be saved, read back and shown in a window in the same program.</p>
 <h2 id="exercises">Exercises<a class="anchor" href="#exercises">#</a></h2>
 <ol><li>Draw a face.</li><li>Save the picture as a JPEG.</li><li>Read a file and draw a frame around it.</li></ol>

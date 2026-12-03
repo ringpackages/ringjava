@@ -76,7 +76,73 @@
 <h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
 <ul><li><code>jMavenClasses</code> to download a package and make its Ring classes,</li><li><code>ObjectMapper</code>, <code>readTree</code> and a JSON path,</li><li>writing JSON from a Map or a list,</li><li>pretty printing.</li></ul>
 <h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
-<p></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch13_json.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 13: JSON with Jackson - a package of Maven Central used from Ring</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+<span class="c"># jMavenClasses downloads the jar and everything it needs, and makes the Ring classes of the packages that you name</span>
+jMavenClasses(<span class="s">"com.fasterxml.jackson.core:jackson-databind:2.17.0"</span>,[<span class="s">"com.fasterxml.jackson.databind"</span>,<span class="s">"com.fasterxml.jackson.databind.node"</span>])
+
+using { <span class="s">"com.fasterxml.jackson.databind"</span> <span class="s">"com.fasterxml.jackson.databind.node"</span> <span class="s">"java.util"</span> }
+
+oMapper = <span class="k">new</span> <span class="t">ObjectMapper</span>
+
+<span class="c"># 1. reading: readTree gives a tree of nodes</span>
+cJson = <span class="s">'{ "name": "RingJava", "tags": ["ring", "java"], "version": { "major": 1, "minor": 0 }, "stable": true }'</span>
+oTree = oMapper.<span class="f">readTree</span>(cJson)
+? oTree.@<span class="k">get</span>(<span class="s">"name"</span>).<span class="f">asText</span>(<span class="k">NULL</span>)
+? oTree.@<span class="k">get</span>(<span class="s">"version"</span>).@<span class="k">get</span>(<span class="s">"minor"</span>).<span class="f">asInt</span>(<span class="k">NULL</span>)
+? oTree.@<span class="k">get</span>(<span class="s">"stable"</span>).<span class="f">asBoolean</span>(<span class="k">NULL</span>)
+? oTree.<span class="f">has</span>(<span class="s">"missing"</span>)
+<span class="k">for</span> oTag <span class="k">in</span> oTree.@<span class="k">get</span>(<span class="s">"tags"</span>).<span class="f">toList</span>()
+	? <span class="s">"tag: "</span> + oTag.<span class="f">asText</span>(<span class="k">NULL</span>)
+<span class="k">next</span>
+
+<span class="c"># 2. a path: find a value deep in the tree</span>
+? oTree.<span class="f">at</span>(<span class="s">"/version/major"</span>).<span class="f">asInt</span>(<span class="k">NULL</span>)
+
+<span class="c"># 3. writing: a Java Map or List becomes JSON text</span>
+oMap = <span class="k">new</span> <span class="t">LinkedHashMap</span>
+oMap.@<span class="k">put</span>(<span class="s">"language"</span>,<span class="s">"Ring"</span>)
+oMap.@<span class="k">put</span>(<span class="s">"year"</span>,<span class="n">2016</span>)
+oMap.@<span class="k">put</span>(<span class="s">"tags"</span>,<span class="k">new</span> <span class="t">ArrayList</span>([<span class="s">"simple"</span>,<span class="s">"fast"</span>]))
+? oMapper.<span class="f">writeValueAsString</span>(oMap)
+
+<span class="c"># 4. pretty printing</span>
+? oMapper.<span class="f">writerWithDefaultPrettyPrinter</span>().<span class="f">writeValueAsString</span>(oMap)
+
+<span class="c"># 5. a Ring list of lists becomes JSON by hand, with the tree classes</span>
+oArray = oMapper.<span class="f">createArrayNode</span>()
+<span class="k">for</span> nI = <span class="n">1</span> <span class="k">to</span> <span class="n">3</span>
+	oItem = oMapper.<span class="f">createObjectNode</span>()
+	oItem.@<span class="k">put</span>(<span class="s">"id"</span>,nI)
+	oItem.@<span class="k">put</span>(<span class="s">"square"</span>,nI * nI)
+	oArray.<span class="f">add</span>(oItem)
+<span class="k">next</span>
+? oArray.<span class="f">toString</span>()
+
+<span class="c"># 6. a Map from JSON</span>
+oBack = oMapper.<span class="f">readValue</span>([cJson,<span class="s">"java.util.Map"</span>])      <span class="c"># a class is passed as its name</span>
+? oBack.@<span class="k">get</span>(<span class="s">"name"</span>)</code></pre></div>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>RingJava
+0
+1
+0
+tag: ring
+tag: java
+1
+{"language":"Ring","year":2016,"tags":["simple","fast"]}
+{
+
+  "language" : "Ring",
+
+  "year" : 2016,
+
+  "tags" : [ "simple", "fast" ]
+
+}
+[{"id":1,"square":1},{"id":2,"square":4},{"id":3,"square":9}]
+RingJava</code></pre></div>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
 <p><code>jMavenClasses</code> downloads the package with what it needs and generates the Ring classes of the packages you name, so <code>ObjectMapper</code> works like a class of the JDK. Nodes of the tree have <code>get</code>, <code>path</code> and <code>asText</code>; <code>at("/a/b")</code> finds a value deep in the tree.</p>
 <h2 id="exercises">Exercises<a class="anchor" href="#exercises">#</a></h2>
 <ol><li>Read a JSON text with a list and sum its numbers.</li><li>Convert a Ring list of lists to JSON.</li><li>Print only the keys of an object.</li></ol>

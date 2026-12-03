@@ -76,7 +76,77 @@
 <h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
 <ul><li>which jobs Ring does by itself and which need Java,</li><li><code>String</code> methods and static helpers,</li><li><code>StringBuilder</code> for long texts,</li><li>regular expressions with <code>Pattern</code> and <code>Matcher</code>,</li><li>Unicode: Ring text is UTF-8, Java text is UTF-16, and the conversion is automatic.</li></ul>
 <h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
-<p></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch02_text.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 2: text - String, StringBuilder, String.format and regular expressions</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"java.lang"</span> <span class="s">"java.util.regex"</span> }
+
+Pattern = <span class="k">new</span> <span class="t">Pattern</span>
+
+cSentence = <span class="s">"  Ring meets Java, and Java meets Ring  "</span>
+
+<span class="c"># Ring first: the basics are Ring functions</span>
+? upper(trim(cSentence))
+
+<span class="c"># a Java String object has all the methods of Java</span>
+oText = <span class="k">new</span> <span class="t">String</span>(trim(cSentence))
+? oText.<span class="f">length</span>()
+? oText.<span class="f">toLowerCase</span>(<span class="k">NULL</span>)
+? oText.<span class="f">indexOf</span>(<span class="s">"Java"</span>)
+? oText.<span class="f">contains</span>(<span class="s">"meets"</span>)
+? oText.<span class="f">replace</span>(<span class="s">"Java"</span>,<span class="s">"Kotlin"</span>)
+? oText.<span class="f">startsWith</span>(<span class="s">"Ring"</span>)
+? oText.<span class="f">substring</span>([<span class="n">5</span>,<span class="n">10</span>])
+
+<span class="c"># static helpers: no object is needed</span>
+? String.<span class="f">join</span>(<span class="s">"-"</span>,[<span class="s">"a"</span>,<span class="s">"b"</span>,<span class="s">"c"</span>])
+? String.<span class="f">format</span>([<span class="s">"%s has %d letters and costs %.2f"</span>,[<span class="s">"Ring"</span>,<span class="n">4</span>,<span class="n">9.5</span>]])
+? String.<span class="f">valueOf</span>(<span class="n">2.5</span>)
+
+<span class="c"># StringBuilder grows in place: use it for long texts</span>
+oSB = <span class="k">new</span> <span class="t">StringBuilder</span>
+<span class="k">for</span> nI = <span class="n">1</span> <span class="k">to</span> <span class="n">5</span>
+	oSB.<span class="f">append</span>(nI).<span class="f">append</span>(<span class="s">","</span>)
+<span class="k">next</span>
+oSB.<span class="f">setLength</span>(oSB.<span class="f">length</span>() - <span class="n">1</span>)
+? oSB.<span class="f">toString</span>()
+? oSB.<span class="f">reverse</span>().<span class="f">toString</span>()
+
+<span class="c"># regular expressions: Pattern and Matcher</span>
+oPattern = Pattern.<span class="f">compile</span>(<span class="s">"[a-z]+@[a-z]+\.com"</span>)
+oMatcher = oPattern.<span class="f">matcher</span>(<span class="s">"mail ann@site.com or bob@work.com today"</span>)
+<span class="k">while</span> oMatcher.<span class="f">find</span>(<span class="k">NULL</span>)
+	? <span class="s">"found: "</span> + oMatcher.<span class="f">group</span>(<span class="k">NULL</span>)
+<span class="k">end</span>
+? Pattern.<span class="f">matches</span>(<span class="s">"^[0-9]+$"</span>,<span class="s">"12345"</span>)
+? Pattern.<span class="f">matches</span>(<span class="s">"^[0-9]+$"</span>,<span class="s">"12x45"</span>)
+? oText.<span class="f">replaceAll</span>(<span class="s">"[aeiou]"</span>,<span class="s">"*"</span>)
+
+<span class="c"># Unicode: Ring text is UTF-8, Java text is UTF-16, the conversion is automatic</span>
+oArabic = <span class="k">new</span> <span class="t">String</span>(<span class="s">"مرحبا"</span>)
+? oArabic.<span class="f">length</span>()
+? oArabic.<span class="f">toUpperCase</span>(<span class="k">NULL</span>)</code></pre></div>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>RING MEETS JAVA, AND JAVA MEETS RING
+36
+ring meets java, and java meets ring
+11
+1
+Ring meets Kotlin, and Kotlin meets Ring
+1
+meets
+a-b-c
+Ring has 4 letters and costs 9.50
+2.5
+1,2,3,4,5
+5,4,3,2,1
+found: ann@site.com
+found: bob@work.com
+1
+0
+R*ng m**ts J*v*, *nd J*v* m**ts R*ng
+5
+مرحبا</code></pre></div>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
 <p>A Ring text becomes a Java <code>String</code> when it goes to a Java method, and a Java <code>String</code> that a method returns is a Ring text. A text is therefore not an object in Ring: use Ring's own <code>trim()</code>, <code>upper()</code>, <code>substr()</code> for the basics. When you need the Java methods of a <code>String</code>, create one with <code>new String("text")</code>; that object has all of them.</p>
 <p><code>String.format("%s has %d items", ...)</code> and <code>String.join(",", list)</code> are static helpers: no object is needed. <code>StringBuilder</code> grows in place, so use it to build a long text in a loop.</p>
 <p>A <em>regular expression</em> is a pattern for text. <code>Pattern.compile("[0-9]+")</code> makes the pattern, <code>matcher(text)</code> searches a text, and <code>find()</code> moves from match to match.</p>

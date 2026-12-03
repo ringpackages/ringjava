@@ -12,7 +12,11 @@ lead: A package of Maven Central used from Ring: read a tree, find a path, write
 
 ## The program
 
-{{file:samples/UsingJava/tutorials/ch13_json.ring}}{{output:samples/UsingJava/tutorials/ch13_json.ring}}## How it works
+{{file:samples/UsingJava/tutorials/ch13_json.ring}}
+
+{{output:samples/UsingJava/tutorials/ch13_json.ring}}
+
+## How it works
 
 `jMavenClasses` downloads the package with what it needs and generates the Ring classes of the packages you name, so `ObjectMapper` works like a class of the JDK. Nodes of the tree have `get`, `path` and `asText`; `at("/a/b")` finds a value deep in the tree.
 

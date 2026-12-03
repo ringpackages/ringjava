@@ -76,7 +76,77 @@
 <h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
 <ul><li>the common Swing controls,</li><li>one function for several kinds of events,</li><li>reading the state of a control.</li></ul>
 <h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
-<p></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch17_controls.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 17: controls - check boxes, radio buttons, a combo box, a slider, a spinner, a list and a progress bar</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> <span class="s">"javax.swing.event"</span> }
+
+oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Controls"</span>)
+oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)
+oFrame.<span class="f">setLayout</span>(<span class="k">new</span> <span class="t">GridLayout</span>)
+oFrame.<span class="f">setSize</span>([<span class="n">460</span>,<span class="n">340</span>])
+oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
+
+<span class="c"># a vertical box of rows</span>
+oBox = <span class="k">new</span> <span class="t">JPanel</span>
+oBox.<span class="f">setLayout</span>((<span class="k">new</span> <span class="t">BoxLayout</span>).@<span class="k">New</span>([<span class="t">oBox</span>,<span class="n">1</span>]))        <span class="c"># 1 = Y_AXIS</span>
+oBox.<span class="f">setBorder</span>(BorderFactory_empty(<span class="n">12</span>))
+
+oCheck = <span class="k">new</span> <span class="t">JCheckBox</span>(<span class="s">"Receive the news"</span>)
+oRadio1 = <span class="k">new</span> <span class="t">JRadioButton</span>(<span class="s">"Small"</span>)
+oRadio2 = <span class="k">new</span> <span class="t">JRadioButton</span>(<span class="s">"Large"</span>)
+oRadio1.<span class="f">setSelected</span>(<span class="k">true</span>)
+oGroup = <span class="k">new</span> <span class="t">ButtonGroup</span>               <span class="c"># a group lets one radio button be selected at a time</span>
+oGroup.<span class="f">add</span>(oRadio1)
+oGroup.<span class="f">add</span>(oRadio2)
+oCombo = <span class="k">new</span> <span class="t">JComboBox</span>([<span class="s">"Ring"</span>,<span class="s">"Java"</span>,<span class="s">"C"</span>])
+oSlider = (<span class="k">new</span> <span class="t">JSlider</span>).@<span class="k">New</span>([<span class="n">0</span>,<span class="n">100</span>])
+oSlider.<span class="f">setValue</span>(<span class="n">25</span>)
+oSpinner = <span class="k">new</span> <span class="t">JSpinner</span>((<span class="k">new</span> <span class="t">SpinnerNumberModel</span>).@<span class="k">New</span>([<span class="n">5</span>,<span class="n">0</span>,<span class="n">10</span>,<span class="n">1</span>]))
+oBar = (<span class="k">new</span> <span class="t">JProgressBar</span>).@<span class="k">New</span>([<span class="n">0</span>,<span class="n">100</span>])
+oBar.<span class="f">setValue</span>(<span class="n">25</span>)
+oBar.<span class="f">setStringPainted</span>(<span class="k">true</span>)
+oList = <span class="k">new</span> <span class="t">JList</span>([<span class="s">"red"</span>,<span class="s">"green"</span>,<span class="s">"blue"</span>])
+oInfo = <span class="k">new</span> <span class="t">JLabel</span>(<span class="s">" "</span>)
+
+<span class="k">for</span> oItem <span class="k">in</span> [oCheck,oRadio1,oRadio2,oCombo,oSlider,oSpinner,oBar,oList,oInfo]
+	oBox.<span class="f">add</span>(oItem)
+<span class="k">next</span>
+oFrame.<span class="f">add</span>(oBox)
+
+<span class="c"># a Ring function for each kind of event</span>
+oCheck.<span class="f">addActionListener</span>(<span class="s">"onChange"</span>)
+oRadio1.<span class="f">addActionListener</span>(<span class="s">"onChange"</span>)
+oRadio2.<span class="f">addActionListener</span>(<span class="s">"onChange"</span>)
+oCombo.<span class="f">addActionListener</span>(<span class="s">"onChange"</span>)
+oSlider.<span class="f">addChangeListener</span>(<span class="s">"onSlider"</span>)            <span class="c"># a ChangeListener has one method, so a text is enough</span>
+oSpinner.<span class="f">addChangeListener</span>(<span class="s">"onChange"</span>)
+oList.<span class="f">addListSelectionListener</span>(<span class="s">"onChange"</span>)
+
+oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
+onChange(<span class="k">NULL</span>)
+jAutoClose()
+jMainLoop()
+
+<span class="k">func</span> <span class="f">onSlider</span> aArgs
+	oBar.<span class="f">setValue</span>(oSlider.<span class="f">getValue</span>())
+	onChange(<span class="k">NULL</span>)
+
+<span class="k">func</span> <span class="f">onChange</span> aArgs
+	cSize = <span class="s">"Small"</span>
+	<span class="k">if</span> oRadio2.<span class="f">isSelected</span>()
+		cSize = <span class="s">"Large"</span>
+	<span class="k">ok</span>
+	cList = oList.<span class="f">getSelectedValue</span>()
+	<span class="k">if</span> jIsNull(cList)
+		cList = <span class="s">"-"</span>
+	<span class="k">ok</span>
+	oInfo.<span class="f">setText</span>(<span class="s">"news="</span> + oCheck.<span class="f">isSelected</span>() + <span class="s">"  size="</span> + cSize + <span class="s">"  "</span> + oCombo.<span class="f">getSelectedItem</span>() + <span class="s">"  slider="</span> + oSlider.<span class="f">getValue</span>() + <span class="s">"  spin="</span> + oSpinner.<span class="f">getValue</span>())
+
+<span class="k">func</span> <span class="f">BorderFactory_empty</span> nSize
+	<span class="k">return</span> jStatic(<span class="s">"javax.swing.BorderFactory"</span>,<span class="s">"createEmptyBorder"</span>,[nSize,nSize,nSize,nSize])</code></pre></div>
+<figure class="shot"><img src="img/shots/tut-ch17_controls.png" alt="Controls of Swing" loading="lazy"><figcaption>ch17_controls.ring</figcaption></figure>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
 <p>Each control has a <code>set...</code> and a <code>get...</code>/<code>is...</code> method for its state and a listener for its change (<code>addChangeListener</code>, <code>addActionListener</code>, <code>addItemListener</code>). <code>cJavaMethod</code> tells which listener method was called when one function serves a listener with several.</p>
 <h2 id="exercises">Exercises<a class="anchor" href="#exercises">#</a></h2>
 <ol><li>Show the value of the slider in a label.</li><li>Disable a button until a check box is checked.</li><li>Fill the combo box from a Ring list.</li></ol>

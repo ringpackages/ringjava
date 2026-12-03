@@ -76,7 +76,72 @@
 <h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
 <ul><li><code>ArrayList</code>, <code>HashMap</code>, <code>TreeSet</code> and <code>Collections</code>,</li><li>a Ring list where Java wants a collection, and <code>toList()</code> for the way back,</li><li><code>@put</code> and <code>@get</code>: <code>put</code> and <code>get</code> are words of Ring,</li><li>streams: filter, map, collect.</li></ul>
 <h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
-<p></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch04_collections.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 4: collections - List, Map, Set, Collections and streams</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"java.lang"</span> <span class="s">"java.util"</span> <span class="s">"java.util.stream"</span> }
+
+Collections = <span class="k">new</span> <span class="t">Collections</span>
+Collectors = <span class="k">new</span> <span class="t">Collectors</span>
+
+<span class="c"># a list: a Ring list goes where Java wants a collection, toList() gives a Ring list back</span>
+oNames = <span class="k">new</span> <span class="t">ArrayList</span>([<span class="s">"pear"</span>,<span class="s">"apple"</span>,<span class="s">"fig"</span>,<span class="s">"banana"</span>])
+Collections.<span class="f">sort</span>(oNames)
+? oNames.<span class="f">toString</span>()
+? oNames.@<span class="k">get</span>(<span class="n">0</span>) + <span class="s">" ... "</span> + oNames.@<span class="k">get</span>(oNames.<span class="f">size</span>() - <span class="n">1</span>)
+oNames.<span class="f">add</span>([ :index = <span class="n">0</span> , :element = <span class="s">"cherry"</span> ])
+? oNames.<span class="f">indexOf</span>(<span class="s">"fig"</span>)
+? oNames.<span class="f">contains</span>(<span class="s">"apple"</span>)
+<span class="k">for</span> cName <span class="k">in</span> oNames.<span class="f">toList</span>()
+	<span class="k">see</span> cName + <span class="s">" "</span>
+<span class="k">next</span>
+? <span class="s">""</span>
+
+<span class="c"># a map: put and get are words of Ring, so they are @put and @get</span>
+oAges = <span class="k">new</span> <span class="t">LinkedHashMap</span>
+oAges.@<span class="k">put</span>(<span class="s">"Ann"</span>,<span class="n">31</span>)
+oAges.@<span class="k">put</span>(<span class="s">"Bob"</span>,<span class="n">27</span>)
+oAges.@<span class="k">put</span>(<span class="s">"Cy"</span>,<span class="n">45</span>)
+? oAges.@<span class="k">get</span>(<span class="s">"Bob"</span>)
+? oAges.<span class="f">getOrDefault</span>(<span class="s">"Dee"</span>,<span class="n">0</span>)
+<span class="k">for</span> aPair <span class="k">in</span> oAges.<span class="f">toList</span>()
+	? aPair[<span class="n">1</span>] + <span class="s">" is "</span> + aPair[<span class="n">2</span>]
+<span class="k">next</span>
+? oAges.<span class="f">keySet</span>().<span class="f">toString</span>()
+
+<span class="c"># a set: no duplicates</span>
+oSet = <span class="k">new</span> <span class="t">TreeSet</span>([<span class="n">5</span>,<span class="n">1</span>,<span class="n">3</span>,<span class="n">1</span>,<span class="n">5</span>,<span class="n">3</span>])
+? oSet.<span class="f">toString</span>()
+? oSet.<span class="f">first</span>()
+
+<span class="c"># sorting with a Ring function that Java calls</span>
+oNames.<span class="f">sort</span>(<span class="s">"xJavaResult = len(aJavaArgs[1]) - len(aJavaArgs[2])"</span>)
+? oNames.<span class="f">toString</span>()
+
+<span class="c"># streams: filter, map, collect</span>
+oNumbers = <span class="k">new</span> <span class="t">ArrayList</span>([<span class="n">1</span>,<span class="n">2</span>,<span class="n">3</span>,<span class="n">4</span>,<span class="n">5</span>,<span class="n">6</span>,<span class="n">7</span>,<span class="n">8</span>,<span class="n">9</span>,<span class="n">10</span>])
+? oNumbers.<span class="f">stream</span>().<span class="f">filter</span>(<span class="s">"xJavaResult = aJavaArgs[1] % 2 = 0"</span>).<span class="f">count</span>()
+oSquares = oNumbers.<span class="f">stream</span>().<span class="f">map</span>(<span class="s">"xJavaResult = aJavaArgs[1] * aJavaArgs[1]"</span>).<span class="f">collect</span>(Collectors.@toList())
+? oSquares.<span class="f">toString</span>()
+? oNumbers.<span class="f">stream</span>().<span class="f">mapToInt</span>(<span class="s">"xJavaResult = aJavaArgs[1]"</span>).<span class="f">sum</span>()</code></pre></div>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>[apple, banana, fig, pear]
+apple ... pear
+3
+1
+cherry apple banana fig pear 
+27
+0
+Ann is 31
+Bob is 27
+Cy is 45
+[Ann, Bob, Cy]
+[1, 3, 5]
+1
+[fig, pear, apple, cherry, banana]
+5
+[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]
+55</code></pre></div>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
 <p>A Ring list goes where a Java <code>Collection</code> is expected, and <code>toList()</code> turns a Java collection into a Ring list. <code>put</code> and <code>get</code> are keywords of Ring, so the methods of a Java <code>Map</code> are written <code>@put</code> and <code>@get</code>; the same <code>@</code> prefix is used for every Java name that is a word of Ring.</p>
 <p>A text can be code: <code>oNames.sort("xJavaResult = len(aJavaArgs[1]) - len(aJavaArgs[2])")</code> runs that Ring code for each comparison (a text that is the name of a Ring function works too). A stream pipeline (<code>filter</code>, <code>map</code>, <code>collect</code>) takes Ring code or function names in the same way.</p>
 <h2 id="exercises">Exercises<a class="anchor" href="#exercises">#</a></h2>

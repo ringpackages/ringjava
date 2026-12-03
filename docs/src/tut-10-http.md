@@ -12,7 +12,11 @@ lead: A web server and a client of the JDK, in one Ring program: the handler is 
 
 ## The program
 
-{{file:samples/UsingJava/tutorials/ch10_http.ring}}{{output:samples/UsingJava/tutorials/ch10_http.ring}}## How it works
+{{file:samples/UsingJava/tutorials/ch10_http.ring}}
+
+{{output:samples/UsingJava/tutorials/ch10_http.ring}}
+
+## How it works
 
 The server and the client live in the same Ring program. The handler is a Ring function that Java calls for each request, so it runs on the Ring thread. A blocking `send()` would stop that thread and the handler could never run: use `sendAsync` and `jWaitUntil`, which serves the callbacks while it waits.
 

@@ -76,7 +76,84 @@
 <h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
 <ul><li><code>Files.writeString</code>, <code>Files.readString</code> and appending with options,</li><li>creating a folder with files and listing it,</li><li>copying, moving and deleting,</li><li>the older <code>PrintWriter</code> and <code>BufferedReader</code>.</li></ul>
 <h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
-<p></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch06_files.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 6: files and folders - java.nio.file</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"java.io"</span> <span class="s">"java.nio.file"</span> <span class="s">"java.nio.charset"</span> }
+
+Files = <span class="k">new</span> <span class="t">Files</span>
+StandardOpenOption = <span class="k">new</span> <span class="t">StandardOpenOption</span>
+
+oFolder = Files.<span class="f">createTempDirectory</span>([<span class="s">"tutorial"</span>,[]])
+oFile = oFolder.<span class="f">resolve</span>(<span class="s">"notes.txt"</span>)
+? <span class="s">"the file name: "</span> + oFile.<span class="f">getFileName</span>().<span class="f">toString</span>()
+
+<span class="c"># writing and reading a whole text (UTF-8)</span>
+Files.<span class="f">writeString</span>([oFile,<span class="s">"first line"</span> + nl + <span class="s">"second line"</span> + nl + <span class="s">"third: مرحبا"</span>,[]])
+? Files.<span class="f">size</span>(oFile)
+? Files.<span class="f">readString</span>(oFile)
+<span class="k">for</span> cLine <span class="k">in</span> Files.<span class="f">readAllLines</span>(oFile).<span class="f">toList</span>()
+	? <span class="s">"&gt; "</span> + cLine
+<span class="k">next</span>
+
+<span class="c"># appending: the options are Java enum values</span>
+oOptions = [ StandardOpenOption.APPEND ]
+Files.<span class="f">writeString</span>([oFile,nl + <span class="s">"fourth line"</span>,oOptions])
+? len(Files.<span class="f">readAllLines</span>(oFile).<span class="f">toList</span>())
+
+<span class="c"># a folder with a few files</span>
+Files.<span class="f">writeString</span>([oFolder.<span class="f">resolve</span>(<span class="s">"a.txt"</span>),<span class="s">"A"</span>,[]])
+Files.<span class="f">writeString</span>([oFolder.<span class="f">resolve</span>(<span class="s">"b.log"</span>),<span class="s">"B"</span>,[]])
+Files.<span class="f">createDirectory</span>(oFolder.<span class="f">resolve</span>(<span class="s">"sub"</span>),[])
+oStream = Files.<span class="f">list</span>(oFolder)
+aNames = []
+<span class="k">for</span> oItem <span class="k">in</span> oStream.<span class="f">toList</span>()
+	aNames + oItem.<span class="f">getFileName</span>().<span class="f">toString</span>()
+<span class="k">next</span>
+oStream.<span class="f">close</span>()
+aNames = sort(aNames)
+<span class="k">for</span> cName <span class="k">in</span> aNames
+	? <span class="s">"  "</span> + cName
+<span class="k">next</span>
+
+<span class="c"># copying, moving, deleting</span>
+Files.<span class="f">copy</span>([oFile,oFolder.<span class="f">resolve</span>(<span class="s">"copy.txt"</span>),[]])
+? Files.<span class="f">exists</span>(oFolder.<span class="f">resolve</span>(<span class="s">"copy.txt"</span>),[])
+Files.<span class="f">delete</span>(oFolder.<span class="f">resolve</span>(<span class="s">"copy.txt"</span>))
+? Files.<span class="f">exists</span>(oFolder.<span class="f">resolve</span>(<span class="s">"copy.txt"</span>),[])
+
+<span class="c"># the old classes still work: PrintWriter and BufferedReader</span>
+oWriter = <span class="k">new</span> <span class="t">PrintWriter</span>(<span class="k">new</span> <span class="t">FileWriter</span>(oFolder.<span class="f">resolve</span>(<span class="s">"old.txt"</span>).<span class="f">toString</span>()))
+oWriter.<span class="f">println</span>(<span class="s">"written with a PrintWriter"</span>)
+oWriter.<span class="f">close</span>()
+oReader = <span class="k">new</span> <span class="t">BufferedReader</span>(<span class="k">new</span> <span class="t">FileReader</span>(oFolder.<span class="f">resolve</span>(<span class="s">"old.txt"</span>).<span class="f">toString</span>()))
+? oReader.<span class="f">readLine</span>()
+oReader.<span class="f">close</span>()
+
+<span class="c"># clean up: delete the files, then the folder</span>
+<span class="k">for</span> oItem <span class="k">in</span> Files.<span class="f">list</span>(oFolder).<span class="f">toList</span>()
+	Files.<span class="f">delete</span>(oItem)
+<span class="k">next</span>
+Files.<span class="f">delete</span>(oFolder)
+? Files.<span class="f">exists</span>(oFolder,[])</code></pre></div>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>the file name: notes.txt
+40
+first line
+second line
+third: مرحبا
+&gt; first line
+&gt; second line
+&gt; third: مرحبا
+4
+  a.txt
+  b.log
+  notes.txt
+  sub
+1
+0
+written with a PrintWriter
+0</code></pre></div>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
 <p>A <code>Path</code> names a file; <code>Files</code> has the methods that work on it. The options of a Java method (<code>StandardOpenOption.APPEND</code>) are enum values, and a Java array is made with <code>jArray("type", items)</code>. The program deletes everything it made at the end.</p>
 <h2 id="exercises">Exercises<a class="anchor" href="#exercises">#</a></h2>
 <ol><li>Count the lines of a text file.</li><li>Copy a file to a new name and compare their sizes.</li><li>List the files of a folder, biggest first.</li></ol>

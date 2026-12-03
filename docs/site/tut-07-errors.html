@@ -76,7 +76,75 @@
 <h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
 <ul><li><code>try ... catch</code> around a Java call,</li><li><code>jLastException()</code> and the class of the exception,</li><li>null values and <code>jIsNull()</code>,</li><li>a Ring error inside a callback.</li></ul>
 <h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
-<p></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch07_errors.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 7: when things go wrong - Java exceptions become Ring errors</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"java.lang"</span> <span class="s">"java.io"</span> <span class="s">"java.util"</span> }
+
+<span class="c"># a Java exception stops the program, unless the call is inside try ... catch</span>
+<span class="k">try</span>
+	? Integer.<span class="f">parseInt</span>(<span class="s">"12x"</span>)
+<span class="k">catch</span>
+	? <span class="s">"caught: "</span> + str2list(cCatchError)[<span class="n">1</span>]
+<span class="k">done</span>
+
+<span class="c"># the exception is an object too: jLastException() gives it</span>
+<span class="k">try</span>
+	<span class="k">new</span> <span class="t">FileReader</span>(<span class="s">"/this/file/does/not/exist.txt"</span>)
+<span class="k">catch</span>
+	oError = jLastException()
+	? oError.<span class="f">getClass</span>().<span class="f">getName</span>()
+	? oError.<span class="f">getMessage</span>()
+<span class="k">done</span>
+
+<span class="c"># an error in the index of a list</span>
+oList = <span class="k">new</span> <span class="t">ArrayList</span>([<span class="s">"a"</span>,<span class="s">"b"</span>])
+<span class="k">try</span>
+	? oList.@<span class="k">get</span>(<span class="n">5</span>)
+<span class="k">catch</span>
+	? jLastException().<span class="f">getClass</span>().<span class="f">getSimpleName</span>()
+<span class="k">done</span>
+
+<span class="c"># null: a Java method that gives null gives an object that jIsNull() recognises</span>
+oMap = <span class="k">new</span> <span class="t">HashMap</span>
+? jIsNull(oMap.@<span class="k">get</span>(<span class="s">"missing"</span>))
+
+<span class="c"># validate before the call, and finish with a final step</span>
+<span class="k">try</span>
+	? divide(<span class="n">10</span>,<span class="n">0</span>)
+<span class="k">catch</span>
+	? cCatchError
+<span class="k">done</span>
+
+<span class="c"># a Ring error inside a callback reaches Java as an exception, and then the Ring try</span>
+<span class="k">try</span>
+	oList.<span class="f">sort</span>(<span class="s">"raise('the comparator failed')"</span>)
+<span class="k">catch</span>
+	? <span class="s">"the callback failed: "</span> + (substr(cCatchError,<span class="s">"the comparator failed"</span>) &gt; <span class="n">0</span>)
+<span class="k">done</span>
+
+<span class="c"># test the class of the exception</span>
+<span class="k">try</span>
+	Integer.<span class="f">parseInt</span>(<span class="s">"x"</span>)
+<span class="k">catch</span>
+	oEx = jLastException()
+	? jInstanceOf(oEx,<span class="s">"java.lang.IllegalArgumentException"</span>)      <span class="c"># NumberFormatException is an IllegalArgumentException</span>
+<span class="k">done</span>
+
+<span class="k">func</span> <span class="f">divide</span> nA, nB
+	<span class="k">if</span> nB = <span class="n">0</span>
+		raise(<span class="s">"divide: the second number is 0"</span>)
+	<span class="k">ok</span>
+	<span class="k">return</span> nA / nB</code></pre></div>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>caught: Java Exception: java.lang.NumberFormatException: For input string: "12x"
+java.io.FileNotFoundException
+\this\file\does\not\exist.txt (The system cannot find the path specified)
+IndexOutOfBoundsException
+1
+divide: the second number is 0
+the callback failed: 1
+1</code></pre></div>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
 <p>When a Java method throws, the Ring program stops with the text of the exception, unless the call is inside <code>try</code>. <code>jLastException()</code> returns the exception as an object: ask for <code>getClass().getName()</code> or <code>getMessage()</code>. A method that returns <code>null</code> gives a value that <code>jIsNull()</code> recognises.</p>
 <h2 id="exercises">Exercises<a class="anchor" href="#exercises">#</a></h2>
 <ol><li>Parse <code>"12x"</code> with <code>Integer.parseInt</code> and print a friendly message.</li><li>Open a file that does not exist and print the exception class.</li><li>Write a function that returns a default when the exception happens.</li></ol>

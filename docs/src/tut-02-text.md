@@ -13,7 +13,11 @@ lead: Ring has good text functions of its own. This lesson shows what Java adds:
 
 ## The program
 
-{{file:samples/UsingJava/tutorials/ch02_text.ring}}{{output:samples/UsingJava/tutorials/ch02_text.ring}}## How it works
+{{file:samples/UsingJava/tutorials/ch02_text.ring}}
+
+{{output:samples/UsingJava/tutorials/ch02_text.ring}}
+
+## How it works
 
 A Ring text becomes a Java `String` when it goes to a Java method, and a Java `String` that a method returns is a Ring text. A text is therefore not an object in Ring: use Ring's own `trim()`, `upper()`, `substr()` for the basics. When you need the Java methods of a `String`, create one with `new String("text")`; that object has all of them.
 

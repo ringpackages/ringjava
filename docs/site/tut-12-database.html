@@ -76,7 +76,70 @@
 <h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
 <ul><li><code>jMaven</code> to download a package,</li><li><code>jSqlConnect</code>, <code>jSqlScript</code>, <code>jSqlQuery</code>, <code>jSqlValue</code>, <code>jSqlExec</code>,</li><li>parameters (<code>?</code>) instead of text joined into SQL,</li><li>a transaction that rolls back.</li></ul>
 <h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
-<p></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch12_database.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 12: a database - JDBC with H2 (the jar comes from Maven Central)</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+jMaven(<span class="s">"com.h2database:h2:2.2.224"</span>)        <span class="c"># downloaded the first time to ~/.ringjava/maven</span>
+
+<span class="c"># 1. connect: an in-memory database that lives as long as the program</span>
+oDb = jSqlConnect(<span class="s">"jdbc:h2:mem:tutorial"</span>)
+
+<span class="c"># 2. a script: several statements in one call</span>
+jSqlScript(oDb,"
+	create table product (id int primary key auto_increment, name varchar(<span class="n">40</span>), price decimal(<span class="n">8</span>,<span class="n">2</span>), stock int);
+	insert into product (name, price, stock) values (<span class="s">'Pen'</span>, <span class="n">1.50</span>, <span class="n">100</span>);
+	insert into product (name, price, stock) values (<span class="s">'Notebook'</span>, <span class="n">4.25</span>, <span class="n">40</span>);
+	insert into product (name, price, stock) values (<span class="s">'Backpack'</span>, <span class="n">39.90</span>, <span class="n">5</span>)
+")
+
+<span class="c"># 3. a query: a list of rows, each row is a list of [name, value] pairs; aRow[:name] finds a column</span>
+<span class="k">for</span> aRow <span class="k">in</span> jSqlQuery(oDb,<span class="s">"select * from product order by price"</span>,[])
+	? <span class="s">""</span> + aRow[:id] + <span class="s">"  "</span> + aRow[:name] + <span class="s">"  "</span> + aRow[:price] + <span class="s">"  "</span> + aRow[:stock]
+<span class="k">next</span>
+
+<span class="c"># 4. values go to the ? marks: never join them into the SQL text (that is how SQL injection happens)</span>
+? jSqlValue(oDb,<span class="s">"select name from product where price &gt; ? and stock &gt; ?"</span>,[<span class="n">3</span>,<span class="n">10</span>])
+
+<span class="c"># 5. changing rows: jSqlExec gives the number of rows that changed</span>
+? jSqlExec(oDb,<span class="s">"update product set stock = stock - ? where name = ?"</span>,[<span class="n">3</span>,<span class="s">"Pen"</span>])
+? jSqlExec(oDb,<span class="s">"delete from product where stock &lt; ?"</span>,[<span class="n">10</span>])
+? jSqlValue(oDb,<span class="s">"select count(*) from product"</span>,[])
+
+<span class="c"># 6. a transaction: all or nothing</span>
+oDb.<span class="f">setAutoCommit</span>(<span class="k">false</span>)
+<span class="k">try</span>
+	jSqlExec(oDb,<span class="s">"insert into product (name, price, stock) values (?, ?, ?)"</span>,[<span class="s">"Eraser"</span>,<span class="n">0.5</span>,<span class="n">50</span>])
+	jSqlExec(oDb,<span class="s">"insert into product (name, price, stock) values (?, ?, ?)"</span>,[<span class="k">NULL</span>,<span class="s">"not a number"</span>,<span class="n">1</span>])
+	oDb.<span class="f">commit</span>()
+<span class="k">catch</span>
+	oDb.<span class="f">rollback</span>(<span class="k">NULL</span>)
+	? <span class="s">"rolled back"</span>
+<span class="k">done</span>
+oDb.<span class="f">setAutoCommit</span>(<span class="k">true</span>)
+? jSqlValue(oDb,<span class="s">"select count(*) from product"</span>,[])
+
+<span class="c"># 7. the JDBC objects are Java objects: metadata of a table</span>
+oMeta = oDb.<span class="f">getMetaData</span>()
+oColumns = oMeta.<span class="f">getColumns</span>(<span class="k">NULL</span>,<span class="s">"PUBLIC"</span>,<span class="s">"PRODUCT"</span>,<span class="s">"%"</span>)
+<span class="k">while</span> oColumns.@<span class="k">next</span>()
+	? oColumns.<span class="f">getString</span>(<span class="s">"COLUMN_NAME"</span>) + <span class="s">" "</span> + oColumns.<span class="f">getString</span>(<span class="s">"TYPE_NAME"</span>)
+<span class="k">end</span>
+oColumns.<span class="f">close</span>()
+oDb.<span class="f">close</span>()</code></pre></div>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>1  Pen  1.50  100
+2  Notebook  4.25  40
+3  Backpack  39.90  5
+Notebook
+1
+1
+2
+rolled back
+2
+ID INTEGER
+NAME CHARACTER VARYING
+PRICE DECIMAL
+STOCK INTEGER</code></pre></div>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
 <p><code>jMaven("com.h2database:h2:2.2.224")</code> downloads the jar and its dependencies the first time and puts them on the class path. A query gives a list of rows, each row a list of <code>[name, value]</code> pairs, so <code>aRow[:name]</code> finds a column. The values always go to the <code>?</code> marks: joining them into the SQL text is how SQL injection happens. In a transaction a failing statement undoes all the changes.</p>
 <h2 id="exercises">Exercises<a class="anchor" href="#exercises">#</a></h2>
 <ol><li>Add a table of customers and join it with the products.</li><li>Print the names of the columns of a table from its metadata.</li><li>Show that a rollback restores the old rows.</li></ol>

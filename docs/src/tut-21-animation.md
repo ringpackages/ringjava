@@ -11,7 +11,11 @@ lead: A timer calls a Ring function that draws the next picture.
 
 ## The program
 
-{{file:samples/UsingJava/tutorials/ch21_animation.ring}}![A frame of the animation](img/shots/tut-ch21_animation.png "ch21_animation.ring")## How it works
+{{file:samples/UsingJava/tutorials/ch21_animation.ring}}
+
+![A frame of the animation](img/shots/tut-ch21_animation.png "ch21_animation.ring")
+
+## How it works
 
 The timer runs the function every few milliseconds on the Ring thread. The function changes the variables, draws on the image and calls `repaint`. The applications in the next chapter use the same idea.
 

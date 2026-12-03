@@ -76,7 +76,71 @@
 <h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
 <ul><li><code>LocalDate</code>, <code>LocalTime</code>, <code>LocalDateTime</code> and <code>Duration</code>,</li><li>formatting and parsing with a pattern,</li><li>the days between two dates,</li><li>finding the first Sunday of a month.</li></ul>
 <h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
-<p></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch05_dates.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 5: dates and times - java.time</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"java.time"</span> <span class="s">"java.time.format"</span> <span class="s">"java.time.temporal"</span> }
+
+LocalDate = <span class="k">new</span> <span class="t">LocalDate</span>
+LocalDateTime = <span class="k">new</span> <span class="t">LocalDateTime</span>
+Duration = <span class="k">new</span> <span class="t">Duration</span>
+Period = <span class="k">new</span> <span class="t">Period</span>
+DateTimeFormatter = <span class="k">new</span> <span class="t">DateTimeFormatter</span>
+ChronoUnit = <span class="k">new</span> <span class="t">ChronoUnit</span>
+DayOfWeek = <span class="k">new</span> <span class="t">DayOfWeek</span>
+
+<span class="c"># a date: the objects of java.time never change, every method gives a new one</span>
+oDate = LocalDate.<span class="f">of</span>(<span class="n">2024</span>,<span class="n">2</span>,<span class="n">29</span>)
+? oDate.<span class="f">toString</span>()
+? oDate.<span class="f">plusDays</span>(<span class="n">1</span>).<span class="f">toString</span>()
+? oDate.<span class="f">plusYears</span>(<span class="n">1</span>).<span class="f">toString</span>()
+? oDate.<span class="f">getDayOfWeek</span>().<span class="f">toString</span>()
+? oDate.<span class="f">isLeapYear</span>()
+? oDate.<span class="f">lengthOfMonth</span>()
+
+<span class="c"># formatting and parsing</span>
+oFormat = DateTimeFormatter.<span class="f">ofPattern</span>(<span class="s">"EEEE, d MMMM yyyy"</span>)
+? oDate.<span class="f">format</span>(oFormat)
+oParsed = LocalDate.<span class="f">parse</span>(<span class="s">"2025-12-25"</span>)
+? oParsed.<span class="f">getMonth</span>().<span class="f">toString</span>()
+
+<span class="c"># the days between two dates</span>
+? ChronoUnit.DAYS.<span class="f">between</span>(oDate,oParsed)
+oPeriod = Period.<span class="f">between</span>(oDate,oParsed)
+? <span class="s">""</span> + oPeriod.<span class="f">getYears</span>() + <span class="s">" years, "</span> + oPeriod.<span class="f">getMonths</span>() + <span class="s">" months, "</span> + oPeriod.<span class="f">getDays</span>() + <span class="s">" days"</span>
+
+<span class="c"># time of day and durations</span>
+oMeeting = LocalDateTime.<span class="f">of</span>([<span class="n">2024</span>,<span class="n">6</span>,<span class="n">15</span>,<span class="n">9</span>,<span class="n">30</span>])
+? oMeeting.<span class="f">toString</span>()
+oEnd = oMeeting.<span class="f">plus</span>(Duration.<span class="f">ofMinutes</span>(<span class="n">135</span>))
+? oEnd.<span class="f">format</span>(DateTimeFormatter.<span class="f">ofPattern</span>(<span class="s">"HH:mm"</span>))
+? Duration.<span class="f">between</span>(oMeeting,oEnd).<span class="f">toMinutes</span>()
+
+<span class="c"># the first Sunday of a month</span>
+oFirst = LocalDate.<span class="f">of</span>(<span class="n">2024</span>,<span class="n">7</span>,<span class="n">1</span>)
+<span class="k">while</span> oFirst.<span class="f">getDayOfWeek</span>().<span class="f">equals</span>(DayOfWeek.SUNDAY) = <span class="n">0</span>
+	oFirst = oFirst.<span class="f">plusDays</span>(<span class="n">1</span>)
+<span class="k">end</span>
+? <span class="s">"first Sunday of July 2024: "</span> + oFirst.<span class="f">toString</span>()
+
+<span class="c"># today is different every day: only its shape is shown</span>
+? len(LocalDate.<span class="f">now</span>(<span class="k">NULL</span>).<span class="f">toString</span>())</code></pre></div>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>2024-02-29
+2024-03-01
+2025-02-28
+THURSDAY
+1
+29
+Thursday, 29 February 2024
+DECEMBER
+665
+1 years, 9 months, 26 days
+2024-06-15T09:30
+11:45
+135
+first Sunday of July 2024: 2024-07-07
+10</code></pre></div>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
 <p><code>LocalDate.of(2025, 1, 31)</code> makes a date. <code>plusMonths(1)</code> does not change it, it returns a new date (<code>2025-02-28</code>: the end of the month is respected). <code>DateTimeFormatter.ofPattern("dd/MM/yyyy")</code> formats and parses. <code>ChronoUnit.DAYS.between(a, b)</code> counts days. <code>TemporalAdjusters.firstInMonth(DayOfWeek.SUNDAY)</code> finds a weekday.</p>
 <h2 id="exercises">Exercises<a class="anchor" href="#exercises">#</a></h2>
 <ol><li>How many days until the end of this year?</li><li>On which weekday were you born?</li><li>Print the dates of every Monday in a month.</li></ol>

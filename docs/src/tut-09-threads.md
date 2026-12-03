@@ -12,7 +12,11 @@ lead: Java threads, executors and futures, with Ring functions that run while th
 
 ## The program
 
-{{file:samples/UsingJava/tutorials/ch09_threads.ring}}{{output:samples/UsingJava/tutorials/ch09_threads.ring}}## How it works
+{{file:samples/UsingJava/tutorials/ch09_threads.ring}}
+
+{{output:samples/UsingJava/tutorials/ch09_threads.ring}}
+
+## How it works
 
 The Ring program is single-threaded: Ring functions called by other Java threads are queued and run on the Ring thread when the program waits (`jJoin`, `jWaitUntil` or `jMainLoop`). A `get()` on a future would block the program that has to run the callback, so the lesson waits with `jWaitUntil`. That means no data of the program is shared between two threads at once. Values shared with pure Java threads (counters) use atomic classes.
 

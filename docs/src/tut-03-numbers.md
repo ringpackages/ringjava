@@ -12,7 +12,11 @@ lead: Ring numbers are doubles. Java has int, long, double, BigDecimal and BigIn
 
 ## The program
 
-{{file:samples/UsingJava/tutorials/ch03_numbers.ring}}{{output:samples/UsingJava/tutorials/ch03_numbers.ring}}## How it works
+{{file:samples/UsingJava/tutorials/ch03_numbers.ring}}
+
+{{output:samples/UsingJava/tutorials/ch03_numbers.ring}}
+
+## How it works
 
 A Ring number is a double. The bridge converts it to the type that the Java method wants, if it fits. A double is exact for whole numbers up to 9,007,199,254,740,992; for a larger Java `long` use `jLong(text)`.
 

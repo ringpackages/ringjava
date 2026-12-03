@@ -12,7 +12,11 @@ lead: Read and write text files, append, list a folder, copy, move and delete wi
 
 ## The program
 
-{{file:samples/UsingJava/tutorials/ch06_files.ring}}{{output:samples/UsingJava/tutorials/ch06_files.ring}}## How it works
+{{file:samples/UsingJava/tutorials/ch06_files.ring}}
+
+{{output:samples/UsingJava/tutorials/ch06_files.ring}}
+
+## How it works
 
 A `Path` names a file; `Files` has the methods that work on it. The options of a Java method (`StandardOpenOption.APPEND`) are enum values, and a Java array is made with `jArray("type", items)`. The program deletes everything it made at the end.
 

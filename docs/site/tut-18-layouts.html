@@ -76,7 +76,58 @@
 <h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
 <ul><li><code>JTabbedPane</code>, <code>JSplitPane</code>, <code>GridLayout</code>,</li><li><code>JTable</code> with a model,</li><li>selecting in a list to change another control.</li></ul>
 <h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
-<p></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch18_layouts.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 18: layouts - tabs, a split pane, a grid and a table</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> <span class="s">"javax.swing.table"</span> }
+
+oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Layouts"</span>)
+oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)
+oFrame.<span class="f">setSize</span>([<span class="n">520</span>,<span class="n">340</span>])
+oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
+
+oTabs = <span class="k">new</span> <span class="t">JTabbedPane</span>
+
+<span class="c"># tab 1: a grid of buttons (GridLayout: rows, columns, gaps)</span>
+oGrid = <span class="k">new</span> <span class="t">JPanel</span>((<span class="k">new</span> <span class="t">GridLayout</span>).@<span class="k">New</span>([<span class="n">3</span>,<span class="n">3</span>,<span class="n">6</span>,<span class="n">6</span>]))
+<span class="k">for</span> nI = <span class="n">1</span> <span class="k">to</span> <span class="n">9</span>
+	oGrid.<span class="f">add</span>(<span class="k">new</span> <span class="t">JButton</span>(<span class="s">""</span> + nI))
+<span class="k">next</span>
+oTabs.<span class="f">addTab</span>([ <span class="s">"Grid"</span> , oGrid ])
+
+<span class="c"># tab 2: a split pane with a list on the left and a text on the right</span>
+oNames = <span class="k">new</span> <span class="t">DefaultListModel</span>
+<span class="k">for</span> cName <span class="k">in</span> [<span class="s">"Ring"</span>,<span class="s">"Java"</span>,<span class="s">"Swing"</span>,<span class="s">"Maven"</span>,<span class="s">"JDBC"</span>]
+	oNames.<span class="f">addElement</span>(cName)
+<span class="k">next</span>
+oList = <span class="k">new</span> <span class="t">JList</span>(oNames)
+oText = <span class="k">new</span> <span class="t">JTextArea</span>(<span class="s">"Select a name in the list"</span>)
+oText.<span class="f">setEditable</span>(<span class="k">false</span>)
+oSplit = (<span class="k">new</span> <span class="t">JSplitPane</span>).@<span class="k">New</span>([<span class="n">1</span>,<span class="k">new</span> <span class="t">JScrollPane</span>(oList),<span class="k">new</span> <span class="t">JScrollPane</span>(oText)])
+oSplit.<span class="f">setDividerLocation</span>(<span class="n">120</span>)
+oTabs.<span class="f">addTab</span>([ <span class="s">"Split"</span> , oSplit ])
+oList.<span class="f">addListSelectionListener</span>(<span class="s">"onSelect"</span>)
+
+<span class="c"># tab 3: a table (a model with columns and rows)</span>
+oModel = (<span class="k">new</span> <span class="t">DefaultTableModel</span>).@<span class="k">New</span>([[<span class="s">"Language"</span>,<span class="s">"Year"</span>],<span class="n">0</span>])
+oModel.<span class="f">addRow</span>([<span class="s">"Ring"</span>,<span class="n">2016</span>])
+oModel.<span class="f">addRow</span>([<span class="s">"Java"</span>,<span class="n">1995</span>])
+oModel.<span class="f">addRow</span>([<span class="s">"C"</span>,<span class="n">1972</span>])
+oTable = <span class="k">new</span> <span class="t">JTable</span>(oModel)
+oTable.<span class="f">setAutoCreateRowSorter</span>(<span class="k">true</span>)                <span class="c"># click a column header to sort</span>
+oTabs.<span class="f">addTab</span>([ <span class="s">"Table"</span> , <span class="k">new</span> <span class="t">JScrollPane</span>(oTable) ])
+
+oFrame.<span class="f">add</span>(oTabs)
+oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
+jAutoClose()
+jMainLoop()
+
+<span class="k">func</span> <span class="f">onSelect</span> aArgs
+	<span class="k">if</span> oList.<span class="f">getSelectedIndex</span>() &gt;= <span class="n">0</span>
+		oText.<span class="f">setText</span>(<span class="s">"You selected "</span> + oList.<span class="f">getSelectedValue</span>() + nl + <span class="s">"The list has "</span> + oNames.<span class="f">size</span>() + <span class="s">" names"</span>)
+	<span class="k">ok</span></code></pre></div>
+<figure class="shot"><img src="img/shots/tut-ch18_layouts.png" alt="Three tabs" loading="lazy"><figcaption>ch18_layouts.ring</figcaption></figure>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
 <p>A <em>layout</em> decides where the controls go. <code>BorderLayout</code> has five areas, <code>GridLayout</code> is rows and columns, and a split pane divides the space between two components. A table gets its rows from a <code>DefaultTableModel</code>; add a row with <code>addRow</code>.</p>
 <h2 id="exercises">Exercises<a class="anchor" href="#exercises">#</a></h2>
 <ol><li>Add a fourth tab.</li><li>Sort the table by a column (<code>setAutoCreateRowSorter(true)</code>).</li><li>Put the list and the table in a split pane.</li></ol>

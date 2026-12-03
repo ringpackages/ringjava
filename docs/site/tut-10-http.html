@@ -76,7 +76,86 @@
 <h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
 <ul><li><code>HttpServer</code> with a Ring function as the handler,</li><li><code>HttpClient</code> with <code>sendAsync</code>,</li><li>GET and POST, and a 404 answer,</li><li>why the client must not block the program that serves the handler.</li></ul>
 <h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
-<p></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch10_http.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 10: HTTP - a small web server of the JDK and a client, both in one Ring program</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"java.lang"</span> <span class="s">"java.net"</span> <span class="s">"java.net.http"</span> <span class="s">"java.nio.charset"</span> <span class="s">"com.sun.net.httpserver"</span> }
+
+HttpClient = <span class="k">new</span> <span class="t">HttpClient</span>
+oFuture = <span class="k">NULL</span>                      <span class="c"># global: futureReady() reads it</span>
+oClient = <span class="k">NULL</span>
+HttpRequest = <span class="k">new</span> <span class="t">HttpRequest</span>
+BodyHandlers = <span class="k">new</span> <span class="t">HttpResponseBodyHandlers</span>      <span class="c"># BodyHandlers is a class inside HttpResponse: the names are joined</span>
+BodyPublishers = <span class="k">new</span> <span class="t">HttpRequestBodyPublishers</span>
+URI = <span class="k">new</span> <span class="t">URI</span>
+HttpServer = <span class="k">new</span> <span class="t">HttpServer</span>
+
+<span class="c"># 1. the server: a handler is a Ring function that Java calls for each request</span>
+oServer = HttpServer.<span class="f">create</span>([ (<span class="k">new</span> <span class="t">InetSocketAddress</span>).@<span class="k">New</span>([<span class="s">"127.0.0.1"</span>,<span class="n">0</span>]) , <span class="n">0</span> ])
+oServer.<span class="f">createContext</span>([<span class="s">"/hello"</span>,<span class="s">"onHello"</span>])
+oServer.<span class="f">createContext</span>([<span class="s">"/echo"</span>,<span class="s">"onEcho"</span>])
+oServer.<span class="f">start</span>()
+nPort = oServer.<span class="f">getAddress</span>().<span class="f">getPort</span>()
+cBase = <span class="s">"http://127.0.0.1:"</span> + nPort
+? <span class="s">"server started"</span>
+
+<span class="c"># 2. the client sends a GET request. The handler of the server is Ring code, and the Ring program is also the one that waits for the answer, so the request is sent</span>
+<span class="c"># with sendAsync and the program waits with jWaitUntil, which runs the handler meanwhile (send() would block the program and the handler could not run)</span>
+oClient = HttpClient.<span class="f">newHttpClient</span>()
+oRequest = HttpRequest.<span class="f">newBuilder</span>(<span class="k">NULL</span>).<span class="f">uri</span>(URI.<span class="f">create</span>(cBase + <span class="s">"/hello?name=Ring"</span>)).<span class="f">build</span>()
+oResponse = fetch(oRequest)
+? oResponse.<span class="f">statusCode</span>()
+? oResponse.<span class="f">body</span>()
+
+<span class="c"># 3. a POST request with a body</span>
+oPost = HttpRequest.<span class="f">newBuilder</span>(<span class="k">NULL</span>).<span class="f">uri</span>(URI.<span class="f">create</span>(cBase + <span class="s">"/echo"</span>)).<span class="f">POST</span>(BodyPublishers.<span class="f">ofString</span>(<span class="s">"text from the client"</span>)).<span class="f">build</span>()
+? fetch(oPost).<span class="f">body</span>()
+
+<span class="c"># 4. a missing path gives 404</span>
+oMissing = HttpRequest.<span class="f">newBuilder</span>(<span class="k">NULL</span>).<span class="f">uri</span>(URI.<span class="f">create</span>(cBase + <span class="s">"/nothing"</span>)).<span class="f">build</span>()
+? fetch(oMissing).<span class="f">statusCode</span>()
+
+oServer.<span class="f">stop</span>(<span class="n">0</span>)
+? <span class="s">"server stopped"</span>
+
+<span class="c"># sends a request and waits for the response</span>
+<span class="k">func</span> <span class="f">fetch</span> oRequest
+	oFuture = oClient.<span class="f">sendAsync</span>([oRequest,BodyHandlers.<span class="f">ofString</span>(<span class="k">NULL</span>)])
+	jWaitUntil(<span class="s">"futureReady"</span>,<span class="n">10000</span>)
+	<span class="k">return</span> oFuture.<span class="f">join</span>()
+
+<span class="k">func</span> <span class="f">futureReady</span>
+	<span class="k">return</span> oFuture.<span class="f">isDone</span>()
+
+<span class="c"># the handler gets an HttpExchange: read the request, write the answer</span>
+<span class="k">func</span> <span class="f">onHello</span> aArgs
+	oExchange = aArgs[<span class="n">1</span>]
+	cQuery = oExchange.<span class="f">getRequestURI</span>().<span class="f">getQuery</span>()
+	cName = <span class="s">"stranger"</span>
+	<span class="k">if</span> left(cQuery,<span class="n">5</span>) = <span class="s">"name="</span>
+		cName = substr(cQuery,<span class="n">6</span>)
+	<span class="k">ok</span>
+	reply(oExchange,<span class="s">"Hello, "</span> + cName + <span class="s">"!"</span>)
+
+<span class="k">func</span> <span class="f">onEcho</span> aArgs
+	oExchange = aArgs[<span class="n">1</span>]
+	oBody = oExchange.<span class="f">getRequestBody</span>()
+	cText = (<span class="k">new</span> <span class="t">String</span>(oBody.<span class="f">readAllBytes</span>())).<span class="f">toString</span>()
+	reply(oExchange,<span class="s">"echo: "</span> + cText)
+
+<span class="k">func</span> <span class="f">reply</span> oExchange,cText
+	oBytes = <span class="k">new</span> <span class="t">String</span>(cText).<span class="f">getBytes</span>(<span class="s">"UTF-8"</span>)
+	oExchange.<span class="f">sendResponseHeaders</span>(<span class="n">200</span>,len(cText))
+	oOut = oExchange.<span class="f">getResponseBody</span>()
+	oOut.<span class="f">write</span>(oBytes)
+	oOut.<span class="f">close</span>()</code></pre></div>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>server started
+200
+Hello, Ring!
+echo: text from the client
+404
+server stopped</code></pre></div>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
 <p>The server and the client live in the same Ring program. The handler is a Ring function that Java calls for each request, so it runs on the Ring thread. A blocking <code>send()</code> would stop that thread and the handler could never run: use <code>sendAsync</code> and <code>jWaitUntil</code>, which serves the callbacks while it waits.</p>
 <h2 id="exercises">Exercises<a class="anchor" href="#exercises">#</a></h2>
 <ol><li>Add a path <code>/time</code> that answers with the current time.</li><li>Send a header and read it in the handler.</li><li>Count the requests the server got.</li></ol>

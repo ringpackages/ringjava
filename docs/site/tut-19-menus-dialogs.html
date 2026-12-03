@@ -76,7 +76,76 @@
 <h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
 <ul><li><code>JMenuBar</code>, <code>JMenu</code>, <code>JMenuItem</code>,</li><li><code>JOptionPane</code> dialogs,</li><li>how a modal dialog and the events work together.</li></ul>
 <h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
-<p></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch19_menus_dialogs.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 19: menus and dialogs - a menu bar, a message box, a question and an input box</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> <span class="s">"java.awt.event"</span> }
+
+oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Notes"</span>)
+oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)
+oFrame.<span class="f">setSize</span>([<span class="n">420</span>,<span class="n">260</span>])
+oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
+oArea = <span class="k">new</span> <span class="t">JTextArea</span>
+oStatus = <span class="k">new</span> <span class="t">JLabel</span>(<span class="s">" Ready"</span>)
+oFrame.<span class="f">add</span>([<span class="k">new</span> <span class="t">JScrollPane</span>(oArea),<span class="s">"Center"</span>])
+oFrame.<span class="f">add</span>([oStatus,<span class="s">"South"</span>])
+
+<span class="c"># a menu bar: JMenuBar &gt; JMenu &gt; JMenuItem</span>
+oBar = <span class="k">new</span> <span class="t">JMenuBar</span>
+oFile = <span class="k">new</span> <span class="t">JMenu</span>(<span class="s">"File"</span>)
+oEdit = <span class="k">new</span> <span class="t">JMenu</span>(<span class="s">"Edit"</span>)
+addItem(oFile,<span class="s">"New"</span>,<span class="s">"onNew"</span>)
+addItem(oFile,<span class="s">"Exit"</span>,<span class="s">"onExit"</span>)
+addItem(oEdit,<span class="s">"Insert the date"</span>,<span class="s">"onDate"</span>)
+addItem(oEdit,<span class="s">"Count the words"</span>,<span class="s">"onCount"</span>)
+oBar.<span class="f">add</span>(oFile)
+oBar.<span class="f">add</span>(oEdit)
+oFrame.<span class="f">setJMenuBar</span>(oBar)
+
+oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
+oArea.<span class="f">setText</span>(<span class="s">"A menu runs a Ring function."</span>)
+
+<span class="c"># the dialogs are modal: the Ring program waits in them, and its timers and events still run. The samples close them by themselves</span>
+<span class="k">if</span> sysget(<span class="s">"RINGJAVA_AUTOCLOSE"</span>) != <span class="s">""</span>
+	oTimer = jTimer(<span class="n">800</span>,<span class="s">"closeDialogs"</span>)
+	oTimer.<span class="f">start</span>()
+<span class="k">ok</span>
+jAutoClose()
+jMainLoop()
+
+<span class="k">func</span> <span class="f">addItem</span> oMenu,cText,cFunction
+	oItem = <span class="k">new</span> <span class="t">JMenuItem</span>(cText)
+	oItem.<span class="f">addActionListener</span>(cFunction)
+	oMenu.<span class="f">add</span>(oItem)
+
+<span class="k">func</span> <span class="f">onNew</span> aArgs
+	nAnswer = JOptionPane_confirm(<span class="s">"Throw away the text?"</span>)
+	<span class="k">if</span> nAnswer = <span class="n">0</span>                             <span class="c"># 0 = YES</span>
+		oArea.<span class="f">setText</span>(<span class="s">""</span>)
+		oStatus.<span class="f">setText</span>(<span class="s">" New document"</span>)
+	<span class="k">ok</span>
+
+<span class="k">func</span> <span class="f">onDate</span> aArgs
+	oArea.<span class="f">append</span>(jStatic(<span class="s">"java.time.LocalDate"</span>,<span class="s">"now"</span>,[]).<span class="f">toString</span>() + nl)
+
+<span class="k">func</span> <span class="f">onCount</span> aArgs
+	nWords = len(str2list(substr(trim(substr(oArea.<span class="f">getText</span>(<span class="k">NULL</span>),<span class="s">" "</span>,nl)),<span class="s">"  "</span>,nl)))
+	jMessage(<span class="s">"Words"</span>,<span class="s">"The text has "</span> + nWords + <span class="s">" words"</span>)
+
+<span class="k">func</span> <span class="f">onExit</span> aArgs
+	oFrame.<span class="f">dispose</span>()
+
+<span class="k">func</span> <span class="f">JOptionPane_confirm</span> cQuestion
+	<span class="k">return</span> jStatic(<span class="s">"javax.swing.JOptionPane"</span>,<span class="s">"showConfirmDialog"</span>,[oFrame,cQuestion,<span class="s">"Notes"</span>,<span class="n">0</span>])
+
+<span class="k">func</span> <span class="f">closeDialogs</span> aArgs
+	<span class="k">for</span> oWindow <span class="k">in</span> jStatic(<span class="s">"java.awt.Window"</span>,<span class="s">"getWindows"</span>,[]).<span class="f">toList</span>()
+		<span class="k">if</span> jInstanceOf(oWindow,<span class="s">"javax.swing.JDialog"</span>)
+			oWindow.<span class="f">dispose</span>()
+		<span class="k">ok</span>
+	<span class="k">next</span></code></pre></div>
+<figure class="shot"><img src="img/shots/tut-ch19_menus_dialogs.png" alt="A window with a menu bar" loading="lazy"><figcaption>ch19_menus_dialogs.ring</figcaption></figure>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
 <p>A dialog is modal: the Ring program waits inside it, and its timers and events keep running. The program closes its own dialogs after a moment so that it can run without a person; a real program does not need that.</p>
 <h2 id="exercises">Exercises<a class="anchor" href="#exercises">#</a></h2>
 <ol><li>Ask for confirmation before the Exit item closes the window.</li><li>Add a shortcut key to an item.</li><li>Show the answer of an input box in a label.</li></ol>

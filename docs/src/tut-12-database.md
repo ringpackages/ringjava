@@ -12,7 +12,11 @@ lead: JDBC with H2: the jar comes from Maven Central. Queries, parameters, trans
 
 ## The program
 
-{{file:samples/UsingJava/tutorials/ch12_database.ring}}{{output:samples/UsingJava/tutorials/ch12_database.ring}}## How it works
+{{file:samples/UsingJava/tutorials/ch12_database.ring}}
+
+{{output:samples/UsingJava/tutorials/ch12_database.ring}}
+
+## How it works
 
 `jMaven("com.h2database:h2:2.2.224")` downloads the jar and its dependencies the first time and puts them on the class path. A query gives a list of rows, each row a list of `[name, value]` pairs, so `aRow[:name]` finds a column. The values always go to the `?` marks: joining them into the SQL text is how SQL injection happens. In a transaction a failing statement undoes all the changes.
 

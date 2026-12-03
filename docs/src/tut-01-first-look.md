@@ -12,7 +12,11 @@ lead: A Java class is a Ring class. This lesson calls static methods, creates ob
 
 ## The program
 
-{{file:samples/UsingJava/tutorials/ch01_first_look.ring}}{{output:samples/UsingJava/tutorials/ch01_first_look.ring}}## How it works
+{{file:samples/UsingJava/tutorials/ch01_first_look.ring}}
+
+{{output:samples/UsingJava/tutorials/ch01_first_look.ring}}
+
+## How it works
 
 ### Classes and objects
 

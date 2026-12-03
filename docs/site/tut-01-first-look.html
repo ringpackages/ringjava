@@ -76,7 +76,44 @@
 <h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
 <ul><li>how a Java class becomes a Ring class with the same name,</li><li>static methods and constants, called on the class name,</li><li>calling a method on the object that another method returned,</li><li><code>System.out</code> and the Java version of the program.</li></ul>
 <h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
-<p></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch01_first_look.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 1: a first look - classes, objects, static members and the Java version</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"java.lang"</span> <span class="s">"java.util"</span> }
+
+<span class="c"># 1. a class of Java is a class of Ring</span>
+oList = <span class="k">new</span> <span class="t">ArrayList</span>
+oList.<span class="f">add</span>(<span class="s">"Ring"</span>)
+oList.<span class="f">add</span>(<span class="s">"Java"</span>)
+? <span class="s">"list: "</span> + oList.<span class="f">toString</span>()
+? <span class="s">"size: "</span> + oList.<span class="f">size</span>()
+
+<span class="c"># 2. static methods and constants are called on the class name (java.lang has ready objects)</span>
+? <span class="s">"max: "</span> + Math.<span class="f">max</span>(<span class="n">3</span>,<span class="n">9</span>)
+? <span class="s">"biggest int: "</span> + Integer.MAX_VALUE
+? <span class="s">"pi: "</span> + Math.PI
+
+<span class="c"># 3. a method that gives an object lets you call the next one</span>
+oSB = <span class="k">new</span> <span class="t">StringBuilder</span>(<span class="s">"Ring"</span>)
+oSB.<span class="f">append</span>(<span class="s">" + "</span>).<span class="f">append</span>(<span class="s">"Java"</span>).<span class="f">append</span>(<span class="s">"!"</span>)
+? oSB.<span class="f">toString</span>()
+
+<span class="c"># 4. System.out is a Java object</span>
+System.out.<span class="f">println</span>(<span class="s">"printed by System.out.println"</span>)
+
+<span class="c"># 5. which Java runs the program?</span>
+? <span class="s">"Java "</span> + jVersion()
+? <span class="s">"the class of oList: "</span> + oList.<span class="f">getClass</span>().<span class="f">getName</span>()</code></pre></div>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>list: [Ring, Java]
+size: 2
+max: 9
+biggest int: 2147483647
+pi: 3.14
+Ring + Java!
+printed by System.out.println
+Java 21.0.8
+the class of oList: java.util.ArrayList</code></pre></div>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
 <h3 id="classes-and-objects">Classes and objects<a class="anchor" href="#classes-and-objects">#</a></h3>
 <p><code>using { "java.util" }</code> makes the classes of a package available by their short names. <code>new ArrayList</code> creates a Java object; its methods are called like the methods of a Ring object. The classes of <code>java.lang</code> (<code>System</code>, <code>Math</code>, <code>Integer</code>...) are ready-made objects: write <code>Math.max(3,9)</code>, no <code>new</code> needed.</p>
 <h3 id="static-members">Static members<a class="anchor" href="#static-members">#</a></h3>

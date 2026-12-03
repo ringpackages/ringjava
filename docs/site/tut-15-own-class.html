@@ -76,7 +76,61 @@
 <h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
 <ul><li>the <code>javax.tools</code> compiler,</li><li>adding a folder to the class path with <code>jClasspath</code>,</li><li>using the new class, and a nested interface with a Ring function as the callback.</li></ul>
 <h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
-<p></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch15_own_class.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 15: your own Java class - write it, compile it from Ring, and use it</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"java.lang"</span> <span class="s">"java.nio.file"</span> }
+
+Files = <span class="k">new</span> <span class="t">Files</span>
+
+<span class="c"># 1. the Java source: a small class with a constructor, a method, a static method and an interface that Ring can implement</span>
+cSource = '
+<span class="k">package</span> demo;
+
+public <span class="k">class</span> Greeter {
+	<span class="k">private</span> final String name;
+	public Greeter(String name) { <span class="k">this</span>.name = name; }
+	public String greet() { <span class="k">return</span> <span class="s">"Hello, "</span> + name + <span class="s">"!"</span>; }
+	public String greet(String <span class="k">other</span>) { <span class="k">return</span> <span class="s">"Hello, "</span> + <span class="k">other</span> + <span class="s">"! I am "</span> + name + <span class="s">"."</span>; }
+	public static int twice(int x) { <span class="k">return</span> x * <span class="n">2</span>; }
+	public void repeat(int times, Callback callback) {
+		<span class="k">for</span> (int i = <span class="n">1</span>; i &lt;= times; i++) callback.<span class="k">call</span>(i, name);
+	}
+	public interface Callback { void <span class="k">call</span>(int i, String name); }
+}'
+
+<span class="c"># 2. compile it with the compiler that is inside the JDK (the program needs a JDK, not only a JRE)</span>
+oFolder = Files.<span class="f">createTempDirectory</span>([<span class="s">"greeter"</span>,[]])
+oSourceFolder = oFolder.<span class="f">resolve</span>(<span class="s">"demo"</span>)
+Files.<span class="f">createDirectory</span>(oSourceFolder,[])
+oFile = oSourceFolder.<span class="f">resolve</span>(<span class="s">"Greeter.java"</span>)
+Files.<span class="f">writeString</span>([oFile,cSource,[]])
+oCompiler = jStatic(<span class="s">"javax.tools.ToolProvider"</span>,<span class="s">"getSystemJavaCompiler"</span>,[])       <span class="c"># javax.tools has no generated classes: the dynamic API reaches it</span>
+? <span class="s">"compiler found: "</span> + (<span class="k">not</span> jIsNull(oCompiler))
+nResult = oCompiler.<span class="f">callMethod</span>(<span class="s">"run"</span>,[<span class="k">NULL</span>,<span class="k">NULL</span>,<span class="k">NULL</span>,[ oFile.<span class="f">toString</span>() ]])
+? <span class="s">"compile result (0 = ok): "</span> + nResult
+
+<span class="c"># 3. the folder of the classes goes to the class path, and the class is a Java class like any other</span>
+jClasspath(oFolder.<span class="f">toString</span>())
+oGreeter = jNew(<span class="s">"demo.Greeter"</span>,[<span class="s">"Ring"</span>])
+? oGreeter.<span class="f">callMethod</span>(<span class="s">"greet"</span>,[])
+? oGreeter.<span class="f">callMethod</span>(<span class="s">"greet"</span>,[<span class="s">"Java"</span>])
+? jStatic(<span class="s">"demo.Greeter"</span>,<span class="s">"twice"</span>,[<span class="n">21</span>])
+
+<span class="c"># 4. a Ring function as the Callback of the class: the interface is nested, so a text is enough</span>
+cLog = <span class="s">""</span>
+oGreeter.<span class="f">callMethod</span>(<span class="s">"repeat"</span>,[<span class="n">3</span>,jCallback(<span class="s">"onCall"</span>)])
+? cLog
+
+<span class="k">func</span> <span class="f">onCall</span> aArgs
+	cLog += <span class="s">""</span> + aArgs[<span class="n">1</span>] + <span class="s">":"</span> + aArgs[<span class="n">2</span>] + <span class="s">" "</span></code></pre></div>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>compiler found: 1
+compile result (0 = ok): 0
+Hello, Ring!
+Hello, Java! I am Ring.
+42
+1:Ring 2:Ring 3:Ring</code></pre></div>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
 <p>The program writes the source of a class to a file and compiles it with <code>ToolProvider.getSystemJavaCompiler()</code>: a JDK is needed, not only a JRE. <code>jClasspath</code> adds the folder of the classes, and <code>jNew("demo.Greeter", ["Ring"])</code> creates an object of the new class like one of any other Java class.</p>
 <h2 id="exercises">Exercises<a class="anchor" href="#exercises">#</a></h2>
 <ol><li>Add a method that takes a list.</li><li>Add a second interface and implement it with a Ring function.</li><li>Put the compiled class in a jar and load the jar.</li></ol>

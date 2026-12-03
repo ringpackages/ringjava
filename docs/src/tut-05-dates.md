@@ -12,7 +12,11 @@ lead: The classes of java.time never change: every method gives a new object. Da
 
 ## The program
 
-{{file:samples/UsingJava/tutorials/ch05_dates.ring}}{{output:samples/UsingJava/tutorials/ch05_dates.ring}}## How it works
+{{file:samples/UsingJava/tutorials/ch05_dates.ring}}
+
+{{output:samples/UsingJava/tutorials/ch05_dates.ring}}
+
+## How it works
 
 `LocalDate.of(2025, 1, 31)` makes a date. `plusMonths(1)` does not change it, it returns a new date (`2025-02-28`: the end of the month is respected). `DateTimeFormatter.ofPattern("dd/MM/yyyy")` formats and parses. `ChronoUnit.DAYS.between(a, b)` counts days. `TemporalAdjusters.firstInMonth(DayOfWeek.SUNDAY)` finds a weekday.
 

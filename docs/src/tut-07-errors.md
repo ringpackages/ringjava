@@ -12,7 +12,11 @@ lead: A Java exception becomes a Ring error. Catch it with try, ask for the exce
 
 ## The program
 
-{{file:samples/UsingJava/tutorials/ch07_errors.ring}}{{output:samples/UsingJava/tutorials/ch07_errors.ring}}## How it works
+{{file:samples/UsingJava/tutorials/ch07_errors.ring}}
+
+{{output:samples/UsingJava/tutorials/ch07_errors.ring}}
+
+## How it works
 
 When a Java method throws, the Ring program stops with the text of the exception, unless the call is inside `try`. `jLastException()` returns the exception as an object: ask for `getClass().getName()` or `getMessage()`. A method that returns `null` gives a value that `jIsNull()` recognises.
 

@@ -11,7 +11,11 @@ lead: Write a Java class, compile it from Ring with the compiler in the JDK, and
 
 ## The program
 
-{{file:samples/UsingJava/tutorials/ch15_own_class.ring}}{{output:samples/UsingJava/tutorials/ch15_own_class.ring}}## How it works
+{{file:samples/UsingJava/tutorials/ch15_own_class.ring}}
+
+{{output:samples/UsingJava/tutorials/ch15_own_class.ring}}
+
+## How it works
 
 The program writes the source of a class to a file and compiles it with `ToolProvider.getSystemJavaCompiler()`: a JDK is needed, not only a JRE. `jClasspath` adds the folder of the classes, and `jNew("demo.Greeter", ["Ring"])` creates an object of the new class like one of any other Java class.
 

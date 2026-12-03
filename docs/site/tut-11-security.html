@@ -76,7 +76,56 @@
 <h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
 <ul><li><code>MessageDigest</code> and hexadecimal text,</li><li><code>Base64</code>,</li><li>AES encryption with <code>Cipher</code> and <code>SecretKeySpec</code>,</li><li><code>SecureRandom</code> and PBKDF2 for passwords.</li></ul>
 <h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
-<p></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch11_security.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 11: hashing, Base64 and encryption - java.security, java.util.Base64 and javax.crypto</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"java.lang"</span> <span class="s">"java.util"</span> <span class="s">"java.security"</span> <span class="s">"javax.crypto"</span> <span class="s">"javax.crypto.spec"</span> <span class="s">"java.nio.charset"</span> }
+
+MessageDigest = <span class="k">new</span> <span class="t">MessageDigest</span>
+Base64 = <span class="k">new</span> <span class="t">Base64</span>
+HexFormat = <span class="k">new</span> <span class="t">HexFormat</span>
+Cipher = <span class="k">new</span> <span class="t">Cipher</span>
+SecretKeyFactory = <span class="k">new</span> <span class="t">SecretKeyFactory</span>
+
+<span class="c"># 1. a hash: the same text always gives the same 32 bytes, and nothing gives the text back</span>
+oDigest = MessageDigest.<span class="f">getInstance</span>(<span class="s">"SHA-256"</span>)
+oHash = oDigest.<span class="f">digest</span>(<span class="k">new</span> <span class="t">String</span>(<span class="s">"Ring"</span>).<span class="f">getBytes</span>(<span class="s">"UTF-8"</span>))
+? HexFormat.<span class="f">of</span>().<span class="f">formatHex</span>(oHash)
+
+<span class="c"># 2. Base64: bytes as text (the e-mail and web way to carry binary data)</span>
+oEncoder = Base64.<span class="f">getEncoder</span>()
+cEncoded = oEncoder.<span class="f">encodeToString</span>(<span class="k">new</span> <span class="t">String</span>(<span class="s">"Ring meets Java"</span>).<span class="f">getBytes</span>(<span class="s">"UTF-8"</span>))
+? cEncoded
+oBytes = Base64.<span class="f">getDecoder</span>().<span class="f">decode</span>(cEncoded)
+? (<span class="k">new</span> <span class="t">String</span>(oBytes)).<span class="f">toString</span>()
+
+<span class="c"># 3. secret key encryption with AES: the same key encrypts and decrypts</span>
+oKey = <span class="k">new</span> <span class="t">SecretKeySpec</span>((<span class="k">new</span> <span class="t">String</span>(<span class="s">"0123456789abcdef"</span>)).<span class="f">getBytes</span>(<span class="s">"UTF-8"</span>),<span class="s">"AES"</span>)
+oCipher = Cipher.<span class="f">getInstance</span>(<span class="s">"AES/ECB/PKCS5Padding"</span>)
+oCipher.@init([Cipher.ENCRYPT_MODE,oKey])
+oSecret = oCipher.<span class="f">doFinal</span>(<span class="k">new</span> <span class="t">String</span>(<span class="s">"a secret message"</span>).<span class="f">getBytes</span>(<span class="s">"UTF-8"</span>))
+? Base64.<span class="f">getEncoder</span>().<span class="f">encodeToString</span>(oSecret)
+oCipher.@init([Cipher.DECRYPT_MODE,oKey])
+? (<span class="k">new</span> <span class="t">String</span>(oCipher.<span class="f">doFinal</span>(oSecret))).<span class="f">toString</span>()
+
+<span class="c"># 4. random numbers that are good for secrets</span>
+oRandom = <span class="k">new</span> <span class="t">SecureRandom</span>
+oToken = jArray(<span class="s">"byte"</span>,<span class="n">16</span>)
+oRandom.<span class="f">nextBytes</span>(oToken)
+? len(HexFormat.<span class="f">of</span>().<span class="f">formatHex</span>(oToken))
+
+<span class="c"># 5. a password hash with a salt: PBKDF2</span>
+oFactory = SecretKeyFactory.<span class="f">getInstance</span>(<span class="s">"PBKDF2WithHmacSHA256"</span>)
+oSpec = (<span class="k">new</span> <span class="t">PBEKeySpec</span>).@<span class="k">New</span>([ (<span class="k">new</span> <span class="t">String</span>(<span class="s">"password"</span>)).<span class="f">toCharArray</span>() , (<span class="k">new</span> <span class="t">String</span>(<span class="s">"salt1234"</span>)).<span class="f">getBytes</span>(<span class="s">"UTF-8"</span>) , <span class="n">1000</span> , <span class="n">256</span> ])
+? len(HexFormat.<span class="f">of</span>().<span class="f">formatHex</span>(oFactory.<span class="f">generateSecret</span>(oSpec).<span class="f">getEncoded</span>()))</code></pre></div>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>b3f952e8b6787ce08c5b04c6969fa74919a86c47008d9130cce38483541337b1
+UmluZyBtZWV0cyBKYXZh
+Ring meets Java
+q6POgw1wocCbVBn2bdDPkDdyIuBhqSTFkc2cJ+oWPtQ=
+a secret message
+32
+64</code></pre></div>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
 <p>A hash always gives the same bytes for the same text and cannot be reversed. Base64 writes bytes as text. AES uses one key to encrypt and decrypt. A password is never stored as is: a <em>salt</em> (random bytes) and many iterations of PBKDF2 make it expensive to guess.</p>
 <h2 id="exercises">Exercises<a class="anchor" href="#exercises">#</a></h2>
 <ol><li>Hash a file instead of a text.</li><li>Show that the same text with two different salts gives two hashes.</li><li>Encrypt and decrypt a longer text.</li></ol>

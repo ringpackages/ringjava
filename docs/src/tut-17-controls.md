@@ -11,7 +11,11 @@ lead: Check boxes, radio buttons, a combo box, a slider, a spinner, a list and a
 
 ## The program
 
-{{file:samples/UsingJava/tutorials/ch17_controls.ring}}![Controls of Swing](img/shots/tut-ch17_controls.png "ch17_controls.ring")## How it works
+{{file:samples/UsingJava/tutorials/ch17_controls.ring}}
+
+![Controls of Swing](img/shots/tut-ch17_controls.png "ch17_controls.ring")
+
+## How it works
 
 Each control has a `set...` and a `get...`/`is...` method for its state and a listener for its change (`addChangeListener`, `addActionListener`, `addItemListener`). `cJavaMethod` tells which listener method was called when one function serves a listener with several.
 

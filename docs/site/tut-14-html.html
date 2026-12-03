@@ -76,7 +76,62 @@
 <h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
 <ul><li>parsing HTML text,</li><li>CSS selectors, the same as a browser's,</li><li>reading text and attributes,</li><li>changing the document.</li></ul>
 <h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
-<p></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch14_html.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 14: reading HTML with jsoup - another package of Maven Central</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+jMavenClasses(<span class="s">"org.jsoup:jsoup:1.17.2"</span>,[<span class="s">"org.jsoup"</span>,<span class="s">"org.jsoup.nodes"</span>,<span class="s">"org.jsoup.select"</span>])
+
+using { <span class="s">"org.jsoup"</span> <span class="s">"org.jsoup.nodes"</span> <span class="s">"org.jsoup.select"</span> }
+
+Jsoup = <span class="k">new</span> <span class="t">Jsoup</span>
+
+cHtml = '
+&lt;html&gt;&lt;head&gt;&lt;title&gt;Books&lt;/title&gt;&lt;/head&gt;&lt;body&gt;
+&lt;h1&gt;Ring books&lt;/h1&gt;
+&lt;ul id=<span class="s">"list"</span>&gt;
+	&lt;li <span class="k">class</span>=<span class="s">"book"</span>&gt;&lt;a href=<span class="s">"/ring-intro"</span>&gt;Introduction&lt;/a&gt; &lt;span <span class="k">class</span>=<span class="s">"price"</span>&gt;<span class="n">9.50</span>&lt;/span&gt;&lt;/li&gt;
+	&lt;li <span class="k">class</span>=<span class="s">"book"</span>&gt;&lt;a href=<span class="s">"/ring-java"</span>&gt;Ring <span class="k">and</span> Java&lt;/a&gt; &lt;span <span class="k">class</span>=<span class="s">"price"</span>&gt;<span class="n">12.00</span>&lt;/span&gt;&lt;/li&gt;
+	&lt;li <span class="k">class</span>=<span class="s">"other"</span>&gt;&lt;a href=<span class="s">"/blog"</span>&gt;Blog&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Total &lt;b&gt;<span class="n">2</span>&lt;/b&gt; books&lt;/p&gt;
+&lt;/body&gt;&lt;/html&gt;'
+
+oDoc = Jsoup.<span class="f">parse</span>(cHtml)
+? oDoc.<span class="f">title</span>(<span class="k">NULL</span>)
+? oDoc.<span class="f">select</span>(<span class="s">"h1"</span>).<span class="f">text</span>()
+
+<span class="c"># CSS selectors: the same ones that a browser uses</span>
+<span class="k">for</span> oBook <span class="k">in</span> oDoc.<span class="f">select</span>(<span class="s">"li.book"</span>).<span class="f">toList</span>()
+	? oBook.<span class="f">select</span>(<span class="s">"a"</span>).<span class="f">text</span>() + <span class="s">" -&gt; "</span> + oBook.<span class="f">select</span>(<span class="s">"a"</span>).<span class="f">attr</span>(<span class="s">"href"</span>) + <span class="s">" : "</span> + oBook.<span class="f">select</span>(<span class="s">".price"</span>).<span class="f">text</span>()
+<span class="k">next</span>
+? oDoc.<span class="f">select</span>(<span class="s">"li"</span>).<span class="f">size</span>()
+? oDoc.<span class="f">select</span>(<span class="s">"ul#list &gt; li.book"</span>).<span class="f">size</span>()
+
+<span class="c"># the sum of the prices</span>
+nTotal = <span class="n">0</span>
+<span class="k">for</span> oPrice <span class="k">in</span> oDoc.<span class="f">select</span>(<span class="s">"span.price"</span>).<span class="f">toList</span>()
+	nTotal += <span class="n">0</span> + oPrice.<span class="f">text</span>(<span class="k">NULL</span>)
+<span class="k">next</span>
+? nTotal
+
+<span class="c"># changing the document and writing it again</span>
+oDoc.<span class="f">select</span>(<span class="s">"h1"</span>).<span class="f">first</span>().<span class="f">text</span>(<span class="s">"Ring and Java books"</span>)
+oDoc.<span class="f">select</span>(<span class="s">"p"</span>).<span class="f">remove</span>(<span class="k">NULL</span>)
+? oDoc.<span class="f">select</span>(<span class="s">"body"</span>).<span class="f">html</span>(<span class="k">NULL</span>)</code></pre></div>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>Books
+Ring books
+Introduction -&gt; /ring-intro : 9.50
+Ring and Java -&gt; /ring-java : 12.00
+3
+2
+21.50
+&lt;h1&gt;Ring and Java books&lt;/h1&gt;
+&lt;ul id="list"&gt;
+ &lt;li class="book"&gt;&lt;a href="/ring-intro"&gt;Introduction&lt;/a&gt; &lt;span class="price"&gt;9.50&lt;/span&gt;&lt;/li&gt;
+ &lt;li class="book"&gt;&lt;a href="/ring-java"&gt;Ring and Java&lt;/a&gt; &lt;span class="price"&gt;12.00&lt;/span&gt;&lt;/li&gt;
+ &lt;li class="other"&gt;&lt;a href="/blog"&gt;Blog&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre></div>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
 <p><code>Jsoup.parse(html)</code> gives a <code>Document</code>. <code>select("li.price")</code> returns the elements that match a CSS selector, and <code>text()</code>, <code>attr("href")</code> read them. <code>text("...")</code> changes an element, <code>remove()</code> deletes the selected ones, and <code>html()</code> writes the document again.</p>
 <h2 id="exercises">Exercises<a class="anchor" href="#exercises">#</a></h2>
 <ol><li>List all the links of a page.</li><li>Add a class to every row of a table.</li><li>Sum a column of prices.</li></ol>

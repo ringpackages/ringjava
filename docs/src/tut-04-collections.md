@@ -12,7 +12,11 @@ lead: Lists, maps and sets of Java, sorting with a Ring function, and streams th
 
 ## The program
 
-{{file:samples/UsingJava/tutorials/ch04_collections.ring}}{{output:samples/UsingJava/tutorials/ch04_collections.ring}}## How it works
+{{file:samples/UsingJava/tutorials/ch04_collections.ring}}
+
+{{output:samples/UsingJava/tutorials/ch04_collections.ring}}
+
+## How it works
 
 A Ring list goes where a Java `Collection` is expected, and `toList()` turns a Java collection into a Ring list. `put` and `get` are keywords of Ring, so the methods of a Java `Map` are written `@put` and `@get`; the same `@` prefix is used for every Java name that is a word of Ring.
 

@@ -76,7 +76,91 @@
 <h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
 <ul><li><code>new Thread</code> with a Ring function, and <code>jJoin</code>,</li><li>an <code>ExecutorService</code>, <code>Callable</code> and <code>Future</code>,</li><li>atomic values,</li><li><code>jWaitUntil</code> to wait while callbacks are served.</li></ul>
 <h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
-<p></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch09_threads.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 9: threads - Java threads, executors and the Ring program that serves their callbacks</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"java.lang"</span> <span class="s">"java.util.concurrent"</span> <span class="s">"java.util.concurrent.atomic"</span> }
+
+Executors = <span class="k">new</span> <span class="t">Executors</span>
+TimeUnit = <span class="k">new</span> <span class="t">TimeUnit</span>
+
+<span class="c"># 1. a Java thread that runs a Ring function; jJoin waits for it and runs its callbacks</span>
+nCounter = <span class="n">0</span>
+oThread = <span class="k">new</span> <span class="t">Thread</span>(jCallback(<span class="s">"count"</span>))
+oThread.<span class="f">start</span>()
+jJoin(oThread)
+? <span class="s">"counter after the thread: "</span> + nCounter
+
+<span class="c"># 2. a pool of threads and a Callable: submit gives a Future</span>
+oPool = Executors.<span class="f">newFixedThreadPool</span>(<span class="n">2</span>)
+oFuture = oPool.<span class="f">submit</span>(<span class="s">"compute"</span>)
+jWaitUntil(<span class="s">"futureDone"</span>,<span class="n">5000</span>)           <span class="c"># get() would block the Ring program, which has to run the callback: wait with jWaitUntil first</span>
+? <span class="s">"future: "</span> + oFuture.@<span class="k">get</span>(<span class="k">NULL</span>)
+
+<span class="c"># 3. several tasks: each one is a Ring function that runs while the Ring program waits</span>
+aFutures = []
+<span class="k">for</span> nTask = <span class="n">1</span> <span class="k">to</span> <span class="n">4</span>
+	aFutures + oPool.<span class="f">submit</span>(<span class="s">"square"</span>)
+<span class="k">next</span>
+jWaitUntil(<span class="s">"allDone"</span>,<span class="n">5000</span>)
+nSum = <span class="n">0</span>
+<span class="k">for</span> oOne <span class="k">in</span> aFutures
+	nSum += oOne.@<span class="k">get</span>(<span class="k">NULL</span>)
+<span class="k">next</span>
+? <span class="s">"sum of four results: "</span> + nSum
+
+<span class="c"># 4. shut the pool down and wait</span>
+oPool.<span class="f">shutdown</span>()
+oPool.<span class="f">awaitTermination</span>(<span class="n">5</span>,TimeUnit.SECONDS)
+? <span class="s">"pool finished: "</span> + oPool.<span class="f">isTerminated</span>()
+
+<span class="c"># 5. atomic values are safe between threads</span>
+oAtomic = <span class="k">new</span> <span class="t">AtomicInteger</span>(<span class="n">0</span>)
+oAtomic.<span class="f">addAndGet</span>(<span class="n">5</span>)
+oAtomic.<span class="f">incrementAndGet</span>()
+? oAtomic.@<span class="k">get</span>()
+
+<span class="c"># 6. wait for a condition while the callbacks are served</span>
+lDone = <span class="k">false</span>
+oLater = <span class="k">new</span> <span class="t">Thread</span>(jCallback(<span class="s">"finish"</span>))
+oLater.<span class="f">start</span>()
+jWaitUntil(<span class="s">"isFinished"</span>,<span class="n">5000</span>)
+? <span class="s">"the other thread finished"</span>
+
+<span class="k">func</span> <span class="f">futureDone</span>
+	<span class="k">return</span> oFuture.<span class="f">isDone</span>()
+
+<span class="k">func</span> <span class="f">allDone</span>
+	<span class="k">for</span> oOne <span class="k">in</span> aFutures
+		<span class="k">if</span> oOne.<span class="f">isDone</span>() = <span class="n">0</span>
+			<span class="k">return</span> <span class="k">false</span>
+		<span class="k">ok</span>
+	<span class="k">next</span>
+	<span class="k">return</span> <span class="k">true</span>
+
+<span class="k">func</span> <span class="f">count</span> aArgs
+	<span class="k">for</span> nI = <span class="n">1</span> <span class="k">to</span> <span class="n">3</span>
+		nCounter++
+	<span class="k">next</span>
+
+<span class="k">func</span> <span class="f">isFinished</span>
+	<span class="k">return</span> lDone
+
+<span class="k">func</span> <span class="f">compute</span> aArgs
+	<span class="k">return</span> <span class="n">6</span> * <span class="n">7</span>
+
+<span class="k">func</span> <span class="f">square</span> aArgs
+	<span class="k">return</span> <span class="n">5</span> * <span class="n">5</span>
+
+<span class="k">func</span> <span class="f">finish</span> aArgs
+	lDone = <span class="k">true</span></code></pre></div>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>counter after the thread: 3
+future: 42
+sum of four results: 100
+pool finished: 1
+6
+the other thread finished</code></pre></div>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
 <p>The Ring program is single-threaded: Ring functions called by other Java threads are queued and run on the Ring thread when the program waits (<code>jJoin</code>, <code>jWaitUntil</code> or <code>jMainLoop</code>). A <code>get()</code> on a future would block the program that has to run the callback, so the lesson waits with <code>jWaitUntil</code>. That means no data of the program is shared between two threads at once. Values shared with pure Java threads (counters) use atomic classes.</p>
 <h2 id="exercises">Exercises<a class="anchor" href="#exercises">#</a></h2>
 <ol><li>Run five tasks in a pool of two threads and print which finishes first.</li><li>Add 1000 to an <code>AtomicInteger</code> from four threads.</li><li>Wait until a flag is set with <code>jWaitUntil</code>.</li></ol>

@@ -76,7 +76,58 @@
 <h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
 <ul><li><code>jTimer(ms, "function")</code>,</li><li>drawing a frame on an image and repainting a label,</li><li>keeping the state of the animation in global variables.</li></ul>
 <h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
-<p></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch21_animation.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 21: animation - a timer calls a Ring function, the function draws the next picture</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> <span class="s">"java.awt.image"</span> }
+
+nW = <span class="n">360</span>
+nH = <span class="n">240</span>
+nX = <span class="n">40</span>
+nY = <span class="n">40</span>
+nDX = <span class="n">5</span>
+nDY = <span class="n">4</span>
+nFrames = <span class="n">0</span>
+
+oImage = (<span class="k">new</span> <span class="t">BufferedImage</span>).@<span class="k">New</span>([<span class="t">nW</span>,nH,<span class="n">1</span>])
+oLabel = <span class="k">new</span> <span class="t">JLabel</span>(<span class="k">new</span> <span class="t">ImageIcon</span>(oImage))
+
+oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Animation"</span>)
+oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)
+oFrame.<span class="f">add</span>(oLabel)
+oFrame.<span class="f">pack</span>()
+oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
+oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
+
+<span class="c"># a Swing timer: every 30 ms the function step runs</span>
+oTimer = jTimer(<span class="n">30</span>,<span class="s">"step"</span>)
+oTimer.<span class="f">start</span>()
+jAutoClose()
+jMainLoop()
+oTimer.<span class="f">stop</span>()
+? <span class="s">"frames drawn: "</span> + (nFrames &gt; <span class="n">10</span>)
+
+<span class="k">func</span> <span class="k">step</span> aArgs
+	nX += nDX
+	nY += nDY
+	<span class="k">if</span> nX &lt; <span class="n">0</span> <span class="k">or</span> nX &gt; nW - <span class="n">40</span>
+		nDX = -nDX
+	<span class="k">ok</span>
+	<span class="k">if</span> nY &lt; <span class="n">0</span> <span class="k">or</span> nY &gt; nH - <span class="n">40</span>
+		nDY = -nDY
+	<span class="k">ok</span>
+	g = oImage.<span class="f">createGraphics</span>()
+	g.<span class="f">setColor</span>(jColor(<span class="n">20</span>,<span class="n">20</span>,<span class="n">40</span>))
+	g.<span class="f">fillRect</span>(<span class="n">0</span>,<span class="n">0</span>,nW,nH)
+	g.<span class="f">setColor</span>(jColor(<span class="n">240</span>,<span class="n">90</span>,<span class="n">60</span>))
+	g.<span class="f">fillOval</span>(nX,nY,<span class="n">40</span>,<span class="n">40</span>)
+	g.<span class="f">setColor</span>(jColor(<span class="n">255</span>,<span class="n">255</span>,<span class="n">255</span>))
+	g.<span class="f">drawString</span>(<span class="s">"frame "</span> + nFrames,<span class="n">10</span>,<span class="n">20</span>)
+	g.<span class="f">dispose</span>()
+	oLabel.<span class="f">repaint</span>(<span class="k">NULL</span>)
+	nFrames++</code></pre></div>
+<figure class="shot"><img src="img/shots/tut-ch21_animation.png" alt="A frame of the animation" loading="lazy"><figcaption>ch21_animation.ring</figcaption></figure>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
 <p>The timer runs the function every few milliseconds on the Ring thread. The function changes the variables, draws on the image and calls <code>repaint</code>. The applications in the next chapter use the same idea.</p>
 <h2 id="exercises">Exercises<a class="anchor" href="#exercises">#</a></h2>
 <ol><li>Make the ball faster when you click.</li><li>Add a second ball.</li><li>Stop the timer with a button.</li></ol>

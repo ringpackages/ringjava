@@ -76,7 +76,72 @@
 <h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
 <ul><li>a text as a function name or as Ring code,</li><li><code>aJavaArgs</code>, <code>xJavaResult</code> and <code>cJavaMethod</code>,</li><li><code>forEach</code>, streams and a <code>Comparator</code>,</li><li>a <code>Supplier</code> that returns a value to Java.</li></ul>
 <h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
-<p></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch08_callbacks.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 8: Ring code that Java runs - callbacks, comparators, streams and timers</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"java.lang"</span> <span class="s">"java.util"</span> <span class="s">"java.util.stream"</span> }
+
+Collectors = <span class="k">new</span> <span class="t">Collectors</span>
+Collections = <span class="k">new</span> <span class="t">Collections</span>
+
+<span class="c"># 1. a text where Java wants a function: a Ring function name ...</span>
+oWords = <span class="k">new</span> <span class="t">ArrayList</span>([<span class="s">"banana"</span>,<span class="s">"fig"</span>,<span class="s">"cherry"</span>,<span class="s">"apple"</span>,<span class="s">"kiwi"</span>])
+oWords.<span class="f">sort</span>(<span class="s">"byLength"</span>)
+? oWords.<span class="f">toString</span>()
+
+<span class="c"># ... or a piece of Ring code that sets xJavaResult</span>
+oWords.<span class="f">sort</span>(<span class="s">"xJavaResult = strcmp(aJavaArgs[1],aJavaArgs[2])"</span>)
+? oWords.<span class="f">toString</span>()
+
+<span class="c"># 2. forEach: the function is called once for each item; aJavaArgs[1] is the item</span>
+nTotal = <span class="n">0</span>
+oWords.@forEach(<span class="s">"nTotal += len(aJavaArgs[1])"</span>)
+? <span class="s">"letters: "</span> + nTotal
+
+<span class="c"># 3. streams</span>
+oLong = oWords.<span class="f">stream</span>().<span class="f">filter</span>(<span class="s">"isLong"</span>).<span class="f">collect</span>(Collectors.@toList())
+? oLong.<span class="f">toString</span>()
+oLengths = oWords.<span class="f">stream</span>().<span class="f">map</span>(<span class="s">"xJavaResult = len(aJavaArgs[1])"</span>).<span class="f">collect</span>(Collectors.@toList())
+? oLengths.<span class="f">toString</span>()
+? oWords.<span class="f">stream</span>().<span class="f">anyMatch</span>(<span class="s">"xJavaResult = aJavaArgs[1] = 'fig'"</span>)
+
+<span class="c"># 4. the same function can serve an interface with several methods: cJavaMethod has the name that Java called</span>
+oThread = <span class="k">new</span> <span class="t">Thread</span>(jCallback(<span class="s">"work"</span>))
+oThread.<span class="f">start</span>()
+jJoin(oThread)             <span class="c"># the Ring program serves the callbacks of other threads in jJoin, jSleep and jPump</span>
+? <span class="s">"thread done"</span>
+
+<span class="c"># 5. an object that Java creates from your function: a Comparator</span>
+oComparator = jCallback(<span class="s">"byLength"</span>)
+Collections.<span class="f">sort</span>([ :list = oWords , :c = oComparator ])      <span class="c"># a plain list would be the one parameter of sort(List)</span>
+? oWords.<span class="f">toString</span>()
+
+<span class="c"># 6. a Java function that returns a value to Java: Supplier</span>
+oOptional = (<span class="k">new</span> <span class="t">Optional</span>).<span class="f">empty</span>()
+? oOptional.<span class="f">orElseGet</span>(jCallback(<span class="s">"makeDefault"</span>))
+
+<span class="k">func</span> <span class="f">byLength</span> aArgs
+	<span class="k">return</span> len(aArgs[<span class="n">1</span>]) - len(aArgs[<span class="n">2</span>])
+
+<span class="k">func</span> <span class="f">isLong</span> aArgs
+	<span class="k">return</span> len(aArgs[<span class="n">1</span>]) &gt; <span class="n">4</span>
+
+<span class="k">func</span> <span class="f">work</span> aArgs
+	? <span class="s">"working in a Java thread, the method is "</span> + cJavaMethod
+
+<span class="k">func</span> <span class="f">makeDefault</span> aArgs
+	<span class="k">return</span> <span class="s">"default from Ring"</span></code></pre></div>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>[fig, kiwi, apple, banana, cherry]
+[apple, banana, cherry, fig, kiwi]
+letters: 24
+[apple, banana, cherry]
+[5, 6, 6, 3, 4]
+1
+working in a Java thread, the method is run
+thread done
+[fig, kiwi, apple, banana, cherry]
+default from Ring</code></pre></div>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
 <p>Where Java wants a functional interface (a <code>Runnable</code>, a <code>Comparator</code>, a <code>Function</code>...), write the name of a Ring function as a text: Java calls it. The arguments are in <code>aJavaArgs</code> (or the first parameter), the value for Java is returned, and <code>cJavaMethod</code> tells which method was called when one function serves an interface with several. A text with Ring code is run, and it sets <code>xJavaResult</code>.</p>
 <h2 id="exercises">Exercises<a class="anchor" href="#exercises">#</a></h2>
 <ol><li>Sort a list of words by length with a Ring function.</li><li>Use <code>forEach</code> to print the squares of a list.</li><li>Make a <code>Supplier</code> that returns a counter.</li></ol>

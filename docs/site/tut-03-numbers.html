@@ -76,7 +76,77 @@
 <h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
 <ul><li>how a Ring number goes where Java wants <code>int</code>, <code>long</code> or <code>double</code>,</li><li>the limits of the types and <code>jLong</code> for a Java <code>long</code>,</li><li>parsing and formatting numbers,</li><li>exact money with <code>BigDecimal</code>, and <code>BigInteger</code> without a limit.</li></ul>
 <h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
-<p></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch03_numbers.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 3: numbers - int, long, double, BigDecimal, BigInteger and Math</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"java.lang"</span> <span class="s">"java.math"</span> <span class="s">"java.text"</span> }
+
+RoundingMode = <span class="k">new</span> <span class="t">RoundingMode</span>
+BigInteger = <span class="k">new</span> <span class="t">BigInteger</span>
+
+<span class="c"># Ring numbers are doubles; Java has more kinds. A Ring number goes where Java wants int, long or double</span>
+? Math.<span class="f">abs</span>(-<span class="n">7</span>)
+? Math.<span class="f">sqrt</span>(<span class="n">144</span>)
+? Math.<span class="f">pow</span>(<span class="n">2</span>,<span class="n">10</span>)
+? Math.<span class="f">floorMod</span>(-<span class="n">7</span>,<span class="n">3</span>)
+? Math.<span class="f">round</span>(<span class="n">2.5</span>)
+? Math.<span class="f">hypot</span>(<span class="n">3</span>,<span class="n">4</span>)
+
+<span class="c"># the limits of the types</span>
+? Integer.MAX_VALUE
+? Long.<span class="f">parseLong</span>(<span class="s">"123456789012"</span>) + <span class="n">1</span>
+
+<span class="c"># parsing and writing numbers</span>
+? Integer.<span class="f">parseInt</span>(<span class="s">"123"</span>) + <span class="n">1</span>
+? Integer.<span class="f">toBinaryString</span>(<span class="n">10</span>)
+? Integer.<span class="f">toHexString</span>(<span class="n">255</span>)
+? Integer.<span class="f">parseInt</span>([<span class="s">"ff"</span>,<span class="n">16</span>])
+? Double.<span class="f">parseDouble</span>(<span class="s">"2.5"</span>) * <span class="n">2</span>
+
+<span class="c"># a Java long: a Ring number is exact up to 9,007,199,254,740,992; jLong makes a Java long when a method wants one</span>
+? Long.@toString(jLong(<span class="n">123456789012</span>))
+
+<span class="c"># money must not use doubles: BigDecimal is exact</span>
+oPrice = <span class="k">new</span> <span class="t">BigDecimal</span>(<span class="s">"19.99"</span>)
+oQty = <span class="k">new</span> <span class="t">BigDecimal</span>(<span class="s">"3"</span>)
+oTotal = oPrice.<span class="f">multiply</span>(oQty)
+? oTotal.<span class="f">toString</span>()
+oTax = oTotal.<span class="f">multiply</span>(<span class="k">new</span> <span class="t">BigDecimal</span>(<span class="s">"0.0825"</span>)).<span class="f">setScale</span>([<span class="n">2</span>,RoundingMode.HALF_UP])
+? oTax.<span class="f">toString</span>()
+? <span class="n">0.1</span> + <span class="n">0.2</span>
+? (<span class="k">new</span> <span class="t">BigDecimal</span>(<span class="s">"0.1"</span>)).<span class="f">add</span>(<span class="k">new</span> <span class="t">BigDecimal</span>(<span class="s">"0.2"</span>)).<span class="f">toString</span>()
+
+<span class="c"># BigInteger has no limit: 30 factorial</span>
+oFact = BigInteger.ONE
+<span class="k">for</span> nI = <span class="n">2</span> <span class="k">to</span> <span class="n">30</span>
+	oFact = oFact.<span class="f">multiply</span>(BigInteger.<span class="f">valueOf</span>(jLong(nI)))
+<span class="k">next</span>
+? oFact.<span class="f">toString</span>()
+
+<span class="c"># formatting</span>
+oFormat = <span class="k">new</span> <span class="t">DecimalFormat</span>(<span class="s">"#,##0.00"</span>)
+? oFormat.<span class="f">format</span>(<span class="n">1234567.891</span>)</code></pre></div>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>7
+12
+1024
+2
+3
+5
+2147483647
+123456789013
+124
+1010
+ff
+255
+5
+123456789012
+59.97
+4.95
+0.30
+0.3
+265252859812191058636308480000000
+1,234,567.89</code></pre></div>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
 <p>A Ring number is a double. The bridge converts it to the type that the Java method wants, if it fits. A double is exact for whole numbers up to 9,007,199,254,740,992; for a larger Java <code>long</code> use <code>jLong(text)</code>.</p>
 <p>Never keep money in a double: <code>0.1 + 0.2</code> is not <code>0.3</code>. <code>BigDecimal</code> holds decimal numbers exactly, and <code>BigInteger</code> has no upper limit (30 factorial fits). <code>String.format("%,.2f", x)</code> and <code>DecimalFormat</code> write numbers for people.</p>
 <h2 id="exercises">Exercises<a class="anchor" href="#exercises">#</a></h2>

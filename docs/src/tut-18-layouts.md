@@ -11,7 +11,11 @@ lead: Tabs, a split pane, a grid of buttons and a table.
 
 ## The program
 
-{{file:samples/UsingJava/tutorials/ch18_layouts.ring}}![Three tabs](img/shots/tut-ch18_layouts.png "ch18_layouts.ring")## How it works
+{{file:samples/UsingJava/tutorials/ch18_layouts.ring}}
+
+![Three tabs](img/shots/tut-ch18_layouts.png "ch18_layouts.ring")
+
+## How it works
 
 A *layout* decides where the controls go. `BorderLayout` has five areas, `GridLayout` is rows and columns, and a split pane divides the space between two components. A table gets its rows from a `DefaultTableModel`; add a row with `addRow`.
 

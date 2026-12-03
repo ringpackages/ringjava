@@ -76,7 +76,62 @@
 <h2 id="what-you-will-learn">What you will learn<a class="anchor" href="#what-you-will-learn">#</a></h2>
 <ul><li><code>using { "javax.swing" }</code>, which switches the program to GUI mode,</li><li><code>JFrame</code>, <code>BorderLayout</code>, <code>JPanel</code>,</li><li>events: the name of a Ring function is a listener,</li><li><code>jMainLoop()</code>.</li></ul>
 <h2 id="the-program">The program<a class="anchor" href="#the-program">#</a></h2>
-<p></p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingJava/tutorials/ch16_window.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># Tutorial 16: a first window - JFrame, layout, a label, a text field, buttons and events</span>
+<span class="k">load</span> <span class="s">"java.ring"</span>
+
+using { <span class="s">"javax.swing"</span> <span class="s">"java.awt"</span> <span class="s">"java.awt.event"</span> }
+
+<span class="c"># using { "javax.swing" } has switched the program to GUI mode: the calls of Ring run on the event thread of Swing,</span>
+<span class="c"># and the events (the Ring functions below) run on the Ring thread, in jMainLoop()</span>
+
+nCount = <span class="n">0</span>
+
+oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Greeter"</span>)
+oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)              <span class="c"># 2 = DISPOSE_ON_CLOSE: jMainLoop() ends when the window is closed</span>
+oFrame.<span class="f">setSize</span>([<span class="n">380</span>,<span class="n">170</span>])
+oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
+
+<span class="c"># a window has a BorderLayout: North, South, East, West and Center</span>
+oTitle = <span class="k">new</span> <span class="t">JLabel</span>(<span class="s">"What is your name?"</span>)
+oTitle.<span class="f">setHorizontalAlignment</span>(<span class="n">0</span>)
+oTitle.<span class="f">setFont</span>((<span class="k">new</span> <span class="t">Font</span>).@<span class="k">New</span>([<span class="s">"SansSerif"</span>,<span class="n">1</span>,<span class="n">16</span>]))
+oFrame.<span class="f">add</span>([oTitle,<span class="s">"North"</span>])
+
+<span class="c"># a panel with a FlowLayout holds the field and the button</span>
+oPanel = <span class="k">new</span> <span class="t">JPanel</span>
+oField = <span class="k">new</span> <span class="t">JTextField</span>(<span class="n">14</span>)
+oButton = <span class="k">new</span> <span class="t">JButton</span>(<span class="s">"Greet"</span>)
+oPanel.<span class="f">add</span>(oField)
+oPanel.<span class="f">add</span>(oButton)
+oFrame.<span class="f">add</span>([oPanel,<span class="s">"Center"</span>])
+
+oAnswer = <span class="k">new</span> <span class="t">JLabel</span>(<span class="s">" "</span>)
+oAnswer.<span class="f">setHorizontalAlignment</span>(<span class="n">0</span>)
+oFrame.<span class="f">add</span>([oAnswer,<span class="s">"South"</span>])
+
+<span class="c"># events: a Ring function name is a listener. The function gets the Java event in aArgs[1]</span>
+oButton.<span class="f">addActionListener</span>(<span class="s">"onGreet"</span>)
+oField.<span class="f">addActionListener</span>(<span class="s">"onGreet"</span>)             <span class="c"># Enter in the field does the same</span>
+
+oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
+oField.<span class="f">requestFocus</span>(<span class="k">NULL</span>)
+
+jAutoClose()                                    <span class="c"># the samples close by themselves when RINGJAVA_AUTOCLOSE is set</span>
+jMainLoop()
+? <span class="s">"greetings: "</span> + nCount
+
+<span class="k">func</span> <span class="f">onGreet</span> aArgs
+	cName = trim(oField.<span class="f">getText</span>(<span class="k">NULL</span>))
+	<span class="k">if</span> cName = <span class="s">""</span>
+		oAnswer.<span class="f">setText</span>(<span class="s">"Please type a name"</span>)
+		<span class="k">return</span>
+	<span class="k">ok</span>
+	nCount++
+	oAnswer.<span class="f">setText</span>(<span class="s">"Hello, "</span> + cName + <span class="s">"!  ("</span> + nCount + <span class="s">")"</span>)
+	oField.<span class="f">setText</span>(<span class="s">""</span>)</code></pre></div>
+<figure class="shot"><img src="img/shots/tut-ch16_window.png" alt="The window of the first program" loading="lazy"><figcaption>ch16_window.ring</figcaption></figure>
+<figure class="shot"><img src="img/shots/tut-ch16_window-greeted.png" alt="After a name and a click" loading="lazy"><figcaption>ch16_window.ring: greeted</figcaption></figure>
+<h2 id="how-it-works">How it works<a class="anchor" href="#how-it-works">#</a></h2>
 <p><code>using { "javax.swing" }</code> makes the classes available and prepares the GUI: Swing calls run on the event thread, and the events (Ring functions) run on the Ring thread inside <code>jMainLoop()</code>, which ends when the last window closes. A function that is the listener gets the Java event in <code>aArgs[1]</code>.</p>
 <h2 id="exercises">Exercises<a class="anchor" href="#exercises">#</a></h2>
 <ol><li>Make the Enter key in the field do the same as the button.</li><li>Show the number of greetings in the title.</li><li>Add a Clear button.</li></ol>
