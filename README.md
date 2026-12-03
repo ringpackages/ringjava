@@ -5,9 +5,9 @@ The package hosts the Java virtual machine (JVM) inside the Ring process (JNI in
 The Java class library (java.base, java.sql, java.xml, java.desktop with AWT and Swing, java.net.http, java.logging ...), and any jar of
 your own or from the Java ecosystem, can be used from Ring with the same simple syntax.
 
-> Status: **steps 1 and 2 of the plan** (see [docs/src/roadmap.md](docs/src/roadmap.md)): the core bridge, the generated Ring classes of the JDK,
-> Swing and AWT windows with events, the tests and the first part of the manual. Maven packages, the installer, the HTML/PDF manual and the large
-> tutorial set come in the next steps.
+> Status: **steps 1 to 3 of the plan** (see [docs/src/roadmap.md](docs/src/roadmap.md)): the core bridge, the generated Ring classes of the JDK,
+> Swing and AWT windows with events, Maven packages, JDBC, JavaFX, 251 tests and the manual (HTML site and PDF, made with ringdoc).
+> The installer and the large tutorial set come in the next steps.
 
 ## Example
 
@@ -60,8 +60,9 @@ func byLength aArgs
 | `libraries/javalib` | the Ring library and `generated/`: the Ring classes of 181 Java packages (4,100+ classes, 233,000 lines) |
 | `bin/` | `ring_java.dll`, `ringjava.jar`, `load/java.ring` (what `load "java.ring"` finds) |
 | `tools/javatools` | the generator `GenRing.java` and its manifest, and `checkgenerated.ring` |
-| `samples/UsingJava` | `introduction` (short programs), `gui` (windows) and `tests` (the automated tests) |
+| `samples/UsingJava` | `introduction` (short programs), `gui` (windows), `ecosystem` (Maven packages, JDBC, JavaFX) and `tests` (the automated tests) |
 | `docs/src` | the manual in Markdown |
+| `docs` | `docproject.ring` and the built manual in `docs/site` (`index.html`, `pdf/RingJava-documentation.pdf`); rebuild with `cd docs; ringdoc build; ringdoc pdf` |
 
 ## Install and run
 
