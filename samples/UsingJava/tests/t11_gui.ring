@@ -12,7 +12,8 @@ nClicks = 0
 cText = ""
 aEvents = []
 
-jGui()
+# using { "javax.swing" } has already called jGui()
+jtCheck("using calls jGui",nJavaGuiKind,1)
 
 # a listener that is a Ring function: doClick() runs on the event thread and the listener runs on the Ring thread
 oButton = new JButton("Go")

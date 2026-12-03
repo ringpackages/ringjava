@@ -7,8 +7,6 @@ using {
 	"java.awt"
 }
 
-jGui()
-
 oRoot = new DefaultMutableTreeNode("Languages")
 for aLanguage in [["Ring",["Ring 1.29","RingDotNet","RingJava"]],["Java",["JDK 25","Swing","JDBC"]],["C",["clang","gcc"]]]
 	oNode = new DefaultMutableTreeNode(aLanguage[1])

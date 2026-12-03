@@ -5,8 +5,6 @@ using {
 	"java.awt"
 }
 
-jGui()
-
 cEntry = ""         # the number being typed
 nLeft = 0
 cOperator = ""

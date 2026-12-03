@@ -7,8 +7,6 @@ using {
 	"java.nio.file"
 }
 
-jGui()
-
 cFile = ""
 
 oFrame = new JFrame("Editor")

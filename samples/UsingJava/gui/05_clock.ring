@@ -7,8 +7,6 @@ using {
 	"java.time.format"
 }
 
-jGui()
-
 oFrame = new JFrame("Clock")
 oFrame.setDefaultCloseOperation(2)
 oLabel = new JLabel("--:--:--")

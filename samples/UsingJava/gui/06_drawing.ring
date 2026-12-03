@@ -6,8 +6,6 @@ using {
 	"java.awt.image"
 }
 
-jGui()
-
 nW = 360
 nH = 240
 oImage = (new BufferedImage).@New([nW,nH,1])             # TYPE_INT_RGB

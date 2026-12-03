@@ -5,8 +5,6 @@ using {
 	"java.awt"
 }
 
-jGui()
-
 oFrame = new JFrame("To-do")
 oFrame.setDefaultCloseOperation(2)
 oFrame.setSize([360,320])

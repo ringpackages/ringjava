@@ -2,8 +2,6 @@
 load "../../../bin/load/java.ring"
 using { "javax.swing" }
 
-jGui()
-
 # a timer closes the dialogs by itself when RINGJAVA_AUTOCLOSE is set (the automatic run of the samples)
 oTimer = NULL
 if sysget("RINGJAVA_AUTOCLOSE") != ""

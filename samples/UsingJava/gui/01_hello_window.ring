@@ -5,8 +5,6 @@ using {
 	"java.awt"
 }
 
-jGui()                                      # the calls of Ring run on the event thread of Swing
-
 nClicks = 0
 
 oFrame = new JFrame("Hello from Ring")

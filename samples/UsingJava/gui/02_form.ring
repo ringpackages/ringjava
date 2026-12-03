@@ -6,8 +6,6 @@ using {
 	"java.awt.event"
 }
 
-jGui()
-
 oFrame = new JFrame("Registration")
 oFrame.setDefaultCloseOperation(2)
 

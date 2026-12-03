@@ -6,7 +6,7 @@ The Java class library (java.base, java.sql, java.xml, java.desktop with AWT and
 your own or from the Java ecosystem, can be used from Ring with the same simple syntax.
 
 > Status: the core bridge, the generated Ring classes of the JDK, Swing and AWT windows with events, Maven packages, JDBC, JavaFX,
-> 269 tests and the manual (HTML site and PDF, made with ringdoc).
+> 270 tests and the manual (HTML site and PDF, made with ringdoc).
 
 ## Example
 
@@ -80,7 +80,7 @@ powershell samples/UsingJava/tests/run.ps1          # Windows
 sh samples/UsingJava/tests/run.sh                   # Linux and macOS
 ```
 
-It prints `269 checks passed, 0 failed` (fourteen test files: basics, collections, conversions, callbacks and threads, errors, time and files,
+It prints `270 checks passed, 0 failed` (fourteen test files: basics, collections, conversions, callbacks and threads, errors, time and files,
 the dynamic API, memory, jars and the class path, named values, GUI events, Maven, JDBC, the global objects of java.lang).
 
 ## License

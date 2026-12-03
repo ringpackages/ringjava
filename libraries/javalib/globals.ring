@@ -38,6 +38,7 @@ aJavaOptions = []
 # Swing/AWT (gui.ring)
 lJavaGuiStarted = false
 lJavaLoopStop = false
+lJavaGuiOff = false            # true after jGuiMode(false): using { "javax.swing" } does not call jGui()
 lJavaStaticsLoading = false   # true while statics.ring makes its objects: they have no Java object (the JVM does not start)
 aJavaTimers = []
 nJavaGuiKind = 0          # 0 usual, 1 Swing, 2 JavaFX

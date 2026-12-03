@@ -8,9 +8,7 @@ The samples are in `samples/UsingJava/gui/`.
 
 ```ring
 load "java.ring"
-using { "javax.swing" }
-
-jGui()                                         # the calls of Ring run on the event thread of Swing
+using { "javax.swing" }                        # also calls jGui(): the calls of Ring run on the event thread of Swing
 
 oFrame = new JFrame("Hello")
 oFrame.setDefaultCloseOperation(2)             # DISPOSE_ON_CLOSE
@@ -28,7 +26,7 @@ func onClick aArgs
 
 ## The event thread
 
-Swing has one thread for everything that touches a window: the event thread (EDT). A Ring program has its own thread. `jGui()` joins them:
+Swing has one thread for everything that touches a window: the event thread (EDT). A Ring program has its own thread. `jGui()` joins them. `using { "javax.swing" }` and `using { "java.awt" }` call it for you (as `using` does in RingDotNet), so a program needs no extra line:
 
 - every call of Ring to Java runs **on the event thread**; the Ring thread waits for the answer and runs the callbacks meanwhile;
 - an **event** (a listener that is a Ring function: `jCallback("onClick")`) is queued for the Ring thread, which runs it in `jMainLoop()`, `jSleep()`, `jWaitUntil()`, `jPump()` or while it waits for a call;
@@ -36,14 +34,14 @@ Swing has one thread for everything that touches a window: the event thread (EDT
   (`jMessage`, `JFileChooser.showOpenDialog`, `dispose()`), and a Swing timer keeps running while the dialog is open;
 - a listener with an answer (a comparator, a cell renderer) holds the event thread until the Ring function ends; the calls inside it run at once on the Ring thread.
 
-`jGuiMode(false)` puts the usual mode back. Without `jGui()` windows still work, but the events are served only when the program calls `jPump()` / `jSleep()` and
-a modal dialog blocks the program (use `jGui()`).
+`jGuiMode(false)` after the `using` puts the usual mode back. In the usual mode windows still work, but the events are served only when the program calls `jPump()` / `jSleep()` and
+a modal dialog blocks the program.
 
 ## Functions
 
 | Function | Meaning |
 | --- | --- |
-| `jGui()` | GUI mode, with the system look and feel (call it before the first window) |
+| `jGui()` | GUI mode, with the system look and feel; `using { "javax.swing" }` or `{ "java.awt" }` calls it (JavaFX has its own mode) |
 | `jMainLoop()` | run the events until no window is showing, or until `jStopLoop()` |
 | `jStopLoop()` | end `jMainLoop()` (call it from an event function) |
 | `jInvokeLater(cFunction)` | run a Ring function later on the event thread (`SwingUtilities.invokeLater`) |

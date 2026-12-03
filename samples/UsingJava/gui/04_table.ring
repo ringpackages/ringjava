@@ -6,8 +6,6 @@ using {
 	"java.awt"
 }
 
-jGui()
-
 aPeople = [
 	["Mahmoud","Egypt",45],
 	["Sakura","Japan",31],

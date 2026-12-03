@@ -18,7 +18,7 @@
 			jMessage("Clicked","Hello")
 */
 
-# Make the calls of Ring to Java run on the event thread of Swing/AWT. jGui(false) puts the usual mode back.
+# Make the calls of Ring to Java run on the event thread of Swing/AWT. jGuiMode(false) puts the usual mode back.
 # The system look and feel is used (jGui() is called before the first window).
 func jGui
 	return jGuiMode(true)
@@ -40,6 +40,7 @@ func jGuiMode  j_lOn
 	java_gui(0)
 	java_do("gui",[0])
 	nJavaGuiKind = 0
+	lJavaGuiOff = true       # using { "javax.swing" } does not switch it on again
 	return true
 
 # Run the events of the windows (the Ring functions of the listeners) until the last window is closed or jStopLoop() is called
