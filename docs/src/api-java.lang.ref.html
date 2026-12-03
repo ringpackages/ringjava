@@ -1,0 +1,50 @@
+---
+title: java.lang.ref
+lead: 7 classes of the module java.base.
+---
+
+<p>Load them with:</p>
+<pre><code>using {
+	"java.lang.ref"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#Cleaner">Cleaner</a> <a href="#CleanerCleanable">CleanerCleanable</a> <a href="#PhantomReference">PhantomReference</a> <a href="#Reference">Reference</a> <a href="#ReferenceQueue">ReferenceQueue</a> <a href="#SoftReference">SoftReference</a> <a href="#WeakReference">WeakReference</a> </div>
+<h2 id="Cleaner">Cleaner<a class="anchor" href="#Cleaner">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.lang.ref.Cleaner</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>create</code></td><td><code>create(NULL)</code><br><code>create(threadFactory)</code></td><td><code>static Cleaner create()</code><br><code>static Cleaner create(ThreadFactory threadFactory)</code></td></tr><tr><td><code>register</code></td><td><code>register(obj,action)</code></td><td><code>Cleanable register(Object obj, Runnable action)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="CleanerCleanable">CleanerCleanable<a class="anchor" href="#CleanerCleanable">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.ref.Cleaner$Cleanable</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>clean</code></td><td><code>clean()</code></td><td><code>void clean()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="PhantomReference">PhantomReference<a class="anchor" href="#PhantomReference">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.ref.html#Reference">Reference</a> · <code>java.lang.ref.PhantomReference</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new PhantomReference(Object referent, ReferenceQueue q)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new PhantomReference(args)</code> uses the constructor with the fewest parameters (at least one); <code>new PhantomReference</code> makes the object with the constructor without parameters; the others: <code>(new PhantomReference).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.lang.ref.html#Reference">Reference</a> are inherited.</p>
+</div></details>
+<h2 id="Reference">Reference<a class="anchor" href="#Reference">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.lang.ref.Reference</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>@get</code></td><td><code>@get()</code></td><td><code>Object get()</code></td></tr><tr><td><code>clear</code></td><td><code>clear()</code></td><td><code>void clear()</code></td></tr><tr><td><code>enqueue</code></td><td><code>enqueue()</code></td><td><code>boolean enqueue()</code></td></tr><tr><td><code>isEnqueued</code></td><td><code>isEnqueued()</code></td><td><code>boolean isEnqueued()</code></td></tr><tr><td><code>reachabilityFence</code></td><td><code>reachabilityFence(ref)</code></td><td><code>static void reachabilityFence(Object ref)</code></td></tr><tr><td><code>refersTo</code></td><td><code>refersTo(obj)</code></td><td><code>boolean refersTo(Object obj)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="ReferenceQueue">ReferenceQueue<a class="anchor" href="#ReferenceQueue">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.lang.ref.ReferenceQueue</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new ReferenceQueue()</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new ReferenceQueue(args)</code> uses the constructor with the fewest parameters (at least one); <code>new ReferenceQueue</code> makes the object with the constructor without parameters; the others: <code>(new ReferenceQueue).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>poll</code></td><td><code>poll()</code></td><td><code>Reference poll()</code></td></tr><tr><td><code>remove</code></td><td><code>remove(NULL)</code><br><code>remove(timeout)</code></td><td><code>Reference remove()</code><br><code>Reference remove(long timeout)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="SoftReference">SoftReference<a class="anchor" href="#SoftReference">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.ref.html#Reference">Reference</a> · <code>java.lang.ref.SoftReference</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new SoftReference(Object referent)</code></td></tr><tr><td><code>new SoftReference(Object referent, ReferenceQueue q)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new SoftReference(args)</code> uses the constructor with the fewest parameters (at least one); <code>new SoftReference</code> makes the object with the constructor without parameters; the others: <code>(new SoftReference).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.lang.ref.html#Reference">Reference</a> are inherited.</p>
+</div></details>
+<h2 id="WeakReference">WeakReference<a class="anchor" href="#WeakReference">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.ref.html#Reference">Reference</a> · <code>java.lang.ref.WeakReference</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new WeakReference(Object referent)</code></td></tr><tr><td><code>new WeakReference(Object referent, ReferenceQueue q)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new WeakReference(args)</code> uses the constructor with the fewest parameters (at least one); <code>new WeakReference</code> makes the object with the constructor without parameters; the others: <code>(new WeakReference).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.lang.ref.html#Reference">Reference</a> are inherited.</p>
+</div></details>

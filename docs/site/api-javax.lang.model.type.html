@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>javax.lang.model.type · RingJava</title>
+<meta name="description" content="18 classes of the module java.compiler.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>javax.lang.model.type</h1><p class="lead">18 classes of the module java.compiler.</p>
+
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.lang.model.type"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#DeclaredType">DeclaredType</a> <a href="#ErrorType">ErrorType</a> <a href="#ExecutableType">ExecutableType</a> <a href="#IntersectionType">IntersectionType</a> <a href="#MirroredTypeException">MirroredTypeException</a> <a href="#MirroredTypesException">MirroredTypesException</a> <a href="#NoType">NoType</a> <a href="#NullType">NullType</a> <a href="#PrimitiveType">PrimitiveType</a> <a href="#ReferenceType">ReferenceType</a> <a href="#TypeArrayType">TypeArrayType</a> <a href="#TypeMirror">TypeMirror</a> <a href="#TypeTypeKind">TypeTypeKind</a> <a href="#TypeTypeVariable">TypeTypeVariable</a> <a href="#TypeVisitor">TypeVisitor</a> <a href="#TypeWildcardType">TypeWildcardType</a> <a href="#UnionType">UnionType</a> <a href="#UnknownTypeException">UnknownTypeException</a> </div>
+<h2 id="DeclaredType">DeclaredType<a class="anchor" href="#DeclaredType">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.lang.model.type.DeclaredType</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-javax.lang.model.type.html#ReferenceType">ReferenceType</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>accept</code></td><td><code>accept(v,p)</code></td><td><code>Object accept(TypeVisitor v, Object p)</code></td></tr><tr><td><code>asElement</code></td><td><code>asElement()</code></td><td><code>Element asElement()</code></td></tr><tr><td><code>equals</code></td><td><code>equals(obj)</code></td><td><code>boolean equals(Object obj)</code></td></tr><tr><td><code>getAnnotation</code></td><td><code>getAnnotation(annotationType)</code></td><td><code>Annotation getAnnotation(Class annotationType)</code></td></tr><tr><td><code>getAnnotationMirrors</code></td><td><code>getAnnotationMirrors()</code></td><td><code>List getAnnotationMirrors()</code></td></tr><tr><td><code>getAnnotationsByType</code></td><td><code>getAnnotationsByType(annotationType)</code></td><td><code>Annotation[] getAnnotationsByType(Class annotationType)</code></td></tr><tr><td><code>getEnclosingType</code></td><td><code>getEnclosingType()</code></td><td><code>TypeMirror getEnclosingType()</code></td></tr><tr><td><code>getKind</code></td><td><code>getKind()</code></td><td><code>TypeKind getKind()</code></td></tr><tr><td><code>getTypeArguments</code></td><td><code>getTypeArguments()</code></td><td><code>List getTypeArguments()</code></td></tr><tr><td><code>hashCode</code></td><td><code>hashCode()</code></td><td><code>int hashCode()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ErrorType">ErrorType<a class="anchor" href="#ErrorType">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.lang.model.type.ErrorType</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-javax.lang.model.type.html#DeclaredType">DeclaredType</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>accept</code></td><td><code>accept(v,p)</code></td><td><code>Object accept(TypeVisitor v, Object p)</code></td></tr><tr><td><code>asElement</code></td><td><code>asElement()</code></td><td><code>Element asElement()</code></td></tr><tr><td><code>equals</code></td><td><code>equals(obj)</code></td><td><code>boolean equals(Object obj)</code></td></tr><tr><td><code>getAnnotation</code></td><td><code>getAnnotation(annotationType)</code></td><td><code>Annotation getAnnotation(Class annotationType)</code></td></tr><tr><td><code>getAnnotationMirrors</code></td><td><code>getAnnotationMirrors()</code></td><td><code>List getAnnotationMirrors()</code></td></tr><tr><td><code>getAnnotationsByType</code></td><td><code>getAnnotationsByType(annotationType)</code></td><td><code>Annotation[] getAnnotationsByType(Class annotationType)</code></td></tr><tr><td><code>getEnclosingType</code></td><td><code>getEnclosingType()</code></td><td><code>TypeMirror getEnclosingType()</code></td></tr><tr><td><code>getKind</code></td><td><code>getKind()</code></td><td><code>TypeKind getKind()</code></td></tr><tr><td><code>getTypeArguments</code></td><td><code>getTypeArguments()</code></td><td><code>List getTypeArguments()</code></td></tr><tr><td><code>hashCode</code></td><td><code>hashCode()</code></td><td><code>int hashCode()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ExecutableType">ExecutableType<a class="anchor" href="#ExecutableType">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.lang.model.type.ExecutableType</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-javax.lang.model.type.html#TypeMirror">TypeMirror</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>accept</code></td><td><code>accept(v,p)</code></td><td><code>Object accept(TypeVisitor v, Object p)</code></td></tr><tr><td><code>equals</code></td><td><code>equals(obj)</code></td><td><code>boolean equals(Object obj)</code></td></tr><tr><td><code>getAnnotation</code></td><td><code>getAnnotation(annotationType)</code></td><td><code>Annotation getAnnotation(Class annotationType)</code></td></tr><tr><td><code>getAnnotationMirrors</code></td><td><code>getAnnotationMirrors()</code></td><td><code>List getAnnotationMirrors()</code></td></tr><tr><td><code>getAnnotationsByType</code></td><td><code>getAnnotationsByType(annotationType)</code></td><td><code>Annotation[] getAnnotationsByType(Class annotationType)</code></td></tr><tr><td><code>getKind</code></td><td><code>getKind()</code></td><td><code>TypeKind getKind()</code></td></tr><tr><td><code>getParameterTypes</code></td><td><code>getParameterTypes()</code></td><td><code>List getParameterTypes()</code></td></tr><tr><td><code>getReceiverType</code></td><td><code>getReceiverType()</code></td><td><code>TypeMirror getReceiverType()</code></td></tr><tr><td><code>getReturnType</code></td><td><code>getReturnType()</code></td><td><code>TypeMirror getReturnType()</code></td></tr><tr><td><code>getThrownTypes</code></td><td><code>getThrownTypes()</code></td><td><code>List getThrownTypes()</code></td></tr><tr><td><code>getTypeVariables</code></td><td><code>getTypeVariables()</code></td><td><code>List getTypeVariables()</code></td></tr><tr><td><code>hashCode</code></td><td><code>hashCode()</code></td><td><code>int hashCode()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="IntersectionType">IntersectionType<a class="anchor" href="#IntersectionType">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.lang.model.type.IntersectionType</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-javax.lang.model.type.html#TypeMirror">TypeMirror</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>accept</code></td><td><code>accept(v,p)</code></td><td><code>Object accept(TypeVisitor v, Object p)</code></td></tr><tr><td><code>equals</code></td><td><code>equals(obj)</code></td><td><code>boolean equals(Object obj)</code></td></tr><tr><td><code>getAnnotation</code></td><td><code>getAnnotation(annotationType)</code></td><td><code>Annotation getAnnotation(Class annotationType)</code></td></tr><tr><td><code>getAnnotationMirrors</code></td><td><code>getAnnotationMirrors()</code></td><td><code>List getAnnotationMirrors()</code></td></tr><tr><td><code>getAnnotationsByType</code></td><td><code>getAnnotationsByType(annotationType)</code></td><td><code>Annotation[] getAnnotationsByType(Class annotationType)</code></td></tr><tr><td><code>getBounds</code></td><td><code>getBounds()</code></td><td><code>List getBounds()</code></td></tr><tr><td><code>getKind</code></td><td><code>getKind()</code></td><td><code>TypeKind getKind()</code></td></tr><tr><td><code>hashCode</code></td><td><code>hashCode()</code></td><td><code>int hashCode()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="MirroredTypeException">MirroredTypeException<a class="anchor" href="#MirroredTypeException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.type.html#MirroredTypesException">MirroredTypesException</a> · <code>javax.lang.model.type.MirroredTypeException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new MirroredTypeException(TypeMirror type)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new MirroredTypeException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new MirroredTypeException</code> makes the object with the constructor without parameters; the others: <code>(new MirroredTypeException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getTypeMirror</code></td><td><code>getTypeMirror()</code></td><td><code>TypeMirror getTypeMirror()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.type.html#MirroredTypesException">MirroredTypesException</a> are inherited.</p>
+</div></details>
+<h2 id="MirroredTypesException">MirroredTypesException<a class="anchor" href="#MirroredTypesException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#RuntimeException">RuntimeException</a> · <code>javax.lang.model.type.MirroredTypesException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new MirroredTypesException(List types)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new MirroredTypesException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new MirroredTypesException</code> makes the object with the constructor without parameters; the others: <code>(new MirroredTypesException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getTypeMirrors</code></td><td><code>getTypeMirrors()</code></td><td><code>List getTypeMirrors()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#RuntimeException">RuntimeException</a> are inherited.</p>
+</div></details>
+<h2 id="NoType">NoType<a class="anchor" href="#NoType">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.lang.model.type.NoType</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-javax.lang.model.type.html#TypeMirror">TypeMirror</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>accept</code></td><td><code>accept(v,p)</code></td><td><code>Object accept(TypeVisitor v, Object p)</code></td></tr><tr><td><code>equals</code></td><td><code>equals(obj)</code></td><td><code>boolean equals(Object obj)</code></td></tr><tr><td><code>getAnnotation</code></td><td><code>getAnnotation(annotationType)</code></td><td><code>Annotation getAnnotation(Class annotationType)</code></td></tr><tr><td><code>getAnnotationMirrors</code></td><td><code>getAnnotationMirrors()</code></td><td><code>List getAnnotationMirrors()</code></td></tr><tr><td><code>getAnnotationsByType</code></td><td><code>getAnnotationsByType(annotationType)</code></td><td><code>Annotation[] getAnnotationsByType(Class annotationType)</code></td></tr><tr><td><code>getKind</code></td><td><code>getKind()</code></td><td><code>TypeKind getKind()</code></td></tr><tr><td><code>hashCode</code></td><td><code>hashCode()</code></td><td><code>int hashCode()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="NullType">NullType<a class="anchor" href="#NullType">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.lang.model.type.NullType</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-javax.lang.model.type.html#ReferenceType">ReferenceType</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>accept</code></td><td><code>accept(v,p)</code></td><td><code>Object accept(TypeVisitor v, Object p)</code></td></tr><tr><td><code>equals</code></td><td><code>equals(obj)</code></td><td><code>boolean equals(Object obj)</code></td></tr><tr><td><code>getAnnotation</code></td><td><code>getAnnotation(annotationType)</code></td><td><code>Annotation getAnnotation(Class annotationType)</code></td></tr><tr><td><code>getAnnotationMirrors</code></td><td><code>getAnnotationMirrors()</code></td><td><code>List getAnnotationMirrors()</code></td></tr><tr><td><code>getAnnotationsByType</code></td><td><code>getAnnotationsByType(annotationType)</code></td><td><code>Annotation[] getAnnotationsByType(Class annotationType)</code></td></tr><tr><td><code>getKind</code></td><td><code>getKind()</code></td><td><code>TypeKind getKind()</code></td></tr><tr><td><code>hashCode</code></td><td><code>hashCode()</code></td><td><code>int hashCode()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="PrimitiveType">PrimitiveType<a class="anchor" href="#PrimitiveType">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.lang.model.type.PrimitiveType</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-javax.lang.model.type.html#TypeMirror">TypeMirror</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>accept</code></td><td><code>accept(v,p)</code></td><td><code>Object accept(TypeVisitor v, Object p)</code></td></tr><tr><td><code>equals</code></td><td><code>equals(obj)</code></td><td><code>boolean equals(Object obj)</code></td></tr><tr><td><code>getAnnotation</code></td><td><code>getAnnotation(annotationType)</code></td><td><code>Annotation getAnnotation(Class annotationType)</code></td></tr><tr><td><code>getAnnotationMirrors</code></td><td><code>getAnnotationMirrors()</code></td><td><code>List getAnnotationMirrors()</code></td></tr><tr><td><code>getAnnotationsByType</code></td><td><code>getAnnotationsByType(annotationType)</code></td><td><code>Annotation[] getAnnotationsByType(Class annotationType)</code></td></tr><tr><td><code>getKind</code></td><td><code>getKind()</code></td><td><code>TypeKind getKind()</code></td></tr><tr><td><code>hashCode</code></td><td><code>hashCode()</code></td><td><code>int hashCode()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ReferenceType">ReferenceType<a class="anchor" href="#ReferenceType">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.lang.model.type.ReferenceType</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-javax.lang.model.type.html#TypeMirror">TypeMirror</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>accept</code></td><td><code>accept(v,p)</code></td><td><code>Object accept(TypeVisitor v, Object p)</code></td></tr><tr><td><code>equals</code></td><td><code>equals(obj)</code></td><td><code>boolean equals(Object obj)</code></td></tr><tr><td><code>getAnnotation</code></td><td><code>getAnnotation(annotationType)</code></td><td><code>Annotation getAnnotation(Class annotationType)</code></td></tr><tr><td><code>getAnnotationMirrors</code></td><td><code>getAnnotationMirrors()</code></td><td><code>List getAnnotationMirrors()</code></td></tr><tr><td><code>getAnnotationsByType</code></td><td><code>getAnnotationsByType(annotationType)</code></td><td><code>Annotation[] getAnnotationsByType(Class annotationType)</code></td></tr><tr><td><code>getKind</code></td><td><code>getKind()</code></td><td><code>TypeKind getKind()</code></td></tr><tr><td><code>hashCode</code></td><td><code>hashCode()</code></td><td><code>int hashCode()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="TypeArrayType">TypeArrayType<a class="anchor" href="#TypeArrayType">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.lang.model.type.ArrayType</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-javax.lang.model.type.html#ReferenceType">ReferenceType</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>accept</code></td><td><code>accept(v,p)</code></td><td><code>Object accept(TypeVisitor v, Object p)</code></td></tr><tr><td><code>equals</code></td><td><code>equals(obj)</code></td><td><code>boolean equals(Object obj)</code></td></tr><tr><td><code>getAnnotation</code></td><td><code>getAnnotation(annotationType)</code></td><td><code>Annotation getAnnotation(Class annotationType)</code></td></tr><tr><td><code>getAnnotationMirrors</code></td><td><code>getAnnotationMirrors()</code></td><td><code>List getAnnotationMirrors()</code></td></tr><tr><td><code>getAnnotationsByType</code></td><td><code>getAnnotationsByType(annotationType)</code></td><td><code>Annotation[] getAnnotationsByType(Class annotationType)</code></td></tr><tr><td><code>getComponentType</code></td><td><code>getComponentType()</code></td><td><code>TypeMirror getComponentType()</code></td></tr><tr><td><code>getKind</code></td><td><code>getKind()</code></td><td><code>TypeKind getKind()</code></td></tr><tr><td><code>hashCode</code></td><td><code>hashCode()</code></td><td><code>int hashCode()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="TypeMirror">TypeMirror<a class="anchor" href="#TypeMirror">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.lang.model.type.TypeMirror</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-javax.lang.model.html#AnnotatedConstruct">AnnotatedConstruct</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>accept</code></td><td><code>accept(v,p)</code></td><td><code>Object accept(TypeVisitor v, Object p)</code></td></tr><tr><td><code>equals</code></td><td><code>equals(obj)</code></td><td><code>boolean equals(Object obj)</code></td></tr><tr><td><code>getAnnotation</code></td><td><code>getAnnotation(annotationType)</code></td><td><code>Annotation getAnnotation(Class annotationType)</code></td></tr><tr><td><code>getAnnotationMirrors</code></td><td><code>getAnnotationMirrors()</code></td><td><code>List getAnnotationMirrors()</code></td></tr><tr><td><code>getAnnotationsByType</code></td><td><code>getAnnotationsByType(annotationType)</code></td><td><code>Annotation[] getAnnotationsByType(Class annotationType)</code></td></tr><tr><td><code>getKind</code></td><td><code>getKind()</code></td><td><code>TypeKind getKind()</code></td></tr><tr><td><code>hashCode</code></td><td><code>hashCode()</code></td><td><code>int hashCode()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="TypeTypeKind">TypeTypeKind<a class="anchor" href="#TypeTypeKind">#</a></h2>
+<details class="cls"><summary><span class="muted">enum · extends <a href="api-java.lang.html#Enum">Enum</a> · <code>javax.lang.model.type.TypeKind</code></span></summary><div class="clsbody">
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>BOOLEAN</code></td><td><code>TypeKind</code></td><td>constant · static</td><td><code>o.BOOLEAN</code></td></tr><tr><td><code>BYTE</code></td><td><code>TypeKind</code></td><td>constant · static</td><td><code>o.BYTE</code></td></tr><tr><td><code>SHORT</code></td><td><code>TypeKind</code></td><td>constant · static</td><td><code>o.SHORT</code></td></tr><tr><td><code>INT</code></td><td><code>TypeKind</code></td><td>constant · static</td><td><code>o.INT</code></td></tr><tr><td><code>LONG</code></td><td><code>TypeKind</code></td><td>constant · static</td><td><code>o.LONG</code></td></tr><tr><td><code>CHAR</code></td><td><code>TypeKind</code></td><td>constant · static</td><td><code>o.CHAR</code></td></tr><tr><td><code>FLOAT</code></td><td><code>TypeKind</code></td><td>constant · static</td><td><code>o.FLOAT</code></td></tr><tr><td><code>DOUBLE</code></td><td><code>TypeKind</code></td><td>constant · static</td><td><code>o.DOUBLE</code></td></tr><tr><td><code>VOID</code></td><td><code>TypeKind</code></td><td>constant · static</td><td><code>o.VOID</code></td></tr><tr><td><code>NONE</code></td><td><code>TypeKind</code></td><td>constant · static</td><td><code>o.NONE</code></td></tr><tr><td><code>NULL</code></td><td><code>TypeKind</code></td><td>constant · static</td><td><code>o.NULL</code></td></tr><tr><td><code>ARRAY</code></td><td><code>TypeKind</code></td><td>constant · static</td><td><code>o.ARRAY</code></td></tr><tr><td><code>DECLARED</code></td><td><code>TypeKind</code></td><td>constant · static</td><td><code>o.DECLARED</code></td></tr><tr><td><code>ERROR</code></td><td><code>TypeKind</code></td><td>constant · static</td><td><code>o.ERROR</code></td></tr><tr><td><code>TYPEVAR</code></td><td><code>TypeKind</code></td><td>constant · static</td><td><code>o.TYPEVAR</code></td></tr><tr><td><code>WILDCARD</code></td><td><code>TypeKind</code></td><td>constant · static</td><td><code>o.WILDCARD</code></td></tr><tr><td><code>PACKAGE</code></td><td><code>TypeKind</code></td><td>constant · static</td><td><code>o.@PACKAGE</code></td></tr><tr><td><code>EXECUTABLE</code></td><td><code>TypeKind</code></td><td>constant · static</td><td><code>o.EXECUTABLE</code></td></tr><tr><td><code>OTHER</code></td><td><code>TypeKind</code></td><td>constant · static</td><td><code>o.OTHER</code></td></tr><tr><td><code>UNION</code></td><td><code>TypeKind</code></td><td>constant · static</td><td><code>o.UNION</code></td></tr><tr><td><code>INTERSECTION</code></td><td><code>TypeKind</code></td><td>constant · static</td><td><code>o.INTERSECTION</code></td></tr><tr><td><code>MODULE</code></td><td><code>TypeKind</code></td><td>constant · static</td><td><code>o.MODULE</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>isPrimitive</code></td><td><code>isPrimitive()</code></td><td><code>boolean isPrimitive()</code></td></tr><tr><td><code>valueOf</code></td><td><code>valueOf(p1)</code><br><code>valueOf([enumClass,name])</code><br><code>valueOf([ :enumClass = v, :name = v ])</code></td><td><code>static TypeKind valueOf(String p1)</code><br><code>static Enum valueOf(Class enumClass, String name)</code></td></tr><tr><td><code>values</code></td><td><code>values()</code></td><td><code>static TypeKind[] values()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Enum">Enum</a> are inherited.</p>
+</div></details>
+<h2 id="TypeTypeVariable">TypeTypeVariable<a class="anchor" href="#TypeTypeVariable">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.lang.model.type.TypeVariable</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-javax.lang.model.type.html#ReferenceType">ReferenceType</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>accept</code></td><td><code>accept(v,p)</code></td><td><code>Object accept(TypeVisitor v, Object p)</code></td></tr><tr><td><code>asElement</code></td><td><code>asElement()</code></td><td><code>Element asElement()</code></td></tr><tr><td><code>equals</code></td><td><code>equals(obj)</code></td><td><code>boolean equals(Object obj)</code></td></tr><tr><td><code>getAnnotation</code></td><td><code>getAnnotation(annotationType)</code></td><td><code>Annotation getAnnotation(Class annotationType)</code></td></tr><tr><td><code>getAnnotationMirrors</code></td><td><code>getAnnotationMirrors()</code></td><td><code>List getAnnotationMirrors()</code></td></tr><tr><td><code>getAnnotationsByType</code></td><td><code>getAnnotationsByType(annotationType)</code></td><td><code>Annotation[] getAnnotationsByType(Class annotationType)</code></td></tr><tr><td><code>getKind</code></td><td><code>getKind()</code></td><td><code>TypeKind getKind()</code></td></tr><tr><td><code>getLowerBound</code></td><td><code>getLowerBound()</code></td><td><code>TypeMirror getLowerBound()</code></td></tr><tr><td><code>getUpperBound</code></td><td><code>getUpperBound()</code></td><td><code>TypeMirror getUpperBound()</code></td></tr><tr><td><code>hashCode</code></td><td><code>hashCode()</code></td><td><code>int hashCode()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="TypeVisitor">TypeVisitor<a class="anchor" href="#TypeVisitor">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.lang.model.type.TypeVisitor</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>visit</code></td><td><code>visit(t)</code><br><code>visit([t,p])</code><br><code>visit([ :t = v, :p = v ])</code></td><td><code>Object visit(TypeMirror t)</code><br><code>Object visit(TypeMirror t, Object p)</code></td></tr><tr><td><code>visitArray</code></td><td><code>visitArray(t,p)</code></td><td><code>Object visitArray(ArrayType t, Object p)</code></td></tr><tr><td><code>visitDeclared</code></td><td><code>visitDeclared(t,p)</code></td><td><code>Object visitDeclared(DeclaredType t, Object p)</code></td></tr><tr><td><code>visitError</code></td><td><code>visitError(t,p)</code></td><td><code>Object visitError(ErrorType t, Object p)</code></td></tr><tr><td><code>visitExecutable</code></td><td><code>visitExecutable(t,p)</code></td><td><code>Object visitExecutable(ExecutableType t, Object p)</code></td></tr><tr><td><code>visitIntersection</code></td><td><code>visitIntersection(t,p)</code></td><td><code>Object visitIntersection(IntersectionType t, Object p)</code></td></tr><tr><td><code>visitNoType</code></td><td><code>visitNoType(t,p)</code></td><td><code>Object visitNoType(NoType t, Object p)</code></td></tr><tr><td><code>visitNull</code></td><td><code>visitNull(t,p)</code></td><td><code>Object visitNull(NullType t, Object p)</code></td></tr><tr><td><code>visitPrimitive</code></td><td><code>visitPrimitive(t,p)</code></td><td><code>Object visitPrimitive(PrimitiveType t, Object p)</code></td></tr><tr><td><code>visitTypeVariable</code></td><td><code>visitTypeVariable(t,p)</code></td><td><code>Object visitTypeVariable(TypeVariable t, Object p)</code></td></tr><tr><td><code>visitUnion</code></td><td><code>visitUnion(t,p)</code></td><td><code>Object visitUnion(UnionType t, Object p)</code></td></tr><tr><td><code>visitUnknown</code></td><td><code>visitUnknown(t,p)</code></td><td><code>Object visitUnknown(TypeMirror t, Object p)</code></td></tr><tr><td><code>visitWildcard</code></td><td><code>visitWildcard(t,p)</code></td><td><code>Object visitWildcard(WildcardType t, Object p)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="TypeWildcardType">TypeWildcardType<a class="anchor" href="#TypeWildcardType">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.lang.model.type.WildcardType</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-javax.lang.model.type.html#TypeMirror">TypeMirror</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>accept</code></td><td><code>accept(v,p)</code></td><td><code>Object accept(TypeVisitor v, Object p)</code></td></tr><tr><td><code>equals</code></td><td><code>equals(obj)</code></td><td><code>boolean equals(Object obj)</code></td></tr><tr><td><code>getAnnotation</code></td><td><code>getAnnotation(annotationType)</code></td><td><code>Annotation getAnnotation(Class annotationType)</code></td></tr><tr><td><code>getAnnotationMirrors</code></td><td><code>getAnnotationMirrors()</code></td><td><code>List getAnnotationMirrors()</code></td></tr><tr><td><code>getAnnotationsByType</code></td><td><code>getAnnotationsByType(annotationType)</code></td><td><code>Annotation[] getAnnotationsByType(Class annotationType)</code></td></tr><tr><td><code>getExtendsBound</code></td><td><code>getExtendsBound()</code></td><td><code>TypeMirror getExtendsBound()</code></td></tr><tr><td><code>getKind</code></td><td><code>getKind()</code></td><td><code>TypeKind getKind()</code></td></tr><tr><td><code>getSuperBound</code></td><td><code>getSuperBound()</code></td><td><code>TypeMirror getSuperBound()</code></td></tr><tr><td><code>hashCode</code></td><td><code>hashCode()</code></td><td><code>int hashCode()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="UnionType">UnionType<a class="anchor" href="#UnionType">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.lang.model.type.UnionType</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-javax.lang.model.type.html#TypeMirror">TypeMirror</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>accept</code></td><td><code>accept(v,p)</code></td><td><code>Object accept(TypeVisitor v, Object p)</code></td></tr><tr><td><code>equals</code></td><td><code>equals(obj)</code></td><td><code>boolean equals(Object obj)</code></td></tr><tr><td><code>getAlternatives</code></td><td><code>getAlternatives()</code></td><td><code>List getAlternatives()</code></td></tr><tr><td><code>getAnnotation</code></td><td><code>getAnnotation(annotationType)</code></td><td><code>Annotation getAnnotation(Class annotationType)</code></td></tr><tr><td><code>getAnnotationMirrors</code></td><td><code>getAnnotationMirrors()</code></td><td><code>List getAnnotationMirrors()</code></td></tr><tr><td><code>getAnnotationsByType</code></td><td><code>getAnnotationsByType(annotationType)</code></td><td><code>Annotation[] getAnnotationsByType(Class annotationType)</code></td></tr><tr><td><code>getKind</code></td><td><code>getKind()</code></td><td><code>TypeKind getKind()</code></td></tr><tr><td><code>hashCode</code></td><td><code>hashCode()</code></td><td><code>int hashCode()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="UnknownTypeException">UnknownTypeException<a class="anchor" href="#UnknownTypeException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.html#UnknownEntityException">UnknownEntityException</a> · <code>javax.lang.model.type.UnknownTypeException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new UnknownTypeException(TypeMirror t, Object p)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new UnknownTypeException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new UnknownTypeException</code> makes the object with the constructor without parameters; the others: <code>(new UnknownTypeException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getArgument</code></td><td><code>getArgument()</code></td><td><code>Object getArgument()</code></td></tr><tr><td><code>getUnknownType</code></td><td><code>getUnknownType()</code></td><td><code>TypeMirror getUnknownType()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.html#UnknownEntityException">UnknownEntityException</a> are inherited.</p>
+</div></details>
+
+<div class="pager"></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

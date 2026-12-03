@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>java.util.regex · RingJava</title>
+<meta name="description" content="4 classes of the module java.base.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>java.util.regex</h1><p class="lead">4 classes of the module java.base.</p>
+
+
+<p>Load them with:</p>
+<pre><code>using {
+	"java.util.regex"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#Matcher">Matcher</a> <a href="#MatchResult">MatchResult</a> <a href="#Pattern">Pattern</a> <a href="#PatternSyntaxException">PatternSyntaxException</a> </div>
+<h2 id="Matcher">Matcher<a class="anchor" href="#Matcher">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.util.regex.Matcher</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.util.regex.html#MatchResult">MatchResult</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>@end</code></td><td><code>@end(NULL)</code><br><code>@end(group)</code></td><td><code>int end()</code><br><code>int end(int group)</code><br><code>int end(String name)</code></td></tr><tr><td><code>appendReplacement</code></td><td><code>appendReplacement(sb,replacement)</code></td><td><code>Matcher appendReplacement(StringBuffer sb, String replacement)</code><br><code>Matcher appendReplacement(StringBuilder sb, String replacement)</code></td></tr><tr><td><code>appendTail</code></td><td><code>appendTail(sb)</code></td><td><code>StringBuffer appendTail(StringBuffer sb)</code><br><code>StringBuilder appendTail(StringBuilder sb)</code></td></tr><tr><td><code>find</code></td><td><code>find(NULL)</code><br><code>find(start)</code></td><td><code>boolean find()</code><br><code>boolean find(int start)</code></td></tr><tr><td><code>group</code></td><td><code>group(NULL)</code><br><code>group(group)</code></td><td><code>String group()</code><br><code>String group(int group)</code><br><code>String group(String name)</code></td></tr><tr><td><code>groupCount</code></td><td><code>groupCount()</code></td><td><code>int groupCount()</code></td></tr><tr><td><code>hasAnchoringBounds</code></td><td><code>hasAnchoringBounds()</code></td><td><code>boolean hasAnchoringBounds()</code></td></tr><tr><td><code>hasMatch</code></td><td><code>hasMatch()</code></td><td><code>boolean hasMatch()</code></td></tr><tr><td><code>hasTransparentBounds</code></td><td><code>hasTransparentBounds()</code></td><td><code>boolean hasTransparentBounds()</code></td></tr><tr><td><code>hitEnd</code></td><td><code>hitEnd()</code></td><td><code>boolean hitEnd()</code></td></tr><tr><td><code>lookingAt</code></td><td><code>lookingAt()</code></td><td><code>boolean lookingAt()</code></td></tr><tr><td><code>matches</code></td><td><code>matches()</code></td><td><code>boolean matches()</code></td></tr><tr><td><code>namedGroups</code></td><td><code>namedGroups()</code></td><td><code>Map namedGroups()</code></td></tr><tr><td><code>pattern</code></td><td><code>pattern()</code></td><td><code>Pattern pattern()</code></td></tr><tr><td><code>quoteReplacement</code></td><td><code>quoteReplacement(s)</code></td><td><code>static String quoteReplacement(String s)</code></td></tr><tr><td><code>region</code></td><td><code>region(start,end)</code></td><td><code>Matcher region(int start, int end)</code></td></tr><tr><td><code>regionEnd</code></td><td><code>regionEnd()</code></td><td><code>int regionEnd()</code></td></tr><tr><td><code>regionStart</code></td><td><code>regionStart()</code></td><td><code>int regionStart()</code></td></tr><tr><td><code>replaceAll</code></td><td><code>replaceAll(replacement)</code></td><td><code>String replaceAll(String replacement)</code><br><code>String replaceAll(Function replacer)</code></td></tr><tr><td><code>replaceFirst</code></td><td><code>replaceFirst(replacer)</code></td><td><code>String replaceFirst(Function replacer)</code><br><code>String replaceFirst(String replacement)</code></td></tr><tr><td><code>requireEnd</code></td><td><code>requireEnd()</code></td><td><code>boolean requireEnd()</code></td></tr><tr><td><code>reset</code></td><td><code>reset(NULL)</code><br><code>reset(input)</code></td><td><code>Matcher reset()</code><br><code>Matcher reset(CharSequence input)</code></td></tr><tr><td><code>results</code></td><td><code>results()</code></td><td><code>Stream results()</code></td></tr><tr><td><code>start</code></td><td><code>start(NULL)</code><br><code>start(group)</code></td><td><code>int start()</code><br><code>int start(int group)</code><br><code>int start(String name)</code></td></tr><tr><td><code>toMatchResult</code></td><td><code>toMatchResult()</code></td><td><code>MatchResult toMatchResult()</code></td></tr><tr><td><code>useAnchoringBounds</code></td><td><code>useAnchoringBounds(b)</code></td><td><code>Matcher useAnchoringBounds(boolean b)</code></td></tr><tr><td><code>usePattern</code></td><td><code>usePattern(newPattern)</code></td><td><code>Matcher usePattern(Pattern newPattern)</code></td></tr><tr><td><code>useTransparentBounds</code></td><td><code>useTransparentBounds(b)</code></td><td><code>Matcher useTransparentBounds(boolean b)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="MatchResult">MatchResult<a class="anchor" href="#MatchResult">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.regex.MatchResult</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>@end</code></td><td><code>@end(NULL)</code><br><code>@end(name)</code></td><td><code>int end()</code><br><code>int end(String name)</code><br><code>int end(int group)</code></td></tr><tr><td><code>group</code></td><td><code>group(NULL)</code><br><code>group(group)</code></td><td><code>String group()</code><br><code>String group(int group)</code><br><code>String group(String name)</code></td></tr><tr><td><code>groupCount</code></td><td><code>groupCount()</code></td><td><code>int groupCount()</code></td></tr><tr><td><code>hasMatch</code></td><td><code>hasMatch()</code></td><td><code>boolean hasMatch()</code></td></tr><tr><td><code>namedGroups</code></td><td><code>namedGroups()</code></td><td><code>Map namedGroups()</code></td></tr><tr><td><code>start</code></td><td><code>start(NULL)</code><br><code>start(name)</code></td><td><code>int start()</code><br><code>int start(String name)</code><br><code>int start(int group)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="Pattern">Pattern<a class="anchor" href="#Pattern">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.util.regex.Pattern</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.io.html#Serializable">Serializable</a></p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>UNIX_LINES</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.UNIX_LINES</code></td></tr><tr><td><code>CASE_INSENSITIVE</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.CASE_INSENSITIVE</code></td></tr><tr><td><code>COMMENTS</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.COMMENTS</code></td></tr><tr><td><code>MULTILINE</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.MULTILINE</code></td></tr><tr><td><code>LITERAL</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.LITERAL</code></td></tr><tr><td><code>DOTALL</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.DOTALL</code></td></tr><tr><td><code>UNICODE_CASE</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.UNICODE_CASE</code></td></tr><tr><td><code>CANON_EQ</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.CANON_EQ</code></td></tr><tr><td><code>UNICODE_CHARACTER_CLASS</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.UNICODE_CHARACTER_CLASS</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>asMatchPredicate</code></td><td><code>asMatchPredicate()</code></td><td><code>Predicate asMatchPredicate()</code></td></tr><tr><td><code>asPredicate</code></td><td><code>asPredicate()</code></td><td><code>Predicate asPredicate()</code></td></tr><tr><td><code>compile</code></td><td><code>compile(regex)</code><br><code>compile([regex,flags])</code><br><code>compile([ :regex = v, :flags = v ])</code></td><td><code>static Pattern compile(String regex)</code><br><code>static Pattern compile(String regex, int flags)</code></td></tr><tr><td><code>flags</code></td><td><code>flags()</code></td><td><code>int flags()</code></td></tr><tr><td><code>matcher</code></td><td><code>matcher(input)</code></td><td><code>Matcher matcher(CharSequence input)</code></td></tr><tr><td><code>matches</code></td><td><code>matches(regex,input)</code></td><td><code>static boolean matches(String regex, CharSequence input)</code></td></tr><tr><td><code>namedGroups</code></td><td><code>namedGroups()</code></td><td><code>Map namedGroups()</code></td></tr><tr><td><code>pattern</code></td><td><code>pattern()</code></td><td><code>String pattern()</code></td></tr><tr><td><code>quote</code></td><td><code>quote(s)</code></td><td><code>static String quote(String s)</code></td></tr><tr><td><code>split</code></td><td><code>split(input)</code><br><code>split([input,limit])</code><br><code>split([ :input = v, :limit = v ])</code></td><td><code>String[] split(CharSequence input)</code><br><code>String[] split(CharSequence input, int limit)</code></td></tr><tr><td><code>splitAsStream</code></td><td><code>splitAsStream(input)</code></td><td><code>Stream splitAsStream(CharSequence input)</code></td></tr><tr><td><code>splitWithDelimiters</code></td><td><code>splitWithDelimiters(input,limit)</code></td><td><code>String[] splitWithDelimiters(CharSequence input, int limit)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="PatternSyntaxException">PatternSyntaxException<a class="anchor" href="#PatternSyntaxException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#IllegalArgumentException">IllegalArgumentException</a> · <code>java.util.regex.PatternSyntaxException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new PatternSyntaxException(String desc, String regex, int index)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new PatternSyntaxException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new PatternSyntaxException</code> makes the object with the constructor without parameters; the others: <code>(new PatternSyntaxException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getDescription</code></td><td><code>getDescription()</code></td><td><code>String getDescription()</code></td></tr><tr><td><code>getIndex</code></td><td><code>getIndex()</code></td><td><code>int getIndex()</code></td></tr><tr><td><code>getPattern</code></td><td><code>getPattern()</code></td><td><code>String getPattern()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#IllegalArgumentException">IllegalArgumentException</a> are inherited.</p>
+</div></details>
+
+<div class="pager"></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

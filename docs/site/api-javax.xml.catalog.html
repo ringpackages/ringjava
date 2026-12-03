@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>javax.xml.catalog · RingJava</title>
+<meta name="description" content="8 classes of the module java.xml.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>javax.xml.catalog</h1><p class="lead">8 classes of the module java.xml.</p>
+
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.xml.catalog"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#Catalog">Catalog</a> <a href="#CatalogException">CatalogException</a> <a href="#CatalogFeatures">CatalogFeatures</a> <a href="#CatalogFeaturesBuilder">CatalogFeaturesBuilder</a> <a href="#CatalogFeaturesFeature">CatalogFeaturesFeature</a> <a href="#CatalogManager">CatalogManager</a> <a href="#CatalogResolver">CatalogResolver</a> <a href="#CatalogResolverNotFoundAction">CatalogResolverNotFoundAction</a> </div>
+<h2 id="Catalog">Catalog<a class="anchor" href="#Catalog">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.xml.catalog.Catalog</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>catalogs</code></td><td><code>catalogs()</code></td><td><code>Stream catalogs()</code></td></tr><tr><td><code>matchPublic</code></td><td><code>matchPublic(publicId)</code></td><td><code>String matchPublic(String publicId)</code></td></tr><tr><td><code>matchSystem</code></td><td><code>matchSystem(systemId)</code></td><td><code>String matchSystem(String systemId)</code></td></tr><tr><td><code>matchURI</code></td><td><code>matchURI(uri)</code></td><td><code>String matchURI(String uri)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="CatalogException">CatalogException<a class="anchor" href="#CatalogException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#RuntimeException">RuntimeException</a> · <code>javax.xml.catalog.CatalogException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new CatalogException(String message)</code></td></tr><tr><td><code>new CatalogException(String message, Throwable cause)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new CatalogException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new CatalogException</code> makes the object with the constructor without parameters; the others: <code>(new CatalogException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#RuntimeException">RuntimeException</a> are inherited.</p>
+</div></details>
+<h2 id="CatalogFeatures">CatalogFeatures<a class="anchor" href="#CatalogFeatures">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.xml.catalog.CatalogFeatures</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>@get</code></td><td><code>@get(cf)</code></td><td><code>String get(Feature cf)</code></td></tr><tr><td><code>builder</code></td><td><code>builder()</code></td><td><code>static Builder builder()</code></td></tr><tr><td><code>defaults</code></td><td><code>defaults()</code></td><td><code>static CatalogFeatures defaults()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="CatalogFeaturesBuilder">CatalogFeaturesBuilder<a class="anchor" href="#CatalogFeaturesBuilder">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.xml.catalog.CatalogFeatures$Builder</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>build</code></td><td><code>build()</code></td><td><code>CatalogFeatures build()</code></td></tr><tr><td><code>with</code></td><td><code>with(feature,value)</code></td><td><code>Builder with(Feature feature, String value)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="CatalogFeaturesFeature">CatalogFeaturesFeature<a class="anchor" href="#CatalogFeaturesFeature">#</a></h2>
+<details class="cls"><summary><span class="muted">enum · extends <a href="api-java.lang.html#Enum">Enum</a> · <code>javax.xml.catalog.CatalogFeatures$Feature</code></span></summary><div class="clsbody">
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>FILES</code></td><td><code>Feature</code></td><td>constant · static</td><td><code>o.FILES</code></td></tr><tr><td><code>PREFER</code></td><td><code>Feature</code></td><td>constant · static</td><td><code>o.PREFER</code></td></tr><tr><td><code>DEFER</code></td><td><code>Feature</code></td><td>constant · static</td><td><code>o.DEFER</code></td></tr><tr><td><code>RESOLVE</code></td><td><code>Feature</code></td><td>constant · static</td><td><code>o.RESOLVE</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>defaultValue</code></td><td><code>defaultValue()</code></td><td><code>String defaultValue()</code></td></tr><tr><td><code>getPropertyName</code></td><td><code>getPropertyName()</code></td><td><code>String getPropertyName()</code></td></tr><tr><td><code>valueOf</code></td><td><code>valueOf(p1)</code><br><code>valueOf([enumClass,name])</code><br><code>valueOf([ :enumClass = v, :name = v ])</code></td><td><code>static Feature valueOf(String p1)</code><br><code>static Enum valueOf(Class enumClass, String name)</code></td></tr><tr><td><code>values</code></td><td><code>values()</code></td><td><code>static Feature[] values()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Enum">Enum</a> are inherited.</p>
+</div></details>
+<h2 id="CatalogManager">CatalogManager<a class="anchor" href="#CatalogManager">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.xml.catalog.CatalogManager</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>catalog</code></td><td><code>catalog(features,uris)</code></td><td><code>static Catalog catalog(CatalogFeatures features, URI[] uris)</code></td></tr><tr><td><code>catalogResolver</code></td><td><code>catalogResolver(catalog)</code><br><code>catalogResolver([catalog,action])</code><br><code>catalogResolver([ :catalog = v, :action = v ])</code></td><td><code>static CatalogResolver catalogResolver(Catalog catalog)</code><br><code>static CatalogResolver catalogResolver(Catalog catalog, NotFoundAction action)</code><br><code>static CatalogResolver catalogResolver(CatalogFeatures features, URI[] uris)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="CatalogResolver">CatalogResolver<a class="anchor" href="#CatalogResolver">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.xml.catalog.CatalogResolver</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-org.xml.sax.html#EntityResolver">EntityResolver</a>, <a href="api-javax.xml.stream.html#XMLResolver">XMLResolver</a>, <a href="api-javax.xml.transform.html#URIResolver">URIResolver</a>, <a href="api-org.w3c.dom.ls.html#LSResourceResolver">LSResourceResolver</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>resolve</code></td><td><code>resolve(href,base)</code></td><td><code>Source resolve(String href, String base)</code></td></tr><tr><td><code>resolveEntity</code></td><td><code>resolveEntity([publicId,systemId])</code><br><code>resolveEntity([ :publicId = v, :systemId = v ])</code><br><code>resolveEntity([publicId,systemId,baseUri,namespace])</code><br><code>resolveEntity([ :publicId = v, :systemId = v, :baseUri = v, :namespace = v ])</code></td><td><code>InputSource resolveEntity(String publicId, String systemId)</code><br><code>InputStream resolveEntity(String publicId, String systemId, String baseUri, String namespace)</code></td></tr><tr><td><code>resolveResource</code></td><td><code>resolveResource(type,namespaceUri,publicId,systemId,baseUri)</code></td><td><code>LSInput resolveResource(String type, String namespaceUri, String publicId, String systemId, String baseUri)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="CatalogResolverNotFoundAction">CatalogResolverNotFoundAction<a class="anchor" href="#CatalogResolverNotFoundAction">#</a></h2>
+<details class="cls"><summary><span class="muted">enum · extends <a href="api-java.lang.html#Enum">Enum</a> · <code>javax.xml.catalog.CatalogResolver$NotFoundAction</code></span></summary><div class="clsbody">
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>CONTINUE</code></td><td><code>NotFoundAction</code></td><td>constant · static</td><td><code>o.@CONTINUE</code></td></tr><tr><td><code>IGNORE</code></td><td><code>NotFoundAction</code></td><td>constant · static</td><td><code>o.IGNORE</code></td></tr><tr><td><code>STRICT</code></td><td><code>NotFoundAction</code></td><td>constant · static</td><td><code>o.STRICT</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getType</code></td><td><code>getType(resolve)</code></td><td><code>static NotFoundAction getType(String resolve)</code></td></tr><tr><td><code>valueOf</code></td><td><code>valueOf(p1)</code><br><code>valueOf([enumClass,name])</code><br><code>valueOf([ :enumClass = v, :name = v ])</code></td><td><code>static NotFoundAction valueOf(String p1)</code><br><code>static Enum valueOf(Class enumClass, String name)</code></td></tr><tr><td><code>values</code></td><td><code>values()</code></td><td><code>static NotFoundAction[] values()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Enum">Enum</a> are inherited.</p>
+</div></details>
+
+<div class="pager"></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>javax.imageio.plugins.jpeg · RingJava</title>
+<meta name="description" content="4 classes of the module java.desktop.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>javax.imageio.plugins.jpeg</h1><p class="lead">4 classes of the module java.desktop.</p>
+
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.imageio.plugins.jpeg"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#JPEGHuffmanTable">JPEGHuffmanTable</a> <a href="#JPEGImageReadParam">JPEGImageReadParam</a> <a href="#JPEGImageWriteParam">JPEGImageWriteParam</a> <a href="#JPEGQTable">JPEGQTable</a> </div>
+<h2 id="JPEGHuffmanTable">JPEGHuffmanTable<a class="anchor" href="#JPEGHuffmanTable">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.imageio.plugins.jpeg.JPEGHuffmanTable</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new JPEGHuffmanTable(short[] lengths, short[] values)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new JPEGHuffmanTable(args)</code> uses the constructor with the fewest parameters (at least one); <code>new JPEGHuffmanTable</code> makes the object with the constructor without parameters; the others: <code>(new JPEGHuffmanTable).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>StdDCLuminance</code></td><td><code>JPEGHuffmanTable</code></td><td>constant · static</td><td><code>o.StdDCLuminance</code></td></tr><tr><td><code>StdDCChrominance</code></td><td><code>JPEGHuffmanTable</code></td><td>constant · static</td><td><code>o.StdDCChrominance</code></td></tr><tr><td><code>StdACLuminance</code></td><td><code>JPEGHuffmanTable</code></td><td>constant · static</td><td><code>o.StdACLuminance</code></td></tr><tr><td><code>StdACChrominance</code></td><td><code>JPEGHuffmanTable</code></td><td>constant · static</td><td><code>o.StdACChrominance</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getLengths</code></td><td><code>getLengths()</code></td><td><code>short[] getLengths()</code></td></tr><tr><td><code>getValues</code></td><td><code>getValues()</code></td><td><code>short[] getValues()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="JPEGImageReadParam">JPEGImageReadParam<a class="anchor" href="#JPEGImageReadParam">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.imageio.html#ImageReadParam">ImageReadParam</a> · <code>javax.imageio.plugins.jpeg.JPEGImageReadParam</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new JPEGImageReadParam()</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new JPEGImageReadParam(args)</code> uses the constructor with the fewest parameters (at least one); <code>new JPEGImageReadParam</code> makes the object with the constructor without parameters; the others: <code>(new JPEGImageReadParam).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>areTablesSet</code></td><td><code>areTablesSet()</code></td><td><code>boolean areTablesSet()</code></td></tr><tr><td><code>getACHuffmanTables</code></td><td><code>getACHuffmanTables()</code></td><td><code>JPEGHuffmanTable[] getACHuffmanTables()</code></td></tr><tr><td><code>getDCHuffmanTables</code></td><td><code>getDCHuffmanTables()</code></td><td><code>JPEGHuffmanTable[] getDCHuffmanTables()</code></td></tr><tr><td><code>getQTables</code></td><td><code>getQTables()</code></td><td><code>JPEGQTable[] getQTables()</code></td></tr><tr><td><code>setDecodeTables</code></td><td><code>setDecodeTables(qTables,DCHuffmanTables,ACHuffmanTables)</code></td><td><code>void setDecodeTables(JPEGQTable[] qTables, JPEGHuffmanTable[] DCHuffmanTables, JPEGHuffmanTable[] ACHuffmanTables)</code></td></tr><tr><td><code>unsetDecodeTables</code></td><td><code>unsetDecodeTables()</code></td><td><code>void unsetDecodeTables()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.imageio.html#ImageReadParam">ImageReadParam</a> are inherited.</p>
+</div></details>
+<h2 id="JPEGImageWriteParam">JPEGImageWriteParam<a class="anchor" href="#JPEGImageWriteParam">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.imageio.html#ImageWriteParam">ImageWriteParam</a> · <code>javax.imageio.plugins.jpeg.JPEGImageWriteParam</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new JPEGImageWriteParam(Locale locale)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new JPEGImageWriteParam(args)</code> uses the constructor with the fewest parameters (at least one); <code>new JPEGImageWriteParam</code> makes the object with the constructor without parameters; the others: <code>(new JPEGImageWriteParam).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>areTablesSet</code></td><td><code>areTablesSet()</code></td><td><code>boolean areTablesSet()</code></td></tr><tr><td><code>getACHuffmanTables</code></td><td><code>getACHuffmanTables()</code></td><td><code>JPEGHuffmanTable[] getACHuffmanTables()</code></td></tr><tr><td><code>getDCHuffmanTables</code></td><td><code>getDCHuffmanTables()</code></td><td><code>JPEGHuffmanTable[] getDCHuffmanTables()</code></td></tr><tr><td><code>getOptimizeHuffmanTables</code></td><td><code>getOptimizeHuffmanTables()</code></td><td><code>boolean getOptimizeHuffmanTables()</code></td></tr><tr><td><code>getQTables</code></td><td><code>getQTables()</code></td><td><code>JPEGQTable[] getQTables()</code></td></tr><tr><td><code>setEncodeTables</code></td><td><code>setEncodeTables(qTables,DCHuffmanTables,ACHuffmanTables)</code></td><td><code>void setEncodeTables(JPEGQTable[] qTables, JPEGHuffmanTable[] DCHuffmanTables, JPEGHuffmanTable[] ACHuffmanTables)</code></td></tr><tr><td><code>setOptimizeHuffmanTables</code></td><td><code>setOptimizeHuffmanTables(optimize)</code></td><td><code>void setOptimizeHuffmanTables(boolean optimize)</code></td></tr><tr><td><code>unsetEncodeTables</code></td><td><code>unsetEncodeTables()</code></td><td><code>void unsetEncodeTables()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.imageio.html#ImageWriteParam">ImageWriteParam</a> are inherited.</p>
+</div></details>
+<h2 id="JPEGQTable">JPEGQTable<a class="anchor" href="#JPEGQTable">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.imageio.plugins.jpeg.JPEGQTable</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new JPEGQTable(int[] table)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new JPEGQTable(args)</code> uses the constructor with the fewest parameters (at least one); <code>new JPEGQTable</code> makes the object with the constructor without parameters; the others: <code>(new JPEGQTable).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>K1Luminance</code></td><td><code>JPEGQTable</code></td><td>constant · static</td><td><code>o.K1Luminance</code></td></tr><tr><td><code>K1Div2Luminance</code></td><td><code>JPEGQTable</code></td><td>constant · static</td><td><code>o.K1Div2Luminance</code></td></tr><tr><td><code>K2Chrominance</code></td><td><code>JPEGQTable</code></td><td>constant · static</td><td><code>o.K2Chrominance</code></td></tr><tr><td><code>K2Div2Chrominance</code></td><td><code>JPEGQTable</code></td><td>constant · static</td><td><code>o.K2Div2Chrominance</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getScaledInstance</code></td><td><code>getScaledInstance(scaleFactor,forceBaseline)</code></td><td><code>JPEGQTable getScaledInstance(float scaleFactor, boolean forceBaseline)</code></td></tr><tr><td><code>getTable</code></td><td><code>getTable()</code></td><td><code>int[] getTable()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+
+<div class="pager"></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

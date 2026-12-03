@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>javax.imageio.event · RingJava</title>
+<meta name="description" content="5 classes of the module java.desktop.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>javax.imageio.event</h1><p class="lead">5 classes of the module java.desktop.</p>
+
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.imageio.event"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#IIOReadProgressListener">IIOReadProgressListener</a> <a href="#IIOReadUpdateListener">IIOReadUpdateListener</a> <a href="#IIOReadWarningListener">IIOReadWarningListener</a> <a href="#IIOWriteProgressListener">IIOWriteProgressListener</a> <a href="#IIOWriteWarningListener">IIOWriteWarningListener</a> </div>
+<h2 id="IIOReadProgressListener">IIOReadProgressListener<a class="anchor" href="#IIOReadProgressListener">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.imageio.event.IIOReadProgressListener</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.util.html#EventListener">EventListener</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>imageComplete</code></td><td><code>imageComplete(source)</code></td><td><code>void imageComplete(ImageReader source)</code></td></tr><tr><td><code>imageProgress</code></td><td><code>imageProgress(source,percentageDone)</code></td><td><code>void imageProgress(ImageReader source, float percentageDone)</code></td></tr><tr><td><code>imageStarted</code></td><td><code>imageStarted(source,imageIndex)</code></td><td><code>void imageStarted(ImageReader source, int imageIndex)</code></td></tr><tr><td><code>readAborted</code></td><td><code>readAborted(source)</code></td><td><code>void readAborted(ImageReader source)</code></td></tr><tr><td><code>sequenceComplete</code></td><td><code>sequenceComplete(source)</code></td><td><code>void sequenceComplete(ImageReader source)</code></td></tr><tr><td><code>sequenceStarted</code></td><td><code>sequenceStarted(source,minIndex)</code></td><td><code>void sequenceStarted(ImageReader source, int minIndex)</code></td></tr><tr><td><code>thumbnailComplete</code></td><td><code>thumbnailComplete(source)</code></td><td><code>void thumbnailComplete(ImageReader source)</code></td></tr><tr><td><code>thumbnailProgress</code></td><td><code>thumbnailProgress(source,percentageDone)</code></td><td><code>void thumbnailProgress(ImageReader source, float percentageDone)</code></td></tr><tr><td><code>thumbnailStarted</code></td><td><code>thumbnailStarted(source,imageIndex,thumbnailIndex)</code></td><td><code>void thumbnailStarted(ImageReader source, int imageIndex, int thumbnailIndex)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="IIOReadUpdateListener">IIOReadUpdateListener<a class="anchor" href="#IIOReadUpdateListener">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.imageio.event.IIOReadUpdateListener</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.util.html#EventListener">EventListener</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>imageUpdate</code></td><td><code>imageUpdate(source,theImage,minX,minY,width,height,periodX,periodY,bands)</code></td><td><code>void imageUpdate(ImageReader source, BufferedImage theImage, int minX, int minY, int width, int height, int periodX, int periodY, int[] bands)</code></td></tr><tr><td><code>passComplete</code></td><td><code>passComplete(source,theImage)</code></td><td><code>void passComplete(ImageReader source, BufferedImage theImage)</code></td></tr><tr><td><code>passStarted</code></td><td><code>passStarted(source,theImage,pass,minPass,maxPass,minX,minY,periodX,periodY,bands)</code></td><td><code>void passStarted(ImageReader source, BufferedImage theImage, int pass, int minPass, int maxPass, int minX, int minY, int periodX, int periodY, int[] bands)</code></td></tr><tr><td><code>thumbnailPassComplete</code></td><td><code>thumbnailPassComplete(source,theThumbnail)</code></td><td><code>void thumbnailPassComplete(ImageReader source, BufferedImage theThumbnail)</code></td></tr><tr><td><code>thumbnailPassStarted</code></td><td><code>thumbnailPassStarted(source,theThumbnail,pass,minPass,maxPass,minX,minY,periodX,periodY,bands)</code></td><td><code>void thumbnailPassStarted(ImageReader source, BufferedImage theThumbnail, int pass, int minPass, int maxPass, int minX, int minY, int periodX, int periodY, int[] bands)</code></td></tr><tr><td><code>thumbnailUpdate</code></td><td><code>thumbnailUpdate(source,theThumbnail,minX,minY,width,height,periodX,periodY,bands)</code></td><td><code>void thumbnailUpdate(ImageReader source, BufferedImage theThumbnail, int minX, int minY, int width, int height, int periodX, int periodY, int[] bands)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="IIOReadWarningListener">IIOReadWarningListener<a class="anchor" href="#IIOReadWarningListener">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.imageio.event.IIOReadWarningListener</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.util.html#EventListener">EventListener</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>warningOccurred</code></td><td><code>warningOccurred(source,warning)</code></td><td><code>void warningOccurred(ImageReader source, String warning)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="IIOWriteProgressListener">IIOWriteProgressListener<a class="anchor" href="#IIOWriteProgressListener">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.imageio.event.IIOWriteProgressListener</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.util.html#EventListener">EventListener</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>imageComplete</code></td><td><code>imageComplete(source)</code></td><td><code>void imageComplete(ImageWriter source)</code></td></tr><tr><td><code>imageProgress</code></td><td><code>imageProgress(source,percentageDone)</code></td><td><code>void imageProgress(ImageWriter source, float percentageDone)</code></td></tr><tr><td><code>imageStarted</code></td><td><code>imageStarted(source,imageIndex)</code></td><td><code>void imageStarted(ImageWriter source, int imageIndex)</code></td></tr><tr><td><code>thumbnailComplete</code></td><td><code>thumbnailComplete(source)</code></td><td><code>void thumbnailComplete(ImageWriter source)</code></td></tr><tr><td><code>thumbnailProgress</code></td><td><code>thumbnailProgress(source,percentageDone)</code></td><td><code>void thumbnailProgress(ImageWriter source, float percentageDone)</code></td></tr><tr><td><code>thumbnailStarted</code></td><td><code>thumbnailStarted(source,imageIndex,thumbnailIndex)</code></td><td><code>void thumbnailStarted(ImageWriter source, int imageIndex, int thumbnailIndex)</code></td></tr><tr><td><code>writeAborted</code></td><td><code>writeAborted(source)</code></td><td><code>void writeAborted(ImageWriter source)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="IIOWriteWarningListener">IIOWriteWarningListener<a class="anchor" href="#IIOWriteWarningListener">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.imageio.event.IIOWriteWarningListener</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.util.html#EventListener">EventListener</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>warningOccurred</code></td><td><code>warningOccurred(source,imageIndex,warning)</code></td><td><code>void warningOccurred(ImageWriter source, int imageIndex, String warning)</code></td></tr></tbody></table></div>
+</div></details>
+
+<div class="pager"></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

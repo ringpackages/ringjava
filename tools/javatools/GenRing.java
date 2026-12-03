@@ -62,6 +62,8 @@ public class GenRing {
 	static Set<String> packages = new TreeSet<>();
 	static ClassLoader loader = GenRing.class.getClassLoader();
 	static List<Path> jars = new ArrayList<>();
+	static Path apiDir;                                   // --api <folder>: also write the class reference pages (api-<package>.html and api.html)
+	static final Map<String, String> paramNames = new HashMap<>();   // --params paramnames.txt: class TAB method TAB types TAB names
 
 	public static void main(String[] args) throws Exception {
 		if (args.length < 2) {
@@ -73,6 +75,8 @@ public class GenRing {
 		List<String> pk = new ArrayList<>();
 		for (int i = 1; i < args.length; i++) {
 			if (args[i].equals("--jar")) { jars.add(Paths.get(args[++i])); continue; }
+			if (args[i].equals("--api")) { apiDir = Paths.get(args[++i]); Files.createDirectories(apiDir); continue; }
+			if (args[i].equals("--params")) { loadParams(Paths.get(args[++i])); continue; }
 			if (args[i].equals("--module")) { addModule(args[++i], pk); continue; }
 			if (args[i].equals("--avoid")) {
 				// the Ring class names of another generated set (its classindex.txt) are taken: the classes of this set get other names when they clash
@@ -124,6 +128,7 @@ public class GenRing {
 		// pass 2: the files
 		for (String p : pk) total += generate(p, index);
 		Files.write(outDir.resolve("classindex.txt"), index.toString().getBytes(StandardCharsets.UTF_8));
+		if (apiDir != null) writeApiIndex(pk);
 		System.out.println("Done: " + pk.size() + " packages, " + total + " classes");
 	}
 
@@ -329,6 +334,7 @@ public class GenRing {
 		for (String i : imports) out.append("jImport(").append(q(i)).append(")\n");
 		out.append(reg).append("\n").append(fac).append(cls);
 		Files.write(outDir.resolve(pkg + ".ring"), out.toString().getBytes(StandardCharsets.UTF_8));
+		if (apiDir != null) writeApiPage(pkg, ordered);
 		System.out.println(pkg + ": " + ordered.size() + " classes");
 		return ordered.size();
 	}
@@ -414,5 +420,181 @@ public class GenRing {
 		if (g.allVoid) return instance ? call + "\n\t\treturn self" : call + "\n\t\treturn 1";
 		if (g.allDirect) return "return " + call;
 		return "return jFinish(" + call + ")";
+	}
+
+	// ------------------------------------------------------------------ the class reference (docs/src/api-<package>.html and api.html)
+	static void loadParams(Path f) throws IOException {
+		if (!Files.isRegularFile(f)) return;
+		for (String line : Files.readAllLines(f, StandardCharsets.UTF_8)) {
+			String[] p = line.split("\t");
+			if (p.length >= 4) {
+				paramNames.put(p[0] + "\t" + p[1] + "\t" + p[2], p[3]);
+				paramNames.putIfAbsent(p[0] + "\t" + p[1] + "\t#" + p[3].split(",").length, p[3]);   // the types in the source can differ (E for Object): the first overload with this many parameters
+			}
+		}
+	}
+
+	static String esc(String s) { return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;"); }
+
+	static String typeName(Class<?> t) { return t.getSimpleName(); }
+
+	/** the parameter names of a method or constructor: the real ones when the table has them, else p1, p2... */
+	static String[] namesOf(Class<?> owner, String name, Class<?>[] types) {
+		StringBuilder sig = new StringBuilder();
+		for (int i = 0; i < types.length; i++) sig.append(i > 0 ? "," : "").append(typeName(types[i]));
+		String n = paramNames.get(owner.getName() + "\t" + name + "\t" + sig);
+		if (n == null && types.length > 0) n = paramNames.get(owner.getName() + "\t" + name + "\t#" + types.length);
+		String[] out = new String[types.length];
+		String[] given = n == null ? new String[0] : n.split(",");
+		for (int i = 0; i < out.length; i++) out[i] = i < given.length && !given[i].isEmpty() ? given[i] : "p" + (i + 1);
+		return out;
+	}
+
+	static String signature(Class<?>[] types, String[] names) {
+		StringBuilder sb = new StringBuilder();
+		for (int i = 0; i < types.length; i++) sb.append(i > 0 ? ", " : "").append(typeName(types[i])).append(' ').append(names[i]);
+		return sb.toString();
+	}
+
+	static String code(String s) { return "<code>" + esc(s) + "</code>"; }
+
+	/** a link to the reference entry of a class that has a Ring class, else its plain name */
+	static String classLink(Class<?> c, String from) {
+		String rn = allNames.get(c);
+		if (rn == null) return esc(c.getSimpleName());
+		String pkg = c.getPackageName();
+		return "<a href=\"api-" + pkg + ".html#" + rn + "\">" + esc(rn) + "</a>";
+	}
+
+	static void writeApiPage(String pkg, List<Class<?>> classes) throws IOException {
+		List<Class<?>> sorted = new ArrayList<>(classes);
+		sorted.sort((a, b) -> allNames.get(a).compareToIgnoreCase(allNames.get(b)));
+		StringBuilder o = new StringBuilder();
+		String mod = classes.isEmpty() ? "" : (classes.get(0).getModule().isNamed() ? classes.get(0).getModule().getName() : "classpath");
+		o.append("---\ntitle: ").append(pkg).append("\nlead: ").append(classes.size()).append(" classes of the ").append(mod.equals("classpath") ? "jar" : "module " + mod).append(".\n---\n\n");
+		o.append("<p>Load them with:</p>\n<pre><code>using {\n\t\"").append(pkg).append("\"\n}</code></pre>\n");
+		o.append("<p><a href=\"api.html\">All packages</a></p>\n<div class=\"chips\">");
+		for (Class<?> c : sorted) o.append("<a href=\"#").append(allNames.get(c)).append("\">").append(esc(allNames.get(c))).append("</a> ");
+		o.append("</div>\n");
+		for (Class<?> c : sorted) writeApiClass(o, c, pkg);
+		Files.write(apiDir.resolve("api-" + pkg + ".html"), o.toString().getBytes(StandardCharsets.UTF_8));
+	}
+
+	static void writeApiClass(StringBuilder o, Class<?> c, String pkg) {
+		String rn = allNames.get(c);
+		Class<?> p = parentOf(c);
+		String base = p == null ? "" : " \u00b7 extends " + classLink(p, pkg);
+		List<String> tags = new ArrayList<>();
+		tags.add(kind(c));
+		if (Modifier.isFinal(c.getModifiers()) && !c.isEnum() && !c.isRecord()) tags.add("final");
+		o.append("<h2 id=\"").append(rn).append("\">").append(esc(rn)).append("<a class=\"anchor\" href=\"#").append(rn).append("\">#</a></h2>\n");
+		o.append("<details class=\"cls\"><summary><span class=\"muted\">").append(String.join(" ", tags)).append(base).append(" \u00b7 ").append(code(c.getName())).append("</span></summary><div class=\"clsbody\">\n");
+		// interfaces
+		List<String> ifs = new ArrayList<>();
+		for (Class<?> i : c.getInterfaces()) ifs.add(allNames.containsKey(i) ? classLink(i, pkg) : esc(i.getName()));
+		if (!ifs.isEmpty()) o.append("<p class=\"muted\">").append(c.isInterface() ? "Extends: " : "Implements: ").append(String.join(", ", ifs)).append("</p>\n");
+		// constructors
+		Constructor<?>[] ks = c.getConstructors();
+		if (ks.length > 0 && !c.isInterface() && !Modifier.isAbstract(c.getModifiers())) {
+			List<Constructor<?>> cl = new ArrayList<>(Arrays.asList(ks));
+			cl.sort((a, b) -> a.getParameterCount() - b.getParameterCount());
+			o.append("<h4>Constructors</h4><div class=\"tablewrap\"><table class=\"api\"><tbody>");
+			for (Constructor<?> k : cl) {
+				String[] nm = namesOf(c, "<init>", k.getParameterTypes());
+				o.append("<tr><td>").append(code("new " + rn + "(" + signature(k.getParameterTypes(), nm) + ")")).append("</td></tr>");
+			}
+			o.append("</tbody></table></div>\n");
+			o.append("<p class=\"muted\">Ring: <code>new ").append(rn).append("(args)</code> uses the constructor with the fewest parameters (at least one); <code>new ").append(rn).append("</code> makes the object with the constructor without parameters; the others: <code>(new ").append(rn).append(").@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>\n");
+		}
+		// fields
+		Set<String> parentFields = p == null ? new HashSet<>() : fieldNames(p);
+		Map<String, Group> mine = methodsOf(c);
+		Map<String, Group> inherited = p == null ? new HashMap<>() : methodsOf(p);
+		Set<String> methodNames = new HashSet<>();
+		for (String k : mine.keySet()) methodNames.add(k.substring(0, k.indexOf('/')));
+		StringBuilder fr = new StringBuilder();
+		Set<String> seen = new HashSet<>();
+		for (Field f : c.getFields()) {
+			String low = f.getName().toLowerCase();
+			String fn = ringMember(f.getName());
+			if (parentFields.contains(low) || !seen.add(low) || methodNames.contains(fn.toLowerCase()) || methodNames.contains("get" + fn.toLowerCase())
+				|| (!Modifier.isFinal(f.getModifiers()) && methodNames.contains("set" + fn.toLowerCase())) || RESERVED.contains(low)) continue;
+			boolean st = Modifier.isStatic(f.getModifiers()), fin = Modifier.isFinal(f.getModifiers());
+			fr.append("<tr><td>").append(code(f.getName())).append("</td><td>").append(code(typeName(f.getType()))).append("</td><td>")
+				.append(fin ? "constant" : "read, write").append(st ? " \u00b7 static" : "").append("</td><td>").append(code("o." + fn)).append(fin ? "" : " " + code("o." + fn + " = v")).append("</td></tr>");
+		}
+		if (fr.length() > 0) o.append("<h4>Fields</h4><div class=\"tablewrap\"><table class=\"api\"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody>").append(fr).append("</tbody></table></div>\n");
+		// methods
+		StringBuilder mr = new StringBuilder();
+		List<Map.Entry<String, Group>> own = new ArrayList<>();
+		for (Map.Entry<String, Group> e : mine.entrySet()) if (!inherited.containsKey(e.getKey())) own.add(e);
+		own.sort((a, b) -> a.getKey().compareTo(b.getKey()));
+		for (Map.Entry<String, Group> e : own) {
+			Group g = e.getValue();
+			String rm = ringNames.get(g);
+			String lowName = e.getKey().substring(0, e.getKey().indexOf('/'));
+			List<Method> ms = new ArrayList<>();
+			for (Method m : c.getMethods()) {
+				if (m.isSynthetic() || m.isBridge()) continue;
+				if (!m.getName().toLowerCase().equals(g.javaName.toLowerCase())) continue;
+				if (lowName.equals("@tostring".substring(1)) || rm.equals("@toString")) { if (m.getParameterCount() == 0) continue; }
+				if (!g.one && m.getParameterCount() != g.arity) continue;
+				ms.add(m);
+			}
+			ms.sort((a, b) -> a.getParameterCount() - b.getParameterCount());
+			// the Ring calls
+			List<String> calls = new ArrayList<>();
+			Set<Integer> done = new HashSet<>();
+			for (Method m : ms) {
+				if (!done.add(m.getParameterCount())) continue;
+				String[] nm = namesOf(m.getDeclaringClass(), m.getName(), m.getParameterTypes());
+				int n = m.getParameterCount();
+				String call;
+				if (!g.one) call = rm + "(" + String.join(",", nm) + ")";
+				else if (n == 0) call = rm + "(NULL)";
+				else if (n == 1) call = rm + "(" + nm[0] + ")";
+				else call = rm + "([" + String.join(",", nm) + "])";
+				calls.add(code(call));
+				if (g.one && n >= 2) {
+					StringBuilder named = new StringBuilder();
+					for (int i = 0; i < n; i++) named.append(i > 0 ? ", " : "").append(":").append(nm[i]).append(" = v");
+					calls.add(code(rm + "([ " + named + " ])"));
+				}
+			}
+			List<String> sigs = new ArrayList<>();
+			for (Method m : ms) {
+				String[] nm = namesOf(m.getDeclaringClass(), m.getName(), m.getParameterTypes());
+				sigs.add(code((Modifier.isStatic(m.getModifiers()) ? "static " : "") + typeName(m.getReturnType()) + " " + m.getName() + "(" + signature(m.getParameterTypes(), nm) + ")"));
+			}
+			if (sigs.isEmpty()) continue;
+			mr.append("<tr><td>").append(code(rm)).append("</td><td>").append(String.join("<br>", calls)).append("</td><td>").append(String.join("<br>", sigs)).append("</td></tr>");
+		}
+		if (mr.length() > 0) o.append("<h4>Methods</h4><div class=\"tablewrap\"><table class=\"api\"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody>").append(mr).append("</tbody></table></div>\n");
+		if (p != null) o.append("<p class=\"muted\">The methods and fields of ").append(classLink(p, pkg)).append(" are inherited.</p>\n");
+		o.append("</div></details>\n");
+	}
+
+	static void writeApiIndex(List<String> pk) throws IOException {
+		StringBuilder rows = new StringBuilder();
+		int total = 0;
+		List<String> sorted = new ArrayList<>(pk);
+		java.util.Collections.sort(sorted);
+		for (String p : sorted) {
+			List<Class<?>> cs = byPackage.get(p);
+			if (cs == null || cs.isEmpty()) continue;
+			total += cs.size();
+			String mod = cs.get(0).getModule().isNamed() ? cs.get(0).getModule().getName() : "classpath";
+			rows.append("<tr><td><a href=\"api-").append(p).append(".html\">").append(esc(p)).append("</a></td><td>").append(cs.size()).append("</td><td>").append(code(mod)).append("</td></tr>\n");
+		}
+		StringBuilder o = new StringBuilder();
+		o.append("---\ntitle: Class reference\nlead: Every Java class that RingJava makes a Ring class for: ").append(total).append(" classes, interfaces and enums in ").append(sorted.size()).append(" packages.\n---\n\n");
+		o.append("<p>Each entry shows the Java class, its constructors, fields and methods, and the way to call each one from Ring. Name a package in <code>using { }</code> to load its classes:</p>\n<pre><code>using {\n\t\"java.util\"\n}</code></pre>\n");
+		o.append("<h2 id=\"reading\">Reading the Ring call column<a class=\"anchor\" href=\"#reading\">#</a></h2>\n<ul>\n");
+		o.append("<li><code>name(p1,p2)</code>: a method that has one number of parameters takes them in order.</li>\n");
+		o.append("<li><code>name(NULL)</code>, <code>name(value)</code>, <code>name([v1,v2])</code>, <code>name([ :param = v ])</code>: a method with several numbers of parameters is one Ring method with one argument: <code>NULL</code> for none, a value for one, a list for several, or a list of named values.</li>\n");
+		o.append("<li>A name with <code>@</code> (<code>@get</code>) is a Java name that Ring does not accept after a dot, or that every Java object already has in Ring.</li>\n");
+		o.append("<li>Static methods are called on the global object of the class (<code>Math.max(3,9)</code>) or on any object of it.</li>\n</ul>\n");
+		o.append("<h2 id=\"packages\">Packages<a class=\"anchor\" href=\"#packages\">#</a></h2>\n<div class=\"tablewrap\"><table><thead><tr><th>Package</th><th>Types</th><th>Module</th></tr></thead><tbody>\n").append(rows).append("</tbody></table></div>\n");
+		Files.write(apiDir.resolve("api.html"), o.toString().getBytes(StandardCharsets.UTF_8));
 	}
 }

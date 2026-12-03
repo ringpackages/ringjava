@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>javax.lang.model · RingJava</title>
+<meta name="description" content="3 classes of the module java.compiler.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>javax.lang.model</h1><p class="lead">3 classes of the module java.compiler.</p>
+
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.lang.model"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#AnnotatedConstruct">AnnotatedConstruct</a> <a href="#SourceVersion">SourceVersion</a> <a href="#UnknownEntityException">UnknownEntityException</a> </div>
+<h2 id="AnnotatedConstruct">AnnotatedConstruct<a class="anchor" href="#AnnotatedConstruct">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.lang.model.AnnotatedConstruct</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getAnnotation</code></td><td><code>getAnnotation(annotationType)</code></td><td><code>Annotation getAnnotation(Class annotationType)</code></td></tr><tr><td><code>getAnnotationMirrors</code></td><td><code>getAnnotationMirrors()</code></td><td><code>List getAnnotationMirrors()</code></td></tr><tr><td><code>getAnnotationsByType</code></td><td><code>getAnnotationsByType(annotationType)</code></td><td><code>Annotation[] getAnnotationsByType(Class annotationType)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="SourceVersion">SourceVersion<a class="anchor" href="#SourceVersion">#</a></h2>
+<details class="cls"><summary><span class="muted">enum · extends <a href="api-java.lang.html#Enum">Enum</a> · <code>javax.lang.model.SourceVersion</code></span></summary><div class="clsbody">
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>RELEASE_0</code></td><td><code>SourceVersion</code></td><td>constant · static</td><td><code>o.RELEASE_0</code></td></tr><tr><td><code>RELEASE_1</code></td><td><code>SourceVersion</code></td><td>constant · static</td><td><code>o.RELEASE_1</code></td></tr><tr><td><code>RELEASE_2</code></td><td><code>SourceVersion</code></td><td>constant · static</td><td><code>o.RELEASE_2</code></td></tr><tr><td><code>RELEASE_3</code></td><td><code>SourceVersion</code></td><td>constant · static</td><td><code>o.RELEASE_3</code></td></tr><tr><td><code>RELEASE_4</code></td><td><code>SourceVersion</code></td><td>constant · static</td><td><code>o.RELEASE_4</code></td></tr><tr><td><code>RELEASE_5</code></td><td><code>SourceVersion</code></td><td>constant · static</td><td><code>o.RELEASE_5</code></td></tr><tr><td><code>RELEASE_6</code></td><td><code>SourceVersion</code></td><td>constant · static</td><td><code>o.RELEASE_6</code></td></tr><tr><td><code>RELEASE_7</code></td><td><code>SourceVersion</code></td><td>constant · static</td><td><code>o.RELEASE_7</code></td></tr><tr><td><code>RELEASE_8</code></td><td><code>SourceVersion</code></td><td>constant · static</td><td><code>o.RELEASE_8</code></td></tr><tr><td><code>RELEASE_9</code></td><td><code>SourceVersion</code></td><td>constant · static</td><td><code>o.RELEASE_9</code></td></tr><tr><td><code>RELEASE_10</code></td><td><code>SourceVersion</code></td><td>constant · static</td><td><code>o.RELEASE_10</code></td></tr><tr><td><code>RELEASE_11</code></td><td><code>SourceVersion</code></td><td>constant · static</td><td><code>o.RELEASE_11</code></td></tr><tr><td><code>RELEASE_12</code></td><td><code>SourceVersion</code></td><td>constant · static</td><td><code>o.RELEASE_12</code></td></tr><tr><td><code>RELEASE_13</code></td><td><code>SourceVersion</code></td><td>constant · static</td><td><code>o.RELEASE_13</code></td></tr><tr><td><code>RELEASE_14</code></td><td><code>SourceVersion</code></td><td>constant · static</td><td><code>o.RELEASE_14</code></td></tr><tr><td><code>RELEASE_15</code></td><td><code>SourceVersion</code></td><td>constant · static</td><td><code>o.RELEASE_15</code></td></tr><tr><td><code>RELEASE_16</code></td><td><code>SourceVersion</code></td><td>constant · static</td><td><code>o.RELEASE_16</code></td></tr><tr><td><code>RELEASE_17</code></td><td><code>SourceVersion</code></td><td>constant · static</td><td><code>o.RELEASE_17</code></td></tr><tr><td><code>RELEASE_18</code></td><td><code>SourceVersion</code></td><td>constant · static</td><td><code>o.RELEASE_18</code></td></tr><tr><td><code>RELEASE_19</code></td><td><code>SourceVersion</code></td><td>constant · static</td><td><code>o.RELEASE_19</code></td></tr><tr><td><code>RELEASE_20</code></td><td><code>SourceVersion</code></td><td>constant · static</td><td><code>o.RELEASE_20</code></td></tr><tr><td><code>RELEASE_21</code></td><td><code>SourceVersion</code></td><td>constant · static</td><td><code>o.RELEASE_21</code></td></tr><tr><td><code>RELEASE_22</code></td><td><code>SourceVersion</code></td><td>constant · static</td><td><code>o.RELEASE_22</code></td></tr><tr><td><code>RELEASE_23</code></td><td><code>SourceVersion</code></td><td>constant · static</td><td><code>o.RELEASE_23</code></td></tr><tr><td><code>RELEASE_24</code></td><td><code>SourceVersion</code></td><td>constant · static</td><td><code>o.RELEASE_24</code></td></tr><tr><td><code>RELEASE_25</code></td><td><code>SourceVersion</code></td><td>constant · static</td><td><code>o.RELEASE_25</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>isIdentifier</code></td><td><code>isIdentifier(name)</code></td><td><code>static boolean isIdentifier(CharSequence name)</code></td></tr><tr><td><code>isKeyword</code></td><td><code>isKeyword(s)</code><br><code>isKeyword([s,version])</code><br><code>isKeyword([ :s = v, :version = v ])</code></td><td><code>static boolean isKeyword(CharSequence s)</code><br><code>static boolean isKeyword(CharSequence s, SourceVersion version)</code></td></tr><tr><td><code>isName</code></td><td><code>isName(name)</code><br><code>isName([name,version])</code><br><code>isName([ :name = v, :version = v ])</code></td><td><code>static boolean isName(CharSequence name)</code><br><code>static boolean isName(CharSequence name, SourceVersion version)</code></td></tr><tr><td><code>latest</code></td><td><code>latest()</code></td><td><code>static SourceVersion latest()</code></td></tr><tr><td><code>latestSupported</code></td><td><code>latestSupported()</code></td><td><code>static SourceVersion latestSupported()</code></td></tr><tr><td><code>runtimeVersion</code></td><td><code>runtimeVersion()</code></td><td><code>Version runtimeVersion()</code></td></tr><tr><td><code>valueOf</code></td><td><code>valueOf(rv)</code><br><code>valueOf([enumClass,name])</code><br><code>valueOf([ :enumClass = v, :name = v ])</code></td><td><code>static SourceVersion valueOf(Version rv)</code><br><code>static SourceVersion valueOf(String rv)</code><br><code>static Enum valueOf(Class enumClass, String name)</code></td></tr><tr><td><code>values</code></td><td><code>values()</code></td><td><code>static SourceVersion[] values()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Enum">Enum</a> are inherited.</p>
+</div></details>
+<h2 id="UnknownEntityException">UnknownEntityException<a class="anchor" href="#UnknownEntityException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#RuntimeException">RuntimeException</a> · <code>javax.lang.model.UnknownEntityException</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-java.lang.html#RuntimeException">RuntimeException</a> are inherited.</p>
+</div></details>
+
+<div class="pager"></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

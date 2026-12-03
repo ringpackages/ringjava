@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>javax.sql.rowset.serial · RingJava</title>
+<meta name="description" content="10 classes of the module java.sql.rowset.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>javax.sql.rowset.serial</h1><p class="lead">10 classes of the module java.sql.rowset.</p>
+
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.sql.rowset.serial"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#SerialArray">SerialArray</a> <a href="#SerialBlob">SerialBlob</a> <a href="#SerialClob">SerialClob</a> <a href="#SerialDatalink">SerialDatalink</a> <a href="#SerialException">SerialException</a> <a href="#SerialJavaObject">SerialJavaObject</a> <a href="#SerialRef">SerialRef</a> <a href="#SerialStruct">SerialStruct</a> <a href="#SQLInputImpl">SQLInputImpl</a> <a href="#SQLOutputImpl">SQLOutputImpl</a> </div>
+<h2 id="SerialArray">SerialArray<a class="anchor" href="#SerialArray">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.sql.rowset.serial.SerialArray</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.sql.html#SqlArray">SqlArray</a>, <a href="api-java.io.html#Serializable">Serializable</a>, <a href="api-java.lang.html#Cloneable">Cloneable</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new SerialArray(Array array)</code></td></tr><tr><td><code>new SerialArray(Array array, Map map)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new SerialArray(args)</code> uses the constructor with the fewest parameters (at least one); <code>new SerialArray</code> makes the object with the constructor without parameters; the others: <code>(new SerialArray).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>clone</code></td><td><code>clone()</code></td><td><code>Object clone()</code></td></tr><tr><td><code>free</code></td><td><code>free()</code></td><td><code>void free()</code></td></tr><tr><td><code>getArray</code></td><td><code>getArray(NULL)</code><br><code>getArray(map)</code><br><code>getArray([index,count])</code><br><code>getArray([ :index = v, :count = v ])</code><br><code>getArray([index,count,map])</code><br><code>getArray([ :index = v, :count = v, :map = v ])</code></td><td><code>Object getArray()</code><br><code>Object getArray(Map map)</code><br><code>Object getArray(long index, int count)</code><br><code>Object getArray(long index, int count, Map map)</code></td></tr><tr><td><code>getBaseType</code></td><td><code>getBaseType()</code></td><td><code>int getBaseType()</code></td></tr><tr><td><code>getBaseTypeName</code></td><td><code>getBaseTypeName()</code></td><td><code>String getBaseTypeName()</code></td></tr><tr><td><code>getResultSet</code></td><td><code>getResultSet(NULL)</code><br><code>getResultSet(map)</code><br><code>getResultSet([index,count])</code><br><code>getResultSet([ :index = v, :count = v ])</code><br><code>getResultSet([index,count,map])</code><br><code>getResultSet([ :index = v, :count = v, :map = v ])</code></td><td><code>ResultSet getResultSet()</code><br><code>ResultSet getResultSet(Map map)</code><br><code>ResultSet getResultSet(long index, int count)</code><br><code>ResultSet getResultSet(long index, int count, Map map)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="SerialBlob">SerialBlob<a class="anchor" href="#SerialBlob">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.sql.rowset.serial.SerialBlob</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.sql.html#Blob">Blob</a>, <a href="api-java.io.html#Serializable">Serializable</a>, <a href="api-java.lang.html#Cloneable">Cloneable</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new SerialBlob(byte[] b)</code></td></tr><tr><td><code>new SerialBlob(Blob blob)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new SerialBlob(args)</code> uses the constructor with the fewest parameters (at least one); <code>new SerialBlob</code> makes the object with the constructor without parameters; the others: <code>(new SerialBlob).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>clone</code></td><td><code>clone()</code></td><td><code>Object clone()</code></td></tr><tr><td><code>free</code></td><td><code>free()</code></td><td><code>void free()</code></td></tr><tr><td><code>getBinaryStream</code></td><td><code>getBinaryStream(NULL)</code><br><code>getBinaryStream([pos,length])</code><br><code>getBinaryStream([ :pos = v, :length = v ])</code></td><td><code>InputStream getBinaryStream()</code><br><code>InputStream getBinaryStream(long pos, long length)</code></td></tr><tr><td><code>getBytes</code></td><td><code>getBytes(pos,length)</code></td><td><code>byte[] getBytes(long pos, int length)</code></td></tr><tr><td><code>length</code></td><td><code>length()</code></td><td><code>long length()</code></td></tr><tr><td><code>position</code></td><td><code>position(pattern,start)</code></td><td><code>long position(Blob pattern, long start)</code><br><code>long position(byte[] pattern, long start)</code></td></tr><tr><td><code>setBinaryStream</code></td><td><code>setBinaryStream(pos)</code></td><td><code>OutputStream setBinaryStream(long pos)</code></td></tr><tr><td><code>setBytes</code></td><td><code>setBytes([pos,bytes])</code><br><code>setBytes([ :pos = v, :bytes = v ])</code><br><code>setBytes([pos,bytes,offset,length])</code><br><code>setBytes([ :pos = v, :bytes = v, :offset = v, :length = v ])</code></td><td><code>int setBytes(long pos, byte[] bytes)</code><br><code>int setBytes(long pos, byte[] bytes, int offset, int length)</code></td></tr><tr><td><code>truncate</code></td><td><code>truncate(length)</code></td><td><code>void truncate(long length)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="SerialClob">SerialClob<a class="anchor" href="#SerialClob">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.sql.rowset.serial.SerialClob</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.sql.html#Clob">Clob</a>, <a href="api-java.io.html#Serializable">Serializable</a>, <a href="api-java.lang.html#Cloneable">Cloneable</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new SerialClob(char[] ch)</code></td></tr><tr><td><code>new SerialClob(Clob clob)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new SerialClob(args)</code> uses the constructor with the fewest parameters (at least one); <code>new SerialClob</code> makes the object with the constructor without parameters; the others: <code>(new SerialClob).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>clone</code></td><td><code>clone()</code></td><td><code>Object clone()</code></td></tr><tr><td><code>free</code></td><td><code>free()</code></td><td><code>void free()</code></td></tr><tr><td><code>getAsciiStream</code></td><td><code>getAsciiStream()</code></td><td><code>InputStream getAsciiStream()</code></td></tr><tr><td><code>getCharacterStream</code></td><td><code>getCharacterStream(NULL)</code><br><code>getCharacterStream([pos,length])</code><br><code>getCharacterStream([ :pos = v, :length = v ])</code></td><td><code>Reader getCharacterStream()</code><br><code>Reader getCharacterStream(long pos, long length)</code></td></tr><tr><td><code>getSubString</code></td><td><code>getSubString(pos,length)</code></td><td><code>String getSubString(long pos, int length)</code></td></tr><tr><td><code>length</code></td><td><code>length()</code></td><td><code>long length()</code></td></tr><tr><td><code>position</code></td><td><code>position(searchStr,start)</code></td><td><code>long position(String searchStr, long start)</code><br><code>long position(Clob searchStr, long start)</code></td></tr><tr><td><code>setAsciiStream</code></td><td><code>setAsciiStream(pos)</code></td><td><code>OutputStream setAsciiStream(long pos)</code></td></tr><tr><td><code>setCharacterStream</code></td><td><code>setCharacterStream(pos)</code></td><td><code>Writer setCharacterStream(long pos)</code></td></tr><tr><td><code>setString</code></td><td><code>setString([pos,str])</code><br><code>setString([ :pos = v, :str = v ])</code><br><code>setString([pos,str,offset,length])</code><br><code>setString([ :pos = v, :str = v, :offset = v, :length = v ])</code></td><td><code>int setString(long pos, String str)</code><br><code>int setString(long pos, String str, int offset, int length)</code></td></tr><tr><td><code>truncate</code></td><td><code>truncate(length)</code></td><td><code>void truncate(long length)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="SerialDatalink">SerialDatalink<a class="anchor" href="#SerialDatalink">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.sql.rowset.serial.SerialDatalink</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.io.html#Serializable">Serializable</a>, <a href="api-java.lang.html#Cloneable">Cloneable</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new SerialDatalink(URL url)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new SerialDatalink(args)</code> uses the constructor with the fewest parameters (at least one); <code>new SerialDatalink</code> makes the object with the constructor without parameters; the others: <code>(new SerialDatalink).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>clone</code></td><td><code>clone()</code></td><td><code>Object clone()</code></td></tr><tr><td><code>getDatalink</code></td><td><code>getDatalink()</code></td><td><code>URL getDatalink()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="SerialException">SerialException<a class="anchor" href="#SerialException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.sql.html#SQLException">SQLException</a> · <code>javax.sql.rowset.serial.SerialException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new SerialException()</code></td></tr><tr><td><code>new SerialException(String msg)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new SerialException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new SerialException</code> makes the object with the constructor without parameters; the others: <code>(new SerialException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.sql.html#SQLException">SQLException</a> are inherited.</p>
+</div></details>
+<h2 id="SerialJavaObject">SerialJavaObject<a class="anchor" href="#SerialJavaObject">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.sql.rowset.serial.SerialJavaObject</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.io.html#Serializable">Serializable</a>, <a href="api-java.lang.html#Cloneable">Cloneable</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new SerialJavaObject(Object obj)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new SerialJavaObject(args)</code> uses the constructor with the fewest parameters (at least one); <code>new SerialJavaObject</code> makes the object with the constructor without parameters; the others: <code>(new SerialJavaObject).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>clone</code></td><td><code>clone()</code></td><td><code>Object clone()</code></td></tr><tr><td><code>getFields</code></td><td><code>getFields()</code></td><td><code>Field[] getFields()</code></td></tr><tr><td><code>getObject</code></td><td><code>getObject()</code></td><td><code>Object getObject()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="SerialRef">SerialRef<a class="anchor" href="#SerialRef">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.sql.rowset.serial.SerialRef</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.sql.html#Ref">Ref</a>, <a href="api-java.io.html#Serializable">Serializable</a>, <a href="api-java.lang.html#Cloneable">Cloneable</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new SerialRef(Ref ref)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new SerialRef(args)</code> uses the constructor with the fewest parameters (at least one); <code>new SerialRef</code> makes the object with the constructor without parameters; the others: <code>(new SerialRef).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>clone</code></td><td><code>clone()</code></td><td><code>Object clone()</code></td></tr><tr><td><code>getBaseTypeName</code></td><td><code>getBaseTypeName()</code></td><td><code>String getBaseTypeName()</code></td></tr><tr><td><code>getObject</code></td><td><code>getObject(NULL)</code><br><code>getObject(map)</code></td><td><code>Object getObject()</code><br><code>Object getObject(Map map)</code></td></tr><tr><td><code>setObject</code></td><td><code>setObject(obj)</code></td><td><code>void setObject(Object obj)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="SerialStruct">SerialStruct<a class="anchor" href="#SerialStruct">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.sql.rowset.serial.SerialStruct</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.sql.html#Struct">Struct</a>, <a href="api-java.io.html#Serializable">Serializable</a>, <a href="api-java.lang.html#Cloneable">Cloneable</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new SerialStruct(Struct in, Map map)</code></td></tr><tr><td><code>new SerialStruct(SQLData in, Map map)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new SerialStruct(args)</code> uses the constructor with the fewest parameters (at least one); <code>new SerialStruct</code> makes the object with the constructor without parameters; the others: <code>(new SerialStruct).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>clone</code></td><td><code>clone()</code></td><td><code>Object clone()</code></td></tr><tr><td><code>getAttributes</code></td><td><code>getAttributes(NULL)</code><br><code>getAttributes(map)</code></td><td><code>Object[] getAttributes()</code><br><code>Object[] getAttributes(Map map)</code></td></tr><tr><td><code>getSQLTypeName</code></td><td><code>getSQLTypeName()</code></td><td><code>String getSQLTypeName()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="SQLInputImpl">SQLInputImpl<a class="anchor" href="#SQLInputImpl">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.sql.rowset.serial.SQLInputImpl</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.sql.html#SQLInput">SQLInput</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new SQLInputImpl(Object[] attributes, Map map)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new SQLInputImpl(args)</code> uses the constructor with the fewest parameters (at least one); <code>new SQLInputImpl</code> makes the object with the constructor without parameters; the others: <code>(new SQLInputImpl).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>readArray</code></td><td><code>readArray()</code></td><td><code>Array readArray()</code></td></tr><tr><td><code>readAsciiStream</code></td><td><code>readAsciiStream()</code></td><td><code>InputStream readAsciiStream()</code></td></tr><tr><td><code>readBigDecimal</code></td><td><code>readBigDecimal()</code></td><td><code>BigDecimal readBigDecimal()</code></td></tr><tr><td><code>readBinaryStream</code></td><td><code>readBinaryStream()</code></td><td><code>InputStream readBinaryStream()</code></td></tr><tr><td><code>readBlob</code></td><td><code>readBlob()</code></td><td><code>Blob readBlob()</code></td></tr><tr><td><code>readBoolean</code></td><td><code>readBoolean()</code></td><td><code>boolean readBoolean()</code></td></tr><tr><td><code>readByte</code></td><td><code>readByte()</code></td><td><code>byte readByte()</code></td></tr><tr><td><code>readBytes</code></td><td><code>readBytes()</code></td><td><code>byte[] readBytes()</code></td></tr><tr><td><code>readCharacterStream</code></td><td><code>readCharacterStream()</code></td><td><code>Reader readCharacterStream()</code></td></tr><tr><td><code>readClob</code></td><td><code>readClob()</code></td><td><code>Clob readClob()</code></td></tr><tr><td><code>readDate</code></td><td><code>readDate()</code></td><td><code>Date readDate()</code></td></tr><tr><td><code>readDouble</code></td><td><code>readDouble()</code></td><td><code>double readDouble()</code></td></tr><tr><td><code>readFloat</code></td><td><code>readFloat()</code></td><td><code>float readFloat()</code></td></tr><tr><td><code>readInt</code></td><td><code>readInt()</code></td><td><code>int readInt()</code></td></tr><tr><td><code>readLong</code></td><td><code>readLong()</code></td><td><code>long readLong()</code></td></tr><tr><td><code>readNClob</code></td><td><code>readNClob()</code></td><td><code>NClob readNClob()</code></td></tr><tr><td><code>readNString</code></td><td><code>readNString()</code></td><td><code>String readNString()</code></td></tr><tr><td><code>readObject</code></td><td><code>readObject(NULL)</code><br><code>readObject(type)</code></td><td><code>Object readObject()</code><br><code>Object readObject(Class type)</code></td></tr><tr><td><code>readRef</code></td><td><code>readRef()</code></td><td><code>Ref readRef()</code></td></tr><tr><td><code>readRowId</code></td><td><code>readRowId()</code></td><td><code>RowId readRowId()</code></td></tr><tr><td><code>readShort</code></td><td><code>readShort()</code></td><td><code>short readShort()</code></td></tr><tr><td><code>readSQLXML</code></td><td><code>readSQLXML()</code></td><td><code>SQLXML readSQLXML()</code></td></tr><tr><td><code>readString</code></td><td><code>readString()</code></td><td><code>String readString()</code></td></tr><tr><td><code>readTime</code></td><td><code>readTime()</code></td><td><code>Time readTime()</code></td></tr><tr><td><code>readTimestamp</code></td><td><code>readTimestamp()</code></td><td><code>Timestamp readTimestamp()</code></td></tr><tr><td><code>readURL</code></td><td><code>readURL()</code></td><td><code>URL readURL()</code></td></tr><tr><td><code>wasNull</code></td><td><code>wasNull()</code></td><td><code>boolean wasNull()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="SQLOutputImpl">SQLOutputImpl<a class="anchor" href="#SQLOutputImpl">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.sql.rowset.serial.SQLOutputImpl</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.sql.html#SQLOutput">SQLOutput</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new SQLOutputImpl(Vector attributes, Map map)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new SQLOutputImpl(args)</code> uses the constructor with the fewest parameters (at least one); <code>new SQLOutputImpl</code> makes the object with the constructor without parameters; the others: <code>(new SQLOutputImpl).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>writeArray</code></td><td><code>writeArray(x)</code></td><td><code>void writeArray(Array x)</code></td></tr><tr><td><code>writeAsciiStream</code></td><td><code>writeAsciiStream(x)</code></td><td><code>void writeAsciiStream(InputStream x)</code></td></tr><tr><td><code>writeBigDecimal</code></td><td><code>writeBigDecimal(x)</code></td><td><code>void writeBigDecimal(BigDecimal x)</code></td></tr><tr><td><code>writeBinaryStream</code></td><td><code>writeBinaryStream(x)</code></td><td><code>void writeBinaryStream(InputStream x)</code></td></tr><tr><td><code>writeBlob</code></td><td><code>writeBlob(x)</code></td><td><code>void writeBlob(Blob x)</code></td></tr><tr><td><code>writeBoolean</code></td><td><code>writeBoolean(x)</code></td><td><code>void writeBoolean(boolean x)</code></td></tr><tr><td><code>writeByte</code></td><td><code>writeByte(x)</code></td><td><code>void writeByte(byte x)</code></td></tr><tr><td><code>writeBytes</code></td><td><code>writeBytes(x)</code></td><td><code>void writeBytes(byte[] x)</code></td></tr><tr><td><code>writeCharacterStream</code></td><td><code>writeCharacterStream(x)</code></td><td><code>void writeCharacterStream(Reader x)</code></td></tr><tr><td><code>writeClob</code></td><td><code>writeClob(x)</code></td><td><code>void writeClob(Clob x)</code></td></tr><tr><td><code>writeDate</code></td><td><code>writeDate(x)</code></td><td><code>void writeDate(Date x)</code></td></tr><tr><td><code>writeDouble</code></td><td><code>writeDouble(x)</code></td><td><code>void writeDouble(double x)</code></td></tr><tr><td><code>writeFloat</code></td><td><code>writeFloat(x)</code></td><td><code>void writeFloat(float x)</code></td></tr><tr><td><code>writeInt</code></td><td><code>writeInt(x)</code></td><td><code>void writeInt(int x)</code></td></tr><tr><td><code>writeLong</code></td><td><code>writeLong(x)</code></td><td><code>void writeLong(long x)</code></td></tr><tr><td><code>writeNClob</code></td><td><code>writeNClob(x)</code></td><td><code>void writeNClob(NClob x)</code></td></tr><tr><td><code>writeNString</code></td><td><code>writeNString(x)</code></td><td><code>void writeNString(String x)</code></td></tr><tr><td><code>writeObject</code></td><td><code>writeObject(x)</code><br><code>writeObject([x,targetSqlType])</code><br><code>writeObject([ :x = v, :targetSqlType = v ])</code></td><td><code>void writeObject(SQLData x)</code><br><code>void writeObject(Object x, SQLType targetSqlType)</code></td></tr><tr><td><code>writeRef</code></td><td><code>writeRef(x)</code></td><td><code>void writeRef(Ref x)</code></td></tr><tr><td><code>writeRowId</code></td><td><code>writeRowId(x)</code></td><td><code>void writeRowId(RowId x)</code></td></tr><tr><td><code>writeShort</code></td><td><code>writeShort(x)</code></td><td><code>void writeShort(short x)</code></td></tr><tr><td><code>writeSQLXML</code></td><td><code>writeSQLXML(x)</code></td><td><code>void writeSQLXML(SQLXML x)</code></td></tr><tr><td><code>writeString</code></td><td><code>writeString(x)</code></td><td><code>void writeString(String x)</code></td></tr><tr><td><code>writeStruct</code></td><td><code>writeStruct(x)</code></td><td><code>void writeStruct(Struct x)</code></td></tr><tr><td><code>writeTime</code></td><td><code>writeTime(x)</code></td><td><code>void writeTime(Time x)</code></td></tr><tr><td><code>writeTimestamp</code></td><td><code>writeTimestamp(x)</code></td><td><code>void writeTimestamp(Timestamp x)</code></td></tr><tr><td><code>writeURL</code></td><td><code>writeURL(url)</code></td><td><code>void writeURL(URL url)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+
+<div class="pager"></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

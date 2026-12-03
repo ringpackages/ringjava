@@ -1,0 +1,57 @@
+---
+title: javax.print.event
+lead: 8 classes of the module java.desktop.
+---
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.print.event"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#PrintEvent">PrintEvent</a> <a href="#PrintJobAdapter">PrintJobAdapter</a> <a href="#PrintJobAttributeEvent">PrintJobAttributeEvent</a> <a href="#PrintJobAttributeListener">PrintJobAttributeListener</a> <a href="#PrintJobEvent">PrintJobEvent</a> <a href="#PrintJobListener">PrintJobListener</a> <a href="#PrintServiceAttributeEvent">PrintServiceAttributeEvent</a> <a href="#PrintServiceAttributeListener">PrintServiceAttributeListener</a> </div>
+<h2 id="PrintEvent">PrintEvent<a class="anchor" href="#PrintEvent">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.util.html#EventObject">EventObject</a> · <code>javax.print.event.PrintEvent</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new PrintEvent(Object source)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new PrintEvent(args)</code> uses the constructor with the fewest parameters (at least one); <code>new PrintEvent</code> makes the object with the constructor without parameters; the others: <code>(new PrintEvent).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.util.html#EventObject">EventObject</a> are inherited.</p>
+</div></details>
+<h2 id="PrintJobAdapter">PrintJobAdapter<a class="anchor" href="#PrintJobAdapter">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.print.event.PrintJobAdapter</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.print.event.html#PrintJobListener">PrintJobListener</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>printDataTransferCompleted</code></td><td><code>printDataTransferCompleted(pje)</code></td><td><code>void printDataTransferCompleted(PrintJobEvent pje)</code></td></tr><tr><td><code>printJobCanceled</code></td><td><code>printJobCanceled(pje)</code></td><td><code>void printJobCanceled(PrintJobEvent pje)</code></td></tr><tr><td><code>printJobCompleted</code></td><td><code>printJobCompleted(pje)</code></td><td><code>void printJobCompleted(PrintJobEvent pje)</code></td></tr><tr><td><code>printJobFailed</code></td><td><code>printJobFailed(pje)</code></td><td><code>void printJobFailed(PrintJobEvent pje)</code></td></tr><tr><td><code>printJobNoMoreEvents</code></td><td><code>printJobNoMoreEvents(pje)</code></td><td><code>void printJobNoMoreEvents(PrintJobEvent pje)</code></td></tr><tr><td><code>printJobRequiresAttention</code></td><td><code>printJobRequiresAttention(pje)</code></td><td><code>void printJobRequiresAttention(PrintJobEvent pje)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="PrintJobAttributeEvent">PrintJobAttributeEvent<a class="anchor" href="#PrintJobAttributeEvent">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.print.event.html#PrintEvent">PrintEvent</a> · <code>javax.print.event.PrintJobAttributeEvent</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new PrintJobAttributeEvent(DocPrintJob source, PrintJobAttributeSet attributes)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new PrintJobAttributeEvent(args)</code> uses the constructor with the fewest parameters (at least one); <code>new PrintJobAttributeEvent</code> makes the object with the constructor without parameters; the others: <code>(new PrintJobAttributeEvent).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getAttributes</code></td><td><code>getAttributes()</code></td><td><code>PrintJobAttributeSet getAttributes()</code></td></tr><tr><td><code>getPrintJob</code></td><td><code>getPrintJob()</code></td><td><code>DocPrintJob getPrintJob()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.print.event.html#PrintEvent">PrintEvent</a> are inherited.</p>
+</div></details>
+<h2 id="PrintJobAttributeListener">PrintJobAttributeListener<a class="anchor" href="#PrintJobAttributeListener">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.print.event.PrintJobAttributeListener</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>attributeUpdate</code></td><td><code>attributeUpdate(pjae)</code></td><td><code>void attributeUpdate(PrintJobAttributeEvent pjae)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="PrintJobEvent">PrintJobEvent<a class="anchor" href="#PrintJobEvent">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.print.event.html#PrintEvent">PrintEvent</a> · <code>javax.print.event.PrintJobEvent</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new PrintJobEvent(DocPrintJob source, int reason)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new PrintJobEvent(args)</code> uses the constructor with the fewest parameters (at least one); <code>new PrintJobEvent</code> makes the object with the constructor without parameters; the others: <code>(new PrintJobEvent).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>JOB_CANCELED</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.JOB_CANCELED</code></td></tr><tr><td><code>JOB_COMPLETE</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.JOB_COMPLETE</code></td></tr><tr><td><code>JOB_FAILED</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.JOB_FAILED</code></td></tr><tr><td><code>REQUIRES_ATTENTION</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.REQUIRES_ATTENTION</code></td></tr><tr><td><code>NO_MORE_EVENTS</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.NO_MORE_EVENTS</code></td></tr><tr><td><code>DATA_TRANSFER_COMPLETE</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.DATA_TRANSFER_COMPLETE</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getPrintEventType</code></td><td><code>getPrintEventType()</code></td><td><code>int getPrintEventType()</code></td></tr><tr><td><code>getPrintJob</code></td><td><code>getPrintJob()</code></td><td><code>DocPrintJob getPrintJob()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.print.event.html#PrintEvent">PrintEvent</a> are inherited.</p>
+</div></details>
+<h2 id="PrintJobListener">PrintJobListener<a class="anchor" href="#PrintJobListener">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.print.event.PrintJobListener</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>printDataTransferCompleted</code></td><td><code>printDataTransferCompleted(pje)</code></td><td><code>void printDataTransferCompleted(PrintJobEvent pje)</code></td></tr><tr><td><code>printJobCanceled</code></td><td><code>printJobCanceled(pje)</code></td><td><code>void printJobCanceled(PrintJobEvent pje)</code></td></tr><tr><td><code>printJobCompleted</code></td><td><code>printJobCompleted(pje)</code></td><td><code>void printJobCompleted(PrintJobEvent pje)</code></td></tr><tr><td><code>printJobFailed</code></td><td><code>printJobFailed(pje)</code></td><td><code>void printJobFailed(PrintJobEvent pje)</code></td></tr><tr><td><code>printJobNoMoreEvents</code></td><td><code>printJobNoMoreEvents(pje)</code></td><td><code>void printJobNoMoreEvents(PrintJobEvent pje)</code></td></tr><tr><td><code>printJobRequiresAttention</code></td><td><code>printJobRequiresAttention(pje)</code></td><td><code>void printJobRequiresAttention(PrintJobEvent pje)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="PrintServiceAttributeEvent">PrintServiceAttributeEvent<a class="anchor" href="#PrintServiceAttributeEvent">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.print.event.html#PrintEvent">PrintEvent</a> · <code>javax.print.event.PrintServiceAttributeEvent</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new PrintServiceAttributeEvent(PrintService source, PrintServiceAttributeSet attributes)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new PrintServiceAttributeEvent(args)</code> uses the constructor with the fewest parameters (at least one); <code>new PrintServiceAttributeEvent</code> makes the object with the constructor without parameters; the others: <code>(new PrintServiceAttributeEvent).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getAttributes</code></td><td><code>getAttributes()</code></td><td><code>PrintServiceAttributeSet getAttributes()</code></td></tr><tr><td><code>getPrintService</code></td><td><code>getPrintService()</code></td><td><code>PrintService getPrintService()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.print.event.html#PrintEvent">PrintEvent</a> are inherited.</p>
+</div></details>
+<h2 id="PrintServiceAttributeListener">PrintServiceAttributeListener<a class="anchor" href="#PrintServiceAttributeListener">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.print.event.PrintServiceAttributeListener</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>attributeUpdate</code></td><td><code>attributeUpdate(psae)</code></td><td><code>void attributeUpdate(PrintServiceAttributeEvent psae)</code></td></tr></tbody></table></div>
+</div></details>

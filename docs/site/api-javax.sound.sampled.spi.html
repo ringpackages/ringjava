@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>javax.sound.sampled.spi · RingJava</title>
+<meta name="description" content="4 classes of the module java.desktop.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>javax.sound.sampled.spi</h1><p class="lead">4 classes of the module java.desktop.</p>
+
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.sound.sampled.spi"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#AudioFileReader">AudioFileReader</a> <a href="#AudioFileWriter">AudioFileWriter</a> <a href="#FormatConversionProvider">FormatConversionProvider</a> <a href="#MixerProvider">MixerProvider</a> </div>
+<h2 id="AudioFileReader">AudioFileReader<a class="anchor" href="#AudioFileReader">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.sound.sampled.spi.AudioFileReader</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getAudioFileFormat</code></td><td><code>getAudioFileFormat(url)</code></td><td><code>AudioFileFormat getAudioFileFormat(URL url)</code><br><code>AudioFileFormat getAudioFileFormat(InputStream stream)</code><br><code>AudioFileFormat getAudioFileFormat(File file)</code></td></tr><tr><td><code>getAudioInputStream</code></td><td><code>getAudioInputStream(file)</code></td><td><code>AudioInputStream getAudioInputStream(File file)</code><br><code>AudioInputStream getAudioInputStream(InputStream stream)</code><br><code>AudioInputStream getAudioInputStream(URL url)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="AudioFileWriter">AudioFileWriter<a class="anchor" href="#AudioFileWriter">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.sound.sampled.spi.AudioFileWriter</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getAudioFileTypes</code></td><td><code>getAudioFileTypes(NULL)</code><br><code>getAudioFileTypes(stream)</code></td><td><code>Type[] getAudioFileTypes()</code><br><code>Type[] getAudioFileTypes(AudioInputStream stream)</code></td></tr><tr><td><code>isFileTypeSupported</code></td><td><code>isFileTypeSupported(fileType)</code><br><code>isFileTypeSupported([fileType,stream])</code><br><code>isFileTypeSupported([ :fileType = v, :stream = v ])</code></td><td><code>boolean isFileTypeSupported(Type fileType)</code><br><code>boolean isFileTypeSupported(Type fileType, AudioInputStream stream)</code></td></tr><tr><td><code>write</code></td><td><code>write(stream,fileType,out)</code></td><td><code>int write(AudioInputStream stream, Type fileType, OutputStream out)</code><br><code>int write(AudioInputStream stream, Type fileType, File out)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="FormatConversionProvider">FormatConversionProvider<a class="anchor" href="#FormatConversionProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.sound.sampled.spi.FormatConversionProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getAudioInputStream</code></td><td><code>getAudioInputStream(targetEncoding,sourceStream)</code></td><td><code>AudioInputStream getAudioInputStream(Encoding targetEncoding, AudioInputStream sourceStream)</code><br><code>AudioInputStream getAudioInputStream(AudioFormat targetFormat, AudioInputStream sourceStream)</code></td></tr><tr><td><code>getSourceEncodings</code></td><td><code>getSourceEncodings()</code></td><td><code>Encoding[] getSourceEncodings()</code></td></tr><tr><td><code>getTargetEncodings</code></td><td><code>getTargetEncodings(NULL)</code><br><code>getTargetEncodings(sourceFormat)</code></td><td><code>Encoding[] getTargetEncodings()</code><br><code>Encoding[] getTargetEncodings(AudioFormat sourceFormat)</code></td></tr><tr><td><code>getTargetFormats</code></td><td><code>getTargetFormats(targetEncoding,sourceFormat)</code></td><td><code>AudioFormat[] getTargetFormats(Encoding targetEncoding, AudioFormat sourceFormat)</code></td></tr><tr><td><code>isConversionSupported</code></td><td><code>isConversionSupported(targetEncoding,sourceFormat)</code></td><td><code>boolean isConversionSupported(Encoding targetEncoding, AudioFormat sourceFormat)</code><br><code>boolean isConversionSupported(AudioFormat targetFormat, AudioFormat sourceFormat)</code></td></tr><tr><td><code>isSourceEncodingSupported</code></td><td><code>isSourceEncodingSupported(sourceEncoding)</code></td><td><code>boolean isSourceEncodingSupported(Encoding sourceEncoding)</code></td></tr><tr><td><code>isTargetEncodingSupported</code></td><td><code>isTargetEncodingSupported(targetEncoding)</code></td><td><code>boolean isTargetEncodingSupported(Encoding targetEncoding)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="MixerProvider">MixerProvider<a class="anchor" href="#MixerProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.sound.sampled.spi.MixerProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getMixer</code></td><td><code>getMixer(info)</code></td><td><code>Mixer getMixer(Info info)</code></td></tr><tr><td><code>getMixerInfo</code></td><td><code>getMixerInfo()</code></td><td><code>Info[] getMixerInfo()</code></td></tr><tr><td><code>isMixerSupported</code></td><td><code>isMixerSupported(info)</code></td><td><code>boolean isMixerSupported(Info info)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+
+<div class="pager"></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

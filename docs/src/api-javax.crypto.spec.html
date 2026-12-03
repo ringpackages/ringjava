@@ -1,0 +1,176 @@
+---
+title: javax.crypto.spec
+lead: 22 classes of the module java.base.
+---
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.crypto.spec"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#ChaCha20ParameterSpec">ChaCha20ParameterSpec</a> <a href="#DESedeKeySpec">DESedeKeySpec</a> <a href="#DESKeySpec">DESKeySpec</a> <a href="#DHGenParameterSpec">DHGenParameterSpec</a> <a href="#DHParameterSpec">DHParameterSpec</a> <a href="#DHPrivateKeySpec">DHPrivateKeySpec</a> <a href="#DHPublicKeySpec">DHPublicKeySpec</a> <a href="#GCMParameterSpec">GCMParameterSpec</a> <a href="#HKDFParameterSpec">HKDFParameterSpec</a> <a href="#HKDFParameterSpecBuilder">HKDFParameterSpecBuilder</a> <a href="#HKDFParameterSpecExpand">HKDFParameterSpecExpand</a> <a href="#HKDFParameterSpecExtract">HKDFParameterSpecExtract</a> <a href="#HKDFParameterSpecExtractThenExpand">HKDFParameterSpecExtractThenExpand</a> <a href="#IvParameterSpec">IvParameterSpec</a> <a href="#OAEPParameterSpec">OAEPParameterSpec</a> <a href="#PBEKeySpec">PBEKeySpec</a> <a href="#PBEParameterSpec">PBEParameterSpec</a> <a href="#PSource">PSource</a> <a href="#PSourcePSpecified">PSourcePSpecified</a> <a href="#RC2ParameterSpec">RC2ParameterSpec</a> <a href="#RC5ParameterSpec">RC5ParameterSpec</a> <a href="#SecretKeySpec">SecretKeySpec</a> </div>
+<h2 id="ChaCha20ParameterSpec">ChaCha20ParameterSpec<a class="anchor" href="#ChaCha20ParameterSpec">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.crypto.spec.ChaCha20ParameterSpec</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.security.spec.html#AlgorithmParameterSpec">AlgorithmParameterSpec</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new ChaCha20ParameterSpec(byte[] nonce, int counter)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new ChaCha20ParameterSpec(args)</code> uses the constructor with the fewest parameters (at least one); <code>new ChaCha20ParameterSpec</code> makes the object with the constructor without parameters; the others: <code>(new ChaCha20ParameterSpec).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getCounter</code></td><td><code>getCounter()</code></td><td><code>int getCounter()</code></td></tr><tr><td><code>getNonce</code></td><td><code>getNonce()</code></td><td><code>byte[] getNonce()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="DESedeKeySpec">DESedeKeySpec<a class="anchor" href="#DESedeKeySpec">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.crypto.spec.DESedeKeySpec</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.security.spec.html#KeySpec">KeySpec</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new DESedeKeySpec(byte[] key)</code></td></tr><tr><td><code>new DESedeKeySpec(byte[] key, int offset)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new DESedeKeySpec(args)</code> uses the constructor with the fewest parameters (at least one); <code>new DESedeKeySpec</code> makes the object with the constructor without parameters; the others: <code>(new DESedeKeySpec).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>DES_EDE_KEY_LEN</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.DES_EDE_KEY_LEN</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getKey</code></td><td><code>getKey()</code></td><td><code>byte[] getKey()</code></td></tr><tr><td><code>isParityAdjusted</code></td><td><code>isParityAdjusted(key,offset)</code></td><td><code>static boolean isParityAdjusted(byte[] key, int offset)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="DESKeySpec">DESKeySpec<a class="anchor" href="#DESKeySpec">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.crypto.spec.DESKeySpec</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.security.spec.html#KeySpec">KeySpec</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new DESKeySpec(byte[] key)</code></td></tr><tr><td><code>new DESKeySpec(byte[] key, int offset)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new DESKeySpec(args)</code> uses the constructor with the fewest parameters (at least one); <code>new DESKeySpec</code> makes the object with the constructor without parameters; the others: <code>(new DESKeySpec).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>DES_KEY_LEN</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.DES_KEY_LEN</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getKey</code></td><td><code>getKey()</code></td><td><code>byte[] getKey()</code></td></tr><tr><td><code>isParityAdjusted</code></td><td><code>isParityAdjusted(key,offset)</code></td><td><code>static boolean isParityAdjusted(byte[] key, int offset)</code></td></tr><tr><td><code>isWeak</code></td><td><code>isWeak(key,offset)</code></td><td><code>static boolean isWeak(byte[] key, int offset)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="DHGenParameterSpec">DHGenParameterSpec<a class="anchor" href="#DHGenParameterSpec">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.crypto.spec.DHGenParameterSpec</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.security.spec.html#AlgorithmParameterSpec">AlgorithmParameterSpec</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new DHGenParameterSpec(int primeSize, int exponentSize)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new DHGenParameterSpec(args)</code> uses the constructor with the fewest parameters (at least one); <code>new DHGenParameterSpec</code> makes the object with the constructor without parameters; the others: <code>(new DHGenParameterSpec).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getExponentSize</code></td><td><code>getExponentSize()</code></td><td><code>int getExponentSize()</code></td></tr><tr><td><code>getPrimeSize</code></td><td><code>getPrimeSize()</code></td><td><code>int getPrimeSize()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="DHParameterSpec">DHParameterSpec<a class="anchor" href="#DHParameterSpec">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.crypto.spec.DHParameterSpec</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.security.spec.html#AlgorithmParameterSpec">AlgorithmParameterSpec</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new DHParameterSpec(BigInteger p, BigInteger g)</code></td></tr><tr><td><code>new DHParameterSpec(BigInteger p, BigInteger g, int l)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new DHParameterSpec(args)</code> uses the constructor with the fewest parameters (at least one); <code>new DHParameterSpec</code> makes the object with the constructor without parameters; the others: <code>(new DHParameterSpec).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getG</code></td><td><code>getG()</code></td><td><code>BigInteger getG()</code></td></tr><tr><td><code>getL</code></td><td><code>getL()</code></td><td><code>int getL()</code></td></tr><tr><td><code>getP</code></td><td><code>getP()</code></td><td><code>BigInteger getP()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="DHPrivateKeySpec">DHPrivateKeySpec<a class="anchor" href="#DHPrivateKeySpec">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.crypto.spec.DHPrivateKeySpec</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.security.spec.html#KeySpec">KeySpec</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new DHPrivateKeySpec(BigInteger x, BigInteger p, BigInteger g)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new DHPrivateKeySpec(args)</code> uses the constructor with the fewest parameters (at least one); <code>new DHPrivateKeySpec</code> makes the object with the constructor without parameters; the others: <code>(new DHPrivateKeySpec).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getG</code></td><td><code>getG()</code></td><td><code>BigInteger getG()</code></td></tr><tr><td><code>getP</code></td><td><code>getP()</code></td><td><code>BigInteger getP()</code></td></tr><tr><td><code>getX</code></td><td><code>getX()</code></td><td><code>BigInteger getX()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="DHPublicKeySpec">DHPublicKeySpec<a class="anchor" href="#DHPublicKeySpec">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.crypto.spec.DHPublicKeySpec</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.security.spec.html#KeySpec">KeySpec</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new DHPublicKeySpec(BigInteger y, BigInteger p, BigInteger g)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new DHPublicKeySpec(args)</code> uses the constructor with the fewest parameters (at least one); <code>new DHPublicKeySpec</code> makes the object with the constructor without parameters; the others: <code>(new DHPublicKeySpec).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getG</code></td><td><code>getG()</code></td><td><code>BigInteger getG()</code></td></tr><tr><td><code>getP</code></td><td><code>getP()</code></td><td><code>BigInteger getP()</code></td></tr><tr><td><code>getY</code></td><td><code>getY()</code></td><td><code>BigInteger getY()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="GCMParameterSpec">GCMParameterSpec<a class="anchor" href="#GCMParameterSpec">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.crypto.spec.GCMParameterSpec</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.security.spec.html#AlgorithmParameterSpec">AlgorithmParameterSpec</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new GCMParameterSpec(int tLen, byte[] src)</code></td></tr><tr><td><code>new GCMParameterSpec(int tLen, byte[] src, int offset, int len)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new GCMParameterSpec(args)</code> uses the constructor with the fewest parameters (at least one); <code>new GCMParameterSpec</code> makes the object with the constructor without parameters; the others: <code>(new GCMParameterSpec).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getIV</code></td><td><code>getIV()</code></td><td><code>byte[] getIV()</code></td></tr><tr><td><code>getTLen</code></td><td><code>getTLen()</code></td><td><code>int getTLen()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="HKDFParameterSpec">HKDFParameterSpec<a class="anchor" href="#HKDFParameterSpec">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.crypto.spec.HKDFParameterSpec</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.security.spec.html#AlgorithmParameterSpec">AlgorithmParameterSpec</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>expandOnly</code></td><td><code>expandOnly(prk,info,length)</code></td><td><code>static Expand expandOnly(SecretKey prk, byte[] info, int length)</code></td></tr><tr><td><code>ofExtract</code></td><td><code>ofExtract()</code></td><td><code>static Builder ofExtract()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="HKDFParameterSpecBuilder">HKDFParameterSpecBuilder<a class="anchor" href="#HKDFParameterSpecBuilder">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.crypto.spec.HKDFParameterSpec$Builder</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>addIKM</code></td><td><code>addIKM(ikm)</code></td><td><code>Builder addIKM(SecretKey ikm)</code><br><code>Builder addIKM(byte[] ikm)</code></td></tr><tr><td><code>addSalt</code></td><td><code>addSalt(salt)</code></td><td><code>Builder addSalt(SecretKey salt)</code><br><code>Builder addSalt(byte[] salt)</code></td></tr><tr><td><code>extractOnly</code></td><td><code>extractOnly()</code></td><td><code>Extract extractOnly()</code></td></tr><tr><td><code>thenExpand</code></td><td><code>thenExpand(info,length)</code></td><td><code>ExtractThenExpand thenExpand(byte[] info, int length)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="HKDFParameterSpecExpand">HKDFParameterSpecExpand<a class="anchor" href="#HKDFParameterSpecExpand">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.crypto.spec.HKDFParameterSpec$Expand</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.crypto.spec.html#HKDFParameterSpec">HKDFParameterSpec</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>info</code></td><td><code>info()</code></td><td><code>byte[] info()</code></td></tr><tr><td><code>length</code></td><td><code>length()</code></td><td><code>int length()</code></td></tr><tr><td><code>prk</code></td><td><code>prk()</code></td><td><code>SecretKey prk()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="HKDFParameterSpecExtract">HKDFParameterSpecExtract<a class="anchor" href="#HKDFParameterSpecExtract">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.crypto.spec.HKDFParameterSpec$Extract</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.crypto.spec.html#HKDFParameterSpec">HKDFParameterSpec</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>ikms</code></td><td><code>ikms()</code></td><td><code>List ikms()</code></td></tr><tr><td><code>salts</code></td><td><code>salts()</code></td><td><code>List salts()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="HKDFParameterSpecExtractThenExpand">HKDFParameterSpecExtractThenExpand<a class="anchor" href="#HKDFParameterSpecExtractThenExpand">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.crypto.spec.HKDFParameterSpec$ExtractThenExpand</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.crypto.spec.html#HKDFParameterSpec">HKDFParameterSpec</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>ikms</code></td><td><code>ikms()</code></td><td><code>List ikms()</code></td></tr><tr><td><code>info</code></td><td><code>info()</code></td><td><code>byte[] info()</code></td></tr><tr><td><code>length</code></td><td><code>length()</code></td><td><code>int length()</code></td></tr><tr><td><code>salts</code></td><td><code>salts()</code></td><td><code>List salts()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="IvParameterSpec">IvParameterSpec<a class="anchor" href="#IvParameterSpec">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.crypto.spec.IvParameterSpec</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.security.spec.html#AlgorithmParameterSpec">AlgorithmParameterSpec</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new IvParameterSpec(byte[] iv)</code></td></tr><tr><td><code>new IvParameterSpec(byte[] iv, int offset, int len)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new IvParameterSpec(args)</code> uses the constructor with the fewest parameters (at least one); <code>new IvParameterSpec</code> makes the object with the constructor without parameters; the others: <code>(new IvParameterSpec).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getIV</code></td><td><code>getIV()</code></td><td><code>byte[] getIV()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="OAEPParameterSpec">OAEPParameterSpec<a class="anchor" href="#OAEPParameterSpec">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.crypto.spec.OAEPParameterSpec</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.security.spec.html#AlgorithmParameterSpec">AlgorithmParameterSpec</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new OAEPParameterSpec(String mdName, String mgfName, AlgorithmParameterSpec mgfSpec, PSource pSrc)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new OAEPParameterSpec(args)</code> uses the constructor with the fewest parameters (at least one); <code>new OAEPParameterSpec</code> makes the object with the constructor without parameters; the others: <code>(new OAEPParameterSpec).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>DEFAULT</code></td><td><code>OAEPParameterSpec</code></td><td>constant · static</td><td><code>o.DEFAULT</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getDigestAlgorithm</code></td><td><code>getDigestAlgorithm()</code></td><td><code>String getDigestAlgorithm()</code></td></tr><tr><td><code>getMGFAlgorithm</code></td><td><code>getMGFAlgorithm()</code></td><td><code>String getMGFAlgorithm()</code></td></tr><tr><td><code>getMGFParameters</code></td><td><code>getMGFParameters()</code></td><td><code>AlgorithmParameterSpec getMGFParameters()</code></td></tr><tr><td><code>getPSource</code></td><td><code>getPSource()</code></td><td><code>PSource getPSource()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="PBEKeySpec">PBEKeySpec<a class="anchor" href="#PBEKeySpec">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.crypto.spec.PBEKeySpec</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.security.spec.html#KeySpec">KeySpec</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new PBEKeySpec(char[] password)</code></td></tr><tr><td><code>new PBEKeySpec(char[] password, byte[] salt, int iterationCount)</code></td></tr><tr><td><code>new PBEKeySpec(char[] password, byte[] salt, int iterationCount, int keyLength)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new PBEKeySpec(args)</code> uses the constructor with the fewest parameters (at least one); <code>new PBEKeySpec</code> makes the object with the constructor without parameters; the others: <code>(new PBEKeySpec).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>clearPassword</code></td><td><code>clearPassword()</code></td><td><code>void clearPassword()</code></td></tr><tr><td><code>getIterationCount</code></td><td><code>getIterationCount()</code></td><td><code>int getIterationCount()</code></td></tr><tr><td><code>getKeyLength</code></td><td><code>getKeyLength()</code></td><td><code>int getKeyLength()</code></td></tr><tr><td><code>getPassword</code></td><td><code>getPassword()</code></td><td><code>char[] getPassword()</code></td></tr><tr><td><code>getSalt</code></td><td><code>getSalt()</code></td><td><code>byte[] getSalt()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="PBEParameterSpec">PBEParameterSpec<a class="anchor" href="#PBEParameterSpec">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.crypto.spec.PBEParameterSpec</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.security.spec.html#AlgorithmParameterSpec">AlgorithmParameterSpec</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new PBEParameterSpec(byte[] salt, int iterationCount)</code></td></tr><tr><td><code>new PBEParameterSpec(byte[] salt, int iterationCount, AlgorithmParameterSpec paramSpec)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new PBEParameterSpec(args)</code> uses the constructor with the fewest parameters (at least one); <code>new PBEParameterSpec</code> makes the object with the constructor without parameters; the others: <code>(new PBEParameterSpec).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getIterationCount</code></td><td><code>getIterationCount()</code></td><td><code>int getIterationCount()</code></td></tr><tr><td><code>getParameterSpec</code></td><td><code>getParameterSpec()</code></td><td><code>AlgorithmParameterSpec getParameterSpec()</code></td></tr><tr><td><code>getSalt</code></td><td><code>getSalt()</code></td><td><code>byte[] getSalt()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="PSource">PSource<a class="anchor" href="#PSource">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.crypto.spec.PSource</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getAlgorithm</code></td><td><code>getAlgorithm()</code></td><td><code>String getAlgorithm()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="PSourcePSpecified">PSourcePSpecified<a class="anchor" href="#PSourcePSpecified">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-javax.crypto.spec.html#PSource">PSource</a> · <code>javax.crypto.spec.PSource$PSpecified</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new PSourcePSpecified(byte[] p)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new PSourcePSpecified(args)</code> uses the constructor with the fewest parameters (at least one); <code>new PSourcePSpecified</code> makes the object with the constructor without parameters; the others: <code>(new PSourcePSpecified).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>DEFAULT</code></td><td><code>PSpecified</code></td><td>constant · static</td><td><code>o.DEFAULT</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getValue</code></td><td><code>getValue()</code></td><td><code>byte[] getValue()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.crypto.spec.html#PSource">PSource</a> are inherited.</p>
+</div></details>
+<h2 id="RC2ParameterSpec">RC2ParameterSpec<a class="anchor" href="#RC2ParameterSpec">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.crypto.spec.RC2ParameterSpec</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.security.spec.html#AlgorithmParameterSpec">AlgorithmParameterSpec</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new RC2ParameterSpec(int effectiveKeyBits)</code></td></tr><tr><td><code>new RC2ParameterSpec(int effectiveKeyBits, byte[] iv)</code></td></tr><tr><td><code>new RC2ParameterSpec(int effectiveKeyBits, byte[] iv, int offset)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new RC2ParameterSpec(args)</code> uses the constructor with the fewest parameters (at least one); <code>new RC2ParameterSpec</code> makes the object with the constructor without parameters; the others: <code>(new RC2ParameterSpec).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getEffectiveKeyBits</code></td><td><code>getEffectiveKeyBits()</code></td><td><code>int getEffectiveKeyBits()</code></td></tr><tr><td><code>getIV</code></td><td><code>getIV()</code></td><td><code>byte[] getIV()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="RC5ParameterSpec">RC5ParameterSpec<a class="anchor" href="#RC5ParameterSpec">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.crypto.spec.RC5ParameterSpec</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.security.spec.html#AlgorithmParameterSpec">AlgorithmParameterSpec</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new RC5ParameterSpec(int version, int rounds, int wordSize)</code></td></tr><tr><td><code>new RC5ParameterSpec(int version, int rounds, int wordSize, byte[] iv)</code></td></tr><tr><td><code>new RC5ParameterSpec(int version, int rounds, int wordSize, byte[] iv, int offset)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new RC5ParameterSpec(args)</code> uses the constructor with the fewest parameters (at least one); <code>new RC5ParameterSpec</code> makes the object with the constructor without parameters; the others: <code>(new RC5ParameterSpec).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getIV</code></td><td><code>getIV()</code></td><td><code>byte[] getIV()</code></td></tr><tr><td><code>getRounds</code></td><td><code>getRounds()</code></td><td><code>int getRounds()</code></td></tr><tr><td><code>getVersion</code></td><td><code>getVersion()</code></td><td><code>int getVersion()</code></td></tr><tr><td><code>getWordSize</code></td><td><code>getWordSize()</code></td><td><code>int getWordSize()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="SecretKeySpec">SecretKeySpec<a class="anchor" href="#SecretKeySpec">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.crypto.spec.SecretKeySpec</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.security.spec.html#KeySpec">KeySpec</a>, <a href="api-javax.crypto.html#SecretKey">SecretKey</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new SecretKeySpec(byte[] key, String algorithm)</code></td></tr><tr><td><code>new SecretKeySpec(byte[] key, int offset, int len, String algorithm)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new SecretKeySpec(args)</code> uses the constructor with the fewest parameters (at least one); <code>new SecretKeySpec</code> makes the object with the constructor without parameters; the others: <code>(new SecretKeySpec).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>serialVersionUID</code></td><td><code>long</code></td><td>constant · static</td><td><code>o.serialVersionUID</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>destroy</code></td><td><code>destroy()</code></td><td><code>void destroy()</code></td></tr><tr><td><code>getAlgorithm</code></td><td><code>getAlgorithm()</code></td><td><code>String getAlgorithm()</code></td></tr><tr><td><code>getEncoded</code></td><td><code>getEncoded()</code></td><td><code>byte[] getEncoded()</code></td></tr><tr><td><code>getFormat</code></td><td><code>getFormat()</code></td><td><code>String getFormat()</code></td></tr><tr><td><code>isDestroyed</code></td><td><code>isDestroyed()</code></td><td><code>boolean isDestroyed()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>java.lang.module · RingJava</title>
+<meta name="description" content="19 classes of the module java.base.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>java.lang.module</h1><p class="lead">19 classes of the module java.base.</p>
+
+
+<p>Load them with:</p>
+<pre><code>using {
+	"java.lang.module"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#Configuration">Configuration</a> <a href="#FindException">FindException</a> <a href="#InvalidModuleDescriptorException">InvalidModuleDescriptorException</a> <a href="#ModuleDescriptor">ModuleDescriptor</a> <a href="#ModuleDescriptorBuilder">ModuleDescriptorBuilder</a> <a href="#ModuleDescriptorExports">ModuleDescriptorExports</a> <a href="#ModuleDescriptorExportsModifier">ModuleDescriptorExportsModifier</a> <a href="#ModuleDescriptorModifier">ModuleDescriptorModifier</a> <a href="#ModuleDescriptorOpens">ModuleDescriptorOpens</a> <a href="#ModuleDescriptorOpensModifier">ModuleDescriptorOpensModifier</a> <a href="#ModuleDescriptorProvides">ModuleDescriptorProvides</a> <a href="#ModuleDescriptorRequires">ModuleDescriptorRequires</a> <a href="#ModuleDescriptorRequiresModifier">ModuleDescriptorRequiresModifier</a> <a href="#ModuleDescriptorVersion">ModuleDescriptorVersion</a> <a href="#ModuleFinder">ModuleFinder</a> <a href="#ModuleReader">ModuleReader</a> <a href="#ModuleReference">ModuleReference</a> <a href="#ResolutionException">ResolutionException</a> <a href="#ResolvedModule">ResolvedModule</a> </div>
+<h2 id="Configuration">Configuration<a class="anchor" href="#Configuration">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.lang.module.Configuration</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>empty</code></td><td><code>empty()</code></td><td><code>static Configuration empty()</code></td></tr><tr><td><code>findModule</code></td><td><code>findModule(name)</code></td><td><code>Optional findModule(String name)</code></td></tr><tr><td><code>modules</code></td><td><code>modules()</code></td><td><code>Set modules()</code></td></tr><tr><td><code>parents</code></td><td><code>parents()</code></td><td><code>List parents()</code></td></tr><tr><td><code>resolve</code></td><td><code>resolve([before,after,roots])</code><br><code>resolve([ :before = v, :after = v, :roots = v ])</code><br><code>resolve([before,parents,after,roots])</code><br><code>resolve([ :before = v, :parents = v, :after = v, :roots = v ])</code></td><td><code>Configuration resolve(ModuleFinder before, ModuleFinder after, Collection roots)</code><br><code>static Configuration resolve(ModuleFinder before, List parents, ModuleFinder after, Collection roots)</code></td></tr><tr><td><code>resolveAndBind</code></td><td><code>resolveAndBind([before,after,roots])</code><br><code>resolveAndBind([ :before = v, :after = v, :roots = v ])</code><br><code>resolveAndBind([before,parents,after,roots])</code><br><code>resolveAndBind([ :before = v, :parents = v, :after = v, :roots = v ])</code></td><td><code>Configuration resolveAndBind(ModuleFinder before, ModuleFinder after, Collection roots)</code><br><code>static Configuration resolveAndBind(ModuleFinder before, List parents, ModuleFinder after, Collection roots)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="FindException">FindException<a class="anchor" href="#FindException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#RuntimeException">RuntimeException</a> · <code>java.lang.module.FindException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new FindException()</code></td></tr><tr><td><code>new FindException(Throwable cause)</code></td></tr><tr><td><code>new FindException(String msg)</code></td></tr><tr><td><code>new FindException(String msg, Throwable cause)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new FindException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new FindException</code> makes the object with the constructor without parameters; the others: <code>(new FindException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#RuntimeException">RuntimeException</a> are inherited.</p>
+</div></details>
+<h2 id="InvalidModuleDescriptorException">InvalidModuleDescriptorException<a class="anchor" href="#InvalidModuleDescriptorException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#RuntimeException">RuntimeException</a> · <code>java.lang.module.InvalidModuleDescriptorException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new InvalidModuleDescriptorException()</code></td></tr><tr><td><code>new InvalidModuleDescriptorException(String msg)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new InvalidModuleDescriptorException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new InvalidModuleDescriptorException</code> makes the object with the constructor without parameters; the others: <code>(new InvalidModuleDescriptorException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#RuntimeException">RuntimeException</a> are inherited.</p>
+</div></details>
+<h2 id="ModuleDescriptor">ModuleDescriptor<a class="anchor" href="#ModuleDescriptor">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.lang.module.ModuleDescriptor</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.lang.html#Comparable">Comparable</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>accessFlags</code></td><td><code>accessFlags()</code></td><td><code>Set accessFlags()</code></td></tr><tr><td><code>compareTo</code></td><td><code>compareTo(that)</code></td><td><code>int compareTo(ModuleDescriptor that)</code></td></tr><tr><td><code>exports</code></td><td><code>exports()</code></td><td><code>Set exports()</code></td></tr><tr><td><code>isAutomatic</code></td><td><code>isAutomatic()</code></td><td><code>boolean isAutomatic()</code></td></tr><tr><td><code>isOpen</code></td><td><code>isOpen()</code></td><td><code>boolean isOpen()</code></td></tr><tr><td><code>mainClass</code></td><td><code>mainClass()</code></td><td><code>Optional mainClass()</code></td></tr><tr><td><code>modifiers</code></td><td><code>modifiers()</code></td><td><code>Set modifiers()</code></td></tr><tr><td><code>name</code></td><td><code>name()</code></td><td><code>String name()</code></td></tr><tr><td><code>newAutomaticModule</code></td><td><code>newAutomaticModule(name)</code></td><td><code>static Builder newAutomaticModule(String name)</code></td></tr><tr><td><code>newModule</code></td><td><code>newModule(name)</code><br><code>newModule([name,ms])</code><br><code>newModule([ :name = v, :ms = v ])</code></td><td><code>static Builder newModule(String name)</code><br><code>static Builder newModule(String name, Set ms)</code></td></tr><tr><td><code>newOpenModule</code></td><td><code>newOpenModule(name)</code></td><td><code>static Builder newOpenModule(String name)</code></td></tr><tr><td><code>opens</code></td><td><code>opens()</code></td><td><code>Set opens()</code></td></tr><tr><td><code>packages</code></td><td><code>packages()</code></td><td><code>Set packages()</code></td></tr><tr><td><code>provides</code></td><td><code>provides()</code></td><td><code>Set provides()</code></td></tr><tr><td><code>rawVersion</code></td><td><code>rawVersion()</code></td><td><code>Optional rawVersion()</code></td></tr><tr><td><code>read</code></td><td><code>read(in)</code><br><code>read([in,packageFinder])</code><br><code>read([ :in = v, :packageFinder = v ])</code></td><td><code>static ModuleDescriptor read(InputStream in)</code><br><code>static ModuleDescriptor read(ByteBuffer bb)</code><br><code>static ModuleDescriptor read(InputStream in, Supplier packageFinder)</code><br><code>static ModuleDescriptor read(ByteBuffer bb, Supplier packageFinder)</code></td></tr><tr><td><code>requires</code></td><td><code>requires()</code></td><td><code>Set requires()</code></td></tr><tr><td><code>toNameAndVersion</code></td><td><code>toNameAndVersion()</code></td><td><code>String toNameAndVersion()</code></td></tr><tr><td><code>uses</code></td><td><code>uses()</code></td><td><code>Set uses()</code></td></tr><tr><td><code>version</code></td><td><code>version()</code></td><td><code>Optional version()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="ModuleDescriptorBuilder">ModuleDescriptorBuilder<a class="anchor" href="#ModuleDescriptorBuilder">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.lang.module.ModuleDescriptor$Builder</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>build</code></td><td><code>build()</code></td><td><code>ModuleDescriptor build()</code></td></tr><tr><td><code>exports</code></td><td><code>exports(pn)</code><br><code>exports([ms,pn])</code><br><code>exports([ :ms = v, :pn = v ])</code><br><code>exports([ms,pn,targets])</code><br><code>exports([ :ms = v, :pn = v, :targets = v ])</code></td><td><code>Builder exports(String pn)</code><br><code>Builder exports(Exports e)</code><br><code>Builder exports(Set ms, String pn)</code><br><code>Builder exports(String pn, Set targets)</code><br><code>Builder exports(Set ms, String pn, Set targets)</code></td></tr><tr><td><code>mainClass</code></td><td><code>mainClass(mc)</code></td><td><code>Builder mainClass(String mc)</code></td></tr><tr><td><code>opens</code></td><td><code>opens(pn)</code><br><code>opens([pn,targets])</code><br><code>opens([ :pn = v, :targets = v ])</code><br><code>opens([ms,pn,targets])</code><br><code>opens([ :ms = v, :pn = v, :targets = v ])</code></td><td><code>Builder opens(String pn)</code><br><code>Builder opens(Opens obj)</code><br><code>Builder opens(String pn, Set targets)</code><br><code>Builder opens(Set ms, String pn)</code><br><code>Builder opens(Set ms, String pn, Set targets)</code></td></tr><tr><td><code>packages</code></td><td><code>packages(pns)</code></td><td><code>Builder packages(Set pns)</code></td></tr><tr><td><code>provides</code></td><td><code>provides(p)</code><br><code>provides([service,providers])</code><br><code>provides([ :service = v, :providers = v ])</code></td><td><code>Builder provides(Provides p)</code><br><code>Builder provides(String service, List providers)</code></td></tr><tr><td><code>requires</code></td><td><code>requires(req)</code><br><code>requires([ms,mn])</code><br><code>requires([ :ms = v, :mn = v ])</code><br><code>requires([ms,mn,compiledVersion])</code><br><code>requires([ :ms = v, :mn = v, :compiledVersion = v ])</code></td><td><code>Builder requires(Requires req)</code><br><code>Builder requires(String mn)</code><br><code>Builder requires(Set ms, String mn)</code><br><code>Builder requires(Set ms, String mn, Version compiledVersion)</code></td></tr><tr><td><code>uses</code></td><td><code>uses(service)</code></td><td><code>Builder uses(String service)</code></td></tr><tr><td><code>version</code></td><td><code>version(vs)</code></td><td><code>Builder version(String vs)</code><br><code>Builder version(Version v)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="ModuleDescriptorExports">ModuleDescriptorExports<a class="anchor" href="#ModuleDescriptorExports">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.lang.module.ModuleDescriptor$Exports</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.lang.html#Comparable">Comparable</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>accessFlags</code></td><td><code>accessFlags()</code></td><td><code>Set accessFlags()</code></td></tr><tr><td><code>compareTo</code></td><td><code>compareTo(that)</code></td><td><code>int compareTo(Exports that)</code></td></tr><tr><td><code>isQualified</code></td><td><code>isQualified()</code></td><td><code>boolean isQualified()</code></td></tr><tr><td><code>modifiers</code></td><td><code>modifiers()</code></td><td><code>Set modifiers()</code></td></tr><tr><td><code>source</code></td><td><code>source()</code></td><td><code>String source()</code></td></tr><tr><td><code>targets</code></td><td><code>targets()</code></td><td><code>Set targets()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="ModuleDescriptorExportsModifier">ModuleDescriptorExportsModifier<a class="anchor" href="#ModuleDescriptorExportsModifier">#</a></h2>
+<details class="cls"><summary><span class="muted">enum · extends <a href="api-java.lang.html#Enum">Enum</a> · <code>java.lang.module.ModuleDescriptor$Exports$Modifier</code></span></summary><div class="clsbody">
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>SYNTHETIC</code></td><td><code>Modifier</code></td><td>constant · static</td><td><code>o.SYNTHETIC</code></td></tr><tr><td><code>MANDATED</code></td><td><code>Modifier</code></td><td>constant · static</td><td><code>o.MANDATED</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>valueOf</code></td><td><code>valueOf(p1)</code><br><code>valueOf([enumClass,name])</code><br><code>valueOf([ :enumClass = v, :name = v ])</code></td><td><code>static Modifier valueOf(String p1)</code><br><code>static Enum valueOf(Class enumClass, String name)</code></td></tr><tr><td><code>values</code></td><td><code>values()</code></td><td><code>static Modifier[] values()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Enum">Enum</a> are inherited.</p>
+</div></details>
+<h2 id="ModuleDescriptorModifier">ModuleDescriptorModifier<a class="anchor" href="#ModuleDescriptorModifier">#</a></h2>
+<details class="cls"><summary><span class="muted">enum · extends <a href="api-java.lang.html#Enum">Enum</a> · <code>java.lang.module.ModuleDescriptor$Modifier</code></span></summary><div class="clsbody">
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>OPEN</code></td><td><code>Modifier</code></td><td>constant · static</td><td><code>o.OPEN</code></td></tr><tr><td><code>AUTOMATIC</code></td><td><code>Modifier</code></td><td>constant · static</td><td><code>o.AUTOMATIC</code></td></tr><tr><td><code>SYNTHETIC</code></td><td><code>Modifier</code></td><td>constant · static</td><td><code>o.SYNTHETIC</code></td></tr><tr><td><code>MANDATED</code></td><td><code>Modifier</code></td><td>constant · static</td><td><code>o.MANDATED</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>valueOf</code></td><td><code>valueOf(p1)</code><br><code>valueOf([enumClass,name])</code><br><code>valueOf([ :enumClass = v, :name = v ])</code></td><td><code>static Modifier valueOf(String p1)</code><br><code>static Enum valueOf(Class enumClass, String name)</code></td></tr><tr><td><code>values</code></td><td><code>values()</code></td><td><code>static Modifier[] values()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Enum">Enum</a> are inherited.</p>
+</div></details>
+<h2 id="ModuleDescriptorOpens">ModuleDescriptorOpens<a class="anchor" href="#ModuleDescriptorOpens">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.lang.module.ModuleDescriptor$Opens</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.lang.html#Comparable">Comparable</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>accessFlags</code></td><td><code>accessFlags()</code></td><td><code>Set accessFlags()</code></td></tr><tr><td><code>compareTo</code></td><td><code>compareTo(that)</code></td><td><code>int compareTo(Opens that)</code></td></tr><tr><td><code>isQualified</code></td><td><code>isQualified()</code></td><td><code>boolean isQualified()</code></td></tr><tr><td><code>modifiers</code></td><td><code>modifiers()</code></td><td><code>Set modifiers()</code></td></tr><tr><td><code>source</code></td><td><code>source()</code></td><td><code>String source()</code></td></tr><tr><td><code>targets</code></td><td><code>targets()</code></td><td><code>Set targets()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="ModuleDescriptorOpensModifier">ModuleDescriptorOpensModifier<a class="anchor" href="#ModuleDescriptorOpensModifier">#</a></h2>
+<details class="cls"><summary><span class="muted">enum · extends <a href="api-java.lang.html#Enum">Enum</a> · <code>java.lang.module.ModuleDescriptor$Opens$Modifier</code></span></summary><div class="clsbody">
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>SYNTHETIC</code></td><td><code>Modifier</code></td><td>constant · static</td><td><code>o.SYNTHETIC</code></td></tr><tr><td><code>MANDATED</code></td><td><code>Modifier</code></td><td>constant · static</td><td><code>o.MANDATED</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>valueOf</code></td><td><code>valueOf(p1)</code><br><code>valueOf([enumClass,name])</code><br><code>valueOf([ :enumClass = v, :name = v ])</code></td><td><code>static Modifier valueOf(String p1)</code><br><code>static Enum valueOf(Class enumClass, String name)</code></td></tr><tr><td><code>values</code></td><td><code>values()</code></td><td><code>static Modifier[] values()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Enum">Enum</a> are inherited.</p>
+</div></details>
+<h2 id="ModuleDescriptorProvides">ModuleDescriptorProvides<a class="anchor" href="#ModuleDescriptorProvides">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.lang.module.ModuleDescriptor$Provides</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.lang.html#Comparable">Comparable</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>compareTo</code></td><td><code>compareTo(that)</code></td><td><code>int compareTo(Provides that)</code></td></tr><tr><td><code>providers</code></td><td><code>providers()</code></td><td><code>List providers()</code></td></tr><tr><td><code>service</code></td><td><code>service()</code></td><td><code>String service()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="ModuleDescriptorRequires">ModuleDescriptorRequires<a class="anchor" href="#ModuleDescriptorRequires">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.lang.module.ModuleDescriptor$Requires</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.lang.html#Comparable">Comparable</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>accessFlags</code></td><td><code>accessFlags()</code></td><td><code>Set accessFlags()</code></td></tr><tr><td><code>compareTo</code></td><td><code>compareTo(that)</code></td><td><code>int compareTo(Requires that)</code></td></tr><tr><td><code>compiledVersion</code></td><td><code>compiledVersion()</code></td><td><code>Optional compiledVersion()</code></td></tr><tr><td><code>modifiers</code></td><td><code>modifiers()</code></td><td><code>Set modifiers()</code></td></tr><tr><td><code>name</code></td><td><code>name()</code></td><td><code>String name()</code></td></tr><tr><td><code>rawCompiledVersion</code></td><td><code>rawCompiledVersion()</code></td><td><code>Optional rawCompiledVersion()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="ModuleDescriptorRequiresModifier">ModuleDescriptorRequiresModifier<a class="anchor" href="#ModuleDescriptorRequiresModifier">#</a></h2>
+<details class="cls"><summary><span class="muted">enum · extends <a href="api-java.lang.html#Enum">Enum</a> · <code>java.lang.module.ModuleDescriptor$Requires$Modifier</code></span></summary><div class="clsbody">
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>TRANSITIVE</code></td><td><code>Modifier</code></td><td>constant · static</td><td><code>o.TRANSITIVE</code></td></tr><tr><td><code>STATIC</code></td><td><code>Modifier</code></td><td>constant · static</td><td><code>o.STATIC</code></td></tr><tr><td><code>SYNTHETIC</code></td><td><code>Modifier</code></td><td>constant · static</td><td><code>o.SYNTHETIC</code></td></tr><tr><td><code>MANDATED</code></td><td><code>Modifier</code></td><td>constant · static</td><td><code>o.MANDATED</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>valueOf</code></td><td><code>valueOf(p1)</code><br><code>valueOf([enumClass,name])</code><br><code>valueOf([ :enumClass = v, :name = v ])</code></td><td><code>static Modifier valueOf(String p1)</code><br><code>static Enum valueOf(Class enumClass, String name)</code></td></tr><tr><td><code>values</code></td><td><code>values()</code></td><td><code>static Modifier[] values()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Enum">Enum</a> are inherited.</p>
+</div></details>
+<h2 id="ModuleDescriptorVersion">ModuleDescriptorVersion<a class="anchor" href="#ModuleDescriptorVersion">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.lang.module.ModuleDescriptor$Version</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.lang.html#Comparable">Comparable</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>compareTo</code></td><td><code>compareTo(that)</code></td><td><code>int compareTo(Version that)</code></td></tr><tr><td><code>parse</code></td><td><code>parse(v)</code></td><td><code>static Version parse(String v)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="ModuleFinder">ModuleFinder<a class="anchor" href="#ModuleFinder">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.module.ModuleFinder</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>compose</code></td><td><code>compose(finders)</code></td><td><code>static ModuleFinder compose(ModuleFinder[] finders)</code></td></tr><tr><td><code>find</code></td><td><code>find(name)</code></td><td><code>Optional find(String name)</code></td></tr><tr><td><code>findAll</code></td><td><code>findAll()</code></td><td><code>Set findAll()</code></td></tr><tr><td><code>of</code></td><td><code>of(entries)</code></td><td><code>static ModuleFinder of(Path[] entries)</code></td></tr><tr><td><code>ofSystem</code></td><td><code>ofSystem()</code></td><td><code>static ModuleFinder ofSystem()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ModuleReader">ModuleReader<a class="anchor" href="#ModuleReader">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.module.ModuleReader</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.io.html#Closeable">Closeable</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>close</code></td><td><code>close()</code></td><td><code>void close()</code></td></tr><tr><td><code>find</code></td><td><code>find(name)</code></td><td><code>Optional find(String name)</code></td></tr><tr><td><code>list</code></td><td><code>list()</code></td><td><code>Stream list()</code></td></tr><tr><td><code>open</code></td><td><code>open(name)</code></td><td><code>Optional open(String name)</code></td></tr><tr><td><code>read</code></td><td><code>read(name)</code></td><td><code>Optional read(String name)</code></td></tr><tr><td><code>release</code></td><td><code>release(bb)</code></td><td><code>void release(ByteBuffer bb)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ModuleReference">ModuleReference<a class="anchor" href="#ModuleReference">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.lang.module.ModuleReference</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>descriptor</code></td><td><code>descriptor()</code></td><td><code>ModuleDescriptor descriptor()</code></td></tr><tr><td><code>location</code></td><td><code>location()</code></td><td><code>Optional location()</code></td></tr><tr><td><code>open</code></td><td><code>open()</code></td><td><code>ModuleReader open()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="ResolutionException">ResolutionException<a class="anchor" href="#ResolutionException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#RuntimeException">RuntimeException</a> · <code>java.lang.module.ResolutionException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new ResolutionException()</code></td></tr><tr><td><code>new ResolutionException(Throwable cause)</code></td></tr><tr><td><code>new ResolutionException(String msg)</code></td></tr><tr><td><code>new ResolutionException(String msg, Throwable cause)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new ResolutionException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new ResolutionException</code> makes the object with the constructor without parameters; the others: <code>(new ResolutionException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#RuntimeException">RuntimeException</a> are inherited.</p>
+</div></details>
+<h2 id="ResolvedModule">ResolvedModule<a class="anchor" href="#ResolvedModule">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.lang.module.ResolvedModule</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>configuration</code></td><td><code>configuration()</code></td><td><code>Configuration configuration()</code></td></tr><tr><td><code>name</code></td><td><code>name()</code></td><td><code>String name()</code></td></tr><tr><td><code>reads</code></td><td><code>reads()</code></td><td><code>Set reads()</code></td></tr><tr><td><code>reference</code></td><td><code>reference()</code></td><td><code>ModuleReference reference()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+
+<div class="pager"></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

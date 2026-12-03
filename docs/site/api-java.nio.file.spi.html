@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>java.nio.file.spi · RingJava</title>
+<meta name="description" content="2 classes of the module java.base.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>java.nio.file.spi</h1><p class="lead">2 classes of the module java.base.</p>
+
+
+<p>Load them with:</p>
+<pre><code>using {
+	"java.nio.file.spi"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#FileSystemProvider">FileSystemProvider</a> <a href="#FileTypeDetector">FileTypeDetector</a> </div>
+<h2 id="FileSystemProvider">FileSystemProvider<a class="anchor" href="#FileSystemProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.nio.file.spi.FileSystemProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>checkAccess</code></td><td><code>checkAccess(path,modes)</code></td><td><code>void checkAccess(Path path, AccessMode[] modes)</code></td></tr><tr><td><code>copy</code></td><td><code>copy(source,target,options)</code></td><td><code>void copy(Path source, Path target, CopyOption[] options)</code></td></tr><tr><td><code>createDirectory</code></td><td><code>createDirectory(dir,attrs)</code></td><td><code>void createDirectory(Path dir, FileAttribute[] attrs)</code></td></tr><tr><td><code>createLink</code></td><td><code>createLink(link,existing)</code></td><td><code>void createLink(Path link, Path existing)</code></td></tr><tr><td><code>createSymbolicLink</code></td><td><code>createSymbolicLink(link,target,attrs)</code></td><td><code>void createSymbolicLink(Path link, Path target, FileAttribute[] attrs)</code></td></tr><tr><td><code>delete</code></td><td><code>delete(path)</code></td><td><code>void delete(Path path)</code></td></tr><tr><td><code>deleteIfExists</code></td><td><code>deleteIfExists(path)</code></td><td><code>boolean deleteIfExists(Path path)</code></td></tr><tr><td><code>exists</code></td><td><code>exists(path,options)</code></td><td><code>boolean exists(Path path, LinkOption[] options)</code></td></tr><tr><td><code>getFileAttributeView</code></td><td><code>getFileAttributeView(path,type,options)</code></td><td><code>FileAttributeView getFileAttributeView(Path path, Class type, LinkOption[] options)</code></td></tr><tr><td><code>getFileStore</code></td><td><code>getFileStore(path)</code></td><td><code>FileStore getFileStore(Path path)</code></td></tr><tr><td><code>getFileSystem</code></td><td><code>getFileSystem(uri)</code></td><td><code>FileSystem getFileSystem(URI uri)</code></td></tr><tr><td><code>getPath</code></td><td><code>getPath(uri)</code></td><td><code>Path getPath(URI uri)</code></td></tr><tr><td><code>getScheme</code></td><td><code>getScheme()</code></td><td><code>String getScheme()</code></td></tr><tr><td><code>installedProviders</code></td><td><code>installedProviders()</code></td><td><code>static List installedProviders()</code></td></tr><tr><td><code>isHidden</code></td><td><code>isHidden(path)</code></td><td><code>boolean isHidden(Path path)</code></td></tr><tr><td><code>isSameFile</code></td><td><code>isSameFile(path,path2)</code></td><td><code>boolean isSameFile(Path path, Path path2)</code></td></tr><tr><td><code>move</code></td><td><code>move(source,target,options)</code></td><td><code>void move(Path source, Path target, CopyOption[] options)</code></td></tr><tr><td><code>newAsynchronousFileChannel</code></td><td><code>newAsynchronousFileChannel(path,options,executor,attrs)</code></td><td><code>AsynchronousFileChannel newAsynchronousFileChannel(Path path, Set options, ExecutorService executor, FileAttribute[] attrs)</code></td></tr><tr><td><code>newByteChannel</code></td><td><code>newByteChannel(path,options,attrs)</code></td><td><code>SeekableByteChannel newByteChannel(Path path, Set options, FileAttribute[] attrs)</code></td></tr><tr><td><code>newDirectoryStream</code></td><td><code>newDirectoryStream(dir,filter)</code></td><td><code>DirectoryStream newDirectoryStream(Path dir, Filter filter)</code></td></tr><tr><td><code>newFileChannel</code></td><td><code>newFileChannel(path,options,attrs)</code></td><td><code>FileChannel newFileChannel(Path path, Set options, FileAttribute[] attrs)</code></td></tr><tr><td><code>newFileSystem</code></td><td><code>newFileSystem(uri,env)</code></td><td><code>FileSystem newFileSystem(URI uri, Map env)</code><br><code>FileSystem newFileSystem(Path path, Map env)</code></td></tr><tr><td><code>newInputStream</code></td><td><code>newInputStream(path,options)</code></td><td><code>InputStream newInputStream(Path path, OpenOption[] options)</code></td></tr><tr><td><code>newOutputStream</code></td><td><code>newOutputStream(path,options)</code></td><td><code>OutputStream newOutputStream(Path path, OpenOption[] options)</code></td></tr><tr><td><code>readAttributes</code></td><td><code>readAttributes(path,type,options)</code></td><td><code>BasicFileAttributes readAttributes(Path path, Class type, LinkOption[] options)</code><br><code>Map readAttributes(Path path, String attributes, LinkOption[] options)</code></td></tr><tr><td><code>readAttributesIfExists</code></td><td><code>readAttributesIfExists(path,type,options)</code></td><td><code>BasicFileAttributes readAttributesIfExists(Path path, Class type, LinkOption[] options)</code></td></tr><tr><td><code>readSymbolicLink</code></td><td><code>readSymbolicLink(link)</code></td><td><code>Path readSymbolicLink(Path link)</code></td></tr><tr><td><code>setAttribute</code></td><td><code>setAttribute(path,attribute,value,options)</code></td><td><code>void setAttribute(Path path, String attribute, Object value, LinkOption[] options)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="FileTypeDetector">FileTypeDetector<a class="anchor" href="#FileTypeDetector">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.nio.file.spi.FileTypeDetector</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>probeContentType</code></td><td><code>probeContentType(path)</code></td><td><code>String probeContentType(Path path)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+
+<div class="pager"></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

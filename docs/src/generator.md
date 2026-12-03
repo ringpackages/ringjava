@@ -41,3 +41,13 @@ Class ArrayList from AbstractList
 ## Numbers
 
 The manifest of this step makes 181 packages and about 4,100 classes (233,000 lines) from 18 modules in about two seconds. More modules (`jdk.*`) can be added to the manifest, and the classes of Maven packages are made by `jMavenClasses`.
+
+## The class reference
+
+The generator also writes the [class reference](api.html): `--api` names the folder for the pages, and `--params` the table of parameter names (`bin/paramnames.txt`, made by `DumpParams.java` from the source of the JDK), so the signatures show real names.
+
+```
+java GenRing.java ../../libraries/javalib/generated --api ../../docs/src --params ../../bin/paramnames.txt @javamanifest.txt
+```
+
+It writes `api.html` (the packages) and `api-<package>.html` (the classes of one package: constructors, fields, and each method with the way to call it from Ring and its Java overloads). The same code decides the Ring name and the form of a method for the class and for the page, so the page cannot disagree with the class. `docs/tools/apidocs.ring` (the `:prebuild` step of `docproject.ring`) adds the package pages to the manual as hidden pages: they are in the search, and the index links to them. Run it again when the manifest changes, then `ringdoc build`.

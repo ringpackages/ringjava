@@ -1,0 +1,30 @@
+---
+title: javax.xml.crypto.dom
+lead: 3 classes of the module java.xml.crypto.
+---
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.xml.crypto.dom"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#DOMCryptoContext">DOMCryptoContext</a> <a href="#DOMStructure">DOMStructure</a> <a href="#DOMURIReference">DOMURIReference</a> </div>
+<h2 id="DOMCryptoContext">DOMCryptoContext<a class="anchor" href="#DOMCryptoContext">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.xml.crypto.dom.DOMCryptoContext</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.xml.crypto.html#XMLCryptoContext">XMLCryptoContext</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>@get</code></td><td><code>@get(key)</code></td><td><code>Object get(Object key)</code></td></tr><tr><td><code>@put</code></td><td><code>@put(key,value)</code></td><td><code>Object put(Object key, Object value)</code></td></tr><tr><td><code>getBaseURI</code></td><td><code>getBaseURI()</code></td><td><code>String getBaseURI()</code></td></tr><tr><td><code>getDefaultNamespacePrefix</code></td><td><code>getDefaultNamespacePrefix()</code></td><td><code>String getDefaultNamespacePrefix()</code></td></tr><tr><td><code>getElementById</code></td><td><code>getElementById(idValue)</code></td><td><code>Element getElementById(String idValue)</code></td></tr><tr><td><code>getKeySelector</code></td><td><code>getKeySelector()</code></td><td><code>KeySelector getKeySelector()</code></td></tr><tr><td><code>getNamespacePrefix</code></td><td><code>getNamespacePrefix(namespaceURI,defaultPrefix)</code></td><td><code>String getNamespacePrefix(String namespaceURI, String defaultPrefix)</code></td></tr><tr><td><code>getProperty</code></td><td><code>getProperty(name)</code></td><td><code>Object getProperty(String name)</code></td></tr><tr><td><code>getURIDereferencer</code></td><td><code>getURIDereferencer()</code></td><td><code>URIDereferencer getURIDereferencer()</code></td></tr><tr><td><code>iterator</code></td><td><code>iterator()</code></td><td><code>Iterator iterator()</code></td></tr><tr><td><code>putNamespacePrefix</code></td><td><code>putNamespacePrefix(namespaceURI,prefix)</code></td><td><code>String putNamespacePrefix(String namespaceURI, String prefix)</code></td></tr><tr><td><code>setBaseURI</code></td><td><code>setBaseURI(baseURI)</code></td><td><code>void setBaseURI(String baseURI)</code></td></tr><tr><td><code>setDefaultNamespacePrefix</code></td><td><code>setDefaultNamespacePrefix(defaultPrefix)</code></td><td><code>void setDefaultNamespacePrefix(String defaultPrefix)</code></td></tr><tr><td><code>setIdAttributeNS</code></td><td><code>setIdAttributeNS(element,namespaceURI,localName)</code></td><td><code>void setIdAttributeNS(Element element, String namespaceURI, String localName)</code></td></tr><tr><td><code>setKeySelector</code></td><td><code>setKeySelector(ks)</code></td><td><code>void setKeySelector(KeySelector ks)</code></td></tr><tr><td><code>setProperty</code></td><td><code>setProperty(name,value)</code></td><td><code>Object setProperty(String name, Object value)</code></td></tr><tr><td><code>setURIDereferencer</code></td><td><code>setURIDereferencer(dereferencer)</code></td><td><code>void setURIDereferencer(URIDereferencer dereferencer)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="DOMStructure">DOMStructure<a class="anchor" href="#DOMStructure">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.xml.crypto.dom.DOMStructure</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.xml.crypto.html#XMLStructure">XMLStructure</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new DOMStructure(Node node)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new DOMStructure(args)</code> uses the constructor with the fewest parameters (at least one); <code>new DOMStructure</code> makes the object with the constructor without parameters; the others: <code>(new DOMStructure).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getNode</code></td><td><code>getNode()</code></td><td><code>Node getNode()</code></td></tr><tr><td><code>isFeatureSupported</code></td><td><code>isFeatureSupported(feature)</code></td><td><code>boolean isFeatureSupported(String feature)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="DOMURIReference">DOMURIReference<a class="anchor" href="#DOMURIReference">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.xml.crypto.dom.DOMURIReference</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-javax.xml.crypto.html#URIReference">URIReference</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getHere</code></td><td><code>getHere()</code></td><td><code>Node getHere()</code></td></tr><tr><td><code>getType</code></td><td><code>getType()</code></td><td><code>String getType()</code></td></tr><tr><td><code>getURI</code></td><td><code>getURI()</code></td><td><code>String getURI()</code></td></tr></tbody></table></div>
+</div></details>

@@ -64,6 +64,8 @@
 <a href="maven.html">Maven packages</a>
 <a href="jdbc.html">Databases</a>
 <a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
 <h4>Inside</h4>
 <a href="rules-and-limits.html" class="cur">Rules and limits</a>
 <a href="how-it-works.html">How it works</a>
@@ -95,7 +97,7 @@
 <p>The JVM starts at the first call (or <code>jStart()</code>), cannot be restarted, and the JDK folder and the JVM options (<code>jUseJDK</code>, <code>jOptions</code>) must be set before. A program that starts non-daemon Java threads (a Swing window, an executor that is not shut down) keeps the process alive only if the Ring program waits; when Ring exits, the process exits.</p>
 <h2 id="jdk-modules">JDK modules<a class="anchor" href="#jdk-modules">#</a></h2>
 <p>Java 9+ keeps the internals of the JDK private. The public classes of the exported packages work. Deep reflection into JDK internals fails with <code>InaccessibleObjectException</code>; open a package with <code>jOptions(["--add-opens","java.base/java.lang=ALL-UNNAMED"])</code> when you really need it.</p>
-<div class="pager"><a href="javafx.html"><small>Previous</small>JavaFX</a><a class="next" href="how-it-works.html"><small>Next</small>How it works</a></div>
+<div class="pager"><a href="api.html"><small>Previous</small>Class reference</a><a class="next" href="how-it-works.html"><small>Next</small>How it works</a></div>
 <footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
 </article>
 <aside class="toc" id="toc"></aside>

@@ -1,0 +1,33 @@
+---
+title: javax.crypto.interfaces
+lead: 4 classes of the module java.base.
+---
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.crypto.interfaces"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#DHKey">DHKey</a> <a href="#DHPrivateKey">DHPrivateKey</a> <a href="#DHPublicKey">DHPublicKey</a> <a href="#PBEKey">PBEKey</a> </div>
+<h2 id="DHKey">DHKey<a class="anchor" href="#DHKey">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.crypto.interfaces.DHKey</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getParams</code></td><td><code>getParams()</code></td><td><code>DHParameterSpec getParams()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="DHPrivateKey">DHPrivateKey<a class="anchor" href="#DHPrivateKey">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.crypto.interfaces.DHPrivateKey</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-javax.crypto.interfaces.html#DHKey">DHKey</a>, <a href="api-java.security.html#PrivateKey">PrivateKey</a></p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>serialVersionUID</code></td><td><code>long</code></td><td>constant · static</td><td><code>o.serialVersionUID</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>destroy</code></td><td><code>destroy()</code></td><td><code>void destroy()</code></td></tr><tr><td><code>getAlgorithm</code></td><td><code>getAlgorithm()</code></td><td><code>String getAlgorithm()</code></td></tr><tr><td><code>getEncoded</code></td><td><code>getEncoded()</code></td><td><code>byte[] getEncoded()</code></td></tr><tr><td><code>getFormat</code></td><td><code>getFormat()</code></td><td><code>String getFormat()</code></td></tr><tr><td><code>getParams</code></td><td><code>getParams()</code></td><td><code>DHParameterSpec getParams()</code></td></tr><tr><td><code>getX</code></td><td><code>getX()</code></td><td><code>BigInteger getX()</code></td></tr><tr><td><code>isDestroyed</code></td><td><code>isDestroyed()</code></td><td><code>boolean isDestroyed()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="DHPublicKey">DHPublicKey<a class="anchor" href="#DHPublicKey">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.crypto.interfaces.DHPublicKey</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-javax.crypto.interfaces.html#DHKey">DHKey</a>, <a href="api-java.security.html#PublicKey">PublicKey</a></p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>serialVersionUID</code></td><td><code>long</code></td><td>constant · static</td><td><code>o.serialVersionUID</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getAlgorithm</code></td><td><code>getAlgorithm()</code></td><td><code>String getAlgorithm()</code></td></tr><tr><td><code>getEncoded</code></td><td><code>getEncoded()</code></td><td><code>byte[] getEncoded()</code></td></tr><tr><td><code>getFormat</code></td><td><code>getFormat()</code></td><td><code>String getFormat()</code></td></tr><tr><td><code>getParams</code></td><td><code>getParams()</code></td><td><code>DHParameterSpec getParams()</code></td></tr><tr><td><code>getY</code></td><td><code>getY()</code></td><td><code>BigInteger getY()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="PBEKey">PBEKey<a class="anchor" href="#PBEKey">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.crypto.interfaces.PBEKey</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-javax.crypto.html#SecretKey">SecretKey</a></p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>serialVersionUID</code></td><td><code>long</code></td><td>constant · static</td><td><code>o.serialVersionUID</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>destroy</code></td><td><code>destroy()</code></td><td><code>void destroy()</code></td></tr><tr><td><code>getAlgorithm</code></td><td><code>getAlgorithm()</code></td><td><code>String getAlgorithm()</code></td></tr><tr><td><code>getEncoded</code></td><td><code>getEncoded()</code></td><td><code>byte[] getEncoded()</code></td></tr><tr><td><code>getFormat</code></td><td><code>getFormat()</code></td><td><code>String getFormat()</code></td></tr><tr><td><code>getIterationCount</code></td><td><code>getIterationCount()</code></td><td><code>int getIterationCount()</code></td></tr><tr><td><code>getPassword</code></td><td><code>getPassword()</code></td><td><code>char[] getPassword()</code></td></tr><tr><td><code>getSalt</code></td><td><code>getSalt()</code></td><td><code>byte[] getSalt()</code></td></tr><tr><td><code>isDestroyed</code></td><td><code>isDestroyed()</code></td><td><code>boolean isDestroyed()</code></td></tr></tbody></table></div>
+</div></details>

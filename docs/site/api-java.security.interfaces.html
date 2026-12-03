@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>java.security.interfaces · RingJava</title>
+<meta name="description" content="19 classes of the module java.base.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>java.security.interfaces</h1><p class="lead">19 classes of the module java.base.</p>
+
+
+<p>Load them with:</p>
+<pre><code>using {
+	"java.security.interfaces"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#DSAKey">DSAKey</a> <a href="#DSAKeyPairGenerator">DSAKeyPairGenerator</a> <a href="#DSAParams">DSAParams</a> <a href="#DSAPrivateKey">DSAPrivateKey</a> <a href="#DSAPublicKey">DSAPublicKey</a> <a href="#ECKey">ECKey</a> <a href="#ECPrivateKey">ECPrivateKey</a> <a href="#ECPublicKey">ECPublicKey</a> <a href="#EdECKey">EdECKey</a> <a href="#EdECPrivateKey">EdECPrivateKey</a> <a href="#EdECPublicKey">EdECPublicKey</a> <a href="#RSAKey">RSAKey</a> <a href="#RSAMultiPrimePrivateCrtKey">RSAMultiPrimePrivateCrtKey</a> <a href="#RSAPrivateCrtKey">RSAPrivateCrtKey</a> <a href="#RSAPrivateKey">RSAPrivateKey</a> <a href="#RSAPublicKey">RSAPublicKey</a> <a href="#XECKey">XECKey</a> <a href="#XECPrivateKey">XECPrivateKey</a> <a href="#XECPublicKey">XECPublicKey</a> </div>
+<h2 id="DSAKey">DSAKey<a class="anchor" href="#DSAKey">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.security.interfaces.DSAKey</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getParams</code></td><td><code>getParams()</code></td><td><code>DSAParams getParams()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="DSAKeyPairGenerator">DSAKeyPairGenerator<a class="anchor" href="#DSAKeyPairGenerator">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.security.interfaces.DSAKeyPairGenerator</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>initialize</code></td><td><code>initialize([params,random])</code><br><code>initialize([ :params = v, :random = v ])</code><br><code>initialize([modlen,genParams,random])</code><br><code>initialize([ :modlen = v, :genParams = v, :random = v ])</code></td><td><code>void initialize(DSAParams params, SecureRandom random)</code><br><code>void initialize(int modlen, boolean genParams, SecureRandom random)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="DSAParams">DSAParams<a class="anchor" href="#DSAParams">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.security.interfaces.DSAParams</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.security.spec.html#AlgorithmParameterSpec">AlgorithmParameterSpec</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getG</code></td><td><code>getG()</code></td><td><code>BigInteger getG()</code></td></tr><tr><td><code>getP</code></td><td><code>getP()</code></td><td><code>BigInteger getP()</code></td></tr><tr><td><code>getQ</code></td><td><code>getQ()</code></td><td><code>BigInteger getQ()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="DSAPrivateKey">DSAPrivateKey<a class="anchor" href="#DSAPrivateKey">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.security.interfaces.DSAPrivateKey</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.security.interfaces.html#DSAKey">DSAKey</a>, <a href="api-java.security.html#PrivateKey">PrivateKey</a></p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>serialVersionUID</code></td><td><code>long</code></td><td>constant · static</td><td><code>o.serialVersionUID</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>destroy</code></td><td><code>destroy()</code></td><td><code>void destroy()</code></td></tr><tr><td><code>getAlgorithm</code></td><td><code>getAlgorithm()</code></td><td><code>String getAlgorithm()</code></td></tr><tr><td><code>getEncoded</code></td><td><code>getEncoded()</code></td><td><code>byte[] getEncoded()</code></td></tr><tr><td><code>getFormat</code></td><td><code>getFormat()</code></td><td><code>String getFormat()</code></td></tr><tr><td><code>getParams</code></td><td><code>getParams()</code></td><td><code>DSAParams getParams()</code></td></tr><tr><td><code>getX</code></td><td><code>getX()</code></td><td><code>BigInteger getX()</code></td></tr><tr><td><code>isDestroyed</code></td><td><code>isDestroyed()</code></td><td><code>boolean isDestroyed()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="DSAPublicKey">DSAPublicKey<a class="anchor" href="#DSAPublicKey">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.security.interfaces.DSAPublicKey</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.security.interfaces.html#DSAKey">DSAKey</a>, <a href="api-java.security.html#PublicKey">PublicKey</a></p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>serialVersionUID</code></td><td><code>long</code></td><td>constant · static</td><td><code>o.serialVersionUID</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getAlgorithm</code></td><td><code>getAlgorithm()</code></td><td><code>String getAlgorithm()</code></td></tr><tr><td><code>getEncoded</code></td><td><code>getEncoded()</code></td><td><code>byte[] getEncoded()</code></td></tr><tr><td><code>getFormat</code></td><td><code>getFormat()</code></td><td><code>String getFormat()</code></td></tr><tr><td><code>getParams</code></td><td><code>getParams()</code></td><td><code>DSAParams getParams()</code></td></tr><tr><td><code>getY</code></td><td><code>getY()</code></td><td><code>BigInteger getY()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ECKey">ECKey<a class="anchor" href="#ECKey">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.security.interfaces.ECKey</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getParams</code></td><td><code>getParams()</code></td><td><code>ECParameterSpec getParams()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ECPrivateKey">ECPrivateKey<a class="anchor" href="#ECPrivateKey">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.security.interfaces.ECPrivateKey</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.security.html#PrivateKey">PrivateKey</a>, <a href="api-java.security.interfaces.html#ECKey">ECKey</a></p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>serialVersionUID</code></td><td><code>long</code></td><td>constant · static</td><td><code>o.serialVersionUID</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>destroy</code></td><td><code>destroy()</code></td><td><code>void destroy()</code></td></tr><tr><td><code>getAlgorithm</code></td><td><code>getAlgorithm()</code></td><td><code>String getAlgorithm()</code></td></tr><tr><td><code>getEncoded</code></td><td><code>getEncoded()</code></td><td><code>byte[] getEncoded()</code></td></tr><tr><td><code>getFormat</code></td><td><code>getFormat()</code></td><td><code>String getFormat()</code></td></tr><tr><td><code>getParams</code></td><td><code>getParams()</code></td><td><code>ECParameterSpec getParams()</code></td></tr><tr><td><code>getS</code></td><td><code>getS()</code></td><td><code>BigInteger getS()</code></td></tr><tr><td><code>isDestroyed</code></td><td><code>isDestroyed()</code></td><td><code>boolean isDestroyed()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ECPublicKey">ECPublicKey<a class="anchor" href="#ECPublicKey">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.security.interfaces.ECPublicKey</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.security.html#PublicKey">PublicKey</a>, <a href="api-java.security.interfaces.html#ECKey">ECKey</a></p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>serialVersionUID</code></td><td><code>long</code></td><td>constant · static</td><td><code>o.serialVersionUID</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getAlgorithm</code></td><td><code>getAlgorithm()</code></td><td><code>String getAlgorithm()</code></td></tr><tr><td><code>getEncoded</code></td><td><code>getEncoded()</code></td><td><code>byte[] getEncoded()</code></td></tr><tr><td><code>getFormat</code></td><td><code>getFormat()</code></td><td><code>String getFormat()</code></td></tr><tr><td><code>getParams</code></td><td><code>getParams()</code></td><td><code>ECParameterSpec getParams()</code></td></tr><tr><td><code>getW</code></td><td><code>getW()</code></td><td><code>ECPoint getW()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="EdECKey">EdECKey<a class="anchor" href="#EdECKey">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.security.interfaces.EdECKey</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getParams</code></td><td><code>getParams()</code></td><td><code>NamedParameterSpec getParams()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="EdECPrivateKey">EdECPrivateKey<a class="anchor" href="#EdECPrivateKey">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.security.interfaces.EdECPrivateKey</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.security.interfaces.html#EdECKey">EdECKey</a>, <a href="api-java.security.html#PrivateKey">PrivateKey</a></p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>serialVersionUID</code></td><td><code>long</code></td><td>constant · static</td><td><code>o.serialVersionUID</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>destroy</code></td><td><code>destroy()</code></td><td><code>void destroy()</code></td></tr><tr><td><code>getAlgorithm</code></td><td><code>getAlgorithm()</code></td><td><code>String getAlgorithm()</code></td></tr><tr><td><code>getBytes</code></td><td><code>getBytes()</code></td><td><code>Optional getBytes()</code></td></tr><tr><td><code>getEncoded</code></td><td><code>getEncoded()</code></td><td><code>byte[] getEncoded()</code></td></tr><tr><td><code>getFormat</code></td><td><code>getFormat()</code></td><td><code>String getFormat()</code></td></tr><tr><td><code>getParams</code></td><td><code>getParams()</code></td><td><code>NamedParameterSpec getParams()</code></td></tr><tr><td><code>isDestroyed</code></td><td><code>isDestroyed()</code></td><td><code>boolean isDestroyed()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="EdECPublicKey">EdECPublicKey<a class="anchor" href="#EdECPublicKey">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.security.interfaces.EdECPublicKey</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.security.interfaces.html#EdECKey">EdECKey</a>, <a href="api-java.security.html#PublicKey">PublicKey</a></p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>serialVersionUID</code></td><td><code>long</code></td><td>constant · static</td><td><code>o.serialVersionUID</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getAlgorithm</code></td><td><code>getAlgorithm()</code></td><td><code>String getAlgorithm()</code></td></tr><tr><td><code>getEncoded</code></td><td><code>getEncoded()</code></td><td><code>byte[] getEncoded()</code></td></tr><tr><td><code>getFormat</code></td><td><code>getFormat()</code></td><td><code>String getFormat()</code></td></tr><tr><td><code>getParams</code></td><td><code>getParams()</code></td><td><code>NamedParameterSpec getParams()</code></td></tr><tr><td><code>getPoint</code></td><td><code>getPoint()</code></td><td><code>EdECPoint getPoint()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="RSAKey">RSAKey<a class="anchor" href="#RSAKey">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.security.interfaces.RSAKey</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getModulus</code></td><td><code>getModulus()</code></td><td><code>BigInteger getModulus()</code></td></tr><tr><td><code>getParams</code></td><td><code>getParams()</code></td><td><code>AlgorithmParameterSpec getParams()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="RSAMultiPrimePrivateCrtKey">RSAMultiPrimePrivateCrtKey<a class="anchor" href="#RSAMultiPrimePrivateCrtKey">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.security.interfaces.RSAMultiPrimePrivateCrtKey</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.security.interfaces.html#RSAPrivateKey">RSAPrivateKey</a></p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>serialVersionUID</code></td><td><code>long</code></td><td>constant · static</td><td><code>o.serialVersionUID</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>destroy</code></td><td><code>destroy()</code></td><td><code>void destroy()</code></td></tr><tr><td><code>getAlgorithm</code></td><td><code>getAlgorithm()</code></td><td><code>String getAlgorithm()</code></td></tr><tr><td><code>getCrtCoefficient</code></td><td><code>getCrtCoefficient()</code></td><td><code>BigInteger getCrtCoefficient()</code></td></tr><tr><td><code>getEncoded</code></td><td><code>getEncoded()</code></td><td><code>byte[] getEncoded()</code></td></tr><tr><td><code>getFormat</code></td><td><code>getFormat()</code></td><td><code>String getFormat()</code></td></tr><tr><td><code>getModulus</code></td><td><code>getModulus()</code></td><td><code>BigInteger getModulus()</code></td></tr><tr><td><code>getOtherPrimeInfo</code></td><td><code>getOtherPrimeInfo()</code></td><td><code>RSAOtherPrimeInfo[] getOtherPrimeInfo()</code></td></tr><tr><td><code>getParams</code></td><td><code>getParams()</code></td><td><code>AlgorithmParameterSpec getParams()</code></td></tr><tr><td><code>getPrimeExponentP</code></td><td><code>getPrimeExponentP()</code></td><td><code>BigInteger getPrimeExponentP()</code></td></tr><tr><td><code>getPrimeExponentQ</code></td><td><code>getPrimeExponentQ()</code></td><td><code>BigInteger getPrimeExponentQ()</code></td></tr><tr><td><code>getPrimeP</code></td><td><code>getPrimeP()</code></td><td><code>BigInteger getPrimeP()</code></td></tr><tr><td><code>getPrimeQ</code></td><td><code>getPrimeQ()</code></td><td><code>BigInteger getPrimeQ()</code></td></tr><tr><td><code>getPrivateExponent</code></td><td><code>getPrivateExponent()</code></td><td><code>BigInteger getPrivateExponent()</code></td></tr><tr><td><code>getPublicExponent</code></td><td><code>getPublicExponent()</code></td><td><code>BigInteger getPublicExponent()</code></td></tr><tr><td><code>isDestroyed</code></td><td><code>isDestroyed()</code></td><td><code>boolean isDestroyed()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="RSAPrivateCrtKey">RSAPrivateCrtKey<a class="anchor" href="#RSAPrivateCrtKey">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.security.interfaces.RSAPrivateCrtKey</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.security.interfaces.html#RSAPrivateKey">RSAPrivateKey</a></p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>serialVersionUID</code></td><td><code>long</code></td><td>constant · static</td><td><code>o.serialVersionUID</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>destroy</code></td><td><code>destroy()</code></td><td><code>void destroy()</code></td></tr><tr><td><code>getAlgorithm</code></td><td><code>getAlgorithm()</code></td><td><code>String getAlgorithm()</code></td></tr><tr><td><code>getCrtCoefficient</code></td><td><code>getCrtCoefficient()</code></td><td><code>BigInteger getCrtCoefficient()</code></td></tr><tr><td><code>getEncoded</code></td><td><code>getEncoded()</code></td><td><code>byte[] getEncoded()</code></td></tr><tr><td><code>getFormat</code></td><td><code>getFormat()</code></td><td><code>String getFormat()</code></td></tr><tr><td><code>getModulus</code></td><td><code>getModulus()</code></td><td><code>BigInteger getModulus()</code></td></tr><tr><td><code>getParams</code></td><td><code>getParams()</code></td><td><code>AlgorithmParameterSpec getParams()</code></td></tr><tr><td><code>getPrimeExponentP</code></td><td><code>getPrimeExponentP()</code></td><td><code>BigInteger getPrimeExponentP()</code></td></tr><tr><td><code>getPrimeExponentQ</code></td><td><code>getPrimeExponentQ()</code></td><td><code>BigInteger getPrimeExponentQ()</code></td></tr><tr><td><code>getPrimeP</code></td><td><code>getPrimeP()</code></td><td><code>BigInteger getPrimeP()</code></td></tr><tr><td><code>getPrimeQ</code></td><td><code>getPrimeQ()</code></td><td><code>BigInteger getPrimeQ()</code></td></tr><tr><td><code>getPrivateExponent</code></td><td><code>getPrivateExponent()</code></td><td><code>BigInteger getPrivateExponent()</code></td></tr><tr><td><code>getPublicExponent</code></td><td><code>getPublicExponent()</code></td><td><code>BigInteger getPublicExponent()</code></td></tr><tr><td><code>isDestroyed</code></td><td><code>isDestroyed()</code></td><td><code>boolean isDestroyed()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="RSAPrivateKey">RSAPrivateKey<a class="anchor" href="#RSAPrivateKey">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.security.interfaces.RSAPrivateKey</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.security.html#PrivateKey">PrivateKey</a>, <a href="api-java.security.interfaces.html#RSAKey">RSAKey</a></p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>serialVersionUID</code></td><td><code>long</code></td><td>constant · static</td><td><code>o.serialVersionUID</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>destroy</code></td><td><code>destroy()</code></td><td><code>void destroy()</code></td></tr><tr><td><code>getAlgorithm</code></td><td><code>getAlgorithm()</code></td><td><code>String getAlgorithm()</code></td></tr><tr><td><code>getEncoded</code></td><td><code>getEncoded()</code></td><td><code>byte[] getEncoded()</code></td></tr><tr><td><code>getFormat</code></td><td><code>getFormat()</code></td><td><code>String getFormat()</code></td></tr><tr><td><code>getModulus</code></td><td><code>getModulus()</code></td><td><code>BigInteger getModulus()</code></td></tr><tr><td><code>getParams</code></td><td><code>getParams()</code></td><td><code>AlgorithmParameterSpec getParams()</code></td></tr><tr><td><code>getPrivateExponent</code></td><td><code>getPrivateExponent()</code></td><td><code>BigInteger getPrivateExponent()</code></td></tr><tr><td><code>isDestroyed</code></td><td><code>isDestroyed()</code></td><td><code>boolean isDestroyed()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="RSAPublicKey">RSAPublicKey<a class="anchor" href="#RSAPublicKey">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.security.interfaces.RSAPublicKey</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.security.html#PublicKey">PublicKey</a>, <a href="api-java.security.interfaces.html#RSAKey">RSAKey</a></p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>serialVersionUID</code></td><td><code>long</code></td><td>constant · static</td><td><code>o.serialVersionUID</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getAlgorithm</code></td><td><code>getAlgorithm()</code></td><td><code>String getAlgorithm()</code></td></tr><tr><td><code>getEncoded</code></td><td><code>getEncoded()</code></td><td><code>byte[] getEncoded()</code></td></tr><tr><td><code>getFormat</code></td><td><code>getFormat()</code></td><td><code>String getFormat()</code></td></tr><tr><td><code>getModulus</code></td><td><code>getModulus()</code></td><td><code>BigInteger getModulus()</code></td></tr><tr><td><code>getParams</code></td><td><code>getParams()</code></td><td><code>AlgorithmParameterSpec getParams()</code></td></tr><tr><td><code>getPublicExponent</code></td><td><code>getPublicExponent()</code></td><td><code>BigInteger getPublicExponent()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="XECKey">XECKey<a class="anchor" href="#XECKey">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.security.interfaces.XECKey</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getParams</code></td><td><code>getParams()</code></td><td><code>AlgorithmParameterSpec getParams()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="XECPrivateKey">XECPrivateKey<a class="anchor" href="#XECPrivateKey">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.security.interfaces.XECPrivateKey</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.security.interfaces.html#XECKey">XECKey</a>, <a href="api-java.security.html#PrivateKey">PrivateKey</a></p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>serialVersionUID</code></td><td><code>long</code></td><td>constant · static</td><td><code>o.serialVersionUID</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>destroy</code></td><td><code>destroy()</code></td><td><code>void destroy()</code></td></tr><tr><td><code>getAlgorithm</code></td><td><code>getAlgorithm()</code></td><td><code>String getAlgorithm()</code></td></tr><tr><td><code>getEncoded</code></td><td><code>getEncoded()</code></td><td><code>byte[] getEncoded()</code></td></tr><tr><td><code>getFormat</code></td><td><code>getFormat()</code></td><td><code>String getFormat()</code></td></tr><tr><td><code>getParams</code></td><td><code>getParams()</code></td><td><code>AlgorithmParameterSpec getParams()</code></td></tr><tr><td><code>getScalar</code></td><td><code>getScalar()</code></td><td><code>Optional getScalar()</code></td></tr><tr><td><code>isDestroyed</code></td><td><code>isDestroyed()</code></td><td><code>boolean isDestroyed()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="XECPublicKey">XECPublicKey<a class="anchor" href="#XECPublicKey">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.security.interfaces.XECPublicKey</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.security.interfaces.html#XECKey">XECKey</a>, <a href="api-java.security.html#PublicKey">PublicKey</a></p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>serialVersionUID</code></td><td><code>long</code></td><td>constant · static</td><td><code>o.serialVersionUID</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getAlgorithm</code></td><td><code>getAlgorithm()</code></td><td><code>String getAlgorithm()</code></td></tr><tr><td><code>getEncoded</code></td><td><code>getEncoded()</code></td><td><code>byte[] getEncoded()</code></td></tr><tr><td><code>getFormat</code></td><td><code>getFormat()</code></td><td><code>String getFormat()</code></td></tr><tr><td><code>getParams</code></td><td><code>getParams()</code></td><td><code>AlgorithmParameterSpec getParams()</code></td></tr><tr><td><code>getU</code></td><td><code>getU()</code></td><td><code>BigInteger getU()</code></td></tr></tbody></table></div>
+</div></details>
+
+<div class="pager"></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

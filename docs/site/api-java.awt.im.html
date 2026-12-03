@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>java.awt.im · RingJava</title>
+<meta name="description" content="4 classes of the module java.desktop.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>java.awt.im</h1><p class="lead">4 classes of the module java.desktop.</p>
+
+
+<p>Load them with:</p>
+<pre><code>using {
+	"java.awt.im"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#InputContext">InputContext</a> <a href="#InputMethodHighlight">InputMethodHighlight</a> <a href="#InputMethodRequests">InputMethodRequests</a> <a href="#InputSubset">InputSubset</a> </div>
+<h2 id="InputContext">InputContext<a class="anchor" href="#InputContext">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.awt.im.InputContext</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>dispatchEvent</code></td><td><code>dispatchEvent(event)</code></td><td><code>void dispatchEvent(AWTEvent event)</code></td></tr><tr><td><code>dispose</code></td><td><code>dispose()</code></td><td><code>void dispose()</code></td></tr><tr><td><code>endComposition</code></td><td><code>endComposition()</code></td><td><code>void endComposition()</code></td></tr><tr><td><code>getInputMethodControlObject</code></td><td><code>getInputMethodControlObject()</code></td><td><code>Object getInputMethodControlObject()</code></td></tr><tr><td><code>getInstance</code></td><td><code>getInstance()</code></td><td><code>static InputContext getInstance()</code></td></tr><tr><td><code>getLocale</code></td><td><code>getLocale()</code></td><td><code>Locale getLocale()</code></td></tr><tr><td><code>isCompositionEnabled</code></td><td><code>isCompositionEnabled()</code></td><td><code>boolean isCompositionEnabled()</code></td></tr><tr><td><code>reconvert</code></td><td><code>reconvert()</code></td><td><code>void reconvert()</code></td></tr><tr><td><code>removeNotify</code></td><td><code>removeNotify(client)</code></td><td><code>void removeNotify(Component client)</code></td></tr><tr><td><code>selectInputMethod</code></td><td><code>selectInputMethod(locale)</code></td><td><code>boolean selectInputMethod(Locale locale)</code></td></tr><tr><td><code>setCharacterSubsets</code></td><td><code>setCharacterSubsets(subsets)</code></td><td><code>void setCharacterSubsets(Subset[] subsets)</code></td></tr><tr><td><code>setCompositionEnabled</code></td><td><code>setCompositionEnabled(enable)</code></td><td><code>void setCompositionEnabled(boolean enable)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="InputMethodHighlight">InputMethodHighlight<a class="anchor" href="#InputMethodHighlight">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.awt.im.InputMethodHighlight</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new InputMethodHighlight(boolean selected, int state)</code></td></tr><tr><td><code>new InputMethodHighlight(boolean selected, int state, int variation)</code></td></tr><tr><td><code>new InputMethodHighlight(boolean selected, int state, int variation, Map style)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new InputMethodHighlight(args)</code> uses the constructor with the fewest parameters (at least one); <code>new InputMethodHighlight</code> makes the object with the constructor without parameters; the others: <code>(new InputMethodHighlight).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>RAW_TEXT</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.RAW_TEXT</code></td></tr><tr><td><code>CONVERTED_TEXT</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.CONVERTED_TEXT</code></td></tr><tr><td><code>UNSELECTED_RAW_TEXT_HIGHLIGHT</code></td><td><code>InputMethodHighlight</code></td><td>constant · static</td><td><code>o.UNSELECTED_RAW_TEXT_HIGHLIGHT</code></td></tr><tr><td><code>SELECTED_RAW_TEXT_HIGHLIGHT</code></td><td><code>InputMethodHighlight</code></td><td>constant · static</td><td><code>o.SELECTED_RAW_TEXT_HIGHLIGHT</code></td></tr><tr><td><code>UNSELECTED_CONVERTED_TEXT_HIGHLIGHT</code></td><td><code>InputMethodHighlight</code></td><td>constant · static</td><td><code>o.UNSELECTED_CONVERTED_TEXT_HIGHLIGHT</code></td></tr><tr><td><code>SELECTED_CONVERTED_TEXT_HIGHLIGHT</code></td><td><code>InputMethodHighlight</code></td><td>constant · static</td><td><code>o.SELECTED_CONVERTED_TEXT_HIGHLIGHT</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getState</code></td><td><code>getState()</code></td><td><code>int getState()</code></td></tr><tr><td><code>getStyle</code></td><td><code>getStyle()</code></td><td><code>Map getStyle()</code></td></tr><tr><td><code>getVariation</code></td><td><code>getVariation()</code></td><td><code>int getVariation()</code></td></tr><tr><td><code>isSelected</code></td><td><code>isSelected()</code></td><td><code>boolean isSelected()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="InputMethodRequests">InputMethodRequests<a class="anchor" href="#InputMethodRequests">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.awt.im.InputMethodRequests</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>cancelLatestCommittedText</code></td><td><code>cancelLatestCommittedText(attributes)</code></td><td><code>AttributedCharacterIterator cancelLatestCommittedText(Attribute[] attributes)</code></td></tr><tr><td><code>getCommittedText</code></td><td><code>getCommittedText(beginIndex,endIndex,attributes)</code></td><td><code>AttributedCharacterIterator getCommittedText(int beginIndex, int endIndex, Attribute[] attributes)</code></td></tr><tr><td><code>getCommittedTextLength</code></td><td><code>getCommittedTextLength()</code></td><td><code>int getCommittedTextLength()</code></td></tr><tr><td><code>getInsertPositionOffset</code></td><td><code>getInsertPositionOffset()</code></td><td><code>int getInsertPositionOffset()</code></td></tr><tr><td><code>getLocationOffset</code></td><td><code>getLocationOffset(x,y)</code></td><td><code>TextHitInfo getLocationOffset(int x, int y)</code></td></tr><tr><td><code>getSelectedText</code></td><td><code>getSelectedText(attributes)</code></td><td><code>AttributedCharacterIterator getSelectedText(Attribute[] attributes)</code></td></tr><tr><td><code>getTextLocation</code></td><td><code>getTextLocation(offset)</code></td><td><code>Rectangle getTextLocation(TextHitInfo offset)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="InputSubset">InputSubset<a class="anchor" href="#InputSubset">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#CharacterSubset">CharacterSubset</a> · <code>java.awt.im.InputSubset</code></span></summary><div class="clsbody">
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>LATIN</code></td><td><code>InputSubset</code></td><td>constant · static</td><td><code>o.LATIN</code></td></tr><tr><td><code>LATIN_DIGITS</code></td><td><code>InputSubset</code></td><td>constant · static</td><td><code>o.LATIN_DIGITS</code></td></tr><tr><td><code>TRADITIONAL_HANZI</code></td><td><code>InputSubset</code></td><td>constant · static</td><td><code>o.TRADITIONAL_HANZI</code></td></tr><tr><td><code>SIMPLIFIED_HANZI</code></td><td><code>InputSubset</code></td><td>constant · static</td><td><code>o.SIMPLIFIED_HANZI</code></td></tr><tr><td><code>KANJI</code></td><td><code>InputSubset</code></td><td>constant · static</td><td><code>o.KANJI</code></td></tr><tr><td><code>HANJA</code></td><td><code>InputSubset</code></td><td>constant · static</td><td><code>o.HANJA</code></td></tr><tr><td><code>HALFWIDTH_KATAKANA</code></td><td><code>InputSubset</code></td><td>constant · static</td><td><code>o.HALFWIDTH_KATAKANA</code></td></tr><tr><td><code>FULLWIDTH_LATIN</code></td><td><code>InputSubset</code></td><td>constant · static</td><td><code>o.FULLWIDTH_LATIN</code></td></tr><tr><td><code>FULLWIDTH_DIGITS</code></td><td><code>InputSubset</code></td><td>constant · static</td><td><code>o.FULLWIDTH_DIGITS</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#CharacterSubset">CharacterSubset</a> are inherited.</p>
+</div></details>
+
+<div class="pager"></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

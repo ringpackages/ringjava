@@ -1,0 +1,36 @@
+---
+title: java.net.spi
+lead: 5 classes of the module java.base.
+---
+
+<p>Load them with:</p>
+<pre><code>using {
+	"java.net.spi"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#InetAddressResolver">InetAddressResolver</a> <a href="#InetAddressResolverLookupPolicy">InetAddressResolverLookupPolicy</a> <a href="#InetAddressResolverProvider">InetAddressResolverProvider</a> <a href="#InetAddressResolverProviderConfiguration">InetAddressResolverProviderConfiguration</a> <a href="#URLStreamHandlerProvider">URLStreamHandlerProvider</a> </div>
+<h2 id="InetAddressResolver">InetAddressResolver<a class="anchor" href="#InetAddressResolver">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.net.spi.InetAddressResolver</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>lookupByAddress</code></td><td><code>lookupByAddress(addr)</code></td><td><code>String lookupByAddress(byte[] addr)</code></td></tr><tr><td><code>lookupByName</code></td><td><code>lookupByName(host,lookupPolicy)</code></td><td><code>Stream lookupByName(String host, LookupPolicy lookupPolicy)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="InetAddressResolverLookupPolicy">InetAddressResolverLookupPolicy<a class="anchor" href="#InetAddressResolverLookupPolicy">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.net.spi.InetAddressResolver$LookupPolicy</code></span></summary><div class="clsbody">
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>IPV4</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.IPV4</code></td></tr><tr><td><code>IPV6</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.IPV6</code></td></tr><tr><td><code>IPV4_FIRST</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.IPV4_FIRST</code></td></tr><tr><td><code>IPV6_FIRST</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.IPV6_FIRST</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>characteristics</code></td><td><code>characteristics()</code></td><td><code>int characteristics()</code></td></tr><tr><td><code>of</code></td><td><code>of(characteristics)</code></td><td><code>static LookupPolicy of(int characteristics)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="InetAddressResolverProvider">InetAddressResolverProvider<a class="anchor" href="#InetAddressResolverProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.net.spi.InetAddressResolverProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>@get</code></td><td><code>@get(configuration)</code></td><td><code>InetAddressResolver get(Configuration configuration)</code></td></tr><tr><td><code>name</code></td><td><code>name()</code></td><td><code>String name()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="InetAddressResolverProviderConfiguration">InetAddressResolverProviderConfiguration<a class="anchor" href="#InetAddressResolverProviderConfiguration">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.net.spi.InetAddressResolverProvider$Configuration</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>builtinResolver</code></td><td><code>builtinResolver()</code></td><td><code>InetAddressResolver builtinResolver()</code></td></tr><tr><td><code>lookupLocalHostName</code></td><td><code>lookupLocalHostName()</code></td><td><code>String lookupLocalHostName()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="URLStreamHandlerProvider">URLStreamHandlerProvider<a class="anchor" href="#URLStreamHandlerProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.net.spi.URLStreamHandlerProvider</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.net.html#URLStreamHandlerFactory">URLStreamHandlerFactory</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>createURLStreamHandler</code></td><td><code>createURLStreamHandler(protocol)</code></td><td><code>URLStreamHandler createURLStreamHandler(String protocol)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>

@@ -1,0 +1,185 @@
+---
+title: java.util.function
+lead: 43 classes of the module java.base.
+---
+
+<p>Load them with:</p>
+<pre><code>using {
+	"java.util.function"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#BiConsumer">BiConsumer</a> <a href="#BiFunction">BiFunction</a> <a href="#BinaryOperator">BinaryOperator</a> <a href="#BiPredicate">BiPredicate</a> <a href="#BooleanSupplier">BooleanSupplier</a> <a href="#Consumer">Consumer</a> <a href="#DoubleBinaryOperator">DoubleBinaryOperator</a> <a href="#DoubleConsumer">DoubleConsumer</a> <a href="#DoubleFunction">DoubleFunction</a> <a href="#DoublePredicate">DoublePredicate</a> <a href="#DoubleSupplier">DoubleSupplier</a> <a href="#DoubleToIntFunction">DoubleToIntFunction</a> <a href="#DoubleToLongFunction">DoubleToLongFunction</a> <a href="#DoubleUnaryOperator">DoubleUnaryOperator</a> <a href="#Function_">Function_</a> <a href="#IntBinaryOperator">IntBinaryOperator</a> <a href="#IntConsumer">IntConsumer</a> <a href="#IntFunction">IntFunction</a> <a href="#IntPredicate">IntPredicate</a> <a href="#IntSupplier">IntSupplier</a> <a href="#IntToDoubleFunction">IntToDoubleFunction</a> <a href="#IntToLongFunction">IntToLongFunction</a> <a href="#IntUnaryOperator">IntUnaryOperator</a> <a href="#LongBinaryOperator">LongBinaryOperator</a> <a href="#LongConsumer">LongConsumer</a> <a href="#LongFunction">LongFunction</a> <a href="#LongPredicate">LongPredicate</a> <a href="#LongSupplier">LongSupplier</a> <a href="#LongToDoubleFunction">LongToDoubleFunction</a> <a href="#LongToIntFunction">LongToIntFunction</a> <a href="#LongUnaryOperator">LongUnaryOperator</a> <a href="#ObjDoubleConsumer">ObjDoubleConsumer</a> <a href="#ObjIntConsumer">ObjIntConsumer</a> <a href="#ObjLongConsumer">ObjLongConsumer</a> <a href="#Predicate">Predicate</a> <a href="#Supplier">Supplier</a> <a href="#ToDoubleBiFunction">ToDoubleBiFunction</a> <a href="#ToDoubleFunction">ToDoubleFunction</a> <a href="#ToIntBiFunction">ToIntBiFunction</a> <a href="#ToIntFunction">ToIntFunction</a> <a href="#ToLongBiFunction">ToLongBiFunction</a> <a href="#ToLongFunction">ToLongFunction</a> <a href="#UnaryOperator">UnaryOperator</a> </div>
+<h2 id="BiConsumer">BiConsumer<a class="anchor" href="#BiConsumer">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.BiConsumer</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>accept</code></td><td><code>accept(t,u)</code></td><td><code>void accept(Object t, Object u)</code></td></tr><tr><td><code>andThen</code></td><td><code>andThen(after)</code></td><td><code>BiConsumer andThen(BiConsumer after)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="BiFunction">BiFunction<a class="anchor" href="#BiFunction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.BiFunction</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>andThen</code></td><td><code>andThen(after)</code></td><td><code>BiFunction andThen(Function after)</code></td></tr><tr><td><code>apply</code></td><td><code>apply(t,u)</code></td><td><code>Object apply(Object t, Object u)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="BinaryOperator">BinaryOperator<a class="anchor" href="#BinaryOperator">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.BinaryOperator</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.util.function.html#BiFunction">BiFunction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>andThen</code></td><td><code>andThen(after)</code></td><td><code>BiFunction andThen(Function after)</code></td></tr><tr><td><code>apply</code></td><td><code>apply(t,u)</code></td><td><code>Object apply(Object t, Object u)</code></td></tr><tr><td><code>maxBy</code></td><td><code>maxBy(comparator)</code></td><td><code>static BinaryOperator maxBy(Comparator comparator)</code></td></tr><tr><td><code>minBy</code></td><td><code>minBy(comparator)</code></td><td><code>static BinaryOperator minBy(Comparator comparator)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="BiPredicate">BiPredicate<a class="anchor" href="#BiPredicate">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.BiPredicate</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>@and</code></td><td><code>@and(other)</code></td><td><code>BiPredicate and(BiPredicate other)</code></td></tr><tr><td><code>@or</code></td><td><code>@or(other)</code></td><td><code>BiPredicate or(BiPredicate other)</code></td></tr><tr><td><code>negate</code></td><td><code>negate()</code></td><td><code>BiPredicate negate()</code></td></tr><tr><td><code>test</code></td><td><code>test(t,u)</code></td><td><code>boolean test(Object t, Object u)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="BooleanSupplier">BooleanSupplier<a class="anchor" href="#BooleanSupplier">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.BooleanSupplier</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getAsBoolean</code></td><td><code>getAsBoolean()</code></td><td><code>boolean getAsBoolean()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="Consumer">Consumer<a class="anchor" href="#Consumer">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.Consumer</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>accept</code></td><td><code>accept(t)</code></td><td><code>void accept(Object t)</code></td></tr><tr><td><code>andThen</code></td><td><code>andThen(after)</code></td><td><code>Consumer andThen(Consumer after)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="DoubleBinaryOperator">DoubleBinaryOperator<a class="anchor" href="#DoubleBinaryOperator">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.DoubleBinaryOperator</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>applyAsDouble</code></td><td><code>applyAsDouble(left,right)</code></td><td><code>double applyAsDouble(double left, double right)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="DoubleConsumer">DoubleConsumer<a class="anchor" href="#DoubleConsumer">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.DoubleConsumer</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>accept</code></td><td><code>accept(value)</code></td><td><code>void accept(double value)</code></td></tr><tr><td><code>andThen</code></td><td><code>andThen(after)</code></td><td><code>DoubleConsumer andThen(DoubleConsumer after)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="DoubleFunction">DoubleFunction<a class="anchor" href="#DoubleFunction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.DoubleFunction</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>apply</code></td><td><code>apply(value)</code></td><td><code>Object apply(double value)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="DoublePredicate">DoublePredicate<a class="anchor" href="#DoublePredicate">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.DoublePredicate</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>@and</code></td><td><code>@and(other)</code></td><td><code>DoublePredicate and(DoublePredicate other)</code></td></tr><tr><td><code>@or</code></td><td><code>@or(other)</code></td><td><code>DoublePredicate or(DoublePredicate other)</code></td></tr><tr><td><code>negate</code></td><td><code>negate()</code></td><td><code>DoublePredicate negate()</code></td></tr><tr><td><code>test</code></td><td><code>test(value)</code></td><td><code>boolean test(double value)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="DoubleSupplier">DoubleSupplier<a class="anchor" href="#DoubleSupplier">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.DoubleSupplier</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getAsDouble</code></td><td><code>getAsDouble()</code></td><td><code>double getAsDouble()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="DoubleToIntFunction">DoubleToIntFunction<a class="anchor" href="#DoubleToIntFunction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.DoubleToIntFunction</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>applyAsInt</code></td><td><code>applyAsInt(value)</code></td><td><code>int applyAsInt(double value)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="DoubleToLongFunction">DoubleToLongFunction<a class="anchor" href="#DoubleToLongFunction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.DoubleToLongFunction</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>applyAsLong</code></td><td><code>applyAsLong(value)</code></td><td><code>long applyAsLong(double value)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="DoubleUnaryOperator">DoubleUnaryOperator<a class="anchor" href="#DoubleUnaryOperator">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.DoubleUnaryOperator</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>andThen</code></td><td><code>andThen(after)</code></td><td><code>DoubleUnaryOperator andThen(DoubleUnaryOperator after)</code></td></tr><tr><td><code>applyAsDouble</code></td><td><code>applyAsDouble(operand)</code></td><td><code>double applyAsDouble(double operand)</code></td></tr><tr><td><code>compose</code></td><td><code>compose(before)</code></td><td><code>DoubleUnaryOperator compose(DoubleUnaryOperator before)</code></td></tr><tr><td><code>identity</code></td><td><code>identity()</code></td><td><code>static DoubleUnaryOperator identity()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="Function_">Function_<a class="anchor" href="#Function_">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.Function</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>andThen</code></td><td><code>andThen(after)</code></td><td><code>Function andThen(Function after)</code></td></tr><tr><td><code>apply</code></td><td><code>apply(t)</code></td><td><code>Object apply(Object t)</code></td></tr><tr><td><code>compose</code></td><td><code>compose(before)</code></td><td><code>Function compose(Function before)</code></td></tr><tr><td><code>identity</code></td><td><code>identity()</code></td><td><code>static Function identity()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="IntBinaryOperator">IntBinaryOperator<a class="anchor" href="#IntBinaryOperator">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.IntBinaryOperator</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>applyAsInt</code></td><td><code>applyAsInt(left,right)</code></td><td><code>int applyAsInt(int left, int right)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="IntConsumer">IntConsumer<a class="anchor" href="#IntConsumer">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.IntConsumer</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>accept</code></td><td><code>accept(value)</code></td><td><code>void accept(int value)</code></td></tr><tr><td><code>andThen</code></td><td><code>andThen(after)</code></td><td><code>IntConsumer andThen(IntConsumer after)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="IntFunction">IntFunction<a class="anchor" href="#IntFunction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.IntFunction</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>apply</code></td><td><code>apply(value)</code></td><td><code>Object apply(int value)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="IntPredicate">IntPredicate<a class="anchor" href="#IntPredicate">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.IntPredicate</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>@and</code></td><td><code>@and(other)</code></td><td><code>IntPredicate and(IntPredicate other)</code></td></tr><tr><td><code>@or</code></td><td><code>@or(other)</code></td><td><code>IntPredicate or(IntPredicate other)</code></td></tr><tr><td><code>negate</code></td><td><code>negate()</code></td><td><code>IntPredicate negate()</code></td></tr><tr><td><code>test</code></td><td><code>test(value)</code></td><td><code>boolean test(int value)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="IntSupplier">IntSupplier<a class="anchor" href="#IntSupplier">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.IntSupplier</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getAsInt</code></td><td><code>getAsInt()</code></td><td><code>int getAsInt()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="IntToDoubleFunction">IntToDoubleFunction<a class="anchor" href="#IntToDoubleFunction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.IntToDoubleFunction</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>applyAsDouble</code></td><td><code>applyAsDouble(value)</code></td><td><code>double applyAsDouble(int value)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="IntToLongFunction">IntToLongFunction<a class="anchor" href="#IntToLongFunction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.IntToLongFunction</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>applyAsLong</code></td><td><code>applyAsLong(value)</code></td><td><code>long applyAsLong(int value)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="IntUnaryOperator">IntUnaryOperator<a class="anchor" href="#IntUnaryOperator">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.IntUnaryOperator</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>andThen</code></td><td><code>andThen(after)</code></td><td><code>IntUnaryOperator andThen(IntUnaryOperator after)</code></td></tr><tr><td><code>applyAsInt</code></td><td><code>applyAsInt(operand)</code></td><td><code>int applyAsInt(int operand)</code></td></tr><tr><td><code>compose</code></td><td><code>compose(before)</code></td><td><code>IntUnaryOperator compose(IntUnaryOperator before)</code></td></tr><tr><td><code>identity</code></td><td><code>identity()</code></td><td><code>static IntUnaryOperator identity()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="LongBinaryOperator">LongBinaryOperator<a class="anchor" href="#LongBinaryOperator">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.LongBinaryOperator</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>applyAsLong</code></td><td><code>applyAsLong(left,right)</code></td><td><code>long applyAsLong(long left, long right)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="LongConsumer">LongConsumer<a class="anchor" href="#LongConsumer">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.LongConsumer</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>accept</code></td><td><code>accept(value)</code></td><td><code>void accept(long value)</code></td></tr><tr><td><code>andThen</code></td><td><code>andThen(after)</code></td><td><code>LongConsumer andThen(LongConsumer after)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="LongFunction">LongFunction<a class="anchor" href="#LongFunction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.LongFunction</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>apply</code></td><td><code>apply(value)</code></td><td><code>Object apply(long value)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="LongPredicate">LongPredicate<a class="anchor" href="#LongPredicate">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.LongPredicate</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>@and</code></td><td><code>@and(other)</code></td><td><code>LongPredicate and(LongPredicate other)</code></td></tr><tr><td><code>@or</code></td><td><code>@or(other)</code></td><td><code>LongPredicate or(LongPredicate other)</code></td></tr><tr><td><code>negate</code></td><td><code>negate()</code></td><td><code>LongPredicate negate()</code></td></tr><tr><td><code>test</code></td><td><code>test(value)</code></td><td><code>boolean test(long value)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="LongSupplier">LongSupplier<a class="anchor" href="#LongSupplier">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.LongSupplier</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getAsLong</code></td><td><code>getAsLong()</code></td><td><code>long getAsLong()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="LongToDoubleFunction">LongToDoubleFunction<a class="anchor" href="#LongToDoubleFunction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.LongToDoubleFunction</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>applyAsDouble</code></td><td><code>applyAsDouble(value)</code></td><td><code>double applyAsDouble(long value)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="LongToIntFunction">LongToIntFunction<a class="anchor" href="#LongToIntFunction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.LongToIntFunction</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>applyAsInt</code></td><td><code>applyAsInt(value)</code></td><td><code>int applyAsInt(long value)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="LongUnaryOperator">LongUnaryOperator<a class="anchor" href="#LongUnaryOperator">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.LongUnaryOperator</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>andThen</code></td><td><code>andThen(after)</code></td><td><code>LongUnaryOperator andThen(LongUnaryOperator after)</code></td></tr><tr><td><code>applyAsLong</code></td><td><code>applyAsLong(operand)</code></td><td><code>long applyAsLong(long operand)</code></td></tr><tr><td><code>compose</code></td><td><code>compose(before)</code></td><td><code>LongUnaryOperator compose(LongUnaryOperator before)</code></td></tr><tr><td><code>identity</code></td><td><code>identity()</code></td><td><code>static LongUnaryOperator identity()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ObjDoubleConsumer">ObjDoubleConsumer<a class="anchor" href="#ObjDoubleConsumer">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.ObjDoubleConsumer</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>accept</code></td><td><code>accept(t,value)</code></td><td><code>void accept(Object t, double value)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ObjIntConsumer">ObjIntConsumer<a class="anchor" href="#ObjIntConsumer">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.ObjIntConsumer</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>accept</code></td><td><code>accept(t,value)</code></td><td><code>void accept(Object t, int value)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ObjLongConsumer">ObjLongConsumer<a class="anchor" href="#ObjLongConsumer">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.ObjLongConsumer</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>accept</code></td><td><code>accept(t,value)</code></td><td><code>void accept(Object t, long value)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="Predicate">Predicate<a class="anchor" href="#Predicate">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.Predicate</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>@and</code></td><td><code>@and(other)</code></td><td><code>Predicate and(Predicate other)</code></td></tr><tr><td><code>@not</code></td><td><code>@not(target)</code></td><td><code>static Predicate not(Predicate target)</code></td></tr><tr><td><code>@or</code></td><td><code>@or(other)</code></td><td><code>Predicate or(Predicate other)</code></td></tr><tr><td><code>isEqual</code></td><td><code>isEqual(targetRef)</code></td><td><code>static Predicate isEqual(Object targetRef)</code></td></tr><tr><td><code>negate</code></td><td><code>negate()</code></td><td><code>Predicate negate()</code></td></tr><tr><td><code>test</code></td><td><code>test(t)</code></td><td><code>boolean test(Object t)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="Supplier">Supplier<a class="anchor" href="#Supplier">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.Supplier</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>@get</code></td><td><code>@get()</code></td><td><code>Object get()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ToDoubleBiFunction">ToDoubleBiFunction<a class="anchor" href="#ToDoubleBiFunction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.ToDoubleBiFunction</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>applyAsDouble</code></td><td><code>applyAsDouble(t,u)</code></td><td><code>double applyAsDouble(Object t, Object u)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ToDoubleFunction">ToDoubleFunction<a class="anchor" href="#ToDoubleFunction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.ToDoubleFunction</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>applyAsDouble</code></td><td><code>applyAsDouble(value)</code></td><td><code>double applyAsDouble(Object value)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ToIntBiFunction">ToIntBiFunction<a class="anchor" href="#ToIntBiFunction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.ToIntBiFunction</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>applyAsInt</code></td><td><code>applyAsInt(t,u)</code></td><td><code>int applyAsInt(Object t, Object u)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ToIntFunction">ToIntFunction<a class="anchor" href="#ToIntFunction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.ToIntFunction</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>applyAsInt</code></td><td><code>applyAsInt(value)</code></td><td><code>int applyAsInt(Object value)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ToLongBiFunction">ToLongBiFunction<a class="anchor" href="#ToLongBiFunction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.ToLongBiFunction</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>applyAsLong</code></td><td><code>applyAsLong(t,u)</code></td><td><code>long applyAsLong(Object t, Object u)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ToLongFunction">ToLongFunction<a class="anchor" href="#ToLongFunction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.ToLongFunction</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>applyAsLong</code></td><td><code>applyAsLong(value)</code></td><td><code>long applyAsLong(Object value)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="UnaryOperator">UnaryOperator<a class="anchor" href="#UnaryOperator">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.function.UnaryOperator</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.util.function.html#Function_">Function_</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>andThen</code></td><td><code>andThen(after)</code></td><td><code>Function andThen(Function after)</code></td></tr><tr><td><code>apply</code></td><td><code>apply(t)</code></td><td><code>Object apply(Object t)</code></td></tr><tr><td><code>compose</code></td><td><code>compose(before)</code></td><td><code>Function compose(Function before)</code></td></tr><tr><td><code>identity</code></td><td><code>identity()</code></td><td><code>static UnaryOperator identity()</code></td></tr></tbody></table></div>
+</div></details>

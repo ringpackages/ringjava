@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>javax.management.remote · RingJava</title>
+<meta name="description" content="18 classes of the module java.management.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>javax.management.remote</h1><p class="lead">18 classes of the module java.management.</p>
+
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.management.remote"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#JMXAddressable">JMXAddressable</a> <a href="#JMXAuthenticator">JMXAuthenticator</a> <a href="#JMXConnectionNotification">JMXConnectionNotification</a> <a href="#JMXConnector">JMXConnector</a> <a href="#JMXConnectorFactory">JMXConnectorFactory</a> <a href="#JMXConnectorProvider">JMXConnectorProvider</a> <a href="#JMXConnectorServer">JMXConnectorServer</a> <a href="#JMXConnectorServerFactory">JMXConnectorServerFactory</a> <a href="#JMXConnectorServerMBean">JMXConnectorServerMBean</a> <a href="#JMXConnectorServerProvider">JMXConnectorServerProvider</a> <a href="#JMXPrincipal">JMXPrincipal</a> <a href="#JMXProviderException">JMXProviderException</a> <a href="#JMXServerErrorException">JMXServerErrorException</a> <a href="#JMXServiceURL">JMXServiceURL</a> <a href="#MBeanServerForwarder">MBeanServerForwarder</a> <a href="#NotificationResult">NotificationResult</a> <a href="#SubjectDelegationPermission">SubjectDelegationPermission</a> <a href="#TargetedNotification">TargetedNotification</a> </div>
+<h2 id="JMXAddressable">JMXAddressable<a class="anchor" href="#JMXAddressable">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.management.remote.JMXAddressable</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getAddress</code></td><td><code>getAddress()</code></td><td><code>JMXServiceURL getAddress()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="JMXAuthenticator">JMXAuthenticator<a class="anchor" href="#JMXAuthenticator">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.management.remote.JMXAuthenticator</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>authenticate</code></td><td><code>authenticate(credentials)</code></td><td><code>Subject authenticate(Object credentials)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="JMXConnectionNotification">JMXConnectionNotification<a class="anchor" href="#JMXConnectionNotification">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.management.html#Notification">Notification</a> · <code>javax.management.remote.JMXConnectionNotification</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new JMXConnectionNotification(String type, Object source, String connectionId, long sequenceNumber, String message, Object userData)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new JMXConnectionNotification(args)</code> uses the constructor with the fewest parameters (at least one); <code>new JMXConnectionNotification</code> makes the object with the constructor without parameters; the others: <code>(new JMXConnectionNotification).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>OPENED</code></td><td><code>String</code></td><td>constant · static</td><td><code>o.OPENED</code></td></tr><tr><td><code>CLOSED</code></td><td><code>String</code></td><td>constant · static</td><td><code>o.CLOSED</code></td></tr><tr><td><code>FAILED</code></td><td><code>String</code></td><td>constant · static</td><td><code>o.FAILED</code></td></tr><tr><td><code>NOTIFS_LOST</code></td><td><code>String</code></td><td>constant · static</td><td><code>o.NOTIFS_LOST</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getConnectionId</code></td><td><code>getConnectionId()</code></td><td><code>String getConnectionId()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.management.html#Notification">Notification</a> are inherited.</p>
+</div></details>
+<h2 id="JMXConnector">JMXConnector<a class="anchor" href="#JMXConnector">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.management.remote.JMXConnector</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.io.html#Closeable">Closeable</a></p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>CREDENTIALS</code></td><td><code>String</code></td><td>constant · static</td><td><code>o.CREDENTIALS</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>addConnectionNotificationListener</code></td><td><code>addConnectionNotificationListener(listener,filter,handback)</code></td><td><code>void addConnectionNotificationListener(NotificationListener listener, NotificationFilter filter, Object handback)</code></td></tr><tr><td><code>close</code></td><td><code>close()</code></td><td><code>void close()</code></td></tr><tr><td><code>connect</code></td><td><code>connect(NULL)</code><br><code>connect(env)</code></td><td><code>void connect()</code><br><code>void connect(Map env)</code></td></tr><tr><td><code>getConnectionId</code></td><td><code>getConnectionId()</code></td><td><code>String getConnectionId()</code></td></tr><tr><td><code>getMBeanServerConnection</code></td><td><code>getMBeanServerConnection(NULL)</code><br><code>getMBeanServerConnection(delegationSubject)</code></td><td><code>MBeanServerConnection getMBeanServerConnection()</code><br><code>MBeanServerConnection getMBeanServerConnection(Subject delegationSubject)</code></td></tr><tr><td><code>removeConnectionNotificationListener</code></td><td><code>removeConnectionNotificationListener(listener)</code><br><code>removeConnectionNotificationListener([l,f,handback])</code><br><code>removeConnectionNotificationListener([ :l = v, :f = v, :handback = v ])</code></td><td><code>void removeConnectionNotificationListener(NotificationListener listener)</code><br><code>void removeConnectionNotificationListener(NotificationListener l, NotificationFilter f, Object handback)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="JMXConnectorFactory">JMXConnectorFactory<a class="anchor" href="#JMXConnectorFactory">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.management.remote.JMXConnectorFactory</code></span></summary><div class="clsbody">
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>DEFAULT_CLASS_LOADER</code></td><td><code>String</code></td><td>constant · static</td><td><code>o.DEFAULT_CLASS_LOADER</code></td></tr><tr><td><code>PROTOCOL_PROVIDER_PACKAGES</code></td><td><code>String</code></td><td>constant · static</td><td><code>o.PROTOCOL_PROVIDER_PACKAGES</code></td></tr><tr><td><code>PROTOCOL_PROVIDER_CLASS_LOADER</code></td><td><code>String</code></td><td>constant · static</td><td><code>o.PROTOCOL_PROVIDER_CLASS_LOADER</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>connect</code></td><td><code>connect(serviceURL)</code><br><code>connect([serviceURL,environment])</code><br><code>connect([ :serviceURL = v, :environment = v ])</code></td><td><code>static JMXConnector connect(JMXServiceURL serviceURL)</code><br><code>static JMXConnector connect(JMXServiceURL serviceURL, Map environment)</code></td></tr><tr><td><code>newJMXConnector</code></td><td><code>newJMXConnector(serviceURL,environment)</code></td><td><code>static JMXConnector newJMXConnector(JMXServiceURL serviceURL, Map environment)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="JMXConnectorProvider">JMXConnectorProvider<a class="anchor" href="#JMXConnectorProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.management.remote.JMXConnectorProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>newJMXConnector</code></td><td><code>newJMXConnector(serviceURL,environment)</code></td><td><code>JMXConnector newJMXConnector(JMXServiceURL serviceURL, Map environment)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="JMXConnectorServer">JMXConnectorServer<a class="anchor" href="#JMXConnectorServer">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.management.html#NotificationBroadcasterSupport">NotificationBroadcasterSupport</a> · <code>javax.management.remote.JMXConnectorServer</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.management.remote.html#JMXConnectorServerMBean">JMXConnectorServerMBean</a>, <a href="api-javax.management.html#MBeanRegistration">MBeanRegistration</a>, <a href="api-javax.management.remote.html#JMXAddressable">JMXAddressable</a></p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>AUTHENTICATOR</code></td><td><code>String</code></td><td>constant · static</td><td><code>o.AUTHENTICATOR</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getAddress</code></td><td><code>getAddress()</code></td><td><code>JMXServiceURL getAddress()</code><br><code>JMXServiceURL getAddress()</code></td></tr><tr><td><code>getAttributes</code></td><td><code>getAttributes()</code></td><td><code>Map getAttributes()</code></td></tr><tr><td><code>getConnectionIds</code></td><td><code>getConnectionIds()</code></td><td><code>String[] getConnectionIds()</code></td></tr><tr><td><code>getMBeanServer</code></td><td><code>getMBeanServer()</code></td><td><code>MBeanServer getMBeanServer()</code></td></tr><tr><td><code>isActive</code></td><td><code>isActive()</code></td><td><code>boolean isActive()</code></td></tr><tr><td><code>postDeregister</code></td><td><code>postDeregister()</code></td><td><code>void postDeregister()</code></td></tr><tr><td><code>postRegister</code></td><td><code>postRegister(registrationDone)</code></td><td><code>void postRegister(Boolean registrationDone)</code></td></tr><tr><td><code>preDeregister</code></td><td><code>preDeregister()</code></td><td><code>void preDeregister()</code></td></tr><tr><td><code>preRegister</code></td><td><code>preRegister(mbs,name)</code></td><td><code>ObjectName preRegister(MBeanServer mbs, ObjectName name)</code></td></tr><tr><td><code>setMBeanServerForwarder</code></td><td><code>setMBeanServerForwarder(mbsf)</code></td><td><code>void setMBeanServerForwarder(MBeanServerForwarder mbsf)</code></td></tr><tr><td><code>start</code></td><td><code>start()</code></td><td><code>void start()</code></td></tr><tr><td><code>stop</code></td><td><code>stop()</code></td><td><code>void stop()</code></td></tr><tr><td><code>toJMXConnector</code></td><td><code>toJMXConnector(env)</code></td><td><code>JMXConnector toJMXConnector(Map env)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.management.html#NotificationBroadcasterSupport">NotificationBroadcasterSupport</a> are inherited.</p>
+</div></details>
+<h2 id="JMXConnectorServerFactory">JMXConnectorServerFactory<a class="anchor" href="#JMXConnectorServerFactory">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.management.remote.JMXConnectorServerFactory</code></span></summary><div class="clsbody">
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>DEFAULT_CLASS_LOADER</code></td><td><code>String</code></td><td>constant · static</td><td><code>o.DEFAULT_CLASS_LOADER</code></td></tr><tr><td><code>DEFAULT_CLASS_LOADER_NAME</code></td><td><code>String</code></td><td>constant · static</td><td><code>o.DEFAULT_CLASS_LOADER_NAME</code></td></tr><tr><td><code>PROTOCOL_PROVIDER_PACKAGES</code></td><td><code>String</code></td><td>constant · static</td><td><code>o.PROTOCOL_PROVIDER_PACKAGES</code></td></tr><tr><td><code>PROTOCOL_PROVIDER_CLASS_LOADER</code></td><td><code>String</code></td><td>constant · static</td><td><code>o.PROTOCOL_PROVIDER_CLASS_LOADER</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>newJMXConnectorServer</code></td><td><code>newJMXConnectorServer(serviceURL,environment,mbeanServer)</code></td><td><code>static JMXConnectorServer newJMXConnectorServer(JMXServiceURL serviceURL, Map environment, MBeanServer mbeanServer)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="JMXConnectorServerMBean">JMXConnectorServerMBean<a class="anchor" href="#JMXConnectorServerMBean">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.management.remote.JMXConnectorServerMBean</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getAddress</code></td><td><code>getAddress()</code></td><td><code>JMXServiceURL getAddress()</code></td></tr><tr><td><code>getAttributes</code></td><td><code>getAttributes()</code></td><td><code>Map getAttributes()</code></td></tr><tr><td><code>getConnectionIds</code></td><td><code>getConnectionIds()</code></td><td><code>String[] getConnectionIds()</code></td></tr><tr><td><code>isActive</code></td><td><code>isActive()</code></td><td><code>boolean isActive()</code></td></tr><tr><td><code>setMBeanServerForwarder</code></td><td><code>setMBeanServerForwarder(mbsf)</code></td><td><code>void setMBeanServerForwarder(MBeanServerForwarder mbsf)</code></td></tr><tr><td><code>start</code></td><td><code>start()</code></td><td><code>void start()</code></td></tr><tr><td><code>stop</code></td><td><code>stop()</code></td><td><code>void stop()</code></td></tr><tr><td><code>toJMXConnector</code></td><td><code>toJMXConnector(env)</code></td><td><code>JMXConnector toJMXConnector(Map env)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="JMXConnectorServerProvider">JMXConnectorServerProvider<a class="anchor" href="#JMXConnectorServerProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.management.remote.JMXConnectorServerProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>newJMXConnectorServer</code></td><td><code>newJMXConnectorServer(serviceURL,environment,mbeanServer)</code></td><td><code>JMXConnectorServer newJMXConnectorServer(JMXServiceURL serviceURL, Map environment, MBeanServer mbeanServer)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="JMXPrincipal">JMXPrincipal<a class="anchor" href="#JMXPrincipal">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.management.remote.JMXPrincipal</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.security.html#Principal">Principal</a>, <a href="api-java.io.html#Serializable">Serializable</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new JMXPrincipal(String name)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new JMXPrincipal(args)</code> uses the constructor with the fewest parameters (at least one); <code>new JMXPrincipal</code> makes the object with the constructor without parameters; the others: <code>(new JMXPrincipal).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getName</code></td><td><code>getName()</code></td><td><code>String getName()</code></td></tr><tr><td><code>implies</code></td><td><code>implies(subject)</code></td><td><code>boolean implies(Subject subject)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="JMXProviderException">JMXProviderException<a class="anchor" href="#JMXProviderException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.io.html#IOException">IOException</a> · <code>javax.management.remote.JMXProviderException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new JMXProviderException()</code></td></tr><tr><td><code>new JMXProviderException(String message)</code></td></tr><tr><td><code>new JMXProviderException(String message, Throwable cause)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new JMXProviderException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new JMXProviderException</code> makes the object with the constructor without parameters; the others: <code>(new JMXProviderException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.io.html#IOException">IOException</a> are inherited.</p>
+</div></details>
+<h2 id="JMXServerErrorException">JMXServerErrorException<a class="anchor" href="#JMXServerErrorException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.io.html#IOException">IOException</a> · <code>javax.management.remote.JMXServerErrorException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new JMXServerErrorException(String s, Error err)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new JMXServerErrorException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new JMXServerErrorException</code> makes the object with the constructor without parameters; the others: <code>(new JMXServerErrorException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.io.html#IOException">IOException</a> are inherited.</p>
+</div></details>
+<h2 id="JMXServiceURL">JMXServiceURL<a class="anchor" href="#JMXServiceURL">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.management.remote.JMXServiceURL</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.io.html#Serializable">Serializable</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new JMXServiceURL(String serviceURL)</code></td></tr><tr><td><code>new JMXServiceURL(String protocol, String host, int port)</code></td></tr><tr><td><code>new JMXServiceURL(String protocol, String host, int port, String urlPath)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new JMXServiceURL(args)</code> uses the constructor with the fewest parameters (at least one); <code>new JMXServiceURL</code> makes the object with the constructor without parameters; the others: <code>(new JMXServiceURL).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getHost</code></td><td><code>getHost()</code></td><td><code>String getHost()</code></td></tr><tr><td><code>getPort</code></td><td><code>getPort()</code></td><td><code>int getPort()</code></td></tr><tr><td><code>getProtocol</code></td><td><code>getProtocol()</code></td><td><code>String getProtocol()</code></td></tr><tr><td><code>getURLPath</code></td><td><code>getURLPath()</code></td><td><code>String getURLPath()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="MBeanServerForwarder">MBeanServerForwarder<a class="anchor" href="#MBeanServerForwarder">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.management.remote.MBeanServerForwarder</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-javax.management.html#MBeanServer">MBeanServer</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>addNotificationListener</code></td><td><code>addNotificationListener(name,listener,filter,handback)</code></td><td><code>void addNotificationListener(ObjectName name, ObjectName listener, NotificationFilter filter, Object handback)</code><br><code>void addNotificationListener(ObjectName name, NotificationListener listener, NotificationFilter filter, Object handback)</code></td></tr><tr><td><code>createMBean</code></td><td><code>createMBean([className,name])</code><br><code>createMBean([ :className = v, :name = v ])</code><br><code>createMBean([className,name,loaderName])</code><br><code>createMBean([ :className = v, :name = v, :loaderName = v ])</code><br><code>createMBean([className,name,params,signature])</code><br><code>createMBean([ :className = v, :name = v, :params = v, :signature = v ])</code><br><code>createMBean([className,name,loaderName,params,signature])</code><br><code>createMBean([ :className = v, :name = v, :loaderName = v, :params = v, :signature = v ])</code></td><td><code>ObjectInstance createMBean(String className, ObjectName name)</code><br><code>ObjectInstance createMBean(String className, ObjectName name, ObjectName loaderName)</code><br><code>ObjectInstance createMBean(String className, ObjectName name, Object[] params, String[] signature)</code><br><code>ObjectInstance createMBean(String className, ObjectName name, ObjectName loaderName, Object[] params, String[] signature)</code></td></tr><tr><td><code>deserialize</code></td><td><code>deserialize([className,data])</code><br><code>deserialize([ :className = v, :data = v ])</code><br><code>deserialize([className,loaderName,data])</code><br><code>deserialize([ :className = v, :loaderName = v, :data = v ])</code></td><td><code>ObjectInputStream deserialize(String className, byte[] data)</code><br><code>ObjectInputStream deserialize(ObjectName name, byte[] data)</code><br><code>ObjectInputStream deserialize(String className, ObjectName loaderName, byte[] data)</code></td></tr><tr><td><code>getAttribute</code></td><td><code>getAttribute(name,attribute)</code></td><td><code>Object getAttribute(ObjectName name, String attribute)</code></td></tr><tr><td><code>getAttributes</code></td><td><code>getAttributes(name,attributes)</code></td><td><code>AttributeList getAttributes(ObjectName name, String[] attributes)</code></td></tr><tr><td><code>getClassLoader</code></td><td><code>getClassLoader(loaderName)</code></td><td><code>ClassLoader getClassLoader(ObjectName loaderName)</code></td></tr><tr><td><code>getClassLoaderFor</code></td><td><code>getClassLoaderFor(mbeanName)</code></td><td><code>ClassLoader getClassLoaderFor(ObjectName mbeanName)</code></td></tr><tr><td><code>getClassLoaderRepository</code></td><td><code>getClassLoaderRepository()</code></td><td><code>ClassLoaderRepository getClassLoaderRepository()</code></td></tr><tr><td><code>getDefaultDomain</code></td><td><code>getDefaultDomain()</code></td><td><code>String getDefaultDomain()</code></td></tr><tr><td><code>getDomains</code></td><td><code>getDomains()</code></td><td><code>String[] getDomains()</code></td></tr><tr><td><code>getMBeanCount</code></td><td><code>getMBeanCount()</code></td><td><code>Integer getMBeanCount()</code></td></tr><tr><td><code>getMBeanInfo</code></td><td><code>getMBeanInfo(name)</code></td><td><code>MBeanInfo getMBeanInfo(ObjectName name)</code></td></tr><tr><td><code>getMBeanServer</code></td><td><code>getMBeanServer()</code></td><td><code>MBeanServer getMBeanServer()</code></td></tr><tr><td><code>getObjectInstance</code></td><td><code>getObjectInstance(name)</code></td><td><code>ObjectInstance getObjectInstance(ObjectName name)</code></td></tr><tr><td><code>instantiate</code></td><td><code>instantiate(className)</code><br><code>instantiate([className,loaderName])</code><br><code>instantiate([ :className = v, :loaderName = v ])</code><br><code>instantiate([className,params,signature])</code><br><code>instantiate([ :className = v, :params = v, :signature = v ])</code><br><code>instantiate([className,loaderName,params,signature])</code><br><code>instantiate([ :className = v, :loaderName = v, :params = v, :signature = v ])</code></td><td><code>Object instantiate(String className)</code><br><code>Object instantiate(String className, ObjectName loaderName)</code><br><code>Object instantiate(String className, Object[] params, String[] signature)</code><br><code>Object instantiate(String className, ObjectName loaderName, Object[] params, String[] signature)</code></td></tr><tr><td><code>invoke</code></td><td><code>invoke(name,operationName,params,signature)</code></td><td><code>Object invoke(ObjectName name, String operationName, Object[] params, String[] signature)</code></td></tr><tr><td><code>isInstanceOf</code></td><td><code>isInstanceOf(name,className)</code></td><td><code>boolean isInstanceOf(ObjectName name, String className)</code></td></tr><tr><td><code>isRegistered</code></td><td><code>isRegistered(name)</code></td><td><code>boolean isRegistered(ObjectName name)</code></td></tr><tr><td><code>queryMBeans</code></td><td><code>queryMBeans(name,query)</code></td><td><code>Set queryMBeans(ObjectName name, QueryExp query)</code></td></tr><tr><td><code>queryNames</code></td><td><code>queryNames(name,query)</code></td><td><code>Set queryNames(ObjectName name, QueryExp query)</code></td></tr><tr><td><code>registerMBean</code></td><td><code>registerMBean(object,name)</code></td><td><code>ObjectInstance registerMBean(Object object, ObjectName name)</code></td></tr><tr><td><code>removeNotificationListener</code></td><td><code>removeNotificationListener([name,listener])</code><br><code>removeNotificationListener([ :name = v, :listener = v ])</code><br><code>removeNotificationListener([name,listener,filter,handback])</code><br><code>removeNotificationListener([ :name = v, :listener = v, :filter = v, :handback = v ])</code></td><td><code>void removeNotificationListener(ObjectName name, NotificationListener listener)</code><br><code>void removeNotificationListener(ObjectName name, ObjectName listener)</code><br><code>void removeNotificationListener(ObjectName name, ObjectName listener, NotificationFilter filter, Object handback)</code><br><code>void removeNotificationListener(ObjectName name, NotificationListener listener, NotificationFilter filter, Object handback)</code></td></tr><tr><td><code>setAttribute</code></td><td><code>setAttribute(name,attribute)</code></td><td><code>void setAttribute(ObjectName name, Attribute attribute)</code></td></tr><tr><td><code>setAttributes</code></td><td><code>setAttributes(name,attributes)</code></td><td><code>AttributeList setAttributes(ObjectName name, AttributeList attributes)</code></td></tr><tr><td><code>setMBeanServer</code></td><td><code>setMBeanServer(mbs)</code></td><td><code>void setMBeanServer(MBeanServer mbs)</code></td></tr><tr><td><code>unregisterMBean</code></td><td><code>unregisterMBean(name)</code></td><td><code>void unregisterMBean(ObjectName name)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="NotificationResult">NotificationResult<a class="anchor" href="#NotificationResult">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.management.remote.NotificationResult</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.io.html#Serializable">Serializable</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new NotificationResult(long earliestSequenceNumber, long nextSequenceNumber, TargetedNotification[] targetedNotifications)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new NotificationResult(args)</code> uses the constructor with the fewest parameters (at least one); <code>new NotificationResult</code> makes the object with the constructor without parameters; the others: <code>(new NotificationResult).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getEarliestSequenceNumber</code></td><td><code>getEarliestSequenceNumber()</code></td><td><code>long getEarliestSequenceNumber()</code></td></tr><tr><td><code>getNextSequenceNumber</code></td><td><code>getNextSequenceNumber()</code></td><td><code>long getNextSequenceNumber()</code></td></tr><tr><td><code>getTargetedNotifications</code></td><td><code>getTargetedNotifications()</code></td><td><code>TargetedNotification[] getTargetedNotifications()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="SubjectDelegationPermission">SubjectDelegationPermission<a class="anchor" href="#SubjectDelegationPermission">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.security.html#BasicPermission">BasicPermission</a> · <code>javax.management.remote.SubjectDelegationPermission</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new SubjectDelegationPermission(String name)</code></td></tr><tr><td><code>new SubjectDelegationPermission(String name, String actions)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new SubjectDelegationPermission(args)</code> uses the constructor with the fewest parameters (at least one); <code>new SubjectDelegationPermission</code> makes the object with the constructor without parameters; the others: <code>(new SubjectDelegationPermission).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.security.html#BasicPermission">BasicPermission</a> are inherited.</p>
+</div></details>
+<h2 id="TargetedNotification">TargetedNotification<a class="anchor" href="#TargetedNotification">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.management.remote.TargetedNotification</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.io.html#Serializable">Serializable</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new TargetedNotification(Notification notification, Integer listenerID)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new TargetedNotification(args)</code> uses the constructor with the fewest parameters (at least one); <code>new TargetedNotification</code> makes the object with the constructor without parameters; the others: <code>(new TargetedNotification).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getListenerID</code></td><td><code>getListenerID()</code></td><td><code>Integer getListenerID()</code></td></tr><tr><td><code>getNotification</code></td><td><code>getNotification()</code></td><td><code>Notification getNotification()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+
+<div class="pager"></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

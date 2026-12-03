@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>javax.swing.plaf · RingJava</title>
+<meta name="description" content="49 classes of the module java.desktop.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>javax.swing.plaf</h1><p class="lead">49 classes of the module java.desktop.</p>
+
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.swing.plaf"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#ActionMapUIResource">ActionMapUIResource</a> <a href="#BorderUIResource">BorderUIResource</a> <a href="#BorderUIResourceBevelBorderUIResource">BorderUIResourceBevelBorderUIResource</a> <a href="#BorderUIResourceCompoundBorderUIResource">BorderUIResourceCompoundBorderUIResource</a> <a href="#BorderUIResourceEmptyBorderUIResource">BorderUIResourceEmptyBorderUIResource</a> <a href="#BorderUIResourceEtchedBorderUIResource">BorderUIResourceEtchedBorderUIResource</a> <a href="#BorderUIResourceLineBorderUIResource">BorderUIResourceLineBorderUIResource</a> <a href="#BorderUIResourceMatteBorderUIResource">BorderUIResourceMatteBorderUIResource</a> <a href="#BorderUIResourceTitledBorderUIResource">BorderUIResourceTitledBorderUIResource</a> <a href="#ButtonUI">ButtonUI</a> <a href="#ColorChooserUI">ColorChooserUI</a> <a href="#ColorUIResource">ColorUIResource</a> <a href="#ComboBoxUI">ComboBoxUI</a> <a href="#ComponentInputMapUIResource">ComponentInputMapUIResource</a> <a href="#ComponentUI">ComponentUI</a> <a href="#DesktopIconUI">DesktopIconUI</a> <a href="#DesktopPaneUI">DesktopPaneUI</a> <a href="#DimensionUIResource">DimensionUIResource</a> <a href="#FileChooserUI">FileChooserUI</a> <a href="#FontUIResource">FontUIResource</a> <a href="#IconUIResource">IconUIResource</a> <a href="#InputMapUIResource">InputMapUIResource</a> <a href="#InsetsUIResource">InsetsUIResource</a> <a href="#InternalFrameUI">InternalFrameUI</a> <a href="#LabelUI">LabelUI</a> <a href="#LayerUI">LayerUI</a> <a href="#ListUI">ListUI</a> <a href="#MenuBarUI">MenuBarUI</a> <a href="#MenuItemUI">MenuItemUI</a> <a href="#OptionPaneUI">OptionPaneUI</a> <a href="#PanelUI">PanelUI</a> <a href="#PopupMenuUI">PopupMenuUI</a> <a href="#ProgressBarUI">ProgressBarUI</a> <a href="#RootPaneUI">RootPaneUI</a> <a href="#ScrollBarUI">ScrollBarUI</a> <a href="#ScrollPaneUI">ScrollPaneUI</a> <a href="#SeparatorUI">SeparatorUI</a> <a href="#SliderUI">SliderUI</a> <a href="#SpinnerUI">SpinnerUI</a> <a href="#SplitPaneUI">SplitPaneUI</a> <a href="#TabbedPaneUI">TabbedPaneUI</a> <a href="#TableHeaderUI">TableHeaderUI</a> <a href="#TableUI">TableUI</a> <a href="#TextUI">TextUI</a> <a href="#ToolBarUI">ToolBarUI</a> <a href="#ToolTipUI">ToolTipUI</a> <a href="#TreeUI">TreeUI</a> <a href="#UIResource">UIResource</a> <a href="#ViewportUI">ViewportUI</a> </div>
+<h2 id="ActionMapUIResource">ActionMapUIResource<a class="anchor" href="#ActionMapUIResource">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.swing.html#ActionMap">ActionMap</a> · <code>javax.swing.plaf.ActionMapUIResource</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.swing.plaf.html#UIResource">UIResource</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new ActionMapUIResource()</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new ActionMapUIResource(args)</code> uses the constructor with the fewest parameters (at least one); <code>new ActionMapUIResource</code> makes the object with the constructor without parameters; the others: <code>(new ActionMapUIResource).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-javax.swing.html#ActionMap">ActionMap</a> are inherited.</p>
+</div></details>
+<h2 id="BorderUIResource">BorderUIResource<a class="anchor" href="#BorderUIResource">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.swing.plaf.BorderUIResource</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.swing.border.html#Border">Border</a>, <a href="api-javax.swing.plaf.html#UIResource">UIResource</a>, <a href="api-java.io.html#Serializable">Serializable</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new BorderUIResource(Border delegate)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new BorderUIResource(args)</code> uses the constructor with the fewest parameters (at least one); <code>new BorderUIResource</code> makes the object with the constructor without parameters; the others: <code>(new BorderUIResource).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getBlackLineBorderUIResource</code></td><td><code>getBlackLineBorderUIResource()</code></td><td><code>static Border getBlackLineBorderUIResource()</code></td></tr><tr><td><code>getBorderInsets</code></td><td><code>getBorderInsets(c)</code></td><td><code>Insets getBorderInsets(Component c)</code></td></tr><tr><td><code>getEtchedBorderUIResource</code></td><td><code>getEtchedBorderUIResource()</code></td><td><code>static Border getEtchedBorderUIResource()</code></td></tr><tr><td><code>getLoweredBevelBorderUIResource</code></td><td><code>getLoweredBevelBorderUIResource()</code></td><td><code>static Border getLoweredBevelBorderUIResource()</code></td></tr><tr><td><code>getRaisedBevelBorderUIResource</code></td><td><code>getRaisedBevelBorderUIResource()</code></td><td><code>static Border getRaisedBevelBorderUIResource()</code></td></tr><tr><td><code>isBorderOpaque</code></td><td><code>isBorderOpaque()</code></td><td><code>boolean isBorderOpaque()</code></td></tr><tr><td><code>paintBorder</code></td><td><code>paintBorder(c,g,x,y,width,height)</code></td><td><code>void paintBorder(Component c, Graphics g, int x, int y, int width, int height)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="BorderUIResourceBevelBorderUIResource">BorderUIResourceBevelBorderUIResource<a class="anchor" href="#BorderUIResourceBevelBorderUIResource">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.swing.border.html#BevelBorder">BevelBorder</a> · <code>javax.swing.plaf.BorderUIResource$BevelBorderUIResource</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.swing.plaf.html#UIResource">UIResource</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new BorderUIResourceBevelBorderUIResource(int bevelType)</code></td></tr><tr><td><code>new BorderUIResourceBevelBorderUIResource(int bevelType, Color highlight, Color shadow)</code></td></tr><tr><td><code>new BorderUIResourceBevelBorderUIResource(int bevelType, Color highlightOuter, Color highlightInner, Color shadowOuter, Color shadowInner)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new BorderUIResourceBevelBorderUIResource(args)</code> uses the constructor with the fewest parameters (at least one); <code>new BorderUIResourceBevelBorderUIResource</code> makes the object with the constructor without parameters; the others: <code>(new BorderUIResourceBevelBorderUIResource).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-javax.swing.border.html#BevelBorder">BevelBorder</a> are inherited.</p>
+</div></details>
+<h2 id="BorderUIResourceCompoundBorderUIResource">BorderUIResourceCompoundBorderUIResource<a class="anchor" href="#BorderUIResourceCompoundBorderUIResource">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.swing.border.html#CompoundBorder">CompoundBorder</a> · <code>javax.swing.plaf.BorderUIResource$CompoundBorderUIResource</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.swing.plaf.html#UIResource">UIResource</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new BorderUIResourceCompoundBorderUIResource(Border outsideBorder, Border insideBorder)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new BorderUIResourceCompoundBorderUIResource(args)</code> uses the constructor with the fewest parameters (at least one); <code>new BorderUIResourceCompoundBorderUIResource</code> makes the object with the constructor without parameters; the others: <code>(new BorderUIResourceCompoundBorderUIResource).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-javax.swing.border.html#CompoundBorder">CompoundBorder</a> are inherited.</p>
+</div></details>
+<h2 id="BorderUIResourceEmptyBorderUIResource">BorderUIResourceEmptyBorderUIResource<a class="anchor" href="#BorderUIResourceEmptyBorderUIResource">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.swing.border.html#EmptyBorder">EmptyBorder</a> · <code>javax.swing.plaf.BorderUIResource$EmptyBorderUIResource</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.swing.plaf.html#UIResource">UIResource</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new BorderUIResourceEmptyBorderUIResource(Insets insets)</code></td></tr><tr><td><code>new BorderUIResourceEmptyBorderUIResource(int top, int left, int bottom, int right)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new BorderUIResourceEmptyBorderUIResource(args)</code> uses the constructor with the fewest parameters (at least one); <code>new BorderUIResourceEmptyBorderUIResource</code> makes the object with the constructor without parameters; the others: <code>(new BorderUIResourceEmptyBorderUIResource).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-javax.swing.border.html#EmptyBorder">EmptyBorder</a> are inherited.</p>
+</div></details>
+<h2 id="BorderUIResourceEtchedBorderUIResource">BorderUIResourceEtchedBorderUIResource<a class="anchor" href="#BorderUIResourceEtchedBorderUIResource">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.swing.border.html#EtchedBorder">EtchedBorder</a> · <code>javax.swing.plaf.BorderUIResource$EtchedBorderUIResource</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.swing.plaf.html#UIResource">UIResource</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new BorderUIResourceEtchedBorderUIResource()</code></td></tr><tr><td><code>new BorderUIResourceEtchedBorderUIResource(int etchType)</code></td></tr><tr><td><code>new BorderUIResourceEtchedBorderUIResource(Color highlight, Color shadow)</code></td></tr><tr><td><code>new BorderUIResourceEtchedBorderUIResource(int etchType, Color highlight, Color shadow)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new BorderUIResourceEtchedBorderUIResource(args)</code> uses the constructor with the fewest parameters (at least one); <code>new BorderUIResourceEtchedBorderUIResource</code> makes the object with the constructor without parameters; the others: <code>(new BorderUIResourceEtchedBorderUIResource).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-javax.swing.border.html#EtchedBorder">EtchedBorder</a> are inherited.</p>
+</div></details>
+<h2 id="BorderUIResourceLineBorderUIResource">BorderUIResourceLineBorderUIResource<a class="anchor" href="#BorderUIResourceLineBorderUIResource">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.swing.border.html#LineBorder">LineBorder</a> · <code>javax.swing.plaf.BorderUIResource$LineBorderUIResource</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.swing.plaf.html#UIResource">UIResource</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new BorderUIResourceLineBorderUIResource(Color color)</code></td></tr><tr><td><code>new BorderUIResourceLineBorderUIResource(Color color, int thickness)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new BorderUIResourceLineBorderUIResource(args)</code> uses the constructor with the fewest parameters (at least one); <code>new BorderUIResourceLineBorderUIResource</code> makes the object with the constructor without parameters; the others: <code>(new BorderUIResourceLineBorderUIResource).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-javax.swing.border.html#LineBorder">LineBorder</a> are inherited.</p>
+</div></details>
+<h2 id="BorderUIResourceMatteBorderUIResource">BorderUIResourceMatteBorderUIResource<a class="anchor" href="#BorderUIResourceMatteBorderUIResource">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.swing.border.html#MatteBorder">MatteBorder</a> · <code>javax.swing.plaf.BorderUIResource$MatteBorderUIResource</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.swing.plaf.html#UIResource">UIResource</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new BorderUIResourceMatteBorderUIResource(Icon tileIcon)</code></td></tr><tr><td><code>new BorderUIResourceMatteBorderUIResource(int top, int left, int bottom, int right, Color color)</code></td></tr><tr><td><code>new BorderUIResourceMatteBorderUIResource(int top, int left, int bottom, int right, Icon tileIcon)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new BorderUIResourceMatteBorderUIResource(args)</code> uses the constructor with the fewest parameters (at least one); <code>new BorderUIResourceMatteBorderUIResource</code> makes the object with the constructor without parameters; the others: <code>(new BorderUIResourceMatteBorderUIResource).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-javax.swing.border.html#MatteBorder">MatteBorder</a> are inherited.</p>
+</div></details>
+<h2 id="BorderUIResourceTitledBorderUIResource">BorderUIResourceTitledBorderUIResource<a class="anchor" href="#BorderUIResourceTitledBorderUIResource">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.swing.border.html#TitledBorder">TitledBorder</a> · <code>javax.swing.plaf.BorderUIResource$TitledBorderUIResource</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.swing.plaf.html#UIResource">UIResource</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new BorderUIResourceTitledBorderUIResource(Border border)</code></td></tr><tr><td><code>new BorderUIResourceTitledBorderUIResource(String title)</code></td></tr><tr><td><code>new BorderUIResourceTitledBorderUIResource(Border border, String title)</code></td></tr><tr><td><code>new BorderUIResourceTitledBorderUIResource(Border border, String title, int titleJustification, int titlePosition)</code></td></tr><tr><td><code>new BorderUIResourceTitledBorderUIResource(Border border, String title, int titleJustification, int titlePosition, Font titleFont)</code></td></tr><tr><td><code>new BorderUIResourceTitledBorderUIResource(Border border, String title, int titleJustification, int titlePosition, Font titleFont, Color titleColor)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new BorderUIResourceTitledBorderUIResource(args)</code> uses the constructor with the fewest parameters (at least one); <code>new BorderUIResourceTitledBorderUIResource</code> makes the object with the constructor without parameters; the others: <code>(new BorderUIResourceTitledBorderUIResource).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-javax.swing.border.html#TitledBorder">TitledBorder</a> are inherited.</p>
+</div></details>
+<h2 id="ButtonUI">ButtonUI<a class="anchor" href="#ButtonUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.ButtonUI</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="ColorChooserUI">ColorChooserUI<a class="anchor" href="#ColorChooserUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.ColorChooserUI</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="ColorUIResource">ColorUIResource<a class="anchor" href="#ColorUIResource">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.awt.html#Color">Color</a> · <code>javax.swing.plaf.ColorUIResource</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.swing.plaf.html#UIResource">UIResource</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new ColorUIResource(Color c)</code></td></tr><tr><td><code>new ColorUIResource(int rgb)</code></td></tr><tr><td><code>new ColorUIResource(float r, float g, float b)</code></td></tr><tr><td><code>new ColorUIResource(int r, int g, int b)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new ColorUIResource(args)</code> uses the constructor with the fewest parameters (at least one); <code>new ColorUIResource</code> makes the object with the constructor without parameters; the others: <code>(new ColorUIResource).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.awt.html#Color">Color</a> are inherited.</p>
+</div></details>
+<h2 id="ComboBoxUI">ComboBoxUI<a class="anchor" href="#ComboBoxUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.ComboBoxUI</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>isFocusTraversable</code></td><td><code>isFocusTraversable(c)</code></td><td><code>boolean isFocusTraversable(JComboBox c)</code></td></tr><tr><td><code>isPopupVisible</code></td><td><code>isPopupVisible(c)</code></td><td><code>boolean isPopupVisible(JComboBox c)</code></td></tr><tr><td><code>setPopupVisible</code></td><td><code>setPopupVisible(c,v)</code></td><td><code>void setPopupVisible(JComboBox c, boolean v)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="ComponentInputMapUIResource">ComponentInputMapUIResource<a class="anchor" href="#ComponentInputMapUIResource">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.swing.html#ComponentInputMap">ComponentInputMap</a> · <code>javax.swing.plaf.ComponentInputMapUIResource</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.swing.plaf.html#UIResource">UIResource</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new ComponentInputMapUIResource(JComponent component)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new ComponentInputMapUIResource(args)</code> uses the constructor with the fewest parameters (at least one); <code>new ComponentInputMapUIResource</code> makes the object with the constructor without parameters; the others: <code>(new ComponentInputMapUIResource).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-javax.swing.html#ComponentInputMap">ComponentInputMap</a> are inherited.</p>
+</div></details>
+<h2 id="ComponentUI">ComponentUI<a class="anchor" href="#ComponentUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.swing.plaf.ComponentUI</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>contains</code></td><td><code>contains(c,x,y)</code></td><td><code>boolean contains(JComponent c, int x, int y)</code></td></tr><tr><td><code>createUI</code></td><td><code>createUI(c)</code></td><td><code>static ComponentUI createUI(JComponent c)</code></td></tr><tr><td><code>getAccessibleChild</code></td><td><code>getAccessibleChild(c,i)</code></td><td><code>Accessible getAccessibleChild(JComponent c, int i)</code></td></tr><tr><td><code>getAccessibleChildrenCount</code></td><td><code>getAccessibleChildrenCount(c)</code></td><td><code>int getAccessibleChildrenCount(JComponent c)</code></td></tr><tr><td><code>getBaseline</code></td><td><code>getBaseline(c,width,height)</code></td><td><code>int getBaseline(JComponent c, int width, int height)</code></td></tr><tr><td><code>getBaselineResizeBehavior</code></td><td><code>getBaselineResizeBehavior(c)</code></td><td><code>BaselineResizeBehavior getBaselineResizeBehavior(JComponent c)</code></td></tr><tr><td><code>getMaximumSize</code></td><td><code>getMaximumSize(c)</code></td><td><code>Dimension getMaximumSize(JComponent c)</code></td></tr><tr><td><code>getMinimumSize</code></td><td><code>getMinimumSize(c)</code></td><td><code>Dimension getMinimumSize(JComponent c)</code></td></tr><tr><td><code>getPreferredSize</code></td><td><code>getPreferredSize(c)</code></td><td><code>Dimension getPreferredSize(JComponent c)</code></td></tr><tr><td><code>installUI</code></td><td><code>installUI(c)</code></td><td><code>void installUI(JComponent c)</code></td></tr><tr><td><code>paint</code></td><td><code>paint(g,c)</code></td><td><code>void paint(Graphics g, JComponent c)</code></td></tr><tr><td><code>uninstallUI</code></td><td><code>uninstallUI(c)</code></td><td><code>void uninstallUI(JComponent c)</code></td></tr><tr><td><code>update</code></td><td><code>update(g,c)</code></td><td><code>void update(Graphics g, JComponent c)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="DesktopIconUI">DesktopIconUI<a class="anchor" href="#DesktopIconUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.DesktopIconUI</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="DesktopPaneUI">DesktopPaneUI<a class="anchor" href="#DesktopPaneUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.DesktopPaneUI</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="DimensionUIResource">DimensionUIResource<a class="anchor" href="#DimensionUIResource">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.awt.html#Dimension">Dimension</a> · <code>javax.swing.plaf.DimensionUIResource</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.swing.plaf.html#UIResource">UIResource</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new DimensionUIResource(int width, int height)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new DimensionUIResource(args)</code> uses the constructor with the fewest parameters (at least one); <code>new DimensionUIResource</code> makes the object with the constructor without parameters; the others: <code>(new DimensionUIResource).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.awt.html#Dimension">Dimension</a> are inherited.</p>
+</div></details>
+<h2 id="FileChooserUI">FileChooserUI<a class="anchor" href="#FileChooserUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.FileChooserUI</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>ensureFileIsVisible</code></td><td><code>ensureFileIsVisible(fc,f)</code></td><td><code>void ensureFileIsVisible(JFileChooser fc, File f)</code></td></tr><tr><td><code>getAcceptAllFileFilter</code></td><td><code>getAcceptAllFileFilter(fc)</code></td><td><code>FileFilter getAcceptAllFileFilter(JFileChooser fc)</code></td></tr><tr><td><code>getApproveButtonText</code></td><td><code>getApproveButtonText(fc)</code></td><td><code>String getApproveButtonText(JFileChooser fc)</code></td></tr><tr><td><code>getDefaultButton</code></td><td><code>getDefaultButton(fc)</code></td><td><code>JButton getDefaultButton(JFileChooser fc)</code></td></tr><tr><td><code>getDialogTitle</code></td><td><code>getDialogTitle(fc)</code></td><td><code>String getDialogTitle(JFileChooser fc)</code></td></tr><tr><td><code>getFileView</code></td><td><code>getFileView(fc)</code></td><td><code>FileView getFileView(JFileChooser fc)</code></td></tr><tr><td><code>rescanCurrentDirectory</code></td><td><code>rescanCurrentDirectory(fc)</code></td><td><code>void rescanCurrentDirectory(JFileChooser fc)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="FontUIResource">FontUIResource<a class="anchor" href="#FontUIResource">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.awt.html#Font">Font</a> · <code>javax.swing.plaf.FontUIResource</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.swing.plaf.html#UIResource">UIResource</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new FontUIResource(Font font)</code></td></tr><tr><td><code>new FontUIResource(String name, int style, int size)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new FontUIResource(args)</code> uses the constructor with the fewest parameters (at least one); <code>new FontUIResource</code> makes the object with the constructor without parameters; the others: <code>(new FontUIResource).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.awt.html#Font">Font</a> are inherited.</p>
+</div></details>
+<h2 id="IconUIResource">IconUIResource<a class="anchor" href="#IconUIResource">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.swing.plaf.IconUIResource</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.swing.html#Icon">Icon</a>, <a href="api-javax.swing.plaf.html#UIResource">UIResource</a>, <a href="api-java.io.html#Serializable">Serializable</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new IconUIResource(Icon delegate)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new IconUIResource(args)</code> uses the constructor with the fewest parameters (at least one); <code>new IconUIResource</code> makes the object with the constructor without parameters; the others: <code>(new IconUIResource).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getIconHeight</code></td><td><code>getIconHeight()</code></td><td><code>int getIconHeight()</code></td></tr><tr><td><code>getIconWidth</code></td><td><code>getIconWidth()</code></td><td><code>int getIconWidth()</code></td></tr><tr><td><code>paintIcon</code></td><td><code>paintIcon(c,g,x,y)</code></td><td><code>void paintIcon(Component c, Graphics g, int x, int y)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="InputMapUIResource">InputMapUIResource<a class="anchor" href="#InputMapUIResource">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.swing.html#InputMap">InputMap</a> · <code>javax.swing.plaf.InputMapUIResource</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.swing.plaf.html#UIResource">UIResource</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new InputMapUIResource()</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new InputMapUIResource(args)</code> uses the constructor with the fewest parameters (at least one); <code>new InputMapUIResource</code> makes the object with the constructor without parameters; the others: <code>(new InputMapUIResource).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-javax.swing.html#InputMap">InputMap</a> are inherited.</p>
+</div></details>
+<h2 id="InsetsUIResource">InsetsUIResource<a class="anchor" href="#InsetsUIResource">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.awt.html#Insets">Insets</a> · <code>javax.swing.plaf.InsetsUIResource</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.swing.plaf.html#UIResource">UIResource</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new InsetsUIResource(int top, int left, int bottom, int right)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new InsetsUIResource(args)</code> uses the constructor with the fewest parameters (at least one); <code>new InsetsUIResource</code> makes the object with the constructor without parameters; the others: <code>(new InsetsUIResource).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.awt.html#Insets">Insets</a> are inherited.</p>
+</div></details>
+<h2 id="InternalFrameUI">InternalFrameUI<a class="anchor" href="#InternalFrameUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.InternalFrameUI</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="LabelUI">LabelUI<a class="anchor" href="#LabelUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.LabelUI</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="LayerUI">LayerUI<a class="anchor" href="#LayerUI">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.LayerUI</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.io.html#Serializable">Serializable</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new LayerUI()</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new LayerUI(args)</code> uses the constructor with the fewest parameters (at least one); <code>new LayerUI</code> makes the object with the constructor without parameters; the others: <code>(new LayerUI).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>addPropertyChangeListener</code></td><td><code>addPropertyChangeListener(listener)</code><br><code>addPropertyChangeListener([propertyName,listener])</code><br><code>addPropertyChangeListener([ :propertyName = v, :listener = v ])</code></td><td><code>void addPropertyChangeListener(PropertyChangeListener listener)</code><br><code>void addPropertyChangeListener(String propertyName, PropertyChangeListener listener)</code></td></tr><tr><td><code>applyPropertyChange</code></td><td><code>applyPropertyChange(evt,l)</code></td><td><code>void applyPropertyChange(PropertyChangeEvent evt, JLayer l)</code></td></tr><tr><td><code>doLayout</code></td><td><code>doLayout(l)</code></td><td><code>void doLayout(JLayer l)</code></td></tr><tr><td><code>eventDispatched</code></td><td><code>eventDispatched(e,l)</code></td><td><code>void eventDispatched(AWTEvent e, JLayer l)</code></td></tr><tr><td><code>getPropertyChangeListeners</code></td><td><code>getPropertyChangeListeners(NULL)</code><br><code>getPropertyChangeListeners(propertyName)</code></td><td><code>PropertyChangeListener[] getPropertyChangeListeners()</code><br><code>PropertyChangeListener[] getPropertyChangeListeners(String propertyName)</code></td></tr><tr><td><code>imageUpdate</code></td><td><code>imageUpdate(img,infoflags,x,y,w,h,l)</code></td><td><code>boolean imageUpdate(Image img, int infoflags, int x, int y, int w, int h, JLayer l)</code></td></tr><tr><td><code>paintImmediately</code></td><td><code>paintImmediately(x,y,width,height,l)</code></td><td><code>void paintImmediately(int x, int y, int width, int height, JLayer l)</code></td></tr><tr><td><code>removePropertyChangeListener</code></td><td><code>removePropertyChangeListener(listener)</code><br><code>removePropertyChangeListener([propertyName,listener])</code><br><code>removePropertyChangeListener([ :propertyName = v, :listener = v ])</code></td><td><code>void removePropertyChangeListener(PropertyChangeListener listener)</code><br><code>void removePropertyChangeListener(String propertyName, PropertyChangeListener listener)</code></td></tr><tr><td><code>updateUI</code></td><td><code>updateUI(l)</code></td><td><code>void updateUI(JLayer l)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="ListUI">ListUI<a class="anchor" href="#ListUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.ListUI</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getCellBounds</code></td><td><code>getCellBounds(list,index1,index2)</code></td><td><code>Rectangle getCellBounds(JList list, int index1, int index2)</code></td></tr><tr><td><code>indexToLocation</code></td><td><code>indexToLocation(list,index)</code></td><td><code>Point indexToLocation(JList list, int index)</code></td></tr><tr><td><code>locationToIndex</code></td><td><code>locationToIndex(list,location)</code></td><td><code>int locationToIndex(JList list, Point location)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="MenuBarUI">MenuBarUI<a class="anchor" href="#MenuBarUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.MenuBarUI</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="MenuItemUI">MenuItemUI<a class="anchor" href="#MenuItemUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ButtonUI">ButtonUI</a> · <code>javax.swing.plaf.MenuItemUI</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ButtonUI">ButtonUI</a> are inherited.</p>
+</div></details>
+<h2 id="OptionPaneUI">OptionPaneUI<a class="anchor" href="#OptionPaneUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.OptionPaneUI</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>containsCustomComponents</code></td><td><code>containsCustomComponents(op)</code></td><td><code>boolean containsCustomComponents(JOptionPane op)</code></td></tr><tr><td><code>selectInitialValue</code></td><td><code>selectInitialValue(op)</code></td><td><code>void selectInitialValue(JOptionPane op)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="PanelUI">PanelUI<a class="anchor" href="#PanelUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.PanelUI</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="PopupMenuUI">PopupMenuUI<a class="anchor" href="#PopupMenuUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.PopupMenuUI</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getPopup</code></td><td><code>getPopup(popup,x,y)</code></td><td><code>Popup getPopup(JPopupMenu popup, int x, int y)</code></td></tr><tr><td><code>isPopupTrigger</code></td><td><code>isPopupTrigger(e)</code></td><td><code>boolean isPopupTrigger(MouseEvent e)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="ProgressBarUI">ProgressBarUI<a class="anchor" href="#ProgressBarUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.ProgressBarUI</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="RootPaneUI">RootPaneUI<a class="anchor" href="#RootPaneUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.RootPaneUI</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="ScrollBarUI">ScrollBarUI<a class="anchor" href="#ScrollBarUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.ScrollBarUI</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="ScrollPaneUI">ScrollPaneUI<a class="anchor" href="#ScrollPaneUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.ScrollPaneUI</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="SeparatorUI">SeparatorUI<a class="anchor" href="#SeparatorUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.SeparatorUI</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="SliderUI">SliderUI<a class="anchor" href="#SliderUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.SliderUI</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="SpinnerUI">SpinnerUI<a class="anchor" href="#SpinnerUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.SpinnerUI</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="SplitPaneUI">SplitPaneUI<a class="anchor" href="#SplitPaneUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.SplitPaneUI</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>finishedPaintingChildren</code></td><td><code>finishedPaintingChildren(jc,g)</code></td><td><code>void finishedPaintingChildren(JSplitPane jc, Graphics g)</code></td></tr><tr><td><code>getDividerLocation</code></td><td><code>getDividerLocation(jc)</code></td><td><code>int getDividerLocation(JSplitPane jc)</code></td></tr><tr><td><code>getMaximumDividerLocation</code></td><td><code>getMaximumDividerLocation(jc)</code></td><td><code>int getMaximumDividerLocation(JSplitPane jc)</code></td></tr><tr><td><code>getMinimumDividerLocation</code></td><td><code>getMinimumDividerLocation(jc)</code></td><td><code>int getMinimumDividerLocation(JSplitPane jc)</code></td></tr><tr><td><code>resetToPreferredSizes</code></td><td><code>resetToPreferredSizes(jc)</code></td><td><code>void resetToPreferredSizes(JSplitPane jc)</code></td></tr><tr><td><code>setDividerLocation</code></td><td><code>setDividerLocation(jc,location)</code></td><td><code>void setDividerLocation(JSplitPane jc, int location)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="TabbedPaneUI">TabbedPaneUI<a class="anchor" href="#TabbedPaneUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.TabbedPaneUI</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getTabBounds</code></td><td><code>getTabBounds(pane,index)</code></td><td><code>Rectangle getTabBounds(JTabbedPane pane, int index)</code></td></tr><tr><td><code>getTabRunCount</code></td><td><code>getTabRunCount(pane)</code></td><td><code>int getTabRunCount(JTabbedPane pane)</code></td></tr><tr><td><code>tabForCoordinate</code></td><td><code>tabForCoordinate(pane,x,y)</code></td><td><code>int tabForCoordinate(JTabbedPane pane, int x, int y)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="TableHeaderUI">TableHeaderUI<a class="anchor" href="#TableHeaderUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.TableHeaderUI</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="TableUI">TableUI<a class="anchor" href="#TableUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.TableUI</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="TextUI">TextUI<a class="anchor" href="#TextUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.TextUI</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>damageRange</code></td><td><code>damageRange([t,p0,p1])</code><br><code>damageRange([ :t = v, :p0 = v, :p1 = v ])</code><br><code>damageRange([t,p0,p1,firstBias,secondBias])</code><br><code>damageRange([ :t = v, :p0 = v, :p1 = v, :firstBias = v, :secondBias = v ])</code></td><td><code>void damageRange(JTextComponent t, int p0, int p1)</code><br><code>void damageRange(JTextComponent t, int p0, int p1, Bias firstBias, Bias secondBias)</code></td></tr><tr><td><code>getEditorKit</code></td><td><code>getEditorKit(t)</code></td><td><code>EditorKit getEditorKit(JTextComponent t)</code></td></tr><tr><td><code>getNextVisualPositionFrom</code></td><td><code>getNextVisualPositionFrom(t,pos,b,direction,biasRet)</code></td><td><code>int getNextVisualPositionFrom(JTextComponent t, int pos, Bias b, int direction, Bias[] biasRet)</code></td></tr><tr><td><code>getRootView</code></td><td><code>getRootView(t)</code></td><td><code>View getRootView(JTextComponent t)</code></td></tr><tr><td><code>getToolTipText</code></td><td><code>getToolTipText(t,pt)</code></td><td><code>String getToolTipText(JTextComponent t, Point pt)</code></td></tr><tr><td><code>getToolTipText2D</code></td><td><code>getToolTipText2D(t,pt)</code></td><td><code>String getToolTipText2D(JTextComponent t, Point2D pt)</code></td></tr><tr><td><code>modelToView</code></td><td><code>modelToView([t,pos])</code><br><code>modelToView([ :t = v, :pos = v ])</code><br><code>modelToView([t,pos,bias])</code><br><code>modelToView([ :t = v, :pos = v, :bias = v ])</code></td><td><code>Rectangle modelToView(JTextComponent t, int pos)</code><br><code>Rectangle modelToView(JTextComponent t, int pos, Bias bias)</code></td></tr><tr><td><code>modelToView2D</code></td><td><code>modelToView2D(t,pos,bias)</code></td><td><code>Rectangle2D modelToView2D(JTextComponent t, int pos, Bias bias)</code></td></tr><tr><td><code>viewToModel</code></td><td><code>viewToModel([t,pt])</code><br><code>viewToModel([ :t = v, :pt = v ])</code><br><code>viewToModel([t,pt,biasReturn])</code><br><code>viewToModel([ :t = v, :pt = v, :biasReturn = v ])</code></td><td><code>int viewToModel(JTextComponent t, Point pt)</code><br><code>int viewToModel(JTextComponent t, Point pt, Bias[] biasReturn)</code></td></tr><tr><td><code>viewToModel2D</code></td><td><code>viewToModel2D(t,pt,biasReturn)</code></td><td><code>int viewToModel2D(JTextComponent t, Point2D pt, Bias[] biasReturn)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="ToolBarUI">ToolBarUI<a class="anchor" href="#ToolBarUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.ToolBarUI</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="ToolTipUI">ToolTipUI<a class="anchor" href="#ToolTipUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.ToolTipUI</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="TreeUI">TreeUI<a class="anchor" href="#TreeUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.TreeUI</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>cancelEditing</code></td><td><code>cancelEditing(tree)</code></td><td><code>void cancelEditing(JTree tree)</code></td></tr><tr><td><code>getClosestPathForLocation</code></td><td><code>getClosestPathForLocation(tree,x,y)</code></td><td><code>TreePath getClosestPathForLocation(JTree tree, int x, int y)</code></td></tr><tr><td><code>getEditingPath</code></td><td><code>getEditingPath(tree)</code></td><td><code>TreePath getEditingPath(JTree tree)</code></td></tr><tr><td><code>getPathBounds</code></td><td><code>getPathBounds(tree,path)</code></td><td><code>Rectangle getPathBounds(JTree tree, TreePath path)</code></td></tr><tr><td><code>getPathForRow</code></td><td><code>getPathForRow(tree,row)</code></td><td><code>TreePath getPathForRow(JTree tree, int row)</code></td></tr><tr><td><code>getRowCount</code></td><td><code>getRowCount(tree)</code></td><td><code>int getRowCount(JTree tree)</code></td></tr><tr><td><code>getRowForPath</code></td><td><code>getRowForPath(tree,path)</code></td><td><code>int getRowForPath(JTree tree, TreePath path)</code></td></tr><tr><td><code>isEditing</code></td><td><code>isEditing(tree)</code></td><td><code>boolean isEditing(JTree tree)</code></td></tr><tr><td><code>startEditingAtPath</code></td><td><code>startEditingAtPath(tree,path)</code></td><td><code>void startEditingAtPath(JTree tree, TreePath path)</code></td></tr><tr><td><code>stopEditing</code></td><td><code>stopEditing(tree)</code></td><td><code>boolean stopEditing(JTree tree)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+<h2 id="UIResource">UIResource<a class="anchor" href="#UIResource">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.swing.plaf.UIResource</code></span></summary><div class="clsbody">
+</div></details>
+<h2 id="ViewportUI">ViewportUI<a class="anchor" href="#ViewportUI">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> · <code>javax.swing.plaf.ViewportUI</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.html#ComponentUI">ComponentUI</a> are inherited.</p>
+</div></details>
+
+<div class="pager"></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

@@ -1,0 +1,41 @@
+---
+title: java.text.spi
+lead: 6 classes of the module java.base.
+---
+
+<p>Load them with:</p>
+<pre><code>using {
+	"java.text.spi"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#BreakIteratorProvider">BreakIteratorProvider</a> <a href="#CollatorProvider">CollatorProvider</a> <a href="#DateFormatProvider">DateFormatProvider</a> <a href="#DateFormatSymbolsProvider">DateFormatSymbolsProvider</a> <a href="#DecimalFormatSymbolsProvider">DecimalFormatSymbolsProvider</a> <a href="#NumberFormatProvider">NumberFormatProvider</a> </div>
+<h2 id="BreakIteratorProvider">BreakIteratorProvider<a class="anchor" href="#BreakIteratorProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> · <code>java.text.spi.BreakIteratorProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getCharacterInstance</code></td><td><code>getCharacterInstance(locale)</code></td><td><code>BreakIterator getCharacterInstance(Locale locale)</code></td></tr><tr><td><code>getLineInstance</code></td><td><code>getLineInstance(locale)</code></td><td><code>BreakIterator getLineInstance(Locale locale)</code></td></tr><tr><td><code>getSentenceInstance</code></td><td><code>getSentenceInstance(locale)</code></td><td><code>BreakIterator getSentenceInstance(Locale locale)</code></td></tr><tr><td><code>getWordInstance</code></td><td><code>getWordInstance(locale)</code></td><td><code>BreakIterator getWordInstance(Locale locale)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> are inherited.</p>
+</div></details>
+<h2 id="CollatorProvider">CollatorProvider<a class="anchor" href="#CollatorProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> · <code>java.text.spi.CollatorProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getInstance</code></td><td><code>getInstance(locale)</code></td><td><code>Collator getInstance(Locale locale)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> are inherited.</p>
+</div></details>
+<h2 id="DateFormatProvider">DateFormatProvider<a class="anchor" href="#DateFormatProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> · <code>java.text.spi.DateFormatProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getDateInstance</code></td><td><code>getDateInstance(style,locale)</code></td><td><code>DateFormat getDateInstance(int style, Locale locale)</code></td></tr><tr><td><code>getDateTimeInstance</code></td><td><code>getDateTimeInstance(dateStyle,timeStyle,locale)</code></td><td><code>DateFormat getDateTimeInstance(int dateStyle, int timeStyle, Locale locale)</code></td></tr><tr><td><code>getTimeInstance</code></td><td><code>getTimeInstance(style,locale)</code></td><td><code>DateFormat getTimeInstance(int style, Locale locale)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> are inherited.</p>
+</div></details>
+<h2 id="DateFormatSymbolsProvider">DateFormatSymbolsProvider<a class="anchor" href="#DateFormatSymbolsProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> · <code>java.text.spi.DateFormatSymbolsProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getInstance</code></td><td><code>getInstance(locale)</code></td><td><code>DateFormatSymbols getInstance(Locale locale)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> are inherited.</p>
+</div></details>
+<h2 id="DecimalFormatSymbolsProvider">DecimalFormatSymbolsProvider<a class="anchor" href="#DecimalFormatSymbolsProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> · <code>java.text.spi.DecimalFormatSymbolsProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getInstance</code></td><td><code>getInstance(locale)</code></td><td><code>DecimalFormatSymbols getInstance(Locale locale)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> are inherited.</p>
+</div></details>
+<h2 id="NumberFormatProvider">NumberFormatProvider<a class="anchor" href="#NumberFormatProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> · <code>java.text.spi.NumberFormatProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getCompactNumberInstance</code></td><td><code>getCompactNumberInstance(locale,formatStyle)</code></td><td><code>NumberFormat getCompactNumberInstance(Locale locale, Style formatStyle)</code></td></tr><tr><td><code>getCurrencyInstance</code></td><td><code>getCurrencyInstance(locale)</code></td><td><code>NumberFormat getCurrencyInstance(Locale locale)</code></td></tr><tr><td><code>getIntegerInstance</code></td><td><code>getIntegerInstance(locale)</code></td><td><code>NumberFormat getIntegerInstance(Locale locale)</code></td></tr><tr><td><code>getNumberInstance</code></td><td><code>getNumberInstance(locale)</code></td><td><code>NumberFormat getNumberInstance(Locale locale)</code></td></tr><tr><td><code>getPercentInstance</code></td><td><code>getPercentInstance(locale)</code></td><td><code>NumberFormat getPercentInstance(Locale locale)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> are inherited.</p>
+</div></details>

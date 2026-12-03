@@ -1,0 +1,27 @@
+---
+title: javax.xml.crypto.dsig.dom
+lead: 2 classes of the module java.xml.crypto.
+---
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.xml.crypto.dsig.dom"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#DOMSignContext">DOMSignContext</a> <a href="#DOMValidateContext">DOMValidateContext</a> </div>
+<h2 id="DOMSignContext">DOMSignContext<a class="anchor" href="#DOMSignContext">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.xml.crypto.dom.html#DOMCryptoContext">DOMCryptoContext</a> · <code>javax.xml.crypto.dsig.dom.DOMSignContext</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.xml.crypto.dsig.html#XMLSignContext">XMLSignContext</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new DOMSignContext(KeySelector ks, Node parent)</code></td></tr><tr><td><code>new DOMSignContext(Key signingKey, Node parent)</code></td></tr><tr><td><code>new DOMSignContext(KeySelector ks, Node parent, Node nextSibling)</code></td></tr><tr><td><code>new DOMSignContext(Key signingKey, Node parent, Node nextSibling)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new DOMSignContext(args)</code> uses the constructor with the fewest parameters (at least one); <code>new DOMSignContext</code> makes the object with the constructor without parameters; the others: <code>(new DOMSignContext).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getNextSibling</code></td><td><code>getNextSibling()</code></td><td><code>Node getNextSibling()</code></td></tr><tr><td><code>getParent</code></td><td><code>getParent()</code></td><td><code>Node getParent()</code></td></tr><tr><td><code>setNextSibling</code></td><td><code>setNextSibling(nextSibling)</code></td><td><code>void setNextSibling(Node nextSibling)</code></td></tr><tr><td><code>setParent</code></td><td><code>setParent(parent)</code></td><td><code>void setParent(Node parent)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.xml.crypto.dom.html#DOMCryptoContext">DOMCryptoContext</a> are inherited.</p>
+</div></details>
+<h2 id="DOMValidateContext">DOMValidateContext<a class="anchor" href="#DOMValidateContext">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.xml.crypto.dom.html#DOMCryptoContext">DOMCryptoContext</a> · <code>javax.xml.crypto.dsig.dom.DOMValidateContext</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.xml.crypto.dsig.html#XMLValidateContext">XMLValidateContext</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new DOMValidateContext(KeySelector ks, Node node)</code></td></tr><tr><td><code>new DOMValidateContext(Key validatingKey, Node node)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new DOMValidateContext(args)</code> uses the constructor with the fewest parameters (at least one); <code>new DOMValidateContext</code> makes the object with the constructor without parameters; the others: <code>(new DOMValidateContext).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getNode</code></td><td><code>getNode()</code></td><td><code>Node getNode()</code></td></tr><tr><td><code>setNode</code></td><td><code>setNode(node)</code></td><td><code>void setNode(Node node)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.xml.crypto.dom.html#DOMCryptoContext">DOMCryptoContext</a> are inherited.</p>
+</div></details>

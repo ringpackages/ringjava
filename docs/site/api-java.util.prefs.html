@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>java.util.prefs · RingJava</title>
+<meta name="description" content="9 classes of the module java.prefs.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>java.util.prefs</h1><p class="lead">9 classes of the module java.prefs.</p>
+
+
+<p>Load them with:</p>
+<pre><code>using {
+	"java.util.prefs"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#AbstractPreferences">AbstractPreferences</a> <a href="#BackingStoreException">BackingStoreException</a> <a href="#InvalidPreferencesFormatException">InvalidPreferencesFormatException</a> <a href="#NodeChangeEvent">NodeChangeEvent</a> <a href="#NodeChangeListener">NodeChangeListener</a> <a href="#PreferenceChangeEvent">PreferenceChangeEvent</a> <a href="#PreferenceChangeListener">PreferenceChangeListener</a> <a href="#Preferences">Preferences</a> <a href="#PreferencesFactory">PreferencesFactory</a> </div>
+<h2 id="AbstractPreferences">AbstractPreferences<a class="anchor" href="#AbstractPreferences">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.util.prefs.html#Preferences">Preferences</a> · <code>java.util.prefs.AbstractPreferences</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-java.util.prefs.html#Preferences">Preferences</a> are inherited.</p>
+</div></details>
+<h2 id="BackingStoreException">BackingStoreException<a class="anchor" href="#BackingStoreException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Exception">Exception</a> · <code>java.util.prefs.BackingStoreException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new BackingStoreException(String s)</code></td></tr><tr><td><code>new BackingStoreException(Throwable cause)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new BackingStoreException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new BackingStoreException</code> makes the object with the constructor without parameters; the others: <code>(new BackingStoreException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Exception">Exception</a> are inherited.</p>
+</div></details>
+<h2 id="InvalidPreferencesFormatException">InvalidPreferencesFormatException<a class="anchor" href="#InvalidPreferencesFormatException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Exception">Exception</a> · <code>java.util.prefs.InvalidPreferencesFormatException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new InvalidPreferencesFormatException(Throwable cause)</code></td></tr><tr><td><code>new InvalidPreferencesFormatException(String message)</code></td></tr><tr><td><code>new InvalidPreferencesFormatException(String message, Throwable cause)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new InvalidPreferencesFormatException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new InvalidPreferencesFormatException</code> makes the object with the constructor without parameters; the others: <code>(new InvalidPreferencesFormatException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Exception">Exception</a> are inherited.</p>
+</div></details>
+<h2 id="NodeChangeEvent">NodeChangeEvent<a class="anchor" href="#NodeChangeEvent">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.util.html#EventObject">EventObject</a> · <code>java.util.prefs.NodeChangeEvent</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new NodeChangeEvent(Preferences parent, Preferences child)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new NodeChangeEvent(args)</code> uses the constructor with the fewest parameters (at least one); <code>new NodeChangeEvent</code> makes the object with the constructor without parameters; the others: <code>(new NodeChangeEvent).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getChild</code></td><td><code>getChild()</code></td><td><code>Preferences getChild()</code></td></tr><tr><td><code>getParent</code></td><td><code>getParent()</code></td><td><code>Preferences getParent()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.util.html#EventObject">EventObject</a> are inherited.</p>
+</div></details>
+<h2 id="NodeChangeListener">NodeChangeListener<a class="anchor" href="#NodeChangeListener">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.prefs.NodeChangeListener</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.util.html#EventListener">EventListener</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>childAdded</code></td><td><code>childAdded(evt)</code></td><td><code>void childAdded(NodeChangeEvent evt)</code></td></tr><tr><td><code>childRemoved</code></td><td><code>childRemoved(evt)</code></td><td><code>void childRemoved(NodeChangeEvent evt)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="PreferenceChangeEvent">PreferenceChangeEvent<a class="anchor" href="#PreferenceChangeEvent">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.util.html#EventObject">EventObject</a> · <code>java.util.prefs.PreferenceChangeEvent</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new PreferenceChangeEvent(Preferences node, String key, String newValue)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new PreferenceChangeEvent(args)</code> uses the constructor with the fewest parameters (at least one); <code>new PreferenceChangeEvent</code> makes the object with the constructor without parameters; the others: <code>(new PreferenceChangeEvent).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getKey</code></td><td><code>getKey()</code></td><td><code>String getKey()</code></td></tr><tr><td><code>getNewValue</code></td><td><code>getNewValue()</code></td><td><code>String getNewValue()</code></td></tr><tr><td><code>getNode</code></td><td><code>getNode()</code></td><td><code>Preferences getNode()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.util.html#EventObject">EventObject</a> are inherited.</p>
+</div></details>
+<h2 id="PreferenceChangeListener">PreferenceChangeListener<a class="anchor" href="#PreferenceChangeListener">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.prefs.PreferenceChangeListener</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.util.html#EventListener">EventListener</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>preferenceChange</code></td><td><code>preferenceChange(evt)</code></td><td><code>void preferenceChange(PreferenceChangeEvent evt)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="Preferences">Preferences<a class="anchor" href="#Preferences">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.util.prefs.Preferences</code></span></summary><div class="clsbody">
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>MAX_KEY_LENGTH</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.MAX_KEY_LENGTH</code></td></tr><tr><td><code>MAX_VALUE_LENGTH</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.MAX_VALUE_LENGTH</code></td></tr><tr><td><code>MAX_NAME_LENGTH</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.MAX_NAME_LENGTH</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>@get</code></td><td><code>@get(key,def)</code></td><td><code>String get(String key, String def)</code></td></tr><tr><td><code>@put</code></td><td><code>@put(key,value)</code></td><td><code>void put(String key, String value)</code></td></tr><tr><td><code>absolutePath</code></td><td><code>absolutePath()</code></td><td><code>String absolutePath()</code></td></tr><tr><td><code>addNodeChangeListener</code></td><td><code>addNodeChangeListener(ncl)</code></td><td><code>void addNodeChangeListener(NodeChangeListener ncl)</code></td></tr><tr><td><code>addPreferenceChangeListener</code></td><td><code>addPreferenceChangeListener(pcl)</code></td><td><code>void addPreferenceChangeListener(PreferenceChangeListener pcl)</code></td></tr><tr><td><code>childrenNames</code></td><td><code>childrenNames()</code></td><td><code>String[] childrenNames()</code></td></tr><tr><td><code>clear</code></td><td><code>clear()</code></td><td><code>void clear()</code></td></tr><tr><td><code>exportNode</code></td><td><code>exportNode(os)</code></td><td><code>void exportNode(OutputStream os)</code></td></tr><tr><td><code>exportSubtree</code></td><td><code>exportSubtree(os)</code></td><td><code>void exportSubtree(OutputStream os)</code></td></tr><tr><td><code>flush</code></td><td><code>flush()</code></td><td><code>void flush()</code></td></tr><tr><td><code>getBoolean</code></td><td><code>getBoolean(key,def)</code></td><td><code>boolean getBoolean(String key, boolean def)</code></td></tr><tr><td><code>getByteArray</code></td><td><code>getByteArray(key,def)</code></td><td><code>byte[] getByteArray(String key, byte[] def)</code></td></tr><tr><td><code>getDouble</code></td><td><code>getDouble(key,def)</code></td><td><code>double getDouble(String key, double def)</code></td></tr><tr><td><code>getFloat</code></td><td><code>getFloat(key,def)</code></td><td><code>float getFloat(String key, float def)</code></td></tr><tr><td><code>getInt</code></td><td><code>getInt(key,def)</code></td><td><code>int getInt(String key, int def)</code></td></tr><tr><td><code>getLong</code></td><td><code>getLong(key,def)</code></td><td><code>long getLong(String key, long def)</code></td></tr><tr><td><code>importPreferences</code></td><td><code>importPreferences(is)</code></td><td><code>static void importPreferences(InputStream is)</code></td></tr><tr><td><code>isUserNode</code></td><td><code>isUserNode()</code></td><td><code>boolean isUserNode()</code></td></tr><tr><td><code>keys</code></td><td><code>keys()</code></td><td><code>String[] keys()</code></td></tr><tr><td><code>name</code></td><td><code>name()</code></td><td><code>String name()</code></td></tr><tr><td><code>node</code></td><td><code>node(pathName)</code></td><td><code>Preferences node(String pathName)</code></td></tr><tr><td><code>nodeExists</code></td><td><code>nodeExists(pathName)</code></td><td><code>boolean nodeExists(String pathName)</code></td></tr><tr><td><code>parent</code></td><td><code>parent()</code></td><td><code>Preferences parent()</code></td></tr><tr><td><code>putBoolean</code></td><td><code>putBoolean(key,value)</code></td><td><code>void putBoolean(String key, boolean value)</code></td></tr><tr><td><code>putByteArray</code></td><td><code>putByteArray(key,value)</code></td><td><code>void putByteArray(String key, byte[] value)</code></td></tr><tr><td><code>putDouble</code></td><td><code>putDouble(key,value)</code></td><td><code>void putDouble(String key, double value)</code></td></tr><tr><td><code>putFloat</code></td><td><code>putFloat(key,value)</code></td><td><code>void putFloat(String key, float value)</code></td></tr><tr><td><code>putInt</code></td><td><code>putInt(key,value)</code></td><td><code>void putInt(String key, int value)</code></td></tr><tr><td><code>putLong</code></td><td><code>putLong(key,value)</code></td><td><code>void putLong(String key, long value)</code></td></tr><tr><td><code>remove</code></td><td><code>remove(key)</code></td><td><code>void remove(String key)</code></td></tr><tr><td><code>removeNode</code></td><td><code>removeNode()</code></td><td><code>void removeNode()</code></td></tr><tr><td><code>removeNodeChangeListener</code></td><td><code>removeNodeChangeListener(ncl)</code></td><td><code>void removeNodeChangeListener(NodeChangeListener ncl)</code></td></tr><tr><td><code>removePreferenceChangeListener</code></td><td><code>removePreferenceChangeListener(pcl)</code></td><td><code>void removePreferenceChangeListener(PreferenceChangeListener pcl)</code></td></tr><tr><td><code>sync</code></td><td><code>sync()</code></td><td><code>void sync()</code></td></tr><tr><td><code>systemNodeForPackage</code></td><td><code>systemNodeForPackage(c)</code></td><td><code>static Preferences systemNodeForPackage(Class c)</code></td></tr><tr><td><code>systemRoot</code></td><td><code>systemRoot()</code></td><td><code>static Preferences systemRoot()</code></td></tr><tr><td><code>userNodeForPackage</code></td><td><code>userNodeForPackage(c)</code></td><td><code>static Preferences userNodeForPackage(Class c)</code></td></tr><tr><td><code>userRoot</code></td><td><code>userRoot()</code></td><td><code>static Preferences userRoot()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="PreferencesFactory">PreferencesFactory<a class="anchor" href="#PreferencesFactory">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.prefs.PreferencesFactory</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>systemRoot</code></td><td><code>systemRoot()</code></td><td><code>Preferences systemRoot()</code></td></tr><tr><td><code>userRoot</code></td><td><code>userRoot()</code></td><td><code>Preferences userRoot()</code></td></tr></tbody></table></div>
+</div></details>
+
+<div class="pager"></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

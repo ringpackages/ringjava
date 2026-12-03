@@ -1,0 +1,34 @@
+---
+title: javax.swing.plaf.nimbus
+lead: 4 classes of the module java.desktop.
+---
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.swing.plaf.nimbus"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#AbstractRegionPainter">AbstractRegionPainter</a> <a href="#NimbusLookAndFeel">NimbusLookAndFeel</a> <a href="#NimbusStyle">NimbusStyle</a> <a href="#State">State</a> </div>
+<h2 id="AbstractRegionPainter">AbstractRegionPainter<a class="anchor" href="#AbstractRegionPainter">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.swing.plaf.nimbus.AbstractRegionPainter</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.swing.html#Painter">Painter</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>paint</code></td><td><code>paint(g,c,w,h)</code></td><td><code>void paint(Graphics2D g, JComponent c, int w, int h)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="NimbusLookAndFeel">NimbusLookAndFeel<a class="anchor" href="#NimbusLookAndFeel">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.swing.plaf.synth.html#SynthLookAndFeel">SynthLookAndFeel</a> · <code>javax.swing.plaf.nimbus.NimbusLookAndFeel</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new NimbusLookAndFeel()</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new NimbusLookAndFeel(args)</code> uses the constructor with the fewest parameters (at least one); <code>new NimbusLookAndFeel</code> makes the object with the constructor without parameters; the others: <code>(new NimbusLookAndFeel).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getDerivedColor</code></td><td><code>getDerivedColor(uiDefaultParentName,hOffset,sOffset,bOffset,aOffset,uiResource)</code></td><td><code>Color getDerivedColor(String uiDefaultParentName, float hOffset, float sOffset, float bOffset, int aOffset, boolean uiResource)</code></td></tr><tr><td><code>register</code></td><td><code>register(region,prefix)</code></td><td><code>void register(Region region, String prefix)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.synth.html#SynthLookAndFeel">SynthLookAndFeel</a> are inherited.</p>
+</div></details>
+<h2 id="NimbusStyle">NimbusStyle<a class="anchor" href="#NimbusStyle">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-javax.swing.plaf.synth.html#SynthStyle">SynthStyle</a> · <code>javax.swing.plaf.nimbus.NimbusStyle</code></span></summary><div class="clsbody">
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>LARGE_KEY</code></td><td><code>String</code></td><td>constant · static</td><td><code>o.LARGE_KEY</code></td></tr><tr><td><code>SMALL_KEY</code></td><td><code>String</code></td><td>constant · static</td><td><code>o.SMALL_KEY</code></td></tr><tr><td><code>MINI_KEY</code></td><td><code>String</code></td><td>constant · static</td><td><code>o.MINI_KEY</code></td></tr><tr><td><code>LARGE_SCALE</code></td><td><code>double</code></td><td>constant · static</td><td><code>o.LARGE_SCALE</code></td></tr><tr><td><code>SMALL_SCALE</code></td><td><code>double</code></td><td>constant · static</td><td><code>o.SMALL_SCALE</code></td></tr><tr><td><code>MINI_SCALE</code></td><td><code>double</code></td><td>constant · static</td><td><code>o.MINI_SCALE</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getBackgroundPainter</code></td><td><code>getBackgroundPainter(ctx)</code></td><td><code>Painter getBackgroundPainter(SynthContext ctx)</code></td></tr><tr><td><code>getBorderPainter</code></td><td><code>getBorderPainter(ctx)</code></td><td><code>Painter getBorderPainter(SynthContext ctx)</code></td></tr><tr><td><code>getForegroundPainter</code></td><td><code>getForegroundPainter(ctx)</code></td><td><code>Painter getForegroundPainter(SynthContext ctx)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.swing.plaf.synth.html#SynthStyle">SynthStyle</a> are inherited.</p>
+</div></details>
+<h2 id="State">State<a class="anchor" href="#State">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.swing.plaf.nimbus.State</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>

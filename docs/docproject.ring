@@ -15,7 +15,8 @@ aDocProject = [
 	:output = "site",
 	:root = "..",
 	:bin = "../bin",
-	:load = ["tools/shots.ring"],
+	:load = ["tools/shots.ring","tools/apidocs.ring"],
+	:prebuild = "javaApiPages",
 	:shotlist = "javaShots",
 	:galleries = [
 		[ :name = "gui", :folder = "samples/UsingJava/gui", :prefix = "gui-", :run = "ring samples/UsingJava/gui/{file}", :delay = 2500 ],
@@ -60,6 +61,7 @@ aDocProject = [
 		["maven","Maven packages","The Java ecosystem"],
 		["jdbc","Databases","The Java ecosystem"],
 		["javafx","JavaFX","The Java ecosystem"],
+		["api","Class reference","Reference"],
 		["rules-and-limits","Rules and limits","Inside"],
 		["how-it-works","How it works","Inside"],
 		["generator","The generator","Inside"],

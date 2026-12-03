@@ -1,0 +1,88 @@
+---
+title: javax.xml.crypto.dsig.spec
+lead: 12 classes of the module java.xml.crypto.
+---
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.xml.crypto.dsig.spec"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#C14NMethodParameterSpec">C14NMethodParameterSpec</a> <a href="#DigestMethodParameterSpec">DigestMethodParameterSpec</a> <a href="#ExcC14NParameterSpec">ExcC14NParameterSpec</a> <a href="#HMACParameterSpec">HMACParameterSpec</a> <a href="#RSAPSSParameterSpec">RSAPSSParameterSpec</a> <a href="#SignatureMethodParameterSpec">SignatureMethodParameterSpec</a> <a href="#TransformParameterSpec">TransformParameterSpec</a> <a href="#XPathFilter2ParameterSpec">XPathFilter2ParameterSpec</a> <a href="#XPathFilterParameterSpec">XPathFilterParameterSpec</a> <a href="#XPathType">XPathType</a> <a href="#XPathTypeFilter">XPathTypeFilter</a> <a href="#XSLTTransformParameterSpec">XSLTTransformParameterSpec</a> </div>
+<h2 id="C14NMethodParameterSpec">C14NMethodParameterSpec<a class="anchor" href="#C14NMethodParameterSpec">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.xml.crypto.dsig.spec.C14NMethodParameterSpec</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-javax.xml.crypto.dsig.spec.html#TransformParameterSpec">TransformParameterSpec</a></p>
+</div></details>
+<h2 id="DigestMethodParameterSpec">DigestMethodParameterSpec<a class="anchor" href="#DigestMethodParameterSpec">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.xml.crypto.dsig.spec.DigestMethodParameterSpec</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.security.spec.html#AlgorithmParameterSpec">AlgorithmParameterSpec</a></p>
+</div></details>
+<h2 id="ExcC14NParameterSpec">ExcC14NParameterSpec<a class="anchor" href="#ExcC14NParameterSpec">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.xml.crypto.dsig.spec.ExcC14NParameterSpec</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.xml.crypto.dsig.spec.html#C14NMethodParameterSpec">C14NMethodParameterSpec</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new ExcC14NParameterSpec()</code></td></tr><tr><td><code>new ExcC14NParameterSpec(List prefixList)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new ExcC14NParameterSpec(args)</code> uses the constructor with the fewest parameters (at least one); <code>new ExcC14NParameterSpec</code> makes the object with the constructor without parameters; the others: <code>(new ExcC14NParameterSpec).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>DEFAULT</code></td><td><code>String</code></td><td>constant · static</td><td><code>o.DEFAULT</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getPrefixList</code></td><td><code>getPrefixList()</code></td><td><code>List getPrefixList()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="HMACParameterSpec">HMACParameterSpec<a class="anchor" href="#HMACParameterSpec">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.xml.crypto.dsig.spec.HMACParameterSpec</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.xml.crypto.dsig.spec.html#SignatureMethodParameterSpec">SignatureMethodParameterSpec</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new HMACParameterSpec(int outputLength)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new HMACParameterSpec(args)</code> uses the constructor with the fewest parameters (at least one); <code>new HMACParameterSpec</code> makes the object with the constructor without parameters; the others: <code>(new HMACParameterSpec).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getOutputLength</code></td><td><code>getOutputLength()</code></td><td><code>int getOutputLength()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="RSAPSSParameterSpec">RSAPSSParameterSpec<a class="anchor" href="#RSAPSSParameterSpec">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.xml.crypto.dsig.spec.RSAPSSParameterSpec</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.xml.crypto.dsig.spec.html#SignatureMethodParameterSpec">SignatureMethodParameterSpec</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new RSAPSSParameterSpec(PSSParameterSpec spec)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new RSAPSSParameterSpec(args)</code> uses the constructor with the fewest parameters (at least one); <code>new RSAPSSParameterSpec</code> makes the object with the constructor without parameters; the others: <code>(new RSAPSSParameterSpec).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getPSSParameterSpec</code></td><td><code>getPSSParameterSpec()</code></td><td><code>PSSParameterSpec getPSSParameterSpec()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="SignatureMethodParameterSpec">SignatureMethodParameterSpec<a class="anchor" href="#SignatureMethodParameterSpec">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.xml.crypto.dsig.spec.SignatureMethodParameterSpec</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.security.spec.html#AlgorithmParameterSpec">AlgorithmParameterSpec</a></p>
+</div></details>
+<h2 id="TransformParameterSpec">TransformParameterSpec<a class="anchor" href="#TransformParameterSpec">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.xml.crypto.dsig.spec.TransformParameterSpec</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.security.spec.html#AlgorithmParameterSpec">AlgorithmParameterSpec</a></p>
+</div></details>
+<h2 id="XPathFilter2ParameterSpec">XPathFilter2ParameterSpec<a class="anchor" href="#XPathFilter2ParameterSpec">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.xml.crypto.dsig.spec.XPathFilter2ParameterSpec</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.xml.crypto.dsig.spec.html#TransformParameterSpec">TransformParameterSpec</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new XPathFilter2ParameterSpec(List xPathList)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new XPathFilter2ParameterSpec(args)</code> uses the constructor with the fewest parameters (at least one); <code>new XPathFilter2ParameterSpec</code> makes the object with the constructor without parameters; the others: <code>(new XPathFilter2ParameterSpec).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getXPathList</code></td><td><code>getXPathList()</code></td><td><code>List getXPathList()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="XPathFilterParameterSpec">XPathFilterParameterSpec<a class="anchor" href="#XPathFilterParameterSpec">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.xml.crypto.dsig.spec.XPathFilterParameterSpec</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.xml.crypto.dsig.spec.html#TransformParameterSpec">TransformParameterSpec</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new XPathFilterParameterSpec(String xPath)</code></td></tr><tr><td><code>new XPathFilterParameterSpec(String xPath, Map namespaceMap)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new XPathFilterParameterSpec(args)</code> uses the constructor with the fewest parameters (at least one); <code>new XPathFilterParameterSpec</code> makes the object with the constructor without parameters; the others: <code>(new XPathFilterParameterSpec).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getNamespaceMap</code></td><td><code>getNamespaceMap()</code></td><td><code>Map getNamespaceMap()</code></td></tr><tr><td><code>getXPath</code></td><td><code>getXPath()</code></td><td><code>String getXPath()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="XPathType">XPathType<a class="anchor" href="#XPathType">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.xml.crypto.dsig.spec.XPathType</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new XPathType(String expression, Filter filter)</code></td></tr><tr><td><code>new XPathType(String expression, Filter filter, Map namespaceMap)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new XPathType(args)</code> uses the constructor with the fewest parameters (at least one); <code>new XPathType</code> makes the object with the constructor without parameters; the others: <code>(new XPathType).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getExpression</code></td><td><code>getExpression()</code></td><td><code>String getExpression()</code></td></tr><tr><td><code>getFilter</code></td><td><code>getFilter()</code></td><td><code>Filter getFilter()</code></td></tr><tr><td><code>getNamespaceMap</code></td><td><code>getNamespaceMap()</code></td><td><code>Map getNamespaceMap()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="XPathTypeFilter">XPathTypeFilter<a class="anchor" href="#XPathTypeFilter">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.xml.crypto.dsig.spec.XPathType$Filter</code></span></summary><div class="clsbody">
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>INTERSECT</code></td><td><code>Filter</code></td><td>constant · static</td><td><code>o.INTERSECT</code></td></tr><tr><td><code>SUBTRACT</code></td><td><code>Filter</code></td><td>constant · static</td><td><code>o.SUBTRACT</code></td></tr><tr><td><code>UNION</code></td><td><code>Filter</code></td><td>constant · static</td><td><code>o.UNION</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="XSLTTransformParameterSpec">XSLTTransformParameterSpec<a class="anchor" href="#XSLTTransformParameterSpec">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.xml.crypto.dsig.spec.XSLTTransformParameterSpec</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.xml.crypto.dsig.spec.html#TransformParameterSpec">TransformParameterSpec</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new XSLTTransformParameterSpec(XMLStructure stylesheet)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new XSLTTransformParameterSpec(args)</code> uses the constructor with the fewest parameters (at least one); <code>new XSLTTransformParameterSpec</code> makes the object with the constructor without parameters; the others: <code>(new XSLTTransformParameterSpec).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getStylesheet</code></td><td><code>getStylesheet()</code></td><td><code>XMLStructure getStylesheet()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>

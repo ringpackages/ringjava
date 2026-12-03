@@ -1,0 +1,23 @@
+---
+title: javax.xml.namespace
+lead: 2 classes of the module java.xml.
+---
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.xml.namespace"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#NamespaceContext">NamespaceContext</a> <a href="#QName">QName</a> </div>
+<h2 id="NamespaceContext">NamespaceContext<a class="anchor" href="#NamespaceContext">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.xml.namespace.NamespaceContext</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getNamespaceURI</code></td><td><code>getNamespaceURI(prefix)</code></td><td><code>String getNamespaceURI(String prefix)</code></td></tr><tr><td><code>getPrefix</code></td><td><code>getPrefix(namespaceURI)</code></td><td><code>String getPrefix(String namespaceURI)</code></td></tr><tr><td><code>getPrefixes</code></td><td><code>getPrefixes(namespaceURI)</code></td><td><code>Iterator getPrefixes(String namespaceURI)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="QName">QName<a class="anchor" href="#QName">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.xml.namespace.QName</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.io.html#Serializable">Serializable</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new QName(String localPart)</code></td></tr><tr><td><code>new QName(String namespaceURI, String localPart)</code></td></tr><tr><td><code>new QName(String namespaceURI, String localPart, String prefix)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new QName(args)</code> uses the constructor with the fewest parameters (at least one); <code>new QName</code> makes the object with the constructor without parameters; the others: <code>(new QName).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getLocalPart</code></td><td><code>getLocalPart()</code></td><td><code>String getLocalPart()</code></td></tr><tr><td><code>getNamespaceURI</code></td><td><code>getNamespaceURI()</code></td><td><code>String getNamespaceURI()</code></td></tr><tr><td><code>getPrefix</code></td><td><code>getPrefix()</code></td><td><code>String getPrefix()</code></td></tr><tr><td><code>valueOf</code></td><td><code>valueOf(qNameAsString)</code></td><td><code>static QName valueOf(String qNameAsString)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>

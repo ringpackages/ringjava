@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>java.awt.desktop · RingJava</title>
+<meta name="description" content="30 classes of the module java.desktop.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>java.awt.desktop</h1><p class="lead">30 classes of the module java.desktop.</p>
+
+
+<p>Load them with:</p>
+<pre><code>using {
+	"java.awt.desktop"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#AboutEvent">AboutEvent</a> <a href="#AboutHandler">AboutHandler</a> <a href="#AppEvent">AppEvent</a> <a href="#AppForegroundEvent">AppForegroundEvent</a> <a href="#AppForegroundListener">AppForegroundListener</a> <a href="#AppHiddenEvent">AppHiddenEvent</a> <a href="#AppHiddenListener">AppHiddenListener</a> <a href="#AppReopenedEvent">AppReopenedEvent</a> <a href="#AppReopenedListener">AppReopenedListener</a> <a href="#FilesEvent">FilesEvent</a> <a href="#OpenFilesEvent">OpenFilesEvent</a> <a href="#OpenFilesHandler">OpenFilesHandler</a> <a href="#OpenURIEvent">OpenURIEvent</a> <a href="#OpenURIHandler">OpenURIHandler</a> <a href="#PreferencesEvent">PreferencesEvent</a> <a href="#PreferencesHandler">PreferencesHandler</a> <a href="#PrintFilesEvent">PrintFilesEvent</a> <a href="#PrintFilesHandler">PrintFilesHandler</a> <a href="#QuitEvent">QuitEvent</a> <a href="#QuitHandler">QuitHandler</a> <a href="#QuitResponse">QuitResponse</a> <a href="#QuitStrategy">QuitStrategy</a> <a href="#ScreenSleepEvent">ScreenSleepEvent</a> <a href="#ScreenSleepListener">ScreenSleepListener</a> <a href="#SystemEventListener">SystemEventListener</a> <a href="#SystemSleepEvent">SystemSleepEvent</a> <a href="#SystemSleepListener">SystemSleepListener</a> <a href="#UserSessionEvent">UserSessionEvent</a> <a href="#UserSessionEventReason">UserSessionEventReason</a> <a href="#UserSessionListener">UserSessionListener</a> </div>
+<h2 id="AboutEvent">AboutEvent<a class="anchor" href="#AboutEvent">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.awt.desktop.html#AppEvent">AppEvent</a> · <code>java.awt.desktop.AboutEvent</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new AboutEvent()</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new AboutEvent(args)</code> uses the constructor with the fewest parameters (at least one); <code>new AboutEvent</code> makes the object with the constructor without parameters; the others: <code>(new AboutEvent).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.awt.desktop.html#AppEvent">AppEvent</a> are inherited.</p>
+</div></details>
+<h2 id="AboutHandler">AboutHandler<a class="anchor" href="#AboutHandler">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.awt.desktop.AboutHandler</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>handleAbout</code></td><td><code>handleAbout(e)</code></td><td><code>void handleAbout(AboutEvent e)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="AppEvent">AppEvent<a class="anchor" href="#AppEvent">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.util.html#EventObject">EventObject</a> · <code>java.awt.desktop.AppEvent</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-java.util.html#EventObject">EventObject</a> are inherited.</p>
+</div></details>
+<h2 id="AppForegroundEvent">AppForegroundEvent<a class="anchor" href="#AppForegroundEvent">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.awt.desktop.html#AppEvent">AppEvent</a> · <code>java.awt.desktop.AppForegroundEvent</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new AppForegroundEvent()</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new AppForegroundEvent(args)</code> uses the constructor with the fewest parameters (at least one); <code>new AppForegroundEvent</code> makes the object with the constructor without parameters; the others: <code>(new AppForegroundEvent).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.awt.desktop.html#AppEvent">AppEvent</a> are inherited.</p>
+</div></details>
+<h2 id="AppForegroundListener">AppForegroundListener<a class="anchor" href="#AppForegroundListener">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.awt.desktop.AppForegroundListener</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.awt.desktop.html#SystemEventListener">SystemEventListener</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>appMovedToBackground</code></td><td><code>appMovedToBackground(e)</code></td><td><code>void appMovedToBackground(AppForegroundEvent e)</code></td></tr><tr><td><code>appRaisedToForeground</code></td><td><code>appRaisedToForeground(e)</code></td><td><code>void appRaisedToForeground(AppForegroundEvent e)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="AppHiddenEvent">AppHiddenEvent<a class="anchor" href="#AppHiddenEvent">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.awt.desktop.html#AppEvent">AppEvent</a> · <code>java.awt.desktop.AppHiddenEvent</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new AppHiddenEvent()</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new AppHiddenEvent(args)</code> uses the constructor with the fewest parameters (at least one); <code>new AppHiddenEvent</code> makes the object with the constructor without parameters; the others: <code>(new AppHiddenEvent).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.awt.desktop.html#AppEvent">AppEvent</a> are inherited.</p>
+</div></details>
+<h2 id="AppHiddenListener">AppHiddenListener<a class="anchor" href="#AppHiddenListener">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.awt.desktop.AppHiddenListener</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.awt.desktop.html#SystemEventListener">SystemEventListener</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>appHidden</code></td><td><code>appHidden(e)</code></td><td><code>void appHidden(AppHiddenEvent e)</code></td></tr><tr><td><code>appUnhidden</code></td><td><code>appUnhidden(e)</code></td><td><code>void appUnhidden(AppHiddenEvent e)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="AppReopenedEvent">AppReopenedEvent<a class="anchor" href="#AppReopenedEvent">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.awt.desktop.html#AppEvent">AppEvent</a> · <code>java.awt.desktop.AppReopenedEvent</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new AppReopenedEvent()</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new AppReopenedEvent(args)</code> uses the constructor with the fewest parameters (at least one); <code>new AppReopenedEvent</code> makes the object with the constructor without parameters; the others: <code>(new AppReopenedEvent).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.awt.desktop.html#AppEvent">AppEvent</a> are inherited.</p>
+</div></details>
+<h2 id="AppReopenedListener">AppReopenedListener<a class="anchor" href="#AppReopenedListener">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.awt.desktop.AppReopenedListener</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.awt.desktop.html#SystemEventListener">SystemEventListener</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>appReopened</code></td><td><code>appReopened(e)</code></td><td><code>void appReopened(AppReopenedEvent e)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="FilesEvent">FilesEvent<a class="anchor" href="#FilesEvent">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.awt.desktop.html#AppEvent">AppEvent</a> · <code>java.awt.desktop.FilesEvent</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getFiles</code></td><td><code>getFiles()</code></td><td><code>List getFiles()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.awt.desktop.html#AppEvent">AppEvent</a> are inherited.</p>
+</div></details>
+<h2 id="OpenFilesEvent">OpenFilesEvent<a class="anchor" href="#OpenFilesEvent">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.awt.desktop.html#FilesEvent">FilesEvent</a> · <code>java.awt.desktop.OpenFilesEvent</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new OpenFilesEvent(List files, String searchTerm)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new OpenFilesEvent(args)</code> uses the constructor with the fewest parameters (at least one); <code>new OpenFilesEvent</code> makes the object with the constructor without parameters; the others: <code>(new OpenFilesEvent).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getSearchTerm</code></td><td><code>getSearchTerm()</code></td><td><code>String getSearchTerm()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.awt.desktop.html#FilesEvent">FilesEvent</a> are inherited.</p>
+</div></details>
+<h2 id="OpenFilesHandler">OpenFilesHandler<a class="anchor" href="#OpenFilesHandler">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.awt.desktop.OpenFilesHandler</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>openFiles</code></td><td><code>openFiles(e)</code></td><td><code>void openFiles(OpenFilesEvent e)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="OpenURIEvent">OpenURIEvent<a class="anchor" href="#OpenURIEvent">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.awt.desktop.html#AppEvent">AppEvent</a> · <code>java.awt.desktop.OpenURIEvent</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new OpenURIEvent(URI uri)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new OpenURIEvent(args)</code> uses the constructor with the fewest parameters (at least one); <code>new OpenURIEvent</code> makes the object with the constructor without parameters; the others: <code>(new OpenURIEvent).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getURI</code></td><td><code>getURI()</code></td><td><code>URI getURI()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.awt.desktop.html#AppEvent">AppEvent</a> are inherited.</p>
+</div></details>
+<h2 id="OpenURIHandler">OpenURIHandler<a class="anchor" href="#OpenURIHandler">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.awt.desktop.OpenURIHandler</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>openURI</code></td><td><code>openURI(e)</code></td><td><code>void openURI(OpenURIEvent e)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="PreferencesEvent">PreferencesEvent<a class="anchor" href="#PreferencesEvent">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.awt.desktop.html#AppEvent">AppEvent</a> · <code>java.awt.desktop.PreferencesEvent</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new PreferencesEvent()</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new PreferencesEvent(args)</code> uses the constructor with the fewest parameters (at least one); <code>new PreferencesEvent</code> makes the object with the constructor without parameters; the others: <code>(new PreferencesEvent).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.awt.desktop.html#AppEvent">AppEvent</a> are inherited.</p>
+</div></details>
+<h2 id="PreferencesHandler">PreferencesHandler<a class="anchor" href="#PreferencesHandler">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.awt.desktop.PreferencesHandler</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>handlePreferences</code></td><td><code>handlePreferences(e)</code></td><td><code>void handlePreferences(PreferencesEvent e)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="PrintFilesEvent">PrintFilesEvent<a class="anchor" href="#PrintFilesEvent">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.awt.desktop.html#FilesEvent">FilesEvent</a> · <code>java.awt.desktop.PrintFilesEvent</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new PrintFilesEvent(List files)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new PrintFilesEvent(args)</code> uses the constructor with the fewest parameters (at least one); <code>new PrintFilesEvent</code> makes the object with the constructor without parameters; the others: <code>(new PrintFilesEvent).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.awt.desktop.html#FilesEvent">FilesEvent</a> are inherited.</p>
+</div></details>
+<h2 id="PrintFilesHandler">PrintFilesHandler<a class="anchor" href="#PrintFilesHandler">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.awt.desktop.PrintFilesHandler</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>printFiles</code></td><td><code>printFiles(e)</code></td><td><code>void printFiles(PrintFilesEvent e)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="QuitEvent">QuitEvent<a class="anchor" href="#QuitEvent">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.awt.desktop.html#AppEvent">AppEvent</a> · <code>java.awt.desktop.QuitEvent</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new QuitEvent()</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new QuitEvent(args)</code> uses the constructor with the fewest parameters (at least one); <code>new QuitEvent</code> makes the object with the constructor without parameters; the others: <code>(new QuitEvent).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.awt.desktop.html#AppEvent">AppEvent</a> are inherited.</p>
+</div></details>
+<h2 id="QuitHandler">QuitHandler<a class="anchor" href="#QuitHandler">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.awt.desktop.QuitHandler</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>handleQuitRequestWith</code></td><td><code>handleQuitRequestWith(e,response)</code></td><td><code>void handleQuitRequestWith(QuitEvent e, QuitResponse response)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="QuitResponse">QuitResponse<a class="anchor" href="#QuitResponse">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.awt.desktop.QuitResponse</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>cancelQuit</code></td><td><code>cancelQuit()</code></td><td><code>void cancelQuit()</code></td></tr><tr><td><code>performQuit</code></td><td><code>performQuit()</code></td><td><code>void performQuit()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="QuitStrategy">QuitStrategy<a class="anchor" href="#QuitStrategy">#</a></h2>
+<details class="cls"><summary><span class="muted">enum · extends <a href="api-java.lang.html#Enum">Enum</a> · <code>java.awt.desktop.QuitStrategy</code></span></summary><div class="clsbody">
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>NORMAL_EXIT</code></td><td><code>QuitStrategy</code></td><td>constant · static</td><td><code>o.NORMAL_EXIT</code></td></tr><tr><td><code>CLOSE_ALL_WINDOWS</code></td><td><code>QuitStrategy</code></td><td>constant · static</td><td><code>o.CLOSE_ALL_WINDOWS</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>valueOf</code></td><td><code>valueOf(p1)</code><br><code>valueOf([enumClass,name])</code><br><code>valueOf([ :enumClass = v, :name = v ])</code></td><td><code>static QuitStrategy valueOf(String p1)</code><br><code>static Enum valueOf(Class enumClass, String name)</code></td></tr><tr><td><code>values</code></td><td><code>values()</code></td><td><code>static QuitStrategy[] values()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Enum">Enum</a> are inherited.</p>
+</div></details>
+<h2 id="ScreenSleepEvent">ScreenSleepEvent<a class="anchor" href="#ScreenSleepEvent">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.awt.desktop.html#AppEvent">AppEvent</a> · <code>java.awt.desktop.ScreenSleepEvent</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new ScreenSleepEvent()</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new ScreenSleepEvent(args)</code> uses the constructor with the fewest parameters (at least one); <code>new ScreenSleepEvent</code> makes the object with the constructor without parameters; the others: <code>(new ScreenSleepEvent).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.awt.desktop.html#AppEvent">AppEvent</a> are inherited.</p>
+</div></details>
+<h2 id="ScreenSleepListener">ScreenSleepListener<a class="anchor" href="#ScreenSleepListener">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.awt.desktop.ScreenSleepListener</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.awt.desktop.html#SystemEventListener">SystemEventListener</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>screenAboutToSleep</code></td><td><code>screenAboutToSleep(e)</code></td><td><code>void screenAboutToSleep(ScreenSleepEvent e)</code></td></tr><tr><td><code>screenAwoke</code></td><td><code>screenAwoke(e)</code></td><td><code>void screenAwoke(ScreenSleepEvent e)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="SystemEventListener">SystemEventListener<a class="anchor" href="#SystemEventListener">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.awt.desktop.SystemEventListener</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.util.html#EventListener">EventListener</a></p>
+</div></details>
+<h2 id="SystemSleepEvent">SystemSleepEvent<a class="anchor" href="#SystemSleepEvent">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.awt.desktop.html#AppEvent">AppEvent</a> · <code>java.awt.desktop.SystemSleepEvent</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new SystemSleepEvent()</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new SystemSleepEvent(args)</code> uses the constructor with the fewest parameters (at least one); <code>new SystemSleepEvent</code> makes the object with the constructor without parameters; the others: <code>(new SystemSleepEvent).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.awt.desktop.html#AppEvent">AppEvent</a> are inherited.</p>
+</div></details>
+<h2 id="SystemSleepListener">SystemSleepListener<a class="anchor" href="#SystemSleepListener">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.awt.desktop.SystemSleepListener</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.awt.desktop.html#SystemEventListener">SystemEventListener</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>systemAboutToSleep</code></td><td><code>systemAboutToSleep(e)</code></td><td><code>void systemAboutToSleep(SystemSleepEvent e)</code></td></tr><tr><td><code>systemAwoke</code></td><td><code>systemAwoke(e)</code></td><td><code>void systemAwoke(SystemSleepEvent e)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="UserSessionEvent">UserSessionEvent<a class="anchor" href="#UserSessionEvent">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.awt.desktop.html#AppEvent">AppEvent</a> · <code>java.awt.desktop.UserSessionEvent</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new UserSessionEvent(Reason reason)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new UserSessionEvent(args)</code> uses the constructor with the fewest parameters (at least one); <code>new UserSessionEvent</code> makes the object with the constructor without parameters; the others: <code>(new UserSessionEvent).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getReason</code></td><td><code>getReason()</code></td><td><code>Reason getReason()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.awt.desktop.html#AppEvent">AppEvent</a> are inherited.</p>
+</div></details>
+<h2 id="UserSessionEventReason">UserSessionEventReason<a class="anchor" href="#UserSessionEventReason">#</a></h2>
+<details class="cls"><summary><span class="muted">enum · extends <a href="api-java.lang.html#Enum">Enum</a> · <code>java.awt.desktop.UserSessionEvent$Reason</code></span></summary><div class="clsbody">
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>UNSPECIFIED</code></td><td><code>Reason</code></td><td>constant · static</td><td><code>o.UNSPECIFIED</code></td></tr><tr><td><code>CONSOLE</code></td><td><code>Reason</code></td><td>constant · static</td><td><code>o.CONSOLE</code></td></tr><tr><td><code>REMOTE</code></td><td><code>Reason</code></td><td>constant · static</td><td><code>o.REMOTE</code></td></tr><tr><td><code>LOCK</code></td><td><code>Reason</code></td><td>constant · static</td><td><code>o.LOCK</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>valueOf</code></td><td><code>valueOf(p1)</code><br><code>valueOf([enumClass,name])</code><br><code>valueOf([ :enumClass = v, :name = v ])</code></td><td><code>static Reason valueOf(String p1)</code><br><code>static Enum valueOf(Class enumClass, String name)</code></td></tr><tr><td><code>values</code></td><td><code>values()</code></td><td><code>static Reason[] values()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Enum">Enum</a> are inherited.</p>
+</div></details>
+<h2 id="UserSessionListener">UserSessionListener<a class="anchor" href="#UserSessionListener">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.awt.desktop.UserSessionListener</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.awt.desktop.html#SystemEventListener">SystemEventListener</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>userSessionActivated</code></td><td><code>userSessionActivated(e)</code></td><td><code>void userSessionActivated(UserSessionEvent e)</code></td></tr><tr><td><code>userSessionDeactivated</code></td><td><code>userSessionDeactivated(e)</code></td><td><code>void userSessionDeactivated(UserSessionEvent e)</code></td></tr></tbody></table></div>
+</div></details>
+
+<div class="pager"></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

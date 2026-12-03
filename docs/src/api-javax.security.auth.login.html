@@ -1,0 +1,96 @@
+---
+title: javax.security.auth.login
+lead: 15 classes of the module java.base.
+---
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.security.auth.login"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#AccountException">AccountException</a> <a href="#AccountExpiredException">AccountExpiredException</a> <a href="#AccountLockedException">AccountLockedException</a> <a href="#AccountNotFoundException">AccountNotFoundException</a> <a href="#AppConfigurationEntry">AppConfigurationEntry</a> <a href="#AppConfigurationEntryLoginModuleControlFlag">AppConfigurationEntryLoginModuleControlFlag</a> <a href="#ConfigurationParameters">ConfigurationParameters</a> <a href="#ConfigurationSpi">ConfigurationSpi</a> <a href="#CredentialException">CredentialException</a> <a href="#CredentialExpiredException">CredentialExpiredException</a> <a href="#CredentialNotFoundException">CredentialNotFoundException</a> <a href="#FailedLoginException">FailedLoginException</a> <a href="#LoginConfiguration">LoginConfiguration</a> <a href="#LoginContext">LoginContext</a> <a href="#LoginException">LoginException</a> </div>
+<h2 id="AccountException">AccountException<a class="anchor" href="#AccountException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.security.auth.login.html#LoginException">LoginException</a> · <code>javax.security.auth.login.AccountException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new AccountException()</code></td></tr><tr><td><code>new AccountException(String msg)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new AccountException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new AccountException</code> makes the object with the constructor without parameters; the others: <code>(new AccountException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-javax.security.auth.login.html#LoginException">LoginException</a> are inherited.</p>
+</div></details>
+<h2 id="AccountExpiredException">AccountExpiredException<a class="anchor" href="#AccountExpiredException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.security.auth.login.html#AccountException">AccountException</a> · <code>javax.security.auth.login.AccountExpiredException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new AccountExpiredException()</code></td></tr><tr><td><code>new AccountExpiredException(String msg)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new AccountExpiredException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new AccountExpiredException</code> makes the object with the constructor without parameters; the others: <code>(new AccountExpiredException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-javax.security.auth.login.html#AccountException">AccountException</a> are inherited.</p>
+</div></details>
+<h2 id="AccountLockedException">AccountLockedException<a class="anchor" href="#AccountLockedException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.security.auth.login.html#AccountException">AccountException</a> · <code>javax.security.auth.login.AccountLockedException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new AccountLockedException()</code></td></tr><tr><td><code>new AccountLockedException(String msg)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new AccountLockedException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new AccountLockedException</code> makes the object with the constructor without parameters; the others: <code>(new AccountLockedException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-javax.security.auth.login.html#AccountException">AccountException</a> are inherited.</p>
+</div></details>
+<h2 id="AccountNotFoundException">AccountNotFoundException<a class="anchor" href="#AccountNotFoundException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.security.auth.login.html#AccountException">AccountException</a> · <code>javax.security.auth.login.AccountNotFoundException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new AccountNotFoundException()</code></td></tr><tr><td><code>new AccountNotFoundException(String msg)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new AccountNotFoundException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new AccountNotFoundException</code> makes the object with the constructor without parameters; the others: <code>(new AccountNotFoundException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-javax.security.auth.login.html#AccountException">AccountException</a> are inherited.</p>
+</div></details>
+<h2 id="AppConfigurationEntry">AppConfigurationEntry<a class="anchor" href="#AppConfigurationEntry">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.security.auth.login.AppConfigurationEntry</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new AppConfigurationEntry(String loginModuleName, LoginModuleControlFlag controlFlag, Map options)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new AppConfigurationEntry(args)</code> uses the constructor with the fewest parameters (at least one); <code>new AppConfigurationEntry</code> makes the object with the constructor without parameters; the others: <code>(new AppConfigurationEntry).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getControlFlag</code></td><td><code>getControlFlag()</code></td><td><code>LoginModuleControlFlag getControlFlag()</code></td></tr><tr><td><code>getLoginModuleName</code></td><td><code>getLoginModuleName()</code></td><td><code>String getLoginModuleName()</code></td></tr><tr><td><code>getOptions</code></td><td><code>getOptions()</code></td><td><code>Map getOptions()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="AppConfigurationEntryLoginModuleControlFlag">AppConfigurationEntryLoginModuleControlFlag<a class="anchor" href="#AppConfigurationEntryLoginModuleControlFlag">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.security.auth.login.AppConfigurationEntry$LoginModuleControlFlag</code></span></summary><div class="clsbody">
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>REQUIRED</code></td><td><code>LoginModuleControlFlag</code></td><td>constant · static</td><td><code>o.REQUIRED</code></td></tr><tr><td><code>REQUISITE</code></td><td><code>LoginModuleControlFlag</code></td><td>constant · static</td><td><code>o.REQUISITE</code></td></tr><tr><td><code>SUFFICIENT</code></td><td><code>LoginModuleControlFlag</code></td><td>constant · static</td><td><code>o.SUFFICIENT</code></td></tr><tr><td><code>OPTIONAL</code></td><td><code>LoginModuleControlFlag</code></td><td>constant · static</td><td><code>o.OPTIONAL</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="ConfigurationParameters">ConfigurationParameters<a class="anchor" href="#ConfigurationParameters">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.security.auth.login.Configuration$Parameters</code></span></summary><div class="clsbody">
+</div></details>
+<h2 id="ConfigurationSpi">ConfigurationSpi<a class="anchor" href="#ConfigurationSpi">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.security.auth.login.ConfigurationSpi</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="CredentialException">CredentialException<a class="anchor" href="#CredentialException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.security.auth.login.html#LoginException">LoginException</a> · <code>javax.security.auth.login.CredentialException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new CredentialException()</code></td></tr><tr><td><code>new CredentialException(String msg)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new CredentialException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new CredentialException</code> makes the object with the constructor without parameters; the others: <code>(new CredentialException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-javax.security.auth.login.html#LoginException">LoginException</a> are inherited.</p>
+</div></details>
+<h2 id="CredentialExpiredException">CredentialExpiredException<a class="anchor" href="#CredentialExpiredException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.security.auth.login.html#CredentialException">CredentialException</a> · <code>javax.security.auth.login.CredentialExpiredException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new CredentialExpiredException()</code></td></tr><tr><td><code>new CredentialExpiredException(String msg)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new CredentialExpiredException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new CredentialExpiredException</code> makes the object with the constructor without parameters; the others: <code>(new CredentialExpiredException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-javax.security.auth.login.html#CredentialException">CredentialException</a> are inherited.</p>
+</div></details>
+<h2 id="CredentialNotFoundException">CredentialNotFoundException<a class="anchor" href="#CredentialNotFoundException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.security.auth.login.html#CredentialException">CredentialException</a> · <code>javax.security.auth.login.CredentialNotFoundException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new CredentialNotFoundException()</code></td></tr><tr><td><code>new CredentialNotFoundException(String msg)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new CredentialNotFoundException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new CredentialNotFoundException</code> makes the object with the constructor without parameters; the others: <code>(new CredentialNotFoundException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-javax.security.auth.login.html#CredentialException">CredentialException</a> are inherited.</p>
+</div></details>
+<h2 id="FailedLoginException">FailedLoginException<a class="anchor" href="#FailedLoginException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.security.auth.login.html#LoginException">LoginException</a> · <code>javax.security.auth.login.FailedLoginException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new FailedLoginException()</code></td></tr><tr><td><code>new FailedLoginException(String msg)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new FailedLoginException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new FailedLoginException</code> makes the object with the constructor without parameters; the others: <code>(new FailedLoginException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-javax.security.auth.login.html#LoginException">LoginException</a> are inherited.</p>
+</div></details>
+<h2 id="LoginConfiguration">LoginConfiguration<a class="anchor" href="#LoginConfiguration">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.security.auth.login.Configuration</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getAppConfigurationEntry</code></td><td><code>getAppConfigurationEntry(name)</code></td><td><code>AppConfigurationEntry[] getAppConfigurationEntry(String name)</code></td></tr><tr><td><code>getConfiguration</code></td><td><code>getConfiguration()</code></td><td><code>static Configuration getConfiguration()</code></td></tr><tr><td><code>getInstance</code></td><td><code>getInstance([type,params])</code><br><code>getInstance([ :type = v, :params = v ])</code><br><code>getInstance([type,params,provider])</code><br><code>getInstance([ :type = v, :params = v, :provider = v ])</code></td><td><code>static Configuration getInstance(String type, Parameters params)</code><br><code>static Configuration getInstance(String type, Parameters params, String provider)</code><br><code>static Configuration getInstance(String type, Parameters params, Provider provider)</code></td></tr><tr><td><code>getParameters</code></td><td><code>getParameters()</code></td><td><code>Parameters getParameters()</code></td></tr><tr><td><code>getProvider</code></td><td><code>getProvider()</code></td><td><code>Provider getProvider()</code></td></tr><tr><td><code>getType</code></td><td><code>getType()</code></td><td><code>String getType()</code></td></tr><tr><td><code>refresh</code></td><td><code>refresh()</code></td><td><code>void refresh()</code></td></tr><tr><td><code>setConfiguration</code></td><td><code>setConfiguration(configuration)</code></td><td><code>static void setConfiguration(Configuration configuration)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="LoginContext">LoginContext<a class="anchor" href="#LoginContext">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.security.auth.login.LoginContext</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new LoginContext(String name)</code></td></tr><tr><td><code>new LoginContext(String name, Subject subject)</code></td></tr><tr><td><code>new LoginContext(String name, CallbackHandler callbackHandler)</code></td></tr><tr><td><code>new LoginContext(String name, Subject subject, CallbackHandler callbackHandler)</code></td></tr><tr><td><code>new LoginContext(String name, Subject subject, CallbackHandler callbackHandler, Configuration config)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new LoginContext(args)</code> uses the constructor with the fewest parameters (at least one); <code>new LoginContext</code> makes the object with the constructor without parameters; the others: <code>(new LoginContext).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getSubject</code></td><td><code>getSubject()</code></td><td><code>Subject getSubject()</code></td></tr><tr><td><code>login</code></td><td><code>login()</code></td><td><code>void login()</code></td></tr><tr><td><code>logout</code></td><td><code>logout()</code></td><td><code>void logout()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="LoginException">LoginException<a class="anchor" href="#LoginException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.security.html#GeneralSecurityException">GeneralSecurityException</a> · <code>javax.security.auth.login.LoginException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new LoginException()</code></td></tr><tr><td><code>new LoginException(String msg)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new LoginException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new LoginException</code> makes the object with the constructor without parameters; the others: <code>(new LoginException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.security.html#GeneralSecurityException">GeneralSecurityException</a> are inherited.</p>
+</div></details>

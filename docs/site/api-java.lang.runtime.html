@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>java.lang.runtime · RingJava</title>
+<meta name="description" content="3 classes of the module java.base.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>java.lang.runtime</h1><p class="lead">3 classes of the module java.base.</p>
+
+
+<p>Load them with:</p>
+<pre><code>using {
+	"java.lang.runtime"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#ExactConversionsSupport">ExactConversionsSupport</a> <a href="#ObjectMethods">ObjectMethods</a> <a href="#SwitchBootstraps">SwitchBootstraps</a> </div>
+<h2 id="ExactConversionsSupport">ExactConversionsSupport<a class="anchor" href="#ExactConversionsSupport">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.lang.runtime.ExactConversionsSupport</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>isDoubleToByteExact</code></td><td><code>isDoubleToByteExact(n)</code></td><td><code>static boolean isDoubleToByteExact(double n)</code></td></tr><tr><td><code>isDoubleToCharExact</code></td><td><code>isDoubleToCharExact(n)</code></td><td><code>static boolean isDoubleToCharExact(double n)</code></td></tr><tr><td><code>isDoubleToFloatExact</code></td><td><code>isDoubleToFloatExact(n)</code></td><td><code>static boolean isDoubleToFloatExact(double n)</code></td></tr><tr><td><code>isDoubleToIntExact</code></td><td><code>isDoubleToIntExact(n)</code></td><td><code>static boolean isDoubleToIntExact(double n)</code></td></tr><tr><td><code>isDoubleToLongExact</code></td><td><code>isDoubleToLongExact(n)</code></td><td><code>static boolean isDoubleToLongExact(double n)</code></td></tr><tr><td><code>isDoubleToShortExact</code></td><td><code>isDoubleToShortExact(n)</code></td><td><code>static boolean isDoubleToShortExact(double n)</code></td></tr><tr><td><code>isFloatToByteExact</code></td><td><code>isFloatToByteExact(n)</code></td><td><code>static boolean isFloatToByteExact(float n)</code></td></tr><tr><td><code>isFloatToCharExact</code></td><td><code>isFloatToCharExact(n)</code></td><td><code>static boolean isFloatToCharExact(float n)</code></td></tr><tr><td><code>isFloatToIntExact</code></td><td><code>isFloatToIntExact(n)</code></td><td><code>static boolean isFloatToIntExact(float n)</code></td></tr><tr><td><code>isFloatToLongExact</code></td><td><code>isFloatToLongExact(n)</code></td><td><code>static boolean isFloatToLongExact(float n)</code></td></tr><tr><td><code>isFloatToShortExact</code></td><td><code>isFloatToShortExact(n)</code></td><td><code>static boolean isFloatToShortExact(float n)</code></td></tr><tr><td><code>isIntToByteExact</code></td><td><code>isIntToByteExact(n)</code></td><td><code>static boolean isIntToByteExact(int n)</code></td></tr><tr><td><code>isIntToCharExact</code></td><td><code>isIntToCharExact(n)</code></td><td><code>static boolean isIntToCharExact(int n)</code></td></tr><tr><td><code>isIntToFloatExact</code></td><td><code>isIntToFloatExact(n)</code></td><td><code>static boolean isIntToFloatExact(int n)</code></td></tr><tr><td><code>isIntToShortExact</code></td><td><code>isIntToShortExact(n)</code></td><td><code>static boolean isIntToShortExact(int n)</code></td></tr><tr><td><code>isLongToByteExact</code></td><td><code>isLongToByteExact(n)</code></td><td><code>static boolean isLongToByteExact(long n)</code></td></tr><tr><td><code>isLongToCharExact</code></td><td><code>isLongToCharExact(n)</code></td><td><code>static boolean isLongToCharExact(long n)</code></td></tr><tr><td><code>isLongToDoubleExact</code></td><td><code>isLongToDoubleExact(n)</code></td><td><code>static boolean isLongToDoubleExact(long n)</code></td></tr><tr><td><code>isLongToFloatExact</code></td><td><code>isLongToFloatExact(n)</code></td><td><code>static boolean isLongToFloatExact(long n)</code></td></tr><tr><td><code>isLongToIntExact</code></td><td><code>isLongToIntExact(n)</code></td><td><code>static boolean isLongToIntExact(long n)</code></td></tr><tr><td><code>isLongToShortExact</code></td><td><code>isLongToShortExact(n)</code></td><td><code>static boolean isLongToShortExact(long n)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="ObjectMethods">ObjectMethods<a class="anchor" href="#ObjectMethods">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.lang.runtime.ObjectMethods</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>bootstrap</code></td><td><code>bootstrap(lookup,methodName,type,recordClass,names,getters)</code></td><td><code>static Object bootstrap(Lookup lookup, String methodName, TypeDescriptor type, Class recordClass, String names, MethodHandle[] getters)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="SwitchBootstraps">SwitchBootstraps<a class="anchor" href="#SwitchBootstraps">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.lang.runtime.SwitchBootstraps</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>enumSwitch</code></td><td><code>enumSwitch(lookup,invocationName,invocationType,labels)</code></td><td><code>static CallSite enumSwitch(Lookup lookup, String invocationName, MethodType invocationType, Object[] labels)</code></td></tr><tr><td><code>typeSwitch</code></td><td><code>typeSwitch(lookup,invocationName,invocationType,labels)</code></td><td><code>static CallSite typeSwitch(Lookup lookup, String invocationName, MethodType invocationType, Object[] labels)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+
+<div class="pager"></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

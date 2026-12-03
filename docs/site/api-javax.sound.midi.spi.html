@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>javax.sound.midi.spi · RingJava</title>
+<meta name="description" content="4 classes of the module java.desktop.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>javax.sound.midi.spi</h1><p class="lead">4 classes of the module java.desktop.</p>
+
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.sound.midi.spi"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#MidiDeviceProvider">MidiDeviceProvider</a> <a href="#MidiFileReader">MidiFileReader</a> <a href="#MidiFileWriter">MidiFileWriter</a> <a href="#SoundbankReader">SoundbankReader</a> </div>
+<h2 id="MidiDeviceProvider">MidiDeviceProvider<a class="anchor" href="#MidiDeviceProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.sound.midi.spi.MidiDeviceProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getDevice</code></td><td><code>getDevice(info)</code></td><td><code>MidiDevice getDevice(Info info)</code></td></tr><tr><td><code>getDeviceInfo</code></td><td><code>getDeviceInfo()</code></td><td><code>Info[] getDeviceInfo()</code></td></tr><tr><td><code>isDeviceSupported</code></td><td><code>isDeviceSupported(info)</code></td><td><code>boolean isDeviceSupported(Info info)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="MidiFileReader">MidiFileReader<a class="anchor" href="#MidiFileReader">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.sound.midi.spi.MidiFileReader</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getMidiFileFormat</code></td><td><code>getMidiFileFormat(url)</code></td><td><code>MidiFileFormat getMidiFileFormat(URL url)</code><br><code>MidiFileFormat getMidiFileFormat(InputStream stream)</code><br><code>MidiFileFormat getMidiFileFormat(File file)</code></td></tr><tr><td><code>getSequence</code></td><td><code>getSequence(file)</code></td><td><code>Sequence getSequence(File file)</code><br><code>Sequence getSequence(InputStream stream)</code><br><code>Sequence getSequence(URL url)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="MidiFileWriter">MidiFileWriter<a class="anchor" href="#MidiFileWriter">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.sound.midi.spi.MidiFileWriter</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getMidiFileTypes</code></td><td><code>getMidiFileTypes(NULL)</code><br><code>getMidiFileTypes(sequence)</code></td><td><code>int[] getMidiFileTypes()</code><br><code>int[] getMidiFileTypes(Sequence sequence)</code></td></tr><tr><td><code>isFileTypeSupported</code></td><td><code>isFileTypeSupported(fileType)</code><br><code>isFileTypeSupported([fileType,sequence])</code><br><code>isFileTypeSupported([ :fileType = v, :sequence = v ])</code></td><td><code>boolean isFileTypeSupported(int fileType)</code><br><code>boolean isFileTypeSupported(int fileType, Sequence sequence)</code></td></tr><tr><td><code>write</code></td><td><code>write(in,fileType,out)</code></td><td><code>int write(Sequence in, int fileType, File out)</code><br><code>int write(Sequence in, int fileType, OutputStream out)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="SoundbankReader">SoundbankReader<a class="anchor" href="#SoundbankReader">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.sound.midi.spi.SoundbankReader</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getSoundbank</code></td><td><code>getSoundbank(file)</code></td><td><code>Soundbank getSoundbank(File file)</code><br><code>Soundbank getSoundbank(InputStream stream)</code><br><code>Soundbank getSoundbank(URL url)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+
+<div class="pager"></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

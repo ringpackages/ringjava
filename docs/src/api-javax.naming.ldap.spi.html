@@ -1,0 +1,23 @@
+---
+title: javax.naming.ldap.spi
+lead: 2 classes of the module java.naming.
+---
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.naming.ldap.spi"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#LdapDnsProvider">LdapDnsProvider</a> <a href="#LdapDnsProviderResult">LdapDnsProviderResult</a> </div>
+<h2 id="LdapDnsProvider">LdapDnsProvider<a class="anchor" href="#LdapDnsProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.naming.ldap.spi.LdapDnsProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>lookupEndpoints</code></td><td><code>lookupEndpoints(url,env)</code></td><td><code>Optional lookupEndpoints(String url, Map env)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="LdapDnsProviderResult">LdapDnsProviderResult<a class="anchor" href="#LdapDnsProviderResult">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.naming.ldap.spi.LdapDnsProviderResult</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new LdapDnsProviderResult(String domainName, List endpoints)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new LdapDnsProviderResult(args)</code> uses the constructor with the fewest parameters (at least one); <code>new LdapDnsProviderResult</code> makes the object with the constructor without parameters; the others: <code>(new LdapDnsProviderResult).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getDomainName</code></td><td><code>getDomainName()</code></td><td><code>String getDomainName()</code></td></tr><tr><td><code>getEndpoints</code></td><td><code>getEndpoints()</code></td><td><code>List getEndpoints()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>

@@ -1,0 +1,130 @@
+---
+title: java.rmi
+lead: 20 classes of the module java.rmi.
+---
+
+<p>Load them with:</p>
+<pre><code>using {
+	"java.rmi"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#AccessException">AccessException</a> <a href="#ConnectIOException">ConnectIOException</a> <a href="#MarshalledObject">MarshalledObject</a> <a href="#Naming">Naming</a> <a href="#NoSuchObjectException">NoSuchObjectException</a> <a href="#NotBoundException">NotBoundException</a> <a href="#Remote">Remote</a> <a href="#RemoteException">RemoteException</a> <a href="#RmiAlreadyBoundException">RmiAlreadyBoundException</a> <a href="#RmiConnectException">RmiConnectException</a> <a href="#RmiMarshalException">RmiMarshalException</a> <a href="#RMISecurityException">RMISecurityException</a> <a href="#RMISecurityManager">RMISecurityManager</a> <a href="#RmiUnknownHostException">RmiUnknownHostException</a> <a href="#ServerError">ServerError</a> <a href="#ServerException">ServerException</a> <a href="#ServerRuntimeException">ServerRuntimeException</a> <a href="#StubNotFoundException">StubNotFoundException</a> <a href="#UnexpectedException">UnexpectedException</a> <a href="#UnmarshalException">UnmarshalException</a> </div>
+<h2 id="AccessException">AccessException<a class="anchor" href="#AccessException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.rmi.html#RemoteException">RemoteException</a> · <code>java.rmi.AccessException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new AccessException(String s)</code></td></tr><tr><td><code>new AccessException(String s, Exception ex)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new AccessException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new AccessException</code> makes the object with the constructor without parameters; the others: <code>(new AccessException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.rmi.html#RemoteException">RemoteException</a> are inherited.</p>
+</div></details>
+<h2 id="ConnectIOException">ConnectIOException<a class="anchor" href="#ConnectIOException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.rmi.html#RemoteException">RemoteException</a> · <code>java.rmi.ConnectIOException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new ConnectIOException(String s)</code></td></tr><tr><td><code>new ConnectIOException(String s, Exception ex)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new ConnectIOException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new ConnectIOException</code> makes the object with the constructor without parameters; the others: <code>(new ConnectIOException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.rmi.html#RemoteException">RemoteException</a> are inherited.</p>
+</div></details>
+<h2 id="MarshalledObject">MarshalledObject<a class="anchor" href="#MarshalledObject">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.rmi.MarshalledObject</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.io.html#Serializable">Serializable</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new MarshalledObject(Object obj)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new MarshalledObject(args)</code> uses the constructor with the fewest parameters (at least one); <code>new MarshalledObject</code> makes the object with the constructor without parameters; the others: <code>(new MarshalledObject).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>@get</code></td><td><code>@get()</code></td><td><code>Object get()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="Naming">Naming<a class="anchor" href="#Naming">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.rmi.Naming</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>bind</code></td><td><code>bind(name,obj)</code></td><td><code>static void bind(String name, Remote obj)</code></td></tr><tr><td><code>list</code></td><td><code>list(name)</code></td><td><code>static String[] list(String name)</code></td></tr><tr><td><code>lookup</code></td><td><code>lookup(name)</code></td><td><code>static Remote lookup(String name)</code></td></tr><tr><td><code>rebind</code></td><td><code>rebind(name,obj)</code></td><td><code>static void rebind(String name, Remote obj)</code></td></tr><tr><td><code>unbind</code></td><td><code>unbind(name)</code></td><td><code>static void unbind(String name)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="NoSuchObjectException">NoSuchObjectException<a class="anchor" href="#NoSuchObjectException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.rmi.html#RemoteException">RemoteException</a> · <code>java.rmi.NoSuchObjectException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new NoSuchObjectException(String s)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new NoSuchObjectException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new NoSuchObjectException</code> makes the object with the constructor without parameters; the others: <code>(new NoSuchObjectException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.rmi.html#RemoteException">RemoteException</a> are inherited.</p>
+</div></details>
+<h2 id="NotBoundException">NotBoundException<a class="anchor" href="#NotBoundException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Exception">Exception</a> · <code>java.rmi.NotBoundException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new NotBoundException()</code></td></tr><tr><td><code>new NotBoundException(String s)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new NotBoundException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new NotBoundException</code> makes the object with the constructor without parameters; the others: <code>(new NotBoundException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Exception">Exception</a> are inherited.</p>
+</div></details>
+<h2 id="Remote">Remote<a class="anchor" href="#Remote">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.rmi.Remote</code></span></summary><div class="clsbody">
+</div></details>
+<h2 id="RemoteException">RemoteException<a class="anchor" href="#RemoteException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.io.html#IOException">IOException</a> · <code>java.rmi.RemoteException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new RemoteException()</code></td></tr><tr><td><code>new RemoteException(String s)</code></td></tr><tr><td><code>new RemoteException(String s, Throwable cause)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new RemoteException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new RemoteException</code> makes the object with the constructor without parameters; the others: <code>(new RemoteException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>detail</code></td><td><code>Throwable</code></td><td>read, write</td><td><code>o.detail</code> <code>o.detail = v</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.io.html#IOException">IOException</a> are inherited.</p>
+</div></details>
+<h2 id="RmiAlreadyBoundException">RmiAlreadyBoundException<a class="anchor" href="#RmiAlreadyBoundException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Exception">Exception</a> · <code>java.rmi.AlreadyBoundException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new RmiAlreadyBoundException()</code></td></tr><tr><td><code>new RmiAlreadyBoundException(String s)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new RmiAlreadyBoundException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new RmiAlreadyBoundException</code> makes the object with the constructor without parameters; the others: <code>(new RmiAlreadyBoundException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Exception">Exception</a> are inherited.</p>
+</div></details>
+<h2 id="RmiConnectException">RmiConnectException<a class="anchor" href="#RmiConnectException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.rmi.html#RemoteException">RemoteException</a> · <code>java.rmi.ConnectException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new RmiConnectException(String s)</code></td></tr><tr><td><code>new RmiConnectException(String s, Exception ex)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new RmiConnectException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new RmiConnectException</code> makes the object with the constructor without parameters; the others: <code>(new RmiConnectException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.rmi.html#RemoteException">RemoteException</a> are inherited.</p>
+</div></details>
+<h2 id="RmiMarshalException">RmiMarshalException<a class="anchor" href="#RmiMarshalException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.rmi.html#RemoteException">RemoteException</a> · <code>java.rmi.MarshalException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new RmiMarshalException(String s)</code></td></tr><tr><td><code>new RmiMarshalException(String s, Exception ex)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new RmiMarshalException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new RmiMarshalException</code> makes the object with the constructor without parameters; the others: <code>(new RmiMarshalException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.rmi.html#RemoteException">RemoteException</a> are inherited.</p>
+</div></details>
+<h2 id="RMISecurityException">RMISecurityException<a class="anchor" href="#RMISecurityException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#SecurityException">SecurityException</a> · <code>java.rmi.RMISecurityException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new RMISecurityException(String name)</code></td></tr><tr><td><code>new RMISecurityException(String name, String arg)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new RMISecurityException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new RMISecurityException</code> makes the object with the constructor without parameters; the others: <code>(new RMISecurityException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#SecurityException">SecurityException</a> are inherited.</p>
+</div></details>
+<h2 id="RMISecurityManager">RMISecurityManager<a class="anchor" href="#RMISecurityManager">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#SecurityManager">SecurityManager</a> · <code>java.rmi.RMISecurityManager</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new RMISecurityManager()</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new RMISecurityManager(args)</code> uses the constructor with the fewest parameters (at least one); <code>new RMISecurityManager</code> makes the object with the constructor without parameters; the others: <code>(new RMISecurityManager).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#SecurityManager">SecurityManager</a> are inherited.</p>
+</div></details>
+<h2 id="RmiUnknownHostException">RmiUnknownHostException<a class="anchor" href="#RmiUnknownHostException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.rmi.html#RemoteException">RemoteException</a> · <code>java.rmi.UnknownHostException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new RmiUnknownHostException(String s)</code></td></tr><tr><td><code>new RmiUnknownHostException(String s, Exception ex)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new RmiUnknownHostException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new RmiUnknownHostException</code> makes the object with the constructor without parameters; the others: <code>(new RmiUnknownHostException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.rmi.html#RemoteException">RemoteException</a> are inherited.</p>
+</div></details>
+<h2 id="ServerError">ServerError<a class="anchor" href="#ServerError">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.rmi.html#RemoteException">RemoteException</a> · <code>java.rmi.ServerError</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new ServerError(String s, Error err)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new ServerError(args)</code> uses the constructor with the fewest parameters (at least one); <code>new ServerError</code> makes the object with the constructor without parameters; the others: <code>(new ServerError).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.rmi.html#RemoteException">RemoteException</a> are inherited.</p>
+</div></details>
+<h2 id="ServerException">ServerException<a class="anchor" href="#ServerException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.rmi.html#RemoteException">RemoteException</a> · <code>java.rmi.ServerException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new ServerException(String s)</code></td></tr><tr><td><code>new ServerException(String s, Exception ex)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new ServerException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new ServerException</code> makes the object with the constructor without parameters; the others: <code>(new ServerException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.rmi.html#RemoteException">RemoteException</a> are inherited.</p>
+</div></details>
+<h2 id="ServerRuntimeException">ServerRuntimeException<a class="anchor" href="#ServerRuntimeException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.rmi.html#RemoteException">RemoteException</a> · <code>java.rmi.ServerRuntimeException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new ServerRuntimeException(String s, Exception ex)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new ServerRuntimeException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new ServerRuntimeException</code> makes the object with the constructor without parameters; the others: <code>(new ServerRuntimeException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.rmi.html#RemoteException">RemoteException</a> are inherited.</p>
+</div></details>
+<h2 id="StubNotFoundException">StubNotFoundException<a class="anchor" href="#StubNotFoundException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.rmi.html#RemoteException">RemoteException</a> · <code>java.rmi.StubNotFoundException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new StubNotFoundException(String s)</code></td></tr><tr><td><code>new StubNotFoundException(String s, Exception ex)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new StubNotFoundException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new StubNotFoundException</code> makes the object with the constructor without parameters; the others: <code>(new StubNotFoundException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.rmi.html#RemoteException">RemoteException</a> are inherited.</p>
+</div></details>
+<h2 id="UnexpectedException">UnexpectedException<a class="anchor" href="#UnexpectedException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.rmi.html#RemoteException">RemoteException</a> · <code>java.rmi.UnexpectedException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new UnexpectedException(String s)</code></td></tr><tr><td><code>new UnexpectedException(String s, Exception ex)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new UnexpectedException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new UnexpectedException</code> makes the object with the constructor without parameters; the others: <code>(new UnexpectedException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.rmi.html#RemoteException">RemoteException</a> are inherited.</p>
+</div></details>
+<h2 id="UnmarshalException">UnmarshalException<a class="anchor" href="#UnmarshalException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.rmi.html#RemoteException">RemoteException</a> · <code>java.rmi.UnmarshalException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new UnmarshalException(String s)</code></td></tr><tr><td><code>new UnmarshalException(String s, Exception ex)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new UnmarshalException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new UnmarshalException</code> makes the object with the constructor without parameters; the others: <code>(new UnmarshalException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.rmi.html#RemoteException">RemoteException</a> are inherited.</p>
+</div></details>

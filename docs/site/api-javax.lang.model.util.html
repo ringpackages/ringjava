@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>javax.lang.model.util · RingJava</title>
+<meta name="description" content="59 classes of the module java.compiler.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>javax.lang.model.util</h1><p class="lead">59 classes of the module java.compiler.</p>
+
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.lang.model.util"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#AbstractAnnotationValueVisitor14">AbstractAnnotationValueVisitor14</a> <a href="#AbstractAnnotationValueVisitor6">AbstractAnnotationValueVisitor6</a> <a href="#AbstractAnnotationValueVisitor7">AbstractAnnotationValueVisitor7</a> <a href="#AbstractAnnotationValueVisitor8">AbstractAnnotationValueVisitor8</a> <a href="#AbstractAnnotationValueVisitor9">AbstractAnnotationValueVisitor9</a> <a href="#AbstractAnnotationValueVisitorPreview">AbstractAnnotationValueVisitorPreview</a> <a href="#AbstractElementVisitor14">AbstractElementVisitor14</a> <a href="#AbstractElementVisitor6">AbstractElementVisitor6</a> <a href="#AbstractElementVisitor7">AbstractElementVisitor7</a> <a href="#AbstractElementVisitor8">AbstractElementVisitor8</a> <a href="#AbstractElementVisitor9">AbstractElementVisitor9</a> <a href="#AbstractElementVisitorPreview">AbstractElementVisitorPreview</a> <a href="#AbstractTypeVisitor14">AbstractTypeVisitor14</a> <a href="#AbstractTypeVisitor6">AbstractTypeVisitor6</a> <a href="#AbstractTypeVisitor7">AbstractTypeVisitor7</a> <a href="#AbstractTypeVisitor8">AbstractTypeVisitor8</a> <a href="#AbstractTypeVisitor9">AbstractTypeVisitor9</a> <a href="#AbstractTypeVisitorPreview">AbstractTypeVisitorPreview</a> <a href="#ElementFilter">ElementFilter</a> <a href="#ElementKindVisitor14">ElementKindVisitor14</a> <a href="#ElementKindVisitor6">ElementKindVisitor6</a> <a href="#ElementKindVisitor7">ElementKindVisitor7</a> <a href="#ElementKindVisitor8">ElementKindVisitor8</a> <a href="#ElementKindVisitor9">ElementKindVisitor9</a> <a href="#ElementKindVisitorPreview">ElementKindVisitorPreview</a> <a href="#Elements">Elements</a> <a href="#ElementScanner14">ElementScanner14</a> <a href="#ElementScanner6">ElementScanner6</a> <a href="#ElementScanner7">ElementScanner7</a> <a href="#ElementScanner8">ElementScanner8</a> <a href="#ElementScanner9">ElementScanner9</a> <a href="#ElementScannerPreview">ElementScannerPreview</a> <a href="#ElementsDocCommentKind">ElementsDocCommentKind</a> <a href="#ElementsOrigin">ElementsOrigin</a> <a href="#SimpleAnnotationValueVisitor14">SimpleAnnotationValueVisitor14</a> <a href="#SimpleAnnotationValueVisitor6">SimpleAnnotationValueVisitor6</a> <a href="#SimpleAnnotationValueVisitor7">SimpleAnnotationValueVisitor7</a> <a href="#SimpleAnnotationValueVisitor8">SimpleAnnotationValueVisitor8</a> <a href="#SimpleAnnotationValueVisitor9">SimpleAnnotationValueVisitor9</a> <a href="#SimpleAnnotationValueVisitorPreview">SimpleAnnotationValueVisitorPreview</a> <a href="#SimpleElementVisitor14">SimpleElementVisitor14</a> <a href="#SimpleElementVisitor6">SimpleElementVisitor6</a> <a href="#SimpleElementVisitor7">SimpleElementVisitor7</a> <a href="#SimpleElementVisitor8">SimpleElementVisitor8</a> <a href="#SimpleElementVisitor9">SimpleElementVisitor9</a> <a href="#SimpleElementVisitorPreview">SimpleElementVisitorPreview</a> <a href="#SimpleTypeVisitor14">SimpleTypeVisitor14</a> <a href="#SimpleTypeVisitor6">SimpleTypeVisitor6</a> <a href="#SimpleTypeVisitor7">SimpleTypeVisitor7</a> <a href="#SimpleTypeVisitor8">SimpleTypeVisitor8</a> <a href="#SimpleTypeVisitor9">SimpleTypeVisitor9</a> <a href="#SimpleTypeVisitorPreview">SimpleTypeVisitorPreview</a> <a href="#TypeKindVisitor14">TypeKindVisitor14</a> <a href="#TypeKindVisitor6">TypeKindVisitor6</a> <a href="#TypeKindVisitor7">TypeKindVisitor7</a> <a href="#TypeKindVisitor8">TypeKindVisitor8</a> <a href="#TypeKindVisitor9">TypeKindVisitor9</a> <a href="#TypeKindVisitorPreview">TypeKindVisitorPreview</a> <a href="#UtilTypes">UtilTypes</a> </div>
+<h2 id="AbstractAnnotationValueVisitor14">AbstractAnnotationValueVisitor14<a class="anchor" href="#AbstractAnnotationValueVisitor14">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.lang.model.util.html#AbstractAnnotationValueVisitor9">AbstractAnnotationValueVisitor9</a> · <code>javax.lang.model.util.AbstractAnnotationValueVisitor14</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#AbstractAnnotationValueVisitor9">AbstractAnnotationValueVisitor9</a> are inherited.</p>
+</div></details>
+<h2 id="AbstractAnnotationValueVisitor6">AbstractAnnotationValueVisitor6<a class="anchor" href="#AbstractAnnotationValueVisitor6">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.lang.model.util.AbstractAnnotationValueVisitor6</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.lang.model.element.html#AnnotationValueVisitor">AnnotationValueVisitor</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>visit</code></td><td><code>visit(av)</code><br><code>visit([av,p])</code><br><code>visit([ :av = v, :p = v ])</code></td><td><code>Object visit(AnnotationValue av)</code><br><code>Object visit(AnnotationValue av, Object p)</code></td></tr><tr><td><code>visitAnnotation</code></td><td><code>visitAnnotation(a,p)</code></td><td><code>Object visitAnnotation(AnnotationMirror a, Object p)</code></td></tr><tr><td><code>visitArray</code></td><td><code>visitArray(vals,p)</code></td><td><code>Object visitArray(List vals, Object p)</code></td></tr><tr><td><code>visitBoolean</code></td><td><code>visitBoolean(b,p)</code></td><td><code>Object visitBoolean(boolean b, Object p)</code></td></tr><tr><td><code>visitByte</code></td><td><code>visitByte(b,p)</code></td><td><code>Object visitByte(byte b, Object p)</code></td></tr><tr><td><code>visitChar</code></td><td><code>visitChar(c,p)</code></td><td><code>Object visitChar(char c, Object p)</code></td></tr><tr><td><code>visitDouble</code></td><td><code>visitDouble(d,p)</code></td><td><code>Object visitDouble(double d, Object p)</code></td></tr><tr><td><code>visitEnumConstant</code></td><td><code>visitEnumConstant(c,p)</code></td><td><code>Object visitEnumConstant(VariableElement c, Object p)</code></td></tr><tr><td><code>visitFloat</code></td><td><code>visitFloat(f,p)</code></td><td><code>Object visitFloat(float f, Object p)</code></td></tr><tr><td><code>visitInt</code></td><td><code>visitInt(i,p)</code></td><td><code>Object visitInt(int i, Object p)</code></td></tr><tr><td><code>visitLong</code></td><td><code>visitLong(i,p)</code></td><td><code>Object visitLong(long i, Object p)</code></td></tr><tr><td><code>visitShort</code></td><td><code>visitShort(s,p)</code></td><td><code>Object visitShort(short s, Object p)</code></td></tr><tr><td><code>visitString</code></td><td><code>visitString(s,p)</code></td><td><code>Object visitString(String s, Object p)</code></td></tr><tr><td><code>visitType</code></td><td><code>visitType(t,p)</code></td><td><code>Object visitType(TypeMirror t, Object p)</code></td></tr><tr><td><code>visitUnknown</code></td><td><code>visitUnknown(av,p)</code></td><td><code>Object visitUnknown(AnnotationValue av, Object p)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="AbstractAnnotationValueVisitor7">AbstractAnnotationValueVisitor7<a class="anchor" href="#AbstractAnnotationValueVisitor7">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.lang.model.util.html#AbstractAnnotationValueVisitor6">AbstractAnnotationValueVisitor6</a> · <code>javax.lang.model.util.AbstractAnnotationValueVisitor7</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#AbstractAnnotationValueVisitor6">AbstractAnnotationValueVisitor6</a> are inherited.</p>
+</div></details>
+<h2 id="AbstractAnnotationValueVisitor8">AbstractAnnotationValueVisitor8<a class="anchor" href="#AbstractAnnotationValueVisitor8">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.lang.model.util.html#AbstractAnnotationValueVisitor7">AbstractAnnotationValueVisitor7</a> · <code>javax.lang.model.util.AbstractAnnotationValueVisitor8</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#AbstractAnnotationValueVisitor7">AbstractAnnotationValueVisitor7</a> are inherited.</p>
+</div></details>
+<h2 id="AbstractAnnotationValueVisitor9">AbstractAnnotationValueVisitor9<a class="anchor" href="#AbstractAnnotationValueVisitor9">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.lang.model.util.html#AbstractAnnotationValueVisitor8">AbstractAnnotationValueVisitor8</a> · <code>javax.lang.model.util.AbstractAnnotationValueVisitor9</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#AbstractAnnotationValueVisitor8">AbstractAnnotationValueVisitor8</a> are inherited.</p>
+</div></details>
+<h2 id="AbstractAnnotationValueVisitorPreview">AbstractAnnotationValueVisitorPreview<a class="anchor" href="#AbstractAnnotationValueVisitorPreview">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.lang.model.util.html#AbstractAnnotationValueVisitor14">AbstractAnnotationValueVisitor14</a> · <code>javax.lang.model.util.AbstractAnnotationValueVisitorPreview</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#AbstractAnnotationValueVisitor14">AbstractAnnotationValueVisitor14</a> are inherited.</p>
+</div></details>
+<h2 id="AbstractElementVisitor14">AbstractElementVisitor14<a class="anchor" href="#AbstractElementVisitor14">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.lang.model.util.html#AbstractElementVisitor9">AbstractElementVisitor9</a> · <code>javax.lang.model.util.AbstractElementVisitor14</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#AbstractElementVisitor9">AbstractElementVisitor9</a> are inherited.</p>
+</div></details>
+<h2 id="AbstractElementVisitor6">AbstractElementVisitor6<a class="anchor" href="#AbstractElementVisitor6">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.lang.model.util.AbstractElementVisitor6</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.lang.model.element.html#ElementVisitor">ElementVisitor</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>visit</code></td><td><code>visit(e)</code><br><code>visit([e,p])</code><br><code>visit([ :e = v, :p = v ])</code></td><td><code>Object visit(Element e)</code><br><code>Object visit(Element e, Object p)</code></td></tr><tr><td><code>visitExecutable</code></td><td><code>visitExecutable(e,p)</code></td><td><code>Object visitExecutable(ExecutableElement e, Object p)</code></td></tr><tr><td><code>visitModule</code></td><td><code>visitModule(e,p)</code></td><td><code>Object visitModule(ModuleElement e, Object p)</code></td></tr><tr><td><code>visitPackage</code></td><td><code>visitPackage(e,p)</code></td><td><code>Object visitPackage(PackageElement e, Object p)</code></td></tr><tr><td><code>visitRecordComponent</code></td><td><code>visitRecordComponent(e,p)</code></td><td><code>Object visitRecordComponent(RecordComponentElement e, Object p)</code></td></tr><tr><td><code>visitType</code></td><td><code>visitType(e,p)</code></td><td><code>Object visitType(TypeElement e, Object p)</code></td></tr><tr><td><code>visitTypeParameter</code></td><td><code>visitTypeParameter(e,p)</code></td><td><code>Object visitTypeParameter(TypeParameterElement e, Object p)</code></td></tr><tr><td><code>visitUnknown</code></td><td><code>visitUnknown(e,p)</code></td><td><code>Object visitUnknown(Element e, Object p)</code></td></tr><tr><td><code>visitVariable</code></td><td><code>visitVariable(e,p)</code></td><td><code>Object visitVariable(VariableElement e, Object p)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="AbstractElementVisitor7">AbstractElementVisitor7<a class="anchor" href="#AbstractElementVisitor7">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.lang.model.util.html#AbstractElementVisitor6">AbstractElementVisitor6</a> · <code>javax.lang.model.util.AbstractElementVisitor7</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#AbstractElementVisitor6">AbstractElementVisitor6</a> are inherited.</p>
+</div></details>
+<h2 id="AbstractElementVisitor8">AbstractElementVisitor8<a class="anchor" href="#AbstractElementVisitor8">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.lang.model.util.html#AbstractElementVisitor7">AbstractElementVisitor7</a> · <code>javax.lang.model.util.AbstractElementVisitor8</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#AbstractElementVisitor7">AbstractElementVisitor7</a> are inherited.</p>
+</div></details>
+<h2 id="AbstractElementVisitor9">AbstractElementVisitor9<a class="anchor" href="#AbstractElementVisitor9">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.lang.model.util.html#AbstractElementVisitor8">AbstractElementVisitor8</a> · <code>javax.lang.model.util.AbstractElementVisitor9</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#AbstractElementVisitor8">AbstractElementVisitor8</a> are inherited.</p>
+</div></details>
+<h2 id="AbstractElementVisitorPreview">AbstractElementVisitorPreview<a class="anchor" href="#AbstractElementVisitorPreview">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.lang.model.util.html#AbstractElementVisitor14">AbstractElementVisitor14</a> · <code>javax.lang.model.util.AbstractElementVisitorPreview</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#AbstractElementVisitor14">AbstractElementVisitor14</a> are inherited.</p>
+</div></details>
+<h2 id="AbstractTypeVisitor14">AbstractTypeVisitor14<a class="anchor" href="#AbstractTypeVisitor14">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.lang.model.util.html#AbstractTypeVisitor9">AbstractTypeVisitor9</a> · <code>javax.lang.model.util.AbstractTypeVisitor14</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#AbstractTypeVisitor9">AbstractTypeVisitor9</a> are inherited.</p>
+</div></details>
+<h2 id="AbstractTypeVisitor6">AbstractTypeVisitor6<a class="anchor" href="#AbstractTypeVisitor6">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.lang.model.util.AbstractTypeVisitor6</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.lang.model.type.html#TypeVisitor">TypeVisitor</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>visit</code></td><td><code>visit(t)</code><br><code>visit([t,p])</code><br><code>visit([ :t = v, :p = v ])</code></td><td><code>Object visit(TypeMirror t)</code><br><code>Object visit(TypeMirror t, Object p)</code></td></tr><tr><td><code>visitArray</code></td><td><code>visitArray(t,p)</code></td><td><code>Object visitArray(ArrayType t, Object p)</code></td></tr><tr><td><code>visitDeclared</code></td><td><code>visitDeclared(t,p)</code></td><td><code>Object visitDeclared(DeclaredType t, Object p)</code></td></tr><tr><td><code>visitError</code></td><td><code>visitError(t,p)</code></td><td><code>Object visitError(ErrorType t, Object p)</code></td></tr><tr><td><code>visitExecutable</code></td><td><code>visitExecutable(t,p)</code></td><td><code>Object visitExecutable(ExecutableType t, Object p)</code></td></tr><tr><td><code>visitIntersection</code></td><td><code>visitIntersection(t,p)</code></td><td><code>Object visitIntersection(IntersectionType t, Object p)</code></td></tr><tr><td><code>visitNoType</code></td><td><code>visitNoType(t,p)</code></td><td><code>Object visitNoType(NoType t, Object p)</code></td></tr><tr><td><code>visitNull</code></td><td><code>visitNull(t,p)</code></td><td><code>Object visitNull(NullType t, Object p)</code></td></tr><tr><td><code>visitPrimitive</code></td><td><code>visitPrimitive(t,p)</code></td><td><code>Object visitPrimitive(PrimitiveType t, Object p)</code></td></tr><tr><td><code>visitTypeVariable</code></td><td><code>visitTypeVariable(t,p)</code></td><td><code>Object visitTypeVariable(TypeVariable t, Object p)</code></td></tr><tr><td><code>visitUnion</code></td><td><code>visitUnion(t,p)</code></td><td><code>Object visitUnion(UnionType t, Object p)</code></td></tr><tr><td><code>visitUnknown</code></td><td><code>visitUnknown(t,p)</code></td><td><code>Object visitUnknown(TypeMirror t, Object p)</code></td></tr><tr><td><code>visitWildcard</code></td><td><code>visitWildcard(t,p)</code></td><td><code>Object visitWildcard(WildcardType t, Object p)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="AbstractTypeVisitor7">AbstractTypeVisitor7<a class="anchor" href="#AbstractTypeVisitor7">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.lang.model.util.html#AbstractTypeVisitor6">AbstractTypeVisitor6</a> · <code>javax.lang.model.util.AbstractTypeVisitor7</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#AbstractTypeVisitor6">AbstractTypeVisitor6</a> are inherited.</p>
+</div></details>
+<h2 id="AbstractTypeVisitor8">AbstractTypeVisitor8<a class="anchor" href="#AbstractTypeVisitor8">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.lang.model.util.html#AbstractTypeVisitor7">AbstractTypeVisitor7</a> · <code>javax.lang.model.util.AbstractTypeVisitor8</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#AbstractTypeVisitor7">AbstractTypeVisitor7</a> are inherited.</p>
+</div></details>
+<h2 id="AbstractTypeVisitor9">AbstractTypeVisitor9<a class="anchor" href="#AbstractTypeVisitor9">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.lang.model.util.html#AbstractTypeVisitor8">AbstractTypeVisitor8</a> · <code>javax.lang.model.util.AbstractTypeVisitor9</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#AbstractTypeVisitor8">AbstractTypeVisitor8</a> are inherited.</p>
+</div></details>
+<h2 id="AbstractTypeVisitorPreview">AbstractTypeVisitorPreview<a class="anchor" href="#AbstractTypeVisitorPreview">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.lang.model.util.html#AbstractTypeVisitor14">AbstractTypeVisitor14</a> · <code>javax.lang.model.util.AbstractTypeVisitorPreview</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#AbstractTypeVisitor14">AbstractTypeVisitor14</a> are inherited.</p>
+</div></details>
+<h2 id="ElementFilter">ElementFilter<a class="anchor" href="#ElementFilter">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.lang.model.util.ElementFilter</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>constructorsIn</code></td><td><code>constructorsIn(elements)</code></td><td><code>static List constructorsIn(Iterable elements)</code><br><code>static Set constructorsIn(Set elements)</code></td></tr><tr><td><code>exportsIn</code></td><td><code>exportsIn(directives)</code></td><td><code>static List exportsIn(Iterable directives)</code></td></tr><tr><td><code>fieldsIn</code></td><td><code>fieldsIn(elements)</code></td><td><code>static Set fieldsIn(Set elements)</code><br><code>static List fieldsIn(Iterable elements)</code></td></tr><tr><td><code>methodsIn</code></td><td><code>methodsIn(elements)</code></td><td><code>static Set methodsIn(Set elements)</code><br><code>static List methodsIn(Iterable elements)</code></td></tr><tr><td><code>modulesIn</code></td><td><code>modulesIn(elements)</code></td><td><code>static Set modulesIn(Set elements)</code><br><code>static List modulesIn(Iterable elements)</code></td></tr><tr><td><code>opensIn</code></td><td><code>opensIn(directives)</code></td><td><code>static List opensIn(Iterable directives)</code></td></tr><tr><td><code>packagesIn</code></td><td><code>packagesIn(elements)</code></td><td><code>static List packagesIn(Iterable elements)</code><br><code>static Set packagesIn(Set elements)</code></td></tr><tr><td><code>providesIn</code></td><td><code>providesIn(directives)</code></td><td><code>static List providesIn(Iterable directives)</code></td></tr><tr><td><code>recordComponentsIn</code></td><td><code>recordComponentsIn(elements)</code></td><td><code>static Set recordComponentsIn(Set elements)</code><br><code>static List recordComponentsIn(Iterable elements)</code></td></tr><tr><td><code>requiresIn</code></td><td><code>requiresIn(directives)</code></td><td><code>static List requiresIn(Iterable directives)</code></td></tr><tr><td><code>typesIn</code></td><td><code>typesIn(elements)</code></td><td><code>static Set typesIn(Set elements)</code><br><code>static List typesIn(Iterable elements)</code></td></tr><tr><td><code>usesIn</code></td><td><code>usesIn(directives)</code></td><td><code>static List usesIn(Iterable directives)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="ElementKindVisitor14">ElementKindVisitor14<a class="anchor" href="#ElementKindVisitor14">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#ElementKindVisitor9">ElementKindVisitor9</a> · <code>javax.lang.model.util.ElementKindVisitor14</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#ElementKindVisitor9">ElementKindVisitor9</a> are inherited.</p>
+</div></details>
+<h2 id="ElementKindVisitor6">ElementKindVisitor6<a class="anchor" href="#ElementKindVisitor6">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#SimpleElementVisitor6">SimpleElementVisitor6</a> · <code>javax.lang.model.util.ElementKindVisitor6</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>visitExecutableAsConstructor</code></td><td><code>visitExecutableAsConstructor(e,p)</code></td><td><code>Object visitExecutableAsConstructor(ExecutableElement e, Object p)</code></td></tr><tr><td><code>visitExecutableAsInstanceInit</code></td><td><code>visitExecutableAsInstanceInit(e,p)</code></td><td><code>Object visitExecutableAsInstanceInit(ExecutableElement e, Object p)</code></td></tr><tr><td><code>visitExecutableAsMethod</code></td><td><code>visitExecutableAsMethod(e,p)</code></td><td><code>Object visitExecutableAsMethod(ExecutableElement e, Object p)</code></td></tr><tr><td><code>visitExecutableAsStaticInit</code></td><td><code>visitExecutableAsStaticInit(e,p)</code></td><td><code>Object visitExecutableAsStaticInit(ExecutableElement e, Object p)</code></td></tr><tr><td><code>visitTypeAsAnnotationType</code></td><td><code>visitTypeAsAnnotationType(e,p)</code></td><td><code>Object visitTypeAsAnnotationType(TypeElement e, Object p)</code></td></tr><tr><td><code>visitTypeAsClass</code></td><td><code>visitTypeAsClass(e,p)</code></td><td><code>Object visitTypeAsClass(TypeElement e, Object p)</code></td></tr><tr><td><code>visitTypeAsEnum</code></td><td><code>visitTypeAsEnum(e,p)</code></td><td><code>Object visitTypeAsEnum(TypeElement e, Object p)</code></td></tr><tr><td><code>visitTypeAsInterface</code></td><td><code>visitTypeAsInterface(e,p)</code></td><td><code>Object visitTypeAsInterface(TypeElement e, Object p)</code></td></tr><tr><td><code>visitTypeAsRecord</code></td><td><code>visitTypeAsRecord(e,p)</code></td><td><code>Object visitTypeAsRecord(TypeElement e, Object p)</code></td></tr><tr><td><code>visitVariableAsBindingVariable</code></td><td><code>visitVariableAsBindingVariable(e,p)</code></td><td><code>Object visitVariableAsBindingVariable(VariableElement e, Object p)</code></td></tr><tr><td><code>visitVariableAsEnumConstant</code></td><td><code>visitVariableAsEnumConstant(e,p)</code></td><td><code>Object visitVariableAsEnumConstant(VariableElement e, Object p)</code></td></tr><tr><td><code>visitVariableAsExceptionParameter</code></td><td><code>visitVariableAsExceptionParameter(e,p)</code></td><td><code>Object visitVariableAsExceptionParameter(VariableElement e, Object p)</code></td></tr><tr><td><code>visitVariableAsField</code></td><td><code>visitVariableAsField(e,p)</code></td><td><code>Object visitVariableAsField(VariableElement e, Object p)</code></td></tr><tr><td><code>visitVariableAsLocalVariable</code></td><td><code>visitVariableAsLocalVariable(e,p)</code></td><td><code>Object visitVariableAsLocalVariable(VariableElement e, Object p)</code></td></tr><tr><td><code>visitVariableAsParameter</code></td><td><code>visitVariableAsParameter(e,p)</code></td><td><code>Object visitVariableAsParameter(VariableElement e, Object p)</code></td></tr><tr><td><code>visitVariableAsResourceVariable</code></td><td><code>visitVariableAsResourceVariable(e,p)</code></td><td><code>Object visitVariableAsResourceVariable(VariableElement e, Object p)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#SimpleElementVisitor6">SimpleElementVisitor6</a> are inherited.</p>
+</div></details>
+<h2 id="ElementKindVisitor7">ElementKindVisitor7<a class="anchor" href="#ElementKindVisitor7">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#ElementKindVisitor6">ElementKindVisitor6</a> · <code>javax.lang.model.util.ElementKindVisitor7</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#ElementKindVisitor6">ElementKindVisitor6</a> are inherited.</p>
+</div></details>
+<h2 id="ElementKindVisitor8">ElementKindVisitor8<a class="anchor" href="#ElementKindVisitor8">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#ElementKindVisitor7">ElementKindVisitor7</a> · <code>javax.lang.model.util.ElementKindVisitor8</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#ElementKindVisitor7">ElementKindVisitor7</a> are inherited.</p>
+</div></details>
+<h2 id="ElementKindVisitor9">ElementKindVisitor9<a class="anchor" href="#ElementKindVisitor9">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#ElementKindVisitor8">ElementKindVisitor8</a> · <code>javax.lang.model.util.ElementKindVisitor9</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#ElementKindVisitor8">ElementKindVisitor8</a> are inherited.</p>
+</div></details>
+<h2 id="ElementKindVisitorPreview">ElementKindVisitorPreview<a class="anchor" href="#ElementKindVisitorPreview">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#ElementKindVisitor14">ElementKindVisitor14</a> · <code>javax.lang.model.util.ElementKindVisitorPreview</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#ElementKindVisitor14">ElementKindVisitor14</a> are inherited.</p>
+</div></details>
+<h2 id="Elements">Elements<a class="anchor" href="#Elements">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.lang.model.util.Elements</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getAllAnnotationMirrors</code></td><td><code>getAllAnnotationMirrors(e)</code></td><td><code>List getAllAnnotationMirrors(Element e)</code></td></tr><tr><td><code>getAllMembers</code></td><td><code>getAllMembers(type)</code></td><td><code>List getAllMembers(TypeElement type)</code></td></tr><tr><td><code>getAllModuleElements</code></td><td><code>getAllModuleElements()</code></td><td><code>Set getAllModuleElements()</code></td></tr><tr><td><code>getAllPackageElements</code></td><td><code>getAllPackageElements(name)</code></td><td><code>Set getAllPackageElements(CharSequence name)</code></td></tr><tr><td><code>getAllTypeElements</code></td><td><code>getAllTypeElements(name)</code></td><td><code>Set getAllTypeElements(CharSequence name)</code></td></tr><tr><td><code>getBinaryName</code></td><td><code>getBinaryName(type)</code></td><td><code>Name getBinaryName(TypeElement type)</code></td></tr><tr><td><code>getConstantExpression</code></td><td><code>getConstantExpression(value)</code></td><td><code>String getConstantExpression(Object value)</code></td></tr><tr><td><code>getDocComment</code></td><td><code>getDocComment(e)</code></td><td><code>String getDocComment(Element e)</code></td></tr><tr><td><code>getDocCommentKind</code></td><td><code>getDocCommentKind(e)</code></td><td><code>DocCommentKind getDocCommentKind(Element e)</code></td></tr><tr><td><code>getElementValuesWithDefaults</code></td><td><code>getElementValuesWithDefaults(a)</code></td><td><code>Map getElementValuesWithDefaults(AnnotationMirror a)</code></td></tr><tr><td><code>getEnumConstantBody</code></td><td><code>getEnumConstantBody(enumConstant)</code></td><td><code>TypeElement getEnumConstantBody(VariableElement enumConstant)</code></td></tr><tr><td><code>getFileObjectOf</code></td><td><code>getFileObjectOf(e)</code></td><td><code>JavaFileObject getFileObjectOf(Element e)</code></td></tr><tr><td><code>getModuleElement</code></td><td><code>getModuleElement(name)</code></td><td><code>ModuleElement getModuleElement(CharSequence name)</code></td></tr><tr><td><code>getModuleOf</code></td><td><code>getModuleOf(e)</code></td><td><code>ModuleElement getModuleOf(Element e)</code></td></tr><tr><td><code>getName</code></td><td><code>getName(cs)</code></td><td><code>Name getName(CharSequence cs)</code></td></tr><tr><td><code>getOrigin</code></td><td><code>getOrigin(e)</code><br><code>getOrigin([c,a])</code><br><code>getOrigin([ :c = v, :a = v ])</code></td><td><code>Origin getOrigin(Element e)</code><br><code>Origin getOrigin(AnnotatedConstruct c, AnnotationMirror a)</code><br><code>Origin getOrigin(ModuleElement m, Directive directive)</code></td></tr><tr><td><code>getOutermostTypeElement</code></td><td><code>getOutermostTypeElement(e)</code></td><td><code>TypeElement getOutermostTypeElement(Element e)</code></td></tr><tr><td><code>getPackageElement</code></td><td><code>getPackageElement(name)</code><br><code>getPackageElement([module,name])</code><br><code>getPackageElement([ :module = v, :name = v ])</code></td><td><code>PackageElement getPackageElement(CharSequence name)</code><br><code>PackageElement getPackageElement(ModuleElement module, CharSequence name)</code></td></tr><tr><td><code>getPackageOf</code></td><td><code>getPackageOf(e)</code></td><td><code>PackageElement getPackageOf(Element e)</code></td></tr><tr><td><code>getTypeElement</code></td><td><code>getTypeElement(name)</code><br><code>getTypeElement([module,name])</code><br><code>getTypeElement([ :module = v, :name = v ])</code></td><td><code>TypeElement getTypeElement(CharSequence name)</code><br><code>TypeElement getTypeElement(ModuleElement module, CharSequence name)</code></td></tr><tr><td><code>hides</code></td><td><code>hides(hider,hidden)</code></td><td><code>boolean hides(Element hider, Element hidden)</code></td></tr><tr><td><code>isAutomaticModule</code></td><td><code>isAutomaticModule(module)</code></td><td><code>boolean isAutomaticModule(ModuleElement module)</code></td></tr><tr><td><code>isBridge</code></td><td><code>isBridge(e)</code></td><td><code>boolean isBridge(ExecutableElement e)</code></td></tr><tr><td><code>isCanonicalConstructor</code></td><td><code>isCanonicalConstructor(e)</code></td><td><code>boolean isCanonicalConstructor(ExecutableElement e)</code></td></tr><tr><td><code>isCompactConstructor</code></td><td><code>isCompactConstructor(e)</code></td><td><code>boolean isCompactConstructor(ExecutableElement e)</code></td></tr><tr><td><code>isDeprecated</code></td><td><code>isDeprecated(e)</code></td><td><code>boolean isDeprecated(Element e)</code></td></tr><tr><td><code>isFunctionalInterface</code></td><td><code>isFunctionalInterface(type)</code></td><td><code>boolean isFunctionalInterface(TypeElement type)</code></td></tr><tr><td><code>overrides</code></td><td><code>overrides(overrider,overridden,type)</code></td><td><code>boolean overrides(ExecutableElement overrider, ExecutableElement overridden, TypeElement type)</code></td></tr><tr><td><code>printElements</code></td><td><code>printElements(w,elements)</code></td><td><code>void printElements(Writer w, Element[] elements)</code></td></tr><tr><td><code>recordComponentFor</code></td><td><code>recordComponentFor(accessor)</code></td><td><code>RecordComponentElement recordComponentFor(ExecutableElement accessor)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ElementScanner14">ElementScanner14<a class="anchor" href="#ElementScanner14">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#ElementScanner9">ElementScanner9</a> · <code>javax.lang.model.util.ElementScanner14</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#ElementScanner9">ElementScanner9</a> are inherited.</p>
+</div></details>
+<h2 id="ElementScanner6">ElementScanner6<a class="anchor" href="#ElementScanner6">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#AbstractElementVisitor6">AbstractElementVisitor6</a> · <code>javax.lang.model.util.ElementScanner6</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>scan</code></td><td><code>scan(e)</code><br><code>scan([iterable,p])</code><br><code>scan([ :iterable = v, :p = v ])</code></td><td><code>Object scan(Element e)</code><br><code>Object scan(Element iterable, Object p)</code><br><code>Object scan(Iterable iterable, Object p)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#AbstractElementVisitor6">AbstractElementVisitor6</a> are inherited.</p>
+</div></details>
+<h2 id="ElementScanner7">ElementScanner7<a class="anchor" href="#ElementScanner7">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#ElementScanner6">ElementScanner6</a> · <code>javax.lang.model.util.ElementScanner7</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#ElementScanner6">ElementScanner6</a> are inherited.</p>
+</div></details>
+<h2 id="ElementScanner8">ElementScanner8<a class="anchor" href="#ElementScanner8">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#ElementScanner7">ElementScanner7</a> · <code>javax.lang.model.util.ElementScanner8</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#ElementScanner7">ElementScanner7</a> are inherited.</p>
+</div></details>
+<h2 id="ElementScanner9">ElementScanner9<a class="anchor" href="#ElementScanner9">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#ElementScanner8">ElementScanner8</a> · <code>javax.lang.model.util.ElementScanner9</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#ElementScanner8">ElementScanner8</a> are inherited.</p>
+</div></details>
+<h2 id="ElementScannerPreview">ElementScannerPreview<a class="anchor" href="#ElementScannerPreview">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#ElementScanner14">ElementScanner14</a> · <code>javax.lang.model.util.ElementScannerPreview</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#ElementScanner14">ElementScanner14</a> are inherited.</p>
+</div></details>
+<h2 id="ElementsDocCommentKind">ElementsDocCommentKind<a class="anchor" href="#ElementsDocCommentKind">#</a></h2>
+<details class="cls"><summary><span class="muted">enum · extends <a href="api-java.lang.html#Enum">Enum</a> · <code>javax.lang.model.util.Elements$DocCommentKind</code></span></summary><div class="clsbody">
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>END_OF_LINE</code></td><td><code>DocCommentKind</code></td><td>constant · static</td><td><code>o.END_OF_LINE</code></td></tr><tr><td><code>TRADITIONAL</code></td><td><code>DocCommentKind</code></td><td>constant · static</td><td><code>o.TRADITIONAL</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>valueOf</code></td><td><code>valueOf(p1)</code><br><code>valueOf([enumClass,name])</code><br><code>valueOf([ :enumClass = v, :name = v ])</code></td><td><code>static DocCommentKind valueOf(String p1)</code><br><code>static Enum valueOf(Class enumClass, String name)</code></td></tr><tr><td><code>values</code></td><td><code>values()</code></td><td><code>static DocCommentKind[] values()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Enum">Enum</a> are inherited.</p>
+</div></details>
+<h2 id="ElementsOrigin">ElementsOrigin<a class="anchor" href="#ElementsOrigin">#</a></h2>
+<details class="cls"><summary><span class="muted">enum · extends <a href="api-java.lang.html#Enum">Enum</a> · <code>javax.lang.model.util.Elements$Origin</code></span></summary><div class="clsbody">
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>EXPLICIT</code></td><td><code>Origin</code></td><td>constant · static</td><td><code>o.EXPLICIT</code></td></tr><tr><td><code>MANDATED</code></td><td><code>Origin</code></td><td>constant · static</td><td><code>o.MANDATED</code></td></tr><tr><td><code>SYNTHETIC</code></td><td><code>Origin</code></td><td>constant · static</td><td><code>o.SYNTHETIC</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>isDeclared</code></td><td><code>isDeclared()</code></td><td><code>boolean isDeclared()</code></td></tr><tr><td><code>valueOf</code></td><td><code>valueOf(p1)</code><br><code>valueOf([enumClass,name])</code><br><code>valueOf([ :enumClass = v, :name = v ])</code></td><td><code>static Origin valueOf(String p1)</code><br><code>static Enum valueOf(Class enumClass, String name)</code></td></tr><tr><td><code>values</code></td><td><code>values()</code></td><td><code>static Origin[] values()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Enum">Enum</a> are inherited.</p>
+</div></details>
+<h2 id="SimpleAnnotationValueVisitor14">SimpleAnnotationValueVisitor14<a class="anchor" href="#SimpleAnnotationValueVisitor14">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#SimpleAnnotationValueVisitor9">SimpleAnnotationValueVisitor9</a> · <code>javax.lang.model.util.SimpleAnnotationValueVisitor14</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#SimpleAnnotationValueVisitor9">SimpleAnnotationValueVisitor9</a> are inherited.</p>
+</div></details>
+<h2 id="SimpleAnnotationValueVisitor6">SimpleAnnotationValueVisitor6<a class="anchor" href="#SimpleAnnotationValueVisitor6">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#AbstractAnnotationValueVisitor6">AbstractAnnotationValueVisitor6</a> · <code>javax.lang.model.util.SimpleAnnotationValueVisitor6</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#AbstractAnnotationValueVisitor6">AbstractAnnotationValueVisitor6</a> are inherited.</p>
+</div></details>
+<h2 id="SimpleAnnotationValueVisitor7">SimpleAnnotationValueVisitor7<a class="anchor" href="#SimpleAnnotationValueVisitor7">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#SimpleAnnotationValueVisitor6">SimpleAnnotationValueVisitor6</a> · <code>javax.lang.model.util.SimpleAnnotationValueVisitor7</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#SimpleAnnotationValueVisitor6">SimpleAnnotationValueVisitor6</a> are inherited.</p>
+</div></details>
+<h2 id="SimpleAnnotationValueVisitor8">SimpleAnnotationValueVisitor8<a class="anchor" href="#SimpleAnnotationValueVisitor8">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#SimpleAnnotationValueVisitor7">SimpleAnnotationValueVisitor7</a> · <code>javax.lang.model.util.SimpleAnnotationValueVisitor8</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#SimpleAnnotationValueVisitor7">SimpleAnnotationValueVisitor7</a> are inherited.</p>
+</div></details>
+<h2 id="SimpleAnnotationValueVisitor9">SimpleAnnotationValueVisitor9<a class="anchor" href="#SimpleAnnotationValueVisitor9">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#SimpleAnnotationValueVisitor8">SimpleAnnotationValueVisitor8</a> · <code>javax.lang.model.util.SimpleAnnotationValueVisitor9</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#SimpleAnnotationValueVisitor8">SimpleAnnotationValueVisitor8</a> are inherited.</p>
+</div></details>
+<h2 id="SimpleAnnotationValueVisitorPreview">SimpleAnnotationValueVisitorPreview<a class="anchor" href="#SimpleAnnotationValueVisitorPreview">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#SimpleAnnotationValueVisitor14">SimpleAnnotationValueVisitor14</a> · <code>javax.lang.model.util.SimpleAnnotationValueVisitorPreview</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#SimpleAnnotationValueVisitor14">SimpleAnnotationValueVisitor14</a> are inherited.</p>
+</div></details>
+<h2 id="SimpleElementVisitor14">SimpleElementVisitor14<a class="anchor" href="#SimpleElementVisitor14">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#SimpleElementVisitor9">SimpleElementVisitor9</a> · <code>javax.lang.model.util.SimpleElementVisitor14</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#SimpleElementVisitor9">SimpleElementVisitor9</a> are inherited.</p>
+</div></details>
+<h2 id="SimpleElementVisitor6">SimpleElementVisitor6<a class="anchor" href="#SimpleElementVisitor6">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#AbstractElementVisitor6">AbstractElementVisitor6</a> · <code>javax.lang.model.util.SimpleElementVisitor6</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#AbstractElementVisitor6">AbstractElementVisitor6</a> are inherited.</p>
+</div></details>
+<h2 id="SimpleElementVisitor7">SimpleElementVisitor7<a class="anchor" href="#SimpleElementVisitor7">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#SimpleElementVisitor6">SimpleElementVisitor6</a> · <code>javax.lang.model.util.SimpleElementVisitor7</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#SimpleElementVisitor6">SimpleElementVisitor6</a> are inherited.</p>
+</div></details>
+<h2 id="SimpleElementVisitor8">SimpleElementVisitor8<a class="anchor" href="#SimpleElementVisitor8">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#SimpleElementVisitor7">SimpleElementVisitor7</a> · <code>javax.lang.model.util.SimpleElementVisitor8</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#SimpleElementVisitor7">SimpleElementVisitor7</a> are inherited.</p>
+</div></details>
+<h2 id="SimpleElementVisitor9">SimpleElementVisitor9<a class="anchor" href="#SimpleElementVisitor9">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#SimpleElementVisitor8">SimpleElementVisitor8</a> · <code>javax.lang.model.util.SimpleElementVisitor9</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#SimpleElementVisitor8">SimpleElementVisitor8</a> are inherited.</p>
+</div></details>
+<h2 id="SimpleElementVisitorPreview">SimpleElementVisitorPreview<a class="anchor" href="#SimpleElementVisitorPreview">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#SimpleElementVisitor14">SimpleElementVisitor14</a> · <code>javax.lang.model.util.SimpleElementVisitorPreview</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#SimpleElementVisitor14">SimpleElementVisitor14</a> are inherited.</p>
+</div></details>
+<h2 id="SimpleTypeVisitor14">SimpleTypeVisitor14<a class="anchor" href="#SimpleTypeVisitor14">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#SimpleTypeVisitor9">SimpleTypeVisitor9</a> · <code>javax.lang.model.util.SimpleTypeVisitor14</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#SimpleTypeVisitor9">SimpleTypeVisitor9</a> are inherited.</p>
+</div></details>
+<h2 id="SimpleTypeVisitor6">SimpleTypeVisitor6<a class="anchor" href="#SimpleTypeVisitor6">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#AbstractTypeVisitor6">AbstractTypeVisitor6</a> · <code>javax.lang.model.util.SimpleTypeVisitor6</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#AbstractTypeVisitor6">AbstractTypeVisitor6</a> are inherited.</p>
+</div></details>
+<h2 id="SimpleTypeVisitor7">SimpleTypeVisitor7<a class="anchor" href="#SimpleTypeVisitor7">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#SimpleTypeVisitor6">SimpleTypeVisitor6</a> · <code>javax.lang.model.util.SimpleTypeVisitor7</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#SimpleTypeVisitor6">SimpleTypeVisitor6</a> are inherited.</p>
+</div></details>
+<h2 id="SimpleTypeVisitor8">SimpleTypeVisitor8<a class="anchor" href="#SimpleTypeVisitor8">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#SimpleTypeVisitor7">SimpleTypeVisitor7</a> · <code>javax.lang.model.util.SimpleTypeVisitor8</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#SimpleTypeVisitor7">SimpleTypeVisitor7</a> are inherited.</p>
+</div></details>
+<h2 id="SimpleTypeVisitor9">SimpleTypeVisitor9<a class="anchor" href="#SimpleTypeVisitor9">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#SimpleTypeVisitor8">SimpleTypeVisitor8</a> · <code>javax.lang.model.util.SimpleTypeVisitor9</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#SimpleTypeVisitor8">SimpleTypeVisitor8</a> are inherited.</p>
+</div></details>
+<h2 id="SimpleTypeVisitorPreview">SimpleTypeVisitorPreview<a class="anchor" href="#SimpleTypeVisitorPreview">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#SimpleTypeVisitor14">SimpleTypeVisitor14</a> · <code>javax.lang.model.util.SimpleTypeVisitorPreview</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#SimpleTypeVisitor14">SimpleTypeVisitor14</a> are inherited.</p>
+</div></details>
+<h2 id="TypeKindVisitor14">TypeKindVisitor14<a class="anchor" href="#TypeKindVisitor14">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#TypeKindVisitor9">TypeKindVisitor9</a> · <code>javax.lang.model.util.TypeKindVisitor14</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#TypeKindVisitor9">TypeKindVisitor9</a> are inherited.</p>
+</div></details>
+<h2 id="TypeKindVisitor6">TypeKindVisitor6<a class="anchor" href="#TypeKindVisitor6">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#SimpleTypeVisitor6">SimpleTypeVisitor6</a> · <code>javax.lang.model.util.TypeKindVisitor6</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>visitNoTypeAsModule</code></td><td><code>visitNoTypeAsModule(t,p)</code></td><td><code>Object visitNoTypeAsModule(NoType t, Object p)</code></td></tr><tr><td><code>visitNoTypeAsNone</code></td><td><code>visitNoTypeAsNone(t,p)</code></td><td><code>Object visitNoTypeAsNone(NoType t, Object p)</code></td></tr><tr><td><code>visitNoTypeAsPackage</code></td><td><code>visitNoTypeAsPackage(t,p)</code></td><td><code>Object visitNoTypeAsPackage(NoType t, Object p)</code></td></tr><tr><td><code>visitNoTypeAsVoid</code></td><td><code>visitNoTypeAsVoid(t,p)</code></td><td><code>Object visitNoTypeAsVoid(NoType t, Object p)</code></td></tr><tr><td><code>visitPrimitiveAsBoolean</code></td><td><code>visitPrimitiveAsBoolean(t,p)</code></td><td><code>Object visitPrimitiveAsBoolean(PrimitiveType t, Object p)</code></td></tr><tr><td><code>visitPrimitiveAsByte</code></td><td><code>visitPrimitiveAsByte(t,p)</code></td><td><code>Object visitPrimitiveAsByte(PrimitiveType t, Object p)</code></td></tr><tr><td><code>visitPrimitiveAsChar</code></td><td><code>visitPrimitiveAsChar(t,p)</code></td><td><code>Object visitPrimitiveAsChar(PrimitiveType t, Object p)</code></td></tr><tr><td><code>visitPrimitiveAsDouble</code></td><td><code>visitPrimitiveAsDouble(t,p)</code></td><td><code>Object visitPrimitiveAsDouble(PrimitiveType t, Object p)</code></td></tr><tr><td><code>visitPrimitiveAsFloat</code></td><td><code>visitPrimitiveAsFloat(t,p)</code></td><td><code>Object visitPrimitiveAsFloat(PrimitiveType t, Object p)</code></td></tr><tr><td><code>visitPrimitiveAsInt</code></td><td><code>visitPrimitiveAsInt(t,p)</code></td><td><code>Object visitPrimitiveAsInt(PrimitiveType t, Object p)</code></td></tr><tr><td><code>visitPrimitiveAsLong</code></td><td><code>visitPrimitiveAsLong(t,p)</code></td><td><code>Object visitPrimitiveAsLong(PrimitiveType t, Object p)</code></td></tr><tr><td><code>visitPrimitiveAsShort</code></td><td><code>visitPrimitiveAsShort(t,p)</code></td><td><code>Object visitPrimitiveAsShort(PrimitiveType t, Object p)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#SimpleTypeVisitor6">SimpleTypeVisitor6</a> are inherited.</p>
+</div></details>
+<h2 id="TypeKindVisitor7">TypeKindVisitor7<a class="anchor" href="#TypeKindVisitor7">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#TypeKindVisitor6">TypeKindVisitor6</a> · <code>javax.lang.model.util.TypeKindVisitor7</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#TypeKindVisitor6">TypeKindVisitor6</a> are inherited.</p>
+</div></details>
+<h2 id="TypeKindVisitor8">TypeKindVisitor8<a class="anchor" href="#TypeKindVisitor8">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#TypeKindVisitor7">TypeKindVisitor7</a> · <code>javax.lang.model.util.TypeKindVisitor8</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#TypeKindVisitor7">TypeKindVisitor7</a> are inherited.</p>
+</div></details>
+<h2 id="TypeKindVisitor9">TypeKindVisitor9<a class="anchor" href="#TypeKindVisitor9">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#TypeKindVisitor8">TypeKindVisitor8</a> · <code>javax.lang.model.util.TypeKindVisitor9</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#TypeKindVisitor8">TypeKindVisitor8</a> are inherited.</p>
+</div></details>
+<h2 id="TypeKindVisitorPreview">TypeKindVisitorPreview<a class="anchor" href="#TypeKindVisitorPreview">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.lang.model.util.html#TypeKindVisitor14">TypeKindVisitor14</a> · <code>javax.lang.model.util.TypeKindVisitorPreview</code></span></summary><div class="clsbody">
+<p class="muted">The methods and fields of <a href="api-javax.lang.model.util.html#TypeKindVisitor14">TypeKindVisitor14</a> are inherited.</p>
+</div></details>
+<h2 id="UtilTypes">UtilTypes<a class="anchor" href="#UtilTypes">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.lang.model.util.Types</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>asElement</code></td><td><code>asElement(t)</code></td><td><code>Element asElement(TypeMirror t)</code></td></tr><tr><td><code>asMemberOf</code></td><td><code>asMemberOf(containing,element)</code></td><td><code>TypeMirror asMemberOf(DeclaredType containing, Element element)</code></td></tr><tr><td><code>boxedClass</code></td><td><code>boxedClass(p)</code></td><td><code>TypeElement boxedClass(PrimitiveType p)</code></td></tr><tr><td><code>capture</code></td><td><code>capture(t)</code></td><td><code>TypeMirror capture(TypeMirror t)</code></td></tr><tr><td><code>contains</code></td><td><code>contains(t1,t2)</code></td><td><code>boolean contains(TypeMirror t1, TypeMirror t2)</code></td></tr><tr><td><code>directSupertypes</code></td><td><code>directSupertypes(t)</code></td><td><code>List directSupertypes(TypeMirror t)</code></td></tr><tr><td><code>erasure</code></td><td><code>erasure(t)</code></td><td><code>TypeMirror erasure(TypeMirror t)</code></td></tr><tr><td><code>getArrayType</code></td><td><code>getArrayType(componentType)</code></td><td><code>ArrayType getArrayType(TypeMirror componentType)</code></td></tr><tr><td><code>getDeclaredType</code></td><td><code>getDeclaredType([typeElem,typeArgs])</code><br><code>getDeclaredType([ :typeElem = v, :typeArgs = v ])</code><br><code>getDeclaredType([containing,typeElem,typeArgs])</code><br><code>getDeclaredType([ :containing = v, :typeElem = v, :typeArgs = v ])</code></td><td><code>DeclaredType getDeclaredType(TypeElement typeElem, TypeMirror[] typeArgs)</code><br><code>DeclaredType getDeclaredType(DeclaredType containing, TypeElement typeElem, TypeMirror[] typeArgs)</code></td></tr><tr><td><code>getNoType</code></td><td><code>getNoType(kind)</code></td><td><code>NoType getNoType(TypeKind kind)</code></td></tr><tr><td><code>getNullType</code></td><td><code>getNullType()</code></td><td><code>NullType getNullType()</code></td></tr><tr><td><code>getPrimitiveType</code></td><td><code>getPrimitiveType(kind)</code></td><td><code>PrimitiveType getPrimitiveType(TypeKind kind)</code></td></tr><tr><td><code>getWildcardType</code></td><td><code>getWildcardType(extendsBound,superBound)</code></td><td><code>WildcardType getWildcardType(TypeMirror extendsBound, TypeMirror superBound)</code></td></tr><tr><td><code>isAssignable</code></td><td><code>isAssignable(t1,t2)</code></td><td><code>boolean isAssignable(TypeMirror t1, TypeMirror t2)</code></td></tr><tr><td><code>isSameType</code></td><td><code>isSameType(t1,t2)</code></td><td><code>boolean isSameType(TypeMirror t1, TypeMirror t2)</code></td></tr><tr><td><code>isSubsignature</code></td><td><code>isSubsignature(m1,m2)</code></td><td><code>boolean isSubsignature(ExecutableType m1, ExecutableType m2)</code></td></tr><tr><td><code>isSubtype</code></td><td><code>isSubtype(t1,t2)</code></td><td><code>boolean isSubtype(TypeMirror t1, TypeMirror t2)</code></td></tr><tr><td><code>stripAnnotations</code></td><td><code>stripAnnotations(t)</code></td><td><code>TypeMirror stripAnnotations(TypeMirror t)</code></td></tr><tr><td><code>unboxedType</code></td><td><code>unboxedType(t)</code></td><td><code>PrimitiveType unboxedType(TypeMirror t)</code></td></tr></tbody></table></div>
+</div></details>
+
+<div class="pager"></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

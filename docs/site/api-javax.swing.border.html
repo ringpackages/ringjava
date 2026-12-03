@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>javax.swing.border · RingJava</title>
+<meta name="description" content="11 classes of the module java.desktop.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>javax.swing.border</h1><p class="lead">11 classes of the module java.desktop.</p>
+
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.swing.border"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#AbstractBorder">AbstractBorder</a> <a href="#BevelBorder">BevelBorder</a> <a href="#Border">Border</a> <a href="#CompoundBorder">CompoundBorder</a> <a href="#EmptyBorder">EmptyBorder</a> <a href="#EtchedBorder">EtchedBorder</a> <a href="#LineBorder">LineBorder</a> <a href="#MatteBorder">MatteBorder</a> <a href="#SoftBevelBorder">SoftBevelBorder</a> <a href="#StrokeBorder">StrokeBorder</a> <a href="#TitledBorder">TitledBorder</a> </div>
+<h2 id="AbstractBorder">AbstractBorder<a class="anchor" href="#AbstractBorder">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.swing.border.AbstractBorder</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.swing.border.html#Border">Border</a>, <a href="api-java.io.html#Serializable">Serializable</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getBaseline</code></td><td><code>getBaseline(c,width,height)</code></td><td><code>int getBaseline(Component c, int width, int height)</code></td></tr><tr><td><code>getBaselineResizeBehavior</code></td><td><code>getBaselineResizeBehavior(c)</code></td><td><code>BaselineResizeBehavior getBaselineResizeBehavior(Component c)</code></td></tr><tr><td><code>getBorderInsets</code></td><td><code>getBorderInsets(c)</code><br><code>getBorderInsets([c,insets])</code><br><code>getBorderInsets([ :c = v, :insets = v ])</code></td><td><code>Insets getBorderInsets(Component c)</code><br><code>Insets getBorderInsets(Component c, Insets insets)</code></td></tr><tr><td><code>getInteriorRectangle</code></td><td><code>getInteriorRectangle([c,x,y,width,height])</code><br><code>getInteriorRectangle([ :c = v, :x = v, :y = v, :width = v, :height = v ])</code><br><code>getInteriorRectangle([c,b,x,y,width,height])</code><br><code>getInteriorRectangle([ :c = v, :b = v, :x = v, :y = v, :width = v, :height = v ])</code></td><td><code>Rectangle getInteriorRectangle(Component c, int x, int y, int width, int height)</code><br><code>static Rectangle getInteriorRectangle(Component c, Border b, int x, int y, int width, int height)</code></td></tr><tr><td><code>isBorderOpaque</code></td><td><code>isBorderOpaque()</code></td><td><code>boolean isBorderOpaque()</code></td></tr><tr><td><code>paintBorder</code></td><td><code>paintBorder(c,g,x,y,width,height)</code></td><td><code>void paintBorder(Component c, Graphics g, int x, int y, int width, int height)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="BevelBorder">BevelBorder<a class="anchor" href="#BevelBorder">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.swing.border.html#AbstractBorder">AbstractBorder</a> · <code>javax.swing.border.BevelBorder</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new BevelBorder(int bevelType)</code></td></tr><tr><td><code>new BevelBorder(int bevelType, Color highlight, Color shadow)</code></td></tr><tr><td><code>new BevelBorder(int bevelType, Color highlightOuterColor, Color highlightInnerColor, Color shadowOuterColor, Color shadowInnerColor)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new BevelBorder(args)</code> uses the constructor with the fewest parameters (at least one); <code>new BevelBorder</code> makes the object with the constructor without parameters; the others: <code>(new BevelBorder).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>RAISED</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.RAISED</code></td></tr><tr><td><code>LOWERED</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.LOWERED</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getBevelType</code></td><td><code>getBevelType()</code></td><td><code>int getBevelType()</code></td></tr><tr><td><code>getHighlightInnerColor</code></td><td><code>getHighlightInnerColor(NULL)</code><br><code>getHighlightInnerColor(c)</code></td><td><code>Color getHighlightInnerColor()</code><br><code>Color getHighlightInnerColor(Component c)</code></td></tr><tr><td><code>getHighlightOuterColor</code></td><td><code>getHighlightOuterColor(NULL)</code><br><code>getHighlightOuterColor(c)</code></td><td><code>Color getHighlightOuterColor()</code><br><code>Color getHighlightOuterColor(Component c)</code></td></tr><tr><td><code>getShadowInnerColor</code></td><td><code>getShadowInnerColor(NULL)</code><br><code>getShadowInnerColor(c)</code></td><td><code>Color getShadowInnerColor()</code><br><code>Color getShadowInnerColor(Component c)</code></td></tr><tr><td><code>getShadowOuterColor</code></td><td><code>getShadowOuterColor(NULL)</code><br><code>getShadowOuterColor(c)</code></td><td><code>Color getShadowOuterColor()</code><br><code>Color getShadowOuterColor(Component c)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.swing.border.html#AbstractBorder">AbstractBorder</a> are inherited.</p>
+</div></details>
+<h2 id="Border">Border<a class="anchor" href="#Border">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.swing.border.Border</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getBorderInsets</code></td><td><code>getBorderInsets(c)</code></td><td><code>Insets getBorderInsets(Component c)</code></td></tr><tr><td><code>isBorderOpaque</code></td><td><code>isBorderOpaque()</code></td><td><code>boolean isBorderOpaque()</code></td></tr><tr><td><code>paintBorder</code></td><td><code>paintBorder(c,g,x,y,width,height)</code></td><td><code>void paintBorder(Component c, Graphics g, int x, int y, int width, int height)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="CompoundBorder">CompoundBorder<a class="anchor" href="#CompoundBorder">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.swing.border.html#AbstractBorder">AbstractBorder</a> · <code>javax.swing.border.CompoundBorder</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new CompoundBorder()</code></td></tr><tr><td><code>new CompoundBorder(Border outsideBorder, Border insideBorder)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new CompoundBorder(args)</code> uses the constructor with the fewest parameters (at least one); <code>new CompoundBorder</code> makes the object with the constructor without parameters; the others: <code>(new CompoundBorder).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getInsideBorder</code></td><td><code>getInsideBorder()</code></td><td><code>Border getInsideBorder()</code></td></tr><tr><td><code>getOutsideBorder</code></td><td><code>getOutsideBorder()</code></td><td><code>Border getOutsideBorder()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.swing.border.html#AbstractBorder">AbstractBorder</a> are inherited.</p>
+</div></details>
+<h2 id="EmptyBorder">EmptyBorder<a class="anchor" href="#EmptyBorder">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.swing.border.html#AbstractBorder">AbstractBorder</a> · <code>javax.swing.border.EmptyBorder</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.io.html#Serializable">Serializable</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new EmptyBorder(Insets borderInsets)</code></td></tr><tr><td><code>new EmptyBorder(int top, int left, int bottom, int right)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new EmptyBorder(args)</code> uses the constructor with the fewest parameters (at least one); <code>new EmptyBorder</code> makes the object with the constructor without parameters; the others: <code>(new EmptyBorder).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-javax.swing.border.html#AbstractBorder">AbstractBorder</a> are inherited.</p>
+</div></details>
+<h2 id="EtchedBorder">EtchedBorder<a class="anchor" href="#EtchedBorder">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.swing.border.html#AbstractBorder">AbstractBorder</a> · <code>javax.swing.border.EtchedBorder</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new EtchedBorder()</code></td></tr><tr><td><code>new EtchedBorder(int etchType)</code></td></tr><tr><td><code>new EtchedBorder(Color highlight, Color shadow)</code></td></tr><tr><td><code>new EtchedBorder(int etchType, Color highlight, Color shadow)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new EtchedBorder(args)</code> uses the constructor with the fewest parameters (at least one); <code>new EtchedBorder</code> makes the object with the constructor without parameters; the others: <code>(new EtchedBorder).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>RAISED</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.RAISED</code></td></tr><tr><td><code>LOWERED</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.LOWERED</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getEtchType</code></td><td><code>getEtchType()</code></td><td><code>int getEtchType()</code></td></tr><tr><td><code>getHighlightColor</code></td><td><code>getHighlightColor(NULL)</code><br><code>getHighlightColor(c)</code></td><td><code>Color getHighlightColor()</code><br><code>Color getHighlightColor(Component c)</code></td></tr><tr><td><code>getShadowColor</code></td><td><code>getShadowColor(NULL)</code><br><code>getShadowColor(c)</code></td><td><code>Color getShadowColor()</code><br><code>Color getShadowColor(Component c)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.swing.border.html#AbstractBorder">AbstractBorder</a> are inherited.</p>
+</div></details>
+<h2 id="LineBorder">LineBorder<a class="anchor" href="#LineBorder">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.swing.border.html#AbstractBorder">AbstractBorder</a> · <code>javax.swing.border.LineBorder</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new LineBorder(Color color)</code></td></tr><tr><td><code>new LineBorder(Color color, int thickness)</code></td></tr><tr><td><code>new LineBorder(Color color, int thickness, boolean roundedCorners)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new LineBorder(args)</code> uses the constructor with the fewest parameters (at least one); <code>new LineBorder</code> makes the object with the constructor without parameters; the others: <code>(new LineBorder).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>createBlackLineBorder</code></td><td><code>createBlackLineBorder()</code></td><td><code>static Border createBlackLineBorder()</code></td></tr><tr><td><code>createGrayLineBorder</code></td><td><code>createGrayLineBorder()</code></td><td><code>static Border createGrayLineBorder()</code></td></tr><tr><td><code>getLineColor</code></td><td><code>getLineColor()</code></td><td><code>Color getLineColor()</code></td></tr><tr><td><code>getRoundedCorners</code></td><td><code>getRoundedCorners()</code></td><td><code>boolean getRoundedCorners()</code></td></tr><tr><td><code>getThickness</code></td><td><code>getThickness()</code></td><td><code>int getThickness()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.swing.border.html#AbstractBorder">AbstractBorder</a> are inherited.</p>
+</div></details>
+<h2 id="MatteBorder">MatteBorder<a class="anchor" href="#MatteBorder">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.swing.border.html#EmptyBorder">EmptyBorder</a> · <code>javax.swing.border.MatteBorder</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new MatteBorder(Icon tileIcon)</code></td></tr><tr><td><code>new MatteBorder(Insets borderInsets, Icon tileIcon)</code></td></tr><tr><td><code>new MatteBorder(Insets borderInsets, Color matteColor)</code></td></tr><tr><td><code>new MatteBorder(int top, int left, int bottom, int right, Icon tileIcon)</code></td></tr><tr><td><code>new MatteBorder(int top, int left, int bottom, int right, Color matteColor)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new MatteBorder(args)</code> uses the constructor with the fewest parameters (at least one); <code>new MatteBorder</code> makes the object with the constructor without parameters; the others: <code>(new MatteBorder).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getMatteColor</code></td><td><code>getMatteColor()</code></td><td><code>Color getMatteColor()</code></td></tr><tr><td><code>getTileIcon</code></td><td><code>getTileIcon()</code></td><td><code>Icon getTileIcon()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.swing.border.html#EmptyBorder">EmptyBorder</a> are inherited.</p>
+</div></details>
+<h2 id="SoftBevelBorder">SoftBevelBorder<a class="anchor" href="#SoftBevelBorder">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.swing.border.html#BevelBorder">BevelBorder</a> · <code>javax.swing.border.SoftBevelBorder</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new SoftBevelBorder(int bevelType)</code></td></tr><tr><td><code>new SoftBevelBorder(int bevelType, Color highlight, Color shadow)</code></td></tr><tr><td><code>new SoftBevelBorder(int bevelType, Color highlightOuterColor, Color highlightInnerColor, Color shadowOuterColor, Color shadowInnerColor)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new SoftBevelBorder(args)</code> uses the constructor with the fewest parameters (at least one); <code>new SoftBevelBorder</code> makes the object with the constructor without parameters; the others: <code>(new SoftBevelBorder).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-javax.swing.border.html#BevelBorder">BevelBorder</a> are inherited.</p>
+</div></details>
+<h2 id="StrokeBorder">StrokeBorder<a class="anchor" href="#StrokeBorder">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.swing.border.html#AbstractBorder">AbstractBorder</a> · <code>javax.swing.border.StrokeBorder</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new StrokeBorder(BasicStroke stroke)</code></td></tr><tr><td><code>new StrokeBorder(BasicStroke stroke, Paint paint)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new StrokeBorder(args)</code> uses the constructor with the fewest parameters (at least one); <code>new StrokeBorder</code> makes the object with the constructor without parameters; the others: <code>(new StrokeBorder).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getPaint</code></td><td><code>getPaint()</code></td><td><code>Paint getPaint()</code></td></tr><tr><td><code>getStroke</code></td><td><code>getStroke()</code></td><td><code>BasicStroke getStroke()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.swing.border.html#AbstractBorder">AbstractBorder</a> are inherited.</p>
+</div></details>
+<h2 id="TitledBorder">TitledBorder<a class="anchor" href="#TitledBorder">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.swing.border.html#AbstractBorder">AbstractBorder</a> · <code>javax.swing.border.TitledBorder</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new TitledBorder(String title)</code></td></tr><tr><td><code>new TitledBorder(Border border)</code></td></tr><tr><td><code>new TitledBorder(Border border, String title)</code></td></tr><tr><td><code>new TitledBorder(Border border, String title, int titleJustification, int titlePosition)</code></td></tr><tr><td><code>new TitledBorder(Border border, String title, int titleJustification, int titlePosition, Font titleFont)</code></td></tr><tr><td><code>new TitledBorder(Border border, String title, int titleJustification, int titlePosition, Font titleFont, Color titleColor)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new TitledBorder(args)</code> uses the constructor with the fewest parameters (at least one); <code>new TitledBorder</code> makes the object with the constructor without parameters; the others: <code>(new TitledBorder).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>DEFAULT_POSITION</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.DEFAULT_POSITION</code></td></tr><tr><td><code>ABOVE_TOP</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.ABOVE_TOP</code></td></tr><tr><td><code>TOP</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.TOP</code></td></tr><tr><td><code>BELOW_TOP</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.BELOW_TOP</code></td></tr><tr><td><code>ABOVE_BOTTOM</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.ABOVE_BOTTOM</code></td></tr><tr><td><code>BOTTOM</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.BOTTOM</code></td></tr><tr><td><code>BELOW_BOTTOM</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.BELOW_BOTTOM</code></td></tr><tr><td><code>DEFAULT_JUSTIFICATION</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.DEFAULT_JUSTIFICATION</code></td></tr><tr><td><code>LEFT</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.LEFT</code></td></tr><tr><td><code>CENTER</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.CENTER</code></td></tr><tr><td><code>RIGHT</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.RIGHT</code></td></tr><tr><td><code>LEADING</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.LEADING</code></td></tr><tr><td><code>TRAILING</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.TRAILING</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getBorder</code></td><td><code>getBorder()</code></td><td><code>Border getBorder()</code></td></tr><tr><td><code>getMinimumSize</code></td><td><code>getMinimumSize(c)</code></td><td><code>Dimension getMinimumSize(Component c)</code></td></tr><tr><td><code>getTitle</code></td><td><code>getTitle()</code></td><td><code>String getTitle()</code></td></tr><tr><td><code>getTitleColor</code></td><td><code>getTitleColor()</code></td><td><code>Color getTitleColor()</code></td></tr><tr><td><code>getTitleFont</code></td><td><code>getTitleFont()</code></td><td><code>Font getTitleFont()</code></td></tr><tr><td><code>getTitleJustification</code></td><td><code>getTitleJustification()</code></td><td><code>int getTitleJustification()</code></td></tr><tr><td><code>getTitlePosition</code></td><td><code>getTitlePosition()</code></td><td><code>int getTitlePosition()</code></td></tr><tr><td><code>setBorder</code></td><td><code>setBorder(border)</code></td><td><code>void setBorder(Border border)</code></td></tr><tr><td><code>setTitle</code></td><td><code>setTitle(title)</code></td><td><code>void setTitle(String title)</code></td></tr><tr><td><code>setTitleColor</code></td><td><code>setTitleColor(titleColor)</code></td><td><code>void setTitleColor(Color titleColor)</code></td></tr><tr><td><code>setTitleFont</code></td><td><code>setTitleFont(titleFont)</code></td><td><code>void setTitleFont(Font titleFont)</code></td></tr><tr><td><code>setTitleJustification</code></td><td><code>setTitleJustification(titleJustification)</code></td><td><code>void setTitleJustification(int titleJustification)</code></td></tr><tr><td><code>setTitlePosition</code></td><td><code>setTitlePosition(titlePosition)</code></td><td><code>void setTitlePosition(int titlePosition)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.swing.border.html#AbstractBorder">AbstractBorder</a> are inherited.</p>
+</div></details>
+
+<div class="pager"></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

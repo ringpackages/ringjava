@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>javax.swing.undo · RingJava</title>
+<meta name="description" content="9 classes of the module java.desktop.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>javax.swing.undo</h1><p class="lead">9 classes of the module java.desktop.</p>
+
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.swing.undo"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#AbstractUndoableEdit">AbstractUndoableEdit</a> <a href="#CannotRedoException">CannotRedoException</a> <a href="#CannotUndoException">CannotUndoException</a> <a href="#CompoundEdit">CompoundEdit</a> <a href="#StateEdit">StateEdit</a> <a href="#StateEditable">StateEditable</a> <a href="#UndoableEdit">UndoableEdit</a> <a href="#UndoableEditSupport">UndoableEditSupport</a> <a href="#UndoManager">UndoManager</a> </div>
+<h2 id="AbstractUndoableEdit">AbstractUndoableEdit<a class="anchor" href="#AbstractUndoableEdit">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.swing.undo.AbstractUndoableEdit</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.swing.undo.html#UndoableEdit">UndoableEdit</a>, <a href="api-java.io.html#Serializable">Serializable</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new AbstractUndoableEdit()</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new AbstractUndoableEdit(args)</code> uses the constructor with the fewest parameters (at least one); <code>new AbstractUndoableEdit</code> makes the object with the constructor without parameters; the others: <code>(new AbstractUndoableEdit).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>addEdit</code></td><td><code>addEdit(anEdit)</code></td><td><code>boolean addEdit(UndoableEdit anEdit)</code></td></tr><tr><td><code>canRedo</code></td><td><code>canRedo()</code></td><td><code>boolean canRedo()</code></td></tr><tr><td><code>canUndo</code></td><td><code>canUndo()</code></td><td><code>boolean canUndo()</code></td></tr><tr><td><code>die</code></td><td><code>die()</code></td><td><code>void die()</code></td></tr><tr><td><code>getPresentationName</code></td><td><code>getPresentationName()</code></td><td><code>String getPresentationName()</code></td></tr><tr><td><code>getRedoPresentationName</code></td><td><code>getRedoPresentationName()</code></td><td><code>String getRedoPresentationName()</code></td></tr><tr><td><code>getUndoPresentationName</code></td><td><code>getUndoPresentationName()</code></td><td><code>String getUndoPresentationName()</code></td></tr><tr><td><code>isSignificant</code></td><td><code>isSignificant()</code></td><td><code>boolean isSignificant()</code></td></tr><tr><td><code>redo</code></td><td><code>redo()</code></td><td><code>void redo()</code></td></tr><tr><td><code>replaceEdit</code></td><td><code>replaceEdit(anEdit)</code></td><td><code>boolean replaceEdit(UndoableEdit anEdit)</code></td></tr><tr><td><code>undo</code></td><td><code>undo()</code></td><td><code>void undo()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="CannotRedoException">CannotRedoException<a class="anchor" href="#CannotRedoException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#RuntimeException">RuntimeException</a> · <code>javax.swing.undo.CannotRedoException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new CannotRedoException()</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new CannotRedoException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new CannotRedoException</code> makes the object with the constructor without parameters; the others: <code>(new CannotRedoException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#RuntimeException">RuntimeException</a> are inherited.</p>
+</div></details>
+<h2 id="CannotUndoException">CannotUndoException<a class="anchor" href="#CannotUndoException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#RuntimeException">RuntimeException</a> · <code>javax.swing.undo.CannotUndoException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new CannotUndoException()</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new CannotUndoException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new CannotUndoException</code> makes the object with the constructor without parameters; the others: <code>(new CannotUndoException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#RuntimeException">RuntimeException</a> are inherited.</p>
+</div></details>
+<h2 id="CompoundEdit">CompoundEdit<a class="anchor" href="#CompoundEdit">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.swing.undo.html#AbstractUndoableEdit">AbstractUndoableEdit</a> · <code>javax.swing.undo.CompoundEdit</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new CompoundEdit()</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new CompoundEdit(args)</code> uses the constructor with the fewest parameters (at least one); <code>new CompoundEdit</code> makes the object with the constructor without parameters; the others: <code>(new CompoundEdit).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>@end</code></td><td><code>@end()</code></td><td><code>void end()</code></td></tr><tr><td><code>isInProgress</code></td><td><code>isInProgress()</code></td><td><code>boolean isInProgress()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.swing.undo.html#AbstractUndoableEdit">AbstractUndoableEdit</a> are inherited.</p>
+</div></details>
+<h2 id="StateEdit">StateEdit<a class="anchor" href="#StateEdit">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.swing.undo.html#AbstractUndoableEdit">AbstractUndoableEdit</a> · <code>javax.swing.undo.StateEdit</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new StateEdit(StateEditable anObject)</code></td></tr><tr><td><code>new StateEdit(StateEditable anObject, String name)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new StateEdit(args)</code> uses the constructor with the fewest parameters (at least one); <code>new StateEdit</code> makes the object with the constructor without parameters; the others: <code>(new StateEdit).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>@end</code></td><td><code>@end()</code></td><td><code>void end()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.swing.undo.html#AbstractUndoableEdit">AbstractUndoableEdit</a> are inherited.</p>
+</div></details>
+<h2 id="StateEditable">StateEditable<a class="anchor" href="#StateEditable">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.swing.undo.StateEditable</code></span></summary><div class="clsbody">
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>RCSID</code></td><td><code>String</code></td><td>constant · static</td><td><code>o.RCSID</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>restoreState</code></td><td><code>restoreState(state)</code></td><td><code>void restoreState(Hashtable state)</code></td></tr><tr><td><code>storeState</code></td><td><code>storeState(state)</code></td><td><code>void storeState(Hashtable state)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="UndoableEdit">UndoableEdit<a class="anchor" href="#UndoableEdit">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.swing.undo.UndoableEdit</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>addEdit</code></td><td><code>addEdit(anEdit)</code></td><td><code>boolean addEdit(UndoableEdit anEdit)</code></td></tr><tr><td><code>canRedo</code></td><td><code>canRedo()</code></td><td><code>boolean canRedo()</code></td></tr><tr><td><code>canUndo</code></td><td><code>canUndo()</code></td><td><code>boolean canUndo()</code></td></tr><tr><td><code>die</code></td><td><code>die()</code></td><td><code>void die()</code></td></tr><tr><td><code>getPresentationName</code></td><td><code>getPresentationName()</code></td><td><code>String getPresentationName()</code></td></tr><tr><td><code>getRedoPresentationName</code></td><td><code>getRedoPresentationName()</code></td><td><code>String getRedoPresentationName()</code></td></tr><tr><td><code>getUndoPresentationName</code></td><td><code>getUndoPresentationName()</code></td><td><code>String getUndoPresentationName()</code></td></tr><tr><td><code>isSignificant</code></td><td><code>isSignificant()</code></td><td><code>boolean isSignificant()</code></td></tr><tr><td><code>redo</code></td><td><code>redo()</code></td><td><code>void redo()</code></td></tr><tr><td><code>replaceEdit</code></td><td><code>replaceEdit(anEdit)</code></td><td><code>boolean replaceEdit(UndoableEdit anEdit)</code></td></tr><tr><td><code>undo</code></td><td><code>undo()</code></td><td><code>void undo()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="UndoableEditSupport">UndoableEditSupport<a class="anchor" href="#UndoableEditSupport">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.swing.undo.UndoableEditSupport</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new UndoableEditSupport()</code></td></tr><tr><td><code>new UndoableEditSupport(Object r)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new UndoableEditSupport(args)</code> uses the constructor with the fewest parameters (at least one); <code>new UndoableEditSupport</code> makes the object with the constructor without parameters; the others: <code>(new UndoableEditSupport).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>addUndoableEditListener</code></td><td><code>addUndoableEditListener(l)</code></td><td><code>void addUndoableEditListener(UndoableEditListener l)</code></td></tr><tr><td><code>beginUpdate</code></td><td><code>beginUpdate()</code></td><td><code>void beginUpdate()</code></td></tr><tr><td><code>endUpdate</code></td><td><code>endUpdate()</code></td><td><code>void endUpdate()</code></td></tr><tr><td><code>getUndoableEditListeners</code></td><td><code>getUndoableEditListeners()</code></td><td><code>UndoableEditListener[] getUndoableEditListeners()</code></td></tr><tr><td><code>getUpdateLevel</code></td><td><code>getUpdateLevel()</code></td><td><code>int getUpdateLevel()</code></td></tr><tr><td><code>postEdit</code></td><td><code>postEdit(e)</code></td><td><code>void postEdit(UndoableEdit e)</code></td></tr><tr><td><code>removeUndoableEditListener</code></td><td><code>removeUndoableEditListener(l)</code></td><td><code>void removeUndoableEditListener(UndoableEditListener l)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="UndoManager">UndoManager<a class="anchor" href="#UndoManager">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.swing.undo.html#CompoundEdit">CompoundEdit</a> · <code>javax.swing.undo.UndoManager</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.swing.event.html#UndoableEditListener">UndoableEditListener</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new UndoManager()</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new UndoManager(args)</code> uses the constructor with the fewest parameters (at least one); <code>new UndoManager</code> makes the object with the constructor without parameters; the others: <code>(new UndoManager).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>canUndoOrRedo</code></td><td><code>canUndoOrRedo()</code></td><td><code>boolean canUndoOrRedo()</code></td></tr><tr><td><code>discardAllEdits</code></td><td><code>discardAllEdits()</code></td><td><code>void discardAllEdits()</code></td></tr><tr><td><code>getLimit</code></td><td><code>getLimit()</code></td><td><code>int getLimit()</code></td></tr><tr><td><code>getUndoOrRedoPresentationName</code></td><td><code>getUndoOrRedoPresentationName()</code></td><td><code>String getUndoOrRedoPresentationName()</code></td></tr><tr><td><code>setLimit</code></td><td><code>setLimit(l)</code></td><td><code>void setLimit(int l)</code></td></tr><tr><td><code>undoableEditHappened</code></td><td><code>undoableEditHappened(e)</code></td><td><code>void undoableEditHappened(UndoableEditEvent e)</code></td></tr><tr><td><code>undoOrRedo</code></td><td><code>undoOrRedo()</code></td><td><code>void undoOrRedo()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.swing.undo.html#CompoundEdit">CompoundEdit</a> are inherited.</p>
+</div></details>
+
+<div class="pager"></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

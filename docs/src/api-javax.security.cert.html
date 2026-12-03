@@ -1,0 +1,51 @@
+---
+title: javax.security.cert
+lead: 7 classes of the module java.base.
+---
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.security.cert"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#CertCertificate2">CertCertificate2</a> <a href="#CertCertificateEncodingException">CertCertificateEncodingException</a> <a href="#CertCertificateException">CertCertificateException</a> <a href="#CertCertificateExpiredException">CertCertificateExpiredException</a> <a href="#CertCertificateNotYetValidException">CertCertificateNotYetValidException</a> <a href="#CertCertificateParsingException">CertCertificateParsingException</a> <a href="#CertX509Certificate">CertX509Certificate</a> </div>
+<h2 id="CertCertificate2">CertCertificate2<a class="anchor" href="#CertCertificate2">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.security.cert.Certificate</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getEncoded</code></td><td><code>getEncoded()</code></td><td><code>byte[] getEncoded()</code></td></tr><tr><td><code>getPublicKey</code></td><td><code>getPublicKey()</code></td><td><code>PublicKey getPublicKey()</code></td></tr><tr><td><code>verify</code></td><td><code>verify(key)</code><br><code>verify([key,sigProvider])</code><br><code>verify([ :key = v, :sigProvider = v ])</code></td><td><code>void verify(PublicKey key)</code><br><code>void verify(PublicKey key, String sigProvider)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="CertCertificateEncodingException">CertCertificateEncodingException<a class="anchor" href="#CertCertificateEncodingException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.security.cert.html#CertCertificateException">CertCertificateException</a> · <code>javax.security.cert.CertificateEncodingException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new CertCertificateEncodingException()</code></td></tr><tr><td><code>new CertCertificateEncodingException(String message)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new CertCertificateEncodingException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new CertCertificateEncodingException</code> makes the object with the constructor without parameters; the others: <code>(new CertCertificateEncodingException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-javax.security.cert.html#CertCertificateException">CertCertificateException</a> are inherited.</p>
+</div></details>
+<h2 id="CertCertificateException">CertCertificateException<a class="anchor" href="#CertCertificateException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Exception">Exception</a> · <code>javax.security.cert.CertificateException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new CertCertificateException()</code></td></tr><tr><td><code>new CertCertificateException(String msg)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new CertCertificateException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new CertCertificateException</code> makes the object with the constructor without parameters; the others: <code>(new CertCertificateException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Exception">Exception</a> are inherited.</p>
+</div></details>
+<h2 id="CertCertificateExpiredException">CertCertificateExpiredException<a class="anchor" href="#CertCertificateExpiredException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.security.cert.html#CertCertificateException">CertCertificateException</a> · <code>javax.security.cert.CertificateExpiredException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new CertCertificateExpiredException()</code></td></tr><tr><td><code>new CertCertificateExpiredException(String message)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new CertCertificateExpiredException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new CertCertificateExpiredException</code> makes the object with the constructor without parameters; the others: <code>(new CertCertificateExpiredException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-javax.security.cert.html#CertCertificateException">CertCertificateException</a> are inherited.</p>
+</div></details>
+<h2 id="CertCertificateNotYetValidException">CertCertificateNotYetValidException<a class="anchor" href="#CertCertificateNotYetValidException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.security.cert.html#CertCertificateException">CertCertificateException</a> · <code>javax.security.cert.CertificateNotYetValidException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new CertCertificateNotYetValidException()</code></td></tr><tr><td><code>new CertCertificateNotYetValidException(String message)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new CertCertificateNotYetValidException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new CertCertificateNotYetValidException</code> makes the object with the constructor without parameters; the others: <code>(new CertCertificateNotYetValidException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-javax.security.cert.html#CertCertificateException">CertCertificateException</a> are inherited.</p>
+</div></details>
+<h2 id="CertCertificateParsingException">CertCertificateParsingException<a class="anchor" href="#CertCertificateParsingException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-javax.security.cert.html#CertCertificateException">CertCertificateException</a> · <code>javax.security.cert.CertificateParsingException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new CertCertificateParsingException()</code></td></tr><tr><td><code>new CertCertificateParsingException(String message)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new CertCertificateParsingException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new CertCertificateParsingException</code> makes the object with the constructor without parameters; the others: <code>(new CertCertificateParsingException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-javax.security.cert.html#CertCertificateException">CertCertificateException</a> are inherited.</p>
+</div></details>
+<h2 id="CertX509Certificate">CertX509Certificate<a class="anchor" href="#CertX509Certificate">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-javax.security.cert.html#CertCertificate2">CertCertificate2</a> · <code>javax.security.cert.X509Certificate</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>checkValidity</code></td><td><code>checkValidity(NULL)</code><br><code>checkValidity(date)</code></td><td><code>void checkValidity()</code><br><code>void checkValidity(Date date)</code></td></tr><tr><td><code>getInstance</code></td><td><code>getInstance(certData)</code></td><td><code>static X509Certificate getInstance(byte[] certData)</code><br><code>static X509Certificate getInstance(InputStream inStream)</code></td></tr><tr><td><code>getIssuerDN</code></td><td><code>getIssuerDN()</code></td><td><code>Principal getIssuerDN()</code></td></tr><tr><td><code>getNotAfter</code></td><td><code>getNotAfter()</code></td><td><code>Date getNotAfter()</code></td></tr><tr><td><code>getNotBefore</code></td><td><code>getNotBefore()</code></td><td><code>Date getNotBefore()</code></td></tr><tr><td><code>getSerialNumber</code></td><td><code>getSerialNumber()</code></td><td><code>BigInteger getSerialNumber()</code></td></tr><tr><td><code>getSigAlgName</code></td><td><code>getSigAlgName()</code></td><td><code>String getSigAlgName()</code></td></tr><tr><td><code>getSigAlgOID</code></td><td><code>getSigAlgOID()</code></td><td><code>String getSigAlgOID()</code></td></tr><tr><td><code>getSigAlgParams</code></td><td><code>getSigAlgParams()</code></td><td><code>byte[] getSigAlgParams()</code></td></tr><tr><td><code>getSubjectDN</code></td><td><code>getSubjectDN()</code></td><td><code>Principal getSubjectDN()</code></td></tr><tr><td><code>getVersion</code></td><td><code>getVersion()</code></td><td><code>int getVersion()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-javax.security.cert.html#CertCertificate2">CertCertificate2</a> are inherited.</p>
+</div></details>

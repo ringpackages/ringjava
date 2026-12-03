@@ -1,0 +1,28 @@
+---
+title: javax.security.auth.x500
+lead: 2 classes of the module java.base.
+---
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.security.auth.x500"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#X500Principal">X500Principal</a> <a href="#X500PrivateCredential">X500PrivateCredential</a> </div>
+<h2 id="X500Principal">X500Principal<a class="anchor" href="#X500Principal">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.security.auth.x500.X500Principal</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.security.html#Principal">Principal</a>, <a href="api-java.io.html#Serializable">Serializable</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new X500Principal(InputStream is)</code></td></tr><tr><td><code>new X500Principal(String name)</code></td></tr><tr><td><code>new X500Principal(byte[] name)</code></td></tr><tr><td><code>new X500Principal(String name, Map keywordMap)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new X500Principal(args)</code> uses the constructor with the fewest parameters (at least one); <code>new X500Principal</code> makes the object with the constructor without parameters; the others: <code>(new X500Principal).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>RFC1779</code></td><td><code>String</code></td><td>constant · static</td><td><code>o.RFC1779</code></td></tr><tr><td><code>RFC2253</code></td><td><code>String</code></td><td>constant · static</td><td><code>o.RFC2253</code></td></tr><tr><td><code>CANONICAL</code></td><td><code>String</code></td><td>constant · static</td><td><code>o.CANONICAL</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getEncoded</code></td><td><code>getEncoded()</code></td><td><code>byte[] getEncoded()</code></td></tr><tr><td><code>getName</code></td><td><code>getName(NULL)</code><br><code>getName(format)</code><br><code>getName([format,oidMap])</code><br><code>getName([ :format = v, :oidMap = v ])</code></td><td><code>String getName()</code><br><code>String getName(String format)</code><br><code>String getName(String format, Map oidMap)</code></td></tr><tr><td><code>implies</code></td><td><code>implies(subject)</code></td><td><code>boolean implies(Subject subject)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="X500PrivateCredential">X500PrivateCredential<a class="anchor" href="#X500PrivateCredential">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.security.auth.x500.X500PrivateCredential</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.security.auth.html#Destroyable">Destroyable</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new X500PrivateCredential(X509Certificate cert, PrivateKey key)</code></td></tr><tr><td><code>new X500PrivateCredential(X509Certificate cert, PrivateKey key, String alias)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new X500PrivateCredential(args)</code> uses the constructor with the fewest parameters (at least one); <code>new X500PrivateCredential</code> makes the object with the constructor without parameters; the others: <code>(new X500PrivateCredential).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>destroy</code></td><td><code>destroy()</code></td><td><code>void destroy()</code></td></tr><tr><td><code>getAlias</code></td><td><code>getAlias()</code></td><td><code>String getAlias()</code></td></tr><tr><td><code>getCertificate</code></td><td><code>getCertificate()</code></td><td><code>X509Certificate getCertificate()</code></td></tr><tr><td><code>getPrivateKey</code></td><td><code>getPrivateKey()</code></td><td><code>PrivateKey getPrivateKey()</code></td></tr><tr><td><code>isDestroyed</code></td><td><code>isDestroyed()</code></td><td><code>boolean isDestroyed()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>

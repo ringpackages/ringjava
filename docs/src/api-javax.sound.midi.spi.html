@@ -1,0 +1,31 @@
+---
+title: javax.sound.midi.spi
+lead: 4 classes of the module java.desktop.
+---
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.sound.midi.spi"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#MidiDeviceProvider">MidiDeviceProvider</a> <a href="#MidiFileReader">MidiFileReader</a> <a href="#MidiFileWriter">MidiFileWriter</a> <a href="#SoundbankReader">SoundbankReader</a> </div>
+<h2 id="MidiDeviceProvider">MidiDeviceProvider<a class="anchor" href="#MidiDeviceProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.sound.midi.spi.MidiDeviceProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getDevice</code></td><td><code>getDevice(info)</code></td><td><code>MidiDevice getDevice(Info info)</code></td></tr><tr><td><code>getDeviceInfo</code></td><td><code>getDeviceInfo()</code></td><td><code>Info[] getDeviceInfo()</code></td></tr><tr><td><code>isDeviceSupported</code></td><td><code>isDeviceSupported(info)</code></td><td><code>boolean isDeviceSupported(Info info)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="MidiFileReader">MidiFileReader<a class="anchor" href="#MidiFileReader">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.sound.midi.spi.MidiFileReader</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getMidiFileFormat</code></td><td><code>getMidiFileFormat(url)</code></td><td><code>MidiFileFormat getMidiFileFormat(URL url)</code><br><code>MidiFileFormat getMidiFileFormat(InputStream stream)</code><br><code>MidiFileFormat getMidiFileFormat(File file)</code></td></tr><tr><td><code>getSequence</code></td><td><code>getSequence(file)</code></td><td><code>Sequence getSequence(File file)</code><br><code>Sequence getSequence(InputStream stream)</code><br><code>Sequence getSequence(URL url)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="MidiFileWriter">MidiFileWriter<a class="anchor" href="#MidiFileWriter">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.sound.midi.spi.MidiFileWriter</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getMidiFileTypes</code></td><td><code>getMidiFileTypes(NULL)</code><br><code>getMidiFileTypes(sequence)</code></td><td><code>int[] getMidiFileTypes()</code><br><code>int[] getMidiFileTypes(Sequence sequence)</code></td></tr><tr><td><code>isFileTypeSupported</code></td><td><code>isFileTypeSupported(fileType)</code><br><code>isFileTypeSupported([fileType,sequence])</code><br><code>isFileTypeSupported([ :fileType = v, :sequence = v ])</code></td><td><code>boolean isFileTypeSupported(int fileType)</code><br><code>boolean isFileTypeSupported(int fileType, Sequence sequence)</code></td></tr><tr><td><code>write</code></td><td><code>write(in,fileType,out)</code></td><td><code>int write(Sequence in, int fileType, File out)</code><br><code>int write(Sequence in, int fileType, OutputStream out)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="SoundbankReader">SoundbankReader<a class="anchor" href="#SoundbankReader">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.sound.midi.spi.SoundbankReader</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getSoundbank</code></td><td><code>getSoundbank(file)</code></td><td><code>Soundbank getSoundbank(File file)</code><br><code>Soundbank getSoundbank(InputStream stream)</code><br><code>Soundbank getSoundbank(URL url)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>

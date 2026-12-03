@@ -1,0 +1,26 @@
+---
+title: java.rmi.registry
+lead: 3 classes of the module java.rmi.
+---
+
+<p>Load them with:</p>
+<pre><code>using {
+	"java.rmi.registry"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#LocateRegistry">LocateRegistry</a> <a href="#Registry">Registry</a> <a href="#RegistryHandler">RegistryHandler</a> </div>
+<h2 id="LocateRegistry">LocateRegistry<a class="anchor" href="#LocateRegistry">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.rmi.registry.LocateRegistry</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>createRegistry</code></td><td><code>createRegistry(port)</code><br><code>createRegistry([port,csf,ssf])</code><br><code>createRegistry([ :port = v, :csf = v, :ssf = v ])</code></td><td><code>static Registry createRegistry(int port)</code><br><code>static Registry createRegistry(int port, RMIClientSocketFactory csf, RMIServerSocketFactory ssf)</code></td></tr><tr><td><code>getRegistry</code></td><td><code>getRegistry(NULL)</code><br><code>getRegistry(host)</code><br><code>getRegistry([host,port])</code><br><code>getRegistry([ :host = v, :port = v ])</code><br><code>getRegistry([host,port,csf])</code><br><code>getRegistry([ :host = v, :port = v, :csf = v ])</code></td><td><code>static Registry getRegistry()</code><br><code>static Registry getRegistry(String host)</code><br><code>static Registry getRegistry(int port)</code><br><code>static Registry getRegistry(String host, int port)</code><br><code>static Registry getRegistry(String host, int port, RMIClientSocketFactory csf)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="Registry">Registry<a class="anchor" href="#Registry">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.rmi.registry.Registry</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.rmi.html#Remote">Remote</a></p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>REGISTRY_PORT</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.REGISTRY_PORT</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>bind</code></td><td><code>bind(name,obj)</code></td><td><code>void bind(String name, Remote obj)</code></td></tr><tr><td><code>list</code></td><td><code>list()</code></td><td><code>String[] list()</code></td></tr><tr><td><code>lookup</code></td><td><code>lookup(name)</code></td><td><code>Remote lookup(String name)</code></td></tr><tr><td><code>rebind</code></td><td><code>rebind(name,obj)</code></td><td><code>void rebind(String name, Remote obj)</code></td></tr><tr><td><code>unbind</code></td><td><code>unbind(name)</code></td><td><code>void unbind(String name)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="RegistryHandler">RegistryHandler<a class="anchor" href="#RegistryHandler">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.rmi.registry.RegistryHandler</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>registryImpl</code></td><td><code>registryImpl(port)</code></td><td><code>Registry registryImpl(int port)</code></td></tr><tr><td><code>registryStub</code></td><td><code>registryStub(host,port)</code></td><td><code>Registry registryStub(String host, int port)</code></td></tr></tbody></table></div>
+</div></details>

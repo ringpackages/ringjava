@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>java.awt.im.spi · RingJava</title>
+<meta name="description" content="3 classes of the module java.desktop.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>java.awt.im.spi</h1><p class="lead">3 classes of the module java.desktop.</p>
+
+
+<p>Load them with:</p>
+<pre><code>using {
+	"java.awt.im.spi"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#InputMethod">InputMethod</a> <a href="#InputMethodContext">InputMethodContext</a> <a href="#InputMethodDescriptor">InputMethodDescriptor</a> </div>
+<h2 id="InputMethod">InputMethod<a class="anchor" href="#InputMethod">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.awt.im.spi.InputMethod</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>activate</code></td><td><code>activate()</code></td><td><code>void activate()</code></td></tr><tr><td><code>deactivate</code></td><td><code>deactivate(isTemporary)</code></td><td><code>void deactivate(boolean isTemporary)</code></td></tr><tr><td><code>dispatchEvent</code></td><td><code>dispatchEvent(event)</code></td><td><code>void dispatchEvent(AWTEvent event)</code></td></tr><tr><td><code>dispose</code></td><td><code>dispose()</code></td><td><code>void dispose()</code></td></tr><tr><td><code>endComposition</code></td><td><code>endComposition()</code></td><td><code>void endComposition()</code></td></tr><tr><td><code>getControlObject</code></td><td><code>getControlObject()</code></td><td><code>Object getControlObject()</code></td></tr><tr><td><code>getLocale</code></td><td><code>getLocale()</code></td><td><code>Locale getLocale()</code></td></tr><tr><td><code>hideWindows</code></td><td><code>hideWindows()</code></td><td><code>void hideWindows()</code></td></tr><tr><td><code>isCompositionEnabled</code></td><td><code>isCompositionEnabled()</code></td><td><code>boolean isCompositionEnabled()</code></td></tr><tr><td><code>notifyClientWindowChange</code></td><td><code>notifyClientWindowChange(bounds)</code></td><td><code>void notifyClientWindowChange(Rectangle bounds)</code></td></tr><tr><td><code>reconvert</code></td><td><code>reconvert()</code></td><td><code>void reconvert()</code></td></tr><tr><td><code>removeNotify</code></td><td><code>removeNotify()</code></td><td><code>void removeNotify()</code></td></tr><tr><td><code>setCharacterSubsets</code></td><td><code>setCharacterSubsets(subsets)</code></td><td><code>void setCharacterSubsets(Subset[] subsets)</code></td></tr><tr><td><code>setCompositionEnabled</code></td><td><code>setCompositionEnabled(enable)</code></td><td><code>void setCompositionEnabled(boolean enable)</code></td></tr><tr><td><code>setInputMethodContext</code></td><td><code>setInputMethodContext(context)</code></td><td><code>void setInputMethodContext(InputMethodContext context)</code></td></tr><tr><td><code>setLocale</code></td><td><code>setLocale(locale)</code></td><td><code>boolean setLocale(Locale locale)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="InputMethodContext">InputMethodContext<a class="anchor" href="#InputMethodContext">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.awt.im.spi.InputMethodContext</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.awt.im.html#InputMethodRequests">InputMethodRequests</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>cancelLatestCommittedText</code></td><td><code>cancelLatestCommittedText(attributes)</code></td><td><code>AttributedCharacterIterator cancelLatestCommittedText(Attribute[] attributes)</code></td></tr><tr><td><code>createInputMethodJFrame</code></td><td><code>createInputMethodJFrame(title,attachToInputContext)</code></td><td><code>JFrame createInputMethodJFrame(String title, boolean attachToInputContext)</code></td></tr><tr><td><code>createInputMethodWindow</code></td><td><code>createInputMethodWindow(title,attachToInputContext)</code></td><td><code>Window createInputMethodWindow(String title, boolean attachToInputContext)</code></td></tr><tr><td><code>dispatchInputMethodEvent</code></td><td><code>dispatchInputMethodEvent(id,text,committedCharacterCount,caret,visiblePosition)</code></td><td><code>void dispatchInputMethodEvent(int id, AttributedCharacterIterator text, int committedCharacterCount, TextHitInfo caret, TextHitInfo visiblePosition)</code></td></tr><tr><td><code>enableClientWindowNotification</code></td><td><code>enableClientWindowNotification(inputMethod,enable)</code></td><td><code>void enableClientWindowNotification(InputMethod inputMethod, boolean enable)</code></td></tr><tr><td><code>getCommittedText</code></td><td><code>getCommittedText(beginIndex,endIndex,attributes)</code></td><td><code>AttributedCharacterIterator getCommittedText(int beginIndex, int endIndex, Attribute[] attributes)</code></td></tr><tr><td><code>getCommittedTextLength</code></td><td><code>getCommittedTextLength()</code></td><td><code>int getCommittedTextLength()</code></td></tr><tr><td><code>getInsertPositionOffset</code></td><td><code>getInsertPositionOffset()</code></td><td><code>int getInsertPositionOffset()</code></td></tr><tr><td><code>getLocationOffset</code></td><td><code>getLocationOffset(x,y)</code></td><td><code>TextHitInfo getLocationOffset(int x, int y)</code></td></tr><tr><td><code>getSelectedText</code></td><td><code>getSelectedText(attributes)</code></td><td><code>AttributedCharacterIterator getSelectedText(Attribute[] attributes)</code></td></tr><tr><td><code>getTextLocation</code></td><td><code>getTextLocation(offset)</code></td><td><code>Rectangle getTextLocation(TextHitInfo offset)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="InputMethodDescriptor">InputMethodDescriptor<a class="anchor" href="#InputMethodDescriptor">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.awt.im.spi.InputMethodDescriptor</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>createInputMethod</code></td><td><code>createInputMethod()</code></td><td><code>InputMethod createInputMethod()</code></td></tr><tr><td><code>getAvailableLocales</code></td><td><code>getAvailableLocales()</code></td><td><code>Locale[] getAvailableLocales()</code></td></tr><tr><td><code>getInputMethodDisplayName</code></td><td><code>getInputMethodDisplayName(inputLocale,displayLanguage)</code></td><td><code>String getInputMethodDisplayName(Locale inputLocale, Locale displayLanguage)</code></td></tr><tr><td><code>getInputMethodIcon</code></td><td><code>getInputMethodIcon(inputLocale)</code></td><td><code>Image getInputMethodIcon(Locale inputLocale)</code></td></tr><tr><td><code>hasDynamicLocaleList</code></td><td><code>hasDynamicLocaleList()</code></td><td><code>boolean hasDynamicLocaleList()</code></td></tr></tbody></table></div>
+</div></details>
+
+<div class="pager"></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

@@ -1,0 +1,59 @@
+---
+title: java.util.spi
+lead: 10 classes of the module java.base.
+---
+
+<p>Load them with:</p>
+<pre><code>using {
+	"java.util.spi"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#AbstractResourceBundleProvider">AbstractResourceBundleProvider</a> <a href="#CalendarDataProvider">CalendarDataProvider</a> <a href="#CalendarNameProvider">CalendarNameProvider</a> <a href="#CurrencyNameProvider">CurrencyNameProvider</a> <a href="#LocaleNameProvider">LocaleNameProvider</a> <a href="#LocaleServiceProvider">LocaleServiceProvider</a> <a href="#ResourceBundleControlProvider">ResourceBundleControlProvider</a> <a href="#ResourceBundleProvider">ResourceBundleProvider</a> <a href="#TimeZoneNameProvider">TimeZoneNameProvider</a> <a href="#ToolProvider">ToolProvider</a> </div>
+<h2 id="AbstractResourceBundleProvider">AbstractResourceBundleProvider<a class="anchor" href="#AbstractResourceBundleProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.util.spi.AbstractResourceBundleProvider</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.util.spi.html#ResourceBundleProvider">ResourceBundleProvider</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getBundle</code></td><td><code>getBundle(baseName,locale)</code></td><td><code>ResourceBundle getBundle(String baseName, Locale locale)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="CalendarDataProvider">CalendarDataProvider<a class="anchor" href="#CalendarDataProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> · <code>java.util.spi.CalendarDataProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getFirstDayOfWeek</code></td><td><code>getFirstDayOfWeek(locale)</code></td><td><code>int getFirstDayOfWeek(Locale locale)</code></td></tr><tr><td><code>getMinimalDaysInFirstWeek</code></td><td><code>getMinimalDaysInFirstWeek(locale)</code></td><td><code>int getMinimalDaysInFirstWeek(Locale locale)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> are inherited.</p>
+</div></details>
+<h2 id="CalendarNameProvider">CalendarNameProvider<a class="anchor" href="#CalendarNameProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> · <code>java.util.spi.CalendarNameProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getDisplayName</code></td><td><code>getDisplayName(calendarType,field,value,style,locale)</code></td><td><code>String getDisplayName(String calendarType, int field, int value, int style, Locale locale)</code></td></tr><tr><td><code>getDisplayNames</code></td><td><code>getDisplayNames(calendarType,field,style,locale)</code></td><td><code>Map getDisplayNames(String calendarType, int field, int style, Locale locale)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> are inherited.</p>
+</div></details>
+<h2 id="CurrencyNameProvider">CurrencyNameProvider<a class="anchor" href="#CurrencyNameProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> · <code>java.util.spi.CurrencyNameProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getDisplayName</code></td><td><code>getDisplayName(currencyCode,locale)</code></td><td><code>String getDisplayName(String currencyCode, Locale locale)</code></td></tr><tr><td><code>getSymbol</code></td><td><code>getSymbol(currencyCode,locale)</code></td><td><code>String getSymbol(String currencyCode, Locale locale)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> are inherited.</p>
+</div></details>
+<h2 id="LocaleNameProvider">LocaleNameProvider<a class="anchor" href="#LocaleNameProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> · <code>java.util.spi.LocaleNameProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getDisplayCountry</code></td><td><code>getDisplayCountry(countryCode,locale)</code></td><td><code>String getDisplayCountry(String countryCode, Locale locale)</code></td></tr><tr><td><code>getDisplayLanguage</code></td><td><code>getDisplayLanguage(languageCode,locale)</code></td><td><code>String getDisplayLanguage(String languageCode, Locale locale)</code></td></tr><tr><td><code>getDisplayScript</code></td><td><code>getDisplayScript(scriptCode,locale)</code></td><td><code>String getDisplayScript(String scriptCode, Locale locale)</code></td></tr><tr><td><code>getDisplayUnicodeExtensionKey</code></td><td><code>getDisplayUnicodeExtensionKey(key,locale)</code></td><td><code>String getDisplayUnicodeExtensionKey(String key, Locale locale)</code></td></tr><tr><td><code>getDisplayUnicodeExtensionType</code></td><td><code>getDisplayUnicodeExtensionType(type,key,locale)</code></td><td><code>String getDisplayUnicodeExtensionType(String type, String key, Locale locale)</code></td></tr><tr><td><code>getDisplayVariant</code></td><td><code>getDisplayVariant(variant,locale)</code></td><td><code>String getDisplayVariant(String variant, Locale locale)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> are inherited.</p>
+</div></details>
+<h2 id="LocaleServiceProvider">LocaleServiceProvider<a class="anchor" href="#LocaleServiceProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.util.spi.LocaleServiceProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getAvailableLocales</code></td><td><code>getAvailableLocales()</code></td><td><code>Locale[] getAvailableLocales()</code></td></tr><tr><td><code>isSupportedLocale</code></td><td><code>isSupportedLocale(locale)</code></td><td><code>boolean isSupportedLocale(Locale locale)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="ResourceBundleControlProvider">ResourceBundleControlProvider<a class="anchor" href="#ResourceBundleControlProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.spi.ResourceBundleControlProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getControl</code></td><td><code>getControl(baseName)</code></td><td><code>Control getControl(String baseName)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ResourceBundleProvider">ResourceBundleProvider<a class="anchor" href="#ResourceBundleProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.spi.ResourceBundleProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getBundle</code></td><td><code>getBundle(baseName,locale)</code></td><td><code>ResourceBundle getBundle(String baseName, Locale locale)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="TimeZoneNameProvider">TimeZoneNameProvider<a class="anchor" href="#TimeZoneNameProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> · <code>java.util.spi.TimeZoneNameProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getDisplayName</code></td><td><code>getDisplayName(ID,daylight,style,locale)</code></td><td><code>String getDisplayName(String ID, boolean daylight, int style, Locale locale)</code></td></tr><tr><td><code>getGenericDisplayName</code></td><td><code>getGenericDisplayName(ID,style,locale)</code></td><td><code>String getGenericDisplayName(String ID, int style, Locale locale)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> are inherited.</p>
+</div></details>
+<h2 id="ToolProvider">ToolProvider<a class="anchor" href="#ToolProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.util.spi.ToolProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>description</code></td><td><code>description()</code></td><td><code>Optional description()</code></td></tr><tr><td><code>findFirst</code></td><td><code>findFirst(name)</code></td><td><code>static Optional findFirst(String name)</code></td></tr><tr><td><code>name</code></td><td><code>name()</code></td><td><code>String name()</code></td></tr><tr><td><code>run</code></td><td><code>run(out,err,args)</code></td><td><code>int run(PrintStream out, PrintStream err, String[] args)</code><br><code>int run(PrintWriter out, PrintWriter err, String[] args)</code></td></tr></tbody></table></div>
+</div></details>

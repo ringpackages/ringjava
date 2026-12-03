@@ -1,0 +1,15 @@
+---
+title: javax.security.auth.spi
+lead: 1 classes of the module java.base.
+---
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.security.auth.spi"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#LoginModule">LoginModule</a> </div>
+<h2 id="LoginModule">LoginModule<a class="anchor" href="#LoginModule">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.security.auth.spi.LoginModule</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>abort</code></td><td><code>abort()</code></td><td><code>boolean abort()</code></td></tr><tr><td><code>commit</code></td><td><code>commit()</code></td><td><code>boolean commit()</code></td></tr><tr><td><code>initialize</code></td><td><code>initialize(subject,callbackHandler,sharedState,options)</code></td><td><code>void initialize(Subject subject, CallbackHandler callbackHandler, Map sharedState, Map options)</code></td></tr><tr><td><code>login</code></td><td><code>login()</code></td><td><code>boolean login()</code></td></tr><tr><td><code>logout</code></td><td><code>logout()</code></td><td><code>boolean logout()</code></td></tr></tbody></table></div>
+</div></details>

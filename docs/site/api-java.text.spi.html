@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>java.text.spi · RingJava</title>
+<meta name="description" content="6 classes of the module java.base.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>java.text.spi</h1><p class="lead">6 classes of the module java.base.</p>
+
+
+<p>Load them with:</p>
+<pre><code>using {
+	"java.text.spi"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#BreakIteratorProvider">BreakIteratorProvider</a> <a href="#CollatorProvider">CollatorProvider</a> <a href="#DateFormatProvider">DateFormatProvider</a> <a href="#DateFormatSymbolsProvider">DateFormatSymbolsProvider</a> <a href="#DecimalFormatSymbolsProvider">DecimalFormatSymbolsProvider</a> <a href="#NumberFormatProvider">NumberFormatProvider</a> </div>
+<h2 id="BreakIteratorProvider">BreakIteratorProvider<a class="anchor" href="#BreakIteratorProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> · <code>java.text.spi.BreakIteratorProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getCharacterInstance</code></td><td><code>getCharacterInstance(locale)</code></td><td><code>BreakIterator getCharacterInstance(Locale locale)</code></td></tr><tr><td><code>getLineInstance</code></td><td><code>getLineInstance(locale)</code></td><td><code>BreakIterator getLineInstance(Locale locale)</code></td></tr><tr><td><code>getSentenceInstance</code></td><td><code>getSentenceInstance(locale)</code></td><td><code>BreakIterator getSentenceInstance(Locale locale)</code></td></tr><tr><td><code>getWordInstance</code></td><td><code>getWordInstance(locale)</code></td><td><code>BreakIterator getWordInstance(Locale locale)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> are inherited.</p>
+</div></details>
+<h2 id="CollatorProvider">CollatorProvider<a class="anchor" href="#CollatorProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> · <code>java.text.spi.CollatorProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getInstance</code></td><td><code>getInstance(locale)</code></td><td><code>Collator getInstance(Locale locale)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> are inherited.</p>
+</div></details>
+<h2 id="DateFormatProvider">DateFormatProvider<a class="anchor" href="#DateFormatProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> · <code>java.text.spi.DateFormatProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getDateInstance</code></td><td><code>getDateInstance(style,locale)</code></td><td><code>DateFormat getDateInstance(int style, Locale locale)</code></td></tr><tr><td><code>getDateTimeInstance</code></td><td><code>getDateTimeInstance(dateStyle,timeStyle,locale)</code></td><td><code>DateFormat getDateTimeInstance(int dateStyle, int timeStyle, Locale locale)</code></td></tr><tr><td><code>getTimeInstance</code></td><td><code>getTimeInstance(style,locale)</code></td><td><code>DateFormat getTimeInstance(int style, Locale locale)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> are inherited.</p>
+</div></details>
+<h2 id="DateFormatSymbolsProvider">DateFormatSymbolsProvider<a class="anchor" href="#DateFormatSymbolsProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> · <code>java.text.spi.DateFormatSymbolsProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getInstance</code></td><td><code>getInstance(locale)</code></td><td><code>DateFormatSymbols getInstance(Locale locale)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> are inherited.</p>
+</div></details>
+<h2 id="DecimalFormatSymbolsProvider">DecimalFormatSymbolsProvider<a class="anchor" href="#DecimalFormatSymbolsProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> · <code>java.text.spi.DecimalFormatSymbolsProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getInstance</code></td><td><code>getInstance(locale)</code></td><td><code>DecimalFormatSymbols getInstance(Locale locale)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> are inherited.</p>
+</div></details>
+<h2 id="NumberFormatProvider">NumberFormatProvider<a class="anchor" href="#NumberFormatProvider">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> · <code>java.text.spi.NumberFormatProvider</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getCompactNumberInstance</code></td><td><code>getCompactNumberInstance(locale,formatStyle)</code></td><td><code>NumberFormat getCompactNumberInstance(Locale locale, Style formatStyle)</code></td></tr><tr><td><code>getCurrencyInstance</code></td><td><code>getCurrencyInstance(locale)</code></td><td><code>NumberFormat getCurrencyInstance(Locale locale)</code></td></tr><tr><td><code>getIntegerInstance</code></td><td><code>getIntegerInstance(locale)</code></td><td><code>NumberFormat getIntegerInstance(Locale locale)</code></td></tr><tr><td><code>getNumberInstance</code></td><td><code>getNumberInstance(locale)</code></td><td><code>NumberFormat getNumberInstance(Locale locale)</code></td></tr><tr><td><code>getPercentInstance</code></td><td><code>getPercentInstance(locale)</code></td><td><code>NumberFormat getPercentInstance(Locale locale)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.util.spi.html#LocaleServiceProvider">LocaleServiceProvider</a> are inherited.</p>
+</div></details>
+
+<div class="pager"></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

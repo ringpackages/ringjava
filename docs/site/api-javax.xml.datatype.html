@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>javax.xml.datatype · RingJava</title>
+<meta name="description" content="6 classes of the module java.xml.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>javax.xml.datatype</h1><p class="lead">6 classes of the module java.xml.</p>
+
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.xml.datatype"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#DatatypeConfigurationException">DatatypeConfigurationException</a> <a href="#DatatypeConstants">DatatypeConstants</a> <a href="#DatatypeConstantsField">DatatypeConstantsField</a> <a href="#DatatypeDuration">DatatypeDuration</a> <a href="#DatatypeFactory">DatatypeFactory</a> <a href="#XMLGregorianCalendar">XMLGregorianCalendar</a> </div>
+<h2 id="DatatypeConfigurationException">DatatypeConfigurationException<a class="anchor" href="#DatatypeConfigurationException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Exception">Exception</a> · <code>javax.xml.datatype.DatatypeConfigurationException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new DatatypeConfigurationException()</code></td></tr><tr><td><code>new DatatypeConfigurationException(Throwable cause)</code></td></tr><tr><td><code>new DatatypeConfigurationException(String message)</code></td></tr><tr><td><code>new DatatypeConfigurationException(String message, Throwable cause)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new DatatypeConfigurationException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new DatatypeConfigurationException</code> makes the object with the constructor without parameters; the others: <code>(new DatatypeConfigurationException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Exception">Exception</a> are inherited.</p>
+</div></details>
+<h2 id="DatatypeConstants">DatatypeConstants<a class="anchor" href="#DatatypeConstants">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.xml.datatype.DatatypeConstants</code></span></summary><div class="clsbody">
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>JANUARY</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.JANUARY</code></td></tr><tr><td><code>FEBRUARY</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.FEBRUARY</code></td></tr><tr><td><code>MARCH</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.MARCH</code></td></tr><tr><td><code>APRIL</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.APRIL</code></td></tr><tr><td><code>MAY</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.MAY</code></td></tr><tr><td><code>JUNE</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.JUNE</code></td></tr><tr><td><code>JULY</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.JULY</code></td></tr><tr><td><code>AUGUST</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.AUGUST</code></td></tr><tr><td><code>SEPTEMBER</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.SEPTEMBER</code></td></tr><tr><td><code>OCTOBER</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.OCTOBER</code></td></tr><tr><td><code>NOVEMBER</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.NOVEMBER</code></td></tr><tr><td><code>DECEMBER</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.DECEMBER</code></td></tr><tr><td><code>LESSER</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.LESSER</code></td></tr><tr><td><code>EQUAL</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.EQUAL</code></td></tr><tr><td><code>GREATER</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.GREATER</code></td></tr><tr><td><code>INDETERMINATE</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.INDETERMINATE</code></td></tr><tr><td><code>FIELD_UNDEFINED</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.FIELD_UNDEFINED</code></td></tr><tr><td><code>YEARS</code></td><td><code>Field</code></td><td>constant · static</td><td><code>o.YEARS</code></td></tr><tr><td><code>MONTHS</code></td><td><code>Field</code></td><td>constant · static</td><td><code>o.MONTHS</code></td></tr><tr><td><code>DAYS</code></td><td><code>Field</code></td><td>constant · static</td><td><code>o.DAYS</code></td></tr><tr><td><code>HOURS</code></td><td><code>Field</code></td><td>constant · static</td><td><code>o.HOURS</code></td></tr><tr><td><code>MINUTES</code></td><td><code>Field</code></td><td>constant · static</td><td><code>o.MINUTES</code></td></tr><tr><td><code>SECONDS</code></td><td><code>Field</code></td><td>constant · static</td><td><code>o.SECONDS</code></td></tr><tr><td><code>DATETIME</code></td><td><code>QName</code></td><td>constant · static</td><td><code>o.DATETIME</code></td></tr><tr><td><code>TIME</code></td><td><code>QName</code></td><td>constant · static</td><td><code>o.TIME</code></td></tr><tr><td><code>DATE</code></td><td><code>QName</code></td><td>constant · static</td><td><code>o.DATE</code></td></tr><tr><td><code>GYEARMONTH</code></td><td><code>QName</code></td><td>constant · static</td><td><code>o.GYEARMONTH</code></td></tr><tr><td><code>GMONTHDAY</code></td><td><code>QName</code></td><td>constant · static</td><td><code>o.GMONTHDAY</code></td></tr><tr><td><code>GYEAR</code></td><td><code>QName</code></td><td>constant · static</td><td><code>o.GYEAR</code></td></tr><tr><td><code>GMONTH</code></td><td><code>QName</code></td><td>constant · static</td><td><code>o.GMONTH</code></td></tr><tr><td><code>GDAY</code></td><td><code>QName</code></td><td>constant · static</td><td><code>o.GDAY</code></td></tr><tr><td><code>DURATION</code></td><td><code>QName</code></td><td>constant · static</td><td><code>o.DURATION</code></td></tr><tr><td><code>DURATION_DAYTIME</code></td><td><code>QName</code></td><td>constant · static</td><td><code>o.DURATION_DAYTIME</code></td></tr><tr><td><code>DURATION_YEARMONTH</code></td><td><code>QName</code></td><td>constant · static</td><td><code>o.DURATION_YEARMONTH</code></td></tr><tr><td><code>MAX_TIMEZONE_OFFSET</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.MAX_TIMEZONE_OFFSET</code></td></tr><tr><td><code>MIN_TIMEZONE_OFFSET</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.MIN_TIMEZONE_OFFSET</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="DatatypeConstantsField">DatatypeConstantsField<a class="anchor" href="#DatatypeConstantsField">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.xml.datatype.DatatypeConstants$Field</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getId</code></td><td><code>getId()</code></td><td><code>int getId()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="DatatypeDuration">DatatypeDuration<a class="anchor" href="#DatatypeDuration">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.xml.datatype.Duration</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>@getField</code></td><td><code>@getField(field)</code></td><td><code>Number getField(Field field)</code></td></tr><tr><td><code>add</code></td><td><code>add(rhs)</code></td><td><code>Duration add(Duration rhs)</code></td></tr><tr><td><code>addTo</code></td><td><code>addTo(date)</code></td><td><code>void addTo(Date date)</code><br><code>void addTo(Calendar calendar)</code></td></tr><tr><td><code>compare</code></td><td><code>compare(duration)</code></td><td><code>int compare(Duration duration)</code></td></tr><tr><td><code>getDays</code></td><td><code>getDays()</code></td><td><code>int getDays()</code></td></tr><tr><td><code>getHours</code></td><td><code>getHours()</code></td><td><code>int getHours()</code></td></tr><tr><td><code>getMinutes</code></td><td><code>getMinutes()</code></td><td><code>int getMinutes()</code></td></tr><tr><td><code>getMonths</code></td><td><code>getMonths()</code></td><td><code>int getMonths()</code></td></tr><tr><td><code>getSeconds</code></td><td><code>getSeconds()</code></td><td><code>int getSeconds()</code></td></tr><tr><td><code>getSign</code></td><td><code>getSign()</code></td><td><code>int getSign()</code></td></tr><tr><td><code>getTimeInMillis</code></td><td><code>getTimeInMillis(startInstant)</code></td><td><code>long getTimeInMillis(Date startInstant)</code><br><code>long getTimeInMillis(Calendar startInstant)</code></td></tr><tr><td><code>getXMLSchemaType</code></td><td><code>getXMLSchemaType()</code></td><td><code>QName getXMLSchemaType()</code></td></tr><tr><td><code>getYears</code></td><td><code>getYears()</code></td><td><code>int getYears()</code></td></tr><tr><td><code>isLongerThan</code></td><td><code>isLongerThan(duration)</code></td><td><code>boolean isLongerThan(Duration duration)</code></td></tr><tr><td><code>isSet</code></td><td><code>isSet(field)</code></td><td><code>boolean isSet(Field field)</code></td></tr><tr><td><code>isShorterThan</code></td><td><code>isShorterThan(duration)</code></td><td><code>boolean isShorterThan(Duration duration)</code></td></tr><tr><td><code>multiply</code></td><td><code>multiply(factor)</code></td><td><code>Duration multiply(BigDecimal factor)</code><br><code>Duration multiply(int factor)</code></td></tr><tr><td><code>negate</code></td><td><code>negate()</code></td><td><code>Duration negate()</code></td></tr><tr><td><code>normalizeWith</code></td><td><code>normalizeWith(startTimeInstant)</code></td><td><code>Duration normalizeWith(Calendar startTimeInstant)</code></td></tr><tr><td><code>subtract</code></td><td><code>subtract(rhs)</code></td><td><code>Duration subtract(Duration rhs)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="DatatypeFactory">DatatypeFactory<a class="anchor" href="#DatatypeFactory">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.xml.datatype.DatatypeFactory</code></span></summary><div class="clsbody">
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>DATATYPEFACTORY_PROPERTY</code></td><td><code>String</code></td><td>constant · static</td><td><code>o.DATATYPEFACTORY_PROPERTY</code></td></tr><tr><td><code>DATATYPEFACTORY_IMPLEMENTATION_CLASS</code></td><td><code>String</code></td><td>constant · static</td><td><code>o.DATATYPEFACTORY_IMPLEMENTATION_CLASS</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>newDefaultInstance</code></td><td><code>newDefaultInstance()</code></td><td><code>static DatatypeFactory newDefaultInstance()</code></td></tr><tr><td><code>newDuration</code></td><td><code>newDuration(durationInMilliSeconds)</code><br><code>newDuration([isPositive,years,months,days,hours,minutes,seconds])</code><br><code>newDuration([ :isPositive = v, :years = v, :months = v, :days = v, :hours = v, :minutes = v, :seconds = v ])</code></td><td><code>Duration newDuration(long durationInMilliSeconds)</code><br><code>Duration newDuration(String lexicalRepresentation)</code><br><code>Duration newDuration(boolean isPositive, BigInteger years, BigInteger months, BigInteger days, BigInteger hours, BigInteger minutes, BigDecimal seconds)</code><br><code>Duration newDuration(boolean isPositive, int years, int months, int days, int hours, int minutes, int seconds)</code></td></tr><tr><td><code>newDurationDayTime</code></td><td><code>newDurationDayTime(durationInMilliseconds)</code><br><code>newDurationDayTime([isPositive,day,hour,minute,second])</code><br><code>newDurationDayTime([ :isPositive = v, :day = v, :hour = v, :minute = v, :second = v ])</code></td><td><code>Duration newDurationDayTime(long durationInMilliseconds)</code><br><code>Duration newDurationDayTime(String lexicalRepresentation)</code><br><code>Duration newDurationDayTime(boolean isPositive, BigInteger day, BigInteger hour, BigInteger minute, BigInteger second)</code><br><code>Duration newDurationDayTime(boolean isPositive, int day, int hour, int minute, int second)</code></td></tr><tr><td><code>newDurationYearMonth</code></td><td><code>newDurationYearMonth(durationInMilliseconds)</code><br><code>newDurationYearMonth([isPositive,year,month])</code><br><code>newDurationYearMonth([ :isPositive = v, :year = v, :month = v ])</code></td><td><code>Duration newDurationYearMonth(long durationInMilliseconds)</code><br><code>Duration newDurationYearMonth(String lexicalRepresentation)</code><br><code>Duration newDurationYearMonth(boolean isPositive, int year, int month)</code><br><code>Duration newDurationYearMonth(boolean isPositive, BigInteger year, BigInteger month)</code></td></tr><tr><td><code>newInstance</code></td><td><code>newInstance(NULL)</code><br><code>newInstance([factoryClassName,classLoader])</code><br><code>newInstance([ :factoryClassName = v, :classLoader = v ])</code></td><td><code>static DatatypeFactory newInstance()</code><br><code>static DatatypeFactory newInstance(String factoryClassName, ClassLoader classLoader)</code></td></tr><tr><td><code>newXMLGregorianCalendar</code></td><td><code>newXMLGregorianCalendar(NULL)</code><br><code>newXMLGregorianCalendar(cal)</code><br><code>newXMLGregorianCalendar([year,month,day,hour,minute,second,fractionalSecond,timezone])</code><br><code>newXMLGregorianCalendar([ :year = v, :month = v, :day = v, :hour = v, :minute = v, :second = v, :fractionalSecond = v, :timezone = v ])</code></td><td><code>XMLGregorianCalendar newXMLGregorianCalendar()</code><br><code>XMLGregorianCalendar newXMLGregorianCalendar(GregorianCalendar cal)</code><br><code>XMLGregorianCalendar newXMLGregorianCalendar(String lexicalRepresentation)</code><br><code>XMLGregorianCalendar newXMLGregorianCalendar(BigInteger year, int month, int day, int hour, int minute, int second, BigDecimal fractionalSecond, int timezone)</code><br><code>XMLGregorianCalendar newXMLGregorianCalendar(int year, int month, int day, int hour, int minute, int second, int millisecond, int timezone)</code></td></tr><tr><td><code>newXMLGregorianCalendarDate</code></td><td><code>newXMLGregorianCalendarDate(year,month,day,timezone)</code></td><td><code>XMLGregorianCalendar newXMLGregorianCalendarDate(int year, int month, int day, int timezone)</code></td></tr><tr><td><code>newXMLGregorianCalendarTime</code></td><td><code>newXMLGregorianCalendarTime([hours,minutes,seconds,timezone])</code><br><code>newXMLGregorianCalendarTime([ :hours = v, :minutes = v, :seconds = v, :timezone = v ])</code><br><code>newXMLGregorianCalendarTime([hours,minutes,seconds,fractionalSecond,timezone])</code><br><code>newXMLGregorianCalendarTime([ :hours = v, :minutes = v, :seconds = v, :fractionalSecond = v, :timezone = v ])</code></td><td><code>XMLGregorianCalendar newXMLGregorianCalendarTime(int hours, int minutes, int seconds, int timezone)</code><br><code>XMLGregorianCalendar newXMLGregorianCalendarTime(int hours, int minutes, int seconds, BigDecimal fractionalSecond, int timezone)</code><br><code>XMLGregorianCalendar newXMLGregorianCalendarTime(int hours, int minutes, int seconds, int milliseconds, int timezone)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="XMLGregorianCalendar">XMLGregorianCalendar<a class="anchor" href="#XMLGregorianCalendar">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.xml.datatype.XMLGregorianCalendar</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.lang.html#Cloneable">Cloneable</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>add</code></td><td><code>add(duration)</code></td><td><code>void add(Duration duration)</code></td></tr><tr><td><code>clear</code></td><td><code>clear()</code></td><td><code>void clear()</code></td></tr><tr><td><code>clone</code></td><td><code>clone()</code></td><td><code>Object clone()</code></td></tr><tr><td><code>compare</code></td><td><code>compare(xmlGregorianCalendar)</code></td><td><code>int compare(XMLGregorianCalendar xmlGregorianCalendar)</code></td></tr><tr><td><code>getDay</code></td><td><code>getDay()</code></td><td><code>int getDay()</code></td></tr><tr><td><code>getEon</code></td><td><code>getEon()</code></td><td><code>BigInteger getEon()</code></td></tr><tr><td><code>getEonAndYear</code></td><td><code>getEonAndYear()</code></td><td><code>BigInteger getEonAndYear()</code></td></tr><tr><td><code>getFractionalSecond</code></td><td><code>getFractionalSecond()</code></td><td><code>BigDecimal getFractionalSecond()</code></td></tr><tr><td><code>getHour</code></td><td><code>getHour()</code></td><td><code>int getHour()</code></td></tr><tr><td><code>getMillisecond</code></td><td><code>getMillisecond()</code></td><td><code>int getMillisecond()</code></td></tr><tr><td><code>getMinute</code></td><td><code>getMinute()</code></td><td><code>int getMinute()</code></td></tr><tr><td><code>getMonth</code></td><td><code>getMonth()</code></td><td><code>int getMonth()</code></td></tr><tr><td><code>getSecond</code></td><td><code>getSecond()</code></td><td><code>int getSecond()</code></td></tr><tr><td><code>getTimezone</code></td><td><code>getTimezone(NULL)</code><br><code>getTimezone(defaultZoneoffset)</code></td><td><code>int getTimezone()</code><br><code>TimeZone getTimeZone(int defaultZoneoffset)</code></td></tr><tr><td><code>getXMLSchemaType</code></td><td><code>getXMLSchemaType()</code></td><td><code>QName getXMLSchemaType()</code></td></tr><tr><td><code>getYear</code></td><td><code>getYear()</code></td><td><code>int getYear()</code></td></tr><tr><td><code>isValid</code></td><td><code>isValid()</code></td><td><code>boolean isValid()</code></td></tr><tr><td><code>normalize</code></td><td><code>normalize()</code></td><td><code>XMLGregorianCalendar normalize()</code></td></tr><tr><td><code>reset</code></td><td><code>reset()</code></td><td><code>void reset()</code></td></tr><tr><td><code>setDay</code></td><td><code>setDay(day)</code></td><td><code>void setDay(int day)</code></td></tr><tr><td><code>setFractionalSecond</code></td><td><code>setFractionalSecond(fractional)</code></td><td><code>void setFractionalSecond(BigDecimal fractional)</code></td></tr><tr><td><code>setHour</code></td><td><code>setHour(hour)</code></td><td><code>void setHour(int hour)</code></td></tr><tr><td><code>setMillisecond</code></td><td><code>setMillisecond(millisecond)</code></td><td><code>void setMillisecond(int millisecond)</code></td></tr><tr><td><code>setMinute</code></td><td><code>setMinute(minute)</code></td><td><code>void setMinute(int minute)</code></td></tr><tr><td><code>setMonth</code></td><td><code>setMonth(month)</code></td><td><code>void setMonth(int month)</code></td></tr><tr><td><code>setSecond</code></td><td><code>setSecond(second)</code></td><td><code>void setSecond(int second)</code></td></tr><tr><td><code>setTime</code></td><td><code>setTime([hour,minute,second])</code><br><code>setTime([ :hour = v, :minute = v, :second = v ])</code><br><code>setTime([hour,minute,second,fractional])</code><br><code>setTime([ :hour = v, :minute = v, :second = v, :fractional = v ])</code></td><td><code>void setTime(int hour, int minute, int second)</code><br><code>void setTime(int hour, int minute, int second, BigDecimal fractional)</code><br><code>void setTime(int hour, int minute, int second, int millisecond)</code></td></tr><tr><td><code>setTimezone</code></td><td><code>setTimezone(offset)</code></td><td><code>void setTimezone(int offset)</code></td></tr><tr><td><code>setYear</code></td><td><code>setYear(year)</code></td><td><code>void setYear(BigInteger year)</code><br><code>void setYear(int year)</code></td></tr><tr><td><code>toGregorianCalendar</code></td><td><code>toGregorianCalendar(NULL)</code><br><code>toGregorianCalendar([timezone,aLocale,defaults])</code><br><code>toGregorianCalendar([ :timezone = v, :aLocale = v, :defaults = v ])</code></td><td><code>GregorianCalendar toGregorianCalendar()</code><br><code>GregorianCalendar toGregorianCalendar(TimeZone timezone, Locale aLocale, XMLGregorianCalendar defaults)</code></td></tr><tr><td><code>toXMLFormat</code></td><td><code>toXMLFormat()</code></td><td><code>String toXMLFormat()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+
+<div class="pager"></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

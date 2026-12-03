@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>java.lang.classfile.instruction · RingJava</title>
+<meta name="description" content="37 classes of the module java.base.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>java.lang.classfile.instruction</h1><p class="lead">37 classes of the module java.base.</p>
+
+
+<p>Load them with:</p>
+<pre><code>using {
+	"java.lang.classfile.instruction"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#ArrayLoadInstruction">ArrayLoadInstruction</a> <a href="#ArrayStoreInstruction">ArrayStoreInstruction</a> <a href="#BranchInstruction">BranchInstruction</a> <a href="#CharacterRange">CharacterRange</a> <a href="#ConstantInstruction">ConstantInstruction</a> <a href="#ConstantInstructionArgumentConstantInstruction">ConstantInstructionArgumentConstantInstruction</a> <a href="#ConstantInstructionIntrinsicConstantInstruction">ConstantInstructionIntrinsicConstantInstruction</a> <a href="#ConstantInstructionLoadConstantInstruction">ConstantInstructionLoadConstantInstruction</a> <a href="#ConvertInstruction">ConvertInstruction</a> <a href="#DiscontinuedInstruction">DiscontinuedInstruction</a> <a href="#DiscontinuedInstructionJsrInstruction">DiscontinuedInstructionJsrInstruction</a> <a href="#DiscontinuedInstructionRetInstruction">DiscontinuedInstructionRetInstruction</a> <a href="#ExceptionCatch">ExceptionCatch</a> <a href="#FieldInstruction">FieldInstruction</a> <a href="#IncrementInstruction">IncrementInstruction</a> <a href="#InvokeDynamicInstruction">InvokeDynamicInstruction</a> <a href="#InvokeInstruction">InvokeInstruction</a> <a href="#LabelTarget">LabelTarget</a> <a href="#LineNumber">LineNumber</a> <a href="#LoadInstruction">LoadInstruction</a> <a href="#LocalVariable">LocalVariable</a> <a href="#LocalVariableType">LocalVariableType</a> <a href="#LookupSwitchInstruction">LookupSwitchInstruction</a> <a href="#MonitorInstruction">MonitorInstruction</a> <a href="#NewMultiArrayInstruction">NewMultiArrayInstruction</a> <a href="#NewObjectInstruction">NewObjectInstruction</a> <a href="#NewPrimitiveArrayInstruction">NewPrimitiveArrayInstruction</a> <a href="#NewReferenceArrayInstruction">NewReferenceArrayInstruction</a> <a href="#NopInstruction">NopInstruction</a> <a href="#OperatorInstruction">OperatorInstruction</a> <a href="#ReturnInstruction">ReturnInstruction</a> <a href="#StackInstruction">StackInstruction</a> <a href="#StoreInstruction">StoreInstruction</a> <a href="#SwitchCase">SwitchCase</a> <a href="#TableSwitchInstruction">TableSwitchInstruction</a> <a href="#ThrowInstruction">ThrowInstruction</a> <a href="#TypeCheckInstruction">TypeCheckInstruction</a> </div>
+<h2 id="ArrayLoadInstruction">ArrayLoadInstruction<a class="anchor" href="#ArrayLoadInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.ArrayLoadInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#Instruction">Instruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>of</code></td><td><code>of(op)</code></td><td><code>static ArrayLoadInstruction of(Opcode op)</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr><tr><td><code>typeKind</code></td><td><code>typeKind()</code></td><td><code>TypeKind typeKind()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ArrayStoreInstruction">ArrayStoreInstruction<a class="anchor" href="#ArrayStoreInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.ArrayStoreInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#Instruction">Instruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>of</code></td><td><code>of(op)</code></td><td><code>static ArrayStoreInstruction of(Opcode op)</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr><tr><td><code>typeKind</code></td><td><code>typeKind()</code></td><td><code>TypeKind typeKind()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="BranchInstruction">BranchInstruction<a class="anchor" href="#BranchInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.BranchInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#Instruction">Instruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>of</code></td><td><code>of(op,target)</code></td><td><code>static BranchInstruction of(Opcode op, Label target)</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr><tr><td><code>target</code></td><td><code>target()</code></td><td><code>Label target()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="CharacterRange">CharacterRange<a class="anchor" href="#CharacterRange">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.CharacterRange</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#PseudoInstruction">PseudoInstruction</a></p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>FLAG_STATEMENT</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.FLAG_STATEMENT</code></td></tr><tr><td><code>FLAG_BLOCK</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.FLAG_BLOCK</code></td></tr><tr><td><code>FLAG_ASSIGNMENT</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.FLAG_ASSIGNMENT</code></td></tr><tr><td><code>FLAG_FLOW_CONTROLLER</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.FLAG_FLOW_CONTROLLER</code></td></tr><tr><td><code>FLAG_FLOW_TARGET</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.FLAG_FLOW_TARGET</code></td></tr><tr><td><code>FLAG_INVOKE</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.FLAG_INVOKE</code></td></tr><tr><td><code>FLAG_CREATE</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.FLAG_CREATE</code></td></tr><tr><td><code>FLAG_BRANCH_TRUE</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.FLAG_BRANCH_TRUE</code></td></tr><tr><td><code>FLAG_BRANCH_FALSE</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.FLAG_BRANCH_FALSE</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>characterRangeEnd</code></td><td><code>characterRangeEnd()</code></td><td><code>int characterRangeEnd()</code></td></tr><tr><td><code>characterRangeStart</code></td><td><code>characterRangeStart()</code></td><td><code>int characterRangeStart()</code></td></tr><tr><td><code>endScope</code></td><td><code>endScope()</code></td><td><code>Label endScope()</code></td></tr><tr><td><code>flags</code></td><td><code>flags()</code></td><td><code>int flags()</code></td></tr><tr><td><code>of</code></td><td><code>of(startScope,endScope,characterRangeStart,characterRangeEnd,flags)</code></td><td><code>static CharacterRange of(Label startScope, Label endScope, int characterRangeStart, int characterRangeEnd, int flags)</code></td></tr><tr><td><code>startScope</code></td><td><code>startScope()</code></td><td><code>Label startScope()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ConstantInstruction">ConstantInstruction<a class="anchor" href="#ConstantInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.ConstantInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#Instruction">Instruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>constantValue</code></td><td><code>constantValue()</code></td><td><code>ConstantDesc constantValue()</code></td></tr><tr><td><code>ofArgument</code></td><td><code>ofArgument(op,value)</code></td><td><code>static ArgumentConstantInstruction ofArgument(Opcode op, int value)</code></td></tr><tr><td><code>ofIntrinsic</code></td><td><code>ofIntrinsic(op)</code></td><td><code>static IntrinsicConstantInstruction ofIntrinsic(Opcode op)</code></td></tr><tr><td><code>ofLoad</code></td><td><code>ofLoad(op,constant)</code></td><td><code>static LoadConstantInstruction ofLoad(Opcode op, LoadableConstantEntry constant)</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr><tr><td><code>typeKind</code></td><td><code>typeKind()</code></td><td><code>TypeKind typeKind()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ConstantInstructionArgumentConstantInstruction">ConstantInstructionArgumentConstantInstruction<a class="anchor" href="#ConstantInstructionArgumentConstantInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.ConstantInstruction$ArgumentConstantInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.instruction.html#ConstantInstruction">ConstantInstruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>constantValue</code></td><td><code>constantValue()</code></td><td><code>Integer constantValue()</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr><tr><td><code>typeKind</code></td><td><code>typeKind()</code></td><td><code>TypeKind typeKind()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ConstantInstructionIntrinsicConstantInstruction">ConstantInstructionIntrinsicConstantInstruction<a class="anchor" href="#ConstantInstructionIntrinsicConstantInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.ConstantInstruction$IntrinsicConstantInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.instruction.html#ConstantInstruction">ConstantInstruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>constantValue</code></td><td><code>constantValue()</code></td><td><code>ConstantDesc constantValue()</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr><tr><td><code>typeKind</code></td><td><code>typeKind()</code></td><td><code>TypeKind typeKind()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ConstantInstructionLoadConstantInstruction">ConstantInstructionLoadConstantInstruction<a class="anchor" href="#ConstantInstructionLoadConstantInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.ConstantInstruction$LoadConstantInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.instruction.html#ConstantInstruction">ConstantInstruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>constantEntry</code></td><td><code>constantEntry()</code></td><td><code>LoadableConstantEntry constantEntry()</code></td></tr><tr><td><code>constantValue</code></td><td><code>constantValue()</code></td><td><code>ConstantDesc constantValue()</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr><tr><td><code>typeKind</code></td><td><code>typeKind()</code></td><td><code>TypeKind typeKind()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ConvertInstruction">ConvertInstruction<a class="anchor" href="#ConvertInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.ConvertInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#Instruction">Instruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>fromType</code></td><td><code>fromType()</code></td><td><code>TypeKind fromType()</code></td></tr><tr><td><code>of</code></td><td><code>of(op)</code><br><code>of([fromType,toType])</code><br><code>of([ :fromType = v, :toType = v ])</code></td><td><code>static ConvertInstruction of(Opcode op)</code><br><code>static ConvertInstruction of(TypeKind fromType, TypeKind toType)</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr><tr><td><code>toType</code></td><td><code>toType()</code></td><td><code>TypeKind toType()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="DiscontinuedInstruction">DiscontinuedInstruction<a class="anchor" href="#DiscontinuedInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.DiscontinuedInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#Instruction">Instruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="DiscontinuedInstructionJsrInstruction">DiscontinuedInstructionJsrInstruction<a class="anchor" href="#DiscontinuedInstructionJsrInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.DiscontinuedInstruction$JsrInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.instruction.html#DiscontinuedInstruction">DiscontinuedInstruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>of</code></td><td><code>of(target)</code><br><code>of([op,target])</code><br><code>of([ :op = v, :target = v ])</code></td><td><code>static JsrInstruction of(Label target)</code><br><code>static JsrInstruction of(Opcode op, Label target)</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr><tr><td><code>target</code></td><td><code>target()</code></td><td><code>Label target()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="DiscontinuedInstructionRetInstruction">DiscontinuedInstructionRetInstruction<a class="anchor" href="#DiscontinuedInstructionRetInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.DiscontinuedInstruction$RetInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.instruction.html#DiscontinuedInstruction">DiscontinuedInstruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>of</code></td><td><code>of(slot)</code><br><code>of([op,slot])</code><br><code>of([ :op = v, :slot = v ])</code></td><td><code>static RetInstruction of(int slot)</code><br><code>static RetInstruction of(Opcode op, int slot)</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr><tr><td><code>slot</code></td><td><code>slot()</code></td><td><code>int slot()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ExceptionCatch">ExceptionCatch<a class="anchor" href="#ExceptionCatch">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.ExceptionCatch</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#PseudoInstruction">PseudoInstruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>catchType</code></td><td><code>catchType()</code></td><td><code>Optional catchType()</code></td></tr><tr><td><code>handler</code></td><td><code>handler()</code></td><td><code>Label handler()</code></td></tr><tr><td><code>of</code></td><td><code>of([handler,tryStart,tryEnd])</code><br><code>of([ :handler = v, :tryStart = v, :tryEnd = v ])</code><br><code>of([handler,tryStart,tryEnd,catchTypeEntry])</code><br><code>of([ :handler = v, :tryStart = v, :tryEnd = v, :catchTypeEntry = v ])</code></td><td><code>static ExceptionCatch of(Label handler, Label tryStart, Label tryEnd)</code><br><code>static ExceptionCatch of(Label handler, Label tryStart, Label tryEnd, Optional catchTypeEntry)</code></td></tr><tr><td><code>tryEnd</code></td><td><code>tryEnd()</code></td><td><code>Label tryEnd()</code></td></tr><tr><td><code>tryStart</code></td><td><code>tryStart()</code></td><td><code>Label tryStart()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="FieldInstruction">FieldInstruction<a class="anchor" href="#FieldInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.FieldInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#Instruction">Instruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>field</code></td><td><code>field()</code></td><td><code>FieldRefEntry field()</code></td></tr><tr><td><code>name</code></td><td><code>name()</code></td><td><code>Utf8Entry name()</code></td></tr><tr><td><code>of</code></td><td><code>of([op,field])</code><br><code>of([ :op = v, :field = v ])</code><br><code>of([op,owner,nameAndType])</code><br><code>of([ :op = v, :owner = v, :nameAndType = v ])</code><br><code>of([op,owner,name,type])</code><br><code>of([ :op = v, :owner = v, :name = v, :type = v ])</code></td><td><code>static FieldInstruction of(Opcode op, FieldRefEntry field)</code><br><code>static FieldInstruction of(Opcode op, ClassEntry owner, NameAndTypeEntry nameAndType)</code><br><code>static FieldInstruction of(Opcode op, ClassEntry owner, Utf8Entry name, Utf8Entry type)</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>owner</code></td><td><code>owner()</code></td><td><code>ClassEntry owner()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr><tr><td><code>type</code></td><td><code>type()</code></td><td><code>Utf8Entry type()</code></td></tr><tr><td><code>typeSymbol</code></td><td><code>typeSymbol()</code></td><td><code>ClassDesc typeSymbol()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="IncrementInstruction">IncrementInstruction<a class="anchor" href="#IncrementInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.IncrementInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#Instruction">Instruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>constant</code></td><td><code>constant()</code></td><td><code>int constant()</code></td></tr><tr><td><code>of</code></td><td><code>of(slot,constant)</code></td><td><code>static IncrementInstruction of(int slot, int constant)</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr><tr><td><code>slot</code></td><td><code>slot()</code></td><td><code>int slot()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="InvokeDynamicInstruction">InvokeDynamicInstruction<a class="anchor" href="#InvokeDynamicInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.InvokeDynamicInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#Instruction">Instruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>bootstrapArgs</code></td><td><code>bootstrapArgs()</code></td><td><code>List bootstrapArgs()</code></td></tr><tr><td><code>bootstrapMethod</code></td><td><code>bootstrapMethod()</code></td><td><code>DirectMethodHandleDesc bootstrapMethod()</code></td></tr><tr><td><code>invokedynamic</code></td><td><code>invokedynamic()</code></td><td><code>InvokeDynamicEntry invokedynamic()</code></td></tr><tr><td><code>name</code></td><td><code>name()</code></td><td><code>Utf8Entry name()</code></td></tr><tr><td><code>of</code></td><td><code>of(invokedynamic)</code></td><td><code>static InvokeDynamicInstruction of(InvokeDynamicEntry invokedynamic)</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr><tr><td><code>type</code></td><td><code>type()</code></td><td><code>Utf8Entry type()</code></td></tr><tr><td><code>typeSymbol</code></td><td><code>typeSymbol()</code></td><td><code>MethodTypeDesc typeSymbol()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="InvokeInstruction">InvokeInstruction<a class="anchor" href="#InvokeInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.InvokeInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#Instruction">Instruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>count</code></td><td><code>count()</code></td><td><code>int count()</code></td></tr><tr><td><code>isInterface</code></td><td><code>isInterface()</code></td><td><code>boolean isInterface()</code></td></tr><tr><td><code>method</code></td><td><code>method()</code></td><td><code>MemberRefEntry method()</code></td></tr><tr><td><code>name</code></td><td><code>name()</code></td><td><code>Utf8Entry name()</code></td></tr><tr><td><code>of</code></td><td><code>of([op,method])</code><br><code>of([ :op = v, :method = v ])</code><br><code>of([op,owner,nameAndType,isInterface])</code><br><code>of([ :op = v, :owner = v, :nameAndType = v, :isInterface = v ])</code><br><code>of([op,owner,name,type,isInterface])</code><br><code>of([ :op = v, :owner = v, :name = v, :type = v, :isInterface = v ])</code></td><td><code>static InvokeInstruction of(Opcode op, MemberRefEntry method)</code><br><code>static InvokeInstruction of(Opcode op, ClassEntry owner, NameAndTypeEntry nameAndType, boolean isInterface)</code><br><code>static InvokeInstruction of(Opcode op, ClassEntry owner, Utf8Entry name, Utf8Entry type, boolean isInterface)</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>owner</code></td><td><code>owner()</code></td><td><code>ClassEntry owner()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr><tr><td><code>type</code></td><td><code>type()</code></td><td><code>Utf8Entry type()</code></td></tr><tr><td><code>typeSymbol</code></td><td><code>typeSymbol()</code></td><td><code>MethodTypeDesc typeSymbol()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="LabelTarget">LabelTarget<a class="anchor" href="#LabelTarget">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.LabelTarget</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#PseudoInstruction">PseudoInstruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>label</code></td><td><code>label()</code></td><td><code>Label label()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="LineNumber">LineNumber<a class="anchor" href="#LineNumber">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.LineNumber</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#PseudoInstruction">PseudoInstruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>line</code></td><td><code>line()</code></td><td><code>int line()</code></td></tr><tr><td><code>of</code></td><td><code>of(line)</code></td><td><code>static LineNumber of(int line)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="LoadInstruction">LoadInstruction<a class="anchor" href="#LoadInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.LoadInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#Instruction">Instruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>of</code></td><td><code>of(op,slot)</code></td><td><code>static LoadInstruction of(Opcode op, int slot)</code><br><code>static LoadInstruction of(TypeKind kind, int slot)</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr><tr><td><code>slot</code></td><td><code>slot()</code></td><td><code>int slot()</code></td></tr><tr><td><code>typeKind</code></td><td><code>typeKind()</code></td><td><code>TypeKind typeKind()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="LocalVariable">LocalVariable<a class="anchor" href="#LocalVariable">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.LocalVariable</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#PseudoInstruction">PseudoInstruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>endScope</code></td><td><code>endScope()</code></td><td><code>Label endScope()</code></td></tr><tr><td><code>name</code></td><td><code>name()</code></td><td><code>Utf8Entry name()</code></td></tr><tr><td><code>of</code></td><td><code>of(slot,nameEntry,descriptorEntry,startScope,endScope)</code></td><td><code>static LocalVariable of(int slot, Utf8Entry nameEntry, Utf8Entry descriptorEntry, Label startScope, Label endScope)</code><br><code>static LocalVariable of(int slot, String name, ClassDesc descriptor, Label startScope, Label endScope)</code></td></tr><tr><td><code>slot</code></td><td><code>slot()</code></td><td><code>int slot()</code></td></tr><tr><td><code>startScope</code></td><td><code>startScope()</code></td><td><code>Label startScope()</code></td></tr><tr><td><code>type</code></td><td><code>type()</code></td><td><code>Utf8Entry type()</code></td></tr><tr><td><code>typeSymbol</code></td><td><code>typeSymbol()</code></td><td><code>ClassDesc typeSymbol()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="LocalVariableType">LocalVariableType<a class="anchor" href="#LocalVariableType">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.LocalVariableType</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#PseudoInstruction">PseudoInstruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>endScope</code></td><td><code>endScope()</code></td><td><code>Label endScope()</code></td></tr><tr><td><code>name</code></td><td><code>name()</code></td><td><code>Utf8Entry name()</code></td></tr><tr><td><code>of</code></td><td><code>of(slot,nameEntry,signatureEntry,startScope,endScope)</code></td><td><code>static LocalVariableType of(int slot, Utf8Entry nameEntry, Utf8Entry signatureEntry, Label startScope, Label endScope)</code><br><code>static LocalVariableType of(int slot, String name, Signature signature, Label startScope, Label endScope)</code></td></tr><tr><td><code>signature</code></td><td><code>signature()</code></td><td><code>Utf8Entry signature()</code></td></tr><tr><td><code>signatureSymbol</code></td><td><code>signatureSymbol()</code></td><td><code>Signature signatureSymbol()</code></td></tr><tr><td><code>slot</code></td><td><code>slot()</code></td><td><code>int slot()</code></td></tr><tr><td><code>startScope</code></td><td><code>startScope()</code></td><td><code>Label startScope()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="LookupSwitchInstruction">LookupSwitchInstruction<a class="anchor" href="#LookupSwitchInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.LookupSwitchInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#Instruction">Instruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>cases</code></td><td><code>cases()</code></td><td><code>List cases()</code></td></tr><tr><td><code>defaultTarget</code></td><td><code>defaultTarget()</code></td><td><code>Label defaultTarget()</code></td></tr><tr><td><code>of</code></td><td><code>of(defaultTarget,cases)</code></td><td><code>static LookupSwitchInstruction of(Label defaultTarget, List cases)</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="MonitorInstruction">MonitorInstruction<a class="anchor" href="#MonitorInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.MonitorInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#Instruction">Instruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>of</code></td><td><code>of(op)</code></td><td><code>static MonitorInstruction of(Opcode op)</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="NewMultiArrayInstruction">NewMultiArrayInstruction<a class="anchor" href="#NewMultiArrayInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.NewMultiArrayInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#Instruction">Instruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>arrayType</code></td><td><code>arrayType()</code></td><td><code>ClassEntry arrayType()</code></td></tr><tr><td><code>dimensions</code></td><td><code>dimensions()</code></td><td><code>int dimensions()</code></td></tr><tr><td><code>of</code></td><td><code>of(arrayTypeEntry,dimensions)</code></td><td><code>static NewMultiArrayInstruction of(ClassEntry arrayTypeEntry, int dimensions)</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="NewObjectInstruction">NewObjectInstruction<a class="anchor" href="#NewObjectInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.NewObjectInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#Instruction">Instruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>@className</code></td><td><code>@className()</code></td><td><code>ClassEntry className()</code></td></tr><tr><td><code>of</code></td><td><code>of(className)</code></td><td><code>static NewObjectInstruction of(ClassEntry className)</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="NewPrimitiveArrayInstruction">NewPrimitiveArrayInstruction<a class="anchor" href="#NewPrimitiveArrayInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.NewPrimitiveArrayInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#Instruction">Instruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>of</code></td><td><code>of(typeKind)</code></td><td><code>static NewPrimitiveArrayInstruction of(TypeKind typeKind)</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr><tr><td><code>typeKind</code></td><td><code>typeKind()</code></td><td><code>TypeKind typeKind()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="NewReferenceArrayInstruction">NewReferenceArrayInstruction<a class="anchor" href="#NewReferenceArrayInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.NewReferenceArrayInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#Instruction">Instruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>componentType</code></td><td><code>componentType()</code></td><td><code>ClassEntry componentType()</code></td></tr><tr><td><code>of</code></td><td><code>of(componentType)</code></td><td><code>static NewReferenceArrayInstruction of(ClassEntry componentType)</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="NopInstruction">NopInstruction<a class="anchor" href="#NopInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.NopInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#Instruction">Instruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>of</code></td><td><code>of()</code></td><td><code>static NopInstruction of()</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="OperatorInstruction">OperatorInstruction<a class="anchor" href="#OperatorInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.OperatorInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#Instruction">Instruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>of</code></td><td><code>of(op)</code></td><td><code>static OperatorInstruction of(Opcode op)</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr><tr><td><code>typeKind</code></td><td><code>typeKind()</code></td><td><code>TypeKind typeKind()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ReturnInstruction">ReturnInstruction<a class="anchor" href="#ReturnInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.ReturnInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#Instruction">Instruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>of</code></td><td><code>of(typeKind)</code></td><td><code>static ReturnInstruction of(TypeKind typeKind)</code><br><code>static ReturnInstruction of(Opcode op)</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr><tr><td><code>typeKind</code></td><td><code>typeKind()</code></td><td><code>TypeKind typeKind()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="StackInstruction">StackInstruction<a class="anchor" href="#StackInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.StackInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#Instruction">Instruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>of</code></td><td><code>of(op)</code></td><td><code>static StackInstruction of(Opcode op)</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="StoreInstruction">StoreInstruction<a class="anchor" href="#StoreInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.StoreInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#Instruction">Instruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>of</code></td><td><code>of(op,slot)</code></td><td><code>static StoreInstruction of(Opcode op, int slot)</code><br><code>static StoreInstruction of(TypeKind kind, int slot)</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr><tr><td><code>slot</code></td><td><code>slot()</code></td><td><code>int slot()</code></td></tr><tr><td><code>typeKind</code></td><td><code>typeKind()</code></td><td><code>TypeKind typeKind()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="SwitchCase">SwitchCase<a class="anchor" href="#SwitchCase">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.SwitchCase</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>caseValue</code></td><td><code>caseValue()</code></td><td><code>int caseValue()</code></td></tr><tr><td><code>of</code></td><td><code>of(caseValue,target)</code></td><td><code>static SwitchCase of(int caseValue, Label target)</code></td></tr><tr><td><code>target</code></td><td><code>target()</code></td><td><code>Label target()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="TableSwitchInstruction">TableSwitchInstruction<a class="anchor" href="#TableSwitchInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.TableSwitchInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#Instruction">Instruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>cases</code></td><td><code>cases()</code></td><td><code>List cases()</code></td></tr><tr><td><code>defaultTarget</code></td><td><code>defaultTarget()</code></td><td><code>Label defaultTarget()</code></td></tr><tr><td><code>highValue</code></td><td><code>highValue()</code></td><td><code>int highValue()</code></td></tr><tr><td><code>lowValue</code></td><td><code>lowValue()</code></td><td><code>int lowValue()</code></td></tr><tr><td><code>of</code></td><td><code>of(lowValue,highValue,defaultTarget,cases)</code></td><td><code>static TableSwitchInstruction of(int lowValue, int highValue, Label defaultTarget, List cases)</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="ThrowInstruction">ThrowInstruction<a class="anchor" href="#ThrowInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.ThrowInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#Instruction">Instruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>of</code></td><td><code>of()</code></td><td><code>static ThrowInstruction of()</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="TypeCheckInstruction">TypeCheckInstruction<a class="anchor" href="#TypeCheckInstruction">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.lang.classfile.instruction.TypeCheckInstruction</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.lang.classfile.html#Instruction">Instruction</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>of</code></td><td><code>of(op,type)</code></td><td><code>static TypeCheckInstruction of(Opcode op, ClassEntry type)</code><br><code>static TypeCheckInstruction of(Opcode op, ClassDesc type)</code></td></tr><tr><td><code>opcode</code></td><td><code>opcode()</code></td><td><code>Opcode opcode()</code></td></tr><tr><td><code>sizeInBytes</code></td><td><code>sizeInBytes()</code></td><td><code>int sizeInBytes()</code></td></tr><tr><td><code>type</code></td><td><code>type()</code></td><td><code>ClassEntry type()</code></td></tr></tbody></table></div>
+</div></details>
+
+<div class="pager"></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

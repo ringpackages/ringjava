@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>org.w3c.dom.ls · RingJava</title>
+<meta name="description" content="11 classes of the module java.xml.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>org.w3c.dom.ls</h1><p class="lead">11 classes of the module java.xml.</p>
+
+
+<p>Load them with:</p>
+<pre><code>using {
+	"org.w3c.dom.ls"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#DOMImplementationLS">DOMImplementationLS</a> <a href="#LSException">LSException</a> <a href="#LSInput">LSInput</a> <a href="#LSLoadEvent">LSLoadEvent</a> <a href="#LSOutput">LSOutput</a> <a href="#LSParser">LSParser</a> <a href="#LSParserFilter">LSParserFilter</a> <a href="#LSProgressEvent">LSProgressEvent</a> <a href="#LSResourceResolver">LSResourceResolver</a> <a href="#LSSerializer">LSSerializer</a> <a href="#LSSerializerFilter">LSSerializerFilter</a> </div>
+<h2 id="DOMImplementationLS">DOMImplementationLS<a class="anchor" href="#DOMImplementationLS">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>org.w3c.dom.ls.DOMImplementationLS</code></span></summary><div class="clsbody">
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>MODE_SYNCHRONOUS</code></td><td><code>short</code></td><td>constant · static</td><td><code>o.MODE_SYNCHRONOUS</code></td></tr><tr><td><code>MODE_ASYNCHRONOUS</code></td><td><code>short</code></td><td>constant · static</td><td><code>o.MODE_ASYNCHRONOUS</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>createLSInput</code></td><td><code>createLSInput()</code></td><td><code>LSInput createLSInput()</code></td></tr><tr><td><code>createLSOutput</code></td><td><code>createLSOutput()</code></td><td><code>LSOutput createLSOutput()</code></td></tr><tr><td><code>createLSParser</code></td><td><code>createLSParser(mode,schemaType)</code></td><td><code>LSParser createLSParser(short mode, String schemaType)</code></td></tr><tr><td><code>createLSSerializer</code></td><td><code>createLSSerializer()</code></td><td><code>LSSerializer createLSSerializer()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="LSException">LSException<a class="anchor" href="#LSException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#RuntimeException">RuntimeException</a> · <code>org.w3c.dom.ls.LSException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new LSException(short code, String message)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new LSException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new LSException</code> makes the object with the constructor without parameters; the others: <code>(new LSException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>code</code></td><td><code>short</code></td><td>read, write</td><td><code>o.code</code> <code>o.code = v</code></td></tr><tr><td><code>PARSE_ERR</code></td><td><code>short</code></td><td>constant · static</td><td><code>o.PARSE_ERR</code></td></tr><tr><td><code>SERIALIZE_ERR</code></td><td><code>short</code></td><td>constant · static</td><td><code>o.SERIALIZE_ERR</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#RuntimeException">RuntimeException</a> are inherited.</p>
+</div></details>
+<h2 id="LSInput">LSInput<a class="anchor" href="#LSInput">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>org.w3c.dom.ls.LSInput</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getBaseURI</code></td><td><code>getBaseURI()</code></td><td><code>String getBaseURI()</code></td></tr><tr><td><code>getByteStream</code></td><td><code>getByteStream()</code></td><td><code>InputStream getByteStream()</code></td></tr><tr><td><code>getCertifiedText</code></td><td><code>getCertifiedText()</code></td><td><code>boolean getCertifiedText()</code></td></tr><tr><td><code>getCharacterStream</code></td><td><code>getCharacterStream()</code></td><td><code>Reader getCharacterStream()</code></td></tr><tr><td><code>getEncoding</code></td><td><code>getEncoding()</code></td><td><code>String getEncoding()</code></td></tr><tr><td><code>getPublicId</code></td><td><code>getPublicId()</code></td><td><code>String getPublicId()</code></td></tr><tr><td><code>getStringData</code></td><td><code>getStringData()</code></td><td><code>String getStringData()</code></td></tr><tr><td><code>getSystemId</code></td><td><code>getSystemId()</code></td><td><code>String getSystemId()</code></td></tr><tr><td><code>setBaseURI</code></td><td><code>setBaseURI(baseURI)</code></td><td><code>void setBaseURI(String baseURI)</code></td></tr><tr><td><code>setByteStream</code></td><td><code>setByteStream(byteStream)</code></td><td><code>void setByteStream(InputStream byteStream)</code></td></tr><tr><td><code>setCertifiedText</code></td><td><code>setCertifiedText(certifiedText)</code></td><td><code>void setCertifiedText(boolean certifiedText)</code></td></tr><tr><td><code>setCharacterStream</code></td><td><code>setCharacterStream(characterStream)</code></td><td><code>void setCharacterStream(Reader characterStream)</code></td></tr><tr><td><code>setEncoding</code></td><td><code>setEncoding(encoding)</code></td><td><code>void setEncoding(String encoding)</code></td></tr><tr><td><code>setPublicId</code></td><td><code>setPublicId(publicId)</code></td><td><code>void setPublicId(String publicId)</code></td></tr><tr><td><code>setStringData</code></td><td><code>setStringData(stringData)</code></td><td><code>void setStringData(String stringData)</code></td></tr><tr><td><code>setSystemId</code></td><td><code>setSystemId(systemId)</code></td><td><code>void setSystemId(String systemId)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="LSLoadEvent">LSLoadEvent<a class="anchor" href="#LSLoadEvent">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>org.w3c.dom.ls.LSLoadEvent</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-org.w3c.dom.events.html#Event">Event</a></p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>CAPTURING_PHASE</code></td><td><code>short</code></td><td>constant · static</td><td><code>o.CAPTURING_PHASE</code></td></tr><tr><td><code>AT_TARGET</code></td><td><code>short</code></td><td>constant · static</td><td><code>o.AT_TARGET</code></td></tr><tr><td><code>BUBBLING_PHASE</code></td><td><code>short</code></td><td>constant · static</td><td><code>o.BUBBLING_PHASE</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getBubbles</code></td><td><code>getBubbles()</code></td><td><code>boolean getBubbles()</code></td></tr><tr><td><code>getCancelable</code></td><td><code>getCancelable()</code></td><td><code>boolean getCancelable()</code></td></tr><tr><td><code>getCurrentTarget</code></td><td><code>getCurrentTarget()</code></td><td><code>EventTarget getCurrentTarget()</code></td></tr><tr><td><code>getEventPhase</code></td><td><code>getEventPhase()</code></td><td><code>short getEventPhase()</code></td></tr><tr><td><code>getInput</code></td><td><code>getInput()</code></td><td><code>LSInput getInput()</code></td></tr><tr><td><code>getNewDocument</code></td><td><code>getNewDocument()</code></td><td><code>Document getNewDocument()</code></td></tr><tr><td><code>getTarget</code></td><td><code>getTarget()</code></td><td><code>EventTarget getTarget()</code></td></tr><tr><td><code>getTimeStamp</code></td><td><code>getTimeStamp()</code></td><td><code>long getTimeStamp()</code></td></tr><tr><td><code>getType</code></td><td><code>getType()</code></td><td><code>String getType()</code></td></tr><tr><td><code>initEvent</code></td><td><code>initEvent(eventTypeArg,canBubbleArg,cancelableArg)</code></td><td><code>void initEvent(String eventTypeArg, boolean canBubbleArg, boolean cancelableArg)</code></td></tr><tr><td><code>preventDefault</code></td><td><code>preventDefault()</code></td><td><code>void preventDefault()</code></td></tr><tr><td><code>stopPropagation</code></td><td><code>stopPropagation()</code></td><td><code>void stopPropagation()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="LSOutput">LSOutput<a class="anchor" href="#LSOutput">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>org.w3c.dom.ls.LSOutput</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getByteStream</code></td><td><code>getByteStream()</code></td><td><code>OutputStream getByteStream()</code></td></tr><tr><td><code>getCharacterStream</code></td><td><code>getCharacterStream()</code></td><td><code>Writer getCharacterStream()</code></td></tr><tr><td><code>getEncoding</code></td><td><code>getEncoding()</code></td><td><code>String getEncoding()</code></td></tr><tr><td><code>getSystemId</code></td><td><code>getSystemId()</code></td><td><code>String getSystemId()</code></td></tr><tr><td><code>setByteStream</code></td><td><code>setByteStream(byteStream)</code></td><td><code>void setByteStream(OutputStream byteStream)</code></td></tr><tr><td><code>setCharacterStream</code></td><td><code>setCharacterStream(characterStream)</code></td><td><code>void setCharacterStream(Writer characterStream)</code></td></tr><tr><td><code>setEncoding</code></td><td><code>setEncoding(encoding)</code></td><td><code>void setEncoding(String encoding)</code></td></tr><tr><td><code>setSystemId</code></td><td><code>setSystemId(systemId)</code></td><td><code>void setSystemId(String systemId)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="LSParser">LSParser<a class="anchor" href="#LSParser">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>org.w3c.dom.ls.LSParser</code></span></summary><div class="clsbody">
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>ACTION_APPEND_AS_CHILDREN</code></td><td><code>short</code></td><td>constant · static</td><td><code>o.ACTION_APPEND_AS_CHILDREN</code></td></tr><tr><td><code>ACTION_REPLACE_CHILDREN</code></td><td><code>short</code></td><td>constant · static</td><td><code>o.ACTION_REPLACE_CHILDREN</code></td></tr><tr><td><code>ACTION_INSERT_BEFORE</code></td><td><code>short</code></td><td>constant · static</td><td><code>o.ACTION_INSERT_BEFORE</code></td></tr><tr><td><code>ACTION_INSERT_AFTER</code></td><td><code>short</code></td><td>constant · static</td><td><code>o.ACTION_INSERT_AFTER</code></td></tr><tr><td><code>ACTION_REPLACE</code></td><td><code>short</code></td><td>constant · static</td><td><code>o.ACTION_REPLACE</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>abort</code></td><td><code>abort()</code></td><td><code>void abort()</code></td></tr><tr><td><code>getAsync</code></td><td><code>getAsync()</code></td><td><code>boolean getAsync()</code></td></tr><tr><td><code>getBusy</code></td><td><code>getBusy()</code></td><td><code>boolean getBusy()</code></td></tr><tr><td><code>getDomConfig</code></td><td><code>getDomConfig()</code></td><td><code>DOMConfiguration getDomConfig()</code></td></tr><tr><td><code>getFilter</code></td><td><code>getFilter()</code></td><td><code>LSParserFilter getFilter()</code></td></tr><tr><td><code>parse</code></td><td><code>parse(input)</code></td><td><code>Document parse(LSInput input)</code></td></tr><tr><td><code>parseURI</code></td><td><code>parseURI(uri)</code></td><td><code>Document parseURI(String uri)</code></td></tr><tr><td><code>parseWithContext</code></td><td><code>parseWithContext(input,contextArg,action)</code></td><td><code>Node parseWithContext(LSInput input, Node contextArg, short action)</code></td></tr><tr><td><code>setFilter</code></td><td><code>setFilter(filter)</code></td><td><code>void setFilter(LSParserFilter filter)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="LSParserFilter">LSParserFilter<a class="anchor" href="#LSParserFilter">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>org.w3c.dom.ls.LSParserFilter</code></span></summary><div class="clsbody">
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>FILTER_ACCEPT</code></td><td><code>short</code></td><td>constant · static</td><td><code>o.FILTER_ACCEPT</code></td></tr><tr><td><code>FILTER_REJECT</code></td><td><code>short</code></td><td>constant · static</td><td><code>o.FILTER_REJECT</code></td></tr><tr><td><code>FILTER_SKIP</code></td><td><code>short</code></td><td>constant · static</td><td><code>o.FILTER_SKIP</code></td></tr><tr><td><code>FILTER_INTERRUPT</code></td><td><code>short</code></td><td>constant · static</td><td><code>o.FILTER_INTERRUPT</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>acceptNode</code></td><td><code>acceptNode(nodeArg)</code></td><td><code>short acceptNode(Node nodeArg)</code></td></tr><tr><td><code>getWhatToShow</code></td><td><code>getWhatToShow()</code></td><td><code>int getWhatToShow()</code></td></tr><tr><td><code>startElement</code></td><td><code>startElement(elementArg)</code></td><td><code>short startElement(Element elementArg)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="LSProgressEvent">LSProgressEvent<a class="anchor" href="#LSProgressEvent">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>org.w3c.dom.ls.LSProgressEvent</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-org.w3c.dom.events.html#Event">Event</a></p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>CAPTURING_PHASE</code></td><td><code>short</code></td><td>constant · static</td><td><code>o.CAPTURING_PHASE</code></td></tr><tr><td><code>AT_TARGET</code></td><td><code>short</code></td><td>constant · static</td><td><code>o.AT_TARGET</code></td></tr><tr><td><code>BUBBLING_PHASE</code></td><td><code>short</code></td><td>constant · static</td><td><code>o.BUBBLING_PHASE</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getBubbles</code></td><td><code>getBubbles()</code></td><td><code>boolean getBubbles()</code></td></tr><tr><td><code>getCancelable</code></td><td><code>getCancelable()</code></td><td><code>boolean getCancelable()</code></td></tr><tr><td><code>getCurrentTarget</code></td><td><code>getCurrentTarget()</code></td><td><code>EventTarget getCurrentTarget()</code></td></tr><tr><td><code>getEventPhase</code></td><td><code>getEventPhase()</code></td><td><code>short getEventPhase()</code></td></tr><tr><td><code>getInput</code></td><td><code>getInput()</code></td><td><code>LSInput getInput()</code></td></tr><tr><td><code>getPosition</code></td><td><code>getPosition()</code></td><td><code>int getPosition()</code></td></tr><tr><td><code>getTarget</code></td><td><code>getTarget()</code></td><td><code>EventTarget getTarget()</code></td></tr><tr><td><code>getTimeStamp</code></td><td><code>getTimeStamp()</code></td><td><code>long getTimeStamp()</code></td></tr><tr><td><code>getTotalSize</code></td><td><code>getTotalSize()</code></td><td><code>int getTotalSize()</code></td></tr><tr><td><code>getType</code></td><td><code>getType()</code></td><td><code>String getType()</code></td></tr><tr><td><code>initEvent</code></td><td><code>initEvent(eventTypeArg,canBubbleArg,cancelableArg)</code></td><td><code>void initEvent(String eventTypeArg, boolean canBubbleArg, boolean cancelableArg)</code></td></tr><tr><td><code>preventDefault</code></td><td><code>preventDefault()</code></td><td><code>void preventDefault()</code></td></tr><tr><td><code>stopPropagation</code></td><td><code>stopPropagation()</code></td><td><code>void stopPropagation()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="LSResourceResolver">LSResourceResolver<a class="anchor" href="#LSResourceResolver">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>org.w3c.dom.ls.LSResourceResolver</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>resolveResource</code></td><td><code>resolveResource(type,namespaceURI,publicId,systemId,baseURI)</code></td><td><code>LSInput resolveResource(String type, String namespaceURI, String publicId, String systemId, String baseURI)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="LSSerializer">LSSerializer<a class="anchor" href="#LSSerializer">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>org.w3c.dom.ls.LSSerializer</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getDomConfig</code></td><td><code>getDomConfig()</code></td><td><code>DOMConfiguration getDomConfig()</code></td></tr><tr><td><code>getFilter</code></td><td><code>getFilter()</code></td><td><code>LSSerializerFilter getFilter()</code></td></tr><tr><td><code>getNewLine</code></td><td><code>getNewLine()</code></td><td><code>String getNewLine()</code></td></tr><tr><td><code>setFilter</code></td><td><code>setFilter(filter)</code></td><td><code>void setFilter(LSSerializerFilter filter)</code></td></tr><tr><td><code>setNewLine</code></td><td><code>setNewLine(newLine)</code></td><td><code>void setNewLine(String newLine)</code></td></tr><tr><td><code>write</code></td><td><code>write(nodeArg,destination)</code></td><td><code>boolean write(Node nodeArg, LSOutput destination)</code></td></tr><tr><td><code>writeToString</code></td><td><code>writeToString(nodeArg)</code></td><td><code>String writeToString(Node nodeArg)</code></td></tr><tr><td><code>writeToURI</code></td><td><code>writeToURI(nodeArg,uri)</code></td><td><code>boolean writeToURI(Node nodeArg, String uri)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="LSSerializerFilter">LSSerializerFilter<a class="anchor" href="#LSSerializerFilter">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>org.w3c.dom.ls.LSSerializerFilter</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-org.w3c.dom.traversal.html#NodeFilter">NodeFilter</a></p>
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>FILTER_ACCEPT</code></td><td><code>short</code></td><td>constant · static</td><td><code>o.FILTER_ACCEPT</code></td></tr><tr><td><code>FILTER_REJECT</code></td><td><code>short</code></td><td>constant · static</td><td><code>o.FILTER_REJECT</code></td></tr><tr><td><code>FILTER_SKIP</code></td><td><code>short</code></td><td>constant · static</td><td><code>o.FILTER_SKIP</code></td></tr><tr><td><code>SHOW_ALL</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.SHOW_ALL</code></td></tr><tr><td><code>SHOW_ELEMENT</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.SHOW_ELEMENT</code></td></tr><tr><td><code>SHOW_ATTRIBUTE</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.SHOW_ATTRIBUTE</code></td></tr><tr><td><code>SHOW_TEXT</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.SHOW_TEXT</code></td></tr><tr><td><code>SHOW_CDATA_SECTION</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.SHOW_CDATA_SECTION</code></td></tr><tr><td><code>SHOW_ENTITY_REFERENCE</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.SHOW_ENTITY_REFERENCE</code></td></tr><tr><td><code>SHOW_ENTITY</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.SHOW_ENTITY</code></td></tr><tr><td><code>SHOW_PROCESSING_INSTRUCTION</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.SHOW_PROCESSING_INSTRUCTION</code></td></tr><tr><td><code>SHOW_COMMENT</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.SHOW_COMMENT</code></td></tr><tr><td><code>SHOW_DOCUMENT</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.SHOW_DOCUMENT</code></td></tr><tr><td><code>SHOW_DOCUMENT_TYPE</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.SHOW_DOCUMENT_TYPE</code></td></tr><tr><td><code>SHOW_DOCUMENT_FRAGMENT</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.SHOW_DOCUMENT_FRAGMENT</code></td></tr><tr><td><code>SHOW_NOTATION</code></td><td><code>int</code></td><td>constant · static</td><td><code>o.SHOW_NOTATION</code></td></tr></tbody></table></div>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>acceptNode</code></td><td><code>acceptNode(n)</code></td><td><code>short acceptNode(Node n)</code></td></tr><tr><td><code>getWhatToShow</code></td><td><code>getWhatToShow()</code></td><td><code>int getWhatToShow()</code></td></tr></tbody></table></div>
+</div></details>
+
+<div class="pager"></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

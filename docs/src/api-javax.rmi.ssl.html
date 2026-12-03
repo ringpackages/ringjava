@@ -1,0 +1,27 @@
+---
+title: javax.rmi.ssl
+lead: 2 classes of the module java.rmi.
+---
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.rmi.ssl"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#SslRMIClientSocketFactory">SslRMIClientSocketFactory</a> <a href="#SslRMIServerSocketFactory">SslRMIServerSocketFactory</a> </div>
+<h2 id="SslRMIClientSocketFactory">SslRMIClientSocketFactory<a class="anchor" href="#SslRMIClientSocketFactory">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.rmi.ssl.SslRMIClientSocketFactory</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.rmi.server.html#RMIClientSocketFactory">RMIClientSocketFactory</a>, <a href="api-java.io.html#Serializable">Serializable</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new SslRMIClientSocketFactory()</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new SslRMIClientSocketFactory(args)</code> uses the constructor with the fewest parameters (at least one); <code>new SslRMIClientSocketFactory</code> makes the object with the constructor without parameters; the others: <code>(new SslRMIClientSocketFactory).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>createSocket</code></td><td><code>createSocket(host,port)</code></td><td><code>Socket createSocket(String host, int port)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="SslRMIServerSocketFactory">SslRMIServerSocketFactory<a class="anchor" href="#SslRMIServerSocketFactory">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.rmi.ssl.SslRMIServerSocketFactory</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.rmi.server.html#RMIServerSocketFactory">RMIServerSocketFactory</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new SslRMIServerSocketFactory()</code></td></tr><tr><td><code>new SslRMIServerSocketFactory(String[] enabledCipherSuites, String[] enabledProtocols, boolean needClientAuth)</code></td></tr><tr><td><code>new SslRMIServerSocketFactory(SSLContext context, String[] enabledCipherSuites, String[] enabledProtocols, boolean needClientAuth)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new SslRMIServerSocketFactory(args)</code> uses the constructor with the fewest parameters (at least one); <code>new SslRMIServerSocketFactory</code> makes the object with the constructor without parameters; the others: <code>(new SslRMIServerSocketFactory).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>createServerSocket</code></td><td><code>createServerSocket(port)</code></td><td><code>ServerSocket createServerSocket(int port)</code></td></tr><tr><td><code>getEnabledCipherSuites</code></td><td><code>getEnabledCipherSuites()</code></td><td><code>String[] getEnabledCipherSuites()</code></td></tr><tr><td><code>getEnabledProtocols</code></td><td><code>getEnabledProtocols()</code></td><td><code>String[] getEnabledProtocols()</code></td></tr><tr><td><code>getNeedClientAuth</code></td><td><code>getNeedClientAuth()</code></td><td><code>boolean getNeedClientAuth()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>

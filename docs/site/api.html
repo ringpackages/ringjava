@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class reference · RingJava</title>
+<meta name="description" content="Every Java class that RingJava makes a Ring class for: 4106 classes, interfaces and enums in 181 packages.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">J</span>RingJava<small>for Ring</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<a href="distribution.html">Installing and distributing</a>
+<a href="concepts.html">Core concepts</a>
+<h4>Using Java</h4>
+<a href="core-api.html">Core API</a>
+<a href="callbacks-threads.html">Callbacks and threads</a>
+<a href="gui.html">Windows and events</a>
+<h4>Tutorials</h4>
+<a href="tutorials.html">Tutorials home</a>
+<a href="tut-01-first-look.html">A first look</a>
+<a href="tut-02-text.html">Text</a>
+<a href="tut-03-numbers.html">Numbers</a>
+<a href="tut-04-collections.html">Collections and streams</a>
+<a href="tut-05-dates.html">Dates and times</a>
+<a href="tut-06-files.html">Files and folders</a>
+<a href="tut-07-errors.html">When things go wrong</a>
+<a href="tut-08-callbacks.html">Ring code that Java runs</a>
+<a href="tut-09-threads.html">Threads</a>
+<a href="tut-10-http.html">HTTP</a>
+<a href="tut-11-security.html">Hashing and encryption</a>
+<a href="tut-12-database.html">A database</a>
+<a href="tut-13-json.html">JSON with Jackson</a>
+<a href="tut-14-html.html">HTML with jsoup</a>
+<a href="tut-15-own-class.html">Your own Java class</a>
+<a href="tut-16-window.html">A first window</a>
+<a href="tut-17-controls.html">Controls</a>
+<a href="tut-18-layouts.html">Layouts</a>
+<a href="tut-19-menus-dialogs.html">Menus and dialogs</a>
+<a href="tut-20-painting.html">Drawing and images</a>
+<a href="tut-21-animation.html">Animation</a>
+<h4>Samples</h4>
+<a href="applications.html">Applications</a>
+<a href="samples.html">Samples with their output</a>
+<a href="gallery-gui.html">Swing samples</a>
+<a href="gallery-javafx.html">JavaFX sample</a>
+<h4>The Java ecosystem</h4>
+<a href="maven.html">Maven packages</a>
+<a href="jdbc.html">Databases</a>
+<a href="javafx.html">JavaFX</a>
+<h4>Reference</h4>
+<a href="api.html" class="cur">Class reference</a>
+<h4>Inside</h4>
+<a href="rules-and-limits.html">Rules and limits</a>
+<a href="how-it-works.html">How it works</a>
+<a href="generator.html">The generator</a>
+<a href="testing.html">Tests</a>
+</nav>
+<main>
+<article>
+<h1>Class reference</h1><p class="lead">Every Java class that RingJava makes a Ring class for: 4106 classes, interfaces and enums in 181 packages.</p>
+
+
+<p>Each entry shows the Java class, its constructors, fields and methods, and the way to call each one from Ring. Name a package in <code>using { }</code> to load its classes:</p>
+<pre><code>using {
+	"java.util"
+}</code></pre>
+<h2 id="reading">Reading the Ring call column<a class="anchor" href="#reading">#</a></h2>
+<ul>
+<li><code>name(p1,p2)</code>: a method that has one number of parameters takes them in order.</li>
+<li><code>name(NULL)</code>, <code>name(value)</code>, <code>name([v1,v2])</code>, <code>name([ :param = v ])</code>: a method with several numbers of parameters is one Ring method with one argument: <code>NULL</code> for none, a value for one, a list for several, or a list of named values.</li>
+<li>A name with <code>@</code> (<code>@get</code>) is a Java name that Ring does not accept after a dot, or that every Java object already has in Ring.</li>
+<li>Static methods are called on the global object of the class (<code>Math.max(3,9)</code>) or on any object of it.</li>
+</ul>
+<h2 id="packages">Packages<a class="anchor" href="#packages">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Package</th><th>Types</th><th>Module</th></tr></thead><tbody>
+<tr><td><a href="api-com.sun.net.httpserver.html">com.sun.net.httpserver</a></td><td>22</td><td><code>jdk.httpserver</code></td></tr>
+<tr><td><a href="api-com.sun.net.httpserver.spi.html">com.sun.net.httpserver.spi</a></td><td>1</td><td><code>jdk.httpserver</code></td></tr>
+<tr><td><a href="api-java.applet.html">java.applet</a></td><td>4</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-java.awt.html">java.awt</a></td><td>132</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-java.awt.color.html">java.awt.color</a></td><td>7</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-java.awt.datatransfer.html">java.awt.datatransfer</a></td><td>12</td><td><code>java.datatransfer</code></td></tr>
+<tr><td><a href="api-java.awt.desktop.html">java.awt.desktop</a></td><td>30</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-java.awt.dnd.html">java.awt.dnd</a></td><td>22</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-java.awt.event.html">java.awt.event</a></td><td>44</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-java.awt.font.html">java.awt.font</a></td><td>20</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-java.awt.geom.html">java.awt.geom</a></td><td>36</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-java.awt.im.html">java.awt.im</a></td><td>4</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-java.awt.im.spi.html">java.awt.im.spi</a></td><td>3</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-java.awt.image.html">java.awt.image</a></td><td>55</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-java.awt.image.renderable.html">java.awt.image.renderable</a></td><td>7</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-java.awt.print.html">java.awt.print</a></td><td>10</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-java.beans.html">java.beans</a></td><td>37</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-java.beans.beancontext.html">java.beans.beancontext</a></td><td>18</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-java.io.html">java.io</a></td><td>85</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.lang.html">java.lang</a></td><td>124</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.lang.annotation.html">java.lang.annotation</a></td><td>6</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.lang.classfile.html">java.lang.classfile</a></td><td>102</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.lang.classfile.attribute.html">java.lang.classfile.attribute</a></td><td>55</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.lang.classfile.constantpool.html">java.lang.classfile.constantpool</a></td><td>26</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.lang.classfile.instruction.html">java.lang.classfile.instruction</a></td><td>37</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.lang.constant.html">java.lang.constant</a></td><td>12</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.lang.foreign.html">java.lang.foreign</a></td><td>25</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.lang.invoke.html">java.lang.invoke</a></td><td>25</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.lang.management.html">java.lang.management</a></td><td>20</td><td><code>java.management</code></td></tr>
+<tr><td><a href="api-java.lang.module.html">java.lang.module</a></td><td>19</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.lang.ref.html">java.lang.ref</a></td><td>7</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.lang.reflect.html">java.lang.reflect</a></td><td>34</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.lang.runtime.html">java.lang.runtime</a></td><td>3</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.math.html">java.math</a></td><td>4</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.net.html">java.net</a></td><td>66</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.net.http.html">java.net.http</a></td><td>22</td><td><code>java.net.http</code></td></tr>
+<tr><td><a href="api-java.net.spi.html">java.net.spi</a></td><td>5</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.nio.html">java.nio</a></td><td>14</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.nio.channels.html">java.nio.channels</a></td><td>56</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.nio.channels.spi.html">java.nio.channels.spi</a></td><td>6</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.nio.charset.html">java.nio.charset</a></td><td>12</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.nio.charset.spi.html">java.nio.charset.spi</a></td><td>1</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.nio.file.html">java.nio.file</a></td><td>47</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.nio.file.attribute.html">java.nio.file.attribute</a></td><td>25</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.nio.file.spi.html">java.nio.file.spi</a></td><td>2</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.rmi.html">java.rmi</a></td><td>20</td><td><code>java.rmi</code></td></tr>
+<tr><td><a href="api-java.rmi.dgc.html">java.rmi.dgc</a></td><td>3</td><td><code>java.rmi</code></td></tr>
+<tr><td><a href="api-java.rmi.registry.html">java.rmi.registry</a></td><td>3</td><td><code>java.rmi</code></td></tr>
+<tr><td><a href="api-java.rmi.server.html">java.rmi.server</a></td><td>27</td><td><code>java.rmi</code></td></tr>
+<tr><td><a href="api-java.security.html">java.security</a></td><td>98</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.security.cert.html">java.security.cert</a></td><td>52</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.security.interfaces.html">java.security.interfaces</a></td><td>19</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.security.spec.html">java.security.spec</a></td><td>35</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.sql.html">java.sql</a></td><td>55</td><td><code>java.sql</code></td></tr>
+<tr><td><a href="api-java.text.html">java.text</a></td><td>35</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.text.spi.html">java.text.spi</a></td><td>6</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.time.html">java.time</a></td><td>19</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.time.chrono.html">java.time.chrono</a></td><td>21</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.time.format.html">java.time.format</a></td><td>8</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.time.temporal.html">java.time.temporal</a></td><td>16</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.time.zone.html">java.time.zone</a></td><td>6</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.util.html">java.util</a></td><td>134</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.util.concurrent.html">java.util.concurrent</a></td><td>81</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.util.concurrent.atomic.html">java.util.concurrent.atomic</a></td><td>16</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.util.concurrent.locks.html">java.util.concurrent.locks</a></td><td>14</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.util.function.html">java.util.function</a></td><td>43</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.util.jar.html">java.util.jar</a></td><td>8</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.util.logging.html">java.util.logging</a></td><td>17</td><td><code>java.logging</code></td></tr>
+<tr><td><a href="api-java.util.prefs.html">java.util.prefs</a></td><td>9</td><td><code>java.prefs</code></td></tr>
+<tr><td><a href="api-java.util.random.html">java.util.random</a></td><td>7</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.util.regex.html">java.util.regex</a></td><td>4</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.util.spi.html">java.util.spi</a></td><td>10</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.util.stream.html">java.util.stream</a></td><td>21</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-java.util.zip.html">java.util.zip</a></td><td>21</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-javax.accessibility.html">javax.accessibility</a></td><td>28</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.annotation.processing.html">javax.annotation.processing</a></td><td>9</td><td><code>java.compiler</code></td></tr>
+<tr><td><a href="api-javax.crypto.html">javax.crypto</a></td><td>35</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-javax.crypto.interfaces.html">javax.crypto.interfaces</a></td><td>4</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-javax.crypto.spec.html">javax.crypto.spec</a></td><td>22</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-javax.imageio.html">javax.imageio</a></td><td>11</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.imageio.event.html">javax.imageio.event</a></td><td>5</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.imageio.metadata.html">javax.imageio.metadata</a></td><td>6</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.imageio.plugins.bmp.html">javax.imageio.plugins.bmp</a></td><td>1</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.imageio.plugins.jpeg.html">javax.imageio.plugins.jpeg</a></td><td>4</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.imageio.plugins.tiff.html">javax.imageio.plugins.tiff</a></td><td>12</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.imageio.spi.html">javax.imageio.spi</a></td><td>11</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.imageio.stream.html">javax.imageio.stream</a></td><td>11</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.lang.model.html">javax.lang.model</a></td><td>3</td><td><code>java.compiler</code></td></tr>
+<tr><td><a href="api-javax.lang.model.element.html">javax.lang.model.element</a></td><td>29</td><td><code>java.compiler</code></td></tr>
+<tr><td><a href="api-javax.lang.model.type.html">javax.lang.model.type</a></td><td>18</td><td><code>java.compiler</code></td></tr>
+<tr><td><a href="api-javax.lang.model.util.html">javax.lang.model.util</a></td><td>59</td><td><code>java.compiler</code></td></tr>
+<tr><td><a href="api-javax.management.html">javax.management</a></td><td>70</td><td><code>java.management</code></td></tr>
+<tr><td><a href="api-javax.management.loading.html">javax.management.loading</a></td><td>3</td><td><code>java.management</code></td></tr>
+<tr><td><a href="api-javax.management.modelmbean.html">javax.management.modelmbean</a></td><td>12</td><td><code>java.management</code></td></tr>
+<tr><td><a href="api-javax.management.monitor.html">javax.management.monitor</a></td><td>10</td><td><code>java.management</code></td></tr>
+<tr><td><a href="api-javax.management.openmbean.html">javax.management.openmbean</a></td><td>25</td><td><code>java.management</code></td></tr>
+<tr><td><a href="api-javax.management.relation.html">javax.management.relation</a></td><td>27</td><td><code>java.management</code></td></tr>
+<tr><td><a href="api-javax.management.remote.html">javax.management.remote</a></td><td>18</td><td><code>java.management</code></td></tr>
+<tr><td><a href="api-javax.management.timer.html">javax.management.timer</a></td><td>3</td><td><code>java.management</code></td></tr>
+<tr><td><a href="api-javax.naming.html">javax.naming</a></td><td>41</td><td><code>java.naming</code></td></tr>
+<tr><td><a href="api-javax.naming.directory.html">javax.naming.directory</a></td><td>18</td><td><code>java.naming</code></td></tr>
+<tr><td><a href="api-javax.naming.event.html">javax.naming.event</a></td><td>7</td><td><code>java.naming</code></td></tr>
+<tr><td><a href="api-javax.naming.ldap.html">javax.naming.ldap</a></td><td>22</td><td><code>java.naming</code></td></tr>
+<tr><td><a href="api-javax.naming.ldap.spi.html">javax.naming.ldap.spi</a></td><td>2</td><td><code>java.naming</code></td></tr>
+<tr><td><a href="api-javax.naming.spi.html">javax.naming.spi</a></td><td>12</td><td><code>java.naming</code></td></tr>
+<tr><td><a href="api-javax.net.html">javax.net</a></td><td>2</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-javax.net.ssl.html">javax.net.ssl</a></td><td>43</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-javax.print.html">javax.print</a></td><td>25</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.print.attribute.html">javax.print.attribute</a></td><td>26</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.print.attribute.standard.html">javax.print.attribute.standard</a></td><td>77</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.print.event.html">javax.print.event</a></td><td>8</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.rmi.ssl.html">javax.rmi.ssl</a></td><td>2</td><td><code>java.rmi</code></td></tr>
+<tr><td><a href="api-javax.script.html">javax.script</a></td><td>12</td><td><code>java.scripting</code></td></tr>
+<tr><td><a href="api-javax.security.auth.html">javax.security.auth</a></td><td>8</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-javax.security.auth.callback.html">javax.security.auth.callback</a></td><td>10</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-javax.security.auth.kerberos.html">javax.security.auth.kerberos</a></td><td>8</td><td><code>java.security.jgss</code></td></tr>
+<tr><td><a href="api-javax.security.auth.login.html">javax.security.auth.login</a></td><td>15</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-javax.security.auth.spi.html">javax.security.auth.spi</a></td><td>1</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-javax.security.auth.x500.html">javax.security.auth.x500</a></td><td>2</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-javax.security.cert.html">javax.security.cert</a></td><td>7</td><td><code>java.base</code></td></tr>
+<tr><td><a href="api-javax.security.sasl.html">javax.security.sasl</a></td><td>10</td><td><code>java.security.sasl</code></td></tr>
+<tr><td><a href="api-javax.sound.html">javax.sound</a></td><td>1</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.sound.midi.html">javax.sound.midi</a></td><td>28</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.sound.midi.spi.html">javax.sound.midi.spi</a></td><td>4</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.sound.sampled.html">javax.sound.sampled</a></td><td>34</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.sound.sampled.spi.html">javax.sound.sampled.spi</a></td><td>4</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.sql.html">javax.sql</a></td><td>19</td><td><code>java.sql</code></td></tr>
+<tr><td><a href="api-javax.sql.rowset.html">javax.sql.rowset</a></td><td>12</td><td><code>java.sql.rowset</code></td></tr>
+<tr><td><a href="api-javax.sql.rowset.serial.html">javax.sql.rowset.serial</a></td><td>10</td><td><code>java.sql.rowset</code></td></tr>
+<tr><td><a href="api-javax.sql.rowset.spi.html">javax.sql.rowset.spi</a></td><td>8</td><td><code>java.sql.rowset</code></td></tr>
+<tr><td><a href="api-javax.swing.html">javax.swing</a></td><td>170</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.swing.border.html">javax.swing.border</a></td><td>11</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.swing.colorchooser.html">javax.swing.colorchooser</a></td><td>4</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.swing.event.html">javax.swing.event</a></td><td>49</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.swing.filechooser.html">javax.swing.filechooser</a></td><td>4</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.swing.plaf.html">javax.swing.plaf</a></td><td>49</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.swing.plaf.basic.html">javax.swing.plaf.basic</a></td><td>151</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.swing.plaf.metal.html">javax.swing.plaf.metal</a></td><td>61</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.swing.plaf.multi.html">javax.swing.plaf.multi</a></td><td>31</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.swing.plaf.nimbus.html">javax.swing.plaf.nimbus</a></td><td>4</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.swing.plaf.synth.html">javax.swing.plaf.synth</a></td><td>51</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.swing.table.html">javax.swing.table</a></td><td>13</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.swing.text.html">javax.swing.text</a></td><td>115</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.swing.text.html.html">javax.swing.text.html</a></td><td>43</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.swing.text.html.parser.html">javax.swing.text.html.parser</a></td><td>10</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.swing.text.rtf.html">javax.swing.text.rtf</a></td><td>1</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.swing.tree.html">javax.swing.tree</a></td><td>20</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.swing.undo.html">javax.swing.undo</a></td><td>9</td><td><code>java.desktop</code></td></tr>
+<tr><td><a href="api-javax.tools.html">javax.tools</a></td><td>24</td><td><code>java.compiler</code></td></tr>
+<tr><td><a href="api-javax.xml.html">javax.xml</a></td><td>1</td><td><code>java.xml</code></td></tr>
+<tr><td><a href="api-javax.xml.catalog.html">javax.xml.catalog</a></td><td>8</td><td><code>java.xml</code></td></tr>
+<tr><td><a href="api-javax.xml.crypto.html">javax.xml.crypto</a></td><td>15</td><td><code>java.xml.crypto</code></td></tr>
+<tr><td><a href="api-javax.xml.crypto.dom.html">javax.xml.crypto.dom</a></td><td>3</td><td><code>java.xml.crypto</code></td></tr>
+<tr><td><a href="api-javax.xml.crypto.dsig.html">javax.xml.crypto.dsig</a></td><td>18</td><td><code>java.xml.crypto</code></td></tr>
+<tr><td><a href="api-javax.xml.crypto.dsig.dom.html">javax.xml.crypto.dsig.dom</a></td><td>2</td><td><code>java.xml.crypto</code></td></tr>
+<tr><td><a href="api-javax.xml.crypto.dsig.keyinfo.html">javax.xml.crypto.dsig.keyinfo</a></td><td>8</td><td><code>java.xml.crypto</code></td></tr>
+<tr><td><a href="api-javax.xml.crypto.dsig.spec.html">javax.xml.crypto.dsig.spec</a></td><td>12</td><td><code>java.xml.crypto</code></td></tr>
+<tr><td><a href="api-javax.xml.datatype.html">javax.xml.datatype</a></td><td>6</td><td><code>java.xml</code></td></tr>
+<tr><td><a href="api-javax.xml.namespace.html">javax.xml.namespace</a></td><td>2</td><td><code>java.xml</code></td></tr>
+<tr><td><a href="api-javax.xml.parsers.html">javax.xml.parsers</a></td><td>6</td><td><code>java.xml</code></td></tr>
+<tr><td><a href="api-javax.xml.stream.html">javax.xml.stream</a></td><td>15</td><td><code>java.xml</code></td></tr>
+<tr><td><a href="api-javax.xml.stream.events.html">javax.xml.stream.events</a></td><td>14</td><td><code>java.xml</code></td></tr>
+<tr><td><a href="api-javax.xml.stream.util.html">javax.xml.stream.util</a></td><td>4</td><td><code>java.xml</code></td></tr>
+<tr><td><a href="api-javax.xml.transform.html">javax.xml.transform</a></td><td>12</td><td><code>java.xml</code></td></tr>
+<tr><td><a href="api-javax.xml.transform.dom.html">javax.xml.transform.dom</a></td><td>3</td><td><code>java.xml</code></td></tr>
+<tr><td><a href="api-javax.xml.transform.sax.html">javax.xml.transform.sax</a></td><td>5</td><td><code>java.xml</code></td></tr>
+<tr><td><a href="api-javax.xml.transform.stax.html">javax.xml.transform.stax</a></td><td>2</td><td><code>java.xml</code></td></tr>
+<tr><td><a href="api-javax.xml.transform.stream.html">javax.xml.transform.stream</a></td><td>2</td><td><code>java.xml</code></td></tr>
+<tr><td><a href="api-javax.xml.validation.html">javax.xml.validation</a></td><td>7</td><td><code>java.xml</code></td></tr>
+<tr><td><a href="api-javax.xml.xpath.html">javax.xml.xpath</a></td><td>14</td><td><code>java.xml</code></td></tr>
+<tr><td><a href="api-org.ietf.jgss.html">org.ietf.jgss</a></td><td>8</td><td><code>java.security.jgss</code></td></tr>
+<tr><td><a href="api-org.w3c.dom.html">org.w3c.dom</a></td><td>29</td><td><code>java.xml</code></td></tr>
+<tr><td><a href="api-org.w3c.dom.bootstrap.html">org.w3c.dom.bootstrap</a></td><td>1</td><td><code>java.xml</code></td></tr>
+<tr><td><a href="api-org.w3c.dom.events.html">org.w3c.dom.events</a></td><td>8</td><td><code>java.xml</code></td></tr>
+<tr><td><a href="api-org.w3c.dom.ls.html">org.w3c.dom.ls</a></td><td>11</td><td><code>java.xml</code></td></tr>
+<tr><td><a href="api-org.w3c.dom.ranges.html">org.w3c.dom.ranges</a></td><td>3</td><td><code>java.xml</code></td></tr>
+<tr><td><a href="api-org.w3c.dom.traversal.html">org.w3c.dom.traversal</a></td><td>4</td><td><code>java.xml</code></td></tr>
+<tr><td><a href="api-org.w3c.dom.views.html">org.w3c.dom.views</a></td><td>2</td><td><code>java.xml</code></td></tr>
+<tr><td><a href="api-org.xml.sax.html">org.xml.sax</a></td><td>17</td><td><code>java.xml</code></td></tr>
+<tr><td><a href="api-org.xml.sax.ext.html">org.xml.sax.ext</a></td><td>8</td><td><code>java.xml</code></td></tr>
+<tr><td><a href="api-org.xml.sax.helpers.html">org.xml.sax.helpers</a></td><td>10</td><td><code>java.xml</code></td></tr>
+</tbody></table></div>
+
+<div class="pager"><a href="javafx.html"><small>Previous</small>JavaFX</a><a class="next" href="rules-and-limits.html"><small>Next</small>Rules and limits</a></div>
+<footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

@@ -1,0 +1,86 @@
+---
+title: javax.xml.crypto
+lead: 15 classes of the module java.xml.crypto.
+---
+
+<p>Load them with:</p>
+<pre><code>using {
+	"javax.xml.crypto"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#AlgorithmMethod">AlgorithmMethod</a> <a href="#Data">Data</a> <a href="#KeySelector">KeySelector</a> <a href="#KeySelectorException">KeySelectorException</a> <a href="#KeySelectorPurpose">KeySelectorPurpose</a> <a href="#KeySelectorResult">KeySelectorResult</a> <a href="#MarshalException">MarshalException</a> <a href="#NodeSetData">NodeSetData</a> <a href="#NoSuchMechanismException">NoSuchMechanismException</a> <a href="#OctetStreamData">OctetStreamData</a> <a href="#URIDereferencer">URIDereferencer</a> <a href="#URIReference">URIReference</a> <a href="#URIReferenceException">URIReferenceException</a> <a href="#XMLCryptoContext">XMLCryptoContext</a> <a href="#XMLStructure">XMLStructure</a> </div>
+<h2 id="AlgorithmMethod">AlgorithmMethod<a class="anchor" href="#AlgorithmMethod">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.xml.crypto.AlgorithmMethod</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getAlgorithm</code></td><td><code>getAlgorithm()</code></td><td><code>String getAlgorithm()</code></td></tr><tr><td><code>getParameterSpec</code></td><td><code>getParameterSpec()</code></td><td><code>AlgorithmParameterSpec getParameterSpec()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="Data">Data<a class="anchor" href="#Data">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.xml.crypto.Data</code></span></summary><div class="clsbody">
+</div></details>
+<h2 id="KeySelector">KeySelector<a class="anchor" href="#KeySelector">#</a></h2>
+<details class="cls"><summary><span class="muted">abstract · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.xml.crypto.KeySelector</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>select</code></td><td><code>select(keyInfo,purpose,method,context)</code></td><td><code>KeySelectorResult select(KeyInfo keyInfo, Purpose purpose, AlgorithmMethod method, XMLCryptoContext context)</code></td></tr><tr><td><code>singletonKeySelector</code></td><td><code>singletonKeySelector(key)</code></td><td><code>static KeySelector singletonKeySelector(Key key)</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="KeySelectorException">KeySelectorException<a class="anchor" href="#KeySelectorException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Exception">Exception</a> · <code>javax.xml.crypto.KeySelectorException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new KeySelectorException()</code></td></tr><tr><td><code>new KeySelectorException(Throwable cause)</code></td></tr><tr><td><code>new KeySelectorException(String message)</code></td></tr><tr><td><code>new KeySelectorException(String message, Throwable cause)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new KeySelectorException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new KeySelectorException</code> makes the object with the constructor without parameters; the others: <code>(new KeySelectorException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Exception">Exception</a> are inherited.</p>
+</div></details>
+<h2 id="KeySelectorPurpose">KeySelectorPurpose<a class="anchor" href="#KeySelectorPurpose">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.xml.crypto.KeySelector$Purpose</code></span></summary><div class="clsbody">
+<h4>Fields</h4><div class="tablewrap"><table class="api"><thead><tr><th>Name</th><th>Type</th><th>Access</th><th>In Ring</th></tr></thead><tbody><tr><td><code>SIGN</code></td><td><code>Purpose</code></td><td>constant · static</td><td><code>o.SIGN</code></td></tr><tr><td><code>VERIFY</code></td><td><code>Purpose</code></td><td>constant · static</td><td><code>o.VERIFY</code></td></tr><tr><td><code>ENCRYPT</code></td><td><code>Purpose</code></td><td>constant · static</td><td><code>o.ENCRYPT</code></td></tr><tr><td><code>DECRYPT</code></td><td><code>Purpose</code></td><td>constant · static</td><td><code>o.DECRYPT</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="KeySelectorResult">KeySelectorResult<a class="anchor" href="#KeySelectorResult">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.xml.crypto.KeySelectorResult</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getKey</code></td><td><code>getKey()</code></td><td><code>Key getKey()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="MarshalException">MarshalException<a class="anchor" href="#MarshalException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Exception">Exception</a> · <code>javax.xml.crypto.MarshalException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new MarshalException()</code></td></tr><tr><td><code>new MarshalException(Throwable cause)</code></td></tr><tr><td><code>new MarshalException(String message)</code></td></tr><tr><td><code>new MarshalException(String message, Throwable cause)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new MarshalException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new MarshalException</code> makes the object with the constructor without parameters; the others: <code>(new MarshalException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Exception">Exception</a> are inherited.</p>
+</div></details>
+<h2 id="NodeSetData">NodeSetData<a class="anchor" href="#NodeSetData">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.xml.crypto.NodeSetData</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-javax.xml.crypto.html#Data">Data</a>, <a href="api-java.lang.html#Iterable">Iterable</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>@forEach</code></td><td><code>@forEach(action)</code></td><td><code>void forEach(Consumer action)</code></td></tr><tr><td><code>iterator</code></td><td><code>iterator()</code></td><td><code>Iterator iterator()</code></td></tr><tr><td><code>spliterator</code></td><td><code>spliterator()</code></td><td><code>Spliterator spliterator()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="NoSuchMechanismException">NoSuchMechanismException<a class="anchor" href="#NoSuchMechanismException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#RuntimeException">RuntimeException</a> · <code>javax.xml.crypto.NoSuchMechanismException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new NoSuchMechanismException()</code></td></tr><tr><td><code>new NoSuchMechanismException(Throwable cause)</code></td></tr><tr><td><code>new NoSuchMechanismException(String message)</code></td></tr><tr><td><code>new NoSuchMechanismException(String message, Throwable cause)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new NoSuchMechanismException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new NoSuchMechanismException</code> makes the object with the constructor without parameters; the others: <code>(new NoSuchMechanismException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#RuntimeException">RuntimeException</a> are inherited.</p>
+</div></details>
+<h2 id="OctetStreamData">OctetStreamData<a class="anchor" href="#OctetStreamData">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Object">Object</a> · <code>javax.xml.crypto.OctetStreamData</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-javax.xml.crypto.html#Data">Data</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new OctetStreamData(InputStream octetStream)</code></td></tr><tr><td><code>new OctetStreamData(InputStream octetStream, String uri, String mimeType)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new OctetStreamData(args)</code> uses the constructor with the fewest parameters (at least one); <code>new OctetStreamData</code> makes the object with the constructor without parameters; the others: <code>(new OctetStreamData).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getMimeType</code></td><td><code>getMimeType()</code></td><td><code>String getMimeType()</code></td></tr><tr><td><code>getOctetStream</code></td><td><code>getOctetStream()</code></td><td><code>InputStream getOctetStream()</code></td></tr><tr><td><code>getURI</code></td><td><code>getURI()</code></td><td><code>String getURI()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="URIDereferencer">URIDereferencer<a class="anchor" href="#URIDereferencer">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.xml.crypto.URIDereferencer</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>dereference</code></td><td><code>dereference(uriReference,context)</code></td><td><code>Data dereference(URIReference uriReference, XMLCryptoContext context)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="URIReference">URIReference<a class="anchor" href="#URIReference">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.xml.crypto.URIReference</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getType</code></td><td><code>getType()</code></td><td><code>String getType()</code></td></tr><tr><td><code>getURI</code></td><td><code>getURI()</code></td><td><code>String getURI()</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="URIReferenceException">URIReferenceException<a class="anchor" href="#URIReferenceException">#</a></h2>
+<details class="cls"><summary><span class="muted">class · extends <a href="api-java.lang.html#Exception">Exception</a> · <code>javax.xml.crypto.URIReferenceException</code></span></summary><div class="clsbody">
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new URIReferenceException()</code></td></tr><tr><td><code>new URIReferenceException(Throwable cause)</code></td></tr><tr><td><code>new URIReferenceException(String message)</code></td></tr><tr><td><code>new URIReferenceException(String message, Throwable cause)</code></td></tr><tr><td><code>new URIReferenceException(String message, Throwable cause, URIReference uriReference)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new URIReferenceException(args)</code> uses the constructor with the fewest parameters (at least one); <code>new URIReferenceException</code> makes the object with the constructor without parameters; the others: <code>(new URIReferenceException).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getURIReference</code></td><td><code>getURIReference()</code></td><td><code>URIReference getURIReference()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Exception">Exception</a> are inherited.</p>
+</div></details>
+<h2 id="XMLCryptoContext">XMLCryptoContext<a class="anchor" href="#XMLCryptoContext">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.xml.crypto.XMLCryptoContext</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>@get</code></td><td><code>@get(key)</code></td><td><code>Object get(Object key)</code></td></tr><tr><td><code>@put</code></td><td><code>@put(key,value)</code></td><td><code>Object put(Object key, Object value)</code></td></tr><tr><td><code>getBaseURI</code></td><td><code>getBaseURI()</code></td><td><code>String getBaseURI()</code></td></tr><tr><td><code>getDefaultNamespacePrefix</code></td><td><code>getDefaultNamespacePrefix()</code></td><td><code>String getDefaultNamespacePrefix()</code></td></tr><tr><td><code>getKeySelector</code></td><td><code>getKeySelector()</code></td><td><code>KeySelector getKeySelector()</code></td></tr><tr><td><code>getNamespacePrefix</code></td><td><code>getNamespacePrefix(namespaceURI,defaultPrefix)</code></td><td><code>String getNamespacePrefix(String namespaceURI, String defaultPrefix)</code></td></tr><tr><td><code>getProperty</code></td><td><code>getProperty(name)</code></td><td><code>Object getProperty(String name)</code></td></tr><tr><td><code>getURIDereferencer</code></td><td><code>getURIDereferencer()</code></td><td><code>URIDereferencer getURIDereferencer()</code></td></tr><tr><td><code>putNamespacePrefix</code></td><td><code>putNamespacePrefix(namespaceURI,prefix)</code></td><td><code>String putNamespacePrefix(String namespaceURI, String prefix)</code></td></tr><tr><td><code>setBaseURI</code></td><td><code>setBaseURI(baseURI)</code></td><td><code>void setBaseURI(String baseURI)</code></td></tr><tr><td><code>setDefaultNamespacePrefix</code></td><td><code>setDefaultNamespacePrefix(defaultPrefix)</code></td><td><code>void setDefaultNamespacePrefix(String defaultPrefix)</code></td></tr><tr><td><code>setKeySelector</code></td><td><code>setKeySelector(ks)</code></td><td><code>void setKeySelector(KeySelector ks)</code></td></tr><tr><td><code>setProperty</code></td><td><code>setProperty(name,value)</code></td><td><code>Object setProperty(String name, Object value)</code></td></tr><tr><td><code>setURIDereferencer</code></td><td><code>setURIDereferencer(dereferencer)</code></td><td><code>void setURIDereferencer(URIDereferencer dereferencer)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="XMLStructure">XMLStructure<a class="anchor" href="#XMLStructure">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>javax.xml.crypto.XMLStructure</code></span></summary><div class="clsbody">
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>isFeatureSupported</code></td><td><code>isFeatureSupported(feature)</code></td><td><code>boolean isFeatureSupported(String feature)</code></td></tr></tbody></table></div>
+</div></details>

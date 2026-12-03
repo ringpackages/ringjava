@@ -1,0 +1,32 @@
+---
+title: java.rmi.dgc
+lead: 3 classes of the module java.rmi.
+---
+
+<p>Load them with:</p>
+<pre><code>using {
+	"java.rmi.dgc"
+}</code></pre>
+<p><a href="api.html">All packages</a></p>
+<div class="chips"><a href="#DGC">DGC</a> <a href="#Lease">Lease</a> <a href="#VMID">VMID</a> </div>
+<h2 id="DGC">DGC<a class="anchor" href="#DGC">#</a></h2>
+<details class="cls"><summary><span class="muted">interface · <code>java.rmi.dgc.DGC</code></span></summary><div class="clsbody">
+<p class="muted">Extends: <a href="api-java.rmi.html#Remote">Remote</a></p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>clean</code></td><td><code>clean(ids,sequenceNum,vmid,strong)</code></td><td><code>void clean(ObjID[] ids, long sequenceNum, VMID vmid, boolean strong)</code></td></tr><tr><td><code>dirty</code></td><td><code>dirty(ids,sequenceNum,lease)</code></td><td><code>Lease dirty(ObjID[] ids, long sequenceNum, Lease lease)</code></td></tr></tbody></table></div>
+</div></details>
+<h2 id="Lease">Lease<a class="anchor" href="#Lease">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.rmi.dgc.Lease</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.io.html#Serializable">Serializable</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new Lease(VMID id, long duration)</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new Lease(args)</code> uses the constructor with the fewest parameters (at least one); <code>new Lease</code> makes the object with the constructor without parameters; the others: <code>(new Lease).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>getValue</code></td><td><code>getValue()</code></td><td><code>long getValue()</code></td></tr><tr><td><code>getVMID</code></td><td><code>getVMID()</code></td><td><code>VMID getVMID()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
+<h2 id="VMID">VMID<a class="anchor" href="#VMID">#</a></h2>
+<details class="cls"><summary><span class="muted">class final · extends <a href="api-java.lang.html#Object">Object</a> · <code>java.rmi.dgc.VMID</code></span></summary><div class="clsbody">
+<p class="muted">Implements: <a href="api-java.io.html#Serializable">Serializable</a></p>
+<h4>Constructors</h4><div class="tablewrap"><table class="api"><tbody><tr><td><code>new VMID()</code></td></tr></tbody></table></div>
+<p class="muted">Ring: <code>new VMID(args)</code> uses the constructor with the fewest parameters (at least one); <code>new VMID</code> makes the object with the constructor without parameters; the others: <code>(new VMID).@New([ :param = value ])</code> or <code>.@New([v1,v2])</code>.</p>
+<h4>Methods</h4><div class="tablewrap"><table class="api"><thead><tr><th>Method</th><th>Ring call</th><th>Java overloads</th></tr></thead><tbody><tr><td><code>isUnique</code></td><td><code>isUnique()</code></td><td><code>static boolean isUnique()</code></td></tr></tbody></table></div>
+<p class="muted">The methods and fields of <a href="api-java.lang.html#Object">Object</a> are inherited.</p>
+</div></details>
