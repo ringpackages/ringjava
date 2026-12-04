@@ -1306,6 +1306,7 @@ using {
 C_SIZE = <span class="n">8</span>
 aQueens = list(C_SIZE)	<span class="c"># aQueens[column] = the row of the queen of that column (0 = none)</span>
 aSquares = []
+oQueen = <span class="k">NULL</span>		<span class="c"># the picture of a queen (images/WQueen.png)</span>
 
 oFrame = <span class="k">new</span> <span class="t">JFrame</span>(<span class="s">"Eight queens"</span>)
 oFrame.<span class="f">setDefaultCloseOperation</span>(<span class="n">2</span>)
@@ -1338,6 +1339,7 @@ oFrame.<span class="f">add</span>([oSouth,<span class="s">"South"</span>])
 oFrame.<span class="f">setSize</span>([<span class="n">420</span>,<span class="n">500</span>])
 oFrame.<span class="f">setLocationRelativeTo</span>(<span class="k">NULL</span>)
 oFrame.<span class="f">setVisible</span>(<span class="k">true</span>)
+loadQueen()
 showBoard()
 jAutoClose()
 jMainLoop()
@@ -1365,6 +1367,15 @@ jMainLoop()
 	<span class="k">next</span>
 	<span class="k">return</span> aBad
 
+<span class="c"># the picture is in the folder images next to the program, scaled to fit a square</span>
+<span class="k">func</span> <span class="f">loadQueen</span>
+	cFolder = <span class="s">""</span>
+	<span class="k">if</span> len(sysargv) &gt; <span class="n">1</span>
+		cFolder = jFolderOf(sysargv[<span class="n">2</span>])
+	<span class="k">ok</span>
+	oPicture = <span class="k">new</span> <span class="t">ImageIcon</span>(cFolder + <span class="s">"images/WQueen.png"</span>)
+	oQueen = <span class="k">new</span> <span class="t">ImageIcon</span>(oPicture.<span class="f">getImage</span>().<span class="f">getScaledInstance</span>(<span class="n">40</span>,<span class="n">40</span>,<span class="n">4</span>))
+
 <span class="k">func</span> <span class="f">showBoard</span>
 	aBad = conflicts()
 	nPlaced = <span class="n">0</span>
@@ -1377,15 +1388,13 @@ jMainLoop()
 				oSquare.<span class="f">setBackground</span>(jColor(<span class="n">160</span>,<span class="n">82</span>,<span class="n">45</span>))
 			<span class="k">ok</span>
 			<span class="k">if</span> aQueens[nColumn] = nRow
-				oSquare.<span class="f">setText</span>(<span class="s">"Q"</span>)
+				oSquare.<span class="f">setIcon</span>(oQueen)
 				nPlaced++
-				<span class="k">if</span> aBad[nColumn]
-					oSquare.<span class="f">setForeground</span>(jColor(<span class="n">255</span>,<span class="n">0</span>,<span class="n">0</span>))
-				<span class="k">else</span>
-					oSquare.<span class="f">setForeground</span>(jColor(<span class="n">0</span>,<span class="n">100</span>,<span class="n">0</span>))
+				<span class="k">if</span> aBad[nColumn]		<span class="c"># a queen that is attacked: its square is red</span>
+					oSquare.<span class="f">setBackground</span>(jColor(<span class="n">225</span>,<span class="n">70</span>,<span class="n">70</span>))
 				<span class="k">ok</span>
 			<span class="k">else</span>
-				oSquare.<span class="f">setText</span>(<span class="s">""</span>)
+				oSquare.<span class="f">setIcon</span>(<span class="k">NULL</span>)
 			<span class="k">ok</span>
 		<span class="k">next</span>
 	<span class="k">next</span>
@@ -1479,8 +1488,9 @@ jMainLoop()
 	aSquares[squareOf(<span class="n">1</span>,<span class="n">1</span>)].<span class="f">doClick</span>()
 	aSquares[squareOf(<span class="n">2</span>,<span class="n">2</span>)].<span class="f">doClick</span>()
 	aChecks + [<span class="s">"two queens on a diagonal attack"</span>,conflicts()[<span class="n">1</span>] + conflicts()[<span class="n">2</span>],<span class="n">2</span>]
-	aChecks + [<span class="s">"the square shows a queen"</span>,aSquares[squareOf(<span class="n">1</span>,<span class="n">1</span>)].<span class="f">getText</span>(),<span class="s">"Q"</span>]
-	aChecks + [<span class="s">"and the conflict is in red"</span>,aSquares[squareOf(<span class="n">1</span>,<span class="n">1</span>)].<span class="f">getForeground</span>().<span class="f">getRed</span>(),<span class="n">255</span>]
+	aChecks + [<span class="s">"the square shows a queen"</span>,jIsNull(aSquares[squareOf(<span class="n">1</span>,<span class="n">1</span>)].<span class="f">getIcon</span>()),<span class="k">false</span>]
+	aChecks + [<span class="s">"an empty square has no picture"</span>,jIsNull(aSquares[squareOf(<span class="n">3</span>,<span class="n">1</span>)].<span class="f">getIcon</span>()),<span class="k">true</span>]
+	aChecks + [<span class="s">"and the conflict is in red"</span>,aSquares[squareOf(<span class="n">1</span>,<span class="n">1</span>)].<span class="f">getBackground</span>().<span class="f">getRed</span>(),<span class="n">225</span>]
 	aSquares[squareOf(<span class="n">2</span>,<span class="n">2</span>)].<span class="f">doClick</span>()
 	aChecks + [<span class="s">"clicking again removes it"</span>,aQueens[<span class="n">2</span>],<span class="n">0</span>]
 	aChecks + [<span class="s">"no conflict now"</span>,left(trim(oInfo.<span class="f">getText</span>()),<span class="n">9</span>),<span class="s">"Queens: 1"</span>]

@@ -9,6 +9,7 @@ using {
 C_SIZE = 8
 aQueens = list(C_SIZE)	# aQueens[column] = the row of the queen of that column (0 = none)
 aSquares = []
+oQueen = NULL		# the picture of a queen (images/WQueen.png)
 
 oFrame = new JFrame("Eight queens")
 oFrame.setDefaultCloseOperation(2)
@@ -41,6 +42,7 @@ oFrame.add([oSouth,"South"])
 oFrame.setSize([420,500])
 oFrame.setLocationRelativeTo(NULL)
 oFrame.setVisible(true)
+loadQueen()
 showBoard()
 jAutoClose()
 jMainLoop()
@@ -68,6 +70,15 @@ func conflicts
 	next
 	return aBad
 
+# the picture is in the folder images next to the program, scaled to fit a square
+func loadQueen
+	cFolder = ""
+	if len(sysargv) > 1
+		cFolder = jFolderOf(sysargv[2])
+	ok
+	oPicture = new ImageIcon(cFolder + "images/WQueen.png")
+	oQueen = new ImageIcon(oPicture.getImage().getScaledInstance(40,40,4))
+
 func showBoard
 	aBad = conflicts()
 	nPlaced = 0
@@ -80,15 +91,13 @@ func showBoard
 				oSquare.setBackground(jColor(160,82,45))
 			ok
 			if aQueens[nColumn] = nRow
-				oSquare.setText("Q")
+				oSquare.setIcon(oQueen)
 				nPlaced++
-				if aBad[nColumn]
-					oSquare.setForeground(jColor(255,0,0))
-				else
-					oSquare.setForeground(jColor(0,100,0))
+				if aBad[nColumn]		# a queen that is attacked: its square is red
+					oSquare.setBackground(jColor(225,70,70))
 				ok
 			else
-				oSquare.setText("")
+				oSquare.setIcon(NULL)
 			ok
 		next
 	next
@@ -182,8 +191,9 @@ func selfTest
 	aSquares[squareOf(1,1)].doClick()
 	aSquares[squareOf(2,2)].doClick()
 	aChecks + ["two queens on a diagonal attack",conflicts()[1] + conflicts()[2],2]
-	aChecks + ["the square shows a queen",aSquares[squareOf(1,1)].getText(),"Q"]
-	aChecks + ["and the conflict is in red",aSquares[squareOf(1,1)].getForeground().getRed(),255]
+	aChecks + ["the square shows a queen",jIsNull(aSquares[squareOf(1,1)].getIcon()),false]
+	aChecks + ["an empty square has no picture",jIsNull(aSquares[squareOf(3,1)].getIcon()),true]
+	aChecks + ["and the conflict is in red",aSquares[squareOf(1,1)].getBackground().getRed(),225]
 	aSquares[squareOf(2,2)].doClick()
 	aChecks + ["clicking again removes it",aQueens[2],0]
 	aChecks + ["no conflict now",left(trim(oInfo.getText()),9),"Queens: 1"]
