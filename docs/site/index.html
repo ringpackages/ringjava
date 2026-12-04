@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RingJava · RingJava</title>
-<meta name="description" content="RingJava lets Ring programs use Java classes and methods: the Java class library, your own jars and the packages of the Java ecosystem.">
+<meta name="description" content="Use Java classes and methods from Ring programs">
 <link rel="stylesheet" href="assets/style.css">
 <script>window.SITE_ROOT="";</script>
 <script src="assets/search-index.js"></script>
@@ -92,18 +92,61 @@
 <main>
 <article>
 
-<p>RingJava lets Ring programs use Java classes and methods: the Java class library, your own jars and the packages of the Java ecosystem. The JVM runs inside the Ring process, so a call costs microseconds and there is no server to start.</p>
+<div class="hero">
+<h1>RingJava</h1>
+<p>Call any Java class from Ring with simple syntax: the Java class library, your own jars and the packages of Maven Central. Build Swing and JavaFX windows, databases with JDBC and web servers — all in Ring.</p>
+<div class="btns"><a class="btn primary" href="getting-started.html">Get started</a><a class="btn ghost" href="ring-intro.html">New to Ring?</a><a class="btn ghost" href="gallery.html">See the applications</a><a class="btn ghost" href="reference.html">Function index</a></div>
+</div>
+<div class="stats"><div class="stat"><b>181</b><span>Packages</span></div><div class="stat"><b>4,106</b><span>Ring classes</span></div><div class="stat"><b>28</b><span>Tutorials</span></div><div class="stat"><b>17</b><span>Swing samples</span></div><div class="stat"><b>47</b><span>Applications</span></div><div class="stat"><b>20</b><span>Maven packages tried</span></div><div class="stat"><b>27</b><span>Test files</span></div></div>
+<h2 id="a-first-taste">A first taste<a class="anchor" href="#a-first-taste">#</a></h2>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"java.ring"</span>
+
 using {
+	<span class="s">"java.lang"</span>
 	<span class="s">"java.util"</span>
 }
 
+? Math.<span class="f">max</span>(<span class="n">3</span>,<span class="n">9</span>)                    <span class="c"># 9: a static method</span>
+
+oSB = <span class="k">new</span> <span class="t">StringBuilder</span>(<span class="s">"Hello"</span>)
+oSB.<span class="f">append</span>(<span class="s">", Ring!"</span>)
+? oSB.<span class="f">toString</span>()                   <span class="c"># Hello, Ring!</span>
+? oSB.<span class="f">length</span>()                     <span class="c"># 12</span>
+
 oList = <span class="k">new</span> <span class="t">ArrayList</span>
-oList.<span class="f">add</span>(<span class="s">"Ring"</span>)
-oList.<span class="f">add</span>(<span class="s">"Java"</span>)
-? oList.<span class="f">toString</span>()          <span class="c"># [Ring, Java]</span></code></pre></div>
-<h2 id="the-manual">The manual<a class="anchor" href="#the-manual">#</a></h2>
-<div class="tablewrap"><table><thead><tr><th>Page</th><th>Content</th></tr></thead><tbody><tr><td><a href="getting-started.html">Getting started</a></td><td>install, the JDK, the first programs</td></tr><tr><td><a href="concepts.html">Core concepts</a></td><td>classes, objects, values, <code>using</code>, static members, fields</td></tr><tr><td><a href="how-it-works.html">How it works</a></td><td>the three layers and the wire format</td></tr><tr><td><a href="tutorials.html">Tutorials</a></td><td>28 chapters, from a first look to a web server and a JSON API</td></tr><tr><td><a href="core-api.html">Core API</a></td><td>the <code>j...</code> functions and the <code>JavaObject</code> methods</td></tr><tr><td><a href="queries.html">Queries</a></td><td><code>jQuery</code>: filter, sort, group and total a list or a Java collection</td></tr><tr><td><a href="callbacks-threads.html">Callbacks and threads</a></td><td>Ring code that Java runs, <code>jPump</code>, <code>jJoin</code>, executors</td></tr><tr><td><a href="gui.html">Windows and events</a></td><td>Swing and AWT: <code>jGui</code>, <code>jMainLoop</code>, listeners, timers, dialogs</td></tr><tr><td><a href="builders.html">Window builders</a></td><td><code>jWindow</code>, <code>jButton</code>, <code>jRow</code>, <code>jGrid</code>, <code>jMenuBar</code> and <code>JCanvas</code>: Swing windows in a few lines</td></tr><tr><td><a href="charts.html">Charts and drawing</a></td><td><code>JChart</code>: bar, line, scatter and pie charts; arcs, polygons and round rectangles on <code>JCanvas</code></td></tr><tr><td><a href="applications.html">Applications</a></td><td>47 complete programs, each with a self test</td></tr><tr><td><a href="gallery.html">Gallery</a></td><td>every window of the package with its screenshot, source and command</td></tr><tr><td><a href="maven.html">Maven packages</a></td><td><code>jMaven</code>: any package of Maven Central, with its dependencies</td></tr><tr><td><a href="maven-audit.html">Maven packages tried</a></td><td>twenty packages of Maven Central used for real, and what was found</td></tr><tr><td><a href="jdbc.html">Databases</a></td><td>JDBC: <code>jSqlConnect</code>, <code>jSqlQuery</code>, <code>jSqlExec</code>, and <code>JavaDatabase</code> (tables and rows without SQL)</td></tr><tr><td><a href="web.html">Web server</a></td><td><code>JavaWebServer</code>, <code>jHttpGet</code>, <code>jWebJson</code>: a web server and a client in Ring</td></tr><tr><td><a href="javafx.html">JavaFX</a></td><td><code>jJavaFX</code>: JavaFX windows from Ring</td></tr><tr><td><a href="rules-and-limits.html">Rules and limits</a></td><td>what Ring cannot do and how RingJava works around it (read this once)</td></tr><tr><td><a href="generator.html">The generator</a></td><td><code>GenRing.java</code>: the Ring classes of the JDK and of your jars</td></tr><tr><td><a href="testing.html">Testing</a></td><td>the automated tests</td></tr><tr><td><a href="reference.html">Function index</a></td><td>every function and method of the library, from its comment</td></tr><tr><td><a href="api.html">Class reference</a></td><td>every Java class that has a Ring class, and how to call each method</td></tr><tr><td><a href="ring-intro.html">Quick introduction to Ring</a></td><td>the language in five short programs, for people who do not write Ring yet (appendix)</td></tr><tr><td><a href="troubleshooting.html">Troubleshooting</a></td><td>the messages that people meet most often, their causes and fixes (appendix)</td></tr></tbody></table></div>
+oList.<span class="f">add</span>(<span class="s">"pear"</span>)
+oList.<span class="f">add</span>(<span class="s">"apple"</span>)
+Collections = <span class="k">new</span> <span class="t">Collections</span>
+Collections.<span class="f">sort</span>(oList)
+? oList.<span class="f">toString</span>()                 <span class="c"># [apple, pear]</span></code></pre></div>
+<p>The classes are real Ring classes with the same method names as the Java ones, so inheritance and ordinary Ring syntax just work. The JVM runs inside the Ring process, so a call costs microseconds and there is no server to start.</p>
+<h2 id="what-is-inside">What is inside<a class="anchor" href="#what-is-inside">#</a></h2>
+<div class="cards">
+<a class="card" href="tutorials.html"><div class="ic">🎓</div><b>Tutorials</b><span>28 lessons, from a first look to a web server and a JSON API. Each one has a program with its real output.</span></a>
+<a class="card" href="concepts.html"><div class="ic">🔌</div><b>Simple syntax</b><span>oObj.method(), static members, fields, <code>using</code> a package, and a Ring function wherever Java wants a listener.</span></a>
+<a class="card" href="core-api.html"><div class="ic">📚</div><b>The class library</b><span>Strings, collections, dates, files, regex, networking, crypto, XML, JSON and more: 4,106 classes of 181 packages.</span></a>
+<a class="card" href="queries.html"><div class="ic">🔎</div><b>Queries</b><span>jQuery: filter, sort, group and total a Ring list or a Java collection in one chain.</span></a>
+<a class="card" href="callbacks-threads.html"><div class="ic">🔁</div><b>Callbacks and threads</b><span>Pass Ring code wherever Java expects an interface; run executors and wait for them.</span></a>
+<a class="card" href="gui.html"><div class="ic">🪟</div><b>Swing and AWT</b><span>Every control and event of Swing, with short builders: jWindow, jButton, jRow, jGrid, JCanvas.</span></a>
+<a class="card" href="charts.html"><div class="ic">📊</div><b>Charts and drawing</b><span>JChart: bar, line, scatter and pie charts; arcs, polygons and pictures on a JCanvas.</span></a>
+<a class="card" href="javafx.html"><div class="ic">🎨</div><b>JavaFX</b><span>JavaFX windows from Ring: scenes, controls and animation.</span></a>
+<a class="card" href="jdbc.html"><div class="ic">🗄️</div><b>Databases</b><span>JDBC with H2 and SQLite, and JavaDatabase: tables, rows and queries without SQL.</span></a>
+<a class="card" href="web.html"><div class="ic">🌐</div><b>Web server</b><span>JavaWebServer: routes that are Ring functions, forms, JSON in one call, and jHttpGet for a client.</span></a>
+<a class="card" href="maven.html"><div class="ic">📦</div><b>Maven packages</b><span>jMaven downloads any package of Maven Central with its dependencies: 20 of them are tried for real.</span></a>
+<a class="card" href="api.html"><div class="ic">📖</div><b>Class reference</b><span>Every Java class that has a Ring class: constructors, fields and methods with their Ring calls.</span></a>
+<a class="card" href="gallery.html"><div class="ic">🎮</div><b>47 applications</b><span>Calculator, Notepad, Paint, Tetris, Sudoku, Minesweeper and more — each tests itself.</span></a>
+</div>
+<h2 id="see-it-running">See it running<a class="anchor" href="#see-it-running">#</a></h2>
+<div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">
+<a class="card" href="gallery.html#calculator"><img src="img/shots/app-Calculator.png" alt="Calculator" style="max-width:100%;border-radius:8px"></a>
+<a class="card" href="gallery.html#sokoban"><img src="img/shots/app-Sokoban.png" alt="Sokoban" style="max-width:100%;border-radius:8px"></a>
+<a class="card" href="gallery.html#tetris"><img src="img/shots/app-Tetris.png" alt="Tetris" style="max-width:100%;border-radius:8px"></a>
+<a class="card" href="gallery.html#eight-queens"><img src="img/shots/app-EightQueens.png" alt="Eight queens" style="max-width:100%;border-radius:8px"></a>
+</div>
+<h2 id="how-the-documentation-is-organized">How the documentation is organized<a class="anchor" href="#how-the-documentation-is-organized">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Part</th><th>What it is for</th></tr></thead><tbody><tr><td><strong>Start</strong></td><td><a href="index.html">Overview</a>, <a href="getting-started.html">Getting started</a> (install, the JDK, the first programs), <a href="distribution.html">Installing and distributing</a>, <a href="concepts.html">Core concepts</a> and <a href="how-it-works.html">How it works</a></td></tr><tr><td><strong>Tutorials</strong></td><td>learning by building programs: 28 lessons from <a href="tut-01-first-look.html">a first look</a> to a web server, each with its program and real output</td></tr><tr><td><strong>Using Java</strong></td><td>how each area works and which functions and classes it has: the <a href="core-api.html">core API</a>, <a href="queries.html">queries</a>, <a href="callbacks-threads.html">callbacks and threads</a>, <a href="gui.html">windows and events</a>, <a href="builders.html">window builders</a> and <a href="charts.html">charts and drawing</a></td></tr><tr><td><strong>Samples</strong></td><td>the <a href="applications.html">applications</a>, the <a href="samples.html">samples</a> and the galleries with a screenshot, the source and the command of every window: <a href="gallery.html">applications</a>, <a href="gallery-gui.html">Swing</a> and <a href="gallery-javafx.html">JavaFX</a></td></tr><tr><td><strong>The Java ecosystem</strong></td><td><a href="maven.html">Maven packages</a> and the <a href="maven-audit.html">packages tried</a>, <a href="jdbc.html">databases</a>, the <a href="web.html">web server</a> and <a href="javafx.html">JavaFX</a></td></tr><tr><td><strong>Inside</strong></td><td>the <a href="rules-and-limits.html">rules and limits</a> to read before a long program, <a href="generator.html">the generator</a> and <a href="testing.html">testing</a></td></tr><tr><td><strong>Reference</strong></td><td>the <a href="reference.html">function index</a> and the <a href="api.html">class reference</a> with every Java class that has a Ring class</td></tr><tr><td><strong>Appendix</strong></td><td>a <a href="ring-intro.html">quick introduction to Ring</a>, for readers who are new to the language, and <a href="troubleshooting.html">troubleshooting</a></td></tr></tbody></table></div>
+<h2 id="how-the-package-is-organized">How the package is organized<a class="anchor" href="#how-the-package-is-organized">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Folder</th><th>Contents</th></tr></thead><tbody><tr><td><code>bin/</code></td><td><code>ring_java.dll</code>, <code>ringjava.jar</code> and <code>load/java.ring</code> (what <code>load "java.ring"</code> finds)</td></tr><tr><td><code>libraries/javalib/</code></td><td>The Ring library: functions, the builders, and <code>generated/</code>: the Ring classes of 181 Java packages</td></tr><tr><td><code>extensions/ringjava/</code></td><td>C source of the extension (<code>ring_java.c</code>) and the Java source of the bridge, with the build scripts</td></tr><tr><td><code>tools/javatools/</code></td><td>The generator <code>GenRing.java</code> and its manifest, and <code>checkgenerated.ring</code></td></tr><tr><td><code>samples/UsingJava/tutorials/</code></td><td>The program of each tutorial, named by chapter (<code>ch01_first_look.ring</code> ...)</td></tr><tr><td><code>samples/UsingJava/introduction/</code></td><td>Short samples for each area</td></tr><tr><td><code>samples/UsingJava/gui/</code> and <code>ecosystem/</code></td><td>Swing windows; Maven packages, JDBC and JavaFX</td></tr><tr><td><code>samples/UsingJava/applications/</code></td><td>47 complete programs, each in its own folder with a self test</td></tr><tr><td><code>samples/UsingJava/tests/</code></td><td>The automated tests (<code>run.ps1</code>, <code>run.sh</code>)</td></tr><tr><td><code>docs/</code></td><td><code>docproject.ring</code> and the manual: <code>docs/src</code> is the Markdown, <code>docs/site</code> is the built site</td></tr></tbody></table></div>
 <div class="pager"><span></span><a class="next" href="getting-started.html"><small>Next</small>Getting started</a></div>
 <footer class="site">RingJava - use Java classes and methods from Ring programs.</footer>
 </article>
